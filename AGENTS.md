@@ -1,182 +1,214 @@
 # OXII Engineering Instructions
 
-## Project
+OXII (Orchestrated eXecution & Iterative Intelligence) is a polyglot monorepo. Write less code, of higher quality, proven to work.
 
-OXII — Orchestrated eXecution & Iterative Intelligence.
+| Part | Stack |
+| --- | --- |
+| `apps/web` | Next.js App Router |
+| `apps/api` | FastAPI + LangGraph |
+| `packages/*` | Shared contract packages |
+| Tooling | Bun Workspaces + Turborepo (JS), `uv` (Python) |
+| Data | PostgreSQL (Neon in prod), Redis (Upstash in prod), Upstash QStash for job callbacks |
 
-OXII is a polyglot monorepo: a Next.js App Router frontend (`apps/web`), a FastAPI +
-LangGraph backend (`apps/api`), and shared contract packages (`packages/*`). Bun
-Workspaces and Turborepo orchestrate JavaScript tasks; `uv` manages Python. PostgreSQL
-(Neon in production) is the durable source of truth, Redis (Upstash in production)
-supports cache and coordination, and Upstash QStash delivers background job callbacks.
+## Non-negotiables
 
-## Default workflow
+- Non-trivial task → read the installed PStack `poteto-mode/SKILL.md`, pick a playbook, copy its steps into the todo list. Read the file directly even if `/poteto-mode` was not typed.
+- First message → restate the goal and the smallest change that meets it, then proceed.
+- Before editing → read the existing code and the nearest nested `AGENTS.md`.
+- Before using a skill → read its `SKILL.md`. Never invent a PStack skill. Never add PStack to application, Python, Docker or Vercel dependencies.
+- Unfamiliar subsystem → `how`. Unclear design history → `why`.
+- Code → name the data shape first. Crossing a function boundary → `architect`.
+- A fork you can settle by running something → prototype it instead of asking.
+- Small-looking change with wide reach → `blast-radius`.
+- Contested design or risky diff → `interrogate`.
+- TypeScript → `typescript-best-practices`.
+- Bug or new deterministic behavior with a cheap test path → `tdd`.
+- A number you measured → `benchmark-checklist`.
+- Prose, replies included → `unslop`. Docs, PR descriptions, commit messages → `technical-writing`.
+- Before review → `no-comments`.
+- Long or unattended work → `show-me-your-work`.
+- Before "done" → run the checks in **Verification**.
 
-- Use the installed PStack `poteto-mode` workflow as the default entry point for
-  non-trivial engineering tasks, then load the specific installed PStack skill that fits
-  the problem (architecture, TypeScript, TDD, debugging, review, verification).
-- Read the installed skill instructions before invoking them. Do not invent PStack
-  skills or add PStack to application, Python, Docker or Vercel dependencies.
-- Inspect existing code and relevant nested `AGENTS.md` files before changing anything.
-- Make the smallest change that satisfies the requirement. Do not restart or rebuild
-  working parts of the project unnecessarily.
+## Principles
 
-## UI
+Read the `principle-<kebab-title>` skill before applying it. Cite only the ones you read this session.
 
-- Always prefer existing and official shadcn/ui components before implementing custom UI
-  primitives in `apps/web/src/components/ui`.
-- Compose feature-specific components from the shared design system; keep business logic
-  out of UI primitives and route files.
-- Follow the visual system in `apps/web/src/app/globals.css` and the shadcn configuration
-  in `apps/web/components.json`. Do not introduce competing design tokens.
+### Core
+- **Laziness Protocol.** Make the smallest change that solves the problem. Do not restart or rebuild working parts.
+- **Foundational Thinking.** Settle types, schemas, tables and shared state before logic.
+- **Subtract Before You Add.** Remove dead code first. Delete it, never comment it out.
+- **Minimize Reader Load.** Collapse one-caller wrappers. Shrink mutable scope.
+
+### Architecture
+- **Model the Domain.** Encode job states, agent graphs and repeated conditionals as state machines, typed models or registries.
+- **Boundary Discipline.** Validate at HTTP, QStash, env and LLM boundaries. Trust internal types. Keep business logic pure.
+- **Type System Discipline.** Make illegal states unrepresentable. Parse external data. Never lie to the compiler.
+- **Make Operations Idempotent.** Jobs, seeds and migrations converge after retries and partial runs.
+- **Separate Before Serializing Shared State.** Parallel workers never share a file, branch or key by accident.
+- **Migrate Callers Then Delete Legacy APIs.** Applies to internal code. `web` and `api` deploy separately, so HTTP contract changes stay backward-compatible until both are live.
+
+### Verification
+- **Prove It Works.** Check the real artifact, not "it compiles".
+- **Fix Root Causes.** Reproduce, trace to the first wrong state, fix there. No guards that only silence crashes.
+- **Test Behavior, Not Implementation.** Assert what users of the code observe.
+- **Sequence Work into Verifiable Units.** Each step ends in a passing check.
+- **Explain the Number.** Know what limits a measurement before reporting it.
+
+### Delegation and meta
+- **Guard the Context Window.** Delegate bulk reading. Keep summaries.
+- **Never Block on the Human.** Reversible work → proceed, then report. See **Autonomy**.
+- **Encode Lessons in Structure.** Same correction twice → lint, type, test or script.
+
+## Autonomy
+
+- **Just do it.** Read, edit, test, lint, generate contracts, run local infra, run local dev/test migrations and seeds.
+- **Always ask first.** `deploy:web`, `deploy:api`, `db:reset`, any data deletion, force-push to shared branches, anything using production credentials, messages to customers or third parties.
+- **Session override.** "Run until done" → keep going. The ask-first list still applies.
+- **Candor.** "No" is a valid answer. Push back when a change does not earn its place.
+
+## Playbooks
+
+Playbooks live in `poteto-mode/playbooks/`. Apply the OXII gate on top of the playbook steps.
+
+| Task | Playbook | OXII gate |
+| --- | --- | --- |
+| Question about the code | `investigation` | Read-only. Cite file paths. |
+| Defect | `bug-fix` | Reproduce, fix the root cause, add a focused regression test when a useful path exists. |
+| New or changed behavior | `feature` | Follow **Cross-app order**. |
+| Restructure | `refactoring` | Behavior unchanged, existing tests green. |
+| Slowness | `perf-issue` | Measure a baseline before changing anything. |
+| Design fork | `prototype` | Throwaway. Never merged. |
+| Pull request | `opening-a-pr` | Small ordered commits, Conventional Commits title. |
+| Nothing fits | `figure-it-out` skill | Define checks before starting. |
+
+## Cross-app order
+
+For changes spanning both apps, verify each unit before the next.
+
+1. Data shape and Pydantic schema.
+2. Alembic migration.
+3. Repository → service → router, with tenant scope.
+4. `bun run generate:api`.
+5. `apps/web` feature, then UI.
 
 ## Architecture
 
-- Use feature-based modular architecture in both apps.
-- Keep route files thin; keep UI primitives free of business logic.
-- Keep FastAPI domain modules cohesive (router → service → repository) and domain
-  policies free of HTTP transport types.
-- Preserve explicit dependency boundaries:
-  - `apps/web/src/components/ui` never imports features or routes.
-  - Client components never import server-only modules.
-  - Internal API secrets stay server-side (never `NEXT_PUBLIC_*`).
-  - Generated API client files are never edited by hand.
-  - Repositories and services enforce tenant-scoped access.
-  - Agent tools cannot bypass executable-action policies.
-- Shared UI packages exist only if they are actually needed; do not migrate a working
-  single-frontend design system unnecessarily.
+- Feature-based modules in both apps. Thin route files.
+- API modules follow router → service → repository. Domain policies never depend on HTTP transport types.
+- `apps/web/src/components/ui` holds no business logic and never imports features or routes.
+- Client components never import server-only modules.
+- Internal API secrets stay server-side, never `NEXT_PUBLIC_*`.
+- Never hand-edit generated API client files.
+- Repositories and services enforce tenant-scoped access.
+- Agent tools cannot bypass executable-action policies.
+- Create shared UI packages only when needed. Do not migrate a working single-frontend design system.
 
-## Code quality
+## UI
 
-- Prefer readable, simple, type-safe code. TypeScript strict mode and Python strict mypy.
-- Avoid premature abstraction, unnecessary dependencies and duplicated business logic.
-- Fail explicitly instead of silently falling back to insecure defaults.
-- Keep files and functions focused; prefer small cohesive modules.
-- Never add comments to code, including source files, scripts and tests. Use descriptive
-  names and explain intent and invariants in project documentation.
+- Use existing or official shadcn/ui components before custom primitives in `apps/web/src/components/ui`.
+- Compose feature components from the shared design system.
+- Follow `apps/web/src/app/globals.css` and `apps/web/components.json`. No competing design tokens.
+
+## Code
+
+- Readable, simple, type-safe. TypeScript strict mode, Python strict mypy.
+- No premature abstraction, unnecessary dependencies or duplicated business logic.
+- Fail explicitly. Never fall back to insecure defaults.
+- Small, cohesive files and functions.
+- **Never add comments** to source, scripts or tests. Use descriptive names. Document intent and invariants in project docs.
 
 ## Tests
 
-- New deterministic behavior requires meaningful automated verification.
-- Prefer test-first development where practical: write a failing test, make it pass,
-  then refactor.
-- Bug fixes receive a focused regression test when a useful test path exists.
-- Run affected tests before declaring completion. Do not weaken or skip tests to pass.
-- Infrastructure-dependent tests remain available through explicit commands
-  (`test:integration`, `test:e2e`); they are not silently skipped.
-- Coverage expectations and test organization are documented in
-  `docs/engineering/TESTING.md`.
+- New deterministic behavior requires meaningful automated verification. Prefer test-first.
+- Run affected tests before declaring done. Never weaken or skip a test to pass.
+- Infrastructure tests run through `test:integration` and `test:e2e`. Never skip them silently.
+- Coverage and organization: `docs/engineering/TESTING.md`.
 
-## Data integrity
+## Data, security, deployment
 
-- PostgreSQL is the durable source of truth. Redis supports cache and coordination only.
-- QStash handles production background job delivery; local development uses the same
-  signed receiver path (the `local_test` transport is development/test only).
-- Preserve job idempotency, execution ownership, leases, tenant isolation and audit
-  records. Never reset or destroy databases automatically; `db:reset` requires explicit
-  confirmation and is local-development only.
-- `db:migrate` and integration tests must not run against production credentials.
-
-## Deployment
-
-- Preserve compatibility with Vercel: `apps/web` deploys as `oxii-web` (Next.js) and
-  `apps/api` deploys as `oxii-api` (FastAPI on the Python runtime).
-- Do not introduce persistent production background workers, always-running local
-  processes in Vercel Functions, filesystem-only durable state, unbounded SSE or
-  infinite execution loops.
-- Deployment steps and environment variables are documented in `docs/DEPLOYMENT.md`.
-
-## Security
-
-- Preserve authentication, tenant isolation, authorization, input validation, secure
-  configuration, safe logging and idempotency.
-- Never commit real secrets, tokens or credentials. Secrets stay in server-only
-  environment files and Vercel environment variables.
+- PostgreSQL is the durable source of truth. Redis is only cache and coordination.
+- Preserve job idempotency, execution ownership, leases, tenant isolation and audit records.
+- Preserve authentication, authorization, input validation, secure configuration and safe logging.
 - Treat external and AI-generated content as untrusted input.
-- Never disable QStash signature verification or bypass authentication as a shortcut.
+- Never commit secrets. Keep them in server-only env files and Vercel environment variables.
+- Never disable QStash signature verification or bypass authentication.
+- Never reset or destroy a database automatically. `db:reset` is local only and needs explicit confirmation.
+- Never run `db:migrate` or integration tests with production credentials.
+- Vercel: `apps/web` → `oxii-web` (Next.js), `apps/api` → `oxii-api` (FastAPI, Python runtime).
+- No persistent production workers, always-running processes in Vercel Functions, filesystem-only durable state, unbounded SSE or infinite loops.
+- Deployment steps and env vars: `docs/DEPLOYMENT.md`.
+
+## Local job dispatch
+
+- QStash handles production jobs. Local development uses the same signed receiver path.
+- Safe default: `JOB_DISPATCH_PROVIDER=local_test`. Dev/test only; preview and production reject it. `bun run dev` skips QStash startup.
+- `scripts/qstash-dev.sh` never launches the host QStash CLI. Stock `qstash-cli` 2.44.2 binds `0.0.0.0`. Localhost reachability does not prove loopback-only binding, and host-side containment is unproven.
+- Endpoint already on `127.0.0.1:${QSTASH_DEV_PORT:-8080}/v2/` → scripts report it without claiming bind-address ownership.
+- Provider `qstash` with no reachable endpoint → `dev` and `dev:qstash` fail with fallback instructions.
+- A real QStash dev server runs only in an isolated container with loopback-only publication and live containment evidence (manual).
+- See `scripts/qstash-dev.sh` and `scripts/dev.sh`.
 
 ## Verification
 
-- Do not claim success without executed verification. Report actual test outcomes and
-  known limitations.
-- Use `bun run check` for the fast aggregate quality gates, `bun run test:integration`
-  with local infrastructure, and `bun run smoke` for the end-to-end local check.
-- Mark unexecuted or blocked checks clearly instead of reporting them as passed.
+| Change | Run |
+| --- | --- |
+| Any code | `bun run check` |
+| API contract | `bun run generate:api`, then `bun run generate:api -- --verify` |
+| DB, Redis, jobs | `bun run infra:up`, then `bun run test:integration` |
+| User flow | `bun run test:e2e` and drive the running app |
+| Cross-stack, auth, async jobs | `bun run smoke` |
+| CI parity | `bun run check:ci` |
+
+Report each check as passed, failed, not run (why) or blocked (why). Never claim success without executed output.
+
+CI in `.github/workflows/` runs on pushes to `main`/`develop` and on pull requests:
+
+- `check.yml`: lint, typecheck, unit tests, API contract sync.
+- `test.yml`: unit and integration tests with PostgreSQL/Redis.
+- `smoke.yml`: smoke suite on Docker infrastructure.
+
+## Subagents
+
+- Use `poteto-agent` when available. Brief it with the goal, file pointers and constraints, including this file and the scoped `AGENTS.md`.
+- Use a fresh agent for each fix or retry unless needed state lives in the old one.
+- You own the result. Review the diff and write your own summary.
+- Outside Cursor, map tool names through the **Harness** section of `poteto-mode`.
+
+## Writing the reply
+
+- Reply in the user's language. Keep code and identifiers in English.
+- Lead with what changes for the user. Use short declarative sentences, no long dashes, no colon as a connector.
+- Label each claim as measured, inferred or guess.
+- Never hand the human a check you could run.
+- Name each principle that changed a decision and what it changed.
+- Final report covers goal, changes, verification, not run and risks.
 
 ## Scoped instructions
 
-Read the relevant nested file before editing:
+Read the relevant file before editing.
 
-- `apps/web/AGENTS.md` — React, Next.js, shadcn/ui, frontend architecture and tests.
-- `apps/api/AGENTS.md` — Python, FastAPI, SQLAlchemy, LangGraph, Redis/QStash and tests.
-- `packages/api-client/AGENTS.md` — OpenAPI contract, Orval and generated client rules.
-- `packages/ui/AGENTS.md` — only if the shared UI package exists.
+- `apps/web/AGENTS.md`: React, Next.js, shadcn/ui, frontend architecture and tests.
+- `apps/api/AGENTS.md`: Python, FastAPI, SQLAlchemy, LangGraph, Redis/QStash and tests.
+- `packages/api-client/AGENTS.md`: OpenAPI contract, Orval and generated client rules.
+- `packages/ui/AGENTS.md`: only if that package exists.
 
-Detailed standards live in `docs/engineering/`:
+Standards in `docs/engineering/`: `ARCHITECTURE.md`, `CODE-STANDARDS.md`, `TESTING.md`, `UI-STANDARDS.md`, `WORKFLOW.md`.
 
-- `docs/engineering/ARCHITECTURE.md`
-- `docs/engineering/CODE-STANDARDS.md`
-- `docs/engineering/TESTING.md`
-- `docs/engineering/UI-STANDARDS.md`
-- `docs/engineering/WORKFLOW.md`
-
-System-level documentation: `docs/ARCHITECTURE.md`, `docs/DEPLOYMENT.md`,
-`docs/BACKGROUND-JOBS.md` and `docs/adr/`.
+System docs: `docs/ARCHITECTURE.md`, `docs/DEPLOYMENT.md`, `docs/BACKGROUND-JOBS.md`, `docs/adr/`.
 
 ## Commands
 
-Root commands (all implemented in `package.json`):
+Run from the root as `bun run <script>`.
 
-| Command | Purpose |
+| Group | Scripts |
 | --- | --- |
-| `bun run setup` | Install dependencies, create local env files, start infra, migrate, checkpoint, seed, generate API contracts |
-| `bun run doctor` | Check tools, lockfiles, env files, ports, PostgreSQL, Redis and QStash configuration |
-| `bun run dev` | Start FastAPI and Next.js with the configured job dispatch transport |
-| `bun run dev:web` | Start only Next.js through Turborepo |
-| `bun run dev:api` | Start only FastAPI |
-| `bun run dev:qstash` | Check a local QStash endpoint or the configured development fallback |
-| `bun run build` | Build workspace packages and the Next.js production bundle |
-| `bun run lint` | Run ESLint and Ruff across workspaces |
-| `bun run format` | Format workspaces |
-| `bun run format:check` | Verify formatting without writing |
-| `bun run typecheck` | TypeScript and mypy type checking |
-| `bun run test` | Workspace test tasks |
-| `bun run test:unit` | Frontend and backend unit tests |
-| `bun run test:integration` | PostgreSQL/Redis integration tests (requires infra) |
-| `bun run test:e2e` | Playwright end-to-end tests (requires browser + running stack) |
-| `bun run test:coverage` | Unit tests with coverage reports and thresholds |
-| `bun run check` | Aggregate lint, typecheck, unit tests, contract sync check and production build |
-| `bun run infra:up` / `infra:down` / `infra:logs` | Docker Compose PostgreSQL + Redis lifecycle |
-| `bun run db:migrate` | Apply Alembic migrations |
-| `bun run db:seed` | Deterministic development seed |
-| `bun run db:checkpoint` | Initialize LangGraph checkpoint storage |
-| `bun run db:reset` | Confirmed local-only database/Redis reset |
-| `bun run generate:api` | Export OpenAPI schema and regenerate the Orval client (`-- --verify` checks sync) |
-| `bun run smoke` | End-to-end local smoke test (web, API, infra, authenticated async job) |
-| `bun run deploy:web` / `deploy:api` | Vercel production deployment after explicit confirmation |
-| `bun run check:ci` | Run the same quality gates as the GitHub Actions CI workflow |
+| Setup | `setup` (deps, env files, infra, migrate, checkpoint, seed, contracts), `doctor` (tools, lockfiles, env, ports, services) |
+| Run | `dev`, `dev:web`, `dev:api`, `dev:qstash` |
+| Quality | `lint`, `format`, `format:check`, `typecheck`, `build`, `check`, `check:ci` |
+| Test | `test`, `test:unit`, `test:coverage`, `test:integration` (needs infra), `test:e2e` (needs browser and stack), `smoke` |
+| Infra | `infra:up`, `infra:down`, `infra:logs` |
+| Database | `db:migrate`, `db:seed`, `db:checkpoint`, `db:reset` (ask, local only) |
+| Contract | `generate:api` (`-- --verify` checks sync) |
+| Deploy | `deploy:web`, `deploy:api` (ask first) |
 
-Never add package scripts that reference nonexistent commands. Keep this file compact and
-put detailed rules in the scoped files linked above.
-
-## CI / GitHub Actions
-
-The repository uses GitHub Actions workflows in `.github/workflows/` for continuous integration:
-
-- `.github/workflows/check.yml` — runs lint, typecheck, unit tests, and API contract sync
-- `.github/workflows/test.yml` — runs unit and integration tests with PostgreSQL/Redis services
-- `.github/workflows/smoke.yml` — runs the local smoke test suite against Docker infrastructure
-
-Each workflow is triggered on push to `main`/`develop` and on pull requests.
-
-## QStash / local job dispatch
-
-`scripts/qstash-dev.sh` (`bun run dev:qstash`) **does not launch the official QStash CLI binary on the host**.
-Verified stock `qstash-cli` 2.44.2 binds `0.0.0.0` (wildcard); localhost TCP/HTTP reachability does not prove loopback-only binding, and host-side namespace containment is not proven.
-
-- Safe host-local default: `JOB_DISPATCH_PROVIDER=local_test` (dev/test only; production/preview reject it). `bun run dev` skips QStash startup in this mode.
-- If a QStash-compatible endpoint is already reachable on `127.0.0.1:${QSTASH_DEV_PORT:-8080}/v2/`, scripts report it but do not claim bind-address ownership.
-- If `JOB_DISPATCH_PROVIDER=qstash` and no endpoint is reachable, `dev:qstash`/`dev` fail with explicit fallback instructions; no stock host binary is started.
-- A real QStash dev server may only be used when run in an isolated container with loopback-only publication and live containment evidence (manual, not automated by these scripts).
-
-See `scripts/qstash-dev.sh` and `scripts/dev.sh`.
+Never add a package script that references a nonexistent command. Keep this file compact and put detailed rules in scoped files.
