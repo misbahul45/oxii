@@ -1,9 +1,8 @@
 'use client'
 
-import { useQuery, useQueryClient } from '@tanstack/react-query'
-import { useEffect } from 'react'
-import { JobStatus } from '@/lib/types/api'
-import { bffRequest } from '@/lib/api/bff-client'
+import { useQuery } from '@tanstack/react-query'
+import { api } from '@oxii/api-client'
+import type { JobStatus } from '@/lib/types/api'
 
 export function useDashboardJobs(
   page = 1,
@@ -12,28 +11,10 @@ export function useDashboardJobs(
 ) {
   const { data, isLoading, isError, error } = useQuery({
     queryKey: ['dashboard-jobs', page, pageSize, statusFilter],
-    queryFn: async () => {
-      const params = new URLSearchParams()
-      params.append('page', page.toString())
-      params.append('page_size', pageSize.toString())
-      if (statusFilter) {
-        params.append('status', statusFilter)
-      }
-      const response = await bffRequest<{
-        items: any[]
-        total: number
-        page: number
-        page_size: number
-      }>(`/api/v1/jobs?${params.toString()}`)
-      return response
-    },
+    queryFn: ({ signal }) => api.listJobs({ page, page_size: pageSize, status: statusFilter, signal }),
     staleTime: 30_000,
     refetchInterval: false,
   })
-
-  useEffect(() => {
-    // Refresh job cache when data changes
-  }, [data])
 
   return {
     jobs: data?.items || [],
@@ -50,16 +31,7 @@ export function useDashboardJobs(
 export function useDashboardSummary() {
   const { data, isLoading, isError, error } = useQuery({
     queryKey: ['dashboard-summary'],
-    queryFn: async () => {
-      const response = await bffRequest<{
-        total: number
-        by_status: Record<string, number>
-        completed: number
-        failed: number
-        cancelled: number
-      }>('/api/v1/jobs/summary')
-      return response
-    },
+    queryFn: ({ signal }) => api.getJobSummary({ signal }),
     staleTime: 30_000,
   })
 

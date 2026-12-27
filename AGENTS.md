@@ -52,7 +52,8 @@ supports cache and coordination, and Upstash QStash delivers background job call
 - Avoid premature abstraction, unnecessary dependencies and duplicated business logic.
 - Fail explicitly instead of silently falling back to insecure defaults.
 - Keep files and functions focused; prefer small cohesive modules.
-- Comments explain intent and invariants, not mechanics.
+- Never add comments to code, including source files, scripts and tests. Use descriptive
+  names and explain intent and invariants in project documentation.
 
 ## Tests
 
@@ -130,10 +131,10 @@ Root commands (all implemented in `package.json`):
 | --- | --- |
 | `bun run setup` | Install dependencies, create local env files, start infra, migrate, checkpoint, seed, generate API contracts |
 | `bun run doctor` | Check tools, lockfiles, env files, ports, PostgreSQL, Redis and QStash configuration |
-| `bun run dev` | Start QStash dev server (if needed), FastAPI and Next.js |
+| `bun run dev` | Start FastAPI and Next.js with the configured job dispatch transport |
 | `bun run dev:web` | Start only Next.js through Turborepo |
 | `bun run dev:api` | Start only FastAPI |
-| `bun run dev:qstash` | Start only the official QStash development server |
+| `bun run dev:qstash` | Check a local QStash endpoint or the configured development fallback |
 | `bun run build` | Build workspace packages and the Next.js production bundle |
 | `bun run lint` | Run ESLint and Ruff across workspaces |
 | `bun run format` | Format workspaces |

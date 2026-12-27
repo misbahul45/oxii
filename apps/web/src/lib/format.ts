@@ -18,6 +18,11 @@ export function formatDateTimeShort(value: string | null | undefined): string {
   return date ? format(date, 'MMM d, HH:mm') : INVALID_DATE
 }
 
+export function formatDate(value: string | null | undefined): string {
+  const date = toDate(value)
+  return date ? format(date, 'MMM d, yyyy') : '—'
+}
+
 export function formatRelativeTime(value: string | null | undefined): string {
   const date = toDate(value)
   return date ? `${formatDistanceToNowStrict(date, { addSuffix: true })}` : INVALID_DATE
@@ -55,5 +60,7 @@ export function shortId(value: string, length = 8): string {
 export function truncateText(value: string, max = 120): string {
   const normalized = value.replace(/\s+/g, ' ').trim()
   if (normalized.length <= max) return normalized
-  return `${normalized.slice(0, Math.max(0, max - 1))}…`
+  const limit = Math.max(0, max - 1)
+  const shortened = normalized.slice(0, limit).replace(/\s+$/, '')
+  return `${shortened}…`
 }

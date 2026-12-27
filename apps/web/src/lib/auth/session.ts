@@ -6,7 +6,6 @@ import { SESSION_COOKIE_NAME } from '@/lib/config/app'
 import { getServerConfig } from '@/lib/env'
 import { resolveSessionSecret } from './session-secret'
 import { verifySessionToken, type SessionPayload } from './session-token'
-import { useSession as tanstackUseSession } from '@tanstack/react-query'
 
 export async function getSession(): Promise<SessionPayload | null> {
   const store = await cookies()
@@ -40,6 +39,3 @@ export async function clearSessionCookie(): Promise<void> {
   })
 }
 
-export function useSession() {
-  return tanstackUseSession()
-}

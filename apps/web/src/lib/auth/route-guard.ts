@@ -1,30 +1,14 @@
-'use server'
+const PROTECTED_PATHS = ['/dashboard', '/copilot', '/orchestrator', '/jobs', '/settings']
 
-import { redirect } from 'next/navigation'
-import { getSession } from './session'
-
-export function safeNextPath(next?: string | undefined): string {
-  const dest = next?.trim() || '/login'
-  if (dest === '/login') return dest
-  if (!dest.startsWith('/')) return '/login'
-  return dest
+export function isProtectedPath(pathname: string): boolean {
+  return PROTECTED_PATHS.some((path) => pathname === path || pathname.startsWith(`${path}/`))
 }
 
-export async function requireAuth(): Promise<{ user: PublicUser; session: Awaited<ReturnType<typeof getSession>> }> {
-  const session = await getSession()
-  if (!session) {
-    redirect('/login')
+export function safeNextPath(next?: string | null): string {
+  const destination = next?.trim()
+  if (!destination || !destination.startsWith('/') || destination.startsWith('//')) {
+    return '/dashboard'
   }
-  const user: PublicUser = session.user
-  if (!user) {
-    redirect('/login')
-  }
-  return { user, session }
+  if (destination.startsWith('/api/')) return '/dashboard'
+  return destination
 }
-
-export async function optionalAuth() {
-  const session = await getSession()
-  return { session, user: session?.user || null }
-}
-
-export type { PublicUser } from '@/lib/types/api'
