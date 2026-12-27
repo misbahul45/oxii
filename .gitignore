@@ -1,0 +1,38 @@
+# dependencies
+node_modules/
+.pnpm-store/
+
+# builds
+.turbo/
+.next/
+out/
+dist/
+*.tsbuildinfo
+
+# python
+__pycache__/
+*.py[cod]
+.venv/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+coverage.xml
+htmlcov/
+
+# env and secrets
+.env
+.env.*
+!.env.example
+!.env.test.example
+apps/web/.env.local
+apps/api/.env.local
+
+# local state
+.DS_Store
+*.log
+playwright-report/
+test-results/
+playwright/.cache/
+qstash-dev/
+.oxii-demo-credentials

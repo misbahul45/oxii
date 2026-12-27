@@ -1,0 +1,86 @@
+"""FastAPI application entry point for the OXII backend."""
+
+from __future__ import annotations
+
+from contextlib import asynccontextmanager
+from typing import Any
+
+from fastapi import FastAPI
+
+from oxii.api.agents_router import router as agents_router
+from oxii.api.auth_router import router as auth_router
+from oxii.api.jobs_router import router as jobs_router
+from oxii.api.middleware import RequestContextMiddleware
+from oxii.api.system_router import router as system_router
+from oxii.core.config import AppEnv, get_settings
+from oxii.core.logging import configure_logging, get_logger
+
+logger = get_logger("oxii.main")
+
+
+@asynccontextmanager
+async def lifespan(app: FastAPI) -> Any:
+    """Application lifespan: initialize resources on startup."""
+    settings = get_settings()
+
+    logger.info(
+        "oxii_startup",
+        app_name=settings.app_name,
+        app_env=settings.app_env.value,
+    )
+
+    # Configure structured logging
+    configure_logging(settings)
+
+    logger.info("oxii_startup_complete")
+    yield
+    logger.info("oxii_shutdown")
+
+
+def create_app() -> FastAPI:
+    """Create and configure the FastAPI application."""
+    settings = get_settings()
+
+    app = FastAPI(
+        title=settings.app_name,
+        version=settings.app_version,
+        description="OXII backend: FastAPI, LangGraph orchestration, PostgreSQL, Redis and QStash",
+        lifespan=lifespan,
+    )
+
+    # Add request middleware
+    app.add_middleware(
+        RequestContextMiddleware,
+        max_body_bytes=settings.max_request_body_bytes,
+    )
+
+    # Register exception handlers
+    from oxii.api.exception_handlers import register_exception_handlers
+
+    register_exception_handlers(app)
+
+    # Include API routers
+    app.include_router(jobs_router, prefix="/api/v1/jobs", tags=["jobs"])
+    app.include_router(agents_router, prefix="/api/v1/agents", tags=["agents"])
+    app.include_router(system_router, prefix="/api/v1/system", tags=["system"])
+    app.include_router(auth_router, prefix="/api/v1/auth", tags=["auth"])
+
+    # Root health checks (no prefix)
+    app.get("/health")(lambda: {"status": "ok"})
+    app.get("/ready")(lambda: {"status": "ready"})
+
+    return app
+
+
+app = create_app()
+
+if __name__ == "__main__":
+    import uvicorn
+
+    settings = get_settings()
+    uvicorn.run(
+        "main:app",
+        host="0.0.0.0",
+        port=8000,
+        reload=settings.app_env is AppEnv.DEVELOPMENT,
+    )

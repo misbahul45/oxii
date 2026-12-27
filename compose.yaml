@@ -1,0 +1,40 @@
+name: oxii
+
+services:
+  postgres:
+    image: pgvector/pgvector:pg16
+    container_name: oxii-postgres
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: oxii
+      POSTGRES_PASSWORD: oxii_local_dev_password
+      POSTGRES_DB: oxii
+    ports:
+      - "127.0.0.1:5432:5432"
+    volumes:
+      - oxii_postgres_data:/var/lib/postgresql/data
+      - ./infrastructure/docker/postgres/init:/docker-entrypoint-initdb.d:ro
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U oxii -d oxii"]
+      interval: 3s
+      timeout: 5s
+      retries: 20
+
+  redis:
+    image: redis:7-alpine
+    container_name: oxii-redis
+    restart: unless-stopped
+    command: ["redis-server", "--appendonly", "yes", "--save", "60", "1"]
+    ports:
+      - "127.0.0.1:6379:6379"
+    volumes:
+      - oxii_redis_data:/data
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 3s
+      timeout: 5s
+      retries: 20
+
+volumes:
+  oxii_postgres_data:
+  oxii_redis_data:

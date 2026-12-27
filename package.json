@@ -1,0 +1,52 @@
+{
+  "name": "oxii",
+  "private": true,
+  "version": "0.1.0",
+  "packageManager": "bun@1.4.0",
+  "workspaces": [
+    "apps/*",
+    "packages/*"
+  ],
+  "scripts": {
+    "setup": "bash scripts/setup.sh",
+    "doctor": "bash scripts/doctor.sh",
+    "dev": "bash scripts/dev.sh",
+    "dev:web": "turbo run dev --filter=@oxii/web",
+    "dev:api": "bun run --cwd apps/api dev",
+    "dev:qstash": "bash scripts/qstash-dev.sh",
+    "build": "turbo run build",
+    "lint": "turbo run lint",
+    "format": "turbo run format",
+    "format:check": "turbo run format:check",
+    "typecheck": "turbo run typecheck",
+    "test": "turbo run test",
+    "test:unit": "turbo run test:unit",
+    "test:integration": "turbo run test:integration",
+    "test:e2e": "turbo run test:e2e",
+    "test:coverage": "turbo run test:coverage",
+    "infra:up": "docker compose up -d --wait",
+    "infra:down": "docker compose down",
+    "infra:logs": "docker compose logs -f",
+    "db:migrate": "turbo run migrate",
+    "db:seed": "bun run --cwd apps/api db:seed",
+    "db:checkpoint": "bun run --cwd apps/api db:checkpoint",
+    "db:reset": "bash scripts/db-reset.sh",
+    "generate:api": "bash scripts/generate-api.sh",
+    "check": "bash scripts/check.sh",
+    "smoke": "bash scripts/smoke-test.sh",
+    "deploy:web": "bash scripts/deploy.sh web",
+    "deploy:api": "bash scripts/deploy.sh api"
+  },
+  "devDependencies": {
+    "turbo": "latest",
+    "@types/bun": "latest"
+  },
+  "module": "index.ts",
+  "type": "module",
+  "peerDependencies": {
+    "typescript": "^7"
+  },
+  "dependencies": {
+    "orval": "8.56.0"
+  }
+}

@@ -1,0 +1,20 @@
+{
+  "name": "@oxii/api-client",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "OXII typed API client for browser and Node.js",
+  "exports": {
+    ".": "./src/index.ts"
+  },
+  "scripts": {
+    "generate": "orval -i '../contracts/openapi.json' -o './src/generated'",
+    "orval": "orval -i '../contracts/openapi.json' -o './src/generated'",
+    "verify": "bun run --cwd packages/contracts verify",
+    "test": "bun test"
+  },
+  "dependencies": {
+    "axios": "^1.8.0",
+    "zod": "^3.24.1"
+  }
+}

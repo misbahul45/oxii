@@ -1,0 +1,59 @@
+# oxii
+
+To install dependencies:
+
+```bash
+bun install
+```
+
+To run:
+
+```bash
+bun run index.ts
+```
+
+This project was created using `bun init` in bun v1.4.0. [Bun](https://bun.com) is a fast all-in-one JavaScript runtime.
+
+## Observed Limitations
+
+### QStash local development (host binary not launched)
+
+`scripts/qstash-dev.sh` (`bun run dev:qstash`) **does not launch the official QStash CLI binary on the host**.
+
+Reason: verified stock `qstash-cli` 2.44.2 binds its HTTP listener to `0.0.0.0` (wildcard). A localhost TCP/HTTP probe can confirm reachability but does **not** prove loopback-only binding, and this repo does not prove host network-namespace containment for a directly launched binary.
+
+Current safe behavior:
+- If a QStash-compatible endpoint is already reachable on `127.0.0.1:${QSTASH_DEV_PORT:-8080}/v2/`, the script reports it and exits (it does not verify bind address ownership).
+- If `JOB_DISPATCH_PROVIDER=local_test` (recommended for host-local dev), the script exits successfully with an explicit fallback message. No QStash server is needed; OXII uses the local_test transport (development/test only, rejected by production/preview settings validation).
+- If `JOB_DISPATCH_PROVIDER=qstash` and no endpoint is reachable, the script fails with explicit fallback instructions. It does not download or start the stock host binary.
+
+If you need a real QStash dev server, run it manually in an isolated container with loopback-only publication (e.g. `127.0.0.1:8080:8080`) and capture live evidence that the published port is loopback-only before using it. Do not launch the stock host binary directly.
+
+### Missing `apps/api/package.json`
+
+Running `bun run check` will fail with an error if `apps/api/package.json` is missing. This often happens during backend repair workflows. Restore the package.json before running quality gates.
+
+### Workflow YAML syntax
+
+The `.github/workflows/` files use plain double-quoted strings for Docker Compose `options` instead of the invalid `>--` folded scalar syntax. This ensures CI pipelines parse correctly.
+
+## Test Commands
+
+| Command | Description |
+|---|---|
+| `bun run check` | Aggregate quality gates: lint, typecheck, unit tests, API contract sync, production build. Fails if required workspaces missing. |
+| `bun run doctor` | Check tools, lockfiles, env files, ports, PostgreSQL, Redis and job-dispatch configuration. |
+| `bun run dev:qstash` | QStash status/fallback check. Does **not** launch stock host binary; reports existing loopback endpoint or explicit `local_test` fallback. |
+| `bun run infra:up` / `infra:down` | Docker Compose PostgreSQL + Redis lifecycle. |
+| `bun run db:migrate` | Apply Alembic migrations. |
+| `bun run smoke` | Intended end-to-end local smoke test (`scripts/smoke-test.sh`). **Currently missing in this repo state**; command fails until restored. |
+
+## CI / GitHub Actions
+
+The repository uses GitHub Actions workflows in `.github/workflows/` for continuous integration:
+
+- `.github/workflows/check.yml` — runs lint, typecheck, unit tests, and API contract sync
+- `.github/workflows/test.yml` — runs unit and integration tests with PostgreSQL/Redis services
+- `.github/workflows/smoke.yml` — runs the local smoke test suite against Docker infrastructure
+
+Each workflow is triggered on push to `main`/`develop` and on pull requests.

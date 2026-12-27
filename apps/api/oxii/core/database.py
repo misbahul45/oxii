@@ -1,0 +1,67 @@
+"""Async SQLAlchemy engine and session management.
+
+Runtime queries use asyncpg through ``DATABASE_URL``. Serverless deployments use
+a NullPool connection per request/statement cycle so pooled Neon endpoints are
+not over-subscribed by idle local pools. Migrations and the LangGraph
+checkpointer use the plain psycopg ``DATABASE_DIRECT_URL`` instead.
+"""
+
+from __future__ import annotations
+
+from collections.abc import AsyncIterator
+
+from sqlalchemy import MetaData
+from sqlalchemy.ext.asyncio import (
+    AsyncEngine,
+    AsyncSession,
+    async_sessionmaker,
+    create_async_engine,
+)
+from sqlalchemy.orm import DeclarativeBase
+from sqlalchemy.pool import NullPool
+
+from oxii.core.config import Settings
+
+NAMING_CONVENTION = {
+    "ix": "ix_%(column_0_label)s",
+    "uq": "uq_%(table_name)s_%(column_0_name)s",
+    "ck": "ck_%(table_name)s_%(constraint_name)s",
+    "fk": "fk_%(table_name)s_%(column_0_name)s_%(referred_table_name)s",
+    "pk": "pk_%(table_name)s",
+}
+
+
+class Base(DeclarativeBase):
+    metadata = MetaData(naming_convention=NAMING_CONVENTION)
+
+
+def create_engine(settings: Settings) -> AsyncEngine:
+    return create_async_engine(
+        settings.database_url,
+        poolclass=NullPool,
+        pool_pre_ping=True,
+        connect_args={"timeout": 10, "server_settings": {"application_name": "oxii-api"}},
+    )
+
+
+def create_session_factory(engine: AsyncEngine) -> async_sessionmaker[AsyncSession]:
+    return async_sessionmaker(engine, class_=AsyncSession, expire_on_commit=False)
+
+
+def sync_sqlalchemy_url(direct_url: str) -> str:
+    """Convert the plain psycopg URL to a SQLAlchemy sync psycopg URL for Alembic."""
+    return direct_url.replace("postgresql://", "postgresql+psycopg://", 1)
+
+
+def import_models() -> None:
+    """Import model modules so SQLAlchemy metadata is complete."""
+    from oxii.modules.accounts import models as _accounts  # noqa: F401
+    from oxii.modules.audit import models as _audit  # noqa: F401
+    from oxii.modules.jobs import models as _jobs  # noqa: F401
+
+
+async def session_scope(
+    session_factory: async_sessionmaker[AsyncSession],
+) -> AsyncIterator[AsyncSession]:
+    async with session_factory() as session, session.begin():
+        yield session

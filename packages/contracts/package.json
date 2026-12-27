@@ -1,0 +1,19 @@
+{
+  "name": "@oxii/contracts",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "exports": {
+    "./openapi.json": "./openapi.json",
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "openapi.json"
+  ],
+  "scripts": {
+    "generate": "node scripts/export-openapi.mjs",
+    "export": "node scripts/export-openapi.mjs",
+    "verify": "node scripts/verify-openapi.mjs",
+    "test": "node --test tests/*.test.mjs"
+  }
+}
