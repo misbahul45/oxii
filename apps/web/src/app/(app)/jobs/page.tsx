@@ -1,3 +1,5 @@
+'use client'
+
 import { requireAuth } from '@/lib/auth/route-guard'
 import { useEffect } from 'react'
 import { useRouter } from 'next/navigation'
@@ -10,5 +12,6 @@ export default function JobsListRoute() {
     requireAuth().catch(() => router.replace('/login'))
   }, [router])
 
-  return <JobList onStatusFilterChange={() => {}} onJobDetail={() => {}} />
+  return <JobList />
 }
+

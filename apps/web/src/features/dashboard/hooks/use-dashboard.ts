@@ -24,7 +24,7 @@ export function useDashboardJobs(
     totalPages: data ? Math.ceil(data.total / data.page_size) : 0,
     isLoading,
     isError,
-    error: error instanceof Error ? error.message : 'Failed to load jobs',
+    error: isError ? (error instanceof Error ? error.message : 'Failed to load jobs') : null,
   }
 }
 
@@ -39,6 +39,6 @@ export function useDashboardSummary() {
     summary: data,
     isLoading,
     isError,
-    error: error instanceof Error ? error.message : 'Failed to load summary',
+    error: isError ? (error instanceof Error ? error.message : 'Failed to load summary') : null,
   }
 }

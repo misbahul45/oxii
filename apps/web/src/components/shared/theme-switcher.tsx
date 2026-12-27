@@ -2,7 +2,7 @@
 
 import { Monitor, Moon, Sun } from 'lucide-react'
 import { useTheme } from 'next-themes'
-import { useEffect, useState } from 'react'
+import { useSyncExternalStore } from 'react'
 
 import { Button } from '@/components/ui/button'
 import {
@@ -16,11 +16,7 @@ import {
 
 export function ThemeSwitcher() {
   const { theme, setTheme } = useTheme()
-  const [mounted, setMounted] = useState(false)
-
-  useEffect(() => {
-    setMounted(true)
-  }, [])
+  const mounted = useSyncExternalStore(() => () => {}, () => true, () => false)
 
   const current = mounted ? (theme ?? 'system') : 'system'
   const Icon = current === 'light' ? Sun : current === 'dark' ? Moon : Monitor

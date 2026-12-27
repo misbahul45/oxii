@@ -15,6 +15,10 @@
         "typescript": "^7",
       },
     },
+    "apps/api": {
+      "name": "@oxii/api",
+      "version": "0.1.0",
+    },
     "apps/web": {
       "name": "@oxii/web",
       "version": "0.1.0",
@@ -457,6 +461,8 @@
     "@oxc-parser/binding-win32-x64-msvc": ["@oxc-parser/binding-win32-x64-msvc@0.159.0", "", { "os": "win32", "cpu": "x64" }, "sha512-cZIw4RN4DvSdFONNCbR3PR7vvfviFnlbU6pflZFXH9ll/fuaPkgcXrQq3DLISmDnZ3E3Vly9zHmIdJgjsD+W0w=="],
 
     "@oxc-project/types": ["@oxc-project/types@0.164.0", "", {}, "sha512-1JjEcP70HexWwqyVcprAljkmeuPuX455ayiUrqnbXEt3NeN/N0+qxCkln3Gywccyd625TfmrqY3nwoLyKO6r6g=="],
+
+    "@oxii/api": ["@oxii/api@workspace:apps/api"],
 
     "@oxii/api-client": ["@oxii/api-client@workspace:packages/api-client"],
 

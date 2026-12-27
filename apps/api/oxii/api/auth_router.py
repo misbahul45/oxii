@@ -6,7 +6,6 @@ Handles authentication and session management endpoints.
 from __future__ import annotations
 
 from fastapi import APIRouter, Depends, Request
-from fastapi.responses import JSONResponse
 
 from oxii.core.config import get_settings
 from oxii.core.dependencies import get_identity, get_session_factory
@@ -54,7 +53,7 @@ async def logout(
     *,
     request: Request,
     identity: Identity = Depends(get_identity),
-) -> JSONResponse:
+) -> dict[str, object]:
     """Logout and invalidate the current session.
 
     In a production system, this would blacklist the token.

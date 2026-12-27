@@ -26,7 +26,10 @@ class BackgroundTaskRunner:
         except RuntimeError:
             self._logger.warning("background_task_no_loop", task_name=name)
             return
-        task = loop.create_task(factory(), name=name)
+        async def run() -> Any:
+            return await factory()
+
+        task = loop.create_task(run(), name=name)
         self._tasks.add(task)
         task.add_done_callback(self._on_done)
 
@@ -42,15 +45,15 @@ class BackgroundTaskRunner:
                 error_type=type(exc).__name__,
             )
 
-    async def wait_all(self, timeout: float = 30.0) -> None:
+    async def wait_all(self, timeout_seconds: float = 30.0) -> None:
         pending = list(self._tasks)
         if pending:
-            await asyncio.wait(pending, timeout=timeout)
+            await asyncio.wait(pending, timeout=timeout_seconds)
 
-    async def shutdown(self, timeout: float = 5.0) -> None:
+    async def shutdown(self, timeout_seconds: float = 5.0) -> None:
         pending = list(self._tasks)
         if not pending:
             return
         for task in pending:
             task.cancel()
-        await asyncio.wait(pending, timeout=timeout)
+        await asyncio.wait(pending, timeout=timeout_seconds)

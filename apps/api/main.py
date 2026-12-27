@@ -9,8 +9,10 @@ from fastapi import FastAPI
 
 from oxii.api.agents_router import router as agents_router
 from oxii.api.auth_router import router as auth_router
+from oxii.api.jobs_router import internal_router as internal_jobs_router
 from oxii.api.jobs_router import router as jobs_router
 from oxii.api.middleware import RequestContextMiddleware
+from oxii.api.system_router import ready_check
 from oxii.api.system_router import router as system_router
 from oxii.core.config import AppEnv, get_settings
 from oxii.core.logging import configure_logging, get_logger
@@ -34,6 +36,12 @@ async def lifespan(app: FastAPI) -> Any:
 
     logger.info("oxii_startup_complete")
     yield
+    runner = getattr(app.state, "job_runner", None)
+    if runner is not None:
+        await runner.shutdown()
+    redis = getattr(app.state, "job_redis", None)
+    if redis is not None:
+        await redis.close()
     logger.info("oxii_shutdown")
 
 
@@ -61,13 +69,14 @@ def create_app() -> FastAPI:
 
     # Include API routers
     app.include_router(jobs_router, prefix="/api/v1/jobs", tags=["jobs"])
+    app.include_router(internal_jobs_router, prefix="/internal/jobs")
     app.include_router(agents_router, prefix="/api/v1/agents", tags=["agents"])
     app.include_router(system_router, prefix="/api/v1/system", tags=["system"])
     app.include_router(auth_router, prefix="/api/v1/auth", tags=["auth"])
 
     # Root health checks (no prefix)
     app.get("/health")(lambda: {"status": "ok"})
-    app.get("/ready")(lambda: {"status": "ready"})
+    app.get("/ready")(ready_check)
 
     return app
 
@@ -80,7 +89,7 @@ if __name__ == "__main__":
     settings = get_settings()
     uvicorn.run(
         "main:app",
-        host="0.0.0.0",
+        host="127.0.0.1",
         port=8000,
         reload=settings.app_env is AppEnv.DEVELOPMENT,
     )

@@ -119,6 +119,7 @@ For changes spanning both apps, verify each unit before the next.
 
 ## Tests
 
+- Run all project tests and quality checks inside the Docker development container. Start it with `docker compose -f compose.yaml -f compose.dev.yaml up -d --build`, then use `docker compose -f compose.yaml -f compose.dev.yaml exec -w /workspace api <command>`. Report any Docker or container blocker; do not silently fall back to host execution.
 - New deterministic behavior requires meaningful automated verification. Prefer test-first.
 - Run affected tests before declaring done. Never weaken or skip a test to pass.
 - Infrastructure tests run through `test:integration` and `test:e2e`. Never skip them silently.

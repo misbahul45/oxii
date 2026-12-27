@@ -4,9 +4,10 @@ import { requireAuth } from '@/lib/auth/route-guard'
 import { useEffect } from 'react'
 import { useRouter } from 'next/navigation'
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card'
-import { useState } from 'react'
-import { bffRequest } from '@/lib/api/bff-client'
-import { Toaster as Sonner } from '@/components/ui/sonner'
+import { api } from '@oxii/api-client'
+import { useQuery } from '@tanstack/react-query'
+import { Loader2 } from 'lucide-react'
+import { Badge } from '@/components/ui/badge'
 
 export default function SettingsPage() {
   const router = useRouter()
@@ -16,40 +17,10 @@ export default function SettingsPage() {
     requireAuth().catch(() => router.replace('/login'))
   }, [router])
 
-  const [config, setConfig] = useState({
-    environment: '—',
-    version: '—',
-    ai_provider: '—',
-    ai_model: '—',
-    redis_status: '—',
-    dispatch_provider: '—',
+  const { data: config, isLoading, error } = useQuery({
+    queryKey: ['system-status'],
+    queryFn: ({ signal }) => api.getSystemStatus({ signal }),
   })
-  const [isLoading, setIsLoading] = useState(true)
-  const [error, setError] = useState<string | null>(null)
-
-  useEffect(() => {
-    fetchConfig()
-  }, [])
-
-  async function fetchConfig() {
-    setIsLoading(true)
-    try {
-      const response = await bffRequest<{
-        environment: string
-        version: string
-        ai_provider: string
-        ai_model: string
-        redis_status: string
-        dispatch_provider: string
-      }>('/api/v1/system/status')
-      setConfig(response)
-      setIsLoading(false)
-    } catch (err: any) {
-      setError(err instanceof Error ? err.message : 'Failed to load settings')
-      setIsLoading(false)
-      Sonner.error(err instanceof Error ? err.message : 'Failed to load settings')
-    }
-  }
 
   if (isLoading) {
     return (
@@ -60,10 +31,10 @@ export default function SettingsPage() {
     )
   }
 
-  if (error) {
+  if (error || !config) {
     return (
       <main className="p-6 bg-red-50 border border-red-200 rounded-md">
-        <p className="text-red-600">{error}</p>
+        <p className="text-red-600">{error instanceof Error ? error.message : 'Failed to load settings'}</p>
       </main>
     )
   }
@@ -86,19 +57,19 @@ export default function SettingsPage() {
               {/* Version */}
               <div>
                 <p className="text-sm text-muted-foreground">Version</p>
-                <p className="font-medium">{config.version}</p>
+                <p className="font-medium">{config.app_version}</p>
               </div>
 
               {/* AI Provider */}
               <div>
                 <p className="text-sm text-muted-foreground">AI Provider</p>
-                <p className="font-medium">{config.ai_provider}</p>
+                <p className="font-medium">{config.ai.provider}</p>
               </div>
 
               {/* AI Model */}
               <div>
                 <p className="text-sm text-muted-foreground">AI Model</p>
-                <p className="font-medium">{config.ai_model}</p>
+                <p className="font-medium">{config.ai.model}</p>
               </div>
 
               {/* Redis Status */}
@@ -106,17 +77,17 @@ export default function SettingsPage() {
                 <p className="text-sm text-muted-foreground">Redis Status</p>
                 <Badge
                   variant={
-                    config.redis_status === 'ok' ? 'default' : 'destructive'
+                    config.checks.redis.status === 'ok' ? 'default' : 'destructive'
                   }
                 >
-                  {config.redis_status}
+                  {config.checks.redis.status}
                 </Badge>
               </div>
 
               {/* Dispatch Provider */}
               <div>
                 <p className="text-sm text-muted-foreground">Dispatch Provider</p>
-                <p className="font-medium">{config.dispatch_provider}</p>
+                <p className="font-medium">{config.dispatch.provider}</p>
               </div>
             </div>
           </CardContent>

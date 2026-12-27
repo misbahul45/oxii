@@ -1,13 +1,12 @@
 'use client'
 
 import { useRouter } from 'next/navigation'
+import { Loader2 } from 'lucide-react'
 import { requireAuth } from '@/lib/auth/route-guard'
 import { useEffect } from 'react'
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card'
 import { useState } from 'react'
 import { bffRequest } from '@/lib/api/bff-client'
-import { JobStatus } from '@/lib/types/api'
-import { Toaster as Sonner } from '@/components/ui/sonner'
 import { ExecutionTimeline } from '@/features/orchestrator/components/execution-timeline'
 
 export default function OrchestratorPage() {
@@ -48,7 +47,7 @@ export default function OrchestratorPage() {
                   ) : (
                     <p className="text-muted-foreground text-sm cursor-pointer hover:underline"
                       onClick={() =>
-                        bffRequest<{ job_id: string }>('/api/v1/jobs', {
+                        bffRequest<{ job_id: string }>('/api/jobs', {
                           method: 'POST',
                           body: { task: 'Orchestrate execution' },
                         }).then((data) => setJobId(data.job_id))
@@ -62,7 +61,7 @@ export default function OrchestratorPage() {
 
               {/* Execution Timeline */}
               <div>
-                <ExecutionTimeline jobId={jobId} />
+                {jobId ? <ExecutionTimeline jobId={jobId} /> : null}
               </div>
             </div>
 
@@ -74,7 +73,7 @@ export default function OrchestratorPage() {
                   className="w-full flex items-center justify-center gap-2"
                 >
                   <Loader2 className="animate-spin size-4" aria-hidden="true" />
-                  Refresh {++refreshCount}
+                  Refresh {refreshCount}
                 </button>
               </div>
             )}

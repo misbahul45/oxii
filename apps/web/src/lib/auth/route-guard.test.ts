@@ -1,8 +1,20 @@
-import { describe, expect, it } from 'vitest'
+import { afterEach, describe, expect, it, vi } from 'vitest'
 
-import { isProtectedPath, safeNextPath } from './route-guard'
+import { isProtectedPath, requireAuth, safeNextPath } from './route-guard'
 
 describe('route guard', () => {
+  afterEach(() => vi.unstubAllGlobals())
+
+  it('rejects a session when the server does not authenticate it', async () => {
+    vi.stubGlobal('fetch', vi.fn().mockResolvedValue(new Response(null, { status: 401 })))
+    await expect(requireAuth()).rejects.toThrow('Authentication required')
+  })
+
+  it('accepts a session authenticated by the server', async () => {
+    vi.stubGlobal('fetch', vi.fn().mockResolvedValue(new Response(null, { status: 200 })))
+    await expect(requireAuth()).resolves.toBeUndefined()
+  })
+
   it('identifies protected routes', () => {
     expect(isProtectedPath('/dashboard')).toBe(true)
     expect(isProtectedPath('/jobs/abc')).toBe(true)

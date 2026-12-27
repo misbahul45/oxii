@@ -1,57 +1,56 @@
 'use client'
 
-import { useQuery, useQueryClient } from '@tanstack/react-query'
-import { useEffect } from 'react'
-import { bffRequest } from '@/lib/api/bff-client'
+import { useQuery } from '@tanstack/react-query'
+import { api } from '@oxii/api-client'
 
 export function useOrchestratorExecution(jobId: string) {
   const { data, isLoading, isError, error } = useQuery({
     queryKey: ['orchestrator-execution', jobId],
-    queryFn: async () => {
-      const response = await bffRequest<{
-        job_id: string
-        status: string
-        current_node: string | null
-        graph_version: string
-        thread_id: string
-        result: any | null
-        errors: any[]
-        checkpoint_id: string | null
-        execution_timeline: Array<{
-          node: string
-          started_at: string
-          completed_at: string | null
-        }>
-      }>(`/api/v1/jobs/${jobId}`)
-      return response
+    queryFn: async ({ signal }) => {
+      const [job, events] = await Promise.all([
+        api.getJob({ id: jobId, signal }),
+        api.getJobEvents({ id: jobId, signal }),
+      ])
+      return {
+        job_id: job.job_id,
+        status: job.status,
+        current_node: events.items.at(-1)?.workflow_node ?? null,
+        graph_version: job.checkpoint?.graph_version ?? '',
+        thread_id: job.checkpoint?.thread_id ?? '',
+        result: job.result,
+        errors: job.error ? [job.error] : [],
+        checkpoint_id: job.checkpoint?.thread_id ?? null,
+        execution_timeline: events.items.filter((event) => event.workflow_node).map((event) => ({
+          node: event.workflow_node ?? event.event_type,
+          started_at: event.created_at,
+          completed_at: null,
+        })),
+      }
     },
+    enabled: Boolean(jobId),
     staleTime: 15_000,
     refetchInterval: 3000,
   })
-
-  useEffect(() => {
-    // Sync with job cache when data changes
-  }, [data])
 
   return {
     execution: data,
     isLoading,
     isError,
-    error: error instanceof Error ? error.message : 'Failed to load execution',
+    error: isError ? (error instanceof Error ? error.message : 'Failed to load execution') : null,
   }
 }
 
 export function useOrchestratorSummary() {
   const { data, isLoading, isError, error } = useQuery({
     queryKey: ['orchestrator-summary'],
-    queryFn: async () => {
-      const response = await bffRequest<{
-        total_running: number
-        total_queued: number
-        total_completed: number
-        total_failed: number
-      }>('/api/v1/system/status')
-      return response
+    queryFn: async ({ signal }) => {
+      const summary = await api.getJobSummary({ signal })
+      return {
+        total_running: summary.by_status.running ?? 0,
+        total_queued: summary.by_status.queued ?? 0,
+        total_completed: summary.completed,
+        total_failed: summary.failed,
+      }
     },
     staleTime: 30_000,
   })
@@ -60,6 +59,6 @@ export function useOrchestratorSummary() {
     summary: data,
     isLoading,
     isError,
-    error: error instanceof Error ? error.message : 'Failed to load orchestrator summary',
+    error: isError ? (error instanceof Error ? error.message : 'Failed to load orchestrator summary') : null,
   }
 }

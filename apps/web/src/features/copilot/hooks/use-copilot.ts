@@ -3,15 +3,13 @@
 import { useMutation, useQueryClient } from '@tanstack/react-query'
 import { useState } from 'react'
 import { toast } from 'sonner'
-import { useRouter } from 'next/navigation'
 import { bffRequest } from '@/lib/api/bff-client'
 import { JobStatus } from '@/lib/types/api'
 
 export function useCopilot() {
-  const router = useRouter()
   const queryClient = useQueryClient()
   const [isRunning, setIsRunning] = useState(false)
-  const [lastResult, setLastResult] = useState<string | null>(null)
+  const [lastResult] = useState<string | null>(null)
   const [lastError, setLastError] = useState<string | null>(null)
 
   const submitTask = useMutation({
@@ -25,7 +23,7 @@ export function useCopilot() {
         job_id: string
         status: JobStatus
         request_id: string
-      }>('/api/v1/jobs', {
+      }>('/api/jobs', {
         method: 'POST',
         body: { task },
       })
@@ -52,7 +50,7 @@ export function useCopilot() {
       max_attempts: number
       result: string | null
       error: string | null
-    }>(`/api/v1/jobs/${jobId}`)
+    }>(`/api/jobs/${jobId}`)
     return response
   }
 

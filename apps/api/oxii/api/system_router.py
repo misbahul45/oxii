@@ -7,6 +7,8 @@ from __future__ import annotations
 
 from fastapi import APIRouter, Depends
 from fastapi.responses import JSONResponse
+from redis import asyncio as redis_asyncio
+from sqlalchemy import text
 
 from oxii.core.config import get_settings
 from oxii.core.database import create_engine, create_session_factory
@@ -55,26 +57,32 @@ async def ready_check() -> JSONResponse:
     ready = True
 
     # Check PostgreSQL connectivity
+    engine = None
     try:
         engine = create_engine(settings)
         async with create_session_factory(engine)() as session:
-            await session.execute("SELECT 1")
+            await session.execute(text("SELECT 1"))
     except Exception as exc:
         ready = False
-        logger.warning("postgres_unready", error=str(exc))
+        logger.warning("postgres_unready", error_type=type(exc).__name__)
+    finally:
+        if engine is not None:
+            await engine.dispose()
 
     # Check Redis connectivity
     try:
-        import redis as redis_lib
-
-        r = redis_lib.Redis.from_url(settings.redis_url)
-        r.ping()
+        redis = redis_asyncio.Redis.from_url(settings.redis_url)
+        try:
+            await redis.ping()
+        finally:
+            await redis.aclose()
     except Exception as exc:
         ready = False
-        logger.warning("redis_unready", error=str(exc))
+        logger.warning("redis_unready", error_type=type(exc).__name__)
 
     status = "ready" if ready else "not_ready"
     return JSONResponse(
+        status_code=200 if ready else 503,
         content={
             "status": status,
             "database": "postgresql",

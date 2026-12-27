@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 from fastapi import Request
+from sqlalchemy.ext.asyncio import AsyncSession, async_sessionmaker
 
 from oxii.core.config import get_settings
 from oxii.core.database import create_engine, create_session_factory
@@ -24,7 +25,7 @@ async def get_identity(request: Request) -> Identity:
     ).resolve_identity(identity)
 
 
-async def get_session_factory():
+async def get_session_factory() -> async_sessionmaker[AsyncSession]:
     settings = get_settings()
     engine = create_engine(settings)
     return create_session_factory(engine)

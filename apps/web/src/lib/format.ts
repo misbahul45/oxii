@@ -60,7 +60,7 @@ export function shortId(value: string, length = 8): string {
 export function truncateText(value: string, max = 120): string {
   const normalized = value.replace(/\s+/g, ' ').trim()
   if (normalized.length <= max) return normalized
-  const limit = Math.max(0, max - 1)
+  const limit = Math.max(0, max)
   const shortened = normalized.slice(0, limit).replace(/\s+$/, '')
   return `${shortened}…`
 }

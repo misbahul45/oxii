@@ -54,6 +54,7 @@ async def create_outbox(
         status=OutboxStatus.PENDING.value,
         attempt_count=0,
     )
+    session.add(outbox)
     await session.flush()
     outbox.payload = {"job_id": str(job_id), "dispatch_id": str(outbox.id)}
     return outbox

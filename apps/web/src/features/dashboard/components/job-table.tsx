@@ -1,11 +1,11 @@
 'use client'
 
-import { JobStatus } from '@/lib/types/api'
+import type { JobDetail, JobStatus } from '@/lib/types/api'
 import { StatusBadge } from '@/components/shared/status-badge'
 import { formatDate } from '@/lib/format'
 
 interface JobTableProps {
-  jobs: any[]
+  jobs: JobDetail[]
   total: number
   page: number
   pageSize: number
@@ -16,8 +16,6 @@ interface JobTableProps {
 export function JobTable({
   jobs,
   total,
-  page,
-  pageSize,
   onJobDetail,
   statusFilter,
 }: JobTableProps) {
@@ -75,19 +73,19 @@ export function JobTable({
         </thead>
         <tbody>
           {jobs.map((job) => (
-            <tr key={job.id} className="border-b hover:bg-card/50">
+            <tr key={job.job_id} className="border-b hover:bg-card/50">
               <td className="p-4 font-medium">
                 {job.task?.substring(0, 50)}{job.task?.length > 50 && '...'}
               </td>
               <td className="p-4">
-                <StatusBadge status={job.status} size="sm" />
+                <StatusBadge>{job.status}</StatusBadge>
               </td>
               <td className="p-4 text-xs text-muted-foreground">
                 {formatDate(job.created_at)}
               </td>
               <td className="p-4">
                 <button
-                  onClick={() => onJobDetail(job.id)}
+                  onClick={() => onJobDetail(job.job_id)}
                   className="underline underline-offset-1 hover:text-primary flex items-center gap-1"
                   aria-label="View job details"
                 >

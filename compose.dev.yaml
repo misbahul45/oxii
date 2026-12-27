@@ -1,0 +1,111 @@
+x-development: &development
+  image: oxii-development:local
+  build:
+    context: .
+    dockerfile: infrastructure/docker/dev/Dockerfile
+    args:
+      OXII_UID: ${OXII_UID:-1000}
+      OXII_GID: ${OXII_GID:-1000}
+  working_dir: /workspace
+  volumes:
+    - .:/workspace
+    - oxii_dev_node_modules:/workspace/node_modules
+    - oxii_dev_web_node_modules:/workspace/apps/web/node_modules
+    - oxii_dev_client_node_modules:/workspace/packages/api-client/node_modules
+    - oxii_dev_contracts_node_modules:/workspace/packages/contracts/node_modules
+    - oxii_dev_venv:/workspace/apps/api/.venv
+    - oxii_dev_next:/workspace/apps/web/.next
+    - oxii_dev_turbo:/workspace/.turbo
+    - oxii_dev_api_turbo:/workspace/apps/api/.turbo
+    - oxii_dev_web_turbo:/workspace/apps/web/.turbo
+    - oxii_dev_api_mypy:/workspace/apps/api/.mypy_cache
+    - oxii_dev_api_pytest:/workspace/apps/api/.pytest_cache
+    - oxii_dev_api_ruff:/workspace/apps/api/.ruff_cache
+    - oxii_dev_e2e_next:/workspace/.e2e-next
+  environment: &development-environment
+    APP_ENV: development
+    DATABASE_URL: postgresql+asyncpg://oxii:oxii_local_dev_password@postgres:5432/oxii
+    DATABASE_DIRECT_URL: postgresql://oxii:oxii_local_dev_password@postgres:5432/oxii
+    REDIS_PROVIDER: local
+    REDIS_URL: redis://redis:6379/0
+    JOB_DISPATCH_PROVIDER: local_test
+    LLM_PROVIDER: mock
+    LLM_MODEL: mock-oxii-reasoner-v1
+    OPENAI_API_KEY: ""
+    LANGFUSE_PUBLIC_KEY: ""
+    LANGFUSE_SECRET_KEY: ""
+    API_BASE_URL: http://api:8000
+    API_URL: http://api:8000
+    WEB_BASE_URL: http://127.0.0.1:3000
+
+services:
+  setup:
+    <<: *development
+    command: bash scripts/docker-dev-init.sh
+    depends_on:
+      postgres:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+
+  api:
+    <<: *development
+    user: vscode
+    command: uv run --locked uvicorn main:app --host 0.0.0.0 --port 8000 --reload
+    working_dir: /workspace/apps/api
+    ports:
+      - "127.0.0.1:8000:8000"
+    depends_on:
+      setup:
+        condition: service_completed_successfully
+
+  web:
+    <<: *development
+    user: vscode
+    command: bun run --cwd apps/web next dev --hostname 0.0.0.0 --port 3000
+    ports:
+      - "127.0.0.1:3000:3000"
+    depends_on:
+      setup:
+        condition: service_completed_successfully
+
+  e2e:
+    image: oxii-e2e:local
+    build:
+      context: .
+      dockerfile: infrastructure/docker/dev/Dockerfile.e2e
+    profiles: [testing]
+    network_mode: service:web
+    working_dir: /workspace
+    user: "${OXII_UID:-1000}:${OXII_GID:-1000}"
+    environment:
+      PLAYWRIGHT_BROWSERS_PATH: /ms-playwright
+      E2E_BASE_URL: http://127.0.0.1:3000
+    volumes:
+      - .:/workspace
+      - oxii_dev_node_modules:/workspace/node_modules
+      - oxii_dev_web_node_modules:/workspace/apps/web/node_modules
+      - oxii_dev_client_node_modules:/workspace/packages/api-client/node_modules
+      - oxii_dev_contracts_node_modules:/workspace/packages/contracts/node_modules
+      - oxii_dev_e2e_next:/workspace/apps/web/.next
+      - oxii_dev_turbo:/workspace/.turbo
+      - oxii_dev_web_turbo:/workspace/apps/web/.turbo
+    command: bun run test:e2e
+    depends_on:
+      web:
+        condition: service_started
+
+volumes:
+  oxii_dev_node_modules:
+  oxii_dev_web_node_modules:
+  oxii_dev_client_node_modules:
+  oxii_dev_contracts_node_modules:
+  oxii_dev_venv:
+  oxii_dev_next:
+  oxii_dev_turbo:
+  oxii_dev_api_turbo:
+  oxii_dev_web_turbo:
+  oxii_dev_api_mypy:
+  oxii_dev_api_pytest:
+  oxii_dev_api_ruff:
+  oxii_dev_e2e_next:

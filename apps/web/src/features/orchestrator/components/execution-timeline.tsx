@@ -1,7 +1,6 @@
 'use client'
 
 import { useOrchestratorExecution } from '@/features/orchestrator/hooks/use-orchestrator'
-import { useRouter } from 'next/navigation'
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card'
 import { Loader2 } from 'lucide-react'
 import { Badge } from '@/components/ui/badge'

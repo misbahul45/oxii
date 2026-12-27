@@ -1,9 +1,9 @@
 from logging.config import fileConfig
 
-from sqlalchemy import engine_from_config
-from sqlalchemy import pool
-
 from alembic import context
+from sqlalchemy import engine_from_config, pool
+
+from oxii.core.database import Base, import_models
 
 # this is the Alembic Config object, which provides
 # access to the values within the .ini file in use.
@@ -16,10 +16,7 @@ if config.config_file_name is not None:
 
 # add your model's MetaData object here
 # for 'autogenerate' support
-from oxii.core.database import Base
-from oxii.modules.accounts import models as accounts_models
-from oxii.modules.audit import models as audit_models
-from oxii.modules.jobs import models as jobs_models
+import_models()
 target_metadata = Base.metadata
 
 # other values from the config, defined by the needs of env.py,

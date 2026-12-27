@@ -24,7 +24,7 @@ export default function CopilotPage() {
       job_id: string
       status: JobStatus
       request_id: string
-    }>('/api/v1/jobs', {
+    }>('/api/jobs', {
       method: 'POST',
       body: { task: values.task },
     })
@@ -44,7 +44,6 @@ export default function CopilotPage() {
               <div>
                 <TaskInput
                   onSubmit={handleSubmit}
-                  error={null}
                 />
               </div>
 

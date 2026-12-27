@@ -1,0 +1,9 @@
+.git
+**/node_modules
+**/.venv
+**/.next
+**/.turbo
+**/__pycache__
+**/.env
+**/.env.*
+.oxii-demo-credentials

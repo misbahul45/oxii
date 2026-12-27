@@ -5,8 +5,6 @@ import { requireAuth } from '@/lib/auth/route-guard'
 import { useEffect } from 'react'
 import { useRouter } from 'next/navigation'
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card'
-import { Button } from '@/components/ui/button'
-import Link from 'next/link'
 
 export default function DashboardPage() {
   const router = useRouter()
@@ -16,12 +14,11 @@ export default function DashboardPage() {
     requireAuth().catch(() => router.replace('/login'))
   }, [router])
 
-  const { jobs, total, page, pageSize, isLoading, error } = useDashboardJobs(1, 10)
+  const { jobs, total, isLoading, error } = useDashboardJobs(1, 10)
   const { summary, isLoading: summaryLoading, error: summaryError } =
     useDashboardSummary()
 
-  const activeCount =
-    (summary?.total ?? 0) - ((summary?.completed ?? 0) + (summary?.failed ?? 0) + (summary?.cancelled ?? 0))
+  const activeCount = summary?.active ?? 0
 
   if (isLoading || summaryLoading) {
     return (
@@ -135,7 +132,7 @@ export default function DashboardPage() {
                 </thead>
                 <tbody>
                   {jobs.map((job) => (
-                    <tr key={job.id} className="border-b">
+                    <tr key={job.job_id} className="border-b">
                       <td className="font-medium">
                         {job.task?.substring(0, 40)}{job.task?.length > 40 && '...'}
                       </td>
@@ -157,7 +154,7 @@ export default function DashboardPage() {
                       <td>{formatDate(job.created_at)}</td>
                       <td>
                         <button
-                          onClick={() => window.location.href = `/jobs/${job.id}`}
+                          onClick={() => window.location.href = `/jobs/${job.job_id}`}
                           className="underline underline-offset-1 hover:text-primary text-sm flex items-center gap-1"
                           aria-label="View job details"
                         >

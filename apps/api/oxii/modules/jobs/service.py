@@ -6,7 +6,7 @@ import asyncio
 import uuid
 from dataclasses import dataclass
 from datetime import UTC, datetime
-from typing import Any
+from typing import Any, cast
 
 from sqlalchemy.exc import IntegrityError
 from sqlalchemy.ext.asyncio import AsyncSession, async_sessionmaker
@@ -212,7 +212,7 @@ class JobService:
 
         existing = await self._find_by_idempotency_key(identity.tenant_id, key)
         if existing is not None:
-            return self._resolve_existing(existing, normalized_task)
+            return self._resolve_existing(existing, normalized_task, identity)
 
         outbox_id: uuid.UUID | None = None
         job_id: uuid.UUID | None = None
@@ -253,7 +253,7 @@ class JobService:
             raced = await self._find_by_idempotency_key(identity.tenant_id, key)
             if raced is None:
                 raise
-            return self._resolve_existing(raced, normalized_task)
+            return self._resolve_existing(raced, normalized_task, identity)
 
         if job_id is None or outbox_id is None:
             raise AppError(
@@ -272,7 +272,13 @@ class JobService:
             )
         return JobSubmission(job_id=job_id, status=created_status, duplicate=False)
 
-    def _resolve_existing(self, job: Job, normalized_task: str) -> JobSubmission:
+    def _resolve_existing(
+        self, job: Job, normalized_task: str, identity: Identity
+    ) -> JobSubmission:
+        if not can_access_job(
+            role=identity.role, user_id=identity.user_id, job_user_id=job.user_id
+        ):
+            raise AppError(ErrorCode.IDEMPOTENCY_CONFLICT, "Idempotency-Key is unavailable", 409)
         if job.task != normalized_task:
             raise AppError(
                 ErrorCode.IDEMPOTENCY_CONFLICT,
@@ -603,7 +609,7 @@ class JobService:
                 )
                 async with asyncio.timeout(self._settings.job_timeout_seconds):
                     raw_final = await graph.ainvoke(state, graph_config(thread_id))
-                    final_state = dict(raw_final)
+                    final_state = cast(AgentState, raw_final)
         except TimeoutError:
             await recorder.record(
                 event_type="job_timeout",

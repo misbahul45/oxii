@@ -11,7 +11,7 @@ export function useJobsList(
 ) {
   const { data, isLoading, isError, error } = useQuery({
     queryKey: ['jobs-list', page, pageSize, statusFilter],
-    queryFn: ({ signal }) => api.listJobs({ page, page_size: pageSize, status: statusFilter, signal }),
+    queryFn: ({ signal }) => api.listJobs({ page, page_size: pageSize, status: statusFilter ?? undefined, signal }),
     staleTime: 30_000,
     refetchInterval: false,
   })
@@ -24,7 +24,7 @@ export function useJobsList(
     totalPages: data ? Math.ceil(data.total / data.page_size) : 0,
     isLoading,
     isError,
-    error: error instanceof Error ? error.message : 'Failed to load jobs',
+    error: isError ? (error instanceof Error ? error.message : 'Failed to load jobs') : null,
   }
 }
 
@@ -40,7 +40,7 @@ export function useJobDetail(jobId: string) {
     job: data,
     isLoading,
     isError,
-    error: error instanceof Error ? error.message : 'Failed to load job detail',
+    error: isError ? (error instanceof Error ? error.message : 'Failed to load job detail') : null,
   }
 }
 
@@ -56,7 +56,7 @@ export function useJobEvents(jobId: string) {
     events: data?.items || [],
     isLoading,
     isError,
-    error: error instanceof Error ? error.message : 'Failed to load job events',
+    error: isError ? (error instanceof Error ? error.message : 'Failed to load job events') : null,
   }
 }
 
@@ -71,6 +71,6 @@ export function useJobSummary() {
     summary: data,
     isLoading,
     isError,
-    error: error instanceof Error ? error.message : 'Failed to load job summary',
+    error: isError ? (error instanceof Error ? error.message : 'Failed to load job summary') : null,
   }
 }

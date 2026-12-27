@@ -1,97 +1,60 @@
-import { describe, it, expect, beforeEach, vi } from 'vitest'
+import { QueryClient, QueryClientProvider } from '@tanstack/react-query'
+import { renderHook, waitFor } from '@testing-library/react'
+import { api } from '@oxii/api-client'
+import { createElement, type ReactNode } from 'react'
+import { beforeEach, describe, expect, it, vi } from 'vitest'
+
 import { useDashboardJobs, useDashboardSummary } from './use-dashboard'
 
+vi.mock('@oxii/api-client', () => ({ api: { listJobs: vi.fn(), getJobSummary: vi.fn() } }))
+
+function wrapper({ children }: { children: ReactNode }) {
+  const client = new QueryClient({ defaultOptions: { queries: { retry: false } } })
+  return createElement(QueryClientProvider, { client }, children)
+}
+
 describe('useDashboardJobs', () => {
-  beforeEach(() => {
-    // Mock fetch
-    global.fetch = vi.fn()
+  beforeEach(() => vi.resetAllMocks())
+
+  it('returns the jobs and pagination from the API', async () => {
+    vi.mocked(api.listJobs).mockResolvedValue({ items: [], total: 2, page: 1, page_size: 10 })
+    const { result } = renderHook(() => useDashboardJobs(1, 10), { wrapper })
+    await waitFor(() => expect(result.current.isLoading).toBe(false))
+    expect(result.current.total).toBe(2)
+    expect(result.current.error).toBeNull()
   })
 
-  it('should fetch jobs successfully', async () => {
-    ;(global.fetch as jest.Mock).mockResolvedValue({
-      ok: true,
-      json: async () => ({
-        items: [
-          { id: '1', task: 'Test task 1', status: 'queued' as const, created_at: new Date().toISOString() },
-          { id: '2', task: 'Test task 2', status: 'completed' as const, created_at: new Date().toISOString() },
-        ],
-        total: 2,
-        page: 1,
-        page_size: 10,
-      }),
-    })
-
-    const { jobs, total, page, isLoading } = useDashboardJobs(1, 10)
-
-    expect(jobs.length).toBe(2)
-    expect(total).toBe(2)
-    expect(page).toBe(1)
-    expect(isLoading).toBe(false)
+  it('reports a request failure', async () => {
+    vi.mocked(api.listJobs).mockRejectedValue(new Error('Request failed'))
+    const { result } = renderHook(() => useDashboardJobs(), { wrapper })
+    await waitFor(() => expect(result.current.isError).toBe(true))
+    expect(result.current.error).toBe('Request failed')
   })
 
-  it('should handle error when fetch fails', async () => {
-    ;(global.fetch as jest.Mock).mockResolvedValue({
-      ok: false,
-      statusText: 'Not Found',
-    })
-
-    const { error, isLoading } = useDashboardJobs(1, 10)
-
-    expect(isLoading).toBe(false)
-    expect(error).toBe('Failed to load jobs')
-  })
-
-  it('should filter by status', async () => {
-    ;(global.fetch as jest.Mock).mockResolvedValue({
-      ok: true,
-      json: async () => ({
-        items: [],
-        total: 0,
-        page: 1,
-        page_size: 10,
-      }),
-    })
-
-    const { jobs, isError } = useDashboardJobs(1, 10, 'completed')
-
-    expect(isError).toBe(false)
-    // Status filter is passed but we test the hook doesn't crash
+  it('passes the selected status to the API', async () => {
+    vi.mocked(api.listJobs).mockResolvedValue({ items: [], total: 0, page: 1, page_size: 10 })
+    const { result } = renderHook(() => useDashboardJobs(1, 10, 'completed'), { wrapper })
+    await waitFor(() => expect(result.current.isLoading).toBe(false))
+    expect(api.listJobs).toHaveBeenCalledWith(expect.objectContaining({ status: 'completed' }))
   })
 })
 
 describe('useDashboardSummary', () => {
-  beforeEach(() => {
-    global.fetch = vi.fn()
+  beforeEach(() => vi.resetAllMocks())
+
+  it('returns summary counts', async () => {
+    vi.mocked(api.getJobSummary).mockResolvedValue({ total: 10, by_status: {}, completed: 4, failed: 1, active: 5 })
+    const { result } = renderHook(() => useDashboardSummary(), { wrapper })
+    await waitFor(() => expect(result.current.isLoading).toBe(false))
+    expect(result.current.summary?.total).toBe(10)
+    expect(result.current.summary?.completed).toBe(4)
+    expect(result.current.error).toBeNull()
   })
 
-  it('should fetch summary successfully', async () => {
-    ;(global.fetch as jest.Mock).mockResolvedValue({
-      ok: true,
-      json: async () => ({
-        total: 10,
-        by_status: { queued: 3, running: 2, completed: 4, failed: 1 },
-        completed: 4,
-        failed: 1,
-        cancelled: 0,
-        active: 5,
-      }),
-    })
-
-    const { summary, isLoading } = useDashboardSummary()
-
-    expect(summary?.total).toBe(10)
-    expect(summary?.completed).toBe(4)
-    expect(isLoading).toBe(false)
-  })
-
-  it('should handle error when fetch fails', async () => {
-    ;(global.fetch as jest.Mock).mockResolvedValue({
-      ok: false,
-    })
-
-    const { error, isLoading } = useDashboardSummary()
-
-    expect(isLoading).toBe(false)
-    expect(error).toBe('Failed to load summary')
+  it('reports a request failure', async () => {
+    vi.mocked(api.getJobSummary).mockRejectedValue(new Error('Request failed'))
+    const { result } = renderHook(() => useDashboardSummary(), { wrapper })
+    await waitFor(() => expect(result.current.isError).toBe(true))
+    expect(result.current.error).toBe('Request failed')
   })
 })

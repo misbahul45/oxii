@@ -1,595 +1,193 @@
-"""Jobs API router for the OXII backend.
-
-Handles job submission, status, details, events, and summary endpoints.
-"""
-
 from __future__ import annotations
 
-import asyncio
-import uuid
-from typing import TYPE_CHECKING
-from uuid import UUID, uuid4
+from uuid import UUID
 
-from fastapi import APIRouter, Depends, Request
+from fastapi import APIRouter, Depends, Header, Query, Request
+from pydantic import ValidationError
 
-from oxii.core.config import get_settings
-from oxii.core.dependencies import get_identity, get_session_factory
-from oxii.core.errors import AppError, ErrorCode, JobNotFoundError, RateLimitedError
-from oxii.core.logging import get_logger
+from oxii.api.middleware import get_request_id
+from oxii.core.background import BackgroundTaskRunner
+from oxii.core.config import JobDispatchProvider, get_settings
+from oxii.core.database import create_engine, create_session_factory
+from oxii.core.dependencies import get_identity
+from oxii.core.errors import AppError, ErrorCode
 from oxii.core.security import Identity
 from oxii.infrastructure.llm.factory import create_reasoning_provider
+from oxii.infrastructure.qstash.base import JobDispatcher
 from oxii.infrastructure.qstash.dispatcher import QStashDispatcher
+from oxii.infrastructure.qstash.receiver import verify_qstash_signature
+from oxii.infrastructure.qstash.test_transport import TestDispatcher
 from oxii.infrastructure.redis.service import create_redis_service
-from oxii.modules.audit.repository import create_audit_log
-from oxii.modules.jobs.repository import (
-    create_event,
-    create_job,
-    get_agent_runs_by_job_ids,
-    get_job_by_idempotency_key,
-    get_job_for_tenant,
-    list_job_events,
-    list_jobs,
-    summary_jobs,
-)
 from oxii.modules.jobs.schemas import (
     InternalExecuteData,
+    InternalExecuteRequest,
     InternalExecuteResponse,
     JobAcceptedData,
     JobAcceptedResponse,
     JobCreateRequest,
     JobDetailResponse,
-    JobEventItem,
-    JobEventsData,
     JobEventsResponse,
     JobListResponse,
-    JobStatus,
-    JobSummaryData,
     JobSummaryResponse,
     RecoverDispatchData,
+    RecoverDispatchRequest,
     RecoverDispatchResponse,
 )
+from oxii.modules.jobs.service import JobService
+from oxii.modules.jobs.types import JobStatus
 from oxii.modules.orchestration.checkpoint import PostgresCheckpointerFactory
 
-if TYPE_CHECKING:
-    from oxii.modules.jobs.service import JobService
-
 router = APIRouter(tags=["jobs"])
-logger = get_logger("oxii.jobs_api")
-
-# Singleton services - initialized on first request
-_job_service: ... = None  # type: ignore
+internal_router = APIRouter(tags=["internal"], include_in_schema=False)
 
 
-def dispatch_outbox(outbox_id: uuid.UUID, job_id: uuid.UUID) -> None:
-    """Dispatch an outbox record via QStash.
-
-    This is a standalone helper used by the router when a full JobService
-    instance is not available inline. It creates a minimal dispatcher
-    and publishes the job dispatch callback.
-    """
-    from oxii.core.config import get_settings
-    from oxii.infrastructure.qstash.dispatcher import QStashDispatcher
+async def get_job_service(request: Request) -> JobService:
+    existing = getattr(request.app.state, "job_service", None)
+    if isinstance(existing, JobService):
+        return existing
 
     settings = get_settings()
-    if settings.job_dispatch_provider != "qstash":
-        return
-    dispatcher = QStashDispatcher(settings=settings)
-    asyncio.run(
-        dispatcher.publish(job_id=str(job_id), dispatch_id=str(outbox_id))
-    )
-
-
-from typing import TYPE_CHECKING
-
-if TYPE_CHECKING:
-    from oxii.modules.jobs.service import JobService
-
-
-def _get_job_service(
-    session_factory,
-    redis,
-    dispatcher,
-    provider,
-    checkpointer_factory,
-) -> JobService:
-    from oxii.modules.jobs.service import JobService
-
-    return JobService(
-        settings=get_settings(),
-        session_factory=session_factory,
-        redis=redis,
-        dispatcher=dispatcher,
-        provider=provider,
-        checkpointer_factory=checkpointer_factory,
-    )
-
-
-@router.post(
-    "/",
-    response_model=JobAcceptedResponse,
-    status_code=202,
-    summary="Submit a new job for execution",
-)
-async def submit_job(
-    *,
-    request: Request,
-    identity: Identity = Depends(get_identity),
-    task: str,
-    idempotency_key: str,
-    job_type: str = "agent_run",
-) -> JobAcceptedResponse:
-    """Submit a new job for execution.
-
-    - **task**: The job task description
-    - **idempotency-key**: Key to prevent duplicate submissions
-    - **job-type**: Type of job (defaults to "agent_run")
-    """
-    settings = get_settings()
-
-    # Get session factory and initialize dependencies
-    session_factory = await get_session_factory()
-
-    redis_service = create_redis_service(settings)
-
-    if settings.job_dispatch_provider == "qstash":
+    runner = BackgroundTaskRunner()
+    redis = create_redis_service(settings)
+    test_dispatcher: TestDispatcher | None = None
+    dispatcher: JobDispatcher
+    if settings.job_dispatch_provider is JobDispatchProvider.QSTASH:
         dispatcher = QStashDispatcher(settings=settings)
     else:
-        dispatcher = None
+        test_dispatcher = TestDispatcher(settings=settings, runner=runner)
+        dispatcher = test_dispatcher
 
-    provider = create_reasoning_provider(settings)
-
-    if settings.app_env != "production":
-        checkpointer_factory = PostgresCheckpointerFactory(
+    service = JobService(
+        settings=settings,
+        session_factory=create_session_factory(create_engine(settings)),
+        redis=redis,
+        dispatcher=dispatcher,
+        provider=create_reasoning_provider(settings),
+        checkpointer_factory=PostgresCheckpointerFactory(
             direct_database_url=settings.database_direct_url
-        )
-    else:
-        checkpointer_factory = None
-
-    session = await session_factory()
-    job_service = _get_job_service(
-        session_factory, redis_service, dispatcher, provider, checkpointer_factory
+        ),
     )
+    if test_dispatcher is not None:
+        async def execute_local(job_id: str, dispatch_id: str) -> None:
+            await service.execute_delivery(UUID(job_id), UUID(dispatch_id))
 
-    # Submit the job
+        test_dispatcher.set_executor(execute_local)
+    request.app.state.job_service = service
+    request.app.state.job_runner = runner
+    request.app.state.job_redis = redis
+    return service
 
-    create_req = JobCreateRequest(task=task)
-    normalized_task = create_req.task.strip()
-    if not normalized_task:
-        raise AppError(ErrorCode.VALIDATION_ERROR, "Task must not be empty", 422)
-    if len(normalized_task) > settings.job_max_task_chars:
-        raise AppError(
-            ErrorCode.VALIDATION_ERROR,
-            f"Task exceeds maximum length of {settings.job_max_task_chars} characters",
-            422,
-        )
 
-    key = idempotency_key.strip() if idempotency_key else str(uuid4())
-    if not key or len(key) > 200:
-        raise AppError(
-            ErrorCode.VALIDATION_ERROR,
-            "Idempotency-Key must be a non-empty value of at most 200 characters",
-            422,
-        )
-
-    # Rate limiting
-    rate_key = redis_service.keys.rate(identity.tenant_id, identity.user_id)
-    count = await redis_service.increment(rate_key, ttl_seconds=60)
-    if count is not None and count > settings.job_rate_limit_per_minute:
-        raise RateLimitedError()
-
-    # Check idempotency key
-    existing = await get_job_by_idempotency_key(
-        session, tenant_id=identity.tenant_id, idempotency_key=key
+@router.post("", response_model=JobAcceptedResponse, status_code=202)
+async def submit_job(
+    body: JobCreateRequest,
+    request: Request,
+    idempotency_key: str = Header(alias="Idempotency-Key"),
+    identity: Identity = Depends(get_identity),
+    service: JobService = Depends(get_job_service),
+) -> JobAcceptedResponse:
+    submission = await service.submit_job(
+        identity=identity, task=body.task, idempotency_key=idempotency_key
     )
-    if existing is not None:
-        if existing.task != normalized_task:
-            raise AppError(
-                ErrorCode.IDEMPOTENCY_CONFLICT,
-                "Idempotency-Key was already used with a different task",
-                409,
-            )
-        # Return existing job
-        return JobAcceptedResponse(
-            data=JobAcceptedData(
-                job_id=existing.id,
-                status=JobStatus(existing.status),
-            ),
-            request_id=request.headers.get("x-request-id", ""),
-        )
-
-    # Create job in transaction
-    try:
-        async with session.begin():
-            job = await create_job(
-                session,
-                tenant_id=identity.tenant_id,
-                user_id=identity.user_id,
-                task=normalized_task,
-                job_type=job_type,
-                idempotency_key=key,
-                max_attempts=settings.job_max_attempts,
-            )
-
-            # Create outbox record
-            from oxii.modules.jobs.repository import create_outbox
-
-            outbox = await create_outbox(session, job_id=job.id)
-
-            # Create event
-            await create_event(
-                session,
-                job_id=job.id,
-                tenant_id=identity.tenant_id,
-                event_type="job_created",
-                message="Job accepted and queued",
-                payload={"job_type": job_type, "status": JobStatus.QUEUED.value},
-            )
-
-            # Audit log
-            await create_audit_log(
-                session,
-                tenant_id=identity.tenant_id,
-                user_id=identity.user_id,
-                action="job.created",
-                resource_type="job",
-                resource_id=str(job.id),
-                details={"job_type": job_type},
-            )
-
-            # Refresh Redis cache
-            await redis_service._refresh_job_cache(
-                tenant_id=identity.tenant_id, job_id=job.id
-            )
-
-    except Exception:
-        await session.rollback()
-        raise
-
-    # Dispatch via QStash
-    try:
-        await dispatch_outbox(outbox.id, job.id)
-    except Exception as exc:
-        logger.warning(
-            "job_dispatch_unexpected_error",
-            job_id=str(job.id),
-            error_type=type(exc).__name__,
-        )
-
     return JobAcceptedResponse(
-        data=JobAcceptedData(job_id=job.id, status=JobStatus(job.status)),
-        request_id=request.headers.get("x-request-id", ""),
+        data=JobAcceptedData(job_id=submission.job_id, status=submission.status),
+        request_id=get_request_id(request.scope),
     )
 
 
-@router.get(
-    "/",
-    response_model=JobListResponse,
-    summary="List jobs with pagination and optional status filter",
-)
-async def list_jobs_endpoint(
-    *,
-    identity: Identity = Depends(get_identity),
-    page: int = 1,
-    page_size: int = 50,
+@router.get("", response_model=JobListResponse)
+async def list_jobs(
+    request: Request,
+    page: int = Query(default=1, ge=1),
+    page_size: int = Query(default=10, ge=1, le=50),
     status: JobStatus | None = None,
-    request: Request,
+    identity: Identity = Depends(get_identity),
+    service: JobService = Depends(get_job_service),
 ) -> JobListResponse:
-    """List jobs for the authenticated user/tenant.
-
-    - **page**: Page number (1-indexed)
-    - **page_size**: Items per page
-    - **status**: Filter by job status
-    """
-    session_factory = await get_session_factory()
-    session = await session_factory()
-
-    user_filter = None if identity.role == "admin" else identity.user_id
-
-    jobs, total = await list_jobs(
-        session,
-        tenant_id=identity.tenant_id,
-        user_id=user_filter,
-        status=status,
-        page=page,
-        page_size=page_size,
-    )
-
-    # Build job detail objects
-
-    runs = await get_agent_runs_by_job_ids(session, [job.id for job in jobs])
-
-    items = []
-    for job in jobs:
-        run = runs.get(job.id)
-        from oxii.modules.jobs.service import build_job_detail
-
-        items.append(build_job_detail(job, run))
-
-    return JobListResponse(
-        data=items,
-        request_id=request.headers.get("x-request-id", ""),
-        page=page,
-        page_size=page_size,
-        total=total,
-    )
+    data = await service.list_jobs(identity=identity, page=page, page_size=page_size, status=status)
+    return JobListResponse(data=data, request_id=get_request_id(request.scope))
 
 
-@router.get(
-    "/{job_id}",
-    response_model=JobDetailResponse,
-    summary="Get job details by ID",
-)
-async def get_job_detail(
-    *,
-    identity: Identity = Depends(get_identity),
-    job_id: UUID,
+@router.get("/summary", response_model=JobSummaryResponse)
+async def get_summary(
     request: Request,
-) -> JobDetailResponse:
-    """Get job details by ID.
-
-    - **job_id**: The job UUID
-    """
-    session_factory = await get_session_factory()
-    session = await session_factory()
-
-    job = await get_job_for_tenant(session, tenant_id=identity.tenant_id, job_id=job_id)
-    if job is None:
-        raise JobNotFoundError()
-
-    # Check access
-    from oxii.modules.jobs.policies import can_access_job
-
-    if not can_access_job(
-        role=identity.role, user_id=identity.user_id, job_user_id=job.user_id
-    ):
-        raise JobNotFoundError()
-
-    from oxii.modules.orchestration.repository import get_agent_run_by_job
-
-    run = await get_agent_run_by_job(session, job.id)
-
-    from oxii.modules.jobs.service import build_job_detail
-
-    detail = build_job_detail(job, run)
-
-    return JobDetailResponse(
-        data=detail,
-        request_id=request.headers.get("x-request-id", ""),
-    )
-
-
-@router.get(
-    "/{job_id}/events",
-    response_model=JobEventsResponse,
-    summary="Get job execution events",
-)
-async def get_job_events(
-    *,
     identity: Identity = Depends(get_identity),
-    job_id: UUID,
-    request: Request,
-) -> JobEventsResponse:
-    """Get job execution events.
-
-    - **job_id**: The job UUID
-    """
-    session_factory = await get_session_factory()
-    session = await session_factory()
-
-    job = await get_job_for_tenant(session, tenant_id=identity.tenant_id, job_id=job_id)
-    if job is None:
-        raise JobNotFoundError()
-
-    from oxii.modules.jobs.policies import can_access_job
-
-    if not can_access_job(
-        role=identity.role, user_id=identity.user_id, job_user_id=job.user_id
-    ):
-        raise JobNotFoundError()
-
-    events = await list_job_events(
-        session, tenant_id=identity.tenant_id, job_id=job.id
-    )
-
-    items = [
-        JobEventsData(
-            items=[
-                JobEventItem(
-                    event_id=event.id,
-                    job_id=event.job_id,
-                    event_type=event.event_type,
-                    workflow_node=event.workflow_node,
-                    message=event.message,
-                    payload=event.payload,
-                    created_at=event.created_at,
-                )
-                for event in events
-            ]
-        )
-    ]
-
-    return JobEventsResponse(
-        data=items[0] if items else JobEventsData(items=[]),
-        request_id=request.headers.get("x-request-id", ""),
-    )
-
-
-@router.get(
-    "/summary",
-    response_model=JobSummaryResponse,
-    summary="Get job summary counts",
-)
-async def get_job_summary(
-    *,
-    identity: Identity = Depends(get_identity),
-    request: Request,
+    service: JobService = Depends(get_job_service),
 ) -> JobSummaryResponse:
-    """Get job summary counts for the authenticated user/tenant.
-
-    Returns counts by status including total, active, completed, and failed.
-    """
-    session_factory = await get_session_factory()
-    session = await session_factory()
-
-    counts = await summary_jobs(session, tenant_id=identity.tenant_id, user_id=None)
-
-    from oxii.modules.jobs.types import JobStatus
-
-    by_status = {status.value: 0 for status in JobStatus}
-    for key, value in counts.items():
-        by_status[key] = value
-
-    total = sum(by_status.values())
-    completed = by_status.get(JobStatus.COMPLETED.value, 0)
-    failed = by_status.get(JobStatus.FAILED.value, 0)
-
-    # Count cancelled if present
-    if hasattr(JobStatus, "CANCELLED"):
-        cancelled = by_status.get(JobStatus.CANCELLED.value, 0)
-    else:
-        cancelled = 0
-    active = total - completed - failed - cancelled
-
-    summary = JobSummaryData(
-        total=total,
-        by_status=by_status,
-        active=active,
-        completed=completed,
-        failed=failed,
-    )
-
     return JobSummaryResponse(
-        data=summary,
-        request_id=request.headers.get("x-request-id", ""),
+        data=await service.get_summary(identity=identity),
+        request_id=get_request_id(request.scope),
     )
 
 
-# Internal endpoints
-
-@router.post(
-    "/internal/execute",
-    response_model=InternalExecuteResponse,
-    summary="Execute a job delivery (QStash callback)",
-    include_in_schema=False,
-)
-async def internal_jobs_execute(
-    *,
-    request: Request,
+@router.get("/{job_id}", response_model=JobDetailResponse)
+async def get_job(
     job_id: UUID,
-    dispatch_id: UUID,
-    raw_body: bytes,
+    request: Request,
+    identity: Identity = Depends(get_identity),
+    service: JobService = Depends(get_job_service),
+) -> JobDetailResponse:
+    return JobDetailResponse(
+        data=await service.get_job_detail(identity=identity, job_id=job_id),
+        request_id=get_request_id(request.scope),
+    )
+
+
+@router.get("/{job_id}/events", response_model=JobEventsResponse)
+async def get_job_events(
+    job_id: UUID,
+    request: Request,
+    identity: Identity = Depends(get_identity),
+    service: JobService = Depends(get_job_service),
+) -> JobEventsResponse:
+    return JobEventsResponse(
+        data=await service.get_job_events(identity=identity, job_id=job_id),
+        request_id=get_request_id(request.scope),
+    )
+
+
+async def verified_body(request: Request, path: str) -> bytes:
+    body = await request.body()
+    settings = get_settings()
+    verify_qstash_signature(
+        settings=settings,
+        signature=request.headers.get("upstash-signature"),
+        raw_body=body,
+        url=f"{settings.api_base_url.rstrip('/')}{path}",
+    )
+    return body
+
+
+@internal_router.post("/execute", response_model=InternalExecuteResponse)
+async def internal_jobs_execute(
+    request: Request,
+    service: JobService = Depends(get_job_service),
 ) -> InternalExecuteResponse:
-    """Execute a job delivery from QStash signature-verified callback.
-
-    This endpoint is called by QStash after verifying the signature.
-    Only necessary execution identifiers travel through QStash;
-    job data is loaded from PostgreSQL after verification.
-    """
-    from oxii.core.config import get_settings as get_current_settings
-    from oxii.infrastructure.qstash.receiver import verify_qstash_signature
-
-    settings = get_current_settings()
-
-    signature = request.headers.get("upstash-signature", "")
+    body = await verified_body(request, "/internal/jobs/execute")
     try:
-        verify_qstash_signature(
-            settings=settings,
-            signature=signature,
-            raw_body=raw_body,
-            url=str(request.url).rstrip("/internal/execute"),
-        )
-    except Exception as exc:
-        raise AppError(ErrorCode.INVALID_SIGNATURE, "Invalid QStash signature", 401) from exc
-
-    session_factory = await get_session_factory()
-    redis_service = create_redis_service(settings)
-
-    async with session_factory() as session:
-        from oxii.modules.jobs.service import JobService
-
-        if settings.job_dispatch_provider == "qstash":
-            dispatcher = QStashDispatcher(settings=settings)
-        else:
-            dispatcher = None
-
-        provider = create_reasoning_provider(settings)
-
-        if settings.app_env != "production":
-            checkpointer_factory = PostgresCheckpointerFactory(
-                direct_database_url=settings.database_direct_url
-            )
-        else:
-            checkpointer_factory = None
-
-        job_service = JobService(
-            settings=settings,
-            session_factory=lambda: session,
-            redis=redis_service,
-            dispatcher=dispatcher,
-            provider=provider,
-            checkpointer_factory=checkpointer_factory,
-        )
-
-        outcome = await job_service.execute_delivery(
-            job_id=str(job_id), dispatch_id=str(dispatch_id)
-        )
-
+        delivery = InternalExecuteRequest.model_validate_json(body)
+    except ValidationError as exc:
+        raise AppError(ErrorCode.VALIDATION_ERROR, "Invalid delivery body", 422) from exc
+    outcome = await service.execute_delivery(delivery.job_id, delivery.dispatch_id)
     return InternalExecuteResponse(
         data=InternalExecuteData(
-            job_id=outcome.job_id,
-            status=outcome.status,
-            execution=outcome.execution,
+            job_id=outcome.job_id, status=outcome.status, execution=outcome.execution
         ),
-        request_id=request.headers.get("x-request-id", ""),
+        request_id=get_request_id(request.scope),
     )
 
 
-@router.post(
-    "/internal/recover-dispatch",
-    response_model=RecoverDispatchResponse,
-    summary="Recover expired leases and dispatch pending jobs",
-    include_in_schema=False,
-)
+@internal_router.post("/recover-dispatch", response_model=RecoverDispatchResponse)
 async def internal_jobs_recover_dispatch(
-    *,
     request: Request,
-    limit: int = 20,
+    service: JobService = Depends(get_job_service),
 ) -> RecoverDispatchResponse:
-    """Recover expired leases and dispatch pending jobs.
-
-    - **limit**: Maximum number of outbox records to recover
-    """
-    settings = get_settings()
-
-    session_factory = await get_session_factory()
-    async with session_factory() as session:
-        from oxii.modules.jobs.service import JobService
-
-        if settings.job_dispatch_provider == "qstash":
-            dispatcher = QStashDispatcher(settings=settings)
-        else:
-            dispatcher = None
-
-        provider = create_reasoning_provider(settings)
-
-        if settings.app_env != "production":
-            checkpointer_factory = PostgresCheckpointerFactory(
-                direct_database_url=settings.database_direct_url
-            )
-        else:
-            checkpointer_factory = None
-
-        job_service = JobService(
-            settings=settings,
-            session_factory=lambda: session,
-            redis=create_redis_service(settings),
-            dispatcher=dispatcher,
-            provider=provider,
-            checkpointer_factory=checkpointer_factory,
-        )
-
-        counts = await job_service.recover_dispatch(limit=limit)
-
+    body = await verified_body(request, "/internal/jobs/recover-dispatch")
+    try:
+        recovery = RecoverDispatchRequest.model_validate_json(body)
+    except ValidationError as exc:
+        raise AppError(ErrorCode.VALIDATION_ERROR, "Invalid recovery body", 422) from exc
+    counts = await service.recover_dispatch(limit=recovery.limit)
     return RecoverDispatchResponse(
         data=RecoverDispatchData(
             outbox_recovered=counts.outbox_recovered,
@@ -597,5 +195,5 @@ async def internal_jobs_recover_dispatch(
             leases_recovered=counts.leases_recovered,
             leases_failed=counts.leases_failed,
         ),
-        request_id=request.headers.get("x-request-id", ""),
+        request_id=get_request_id(request.scope),
     )

@@ -35,7 +35,7 @@ return 0
 class RedisBackend(Protocol):
     async def get(self, key: str) -> Any: ...
     async def set(
-        self, key: str, value: str, *, ex: int | None = None, nx: bool | None = None
+        self, key: str, value: str, *, ex: int | None = None, nx: bool = False
     ) -> Any: ...
     async def delete(self, *keys: str) -> Any: ...
     async def expire(self, key: str, seconds: int) -> Any: ...
@@ -57,7 +57,7 @@ class LocalRedisBackend:
         return await self._client.get(key)
 
     async def set(
-        self, key: str, value: str, *, ex: int | None = None, nx: bool | None = None
+        self, key: str, value: str, *, ex: int | None = None, nx: bool = False
     ) -> Any:
         return await self._client.set(key, value, ex=ex, nx=nx)
 
@@ -85,7 +85,7 @@ class UpstashRedisBackend:
         return await self._client.get(key)
 
     async def set(
-        self, key: str, value: str, *, ex: int | None = None, nx: bool | None = None
+        self, key: str, value: str, *, ex: int | None = None, nx: bool = False
     ) -> Any:
         return await self._client.set(key, value, ex=ex, nx=nx)
 

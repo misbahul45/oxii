@@ -1,3 +1,5 @@
+'use client'
+
 import { requireAuth } from '@/lib/auth/route-guard'
 import { useEffect } from 'react'
 import { useRouter } from 'next/navigation'
@@ -12,3 +14,4 @@ export default function SettingsRoute() {
 
   return <SettingsPage />
 }
+

@@ -1,19 +1,13 @@
 'use client'
 
-import { useEffect } from 'react'
-import { useRouter } from 'next/navigation'
-import { useSession } from '@/lib/auth/session'
+import { useQuery } from '@tanstack/react-query'
 import { Button } from '@/components/ui/button'
+import { fetchSessionUser } from '@/features/auth/api/auth.api'
+import { useLogout } from '@/features/auth/hooks/use-auth'
 
 export function AppNav() {
-  const { user } = useSession()
-
-  useEffect(() => {
-    if (!user) {
-      const router = useRouter()
-      router.replace('/login')
-    }
-  }, [user])
+  const { data: user } = useQuery({ queryKey: ['session'], queryFn: fetchSessionUser, retry: false })
+  const logout = useLogout()
 
   if (!user) {
     return null
@@ -27,19 +21,15 @@ export function AppNav() {
         aria-label="Open menu"
         className="hidden md:block"
       >
-        {user.name || user.email}
+        {user.email}
       </Button>
 
       <Button
         variant="ghost"
         size="icon"
         aria-label="Sign out"
-        onClick={() => {
-          window.fetch('/api/auth/logout', { method: 'POST' }).then(() => {
-            const router = useRouter()
-            router.replace('/login')
-          })
-        }}
+        onClick={() => logout.mutate()}
+        disabled={logout.isPending}
       >
         Sign out
       </Button>

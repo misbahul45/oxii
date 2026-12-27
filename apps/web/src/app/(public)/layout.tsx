@@ -1,5 +1,3 @@
-'use client'
-
 import { ArrowRight } from 'lucide-react'
 import Link from 'next/link'
 import type { ReactNode } from 'react'
@@ -7,10 +5,11 @@ import type { ReactNode } from 'react'
 import { ThemeSwitcher } from '@/components/shared/theme-switcher'
 import { Button } from '@/components/ui/button'
 
-import { useSession } from '@/lib/auth/session'
+import { getSession } from '@/lib/auth/session'
+import { SignOutButton } from '@/features/auth/components/sign-out-button'
 
-export default function PublicLayout({ children }: { children: ReactNode }) {
-  const { user } = useSession()
+export default async function PublicLayout({ children }: { children: ReactNode }) {
+  const user = await getSession()
 
   return (
     <div className="flex min-h-svh flex-col">
@@ -34,8 +33,10 @@ export default function PublicLayout({ children }: { children: ReactNode }) {
                 className="hidden md:block"
                 aria-label="Open dashboard"
               >
-                Open app
-                <ArrowRight aria-hidden="true" />
+                <Link href="/dashboard">
+                  Open app
+                  <ArrowRight aria-hidden="true" />
+                </Link>
               </Button>
             ) : (
               <Button size="sm" asChild>
@@ -60,13 +61,7 @@ export default function PublicLayout({ children }: { children: ReactNode }) {
                 Settings
               </Link>
               <span className="mx-2">|</span>
-              <Button
-                variant="ghost"
-                size="sm"
-                onClick={() => window.fetch('/api/auth/logout', { method: 'POST' })}
-              >
-                Sign out
-              </Button>
+              <SignOutButton />
             </>
           ) : (
             <Link href="/login" className="underline-offset-4 hover:underline">

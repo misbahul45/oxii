@@ -9,6 +9,7 @@ from fastapi.exceptions import RequestValidationError
 from fastapi.responses import JSONResponse
 from starlette.exceptions import HTTPException as StarletteHTTPException
 
+from oxii.api.middleware import get_request_id
 from oxii.core.errors import AppError, ErrorCode
 from oxii.core.logging import get_logger
 
@@ -130,8 +131,7 @@ async def unhandled_exception_handler(request: Request, exc: Exception) -> JSONR
 
 
 def _request_id(request: Request) -> str:
-    """Extract request ID from headers, falling back to a generated UUID."""
-    return request.headers.get("x-request-id", "")
+    return get_request_id(request.scope)
 
 
 def register_exception_handlers(app: FastAPI) -> None:

@@ -10,12 +10,12 @@ const PLACEHOLDER_SECRETS = new Set([
 
 export const LOCAL_DEV_SESSION_SECRET = 'oxii-local-development-session-secret-only'
 
-function isProductionLike(env: NodeJS.ProcessEnv): boolean {
+function isProductionLike(env: Partial<NodeJS.ProcessEnv>): boolean {
   const appEnv = env.APP_ENV?.toLowerCase()
   return env.NODE_ENV === 'production' || appEnv === 'production' || appEnv === 'preview'
 }
 
-export function resolveSessionSecret(env: NodeJS.ProcessEnv = process.env): string | null {
+export function resolveSessionSecret(env: Partial<NodeJS.ProcessEnv> = process.env): string | null {
   const configured = env.SESSION_SECRET?.trim() ?? ''
   if (!PLACEHOLDER_SECRETS.has(configured.toLowerCase())) {
     return configured
@@ -24,7 +24,7 @@ export function resolveSessionSecret(env: NodeJS.ProcessEnv = process.env): stri
   return LOCAL_DEV_SESSION_SECRET
 }
 
-export function requireSessionSecret(env: NodeJS.ProcessEnv = process.env): string {
+export function requireSessionSecret(env: Partial<NodeJS.ProcessEnv> = process.env): string {
   const secret = resolveSessionSecret(env)
   if (!secret) {
     throw new Error('SESSION_SECRET is not configured for this environment')
