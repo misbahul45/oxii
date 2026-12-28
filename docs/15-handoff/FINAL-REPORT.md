@@ -76,21 +76,16 @@ Handoff berikutnya adalah tinjauan Project Manager atas foundation. Drift kontra
 | DB foundation tests | PASS | 8 passed dalam suite integration |
 | Integration suite | PASS | 12 passed |
 | Ruff database files | PASS | lint dan format pada 5 file database |
-| Lint, typecheck, build | PASS | berjalan di Docker |
-| Web/API unit | PASS | 47 web dan 5 API unit |
-| Smoke | PASS | stack Docker lokal |
+| `doctor` / `infra:up` / migrasi | PASS | berjalan pada stack Docker yang dibangun ulang |
 | E2E | PASS | 2/2 setelah production build, dengan URL default dan tanpa restart |
 | OpenAPI sync | PASS | `generate:api -- --verify` lulus setelah metadata `GET /ready` dan simbol Orval diperbarui |
-| `doctor` / `infra:up` | PASS | lulus pada stack Docker development yang dibangun ulang |
-| Unit seluruh workspace | PASS | 47 web, 5 API, 6 contracts, dan 1 tes adapter API client lulus |
 | Cakupan API | PASS | `test:coverage` lulus pada 50% |
-| `bun run check` | PASS | lulus dengan `TURBO_FORCE=true`; dua peringatan navigasi Next tidak memblokir pemeriksaan |
-| `bun run check:ci` | PENDING | menunggu hasil pemeriksaan format akhir |
+| `bun run check:ci` | PASS | keluar dengan kode 0 pada Docker menggunakan `TURBO_FORCE=true`. Format, lint, typecheck, build, 47 tes web, 5 tes API, 6 tes contracts, 1 tes adapter client, 12 tes integration, smoke, dan OpenAPI verification lulus. Lint melaporkan 0 error dan 2 peringatan navigasi Next. |
 | Produksi, deploy, restore, role produksi, benchmark representatif | NOT_APPLICABLE | tidak dilakukan dalam assignment lokal |
 
 Tidak ada URL artefak E2E awal atau credential demo yang disalin. Pengujian menggunakan stack development lokal dan data sintetis. `localhost` pada konfigurasi E2E adalah alamat jaringan lokal untuk stack, bukan endpoint produksi.
 
-Risiko tersisa meliputi role runtime dan kepemilikan tabel, pemasangan tenant context, retensi data, saldo per lokasi, recovery backup, dan performa pada data representatif. Hasil akhir `check:ci` masih pending. Lihat [risiko tersisa](REMAINING-RISKS.md).
+Risiko tersisa meliputi role runtime dan kepemilikan tabel, pemasangan tenant context, retensi data, saldo per lokasi, recovery backup, dan performa pada data representatif. Lihat [risiko tersisa](REMAINING-RISKS.md).
 
 ## G. Konfirmasi scope aplikasi
 

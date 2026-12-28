@@ -13,6 +13,6 @@ Fase spesifikasi dan fondasi database menunggu tinjauan. Implementasi fitur prod
 5. Jalankan checks dalam Docker dan lampirkan command serta hasil.
 6. Sinkronkan registry dan docs. Project Manager saja yang merge.
 
-Verifikasi OpenAPI `GET /ready` lulus setelah stack Docker dibangun ulang. Catat hasil akhir quality gate dan E2E sebelum handoff review.
+Verifikasi OpenAPI `GET /ready`, quality gate, dan E2E lulus pada stack Docker yang dibangun ulang. Project Manager dapat meninjau foundation dan bukti.
 
 [Daftar bagian](README.md)

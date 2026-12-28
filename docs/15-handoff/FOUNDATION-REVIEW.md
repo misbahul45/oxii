@@ -22,7 +22,7 @@ Foundational Thinking menetapkan tenant key dan nilai uang sebelum perubahan sch
 
 ## Keputusan tinjauan
 
-[Laporan verifikasi](VERIFICATION-REPORT.md) menunjukkan status setiap gate. OpenAPI sync, `bun run check`, dan E2E lulus setelah stack Docker dibangun ulang. `bun run check:ci` menunggu hasil pemeriksaan format akhir. Tinjau retensi, tenant context runtime, role non-owner dan batas stok per lokasi. [Sprint pertama](FIRST-SPRINT.md) tetap draft sampai manager memberi keputusan.
+[Laporan verifikasi](VERIFICATION-REPORT.md) menunjukkan status setiap gate. OpenAPI sync, quality gate, dan E2E lulus setelah stack Docker dibangun ulang. Tinjau retensi, tenant context runtime, role non-owner dan batas stok per lokasi. [Sprint pertama](FIRST-SPRINT.md) tetap draft sampai manager memberi keputusan.
 
 Kontrak HTTP dan event tetap usulan. Tabel DESIGN_ONLY belum dimigrasikan. RLS policy dan uji konkurensi sudah ada untuk foundation, tetapi role produksi, konteks aplikasi, backup restore dan beban representatif belum diverifikasi. Jangan menandai hasil ini siap rilis.
 

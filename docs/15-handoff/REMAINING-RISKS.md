@@ -11,6 +11,6 @@
 - EXPLAIN lokal memakai dataset kecil. Tidak ada benchmark atau data representatif.
 - Backup restore, produksi, deployment, dan role produksi tidak diverifikasi.
 
-Drift OpenAPI `GET /ready` sudah tidak menjadi risiko aktif. Verifikasi kontrak, `bun run check`, dan E2E lulus setelah stack Docker dibangun ulang. `bun run check:ci` menunggu hasil pemeriksaan format akhir. Jangan menutup risiko RLS hanya karena policy ada. Tutup setelah kontrak dan bukti runtime tersedia.
+Drift OpenAPI `GET /ready` sudah tidak menjadi risiko aktif. Verifikasi kontrak, quality gate, dan E2E lulus setelah stack Docker dibangun ulang. Jangan menutup risiko RLS hanya karena policy ada. Tutup setelah kontrak dan bukti runtime tersedia.
 
 [Daftar bagian](README.md)

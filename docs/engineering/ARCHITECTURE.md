@@ -1,8 +1,7 @@
 # Engineering Architecture
 
 This document describes how code is organized inside each OXII workspace. For the
-system-level view (services, data flow, QStash, LangGraph, Vercel), see
-[`../ARCHITECTURE.md`](../ARCHITECTURE.md).
+system-level view, see the [architecture index](../03-architecture/README.md).
 
 ## Repository shape
 
