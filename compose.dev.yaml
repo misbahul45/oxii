@@ -14,7 +14,6 @@ x-development: &development
     - oxii_dev_client_node_modules:/workspace/packages/api-client/node_modules
     - oxii_dev_contracts_node_modules:/workspace/packages/contracts/node_modules
     - oxii_dev_venv:/workspace/apps/api/.venv
-    - oxii_dev_next:/workspace/apps/web/.next
     - oxii_dev_turbo:/workspace/.turbo
     - oxii_dev_api_turbo:/workspace/apps/api/.turbo
     - oxii_dev_web_turbo:/workspace/apps/web/.turbo
@@ -23,6 +22,7 @@ x-development: &development
     - oxii_dev_api_ruff:/workspace/apps/api/.ruff_cache
     - oxii_dev_e2e_next:/workspace/.e2e-next
   environment: &development-environment
+    OXII_DEV_CONTAINER: "1"
     APP_ENV: development
     DATABASE_URL: postgresql+asyncpg://oxii:oxii_local_dev_password@postgres:5432/oxii
     DATABASE_DIRECT_URL: postgresql://oxii:oxii_local_dev_password@postgres:5432/oxii
@@ -36,7 +36,7 @@ x-development: &development
     LANGFUSE_SECRET_KEY: ""
     API_BASE_URL: http://api:8000
     API_URL: http://api:8000
-    WEB_BASE_URL: http://127.0.0.1:3000
+    WEB_BASE_URL: http://localhost:3000
 
 services:
   setup:
@@ -53,6 +53,8 @@ services:
     user: vscode
     command: uv run --locked uvicorn main:app --host 0.0.0.0 --port 8000 --reload
     working_dir: /workspace/apps/api
+    volumes:
+      - oxii_dev_build_next:/workspace/apps/web/.next
     ports:
       - "127.0.0.1:8000:8000"
     depends_on:
@@ -63,6 +65,8 @@ services:
     <<: *development
     user: vscode
     command: bun run --cwd apps/web next dev --hostname 0.0.0.0 --port 3000
+    volumes:
+      - oxii_dev_next:/workspace/apps/web/.next
     ports:
       - "127.0.0.1:3000:3000"
     depends_on:
@@ -101,6 +105,7 @@ volumes:
   oxii_dev_client_node_modules:
   oxii_dev_contracts_node_modules:
   oxii_dev_venv:
+  oxii_dev_build_next:
   oxii_dev_next:
   oxii_dev_turbo:
   oxii_dev_api_turbo:

@@ -1,0 +1,2164 @@
+[
+  {
+    "id": "TASK-PUB-001",
+    "feature": "FG-01",
+    "branch": "feat/fg01-task-pub-001-public-discovery",
+    "owner": "Frontend Engineer",
+    "goal": "membuka ringkasan produk",
+    "tests": [
+      "UT-PUB-001",
+      "IT-PUB-001",
+      "E2E-PUB-001",
+      "K6-PUB-001"
+    ],
+    "plan": "04-features/FG-01-public-discovery/IMPLEMENTATION-PLAN.md",
+    "evidence": [],
+    "dependencies": [],
+    "sprint": "P1-01",
+    "evidence_expected": [
+      "affected tests",
+      "contract diff",
+      "tenant/authorization proof",
+      "migration reference when applicable"
+    ]
+  },
+  {
+    "id": "TASK-AUT-001",
+    "feature": "FG-02",
+    "branch": "feat/fg02-task-aut-001-authentication",
+    "owner": "Backend Engineer",
+    "goal": "mendaftarkan email dan sandi",
+    "tests": [
+      "UT-AUT-001",
+      "IT-AUT-001",
+      "E2E-AUT-001",
+      "K6-AUT-001"
+    ],
+    "plan": "04-features/FG-02-authentication/IMPLEMENTATION-PLAN.md",
+    "evidence": [],
+    "dependencies": [],
+    "sprint": "P1-02",
+    "evidence_expected": [
+      "affected tests",
+      "contract diff",
+      "tenant/authorization proof",
+      "migration reference when applicable"
+    ]
+  },
+  {
+    "id": "TASK-ONB-001",
+    "feature": "FG-03",
+    "branch": "feat/fg03-task-onb-001-onboarding",
+    "owner": "Backend Engineer",
+    "goal": "mengonfirmasi jenis usaha dan target omzet",
+    "tests": [
+      "UT-ONB-001",
+      "IT-ONB-001",
+      "E2E-ONB-001",
+      "K6-ONB-001"
+    ],
+    "plan": "04-features/FG-03-onboarding/IMPLEMENTATION-PLAN.md",
+    "evidence": [],
+    "dependencies": [
+      "FG-04"
+    ],
+    "sprint": "P1-03",
+    "evidence_expected": [
+      "affected tests",
+      "contract diff",
+      "tenant/authorization proof",
+      "migration reference when applicable"
+    ]
+  },
+  {
+    "id": "TASK-WSP-001",
+    "feature": "FG-04",
+    "branch": "feat/fg04-task-wsp-001-workspace",
+    "owner": "Backend Engineer",
+    "goal": "memilih ruang kerja berdasarkan slug",
+    "tests": [
+      "UT-WSP-001",
+      "IT-WSP-001",
+      "E2E-WSP-001",
+      "K6-WSP-001"
+    ],
+    "plan": "04-features/FG-04-workspace/IMPLEMENTATION-PLAN.md",
+    "evidence": [],
+    "dependencies": [
+      "FG-02"
+    ],
+    "sprint": "P1-04",
+    "evidence_expected": [
+      "affected tests",
+      "contract diff",
+      "tenant/authorization proof",
+      "migration reference when applicable"
+    ]
+  },
+  {
+    "id": "TASK-CMD-001",
+    "feature": "FG-05",
+    "branch": "feat/fg05-task-cmd-001-command-center",
+    "owner": "Backend Engineer",
+    "goal": "memilih periode ringkasan penjualan",
+    "tests": [
+      "UT-CMD-001",
+      "IT-CMD-001",
+      "E2E-CMD-001",
+      "K6-CMD-001"
+    ],
+    "plan": "04-features/FG-05-command-center/IMPLEMENTATION-PLAN.md",
+    "evidence": [],
+    "dependencies": [
+      "FG-17"
+    ],
+    "sprint": "P3-05",
+    "evidence_expected": [
+      "affected tests",
+      "contract diff",
+      "tenant/authorization proof",
+      "migration reference when applicable"
+    ]
+  },
+  {
+    "id": "TASK-COP-001",
+    "feature": "FG-06",
+    "branch": "feat/fg06-task-cop-001-copilot",
+    "owner": "AI Engineer",
+    "goal": "menanyakan kebijakan retur",
+    "tests": [
+      "UT-COP-001",
+      "IT-COP-001",
+      "E2E-COP-001",
+      "K6-COP-001"
+    ],
+    "plan": "04-features/FG-06-copilot/IMPLEMENTATION-PLAN.md",
+    "evidence": [],
+    "dependencies": [
+      "FG-26"
+    ],
+    "sprint": "P5-06",
+    "evidence_expected": [
+      "affected tests",
+      "contract diff",
+      "tenant/authorization proof",
+      "migration reference when applicable"
+    ]
+  },
+  {
+    "id": "TASK-STR-001",
+    "feature": "FG-07",
+    "branch": "feat/fg07-task-str-001-strategy",
+    "owner": "Backend Engineer",
+    "goal": "menentukan target margin dan tenggat",
+    "tests": [
+      "UT-STR-001",
+      "IT-STR-001",
+      "E2E-STR-001",
+      "K6-STR-001"
+    ],
+    "plan": "04-features/FG-07-strategy/IMPLEMENTATION-PLAN.md",
+    "evidence": [],
+    "dependencies": [
+      "FG-18"
+    ],
+    "sprint": "P6-07",
+    "evidence_expected": [
+      "affected tests",
+      "contract diff",
+      "tenant/authorization proof",
+      "migration reference when applicable"
+    ]
+  },
+  {
+    "id": "TASK-MKT-001",
+    "feature": "FG-08",
+    "branch": "feat/fg08-task-mkt-001-market-intelligence",
+    "owner": "Backend Engineer",
+    "goal": "mencatat harga pesaing beserta sumber",
+    "tests": [
+      "UT-MKT-001",
+      "IT-MKT-001",
+      "E2E-MKT-001",
+      "K6-MKT-001"
+    ],
+    "plan": "04-features/FG-08-market-intelligence/IMPLEMENTATION-PLAN.md",
+    "evidence": [],
+    "dependencies": [
+      "FG-04"
+    ],
+    "sprint": "P6-08",
+    "evidence_expected": [
+      "affected tests",
+      "contract diff",
+      "tenant/authorization proof",
+      "migration reference when applicable"
+    ]
+  },
+  {
+    "id": "TASK-CAM-001",
+    "feature": "FG-09",
+    "branch": "feat/fg09-task-cam-001-marketing",
+    "owner": "Backend Engineer",
+    "goal": "menyusun kampanye dengan batas biaya",
+    "tests": [
+      "UT-CAM-001",
+      "IT-CAM-001",
+      "E2E-CAM-001",
+      "K6-CAM-001"
+    ],
+    "plan": "04-features/FG-09-marketing/IMPLEMENTATION-PLAN.md",
+    "evidence": [],
+    "dependencies": [
+      "FG-07"
+    ],
+    "sprint": "P6-09",
+    "evidence_expected": [
+      "affected tests",
+      "contract diff",
+      "tenant/authorization proof",
+      "migration reference when applicable"
+    ]
+  },
+  {
+    "id": "TASK-SAL-001",
+    "feature": "FG-10",
+    "branch": "feat/fg10-task-sal-001-sales",
+    "owner": "Backend Engineer",
+    "goal": "mengonfirmasi dua unit produk dalam pesanan",
+    "tests": [
+      "UT-SAL-001",
+      "IT-SAL-001",
+      "E2E-SAL-001",
+      "K6-SAL-001"
+    ],
+    "plan": "04-features/FG-10-sales/IMPLEMENTATION-PLAN.md",
+    "evidence": [],
+    "dependencies": [
+      "FG-12",
+      "FG-13"
+    ],
+    "sprint": "P2-10",
+    "evidence_expected": [
+      "affected tests",
+      "contract diff",
+      "tenant/authorization proof",
+      "migration reference when applicable"
+    ]
+  },
+  {
+    "id": "TASK-INB-001",
+    "feature": "FG-11",
+    "branch": "feat/fg11-task-inb-001-inbox",
+    "owner": "Backend Engineer",
+    "goal": "menautkan percakapan ke pelanggan",
+    "tests": [
+      "UT-INB-001",
+      "IT-INB-001",
+      "E2E-INB-001",
+      "K6-INB-001"
+    ],
+    "plan": "04-features/FG-11-inbox/IMPLEMENTATION-PLAN.md",
+    "evidence": [],
+    "dependencies": [
+      "FG-12"
+    ],
+    "sprint": "P2-11",
+    "evidence_expected": [
+      "affected tests",
+      "contract diff",
+      "tenant/authorization proof",
+      "migration reference when applicable"
+    ]
+  },
+  {
+    "id": "TASK-CUS-001",
+    "feature": "FG-12",
+    "branch": "feat/fg12-task-cus-001-customers",
+    "owner": "Backend Engineer",
+    "goal": "mencatat nama dan kode pelanggan",
+    "tests": [
+      "UT-CUS-001",
+      "IT-CUS-001",
+      "E2E-CUS-001",
+      "K6-CUS-001"
+    ],
+    "plan": "04-features/FG-12-customers/IMPLEMENTATION-PLAN.md",
+    "evidence": [],
+    "dependencies": [
+      "FG-04"
+    ],
+    "sprint": "P2-12",
+    "evidence_expected": [
+      "affected tests",
+      "contract diff",
+      "tenant/authorization proof",
+      "migration reference when applicable"
+    ]
+  },
+  {
+    "id": "TASK-PRD-001",
+    "feature": "FG-13",
+    "branch": "feat/fg13-task-prd-001-catalog",
+    "owner": "Backend Engineer",
+    "goal": "mendaftarkan SKU dan nama produk",
+    "tests": [
+      "UT-PRD-001",
+      "IT-PRD-001",
+      "E2E-PRD-001",
+      "K6-PRD-001"
+    ],
+    "plan": "04-features/FG-13-catalog/IMPLEMENTATION-PLAN.md",
+    "evidence": [],
+    "dependencies": [
+      "FG-04"
+    ],
+    "sprint": "P2-13",
+    "evidence_expected": [
+      "affected tests",
+      "contract diff",
+      "tenant/authorization proof",
+      "migration reference when applicable"
+    ]
+  },
+  {
+    "id": "TASK-INV-001",
+    "feature": "FG-14",
+    "branch": "feat/fg14-task-inv-001-inventory",
+    "owner": "Backend Engineer",
+    "goal": "mencadangkan satu unit stok terakhir",
+    "tests": [
+      "UT-INV-001",
+      "IT-INV-001",
+      "E2E-INV-001",
+      "K6-INV-001"
+    ],
+    "plan": "04-features/FG-14-inventory/IMPLEMENTATION-PLAN.md",
+    "evidence": [],
+    "dependencies": [
+      "FG-13"
+    ],
+    "sprint": "P2-14",
+    "evidence_expected": [
+      "affected tests",
+      "contract diff",
+      "tenant/authorization proof",
+      "migration reference when applicable"
+    ]
+  },
+  {
+    "id": "TASK-PUR-001",
+    "feature": "FG-15",
+    "branch": "feat/fg15-task-pur-001-procurement",
+    "owner": "Backend Engineer",
+    "goal": "mencatat pesanan pembelian ke pemasok",
+    "tests": [
+      "UT-PUR-001",
+      "IT-PUR-001",
+      "E2E-PUR-001",
+      "K6-PUR-001"
+    ],
+    "plan": "04-features/FG-15-procurement/IMPLEMENTATION-PLAN.md",
+    "evidence": [],
+    "dependencies": [
+      "FG-13"
+    ],
+    "sprint": "P2-15",
+    "evidence_expected": [
+      "affected tests",
+      "contract diff",
+      "tenant/authorization proof",
+      "migration reference when applicable"
+    ]
+  },
+  {
+    "id": "TASK-FIN-001",
+    "feature": "FG-16",
+    "branch": "feat/fg16-task-fin-001-finance",
+    "owner": "Backend Engineer",
+    "goal": "membukukan pengeluaran Rp25000",
+    "tests": [
+      "UT-FIN-001",
+      "IT-FIN-001",
+      "E2E-FIN-001",
+      "K6-FIN-001"
+    ],
+    "plan": "04-features/FG-16-finance/IMPLEMENTATION-PLAN.md",
+    "evidence": [],
+    "dependencies": [
+      "FG-04"
+    ],
+    "sprint": "P2-16",
+    "evidence_expected": [
+      "affected tests",
+      "contract diff",
+      "tenant/authorization proof",
+      "migration reference when applicable"
+    ]
+  },
+  {
+    "id": "TASK-ANA-001",
+    "feature": "FG-17",
+    "branch": "feat/fg17-task-ana-001-analytics",
+    "owner": "Backend Engineer",
+    "goal": "menghitung omzet pesanan terpenuhi per hari",
+    "tests": [
+      "UT-ANA-001",
+      "IT-ANA-001",
+      "E2E-ANA-001",
+      "K6-ANA-001"
+    ],
+    "plan": "04-features/FG-17-analytics/IMPLEMENTATION-PLAN.md",
+    "evidence": [],
+    "dependencies": [],
+    "sprint": "P3-17",
+    "evidence_expected": [
+      "affected tests",
+      "contract diff",
+      "tenant/authorization proof",
+      "migration reference when applicable"
+    ]
+  },
+  {
+    "id": "TASK-TWN-001",
+    "feature": "FG-18",
+    "branch": "feat/fg18-task-twn-001-digital-twin",
+    "owner": "Backend Engineer",
+    "goal": "membekukan kondisi bisnis per tanggal",
+    "tests": [
+      "UT-TWN-001",
+      "IT-TWN-001",
+      "E2E-TWN-001",
+      "K6-TWN-001"
+    ],
+    "plan": "04-features/FG-18-digital-twin/IMPLEMENTATION-PLAN.md",
+    "evidence": [],
+    "dependencies": [
+      "FG-17"
+    ],
+    "sprint": "P3-18",
+    "evidence_expected": [
+      "affected tests",
+      "contract diff",
+      "tenant/authorization proof",
+      "migration reference when applicable"
+    ]
+  },
+  {
+    "id": "TASK-SIM-001",
+    "feature": "FG-19",
+    "branch": "feat/fg19-task-sim-001-sandbox",
+    "owner": "Backend Engineer",
+    "goal": "menguji kenaikan harga sepuluh persen",
+    "tests": [
+      "UT-SIM-001",
+      "IT-SIM-001",
+      "E2E-SIM-001",
+      "K6-SIM-001"
+    ],
+    "plan": "04-features/FG-19-sandbox/IMPLEMENTATION-PLAN.md",
+    "evidence": [],
+    "dependencies": [
+      "FG-18"
+    ],
+    "sprint": "P6-19",
+    "evidence_expected": [
+      "affected tests",
+      "contract diff",
+      "tenant/authorization proof",
+      "migration reference when applicable"
+    ]
+  },
+  {
+    "id": "TASK-SIG-001",
+    "feature": "FG-20",
+    "branch": "feat/fg20-task-sig-001-proactive-intelligence",
+    "owner": "AI Engineer",
+    "goal": "meninjau sinyal penurunan omzet",
+    "tests": [
+      "UT-SIG-001",
+      "IT-SIG-001",
+      "E2E-SIG-001",
+      "K6-SIG-001"
+    ],
+    "plan": "04-features/FG-20-proactive-intelligence/IMPLEMENTATION-PLAN.md",
+    "evidence": [],
+    "dependencies": [
+      "FG-17"
+    ],
+    "sprint": "P5-20",
+    "evidence_expected": [
+      "affected tests",
+      "contract diff",
+      "tenant/authorization proof",
+      "migration reference when applicable"
+    ]
+  },
+  {
+    "id": "TASK-ACT-001",
+    "feature": "FG-21",
+    "branch": "feat/fg21-task-act-001-action-center",
+    "owner": "Backend Engineer",
+    "goal": "mengajukan perubahan harga beserta alasan",
+    "tests": [
+      "UT-ACT-001",
+      "IT-ACT-001",
+      "E2E-ACT-001",
+      "K6-ACT-001"
+    ],
+    "plan": "04-features/FG-21-action-center/IMPLEMENTATION-PLAN.md",
+    "evidence": [],
+    "dependencies": [
+      "FG-04"
+    ],
+    "sprint": "P5-21",
+    "evidence_expected": [
+      "affected tests",
+      "contract diff",
+      "tenant/authorization proof",
+      "migration reference when applicable"
+    ]
+  },
+  {
+    "id": "TASK-APR-001",
+    "feature": "FG-22",
+    "branch": "feat/fg22-task-apr-001-approval",
+    "owner": "Backend Engineer",
+    "goal": "menyetujui versi usulan yang ditampilkan",
+    "tests": [
+      "UT-APR-001",
+      "IT-APR-001",
+      "E2E-APR-001",
+      "K6-APR-001"
+    ],
+    "plan": "04-features/FG-22-approval/IMPLEMENTATION-PLAN.md",
+    "evidence": [],
+    "dependencies": [
+      "FG-21",
+      "FG-34"
+    ],
+    "sprint": "P5-22",
+    "evidence_expected": [
+      "affected tests",
+      "contract diff",
+      "tenant/authorization proof",
+      "migration reference when applicable"
+    ]
+  },
+  {
+    "id": "TASK-EXE-001",
+    "feature": "FG-23",
+    "branch": "feat/fg23-task-exe-001-execution",
+    "owner": "Backend Engineer",
+    "goal": "menjalankan usulan yang disetujui",
+    "tests": [
+      "UT-EXE-001",
+      "IT-EXE-001",
+      "E2E-EXE-001",
+      "K6-EXE-001"
+    ],
+    "plan": "04-features/FG-23-execution/IMPLEMENTATION-PLAN.md",
+    "evidence": [],
+    "dependencies": [
+      "FG-22"
+    ],
+    "sprint": "P5-23",
+    "evidence_expected": [
+      "affected tests",
+      "contract diff",
+      "tenant/authorization proof",
+      "migration reference when applicable"
+    ]
+  },
+  {
+    "id": "TASK-OUT-001",
+    "feature": "FG-24",
+    "branch": "feat/fg24-task-out-001-outcome",
+    "owner": "Backend Engineer",
+    "goal": "membandingkan hasil tindakan dengan target",
+    "tests": [
+      "UT-OUT-001",
+      "IT-OUT-001",
+      "E2E-OUT-001",
+      "K6-OUT-001"
+    ],
+    "plan": "04-features/FG-24-outcome/IMPLEMENTATION-PLAN.md",
+    "evidence": [],
+    "dependencies": [
+      "FG-23"
+    ],
+    "sprint": "P5-24",
+    "evidence_expected": [
+      "affected tests",
+      "contract diff",
+      "tenant/authorization proof",
+      "migration reference when applicable"
+    ]
+  },
+  {
+    "id": "TASK-MED-001",
+    "feature": "FG-25",
+    "branch": "feat/fg25-task-med-001-multimodal",
+    "owner": "Backend Engineer",
+    "goal": "mengunggah foto nota",
+    "tests": [
+      "UT-MED-001",
+      "IT-MED-001",
+      "E2E-MED-001",
+      "K6-MED-001"
+    ],
+    "plan": "04-features/FG-25-multimodal/IMPLEMENTATION-PLAN.md",
+    "evidence": [],
+    "dependencies": [
+      "FG-04"
+    ],
+    "sprint": "P4-25",
+    "evidence_expected": [
+      "affected tests",
+      "contract diff",
+      "tenant/authorization proof",
+      "migration reference when applicable"
+    ]
+  },
+  {
+    "id": "TASK-KNO-001",
+    "feature": "FG-26",
+    "branch": "feat/fg26-task-kno-001-knowledge",
+    "owner": "AI Engineer",
+    "goal": "menerbitkan revisi panduan retur",
+    "tests": [
+      "UT-KNO-001",
+      "IT-KNO-001",
+      "E2E-KNO-001",
+      "K6-KNO-001"
+    ],
+    "plan": "04-features/FG-26-knowledge/IMPLEMENTATION-PLAN.md",
+    "evidence": [],
+    "dependencies": [
+      "FG-04"
+    ],
+    "sprint": "P4-26",
+    "evidence_expected": [
+      "affected tests",
+      "contract diff",
+      "tenant/authorization proof",
+      "migration reference when applicable"
+    ]
+  },
+  {
+    "id": "TASK-KGR-001",
+    "feature": "FG-27",
+    "branch": "feat/fg27-task-kgr-001-knowledge-graph",
+    "owner": "AI Engineer",
+    "goal": "menautkan produk ke sumber pengetahuan",
+    "tests": [
+      "UT-KGR-001",
+      "IT-KGR-001",
+      "E2E-KGR-001",
+      "K6-KGR-001"
+    ],
+    "plan": "04-features/FG-27-knowledge-graph/IMPLEMENTATION-PLAN.md",
+    "evidence": [],
+    "dependencies": [
+      "FG-26"
+    ],
+    "sprint": "P4-27",
+    "evidence_expected": [
+      "affected tests",
+      "contract diff",
+      "tenant/authorization proof",
+      "migration reference when applicable"
+    ]
+  },
+  {
+    "id": "TASK-MEM-001",
+    "feature": "FG-28",
+    "branch": "feat/fg28-task-mem-001-memory",
+    "owner": "AI Engineer",
+    "goal": "mengonfirmasi preferensi dengan bukti",
+    "tests": [
+      "UT-MEM-001",
+      "IT-MEM-001",
+      "E2E-MEM-001",
+      "K6-MEM-001"
+    ],
+    "plan": "04-features/FG-28-memory/IMPLEMENTATION-PLAN.md",
+    "evidence": [],
+    "dependencies": [
+      "FG-26"
+    ],
+    "sprint": "P4-28",
+    "evidence_expected": [
+      "affected tests",
+      "contract diff",
+      "tenant/authorization proof",
+      "migration reference when applicable"
+    ]
+  },
+  {
+    "id": "TASK-PER-001",
+    "feature": "FG-29",
+    "branch": "feat/fg29-task-per-001-personalization",
+    "owner": "Backend Engineer",
+    "goal": "memilih urutan kartu ringkasan",
+    "tests": [
+      "UT-PER-001",
+      "IT-PER-001",
+      "E2E-PER-001",
+      "K6-PER-001"
+    ],
+    "plan": "04-features/FG-29-personalization/IMPLEMENTATION-PLAN.md",
+    "evidence": [],
+    "dependencies": [
+      "FG-28"
+    ],
+    "sprint": "P8-29",
+    "evidence_expected": [
+      "affected tests",
+      "contract diff",
+      "tenant/authorization proof",
+      "migration reference when applicable"
+    ]
+  },
+  {
+    "id": "TASK-LRN-001",
+    "feature": "FG-30",
+    "branch": "feat/fg30-task-lrn-001-learning",
+    "owner": "AI Engineer",
+    "goal": "mencatat hipotesis dari evaluasi",
+    "tests": [
+      "UT-LRN-001",
+      "IT-LRN-001",
+      "E2E-LRN-001",
+      "K6-LRN-001"
+    ],
+    "plan": "04-features/FG-30-learning/IMPLEMENTATION-PLAN.md",
+    "evidence": [],
+    "dependencies": [
+      "FG-24"
+    ],
+    "sprint": "P8-30",
+    "evidence_expected": [
+      "affected tests",
+      "contract diff",
+      "tenant/authorization proof",
+      "migration reference when applicable"
+    ]
+  },
+  {
+    "id": "TASK-INT-001",
+    "feature": "FG-31",
+    "branch": "feat/fg31-task-int-001-integrations",
+    "owner": "Backend Engineer",
+    "goal": "mengizinkan koneksi baca katalog",
+    "tests": [
+      "UT-INT-001",
+      "IT-INT-001",
+      "E2E-INT-001",
+      "K6-INT-001"
+    ],
+    "plan": "04-features/FG-31-integrations/IMPLEMENTATION-PLAN.md",
+    "evidence": [],
+    "dependencies": [
+      "FG-36"
+    ],
+    "sprint": "P7-31",
+    "evidence_expected": [
+      "affected tests",
+      "contract diff",
+      "tenant/authorization proof",
+      "migration reference when applicable"
+    ]
+  },
+  {
+    "id": "TASK-SYN-001",
+    "feature": "FG-32",
+    "branch": "feat/fg32-task-syn-001-import-sync",
+    "owner": "Backend Engineer",
+    "goal": "memeriksa baris impor SKU",
+    "tests": [
+      "UT-SYN-001",
+      "IT-SYN-001",
+      "E2E-SYN-001",
+      "K6-SYN-001"
+    ],
+    "plan": "04-features/FG-32-import-sync/IMPLEMENTATION-PLAN.md",
+    "evidence": [],
+    "dependencies": [
+      "FG-13"
+    ],
+    "sprint": "P7-32",
+    "evidence_expected": [
+      "affected tests",
+      "contract diff",
+      "tenant/authorization proof",
+      "migration reference when applicable"
+    ]
+  },
+  {
+    "id": "TASK-TEM-001",
+    "feature": "FG-33",
+    "branch": "feat/fg33-task-tem-001-team",
+    "owner": "Backend Engineer",
+    "goal": "mengundang anggota dengan peran terbatas",
+    "tests": [
+      "UT-TEM-001",
+      "IT-TEM-001",
+      "E2E-TEM-001",
+      "K6-TEM-001"
+    ],
+    "plan": "04-features/FG-33-team/IMPLEMENTATION-PLAN.md",
+    "evidence": [],
+    "dependencies": [
+      "FG-04"
+    ],
+    "sprint": "P1-33",
+    "evidence_expected": [
+      "affected tests",
+      "contract diff",
+      "tenant/authorization proof",
+      "migration reference when applicable"
+    ]
+  },
+  {
+    "id": "TASK-POL-001",
+    "feature": "FG-34",
+    "branch": "feat/fg34-task-pol-001-automation-policy",
+    "owner": "Backend Engineer",
+    "goal": "menetapkan batas persetujuan pengeluaran",
+    "tests": [
+      "UT-POL-001",
+      "IT-POL-001",
+      "E2E-POL-001",
+      "K6-POL-001"
+    ],
+    "plan": "04-features/FG-34-automation-policy/IMPLEMENTATION-PLAN.md",
+    "evidence": [],
+    "dependencies": [
+      "FG-33"
+    ],
+    "sprint": "P5-34",
+    "evidence_expected": [
+      "affected tests",
+      "contract diff",
+      "tenant/authorization proof",
+      "migration reference when applicable"
+    ]
+  },
+  {
+    "id": "TASK-NTF-001",
+    "feature": "FG-35",
+    "branch": "feat/fg35-task-ntf-001-notifications",
+    "owner": "Backend Engineer",
+    "goal": "menandai pemberitahuan sebagai dibaca",
+    "tests": [
+      "UT-NTF-001",
+      "IT-NTF-001",
+      "E2E-NTF-001",
+      "K6-NTF-001"
+    ],
+    "plan": "04-features/FG-35-notifications/IMPLEMENTATION-PLAN.md",
+    "evidence": [],
+    "dependencies": [
+      "FG-04"
+    ],
+    "sprint": "P7-35",
+    "evidence_expected": [
+      "affected tests",
+      "contract diff",
+      "tenant/authorization proof",
+      "migration reference when applicable"
+    ]
+  },
+  {
+    "id": "TASK-SEC-001",
+    "feature": "FG-36",
+    "branch": "feat/fg36-task-sec-001-settings-security",
+    "owner": "Backend Engineer",
+    "goal": "mencabut izin pemrosesan opsional",
+    "tests": [
+      "UT-SEC-001",
+      "IT-SEC-001",
+      "E2E-SEC-001",
+      "K6-SEC-001"
+    ],
+    "plan": "04-features/FG-36-settings-security/IMPLEMENTATION-PLAN.md",
+    "evidence": [],
+    "dependencies": [
+      "FG-04"
+    ],
+    "sprint": "P1-36",
+    "evidence_expected": [
+      "affected tests",
+      "contract diff",
+      "tenant/authorization proof",
+      "migration reference when applicable"
+    ]
+  },
+  {
+    "id": "TASK-BIL-001",
+    "feature": "FG-37",
+    "branch": "feat/fg37-task-bil-001-billing",
+    "owner": "Backend Engineer",
+    "goal": "memeriksa konsumsi kuota bulanan",
+    "tests": [
+      "UT-BIL-001",
+      "IT-BIL-001",
+      "E2E-BIL-001",
+      "K6-BIL-001"
+    ],
+    "plan": "04-features/FG-37-billing/IMPLEMENTATION-PLAN.md",
+    "evidence": [],
+    "dependencies": [
+      "FG-04"
+    ],
+    "sprint": "P8-37",
+    "evidence_expected": [
+      "affected tests",
+      "contract diff",
+      "tenant/authorization proof",
+      "migration reference when applicable"
+    ]
+  },
+  {
+    "id": "TASK-SUP-001",
+    "feature": "FG-38",
+    "branch": "feat/fg38-task-sup-001-support",
+    "owner": "Backend Engineer",
+    "goal": "membuka tiket dengan kode insiden",
+    "tests": [
+      "UT-SUP-001",
+      "IT-SUP-001",
+      "E2E-SUP-001",
+      "K6-SUP-001"
+    ],
+    "plan": "04-features/FG-38-support/IMPLEMENTATION-PLAN.md",
+    "evidence": [],
+    "dependencies": [
+      "FG-36"
+    ],
+    "sprint": "P8-38",
+    "evidence_expected": [
+      "affected tests",
+      "contract diff",
+      "tenant/authorization proof",
+      "migration reference when applicable"
+    ]
+  },
+  {
+    "id": "TASK-ADM-001",
+    "feature": "FG-39",
+    "branch": "feat/fg39-task-adm-001-administration",
+    "owner": "Backend Engineer",
+    "goal": "meninjau permintaan akses dukungan terbatas",
+    "tests": [
+      "UT-ADM-001",
+      "IT-ADM-001",
+      "E2E-ADM-001",
+      "K6-ADM-001"
+    ],
+    "plan": "04-features/FG-39-administration/IMPLEMENTATION-PLAN.md",
+    "evidence": [],
+    "dependencies": [
+      "FG-38"
+    ],
+    "sprint": "P8-39",
+    "evidence_expected": [
+      "affected tests",
+      "contract diff",
+      "tenant/authorization proof",
+      "migration reference when applicable"
+    ]
+  },
+  {
+    "id": "TASK-PUB-002",
+    "feature": "FG-01",
+    "branch": "feat/fg01-task-pub-002-view-public-help-and-privacy",
+    "owner": "Frontend Engineer",
+    "goal": "membuka panduan penggunaan dan informasi privasi",
+    "tests": [
+      "UT-PUB-002",
+      "IT-PUB-002",
+      "E2E-PUB-002",
+      "K6-PUB-002"
+    ],
+    "plan": "04-features/FG-01-public-discovery/IMPLEMENTATION-PLAN.md",
+    "evidence": [],
+    "dependencies": [],
+    "sprint": "P1-02",
+    "evidence_expected": [
+      "affected tests",
+      "contract diff",
+      "authorization proof",
+      "migration reference when applicable"
+    ]
+  },
+  {
+    "id": "TASK-AUT-002",
+    "feature": "FG-02",
+    "branch": "feat/fg02-task-aut-002-request-a-password-reset",
+    "owner": "Backend Engineer",
+    "goal": "meminta reset kata sandi",
+    "tests": [
+      "UT-AUT-002",
+      "IT-AUT-002",
+      "E2E-AUT-002",
+      "K6-AUT-002"
+    ],
+    "plan": "04-features/FG-02-authentication/IMPLEMENTATION-PLAN.md",
+    "evidence": [],
+    "dependencies": [],
+    "sprint": "P1-02",
+    "evidence_expected": [
+      "affected tests",
+      "contract diff",
+      "authorization proof",
+      "migration reference when applicable"
+    ]
+  },
+  {
+    "id": "TASK-ONB-002",
+    "feature": "FG-03",
+    "branch": "feat/fg03-task-onb-002-complete-business-profile-manual",
+    "owner": "Backend Engineer",
+    "goal": "melengkapi profil usaha secara manual",
+    "tests": [
+      "UT-ONB-002",
+      "IT-ONB-002",
+      "E2E-ONB-002",
+      "K6-ONB-002"
+    ],
+    "plan": "04-features/FG-03-onboarding/IMPLEMENTATION-PLAN.md",
+    "evidence": [],
+    "dependencies": [
+      "FG-04"
+    ],
+    "sprint": "P1-02",
+    "evidence_expected": [
+      "affected tests",
+      "contract diff",
+      "authorization proof",
+      "migration reference when applicable"
+    ]
+  },
+  {
+    "id": "TASK-WSP-002",
+    "feature": "FG-04",
+    "branch": "feat/fg04-task-wsp-002-switch-active-workspace",
+    "owner": "Backend Engineer",
+    "goal": "berpindah ruang kerja aktif",
+    "tests": [
+      "UT-WSP-002",
+      "IT-WSP-002",
+      "E2E-WSP-002",
+      "K6-WSP-002"
+    ],
+    "plan": "04-features/FG-04-workspace/IMPLEMENTATION-PLAN.md",
+    "evidence": [],
+    "dependencies": [
+      "FG-02"
+    ],
+    "sprint": "P1-02",
+    "evidence_expected": [
+      "affected tests",
+      "contract diff",
+      "authorization proof",
+      "migration reference when applicable"
+    ]
+  },
+  {
+    "id": "TASK-CMD-002",
+    "feature": "FG-05",
+    "branch": "feat/fg05-task-cmd-002-save-a-preferred-summary-period",
+    "owner": "Backend Engineer",
+    "goal": "menyimpan periode ringkasan pilihan",
+    "tests": [
+      "UT-CMD-002",
+      "IT-CMD-002",
+      "E2E-CMD-002",
+      "K6-CMD-002"
+    ],
+    "plan": "04-features/FG-05-command-center/IMPLEMENTATION-PLAN.md",
+    "evidence": [],
+    "dependencies": [
+      "FG-17"
+    ],
+    "sprint": "P3-02",
+    "evidence_expected": [
+      "affected tests",
+      "contract diff",
+      "authorization proof",
+      "migration reference when applicable"
+    ]
+  },
+  {
+    "id": "TASK-COP-002",
+    "feature": "FG-06",
+    "branch": "feat/fg06-task-cop-002-answer-a-business-question-with",
+    "owner": "AI Engineer",
+    "goal": "menjawab pertanyaan usaha dengan bukti",
+    "tests": [
+      "UT-COP-002",
+      "IT-COP-002",
+      "E2E-COP-002",
+      "K6-COP-002"
+    ],
+    "plan": "04-features/FG-06-copilot/IMPLEMENTATION-PLAN.md",
+    "evidence": [],
+    "dependencies": [
+      "FG-26"
+    ],
+    "sprint": "P5-02",
+    "evidence_expected": [
+      "affected tests",
+      "contract diff",
+      "authorization proof",
+      "migration reference when applicable"
+    ]
+  },
+  {
+    "id": "TASK-STR-002",
+    "feature": "FG-07",
+    "branch": "feat/fg07-task-str-002-review-strategy-progress-against",
+    "owner": "Backend Engineer",
+    "goal": "meninjau kemajuan strategi terhadap KPI",
+    "tests": [
+      "UT-STR-002",
+      "IT-STR-002",
+      "E2E-STR-002",
+      "K6-STR-002"
+    ],
+    "plan": "04-features/FG-07-strategy/IMPLEMENTATION-PLAN.md",
+    "evidence": [],
+    "dependencies": [
+      "FG-18"
+    ],
+    "sprint": "P6-02",
+    "evidence_expected": [
+      "affected tests",
+      "contract diff",
+      "authorization proof",
+      "migration reference when applicable"
+    ]
+  },
+  {
+    "id": "TASK-MKT-002",
+    "feature": "FG-08",
+    "branch": "feat/fg08-task-mkt-002-compare-competitor-price-observa",
+    "owner": "Backend Engineer",
+    "goal": "membandingkan observasi harga pesaing",
+    "tests": [
+      "UT-MKT-002",
+      "IT-MKT-002",
+      "E2E-MKT-002",
+      "K6-MKT-002"
+    ],
+    "plan": "04-features/FG-08-market-intelligence/IMPLEMENTATION-PLAN.md",
+    "evidence": [],
+    "dependencies": [
+      "FG-04"
+    ],
+    "sprint": "P6-02",
+    "evidence_expected": [
+      "affected tests",
+      "contract diff",
+      "authorization proof",
+      "migration reference when applicable"
+    ]
+  },
+  {
+    "id": "TASK-CAM-002",
+    "feature": "FG-09",
+    "branch": "feat/fg09-task-cam-002-approve-campaign-before-scheduli",
+    "owner": "Backend Engineer",
+    "goal": "menyetujui kampanye sebelum penjadwalan",
+    "tests": [
+      "UT-CAM-002",
+      "IT-CAM-002",
+      "E2E-CAM-002",
+      "K6-CAM-002"
+    ],
+    "plan": "04-features/FG-09-marketing/IMPLEMENTATION-PLAN.md",
+    "evidence": [],
+    "dependencies": [
+      "FG-07"
+    ],
+    "sprint": "P6-02",
+    "evidence_expected": [
+      "affected tests",
+      "contract diff",
+      "authorization proof",
+      "migration reference when applicable"
+    ]
+  },
+  {
+    "id": "TASK-SAL-002",
+    "feature": "FG-10",
+    "branch": "feat/fg10-task-sal-002-cancel-an-order-before-fulfillme",
+    "owner": "Backend Engineer",
+    "goal": "membatalkan pesanan sebelum pemenuhan",
+    "tests": [
+      "UT-SAL-002",
+      "IT-SAL-002",
+      "E2E-SAL-002",
+      "K6-SAL-002"
+    ],
+    "plan": "04-features/FG-10-sales/IMPLEMENTATION-PLAN.md",
+    "evidence": [],
+    "dependencies": [
+      "FG-12",
+      "FG-13"
+    ],
+    "sprint": "P2-02",
+    "evidence_expected": [
+      "affected tests",
+      "contract diff",
+      "authorization proof",
+      "migration reference when applicable"
+    ]
+  },
+  {
+    "id": "TASK-INB-002",
+    "feature": "FG-11",
+    "branch": "feat/fg11-task-inb-002-assign-a-lead-to-an-active-staff",
+    "owner": "Backend Engineer",
+    "goal": "menetapkan prospek kepada staf aktif",
+    "tests": [
+      "UT-INB-002",
+      "IT-INB-002",
+      "E2E-INB-002",
+      "K6-INB-002"
+    ],
+    "plan": "04-features/FG-11-inbox/IMPLEMENTATION-PLAN.md",
+    "evidence": [],
+    "dependencies": [
+      "FG-12"
+    ],
+    "sprint": "P2-02",
+    "evidence_expected": [
+      "affected tests",
+      "contract diff",
+      "authorization proof",
+      "migration reference when applicable"
+    ]
+  },
+  {
+    "id": "TASK-CUS-002",
+    "feature": "FG-12",
+    "branch": "feat/fg12-task-cus-002-update-customer-contact-with-con",
+    "owner": "Backend Engineer",
+    "goal": "memperbarui kontak pelanggan dengan persetujuan",
+    "tests": [
+      "UT-CUS-002",
+      "IT-CUS-002",
+      "E2E-CUS-002",
+      "K6-CUS-002"
+    ],
+    "plan": "04-features/FG-12-customers/IMPLEMENTATION-PLAN.md",
+    "evidence": [],
+    "dependencies": [
+      "FG-04"
+    ],
+    "sprint": "P2-02",
+    "evidence_expected": [
+      "affected tests",
+      "contract diff",
+      "authorization proof",
+      "migration reference when applicable"
+    ]
+  },
+  {
+    "id": "TASK-PRD-002",
+    "feature": "FG-13",
+    "branch": "feat/fg13-task-prd-002-archive-product-without-deleting",
+    "owner": "Backend Engineer",
+    "goal": "mengarsipkan produk tanpa menghapus riwayat",
+    "tests": [
+      "UT-PRD-002",
+      "IT-PRD-002",
+      "E2E-PRD-002",
+      "K6-PRD-002"
+    ],
+    "plan": "04-features/FG-13-catalog/IMPLEMENTATION-PLAN.md",
+    "evidence": [],
+    "dependencies": [
+      "FG-04"
+    ],
+    "sprint": "P2-02",
+    "evidence_expected": [
+      "affected tests",
+      "contract diff",
+      "authorization proof",
+      "migration reference when applicable"
+    ]
+  },
+  {
+    "id": "TASK-INV-002",
+    "feature": "FG-14",
+    "branch": "feat/fg14-task-inv-002-release-an-unused-stock-reservat",
+    "owner": "Backend Engineer",
+    "goal": "melepas reservasi stok yang tidak lagi diperlukan",
+    "tests": [
+      "UT-INV-002",
+      "IT-INV-002",
+      "E2E-INV-002",
+      "K6-INV-002"
+    ],
+    "plan": "04-features/FG-14-inventory/IMPLEMENTATION-PLAN.md",
+    "evidence": [],
+    "dependencies": [
+      "FG-13"
+    ],
+    "sprint": "P2-02",
+    "evidence_expected": [
+      "affected tests",
+      "contract diff",
+      "authorization proof",
+      "migration reference when applicable"
+    ]
+  },
+  {
+    "id": "TASK-PUR-002",
+    "feature": "FG-15",
+    "branch": "feat/fg15-task-pur-002-record-partial-goods-receipt",
+    "owner": "Backend Engineer",
+    "goal": "mencatat penerimaan barang sebagian",
+    "tests": [
+      "UT-PUR-002",
+      "IT-PUR-002",
+      "E2E-PUR-002",
+      "K6-PUR-002"
+    ],
+    "plan": "04-features/FG-15-procurement/IMPLEMENTATION-PLAN.md",
+    "evidence": [],
+    "dependencies": [
+      "FG-13"
+    ],
+    "sprint": "P2-02",
+    "evidence_expected": [
+      "affected tests",
+      "contract diff",
+      "authorization proof",
+      "migration reference when applicable"
+    ]
+  },
+  {
+    "id": "TASK-FIN-002",
+    "feature": "FG-16",
+    "branch": "feat/fg16-task-fin-002-record-business-income",
+    "owner": "Backend Engineer",
+    "goal": "mencatat pemasukan usaha",
+    "tests": [
+      "UT-FIN-002",
+      "IT-FIN-002",
+      "E2E-FIN-002",
+      "K6-FIN-002"
+    ],
+    "plan": "04-features/FG-16-finance/IMPLEMENTATION-PLAN.md",
+    "evidence": [],
+    "dependencies": [
+      "FG-04"
+    ],
+    "sprint": "P2-02",
+    "evidence_expected": [
+      "affected tests",
+      "contract diff",
+      "authorization proof",
+      "migration reference when applicable"
+    ]
+  },
+  {
+    "id": "TASK-ANA-002",
+    "feature": "FG-17",
+    "branch": "feat/fg17-task-ana-002-compare-equivalent-periods",
+    "owner": "Backend Engineer",
+    "goal": "membandingkan periode yang setara",
+    "tests": [
+      "UT-ANA-002",
+      "IT-ANA-002",
+      "E2E-ANA-002",
+      "K6-ANA-002"
+    ],
+    "plan": "04-features/FG-17-analytics/IMPLEMENTATION-PLAN.md",
+    "evidence": [],
+    "dependencies": [],
+    "sprint": "P3-02",
+    "evidence_expected": [
+      "affected tests",
+      "contract diff",
+      "authorization proof",
+      "migration reference when applicable"
+    ]
+  },
+  {
+    "id": "TASK-TWN-002",
+    "feature": "FG-18",
+    "branch": "feat/fg18-task-twn-002-compare-deterministic-business-s",
+    "owner": "Backend Engineer",
+    "goal": "membandingkan snapshot usaha deterministik",
+    "tests": [
+      "UT-TWN-002",
+      "IT-TWN-002",
+      "E2E-TWN-002",
+      "K6-TWN-002"
+    ],
+    "plan": "04-features/FG-18-digital-twin/IMPLEMENTATION-PLAN.md",
+    "evidence": [],
+    "dependencies": [
+      "FG-17"
+    ],
+    "sprint": "P3-02",
+    "evidence_expected": [
+      "affected tests",
+      "contract diff",
+      "authorization proof",
+      "migration reference when applicable"
+    ]
+  },
+  {
+    "id": "TASK-SIM-002",
+    "feature": "FG-19",
+    "branch": "feat/fg19-task-sim-002-compare-multiple-price-scenarios",
+    "owner": "Backend Engineer",
+    "goal": "membandingkan beberapa skenario harga",
+    "tests": [
+      "UT-SIM-002",
+      "IT-SIM-002",
+      "E2E-SIM-002",
+      "K6-SIM-002"
+    ],
+    "plan": "04-features/FG-19-sandbox/IMPLEMENTATION-PLAN.md",
+    "evidence": [],
+    "dependencies": [
+      "FG-18"
+    ],
+    "sprint": "P6-02",
+    "evidence_expected": [
+      "affected tests",
+      "contract diff",
+      "authorization proof",
+      "migration reference when applicable"
+    ]
+  },
+  {
+    "id": "TASK-SIG-002",
+    "feature": "FG-20",
+    "branch": "feat/fg20-task-sig-002-acknowledge-a-reviewed-business",
+    "owner": "AI Engineer",
+    "goal": "mengakui sinyal usaha yang telah ditinjau",
+    "tests": [
+      "UT-SIG-002",
+      "IT-SIG-002",
+      "E2E-SIG-002",
+      "K6-SIG-002"
+    ],
+    "plan": "04-features/FG-20-proactive-intelligence/IMPLEMENTATION-PLAN.md",
+    "evidence": [],
+    "dependencies": [
+      "FG-17"
+    ],
+    "sprint": "P5-02",
+    "evidence_expected": [
+      "affected tests",
+      "contract diff",
+      "authorization proof",
+      "migration reference when applicable"
+    ]
+  },
+  {
+    "id": "TASK-ACT-002",
+    "feature": "FG-21",
+    "branch": "feat/fg21-task-act-002-cancel-an-unapproved-action-prop",
+    "owner": "Backend Engineer",
+    "goal": "membatalkan usulan tindakan yang belum disetujui",
+    "tests": [
+      "UT-ACT-002",
+      "IT-ACT-002",
+      "E2E-ACT-002",
+      "K6-ACT-002"
+    ],
+    "plan": "04-features/FG-21-action-center/IMPLEMENTATION-PLAN.md",
+    "evidence": [],
+    "dependencies": [
+      "FG-04"
+    ],
+    "sprint": "P5-02",
+    "evidence_expected": [
+      "affected tests",
+      "contract diff",
+      "authorization proof",
+      "migration reference when applicable"
+    ]
+  },
+  {
+    "id": "TASK-APR-002",
+    "feature": "FG-22",
+    "branch": "feat/fg22-task-apr-002-request-revision-of-an-unsuitabl",
+    "owner": "Backend Engineer",
+    "goal": "meminta revisi atas usulan yang belum layak",
+    "tests": [
+      "UT-APR-002",
+      "IT-APR-002",
+      "E2E-APR-002",
+      "K6-APR-002"
+    ],
+    "plan": "04-features/FG-22-approval/IMPLEMENTATION-PLAN.md",
+    "evidence": [],
+    "dependencies": [
+      "FG-21",
+      "FG-34"
+    ],
+    "sprint": "P5-02",
+    "evidence_expected": [
+      "affected tests",
+      "contract diff",
+      "authorization proof",
+      "migration reference when applicable"
+    ]
+  },
+  {
+    "id": "TASK-EXE-002",
+    "feature": "FG-23",
+    "branch": "feat/fg23-task-exe-002-retry-a-failed-workflow-step-saf",
+    "owner": "Backend Engineer",
+    "goal": "mencoba ulang langkah alur kerja yang gagal dengan aman",
+    "tests": [
+      "UT-EXE-002",
+      "IT-EXE-002",
+      "E2E-EXE-002",
+      "K6-EXE-002"
+    ],
+    "plan": "04-features/FG-23-execution/IMPLEMENTATION-PLAN.md",
+    "evidence": [],
+    "dependencies": [
+      "FG-22"
+    ],
+    "sprint": "P5-02",
+    "evidence_expected": [
+      "affected tests",
+      "contract diff",
+      "authorization proof",
+      "migration reference when applicable"
+    ]
+  },
+  {
+    "id": "TASK-OUT-002",
+    "feature": "FG-24",
+    "branch": "feat/fg24-task-out-002-record-feedback-on-measured-outc",
+    "owner": "Backend Engineer",
+    "goal": "mencatat umpan balik atas hasil terukur",
+    "tests": [
+      "UT-OUT-002",
+      "IT-OUT-002",
+      "E2E-OUT-002",
+      "K6-OUT-002"
+    ],
+    "plan": "04-features/FG-24-outcome/IMPLEMENTATION-PLAN.md",
+    "evidence": [],
+    "dependencies": [
+      "FG-23"
+    ],
+    "sprint": "P5-02",
+    "evidence_expected": [
+      "affected tests",
+      "contract diff",
+      "authorization proof",
+      "migration reference when applicable"
+    ]
+  },
+  {
+    "id": "TASK-MED-002",
+    "feature": "FG-25",
+    "branch": "feat/fg25-task-med-002-correct-extracted-receipt-data-b",
+    "owner": "Backend Engineer",
+    "goal": "memperbaiki hasil ekstraksi nota sebelum konfirmasi",
+    "tests": [
+      "UT-MED-002",
+      "IT-MED-002",
+      "E2E-MED-002",
+      "K6-MED-002"
+    ],
+    "plan": "04-features/FG-25-multimodal/IMPLEMENTATION-PLAN.md",
+    "evidence": [],
+    "dependencies": [
+      "FG-04"
+    ],
+    "sprint": "P4-02",
+    "evidence_expected": [
+      "affected tests",
+      "contract diff",
+      "authorization proof",
+      "migration reference when applicable"
+    ]
+  },
+  {
+    "id": "TASK-KNO-002",
+    "feature": "FG-26",
+    "branch": "feat/fg26-task-kno-002-archive-an-obsolete-knowledge-ve",
+    "owner": "AI Engineer",
+    "goal": "mengarsipkan versi pengetahuan yang usang",
+    "tests": [
+      "UT-KNO-002",
+      "IT-KNO-002",
+      "E2E-KNO-002",
+      "K6-KNO-002"
+    ],
+    "plan": "04-features/FG-26-knowledge/IMPLEMENTATION-PLAN.md",
+    "evidence": [],
+    "dependencies": [
+      "FG-04"
+    ],
+    "sprint": "P4-02",
+    "evidence_expected": [
+      "affected tests",
+      "contract diff",
+      "authorization proof",
+      "migration reference when applicable"
+    ]
+  },
+  {
+    "id": "TASK-KGR-002",
+    "feature": "FG-27",
+    "branch": "feat/fg27-task-kgr-002-resolve-an-ambiguous-product-ent",
+    "owner": "AI Engineer",
+    "goal": "memastikan entitas produk yang ambigu",
+    "tests": [
+      "UT-KGR-002",
+      "IT-KGR-002",
+      "E2E-KGR-002",
+      "K6-KGR-002"
+    ],
+    "plan": "04-features/FG-27-knowledge-graph/IMPLEMENTATION-PLAN.md",
+    "evidence": [],
+    "dependencies": [
+      "FG-26"
+    ],
+    "sprint": "P4-02",
+    "evidence_expected": [
+      "affected tests",
+      "contract diff",
+      "authorization proof",
+      "migration reference when applicable"
+    ]
+  },
+  {
+    "id": "TASK-MEM-002",
+    "feature": "FG-28",
+    "branch": "feat/fg28-task-mem-002-revoke-a-confirmed-preference-me",
+    "owner": "AI Engineer",
+    "goal": "mencabut memori preferensi yang telah dikonfirmasi",
+    "tests": [
+      "UT-MEM-002",
+      "IT-MEM-002",
+      "E2E-MEM-002",
+      "K6-MEM-002"
+    ],
+    "plan": "04-features/FG-28-memory/IMPLEMENTATION-PLAN.md",
+    "evidence": [],
+    "dependencies": [
+      "FG-26"
+    ],
+    "sprint": "P4-02",
+    "evidence_expected": [
+      "affected tests",
+      "contract diff",
+      "authorization proof",
+      "migration reference when applicable"
+    ]
+  },
+  {
+    "id": "TASK-PER-002",
+    "feature": "FG-29",
+    "branch": "feat/fg29-task-per-002-reset-personalization-to-default",
+    "owner": "Backend Engineer",
+    "goal": "mengembalikan personalisasi ke pengaturan awal",
+    "tests": [
+      "UT-PER-002",
+      "IT-PER-002",
+      "E2E-PER-002",
+      "K6-PER-002"
+    ],
+    "plan": "04-features/FG-29-personalization/IMPLEMENTATION-PLAN.md",
+    "evidence": [],
+    "dependencies": [
+      "FG-28"
+    ],
+    "sprint": "P8-02",
+    "evidence_expected": [
+      "affected tests",
+      "contract diff",
+      "authorization proof",
+      "migration reference when applicable"
+    ]
+  },
+  {
+    "id": "TASK-LRN-002",
+    "feature": "FG-30",
+    "branch": "feat/fg30-task-lrn-002-review-an-improvement-hypothesis",
+    "owner": "AI Engineer",
+    "goal": "meninjau hipotesis perbaikan sebelum diaktifkan",
+    "tests": [
+      "UT-LRN-002",
+      "IT-LRN-002",
+      "E2E-LRN-002",
+      "K6-LRN-002"
+    ],
+    "plan": "04-features/FG-30-learning/IMPLEMENTATION-PLAN.md",
+    "evidence": [],
+    "dependencies": [
+      "FG-24"
+    ],
+    "sprint": "P8-02",
+    "evidence_expected": [
+      "affected tests",
+      "contract diff",
+      "authorization proof",
+      "migration reference when applicable"
+    ]
+  },
+  {
+    "id": "TASK-INT-002",
+    "feature": "FG-31",
+    "branch": "feat/fg31-task-int-002-disconnect-an-external-provider",
+    "owner": "Backend Engineer",
+    "goal": "memutus koneksi penyedia eksternal",
+    "tests": [
+      "UT-INT-002",
+      "IT-INT-002",
+      "E2E-INT-002",
+      "K6-INT-002"
+    ],
+    "plan": "04-features/FG-31-integrations/IMPLEMENTATION-PLAN.md",
+    "evidence": [],
+    "dependencies": [
+      "FG-36"
+    ],
+    "sprint": "P7-02",
+    "evidence_expected": [
+      "affected tests",
+      "contract diff",
+      "authorization proof",
+      "migration reference when applicable"
+    ]
+  },
+  {
+    "id": "TASK-SYN-002",
+    "feature": "FG-32",
+    "branch": "feat/fg32-task-syn-002-confirm-partial-import-after-pre",
+    "owner": "Backend Engineer",
+    "goal": "mengonfirmasi impor sebagian setelah pratinjau",
+    "tests": [
+      "UT-SYN-002",
+      "IT-SYN-002",
+      "E2E-SYN-002",
+      "K6-SYN-002"
+    ],
+    "plan": "04-features/FG-32-import-sync/IMPLEMENTATION-PLAN.md",
+    "evidence": [],
+    "dependencies": [
+      "FG-13"
+    ],
+    "sprint": "P7-02",
+    "evidence_expected": [
+      "affected tests",
+      "contract diff",
+      "authorization proof",
+      "migration reference when applicable"
+    ]
+  },
+  {
+    "id": "TASK-TEM-002",
+    "feature": "FG-33",
+    "branch": "feat/fg33-task-tem-002-remove-a-member-and-revoke-acces",
+    "owner": "Backend Engineer",
+    "goal": "menghapus anggota dan mencabut akses",
+    "tests": [
+      "UT-TEM-002",
+      "IT-TEM-002",
+      "E2E-TEM-002",
+      "K6-TEM-002"
+    ],
+    "plan": "04-features/FG-33-team/IMPLEMENTATION-PLAN.md",
+    "evidence": [],
+    "dependencies": [
+      "FG-04"
+    ],
+    "sprint": "P1-02",
+    "evidence_expected": [
+      "affected tests",
+      "contract diff",
+      "authorization proof",
+      "migration reference when applicable"
+    ]
+  },
+  {
+    "id": "TASK-POL-002",
+    "feature": "FG-34",
+    "branch": "feat/fg34-task-pol-002-activate-a-new-policy-revision",
+    "owner": "Backend Engineer",
+    "goal": "mengaktifkan revisi kebijakan baru",
+    "tests": [
+      "UT-POL-002",
+      "IT-POL-002",
+      "E2E-POL-002",
+      "K6-POL-002"
+    ],
+    "plan": "04-features/FG-34-automation-policy/IMPLEMENTATION-PLAN.md",
+    "evidence": [],
+    "dependencies": [
+      "FG-33"
+    ],
+    "sprint": "P5-02",
+    "evidence_expected": [
+      "affected tests",
+      "contract diff",
+      "authorization proof",
+      "migration reference when applicable"
+    ]
+  },
+  {
+    "id": "TASK-NTF-002",
+    "feature": "FG-35",
+    "branch": "feat/fg35-task-ntf-002-change-notification-preferences",
+    "owner": "Backend Engineer",
+    "goal": "mengubah preferensi pemberitahuan per kategori",
+    "tests": [
+      "UT-NTF-002",
+      "IT-NTF-002",
+      "E2E-NTF-002",
+      "K6-NTF-002"
+    ],
+    "plan": "04-features/FG-35-notifications/IMPLEMENTATION-PLAN.md",
+    "evidence": [],
+    "dependencies": [
+      "FG-04"
+    ],
+    "sprint": "P7-02",
+    "evidence_expected": [
+      "affected tests",
+      "contract diff",
+      "authorization proof",
+      "migration reference when applicable"
+    ]
+  },
+  {
+    "id": "TASK-SEC-002",
+    "feature": "FG-36",
+    "branch": "feat/fg36-task-sec-002-revoke-optional-ai-processing-co",
+    "owner": "Backend Engineer",
+    "goal": "mencabut persetujuan pemrosesan AI opsional",
+    "tests": [
+      "UT-SEC-002",
+      "IT-SEC-002",
+      "E2E-SEC-002",
+      "K6-SEC-002"
+    ],
+    "plan": "04-features/FG-36-settings-security/IMPLEMENTATION-PLAN.md",
+    "evidence": [],
+    "dependencies": [
+      "FG-04"
+    ],
+    "sprint": "P1-02",
+    "evidence_expected": [
+      "affected tests",
+      "contract diff",
+      "authorization proof",
+      "migration reference when applicable"
+    ]
+  },
+  {
+    "id": "TASK-BIL-002",
+    "feature": "FG-37",
+    "branch": "feat/fg37-task-bil-002-handle-a-reached-plan-quota",
+    "owner": "Backend Engineer",
+    "goal": "menangani kuota paket yang telah tercapai",
+    "tests": [
+      "UT-BIL-002",
+      "IT-BIL-002",
+      "E2E-BIL-002",
+      "K6-BIL-002"
+    ],
+    "plan": "04-features/FG-37-billing/IMPLEMENTATION-PLAN.md",
+    "evidence": [],
+    "dependencies": [
+      "FG-04"
+    ],
+    "sprint": "P8-02",
+    "evidence_expected": [
+      "affected tests",
+      "contract diff",
+      "authorization proof",
+      "migration reference when applicable"
+    ]
+  },
+  {
+    "id": "TASK-SUP-002",
+    "feature": "FG-38",
+    "branch": "feat/fg38-task-sup-002-redact-secrets-from-a-support-ti",
+    "owner": "Backend Engineer",
+    "goal": "menyunting rahasia dari tiket dukungan",
+    "tests": [
+      "UT-SUP-002",
+      "IT-SUP-002",
+      "E2E-SUP-002",
+      "K6-SUP-002"
+    ],
+    "plan": "04-features/FG-38-support/IMPLEMENTATION-PLAN.md",
+    "evidence": [],
+    "dependencies": [
+      "FG-36"
+    ],
+    "sprint": "P8-02",
+    "evidence_expected": [
+      "affected tests",
+      "contract diff",
+      "authorization proof",
+      "migration reference when applicable"
+    ]
+  },
+  {
+    "id": "TASK-ADM-002",
+    "feature": "FG-39",
+    "branch": "feat/fg39-task-adm-002-revoke-temporary-support-access",
+    "owner": "Backend Engineer",
+    "goal": "mencabut akses dukungan sementara",
+    "tests": [
+      "UT-ADM-002",
+      "IT-ADM-002",
+      "E2E-ADM-002",
+      "K6-ADM-002"
+    ],
+    "plan": "04-features/FG-39-administration/IMPLEMENTATION-PLAN.md",
+    "evidence": [],
+    "dependencies": [
+      "FG-38"
+    ],
+    "sprint": "P8-02",
+    "evidence_expected": [
+      "affected tests",
+      "contract diff",
+      "authorization proof",
+      "migration reference when applicable"
+    ]
+  },
+  {
+    "id": "TASK-AUT-003",
+    "feature": "FG-02",
+    "branch": "feat/fg02-task-aut-003-email-verification",
+    "owner": "Backend Engineer",
+    "goal": "memverifikasi alamat email",
+    "tests": [
+      "UT-AUT-003",
+      "IT-AUT-003",
+      "E2E-AUT-003",
+      "K6-AUT-003"
+    ],
+    "plan": "04-features/FG-02-authentication/IMPLEMENTATION-PLAN.md",
+    "evidence": [],
+    "dependencies": [],
+    "sprint": "P1-03",
+    "evidence_expected": [
+      "affected tests",
+      "contract diff",
+      "authorization proof",
+      "migration reference when applicable"
+    ]
+  },
+  {
+    "id": "TASK-AUT-004",
+    "feature": "FG-02",
+    "branch": "feat/fg02-task-aut-004-session-revocation",
+    "owner": "Backend Engineer",
+    "goal": "mengakhiri sesi akun",
+    "tests": [
+      "UT-AUT-004",
+      "IT-AUT-004",
+      "E2E-AUT-004",
+      "K6-AUT-004"
+    ],
+    "plan": "04-features/FG-02-authentication/IMPLEMENTATION-PLAN.md",
+    "evidence": [],
+    "dependencies": [],
+    "sprint": "P1-04",
+    "evidence_expected": [
+      "affected tests",
+      "contract diff",
+      "authorization proof",
+      "migration reference when applicable"
+    ]
+  },
+  {
+    "id": "TASK-AUT-005",
+    "feature": "FG-02",
+    "branch": "feat/fg02-task-aut-005-account-deactivation",
+    "owner": "Backend Engineer",
+    "goal": "menonaktifkan akun secara aman",
+    "tests": [
+      "UT-AUT-005",
+      "IT-AUT-005",
+      "E2E-AUT-005",
+      "K6-AUT-005"
+    ],
+    "plan": "04-features/FG-02-authentication/IMPLEMENTATION-PLAN.md",
+    "evidence": [],
+    "dependencies": [],
+    "sprint": "P1-05",
+    "evidence_expected": [
+      "affected tests",
+      "contract diff",
+      "authorization proof",
+      "migration reference when applicable"
+    ]
+  },
+  {
+    "id": "TASK-SAL-003",
+    "feature": "FG-10",
+    "branch": "feat/fg10-task-sal-003-order-payment",
+    "owner": "Backend Engineer",
+    "goal": "mencatat pembayaran pesanan",
+    "tests": [
+      "UT-SAL-003",
+      "IT-SAL-003",
+      "E2E-SAL-003",
+      "K6-SAL-003"
+    ],
+    "plan": "04-features/FG-10-sales/IMPLEMENTATION-PLAN.md",
+    "evidence": [],
+    "dependencies": [
+      "FG-12",
+      "FG-13"
+    ],
+    "sprint": "P2-03",
+    "evidence_expected": [
+      "affected tests",
+      "contract diff",
+      "authorization proof",
+      "migration reference when applicable"
+    ]
+  },
+  {
+    "id": "TASK-SAL-004",
+    "feature": "FG-10",
+    "branch": "feat/fg10-task-sal-004-return-refund",
+    "owner": "Backend Engineer",
+    "goal": "mencatat retur dan pengembalian dana",
+    "tests": [
+      "UT-SAL-004",
+      "IT-SAL-004",
+      "E2E-SAL-004",
+      "K6-SAL-004"
+    ],
+    "plan": "04-features/FG-10-sales/IMPLEMENTATION-PLAN.md",
+    "evidence": [],
+    "dependencies": [
+      "FG-12",
+      "FG-13"
+    ],
+    "sprint": "P2-04",
+    "evidence_expected": [
+      "affected tests",
+      "contract diff",
+      "authorization proof",
+      "migration reference when applicable"
+    ]
+  },
+  {
+    "id": "TASK-SAL-005",
+    "feature": "FG-10",
+    "branch": "feat/fg10-task-sal-005-order-fulfillment",
+    "owner": "Backend Engineer",
+    "goal": "mencatat pemenuhan dan pengiriman pesanan",
+    "tests": [
+      "UT-SAL-005",
+      "IT-SAL-005",
+      "E2E-SAL-005",
+      "K6-SAL-005"
+    ],
+    "plan": "04-features/FG-10-sales/IMPLEMENTATION-PLAN.md",
+    "evidence": [],
+    "dependencies": [
+      "FG-12",
+      "FG-13"
+    ],
+    "sprint": "P2-05",
+    "evidence_expected": [
+      "affected tests",
+      "contract diff",
+      "authorization proof",
+      "migration reference when applicable"
+    ]
+  },
+  {
+    "id": "TASK-INV-003",
+    "feature": "FG-14",
+    "branch": "feat/fg14-task-inv-003-stock-transfer",
+    "owner": "Backend Engineer",
+    "goal": "memindahkan stok antar lokasi",
+    "tests": [
+      "UT-INV-003",
+      "IT-INV-003",
+      "E2E-INV-003",
+      "K6-INV-003"
+    ],
+    "plan": "04-features/FG-14-inventory/IMPLEMENTATION-PLAN.md",
+    "evidence": [],
+    "dependencies": [
+      "FG-13"
+    ],
+    "sprint": "P2-03",
+    "evidence_expected": [
+      "affected tests",
+      "contract diff",
+      "authorization proof",
+      "migration reference when applicable"
+    ]
+  },
+  {
+    "id": "TASK-INV-004",
+    "feature": "FG-14",
+    "branch": "feat/fg14-task-inv-004-stock-reconciliation",
+    "owner": "Backend Engineer",
+    "goal": "merekonsiliasi jumlah fisik dengan saldo stok",
+    "tests": [
+      "UT-INV-004",
+      "IT-INV-004",
+      "E2E-INV-004",
+      "K6-INV-004"
+    ],
+    "plan": "04-features/FG-14-inventory/IMPLEMENTATION-PLAN.md",
+    "evidence": [],
+    "dependencies": [
+      "FG-13"
+    ],
+    "sprint": "P2-04",
+    "evidence_expected": [
+      "affected tests",
+      "contract diff",
+      "authorization proof",
+      "migration reference when applicable"
+    ]
+  },
+  {
+    "id": "TASK-AUT-006",
+    "feature": "FG-02",
+    "branch": "feat/fg02-task-aut-006-login",
+    "owner": "Backend Engineer",
+    "goal": "masuk dengan email dan sandi",
+    "tests": [
+      "UT-AUT-006",
+      "IT-AUT-006",
+      "E2E-AUT-006",
+      "K6-AUT-006"
+    ],
+    "plan": "04-features/FG-02-authentication/IMPLEMENTATION-PLAN.md",
+    "evidence": [],
+    "dependencies": [],
+    "sprint": "P1-06",
+    "evidence_expected": [
+      "affected tests",
+      "contract status and route evidence",
+      "authorization proof",
+      "audit evidence"
+    ]
+  }
+]

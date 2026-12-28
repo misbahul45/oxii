@@ -1,0 +1,91 @@
+# PRODUCT-REQUIREMENTS
+
+- **REQ-PUB-001** · membuka ringkasan produk. Hasilnya tautan pendaftaran tampil tanpa sesi.
+- **REQ-AUT-001** · mendaftarkan email dan sandi. Hasilnya akun menunggu verifikasi email.
+- **REQ-ONB-001** · mengonfirmasi jenis usaha dan target omzet. Hasilnya profil menyimpan jawaban yang dikonfirmasi.
+- **REQ-WSP-001** · memilih ruang kerja berdasarkan slug. Hasilnya hanya data ruang kerja terpilih yang tampil.
+- **REQ-CMD-001** · memilih periode ringkasan penjualan. Hasilnya kartu omzet menyertakan periode dan sumber.
+- **REQ-COP-001** · menanyakan kebijakan retur. Hasilnya jawaban mencantumkan kutipan dokumen aktif.
+- **REQ-STR-001** · menentukan target margin dan tenggat. Hasilnya rencana mencatat selisih dari margin awal.
+- **REQ-MKT-001** · mencatat harga pesaing beserta sumber. Hasilnya observasi menampilkan tanggal dan asal harga.
+- **REQ-CAM-001** · menyusun kampanye dengan batas biaya. Hasilnya draf memuat sasaran tanpa mengirim pesan.
+- **REQ-SAL-001** · mengonfirmasi dua unit produk dalam pesanan. Hasilnya pesanan menyimpan harga saat konfirmasi dan reservasi dua unit.
+- **REQ-INB-001** · menautkan percakapan ke pelanggan. Hasilnya riwayat tampil pada satu pelanggan yang dipilih.
+- **REQ-CUS-001** · mencatat nama dan kode pelanggan. Hasilnya kode dapat dicari dalam ruang kerja.
+- **REQ-PRD-001** · mendaftarkan SKU dan nama produk. Hasilnya produk muncul tepat sekali saat dicari lewat SKU.
+- **REQ-INV-001** · mencadangkan satu unit stok terakhir. Hasilnya stok tersedia nol dan stok fisik tetap satu.
+- **REQ-PUR-001** · mencatat pesanan pembelian ke pemasok. Hasilnya total mengikuti kuantitas dikali harga tanpa menambah stok.
+- **REQ-FIN-001** · membukukan pengeluaran Rp25000. Hasilnya saldo akun berkurang tepat Rp25000.
+- **REQ-ANA-001** · menghitung omzet pesanan terpenuhi per hari. Hasilnya hasil mengecualikan pesanan batal.
+- **REQ-TWN-001** · membekukan kondisi bisnis per tanggal. Hasilnya snapshot mencatat versi metrik dan waktu potong.
+- **REQ-SIM-001** · menguji kenaikan harga sepuluh persen. Hasilnya selisih margin tampil tanpa mengubah harga aktif.
+- **REQ-SIG-001** · meninjau sinyal penurunan omzet. Hasilnya peringatan menunjukkan nilai awal dan selisih.
+- **REQ-ACT-001** · mengajukan perubahan harga beserta alasan. Hasilnya usulan berversi menunggu keputusan tanpa efek eksternal.
+- **REQ-APR-001** · menyetujui versi usulan yang ditampilkan. Hasilnya keputusan terikat pada versi dan identitas penyetuju.
+- **REQ-EXE-001** · menjalankan usulan yang disetujui. Hasilnya satu pekerjaan memiliki bukti hasil untuk versi tersebut.
+- **REQ-OUT-001** · membandingkan hasil tindakan dengan target. Hasilnya evaluasi mencatat selisih dan jendela pengukuran.
+- **REQ-MED-001** · mengunggah foto nota. Hasilnya pratinjau menunggu konfirmasi tanpa pembukuan.
+- **REQ-KNO-001** · menerbitkan revisi panduan retur. Hasilnya pencarian mengutip versi yang diterbitkan.
+- **REQ-KGR-001** · menautkan produk ke sumber pengetahuan. Hasilnya relasi menyertakan bukti yang dapat dibuka.
+- **REQ-MEM-001** · mengonfirmasi preferensi dengan bukti. Hasilnya memori dapat ditinjau dan dicabut.
+- **REQ-PER-001** · memilih urutan kartu ringkasan. Hasilnya urutan tersimpan hanya untuk akun sendiri.
+- **REQ-LRN-001** · mencatat hipotesis dari evaluasi. Hasilnya hipotesis menautkan bukti tanpa mengubah kebijakan aktif.
+- **REQ-INT-001** · mengizinkan koneksi baca katalog. Hasilnya koneksi mencatat cakupan dan waktu persetujuan.
+- **REQ-SYN-001** · memeriksa baris impor SKU. Hasilnya pratinjau memisahkan konflik sebelum penerapan.
+- **REQ-TEM-001** · mengundang anggota dengan peran terbatas. Hasilnya undangan berlaku sekali dan memiliki tenggat.
+- **REQ-POL-001** · menetapkan batas persetujuan pengeluaran. Hasilnya versi kebijakan baru berlaku untuk usulan berikutnya.
+- **REQ-NTF-001** · menandai pemberitahuan sebagai dibaca. Hasilnya jumlah belum dibaca berkurang sekali.
+- **REQ-SEC-001** · mencabut izin pemrosesan opsional. Hasilnya riwayat mencatat pencabutan dan tujuan pemrosesan.
+- **REQ-BIL-001** · memeriksa konsumsi kuota bulanan. Hasilnya sisa kuota memakai hak paket periode aktif.
+- **REQ-SUP-001** · membuka tiket dengan kode insiden. Hasilnya tiket memiliki nomor pelacakan tanpa akses otomatis ke data.
+- **REQ-ADM-001** · meninjau permintaan akses dukungan terbatas. Hasilnya jejak audit memuat alasan dan masa berlaku akses.
+- **REQ-PUB-002** · membuka panduan penggunaan dan informasi privasi. Hasilnya tautan panduan dan privasi tampil tanpa sesi.
+- **REQ-AUT-002** · meminta reset kata sandi. Hasilnya tautan sekali pakai dikirim ke alamat terverifikasi tanpa mengungkap apakah akun terdaftar.
+- **REQ-ONB-002** · melengkapi profil usaha secara manual. Hasilnya nama, kategori, lokasi, dan target usaha tersimpan sebagai draf onboarding.
+- **REQ-WSP-002** · berpindah ruang kerja aktif. Hasilnya pembacaan berikutnya memakai ruang kerja yang dipilih.
+- **REQ-CMD-002** · menyimpan periode ringkasan pilihan. Hasilnya ringkasan menampilkan periode, zona waktu, dan sumber metrik yang dipilih.
+- **REQ-COP-002** · menjawab pertanyaan usaha dengan bukti. Hasilnya jawaban menyertakan rujukan sumber berwenang dan batas kepastian.
+- **REQ-STR-002** · meninjau kemajuan strategi terhadap KPI. Hasilnya kemajuan dihitung dari baseline, target, dan periode yang disepakati.
+- **REQ-MKT-002** · membandingkan observasi harga pesaing. Hasilnya perbandingan menunjukkan produk, harga, sumber, dan waktu observasi.
+- **REQ-CAM-002** · menyetujui kampanye sebelum penjadwalan. Hasilnya kampanye hanya dijadwalkan setelah tinjauan dan pemeriksaan anggaran.
+- **REQ-SAL-002** · membatalkan pesanan sebelum pemenuhan. Hasilnya pesanan dibatalkan dan reservasi stok dilepas satu kali.
+- **REQ-INB-002** · menetapkan prospek kepada staf aktif. Hasilnya penugasan dan riwayat perubahan tercatat.
+- **REQ-CUS-002** · memperbarui kontak pelanggan dengan persetujuan. Hasilnya kontak baru tersimpan dan perubahan sensitif diaudit.
+- **REQ-PRD-002** · mengarsipkan produk tanpa menghapus riwayat. Hasilnya produk tidak tersedia untuk pesanan baru dan tetap ada di riwayat.
+- **REQ-INV-002** · melepas reservasi stok yang tidak lagi diperlukan. Hasilnya stok tersedia bertambah satu kali dan riwayat pergerakan tetap utuh.
+- **REQ-PUR-002** · mencatat penerimaan barang sebagian. Hasilnya jumlah diterima dan sisa pesanan pembelian tercatat terpisah.
+- **REQ-FIN-002** · mencatat pemasukan usaha. Hasilnya akun, nilai, mata uang, tanggal efektif, dan kategori tercatat di ledger.
+- **REQ-ANA-002** · membandingkan periode yang setara. Hasilnya perbandingan mencantumkan periode, zona waktu, sumber, dan perubahan nilai.
+- **REQ-TWN-002** · membandingkan snapshot usaha deterministik. Hasilnya selisih metrik memakai versi sumber dan waktu potong yang tercatat.
+- **REQ-SIM-002** · membandingkan beberapa skenario harga. Hasilnya proyeksi dan asumsi tampil berdampingan tanpa mengubah data operasional.
+- **REQ-SIG-002** · mengakui sinyal usaha yang telah ditinjau. Hasilnya status, alasan, aktor, dan waktu tinjau tercatat.
+- **REQ-ACT-002** · membatalkan usulan tindakan yang belum disetujui. Hasilnya usulan dibatalkan dan tidak dapat masuk antrean eksekusi.
+- **REQ-APR-002** · meminta revisi atas usulan yang belum layak. Hasilnya usulan kembali ke status revisi dengan alasan dan versi sumber.
+- **REQ-EXE-002** · mencoba ulang langkah alur kerja yang gagal dengan aman. Hasilnya langkah gagal dilanjutkan tanpa mengulang langkah yang sudah selesai.
+- **REQ-OUT-002** · mencatat umpan balik atas hasil terukur. Hasilnya umpan balik terhubung ke jendela ukur, hasil, dan tindakan asal.
+- **REQ-MED-002** · memperbaiki hasil ekstraksi nota sebelum konfirmasi. Hasilnya koreksi tampil pada pratinjau sebelum disimpan.
+- **REQ-KNO-002** · mengarsipkan versi pengetahuan yang usang. Hasilnya versi lama tidak dipakai pada pencarian baru dan tetap dapat diaudit.
+- **REQ-KGR-002** · memastikan entitas produk yang ambigu. Hasilnya tautan graph dibuat setelah identitas dan bukti dipastikan.
+- **REQ-MEM-002** · mencabut memori preferensi yang telah dikonfirmasi. Hasilnya memori tidak dipakai pada konteks baru dan koreksi tercatat.
+- **REQ-PER-002** · mengembalikan personalisasi ke pengaturan awal. Hasilnya urutan kartu dan kepadatan informasi kembali ke nilai awal tanpa mengubah data usaha.
+- **REQ-LRN-002** · meninjau hipotesis perbaikan sebelum diaktifkan. Hasilnya hipotesis mencatat bukti, peninjau, versi kebijakan, dan keputusan.
+- **REQ-INT-002** · memutus koneksi penyedia eksternal. Hasilnya rujukan kredensial dicabut dan sinkronisasi berikutnya berhenti.
+- **REQ-SYN-002** · mengonfirmasi impor sebagian setelah pratinjau. Hasilnya baris valid diterapkan dan baris gagal tetap tersedia untuk diperbaiki.
+- **REQ-TEM-002** · menghapus anggota dan mencabut akses. Hasilnya akses anggota berhenti dan pekerjaan aktif dialihkan dengan jejak audit.
+- **REQ-POL-002** · mengaktifkan revisi kebijakan baru. Hasilnya evaluasi baru memakai revisi aktif dan keputusan lama tetap dapat diaudit.
+- **REQ-NTF-002** · mengubah preferensi pemberitahuan per kategori. Hasilnya hanya kategori terpilih yang dikirim dan preferensi tersimpan per pengguna.
+- **REQ-SEC-002** · mencabut persetujuan pemrosesan AI opsional. Hasilnya pemrosesan opsional berikutnya berhenti dan status persetujuan terbaru tercatat.
+- **REQ-BIL-002** · menangani kuota paket yang telah tercapai. Hasilnya aksi di atas kuota ditolak dengan informasi pemakaian dan pilihan paket.
+- **REQ-SUP-002** · menyunting rahasia dari tiket dukungan. Hasilnya tiket menyimpan ringkasan tersunting tanpa kredensial atau token.
+- **REQ-ADM-002** · mencabut akses dukungan sementara. Hasilnya akses berakhir dan setiap penggunaan dapat diaudit.
+- **REQ-AUT-003** · memverifikasi alamat email. Hasilnya akun aktif setelah token sekali pakai yang cocok digunakan.
+- **REQ-AUT-004** · mengakhiri sesi akun. Hasilnya sesi terpilih dicabut dan permintaan terlindungi berikutnya ditolak.
+- **REQ-AUT-005** · menonaktifkan akun secara aman. Hasilnya akun tidak dapat masuk dan tindakan serta masa retensi dicatat.
+- **REQ-SAL-003** · mencatat pembayaran pesanan. Hasilnya pembayaran, mata uang, waktu, dan status terhubung ke pesanan yang benar.
+- **REQ-SAL-004** · mencatat retur dan pengembalian dana. Hasilnya retur merujuk barang yang dipenuhi dan refund tidak melebihi pembayaran tertangkap.
+- **REQ-SAL-005** · mencatat pemenuhan dan pengiriman pesanan. Hasilnya status pemenuhan dan bukti pengiriman terhubung ke pesanan dan tenant yang sama.
+- **REQ-INV-003** · memindahkan stok antar lokasi. Hasilnya mutasi keluar dan masuk seimbang dalam satu transaksi dan riwayat tetap utuh.
+- **REQ-INV-004** · merekonsiliasi jumlah fisik dengan saldo stok. Hasilnya selisih menghasilkan adjustment terlacak tanpa menghapus riwayat pergerakan.
+- **REQ-AUT-006** · masuk dengan email dan sandi. Hasilnya sesi web aktif untuk pengguna dan tenant yang sama dan audit login tercatat.
+
+[Daftar bagian](README.md)

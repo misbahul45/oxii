@@ -1,0 +1,13 @@
+# FG-30 · STATE-MACHINES
+
+SM-LRN-001 · Siklus interaksi learning
+
+```mermaid
+stateDiagram-v2
+    [*] --> draft
+    draft --> proposed: valid
+    draft --> draft: evaluasi belum lengkap
+    proposed --> [*]
+```
+
+Status ini menggambarkan alur pengguna. Nilai kolom penyimpanan mengikuti kontrak tabel.

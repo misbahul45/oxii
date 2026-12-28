@@ -1,0 +1,463 @@
+[
+  {
+    "id": "IDX-SQL-001",
+    "table": "users",
+    "name": "ix_users_email",
+    "cols": [
+      "email"
+    ],
+    "unique": false
+  },
+  {
+    "id": "IDX-SQL-002",
+    "table": "users",
+    "name": "ix_users_tenant_id",
+    "cols": [
+      "tenant_id"
+    ],
+    "unique": false
+  },
+  {
+    "id": "IDX-SQL-003",
+    "table": "users",
+    "name": "uq_users_email",
+    "cols": [
+      "email"
+    ],
+    "unique": true
+  },
+  {
+    "id": "IDX-SQL-004",
+    "table": "tenants",
+    "name": "uq_tenants_slug",
+    "cols": [
+      "slug"
+    ],
+    "unique": true
+  },
+  {
+    "id": "IDX-SQL-005",
+    "table": "business_profiles",
+    "name": "uq_business_profiles_tenant_id",
+    "cols": [
+      "tenant_id"
+    ],
+    "unique": true
+  },
+  {
+    "id": "IDX-SQL-006",
+    "table": "branches",
+    "name": "uq_branches_code",
+    "cols": [
+      "tenant_id",
+      "code"
+    ],
+    "unique": true
+  },
+  {
+    "id": "IDX-SQL-007",
+    "table": "audit_logs",
+    "name": "ix_audit_logs_tenant_id_created_at",
+    "cols": [
+      "tenant_id",
+      "created_at"
+    ],
+    "unique": false
+  },
+  {
+    "id": "IDX-SQL-008",
+    "table": "products",
+    "name": "uq_products_identity",
+    "cols": [
+      "tenant_id",
+      "id"
+    ],
+    "unique": true
+  },
+  {
+    "id": "IDX-SQL-009",
+    "table": "products",
+    "name": "uq_products_sku",
+    "cols": [
+      "tenant_id",
+      "sku"
+    ],
+    "unique": true
+  },
+  {
+    "id": "IDX-SQL-010",
+    "table": "product_prices",
+    "name": "uq_product_prices_product_id",
+    "cols": [
+      "tenant_id",
+      "product_id",
+      "effective_at"
+    ],
+    "unique": true
+  },
+  {
+    "id": "IDX-SQL-011",
+    "table": "customers",
+    "name": "uq_customers_code",
+    "cols": [
+      "tenant_id",
+      "code"
+    ],
+    "unique": true
+  },
+  {
+    "id": "IDX-SQL-012",
+    "table": "customers",
+    "name": "uq_customers_identity",
+    "cols": [
+      "tenant_id",
+      "id"
+    ],
+    "unique": true
+  },
+  {
+    "id": "IDX-SQL-013",
+    "table": "orders",
+    "name": "ix_orders_customer_id",
+    "cols": [
+      "tenant_id",
+      "customer_id"
+    ],
+    "unique": false
+  },
+  {
+    "id": "IDX-SQL-014",
+    "table": "orders",
+    "name": "uq_orders_identity",
+    "cols": [
+      "tenant_id",
+      "id"
+    ],
+    "unique": true
+  },
+  {
+    "id": "IDX-SQL-015",
+    "table": "orders",
+    "name": "uq_orders_reference",
+    "cols": [
+      "tenant_id",
+      "reference"
+    ],
+    "unique": true
+  },
+  {
+    "id": "IDX-SQL-016",
+    "table": "order_items",
+    "name": "ix_order_items_product_id",
+    "cols": [
+      "tenant_id",
+      "product_id"
+    ],
+    "unique": false
+  },
+  {
+    "id": "IDX-SQL-017",
+    "table": "order_items",
+    "name": "uq_order_items_identity",
+    "cols": [
+      "tenant_id",
+      "id"
+    ],
+    "unique": true
+  },
+  {
+    "id": "IDX-SQL-018",
+    "table": "order_items",
+    "name": "uq_order_items_order_id",
+    "cols": [
+      "tenant_id",
+      "order_id",
+      "product_id"
+    ],
+    "unique": true
+  },
+  {
+    "id": "IDX-SQL-019",
+    "table": "payments",
+    "name": "ix_payments_order_id",
+    "cols": [
+      "tenant_id",
+      "order_id"
+    ],
+    "unique": false
+  },
+  {
+    "id": "IDX-SQL-020",
+    "table": "payments",
+    "name": "uq_payments_reference",
+    "cols": [
+      "tenant_id",
+      "reference"
+    ],
+    "unique": true
+  },
+  {
+    "id": "IDX-SQL-021",
+    "table": "stock_balances",
+    "name": "uq_stock_balances_product_id",
+    "cols": [
+      "tenant_id",
+      "product_id"
+    ],
+    "unique": true
+  },
+  {
+    "id": "IDX-SQL-022",
+    "table": "stock_moves",
+    "name": "ix_stock_moves_product_id",
+    "cols": [
+      "tenant_id",
+      "product_id"
+    ],
+    "unique": false
+  },
+  {
+    "id": "IDX-SQL-023",
+    "table": "stock_moves",
+    "name": "uq_stock_moves_reference",
+    "cols": [
+      "tenant_id",
+      "reference"
+    ],
+    "unique": true
+  },
+  {
+    "id": "IDX-SQL-024",
+    "table": "stock_reservations",
+    "name": "uq_stock_reservations_order_item_id",
+    "cols": [
+      "tenant_id",
+      "order_item_id"
+    ],
+    "unique": true
+  },
+  {
+    "id": "IDX-SQL-025",
+    "table": "suppliers",
+    "name": "uq_suppliers_code",
+    "cols": [
+      "tenant_id",
+      "code"
+    ],
+    "unique": true
+  },
+  {
+    "id": "IDX-SQL-026",
+    "table": "suppliers",
+    "name": "uq_suppliers_identity",
+    "cols": [
+      "tenant_id",
+      "id"
+    ],
+    "unique": true
+  },
+  {
+    "id": "IDX-SQL-027",
+    "table": "purchase_orders",
+    "name": "ix_purchase_orders_supplier_id",
+    "cols": [
+      "tenant_id",
+      "supplier_id"
+    ],
+    "unique": false
+  },
+  {
+    "id": "IDX-SQL-028",
+    "table": "purchase_orders",
+    "name": "uq_purchase_orders_identity",
+    "cols": [
+      "tenant_id",
+      "id"
+    ],
+    "unique": true
+  },
+  {
+    "id": "IDX-SQL-029",
+    "table": "purchase_orders",
+    "name": "uq_purchase_orders_reference",
+    "cols": [
+      "tenant_id",
+      "reference"
+    ],
+    "unique": true
+  },
+  {
+    "id": "IDX-SQL-030",
+    "table": "purchase_order_items",
+    "name": "ix_purchase_order_items_product_id",
+    "cols": [
+      "tenant_id",
+      "product_id"
+    ],
+    "unique": false
+  },
+  {
+    "id": "IDX-SQL-031",
+    "table": "purchase_order_items",
+    "name": "uq_purchase_order_items_purchase_order_id",
+    "cols": [
+      "tenant_id",
+      "purchase_order_id",
+      "product_id"
+    ],
+    "unique": true
+  },
+  {
+    "id": "IDX-SQL-032",
+    "table": "financial_accounts",
+    "name": "uq_financial_accounts_code",
+    "cols": [
+      "tenant_id",
+      "code"
+    ],
+    "unique": true
+  },
+  {
+    "id": "IDX-SQL-033",
+    "table": "financial_accounts",
+    "name": "uq_financial_accounts_identity",
+    "cols": [
+      "tenant_id",
+      "id"
+    ],
+    "unique": true
+  },
+  {
+    "id": "IDX-SQL-034",
+    "table": "financial_transactions",
+    "name": "ix_financial_transactions_account_id",
+    "cols": [
+      "tenant_id",
+      "account_id"
+    ],
+    "unique": false
+  },
+  {
+    "id": "IDX-SQL-035",
+    "table": "financial_transactions",
+    "name": "uq_financial_transactions_reference",
+    "cols": [
+      "tenant_id",
+      "reference"
+    ],
+    "unique": true
+  },
+  {
+    "id": "IDX-SQL-036",
+    "table": "agent_runs",
+    "name": "ix_agent_runs_job_id",
+    "cols": [
+      "job_id"
+    ],
+    "unique": false
+  },
+  {
+    "id": "IDX-SQL-037",
+    "table": "agent_runs",
+    "name": "ix_agent_runs_tenant_id",
+    "cols": [
+      "tenant_id"
+    ],
+    "unique": false
+  },
+  {
+    "id": "IDX-SQL-038",
+    "table": "agent_runs",
+    "name": "uq_agent_runs_thread_id",
+    "cols": [
+      "thread_id"
+    ],
+    "unique": true
+  },
+  {
+    "id": "IDX-SQL-039",
+    "table": "jobs",
+    "name": "ix_jobs_tenant_id_created_at",
+    "cols": [
+      "tenant_id",
+      "created_at"
+    ],
+    "unique": false
+  },
+  {
+    "id": "IDX-SQL-040",
+    "table": "jobs",
+    "name": "ix_jobs_tenant_id_status",
+    "cols": [
+      "tenant_id",
+      "status"
+    ],
+    "unique": false
+  },
+  {
+    "id": "IDX-SQL-041",
+    "table": "jobs",
+    "name": "uq_jobs_tenant_idempotency_key",
+    "cols": [
+      "tenant_id",
+      "idempotency_key"
+    ],
+    "unique": true
+  },
+  {
+    "id": "IDX-SQL-042",
+    "table": "dispatch_outbox",
+    "name": "ix_dispatch_outbox_job_id",
+    "cols": [
+      "job_id"
+    ],
+    "unique": false
+  },
+  {
+    "id": "IDX-SQL-043",
+    "table": "dispatch_outbox",
+    "name": "ix_dispatch_outbox_status_created_at",
+    "cols": [
+      "status",
+      "created_at"
+    ],
+    "unique": false
+  },
+  {
+    "id": "IDX-SQL-044",
+    "table": "job_events",
+    "name": "ix_job_events_job_id_created_at",
+    "cols": [
+      "job_id",
+      "created_at"
+    ],
+    "unique": false
+  },
+  {
+    "id": "IDX-SQL-045",
+    "table": "checkpoints",
+    "name": "checkpoints_thread_id_idx",
+    "cols": [
+      "thread_id"
+    ],
+    "unique": false
+  },
+  {
+    "id": "IDX-SQL-046",
+    "table": "checkpoint_blobs",
+    "name": "checkpoint_blobs_thread_id_idx",
+    "cols": [
+      "thread_id"
+    ],
+    "unique": false
+  },
+  {
+    "id": "IDX-SQL-047",
+    "table": "checkpoint_writes",
+    "name": "checkpoint_writes_thread_id_idx",
+    "cols": [
+      "thread_id"
+    ],
+    "unique": false
+  }
+]

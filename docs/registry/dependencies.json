@@ -1,0 +1,1240 @@
+[
+  {
+    "id": "DEP-PUB-001",
+    "feature": "FG-01",
+    "hard": [],
+    "contracts": [],
+    "edge_details": []
+  },
+  {
+    "id": "DEP-AUT-001",
+    "feature": "FG-02",
+    "hard": [],
+    "contracts": [],
+    "edge_details": []
+  },
+  {
+    "id": "DEP-ONB-001",
+    "feature": "FG-03",
+    "hard": [
+      "FG-04"
+    ],
+    "contracts": [],
+    "edge_details": [
+      {
+        "provider": "FG-04",
+        "type": "HARD_DEPENDENCY",
+        "required_capability": "memilih ruang kerja berdasarkan slug",
+        "required_data": [
+          "tenant_id",
+          "workspace_slug",
+          "membership_role",
+          "membership_status"
+        ],
+        "required_contract": [
+          "API-WSP-001"
+        ],
+        "reason": "Onboarding menyimpan profil dan sesi untuk tenant yang dipilih.",
+        "readiness": "Consumer FG-03 dapat masuk integrasi setelah provider FG-04 membuktikan alur inti “memilih ruang kerja berdasarkan slug”. Uji harus memastikan tenant_id, workspace_slug, membership_role, membership_status lengkap, tenant sama, identitas stabil, dan versi tidak mundur. Kontrak API-WSP-001 menolak scope berbeda atau field wajib kosong.",
+        "fallback": "Jika provider FG-04 belum memenuhi kondisi tersebut, tahan hanya alur inti FG-03 yang memerlukan data ini dan tunjukkan status tertunda beserta penyebabnya. Jangan memakai data sintetis atau mencatat sukses; jalur yang tidak bergantung pada edge ini tetap dapat berjalan.",
+        "parallelism": "Owner provider FG-04 menyiapkan bukti penerimaan “memilih ruang kerja berdasarkan slug”; owner consumer FG-03 dapat menyiapkan validasi field tenant_id, workspace_slug, membership_role, membership_status dan kasus tenant/versi gagal. Sepakati kontrak API-WSP-001 sebelum wiring runtime.",
+        "blocking_status": "BLOCKS_CONSUMER_CORE",
+        "provider_current_status": "NOT_STARTED"
+      }
+    ]
+  },
+  {
+    "id": "DEP-WSP-001",
+    "feature": "FG-04",
+    "hard": [
+      "FG-02"
+    ],
+    "contracts": [],
+    "edge_details": [
+      {
+        "provider": "FG-02",
+        "type": "HARD_DEPENDENCY",
+        "required_capability": "mendaftarkan email dan sandi",
+        "required_data": [
+          "tenant_id",
+          "user_id",
+          "verified_identity",
+          "tenant_membership",
+          "session_version"
+        ],
+        "required_contract": [
+          "API-AUT-001"
+        ],
+        "reason": "Workspace memerlukan identitas dan sesi yang telah diautentikasi.",
+        "readiness": "Consumer FG-04 dapat masuk integrasi setelah provider FG-02 membuktikan alur inti “mendaftarkan email dan sandi”. Uji harus memastikan tenant_id, user_id, verified_identity, tenant_membership, session_version lengkap, tenant sama, identitas stabil, dan versi tidak mundur. Kontrak API-AUT-001 menolak scope berbeda atau field wajib kosong.",
+        "fallback": "Jika provider FG-02 belum memenuhi kondisi tersebut, tahan hanya alur inti FG-04 yang memerlukan data ini dan tunjukkan status tertunda beserta penyebabnya. Jangan memakai data sintetis atau mencatat sukses; jalur yang tidak bergantung pada edge ini tetap dapat berjalan.",
+        "parallelism": "Owner provider FG-02 menyiapkan bukti penerimaan “mendaftarkan email dan sandi”; owner consumer FG-04 dapat menyiapkan validasi field tenant_id, user_id, verified_identity, tenant_membership, session_version dan kasus tenant/versi gagal. Sepakati kontrak API-AUT-001 sebelum wiring runtime.",
+        "blocking_status": "BLOCKS_CONSUMER_CORE",
+        "provider_current_status": "NOT_STARTED"
+      }
+    ]
+  },
+  {
+    "id": "DEP-CMD-001",
+    "feature": "FG-05",
+    "hard": [
+      "FG-17"
+    ],
+    "contracts": [],
+    "edge_details": [
+      {
+        "provider": "FG-17",
+        "type": "HARD_DEPENDENCY",
+        "required_capability": "menghitung omzet pesanan terpenuhi per hari",
+        "required_data": [
+          "tenant_id",
+          "metric_id",
+          "period_start",
+          "period_end",
+          "value",
+          "source_version"
+        ],
+        "required_contract": [
+          "API-ANA-001"
+        ],
+        "reason": "Command center membaca metric untuk periode yang dipilih.",
+        "readiness": "Consumer FG-05 dapat masuk integrasi setelah provider FG-17 membuktikan alur inti “menghitung omzet pesanan terpenuhi per hari”. Uji harus memastikan tenant_id, metric_id, period_start, period_end, value, source_version lengkap, tenant sama, identitas stabil, dan versi tidak mundur. Kontrak API-ANA-001 menolak scope berbeda atau field wajib kosong.",
+        "fallback": "Jika provider FG-17 belum memenuhi kondisi tersebut, tahan hanya alur inti FG-05 yang memerlukan data ini dan tunjukkan status tertunda beserta penyebabnya. Jangan memakai data sintetis atau mencatat sukses; jalur yang tidak bergantung pada edge ini tetap dapat berjalan.",
+        "parallelism": "Owner provider FG-17 menyiapkan bukti penerimaan “menghitung omzet pesanan terpenuhi per hari”; owner consumer FG-05 dapat menyiapkan validasi field tenant_id, metric_id, period_start, period_end, value, source_version dan kasus tenant/versi gagal. Sepakati kontrak API-ANA-001 sebelum wiring runtime.",
+        "blocking_status": "BLOCKS_CONSUMER_CORE",
+        "provider_current_status": "NOT_STARTED"
+      }
+    ]
+  },
+  {
+    "id": "DEP-COP-001",
+    "feature": "FG-06",
+    "hard": [
+      "FG-26"
+    ],
+    "contracts": [],
+    "edge_details": [
+      {
+        "provider": "FG-26",
+        "type": "HARD_DEPENDENCY",
+        "required_capability": "menerbitkan revisi panduan retur",
+        "required_data": [
+          "tenant_id",
+          "document_version_id",
+          "published_at",
+          "content_digest"
+        ],
+        "required_contract": [
+          "API-KNO-001"
+        ],
+        "reason": "Copilot menjawab dari knowledge source dan document version yang dapat dikutip.",
+        "readiness": "Consumer FG-06 dapat masuk integrasi setelah provider FG-26 membuktikan alur inti “menerbitkan revisi panduan retur”. Uji harus memastikan tenant_id, document_version_id, published_at, content_digest lengkap, tenant sama, identitas stabil, dan versi tidak mundur. Kontrak API-KNO-001 menolak scope berbeda atau field wajib kosong.",
+        "fallback": "Jika provider FG-26 belum memenuhi kondisi tersebut, tahan hanya alur inti FG-06 yang memerlukan data ini dan tunjukkan status tertunda beserta penyebabnya. Jangan memakai data sintetis atau mencatat sukses; jalur yang tidak bergantung pada edge ini tetap dapat berjalan.",
+        "parallelism": "Owner provider FG-26 menyiapkan bukti penerimaan “menerbitkan revisi panduan retur”; owner consumer FG-06 dapat menyiapkan validasi field tenant_id, document_version_id, published_at, content_digest dan kasus tenant/versi gagal. Sepakati kontrak API-KNO-001 sebelum wiring runtime.",
+        "blocking_status": "BLOCKS_CONSUMER_CORE",
+        "provider_current_status": "NOT_STARTED"
+      }
+    ]
+  },
+  {
+    "id": "DEP-STR-001",
+    "feature": "FG-07",
+    "hard": [
+      "FG-18"
+    ],
+    "contracts": [],
+    "edge_details": [
+      {
+        "provider": "FG-18",
+        "type": "HARD_DEPENDENCY",
+        "required_capability": "membekukan kondisi bisnis per tanggal",
+        "required_data": [
+          "tenant_id",
+          "snapshot_id",
+          "snapshot_at",
+          "schema_version"
+        ],
+        "required_contract": [
+          "API-TWN-001"
+        ],
+        "reason": "Strategy membandingkan target dengan business snapshot yang berversi.",
+        "readiness": "Consumer FG-07 dapat masuk integrasi setelah provider FG-18 membuktikan alur inti “membekukan kondisi bisnis per tanggal”. Uji harus memastikan tenant_id, snapshot_id, snapshot_at, schema_version lengkap, tenant sama, identitas stabil, dan versi tidak mundur. Kontrak API-TWN-001 menolak scope berbeda atau field wajib kosong.",
+        "fallback": "Jika provider FG-18 belum memenuhi kondisi tersebut, tahan hanya alur inti FG-07 yang memerlukan data ini dan tunjukkan status tertunda beserta penyebabnya. Jangan memakai data sintetis atau mencatat sukses; jalur yang tidak bergantung pada edge ini tetap dapat berjalan.",
+        "parallelism": "Owner provider FG-18 menyiapkan bukti penerimaan “membekukan kondisi bisnis per tanggal”; owner consumer FG-07 dapat menyiapkan validasi field tenant_id, snapshot_id, snapshot_at, schema_version dan kasus tenant/versi gagal. Sepakati kontrak API-TWN-001 sebelum wiring runtime.",
+        "blocking_status": "BLOCKS_CONSUMER_CORE",
+        "provider_current_status": "NOT_STARTED"
+      }
+    ]
+  },
+  {
+    "id": "DEP-MKT-001",
+    "feature": "FG-08",
+    "hard": [
+      "FG-04"
+    ],
+    "contracts": [],
+    "edge_details": [
+      {
+        "provider": "FG-04",
+        "type": "HARD_DEPENDENCY",
+        "required_capability": "memilih ruang kerja berdasarkan slug",
+        "required_data": [
+          "tenant_id",
+          "workspace_slug",
+          "membership_role",
+          "membership_status"
+        ],
+        "required_contract": [
+          "API-WSP-001"
+        ],
+        "reason": "Observasi pasar harus memiliki tenant owner dan workspace scope.",
+        "readiness": "Consumer FG-08 dapat masuk integrasi setelah provider FG-04 membuktikan alur inti “memilih ruang kerja berdasarkan slug”. Uji harus memastikan tenant_id, workspace_slug, membership_role, membership_status lengkap, tenant sama, identitas stabil, dan versi tidak mundur. Kontrak API-WSP-001 menolak scope berbeda atau field wajib kosong.",
+        "fallback": "Jika provider FG-04 belum memenuhi kondisi tersebut, tahan hanya alur inti FG-08 yang memerlukan data ini dan tunjukkan status tertunda beserta penyebabnya. Jangan memakai data sintetis atau mencatat sukses; jalur yang tidak bergantung pada edge ini tetap dapat berjalan.",
+        "parallelism": "Owner provider FG-04 menyiapkan bukti penerimaan “memilih ruang kerja berdasarkan slug”; owner consumer FG-08 dapat menyiapkan validasi field tenant_id, workspace_slug, membership_role, membership_status dan kasus tenant/versi gagal. Sepakati kontrak API-WSP-001 sebelum wiring runtime.",
+        "blocking_status": "BLOCKS_CONSUMER_CORE",
+        "provider_current_status": "NOT_STARTED"
+      }
+    ]
+  },
+  {
+    "id": "DEP-CAM-001",
+    "feature": "FG-09",
+    "hard": [
+      "FG-07"
+    ],
+    "contracts": [],
+    "edge_details": [
+      {
+        "provider": "FG-07",
+        "type": "HARD_DEPENDENCY",
+        "required_capability": "menentukan target margin dan tenggat",
+        "required_data": [
+          "tenant_id",
+          "strategic_plans"
+        ],
+        "required_contract": [
+          "API-STR-001"
+        ],
+        "reason": "Campaign memakai goal dan batas biaya yang disetujui dalam strategy plan.",
+        "readiness": "Consumer FG-09 dapat masuk integrasi setelah provider FG-07 membuktikan alur inti “menentukan target margin dan tenggat”. Uji harus memastikan tenant_id, strategic_plans lengkap, tenant sama, identitas stabil, dan versi tidak mundur. Kontrak API-STR-001 menolak scope berbeda atau field wajib kosong.",
+        "fallback": "Jika provider FG-07 belum memenuhi kondisi tersebut, tahan hanya alur inti FG-09 yang memerlukan data ini dan tunjukkan status tertunda beserta penyebabnya. Jangan memakai data sintetis atau mencatat sukses; jalur yang tidak bergantung pada edge ini tetap dapat berjalan.",
+        "parallelism": "Owner provider FG-07 menyiapkan bukti penerimaan “menentukan target margin dan tenggat”; owner consumer FG-09 dapat menyiapkan validasi field tenant_id, strategic_plans dan kasus tenant/versi gagal. Sepakati kontrak API-STR-001 sebelum wiring runtime.",
+        "blocking_status": "BLOCKS_CONSUMER_CORE",
+        "provider_current_status": "NOT_STARTED"
+      }
+    ]
+  },
+  {
+    "id": "DEP-SAL-001",
+    "feature": "FG-10",
+    "hard": [
+      "FG-12",
+      "FG-13"
+    ],
+    "contracts": [
+      {
+        "feature": "FG-14",
+        "contract": "stock reservation receipt",
+        "required_fields": [
+          "reservation_id",
+          "order_id",
+          "product_id",
+          "quantity",
+          "result",
+          "version"
+        ],
+        "dependency_type": "CONTRACT_DEPENDENCY",
+        "reason": "Consumer FG-10 perlu menerima stock reservation receipt dari provider FG-14 agar catatan reservation_id, order_id, product_id, quantity, result, version tetap dapat ditelusuri pada tenant dan versi yang benar.",
+        "readiness": "Producer FG-14 dan consumer FG-10 menyepakati tipe, arti, tenant scope, nilai kosong, urutan versi, serta perilaku retry untuk reservation_id, order_id, product_id, quantity, result, version. Contract test memakai payload yang sama dan mencakup tenant mismatch, data wajib kosong, dan versi usang sebelum runtime wiring.",
+        "fallback": "Jika stock reservation receipt gagal divalidasi, tahan integrasi runtime FG-10–FG-14; tampilkan status data tidak tersedia dan jangan memakai nilai sintetis atau menurunkan validasi.",
+        "parallelism": "Provider FG-14 dapat membangun sumber stock reservation receipt sementara consumer FG-10 menyiapkan parser dan fixture. Sambungkan setelah kedua sisi lolos contract test dengan tenant, versi, dan kegagalan yang sama.",
+        "blocking_status": "BLOCKS_RUNTIME_INTEGRATION",
+        "provider_current_status": "NOT_STARTED"
+      }
+    ],
+    "edge_details": [
+      {
+        "provider": "FG-12",
+        "type": "HARD_DEPENDENCY",
+        "required_capability": "mencatat nama dan kode pelanggan",
+        "required_data": [
+          "tenant_id",
+          "customer_id",
+          "customer_status"
+        ],
+        "required_contract": [
+          "API-CUS-001"
+        ],
+        "reason": "Order harus mengikat customer yang dimiliki tenant.",
+        "readiness": "Consumer FG-10 dapat masuk integrasi setelah provider FG-12 membuktikan alur inti “mencatat nama dan kode pelanggan”. Uji harus memastikan tenant_id, customer_id, customer_status lengkap, tenant sama, identitas stabil, dan versi tidak mundur. Kontrak API-CUS-001 menolak scope berbeda atau field wajib kosong.",
+        "fallback": "Jika provider FG-12 belum memenuhi kondisi tersebut, tahan hanya alur inti FG-10 yang memerlukan data ini dan tunjukkan status tertunda beserta penyebabnya. Jangan memakai data sintetis atau mencatat sukses; jalur yang tidak bergantung pada edge ini tetap dapat berjalan.",
+        "parallelism": "Owner provider FG-12 menyiapkan bukti penerimaan “mencatat nama dan kode pelanggan”; owner consumer FG-10 dapat menyiapkan validasi field tenant_id, customer_id, customer_status dan kasus tenant/versi gagal. Sepakati kontrak API-CUS-001 sebelum wiring runtime.",
+        "blocking_status": "BLOCKS_CONSUMER_CORE",
+        "provider_current_status": "NOT_STARTED"
+      },
+      {
+        "provider": "FG-13",
+        "type": "HARD_DEPENDENCY",
+        "required_capability": "mendaftarkan SKU dan nama produk",
+        "required_data": [
+          "tenant_id",
+          "product_id",
+          "sku",
+          "unit",
+          "effective_price"
+        ],
+        "required_contract": [
+          "API-PRD-001"
+        ],
+        "reason": "Order item membutuhkan product ID, unit, dan harga yang berlaku.",
+        "readiness": "Consumer FG-10 dapat masuk integrasi setelah provider FG-13 membuktikan alur inti “mendaftarkan SKU dan nama produk”. Uji harus memastikan tenant_id, product_id, sku, unit, effective_price lengkap, tenant sama, identitas stabil, dan versi tidak mundur. Kontrak API-PRD-001 menolak scope berbeda atau field wajib kosong.",
+        "fallback": "Jika provider FG-13 belum memenuhi kondisi tersebut, tahan hanya alur inti FG-10 yang memerlukan data ini dan tunjukkan status tertunda beserta penyebabnya. Jangan memakai data sintetis atau mencatat sukses; jalur yang tidak bergantung pada edge ini tetap dapat berjalan.",
+        "parallelism": "Owner provider FG-13 menyiapkan bukti penerimaan “mendaftarkan SKU dan nama produk”; owner consumer FG-10 dapat menyiapkan validasi field tenant_id, product_id, sku, unit, effective_price dan kasus tenant/versi gagal. Sepakati kontrak API-PRD-001 sebelum wiring runtime.",
+        "blocking_status": "BLOCKS_CONSUMER_CORE",
+        "provider_current_status": "NOT_STARTED"
+      }
+    ]
+  },
+  {
+    "id": "DEP-INB-001",
+    "feature": "FG-11",
+    "hard": [
+      "FG-12"
+    ],
+    "contracts": [],
+    "edge_details": [
+      {
+        "provider": "FG-12",
+        "type": "HARD_DEPENDENCY",
+        "required_capability": "mencatat nama dan kode pelanggan",
+        "required_data": [
+          "tenant_id",
+          "customer_id",
+          "customer_status"
+        ],
+        "required_contract": [
+          "API-CUS-001"
+        ],
+        "reason": "Percakapan inbox harus dapat ditautkan ke customer tenant.",
+        "readiness": "Consumer FG-11 dapat masuk integrasi setelah provider FG-12 membuktikan alur inti “mencatat nama dan kode pelanggan”. Uji harus memastikan tenant_id, customer_id, customer_status lengkap, tenant sama, identitas stabil, dan versi tidak mundur. Kontrak API-CUS-001 menolak scope berbeda atau field wajib kosong.",
+        "fallback": "Jika provider FG-12 belum memenuhi kondisi tersebut, tahan hanya alur inti FG-11 yang memerlukan data ini dan tunjukkan status tertunda beserta penyebabnya. Jangan memakai data sintetis atau mencatat sukses; jalur yang tidak bergantung pada edge ini tetap dapat berjalan.",
+        "parallelism": "Owner provider FG-12 menyiapkan bukti penerimaan “mencatat nama dan kode pelanggan”; owner consumer FG-11 dapat menyiapkan validasi field tenant_id, customer_id, customer_status dan kasus tenant/versi gagal. Sepakati kontrak API-CUS-001 sebelum wiring runtime.",
+        "blocking_status": "BLOCKS_CONSUMER_CORE",
+        "provider_current_status": "NOT_STARTED"
+      }
+    ]
+  },
+  {
+    "id": "DEP-CUS-001",
+    "feature": "FG-12",
+    "hard": [
+      "FG-04"
+    ],
+    "contracts": [],
+    "edge_details": [
+      {
+        "provider": "FG-04",
+        "type": "HARD_DEPENDENCY",
+        "required_capability": "memilih ruang kerja berdasarkan slug",
+        "required_data": [
+          "tenant_id",
+          "workspace_slug",
+          "membership_role",
+          "membership_status"
+        ],
+        "required_contract": [
+          "API-WSP-001"
+        ],
+        "reason": "Customer record memerlukan tenant dan actor yang berotorisasi.",
+        "readiness": "Consumer FG-12 dapat masuk integrasi setelah provider FG-04 membuktikan alur inti “memilih ruang kerja berdasarkan slug”. Uji harus memastikan tenant_id, workspace_slug, membership_role, membership_status lengkap, tenant sama, identitas stabil, dan versi tidak mundur. Kontrak API-WSP-001 menolak scope berbeda atau field wajib kosong.",
+        "fallback": "Jika provider FG-04 belum memenuhi kondisi tersebut, tahan hanya alur inti FG-12 yang memerlukan data ini dan tunjukkan status tertunda beserta penyebabnya. Jangan memakai data sintetis atau mencatat sukses; jalur yang tidak bergantung pada edge ini tetap dapat berjalan.",
+        "parallelism": "Owner provider FG-04 menyiapkan bukti penerimaan “memilih ruang kerja berdasarkan slug”; owner consumer FG-12 dapat menyiapkan validasi field tenant_id, workspace_slug, membership_role, membership_status dan kasus tenant/versi gagal. Sepakati kontrak API-WSP-001 sebelum wiring runtime.",
+        "blocking_status": "BLOCKS_CONSUMER_CORE",
+        "provider_current_status": "NOT_STARTED"
+      }
+    ]
+  },
+  {
+    "id": "DEP-PRD-001",
+    "feature": "FG-13",
+    "hard": [
+      "FG-04"
+    ],
+    "contracts": [],
+    "edge_details": [
+      {
+        "provider": "FG-04",
+        "type": "HARD_DEPENDENCY",
+        "required_capability": "memilih ruang kerja berdasarkan slug",
+        "required_data": [
+          "tenant_id",
+          "workspace_slug",
+          "membership_role",
+          "membership_status"
+        ],
+        "required_contract": [
+          "API-WSP-001"
+        ],
+        "reason": "Produk harus dimiliki tenant yang aktif.",
+        "readiness": "Consumer FG-13 dapat masuk integrasi setelah provider FG-04 membuktikan alur inti “memilih ruang kerja berdasarkan slug”. Uji harus memastikan tenant_id, workspace_slug, membership_role, membership_status lengkap, tenant sama, identitas stabil, dan versi tidak mundur. Kontrak API-WSP-001 menolak scope berbeda atau field wajib kosong.",
+        "fallback": "Jika provider FG-04 belum memenuhi kondisi tersebut, tahan hanya alur inti FG-13 yang memerlukan data ini dan tunjukkan status tertunda beserta penyebabnya. Jangan memakai data sintetis atau mencatat sukses; jalur yang tidak bergantung pada edge ini tetap dapat berjalan.",
+        "parallelism": "Owner provider FG-04 menyiapkan bukti penerimaan “memilih ruang kerja berdasarkan slug”; owner consumer FG-13 dapat menyiapkan validasi field tenant_id, workspace_slug, membership_role, membership_status dan kasus tenant/versi gagal. Sepakati kontrak API-WSP-001 sebelum wiring runtime.",
+        "blocking_status": "BLOCKS_CONSUMER_CORE",
+        "provider_current_status": "NOT_STARTED"
+      }
+    ]
+  },
+  {
+    "id": "DEP-INV-001",
+    "feature": "FG-14",
+    "hard": [
+      "FG-13"
+    ],
+    "contracts": [],
+    "edge_details": [
+      {
+        "provider": "FG-13",
+        "type": "HARD_DEPENDENCY",
+        "required_capability": "mendaftarkan SKU dan nama produk",
+        "required_data": [
+          "tenant_id",
+          "product_id",
+          "sku",
+          "unit",
+          "effective_price"
+        ],
+        "required_contract": [
+          "API-PRD-001"
+        ],
+        "reason": "Stock balance mengacu produk yang terdaftar.",
+        "readiness": "Consumer FG-14 dapat masuk integrasi setelah provider FG-13 membuktikan alur inti “mendaftarkan SKU dan nama produk”. Uji harus memastikan tenant_id, product_id, sku, unit, effective_price lengkap, tenant sama, identitas stabil, dan versi tidak mundur. Kontrak API-PRD-001 menolak scope berbeda atau field wajib kosong.",
+        "fallback": "Jika provider FG-13 belum memenuhi kondisi tersebut, tahan hanya alur inti FG-14 yang memerlukan data ini dan tunjukkan status tertunda beserta penyebabnya. Jangan memakai data sintetis atau mencatat sukses; jalur yang tidak bergantung pada edge ini tetap dapat berjalan.",
+        "parallelism": "Owner provider FG-13 menyiapkan bukti penerimaan “mendaftarkan SKU dan nama produk”; owner consumer FG-14 dapat menyiapkan validasi field tenant_id, product_id, sku, unit, effective_price dan kasus tenant/versi gagal. Sepakati kontrak API-PRD-001 sebelum wiring runtime.",
+        "blocking_status": "BLOCKS_CONSUMER_CORE",
+        "provider_current_status": "NOT_STARTED"
+      }
+    ]
+  },
+  {
+    "id": "DEP-PUR-001",
+    "feature": "FG-15",
+    "hard": [
+      "FG-13"
+    ],
+    "contracts": [],
+    "edge_details": [
+      {
+        "provider": "FG-13",
+        "type": "HARD_DEPENDENCY",
+        "required_capability": "mendaftarkan SKU dan nama produk",
+        "required_data": [
+          "tenant_id",
+          "product_id",
+          "sku",
+          "unit",
+          "effective_price"
+        ],
+        "required_contract": [
+          "API-PRD-001"
+        ],
+        "reason": "Purchase order item mengacu produk katalog yang sama.",
+        "readiness": "Consumer FG-15 dapat masuk integrasi setelah provider FG-13 membuktikan alur inti “mendaftarkan SKU dan nama produk”. Uji harus memastikan tenant_id, product_id, sku, unit, effective_price lengkap, tenant sama, identitas stabil, dan versi tidak mundur. Kontrak API-PRD-001 menolak scope berbeda atau field wajib kosong.",
+        "fallback": "Jika provider FG-13 belum memenuhi kondisi tersebut, tahan hanya alur inti FG-15 yang memerlukan data ini dan tunjukkan status tertunda beserta penyebabnya. Jangan memakai data sintetis atau mencatat sukses; jalur yang tidak bergantung pada edge ini tetap dapat berjalan.",
+        "parallelism": "Owner provider FG-13 menyiapkan bukti penerimaan “mendaftarkan SKU dan nama produk”; owner consumer FG-15 dapat menyiapkan validasi field tenant_id, product_id, sku, unit, effective_price dan kasus tenant/versi gagal. Sepakati kontrak API-PRD-001 sebelum wiring runtime.",
+        "blocking_status": "BLOCKS_CONSUMER_CORE",
+        "provider_current_status": "NOT_STARTED"
+      }
+    ]
+  },
+  {
+    "id": "DEP-FIN-001",
+    "feature": "FG-16",
+    "hard": [
+      "FG-04"
+    ],
+    "contracts": [],
+    "edge_details": [
+      {
+        "provider": "FG-04",
+        "type": "HARD_DEPENDENCY",
+        "required_capability": "memilih ruang kerja berdasarkan slug",
+        "required_data": [
+          "tenant_id",
+          "workspace_slug",
+          "membership_role",
+          "membership_status"
+        ],
+        "required_contract": [
+          "API-WSP-001"
+        ],
+        "reason": "Transaksi keuangan harus masuk ke tenant yang berotorisasi.",
+        "readiness": "Consumer FG-16 dapat masuk integrasi setelah provider FG-04 membuktikan alur inti “memilih ruang kerja berdasarkan slug”. Uji harus memastikan tenant_id, workspace_slug, membership_role, membership_status lengkap, tenant sama, identitas stabil, dan versi tidak mundur. Kontrak API-WSP-001 menolak scope berbeda atau field wajib kosong.",
+        "fallback": "Jika provider FG-04 belum memenuhi kondisi tersebut, tahan hanya alur inti FG-16 yang memerlukan data ini dan tunjukkan status tertunda beserta penyebabnya. Jangan memakai data sintetis atau mencatat sukses; jalur yang tidak bergantung pada edge ini tetap dapat berjalan.",
+        "parallelism": "Owner provider FG-04 menyiapkan bukti penerimaan “memilih ruang kerja berdasarkan slug”; owner consumer FG-16 dapat menyiapkan validasi field tenant_id, workspace_slug, membership_role, membership_status dan kasus tenant/versi gagal. Sepakati kontrak API-WSP-001 sebelum wiring runtime.",
+        "blocking_status": "BLOCKS_CONSUMER_CORE",
+        "provider_current_status": "NOT_STARTED"
+      }
+    ]
+  },
+  {
+    "id": "DEP-ANA-001",
+    "feature": "FG-17",
+    "hard": [],
+    "contracts": [
+      {
+        "feature": "FG-10",
+        "contract": "fulfilled order ledger",
+        "required_fields": [
+          "order_id",
+          "tenant_id",
+          "fulfilled_at",
+          "currency",
+          "total_amount",
+          "version"
+        ],
+        "dependency_type": "CONTRACT_DEPENDENCY",
+        "reason": "Consumer FG-17 perlu menerima fulfilled order ledger dari provider FG-10 agar catatan order_id, tenant_id, fulfilled_at, currency, total_amount, version tetap dapat ditelusuri pada tenant dan versi yang benar.",
+        "readiness": "Producer FG-10 dan consumer FG-17 menyepakati tipe, arti, tenant scope, nilai kosong, urutan versi, serta perilaku retry untuk order_id, tenant_id, fulfilled_at, currency, total_amount, version. Contract test memakai payload yang sama dan mencakup tenant mismatch, data wajib kosong, dan versi usang sebelum runtime wiring.",
+        "fallback": "Jika fulfilled order ledger gagal divalidasi, tahan integrasi runtime FG-17–FG-10; tampilkan status data tidak tersedia dan jangan memakai nilai sintetis atau menurunkan validasi.",
+        "parallelism": "Provider FG-10 dapat membangun sumber fulfilled order ledger sementara consumer FG-17 menyiapkan parser dan fixture. Sambungkan setelah kedua sisi lolos contract test dengan tenant, versi, dan kegagalan yang sama.",
+        "blocking_status": "BLOCKS_RUNTIME_INTEGRATION",
+        "provider_current_status": "NOT_STARTED"
+      },
+      {
+        "feature": "FG-16",
+        "contract": "posted finance ledger",
+        "required_fields": [
+          "entry_id",
+          "tenant_id",
+          "effective_at",
+          "currency",
+          "amount",
+          "version"
+        ],
+        "dependency_type": "CONTRACT_DEPENDENCY",
+        "reason": "Consumer FG-17 perlu menerima posted finance ledger dari provider FG-16 agar catatan entry_id, tenant_id, effective_at, currency, amount, version tetap dapat ditelusuri pada tenant dan versi yang benar.",
+        "readiness": "Producer FG-16 dan consumer FG-17 menyepakati tipe, arti, tenant scope, nilai kosong, urutan versi, serta perilaku retry untuk entry_id, tenant_id, effective_at, currency, amount, version. Contract test memakai payload yang sama dan mencakup tenant mismatch, data wajib kosong, dan versi usang sebelum runtime wiring.",
+        "fallback": "Jika posted finance ledger gagal divalidasi, tahan integrasi runtime FG-17–FG-16; tampilkan status data tidak tersedia dan jangan memakai nilai sintetis atau menurunkan validasi.",
+        "parallelism": "Provider FG-16 dapat membangun sumber posted finance ledger sementara consumer FG-17 menyiapkan parser dan fixture. Sambungkan setelah kedua sisi lolos contract test dengan tenant, versi, dan kegagalan yang sama.",
+        "blocking_status": "BLOCKS_RUNTIME_INTEGRATION",
+        "provider_current_status": "NOT_STARTED"
+      }
+    ],
+    "edge_details": []
+  },
+  {
+    "id": "DEP-TWN-001",
+    "feature": "FG-18",
+    "hard": [
+      "FG-17"
+    ],
+    "contracts": [],
+    "edge_details": [
+      {
+        "provider": "FG-17",
+        "type": "HARD_DEPENDENCY",
+        "required_capability": "menghitung omzet pesanan terpenuhi per hari",
+        "required_data": [
+          "tenant_id",
+          "metric_id",
+          "period_start",
+          "period_end",
+          "value",
+          "source_version"
+        ],
+        "required_contract": [
+          "API-ANA-001"
+        ],
+        "reason": "Snapshot digital twin membekukan metric source yang terversi.",
+        "readiness": "Consumer FG-18 dapat masuk integrasi setelah provider FG-17 membuktikan alur inti “menghitung omzet pesanan terpenuhi per hari”. Uji harus memastikan tenant_id, metric_id, period_start, period_end, value, source_version lengkap, tenant sama, identitas stabil, dan versi tidak mundur. Kontrak API-ANA-001 menolak scope berbeda atau field wajib kosong.",
+        "fallback": "Jika provider FG-17 belum memenuhi kondisi tersebut, tahan hanya alur inti FG-18 yang memerlukan data ini dan tunjukkan status tertunda beserta penyebabnya. Jangan memakai data sintetis atau mencatat sukses; jalur yang tidak bergantung pada edge ini tetap dapat berjalan.",
+        "parallelism": "Owner provider FG-17 menyiapkan bukti penerimaan “menghitung omzet pesanan terpenuhi per hari”; owner consumer FG-18 dapat menyiapkan validasi field tenant_id, metric_id, period_start, period_end, value, source_version dan kasus tenant/versi gagal. Sepakati kontrak API-ANA-001 sebelum wiring runtime.",
+        "blocking_status": "BLOCKS_CONSUMER_CORE",
+        "provider_current_status": "NOT_STARTED"
+      }
+    ]
+  },
+  {
+    "id": "DEP-SIM-001",
+    "feature": "FG-19",
+    "hard": [
+      "FG-18"
+    ],
+    "contracts": [],
+    "edge_details": [
+      {
+        "provider": "FG-18",
+        "type": "HARD_DEPENDENCY",
+        "required_capability": "membekukan kondisi bisnis per tanggal",
+        "required_data": [
+          "tenant_id",
+          "snapshot_id",
+          "snapshot_at",
+          "schema_version"
+        ],
+        "required_contract": [
+          "API-TWN-001"
+        ],
+        "reason": "Sandbox membutuhkan baseline snapshot agar perubahan dapat dibandingkan.",
+        "readiness": "Consumer FG-19 dapat masuk integrasi setelah provider FG-18 membuktikan alur inti “membekukan kondisi bisnis per tanggal”. Uji harus memastikan tenant_id, snapshot_id, snapshot_at, schema_version lengkap, tenant sama, identitas stabil, dan versi tidak mundur. Kontrak API-TWN-001 menolak scope berbeda atau field wajib kosong.",
+        "fallback": "Jika provider FG-18 belum memenuhi kondisi tersebut, tahan hanya alur inti FG-19 yang memerlukan data ini dan tunjukkan status tertunda beserta penyebabnya. Jangan memakai data sintetis atau mencatat sukses; jalur yang tidak bergantung pada edge ini tetap dapat berjalan.",
+        "parallelism": "Owner provider FG-18 menyiapkan bukti penerimaan “membekukan kondisi bisnis per tanggal”; owner consumer FG-19 dapat menyiapkan validasi field tenant_id, snapshot_id, snapshot_at, schema_version dan kasus tenant/versi gagal. Sepakati kontrak API-TWN-001 sebelum wiring runtime.",
+        "blocking_status": "BLOCKS_CONSUMER_CORE",
+        "provider_current_status": "NOT_STARTED"
+      }
+    ]
+  },
+  {
+    "id": "DEP-SIG-001",
+    "feature": "FG-20",
+    "hard": [
+      "FG-17"
+    ],
+    "contracts": [],
+    "edge_details": [
+      {
+        "provider": "FG-17",
+        "type": "HARD_DEPENDENCY",
+        "required_capability": "menghitung omzet pesanan terpenuhi per hari",
+        "required_data": [
+          "tenant_id",
+          "metric_id",
+          "period_start",
+          "period_end",
+          "value",
+          "source_version"
+        ],
+        "required_contract": [
+          "API-ANA-001"
+        ],
+        "reason": "Sinyal penurunan penjualan memerlukan metric periode terdahulu dan saat ini.",
+        "readiness": "Consumer FG-20 dapat masuk integrasi setelah provider FG-17 membuktikan alur inti “menghitung omzet pesanan terpenuhi per hari”. Uji harus memastikan tenant_id, metric_id, period_start, period_end, value, source_version lengkap, tenant sama, identitas stabil, dan versi tidak mundur. Kontrak API-ANA-001 menolak scope berbeda atau field wajib kosong.",
+        "fallback": "Jika provider FG-17 belum memenuhi kondisi tersebut, tahan hanya alur inti FG-20 yang memerlukan data ini dan tunjukkan status tertunda beserta penyebabnya. Jangan memakai data sintetis atau mencatat sukses; jalur yang tidak bergantung pada edge ini tetap dapat berjalan.",
+        "parallelism": "Owner provider FG-17 menyiapkan bukti penerimaan “menghitung omzet pesanan terpenuhi per hari”; owner consumer FG-20 dapat menyiapkan validasi field tenant_id, metric_id, period_start, period_end, value, source_version dan kasus tenant/versi gagal. Sepakati kontrak API-ANA-001 sebelum wiring runtime.",
+        "blocking_status": "BLOCKS_CONSUMER_CORE",
+        "provider_current_status": "NOT_STARTED"
+      }
+    ]
+  },
+  {
+    "id": "DEP-ACT-001",
+    "feature": "FG-21",
+    "hard": [
+      "FG-04"
+    ],
+    "contracts": [],
+    "edge_details": [
+      {
+        "provider": "FG-04",
+        "type": "HARD_DEPENDENCY",
+        "required_capability": "memilih ruang kerja berdasarkan slug",
+        "required_data": [
+          "tenant_id",
+          "workspace_slug",
+          "membership_role",
+          "membership_status"
+        ],
+        "required_contract": [
+          "API-WSP-001"
+        ],
+        "reason": "Action proposal harus dimiliki tenant dan diajukan actor yang berhak.",
+        "readiness": "Consumer FG-21 dapat masuk integrasi setelah provider FG-04 membuktikan alur inti “memilih ruang kerja berdasarkan slug”. Uji harus memastikan tenant_id, workspace_slug, membership_role, membership_status lengkap, tenant sama, identitas stabil, dan versi tidak mundur. Kontrak API-WSP-001 menolak scope berbeda atau field wajib kosong.",
+        "fallback": "Jika provider FG-04 belum memenuhi kondisi tersebut, tahan hanya alur inti FG-21 yang memerlukan data ini dan tunjukkan status tertunda beserta penyebabnya. Jangan memakai data sintetis atau mencatat sukses; jalur yang tidak bergantung pada edge ini tetap dapat berjalan.",
+        "parallelism": "Owner provider FG-04 menyiapkan bukti penerimaan “memilih ruang kerja berdasarkan slug”; owner consumer FG-21 dapat menyiapkan validasi field tenant_id, workspace_slug, membership_role, membership_status dan kasus tenant/versi gagal. Sepakati kontrak API-WSP-001 sebelum wiring runtime.",
+        "blocking_status": "BLOCKS_CONSUMER_CORE",
+        "provider_current_status": "NOT_STARTED"
+      }
+    ]
+  },
+  {
+    "id": "DEP-APR-001",
+    "feature": "FG-22",
+    "hard": [
+      "FG-21",
+      "FG-34"
+    ],
+    "contracts": [],
+    "edge_details": [
+      {
+        "provider": "FG-21",
+        "type": "HARD_DEPENDENCY",
+        "required_capability": "mengajukan perubahan harga beserta alasan",
+        "required_data": [
+          "tenant_id",
+          "proposal_id",
+          "proposal_version",
+          "risk"
+        ],
+        "required_contract": [
+          "API-ACT-001"
+        ],
+        "reason": "Approval harus merujuk proposal version yang ditampilkan.",
+        "readiness": "Consumer FG-22 dapat masuk integrasi setelah provider FG-21 membuktikan alur inti “mengajukan perubahan harga beserta alasan”. Uji harus memastikan tenant_id, proposal_id, proposal_version, risk lengkap, tenant sama, identitas stabil, dan versi tidak mundur. Kontrak API-ACT-001 menolak scope berbeda atau field wajib kosong.",
+        "fallback": "Jika provider FG-21 belum memenuhi kondisi tersebut, tahan hanya alur inti FG-22 yang memerlukan data ini dan tunjukkan status tertunda beserta penyebabnya. Jangan memakai data sintetis atau mencatat sukses; jalur yang tidak bergantung pada edge ini tetap dapat berjalan.",
+        "parallelism": "Owner provider FG-21 menyiapkan bukti penerimaan “mengajukan perubahan harga beserta alasan”; owner consumer FG-22 dapat menyiapkan validasi field tenant_id, proposal_id, proposal_version, risk dan kasus tenant/versi gagal. Sepakati kontrak API-ACT-001 sebelum wiring runtime.",
+        "blocking_status": "BLOCKS_CONSUMER_CORE",
+        "provider_current_status": "NOT_STARTED"
+      },
+      {
+        "provider": "FG-34",
+        "type": "HARD_DEPENDENCY",
+        "required_capability": "menetapkan batas persetujuan pengeluaran",
+        "required_data": [
+          "tenant_id",
+          "policy_version_id",
+          "approval_threshold",
+          "effective_at"
+        ],
+        "required_contract": [
+          "API-POL-001"
+        ],
+        "reason": "Approval harus menerapkan policy threshold dan approver role.",
+        "readiness": "Consumer FG-22 dapat masuk integrasi setelah provider FG-34 membuktikan alur inti “menetapkan batas persetujuan pengeluaran”. Uji harus memastikan tenant_id, policy_version_id, approval_threshold, effective_at lengkap, tenant sama, identitas stabil, dan versi tidak mundur. Kontrak API-POL-001 menolak scope berbeda atau field wajib kosong.",
+        "fallback": "Jika provider FG-34 belum memenuhi kondisi tersebut, tahan hanya alur inti FG-22 yang memerlukan data ini dan tunjukkan status tertunda beserta penyebabnya. Jangan memakai data sintetis atau mencatat sukses; jalur yang tidak bergantung pada edge ini tetap dapat berjalan.",
+        "parallelism": "Owner provider FG-34 menyiapkan bukti penerimaan “menetapkan batas persetujuan pengeluaran”; owner consumer FG-22 dapat menyiapkan validasi field tenant_id, policy_version_id, approval_threshold, effective_at dan kasus tenant/versi gagal. Sepakati kontrak API-POL-001 sebelum wiring runtime.",
+        "blocking_status": "BLOCKS_CONSUMER_CORE",
+        "provider_current_status": "NOT_STARTED"
+      }
+    ]
+  },
+  {
+    "id": "DEP-EXE-001",
+    "feature": "FG-23",
+    "hard": [
+      "FG-22"
+    ],
+    "contracts": [],
+    "edge_details": [
+      {
+        "provider": "FG-22",
+        "type": "HARD_DEPENDENCY",
+        "required_capability": "menyetujui versi usulan yang ditampilkan",
+        "required_data": [
+          "tenant_id",
+          "decision_id",
+          "proposal_version",
+          "actor_id",
+          "policy_version",
+          "expires_at"
+        ],
+        "required_contract": [
+          "API-APR-001"
+        ],
+        "reason": "Execution hanya menjalankan proposal version yang sudah disetujui.",
+        "readiness": "Consumer FG-23 dapat masuk integrasi setelah provider FG-22 membuktikan alur inti “menyetujui versi usulan yang ditampilkan”. Uji harus memastikan tenant_id, decision_id, proposal_version, actor_id, policy_version, expires_at lengkap, tenant sama, identitas stabil, dan versi tidak mundur. Kontrak API-APR-001 menolak scope berbeda atau field wajib kosong.",
+        "fallback": "Jika provider FG-22 belum memenuhi kondisi tersebut, tahan hanya alur inti FG-23 yang memerlukan data ini dan tunjukkan status tertunda beserta penyebabnya. Jangan memakai data sintetis atau mencatat sukses; jalur yang tidak bergantung pada edge ini tetap dapat berjalan.",
+        "parallelism": "Owner provider FG-22 menyiapkan bukti penerimaan “menyetujui versi usulan yang ditampilkan”; owner consumer FG-23 dapat menyiapkan validasi field tenant_id, decision_id, proposal_version, actor_id, policy_version, expires_at dan kasus tenant/versi gagal. Sepakati kontrak API-APR-001 sebelum wiring runtime.",
+        "blocking_status": "BLOCKS_CONSUMER_CORE",
+        "provider_current_status": "NOT_STARTED"
+      }
+    ]
+  },
+  {
+    "id": "DEP-OUT-001",
+    "feature": "FG-24",
+    "hard": [
+      "FG-23"
+    ],
+    "contracts": [
+      {
+        "feature": "FG-17",
+        "contract": "metric snapshot",
+        "required_fields": [
+          "metric_id",
+          "tenant_id",
+          "period_start",
+          "period_end",
+          "value",
+          "source_version"
+        ],
+        "dependency_type": "CONTRACT_DEPENDENCY",
+        "reason": "Consumer FG-24 perlu menerima metric snapshot dari provider FG-17 agar catatan metric_id, tenant_id, period_start, period_end, value, source_version tetap dapat ditelusuri pada tenant dan versi yang benar.",
+        "readiness": "Producer FG-17 dan consumer FG-24 menyepakati tipe, arti, tenant scope, nilai kosong, urutan versi, serta perilaku retry untuk metric_id, tenant_id, period_start, period_end, value, source_version. Contract test memakai payload yang sama dan mencakup tenant mismatch, data wajib kosong, dan versi usang sebelum runtime wiring.",
+        "fallback": "Jika metric snapshot gagal divalidasi, tahan integrasi runtime FG-24–FG-17; tampilkan status data tidak tersedia dan jangan memakai nilai sintetis atau menurunkan validasi.",
+        "parallelism": "Provider FG-17 dapat membangun sumber metric snapshot sementara consumer FG-24 menyiapkan parser dan fixture. Sambungkan setelah kedua sisi lolos contract test dengan tenant, versi, dan kegagalan yang sama.",
+        "blocking_status": "BLOCKS_RUNTIME_INTEGRATION",
+        "provider_current_status": "NOT_STARTED"
+      }
+    ],
+    "edge_details": [
+      {
+        "provider": "FG-23",
+        "type": "HARD_DEPENDENCY",
+        "required_capability": "menjalankan usulan yang disetujui",
+        "required_data": [
+          "tenant_id",
+          "execution_id",
+          "proposal_version",
+          "idempotency_key",
+          "result"
+        ],
+        "required_contract": [
+          "API-EXE-001"
+        ],
+        "reason": "Outcome memerlukan execution evidence dan waktu observasi.",
+        "readiness": "Consumer FG-24 dapat masuk integrasi setelah provider FG-23 membuktikan alur inti “menjalankan usulan yang disetujui”. Uji harus memastikan tenant_id, execution_id, proposal_version, idempotency_key, result lengkap, tenant sama, identitas stabil, dan versi tidak mundur. Kontrak API-EXE-001 menolak scope berbeda atau field wajib kosong.",
+        "fallback": "Jika provider FG-23 belum memenuhi kondisi tersebut, tahan hanya alur inti FG-24 yang memerlukan data ini dan tunjukkan status tertunda beserta penyebabnya. Jangan memakai data sintetis atau mencatat sukses; jalur yang tidak bergantung pada edge ini tetap dapat berjalan.",
+        "parallelism": "Owner provider FG-23 menyiapkan bukti penerimaan “menjalankan usulan yang disetujui”; owner consumer FG-24 dapat menyiapkan validasi field tenant_id, execution_id, proposal_version, idempotency_key, result dan kasus tenant/versi gagal. Sepakati kontrak API-EXE-001 sebelum wiring runtime.",
+        "blocking_status": "BLOCKS_CONSUMER_CORE",
+        "provider_current_status": "NOT_STARTED"
+      }
+    ]
+  },
+  {
+    "id": "DEP-MED-001",
+    "feature": "FG-25",
+    "hard": [
+      "FG-04"
+    ],
+    "contracts": [],
+    "edge_details": [
+      {
+        "provider": "FG-04",
+        "type": "HARD_DEPENDENCY",
+        "required_capability": "memilih ruang kerja berdasarkan slug",
+        "required_data": [
+          "tenant_id",
+          "workspace_slug",
+          "membership_role",
+          "membership_status"
+        ],
+        "required_contract": [
+          "API-WSP-001"
+        ],
+        "reason": "Media yang diunggah harus terikat tenant sebelum diproses.",
+        "readiness": "Consumer FG-25 dapat masuk integrasi setelah provider FG-04 membuktikan alur inti “memilih ruang kerja berdasarkan slug”. Uji harus memastikan tenant_id, workspace_slug, membership_role, membership_status lengkap, tenant sama, identitas stabil, dan versi tidak mundur. Kontrak API-WSP-001 menolak scope berbeda atau field wajib kosong.",
+        "fallback": "Jika provider FG-04 belum memenuhi kondisi tersebut, tahan hanya alur inti FG-25 yang memerlukan data ini dan tunjukkan status tertunda beserta penyebabnya. Jangan memakai data sintetis atau mencatat sukses; jalur yang tidak bergantung pada edge ini tetap dapat berjalan.",
+        "parallelism": "Owner provider FG-04 menyiapkan bukti penerimaan “memilih ruang kerja berdasarkan slug”; owner consumer FG-25 dapat menyiapkan validasi field tenant_id, workspace_slug, membership_role, membership_status dan kasus tenant/versi gagal. Sepakati kontrak API-WSP-001 sebelum wiring runtime.",
+        "blocking_status": "BLOCKS_CONSUMER_CORE",
+        "provider_current_status": "NOT_STARTED"
+      }
+    ]
+  },
+  {
+    "id": "DEP-KNO-001",
+    "feature": "FG-26",
+    "hard": [
+      "FG-04"
+    ],
+    "contracts": [],
+    "edge_details": [
+      {
+        "provider": "FG-04",
+        "type": "HARD_DEPENDENCY",
+        "required_capability": "memilih ruang kerja berdasarkan slug",
+        "required_data": [
+          "tenant_id",
+          "workspace_slug",
+          "membership_role",
+          "membership_status"
+        ],
+        "required_contract": [
+          "API-WSP-001"
+        ],
+        "reason": "Knowledge source dan document owner memerlukan tenant scope.",
+        "readiness": "Consumer FG-26 dapat masuk integrasi setelah provider FG-04 membuktikan alur inti “memilih ruang kerja berdasarkan slug”. Uji harus memastikan tenant_id, workspace_slug, membership_role, membership_status lengkap, tenant sama, identitas stabil, dan versi tidak mundur. Kontrak API-WSP-001 menolak scope berbeda atau field wajib kosong.",
+        "fallback": "Jika provider FG-04 belum memenuhi kondisi tersebut, tahan hanya alur inti FG-26 yang memerlukan data ini dan tunjukkan status tertunda beserta penyebabnya. Jangan memakai data sintetis atau mencatat sukses; jalur yang tidak bergantung pada edge ini tetap dapat berjalan.",
+        "parallelism": "Owner provider FG-04 menyiapkan bukti penerimaan “memilih ruang kerja berdasarkan slug”; owner consumer FG-26 dapat menyiapkan validasi field tenant_id, workspace_slug, membership_role, membership_status dan kasus tenant/versi gagal. Sepakati kontrak API-WSP-001 sebelum wiring runtime.",
+        "blocking_status": "BLOCKS_CONSUMER_CORE",
+        "provider_current_status": "NOT_STARTED"
+      }
+    ]
+  },
+  {
+    "id": "DEP-KGR-001",
+    "feature": "FG-27",
+    "hard": [
+      "FG-26"
+    ],
+    "contracts": [],
+    "edge_details": [
+      {
+        "provider": "FG-26",
+        "type": "HARD_DEPENDENCY",
+        "required_capability": "menerbitkan revisi panduan retur",
+        "required_data": [
+          "tenant_id",
+          "document_version_id",
+          "published_at",
+          "content_digest"
+        ],
+        "required_contract": [
+          "API-KNO-001"
+        ],
+        "reason": "Knowledge relationship harus menunjuk entity dan source document version.",
+        "readiness": "Consumer FG-27 dapat masuk integrasi setelah provider FG-26 membuktikan alur inti “menerbitkan revisi panduan retur”. Uji harus memastikan tenant_id, document_version_id, published_at, content_digest lengkap, tenant sama, identitas stabil, dan versi tidak mundur. Kontrak API-KNO-001 menolak scope berbeda atau field wajib kosong.",
+        "fallback": "Jika provider FG-26 belum memenuhi kondisi tersebut, tahan hanya alur inti FG-27 yang memerlukan data ini dan tunjukkan status tertunda beserta penyebabnya. Jangan memakai data sintetis atau mencatat sukses; jalur yang tidak bergantung pada edge ini tetap dapat berjalan.",
+        "parallelism": "Owner provider FG-26 menyiapkan bukti penerimaan “menerbitkan revisi panduan retur”; owner consumer FG-27 dapat menyiapkan validasi field tenant_id, document_version_id, published_at, content_digest dan kasus tenant/versi gagal. Sepakati kontrak API-KNO-001 sebelum wiring runtime.",
+        "blocking_status": "BLOCKS_CONSUMER_CORE",
+        "provider_current_status": "NOT_STARTED"
+      }
+    ]
+  },
+  {
+    "id": "DEP-MEM-001",
+    "feature": "FG-28",
+    "hard": [
+      "FG-26"
+    ],
+    "contracts": [],
+    "edge_details": [
+      {
+        "provider": "FG-26",
+        "type": "HARD_DEPENDENCY",
+        "required_capability": "menerbitkan revisi panduan retur",
+        "required_data": [
+          "tenant_id",
+          "document_version_id",
+          "published_at",
+          "content_digest"
+        ],
+        "required_contract": [
+          "API-KNO-001"
+        ],
+        "reason": "Memory confirmation memerlukan evidence dari knowledge source.",
+        "readiness": "Consumer FG-28 dapat masuk integrasi setelah provider FG-26 membuktikan alur inti “menerbitkan revisi panduan retur”. Uji harus memastikan tenant_id, document_version_id, published_at, content_digest lengkap, tenant sama, identitas stabil, dan versi tidak mundur. Kontrak API-KNO-001 menolak scope berbeda atau field wajib kosong.",
+        "fallback": "Jika provider FG-26 belum memenuhi kondisi tersebut, tahan hanya alur inti FG-28 yang memerlukan data ini dan tunjukkan status tertunda beserta penyebabnya. Jangan memakai data sintetis atau mencatat sukses; jalur yang tidak bergantung pada edge ini tetap dapat berjalan.",
+        "parallelism": "Owner provider FG-26 menyiapkan bukti penerimaan “menerbitkan revisi panduan retur”; owner consumer FG-28 dapat menyiapkan validasi field tenant_id, document_version_id, published_at, content_digest dan kasus tenant/versi gagal. Sepakati kontrak API-KNO-001 sebelum wiring runtime.",
+        "blocking_status": "BLOCKS_CONSUMER_CORE",
+        "provider_current_status": "NOT_STARTED"
+      }
+    ]
+  },
+  {
+    "id": "DEP-PER-001",
+    "feature": "FG-29",
+    "hard": [
+      "FG-28"
+    ],
+    "contracts": [],
+    "edge_details": [
+      {
+        "provider": "FG-28",
+        "type": "HARD_DEPENDENCY",
+        "required_capability": "mengonfirmasi preferensi dengan bukti",
+        "required_data": [
+          "tenant_id",
+          "memory_id",
+          "owner_id",
+          "evidence_id",
+          "confirmed_at"
+        ],
+        "required_contract": [
+          "API-MEM-001"
+        ],
+        "reason": "Personalization menggunakan preference yang telah dikonfirmasi.",
+        "readiness": "Consumer FG-29 dapat masuk integrasi setelah provider FG-28 membuktikan alur inti “mengonfirmasi preferensi dengan bukti”. Uji harus memastikan tenant_id, memory_id, owner_id, evidence_id, confirmed_at lengkap, tenant sama, identitas stabil, dan versi tidak mundur. Kontrak API-MEM-001 menolak scope berbeda atau field wajib kosong.",
+        "fallback": "Jika provider FG-28 belum memenuhi kondisi tersebut, tahan hanya alur inti FG-29 yang memerlukan data ini dan tunjukkan status tertunda beserta penyebabnya. Jangan memakai data sintetis atau mencatat sukses; jalur yang tidak bergantung pada edge ini tetap dapat berjalan.",
+        "parallelism": "Owner provider FG-28 menyiapkan bukti penerimaan “mengonfirmasi preferensi dengan bukti”; owner consumer FG-29 dapat menyiapkan validasi field tenant_id, memory_id, owner_id, evidence_id, confirmed_at dan kasus tenant/versi gagal. Sepakati kontrak API-MEM-001 sebelum wiring runtime.",
+        "blocking_status": "BLOCKS_CONSUMER_CORE",
+        "provider_current_status": "NOT_STARTED"
+      }
+    ]
+  },
+  {
+    "id": "DEP-LRN-001",
+    "feature": "FG-30",
+    "hard": [
+      "FG-24"
+    ],
+    "contracts": [],
+    "edge_details": [
+      {
+        "provider": "FG-24",
+        "type": "HARD_DEPENDENCY",
+        "required_capability": "membandingkan hasil tindakan dengan target",
+        "required_data": [
+          "tenant_id",
+          "outcome_id",
+          "proposal_id",
+          "metric_id",
+          "observed_at",
+          "source_version"
+        ],
+        "required_contract": [
+          "API-OUT-001"
+        ],
+        "reason": "Improvement hypothesis memerlukan outcome evaluation yang tercatat.",
+        "readiness": "Consumer FG-30 dapat masuk integrasi setelah provider FG-24 membuktikan alur inti “membandingkan hasil tindakan dengan target”. Uji harus memastikan tenant_id, outcome_id, proposal_id, metric_id, observed_at, source_version lengkap, tenant sama, identitas stabil, dan versi tidak mundur. Kontrak API-OUT-001 menolak scope berbeda atau field wajib kosong.",
+        "fallback": "Jika provider FG-24 belum memenuhi kondisi tersebut, tahan hanya alur inti FG-30 yang memerlukan data ini dan tunjukkan status tertunda beserta penyebabnya. Jangan memakai data sintetis atau mencatat sukses; jalur yang tidak bergantung pada edge ini tetap dapat berjalan.",
+        "parallelism": "Owner provider FG-24 menyiapkan bukti penerimaan “membandingkan hasil tindakan dengan target”; owner consumer FG-30 dapat menyiapkan validasi field tenant_id, outcome_id, proposal_id, metric_id, observed_at, source_version dan kasus tenant/versi gagal. Sepakati kontrak API-OUT-001 sebelum wiring runtime.",
+        "blocking_status": "BLOCKS_CONSUMER_CORE",
+        "provider_current_status": "NOT_STARTED"
+      }
+    ]
+  },
+  {
+    "id": "DEP-INT-001",
+    "feature": "FG-31",
+    "hard": [
+      "FG-36"
+    ],
+    "contracts": [],
+    "edge_details": [
+      {
+        "provider": "FG-36",
+        "type": "HARD_DEPENDENCY",
+        "required_capability": "mencabut izin pemrosesan opsional",
+        "required_data": [
+          "tenant_id",
+          "consent_id",
+          "purpose",
+          "decision",
+          "policy_version"
+        ],
+        "required_contract": [
+          "API-SEC-001"
+        ],
+        "reason": "Integration connection hanya boleh memakai consent dan scope yang diizinkan.",
+        "readiness": "Consumer FG-31 dapat masuk integrasi setelah provider FG-36 membuktikan alur inti “mencabut izin pemrosesan opsional”. Uji harus memastikan tenant_id, consent_id, purpose, decision, policy_version lengkap, tenant sama, identitas stabil, dan versi tidak mundur. Kontrak API-SEC-001 menolak scope berbeda atau field wajib kosong.",
+        "fallback": "Jika provider FG-36 belum memenuhi kondisi tersebut, tahan hanya alur inti FG-31 yang memerlukan data ini dan tunjukkan status tertunda beserta penyebabnya. Jangan memakai data sintetis atau mencatat sukses; jalur yang tidak bergantung pada edge ini tetap dapat berjalan.",
+        "parallelism": "Owner provider FG-36 menyiapkan bukti penerimaan “mencabut izin pemrosesan opsional”; owner consumer FG-31 dapat menyiapkan validasi field tenant_id, consent_id, purpose, decision, policy_version dan kasus tenant/versi gagal. Sepakati kontrak API-SEC-001 sebelum wiring runtime.",
+        "blocking_status": "BLOCKS_CONSUMER_CORE",
+        "provider_current_status": "NOT_STARTED"
+      }
+    ]
+  },
+  {
+    "id": "DEP-SYN-001",
+    "feature": "FG-32",
+    "hard": [
+      "FG-13"
+    ],
+    "contracts": [],
+    "edge_details": [
+      {
+        "provider": "FG-13",
+        "type": "HARD_DEPENDENCY",
+        "required_capability": "mendaftarkan SKU dan nama produk",
+        "required_data": [
+          "tenant_id",
+          "product_id",
+          "sku",
+          "unit",
+          "effective_price"
+        ],
+        "required_contract": [
+          "API-PRD-001"
+        ],
+        "reason": "Imported SKU harus dicocokkan dengan product catalog tenant.",
+        "readiness": "Consumer FG-32 dapat masuk integrasi setelah provider FG-13 membuktikan alur inti “mendaftarkan SKU dan nama produk”. Uji harus memastikan tenant_id, product_id, sku, unit, effective_price lengkap, tenant sama, identitas stabil, dan versi tidak mundur. Kontrak API-PRD-001 menolak scope berbeda atau field wajib kosong.",
+        "fallback": "Jika provider FG-13 belum memenuhi kondisi tersebut, tahan hanya alur inti FG-32 yang memerlukan data ini dan tunjukkan status tertunda beserta penyebabnya. Jangan memakai data sintetis atau mencatat sukses; jalur yang tidak bergantung pada edge ini tetap dapat berjalan.",
+        "parallelism": "Owner provider FG-13 menyiapkan bukti penerimaan “mendaftarkan SKU dan nama produk”; owner consumer FG-32 dapat menyiapkan validasi field tenant_id, product_id, sku, unit, effective_price dan kasus tenant/versi gagal. Sepakati kontrak API-PRD-001 sebelum wiring runtime.",
+        "blocking_status": "BLOCKS_CONSUMER_CORE",
+        "provider_current_status": "NOT_STARTED"
+      }
+    ]
+  },
+  {
+    "id": "DEP-TEM-001",
+    "feature": "FG-33",
+    "hard": [
+      "FG-04"
+    ],
+    "contracts": [],
+    "edge_details": [
+      {
+        "provider": "FG-04",
+        "type": "HARD_DEPENDENCY",
+        "required_capability": "memilih ruang kerja berdasarkan slug",
+        "required_data": [
+          "tenant_id",
+          "workspace_slug",
+          "membership_role",
+          "membership_status"
+        ],
+        "required_contract": [
+          "API-WSP-001"
+        ],
+        "reason": "Membership dan invitation harus memiliki workspace owner.",
+        "readiness": "Consumer FG-33 dapat masuk integrasi setelah provider FG-04 membuktikan alur inti “memilih ruang kerja berdasarkan slug”. Uji harus memastikan tenant_id, workspace_slug, membership_role, membership_status lengkap, tenant sama, identitas stabil, dan versi tidak mundur. Kontrak API-WSP-001 menolak scope berbeda atau field wajib kosong.",
+        "fallback": "Jika provider FG-04 belum memenuhi kondisi tersebut, tahan hanya alur inti FG-33 yang memerlukan data ini dan tunjukkan status tertunda beserta penyebabnya. Jangan memakai data sintetis atau mencatat sukses; jalur yang tidak bergantung pada edge ini tetap dapat berjalan.",
+        "parallelism": "Owner provider FG-04 menyiapkan bukti penerimaan “memilih ruang kerja berdasarkan slug”; owner consumer FG-33 dapat menyiapkan validasi field tenant_id, workspace_slug, membership_role, membership_status dan kasus tenant/versi gagal. Sepakati kontrak API-WSP-001 sebelum wiring runtime.",
+        "blocking_status": "BLOCKS_CONSUMER_CORE",
+        "provider_current_status": "NOT_STARTED"
+      }
+    ]
+  },
+  {
+    "id": "DEP-POL-001",
+    "feature": "FG-34",
+    "hard": [
+      "FG-33"
+    ],
+    "contracts": [],
+    "edge_details": [
+      {
+        "provider": "FG-33",
+        "type": "HARD_DEPENDENCY",
+        "required_capability": "mengundang anggota dengan peran terbatas",
+        "required_data": [
+          "tenant_id",
+          "member_id",
+          "role_id",
+          "membership_status"
+        ],
+        "required_contract": [
+          "API-TEM-001"
+        ],
+        "reason": "Automation policy perlu membership role untuk menentukan authority.",
+        "readiness": "Consumer FG-34 dapat masuk integrasi setelah provider FG-33 membuktikan alur inti “mengundang anggota dengan peran terbatas”. Uji harus memastikan tenant_id, member_id, role_id, membership_status lengkap, tenant sama, identitas stabil, dan versi tidak mundur. Kontrak API-TEM-001 menolak scope berbeda atau field wajib kosong.",
+        "fallback": "Jika provider FG-33 belum memenuhi kondisi tersebut, tahan hanya alur inti FG-34 yang memerlukan data ini dan tunjukkan status tertunda beserta penyebabnya. Jangan memakai data sintetis atau mencatat sukses; jalur yang tidak bergantung pada edge ini tetap dapat berjalan.",
+        "parallelism": "Owner provider FG-33 menyiapkan bukti penerimaan “mengundang anggota dengan peran terbatas”; owner consumer FG-34 dapat menyiapkan validasi field tenant_id, member_id, role_id, membership_status dan kasus tenant/versi gagal. Sepakati kontrak API-TEM-001 sebelum wiring runtime.",
+        "blocking_status": "BLOCKS_CONSUMER_CORE",
+        "provider_current_status": "NOT_STARTED"
+      }
+    ]
+  },
+  {
+    "id": "DEP-NTF-001",
+    "feature": "FG-35",
+    "hard": [
+      "FG-04"
+    ],
+    "contracts": [],
+    "edge_details": [
+      {
+        "provider": "FG-04",
+        "type": "HARD_DEPENDENCY",
+        "required_capability": "memilih ruang kerja berdasarkan slug",
+        "required_data": [
+          "tenant_id",
+          "workspace_slug",
+          "membership_role",
+          "membership_status"
+        ],
+        "required_contract": [
+          "API-WSP-001"
+        ],
+        "reason": "Notification recipient dan status read harus tenant scoped.",
+        "readiness": "Consumer FG-35 dapat masuk integrasi setelah provider FG-04 membuktikan alur inti “memilih ruang kerja berdasarkan slug”. Uji harus memastikan tenant_id, workspace_slug, membership_role, membership_status lengkap, tenant sama, identitas stabil, dan versi tidak mundur. Kontrak API-WSP-001 menolak scope berbeda atau field wajib kosong.",
+        "fallback": "Jika provider FG-04 belum memenuhi kondisi tersebut, tahan hanya alur inti FG-35 yang memerlukan data ini dan tunjukkan status tertunda beserta penyebabnya. Jangan memakai data sintetis atau mencatat sukses; jalur yang tidak bergantung pada edge ini tetap dapat berjalan.",
+        "parallelism": "Owner provider FG-04 menyiapkan bukti penerimaan “memilih ruang kerja berdasarkan slug”; owner consumer FG-35 dapat menyiapkan validasi field tenant_id, workspace_slug, membership_role, membership_status dan kasus tenant/versi gagal. Sepakati kontrak API-WSP-001 sebelum wiring runtime.",
+        "blocking_status": "BLOCKS_CONSUMER_CORE",
+        "provider_current_status": "NOT_STARTED"
+      }
+    ]
+  },
+  {
+    "id": "DEP-SEC-001",
+    "feature": "FG-36",
+    "hard": [
+      "FG-04"
+    ],
+    "contracts": [],
+    "edge_details": [
+      {
+        "provider": "FG-04",
+        "type": "HARD_DEPENDENCY",
+        "required_capability": "memilih ruang kerja berdasarkan slug",
+        "required_data": [
+          "tenant_id",
+          "workspace_slug",
+          "membership_role",
+          "membership_status"
+        ],
+        "required_contract": [
+          "API-WSP-001"
+        ],
+        "reason": "Consent dan privacy settings membutuhkan tenant dan actor.",
+        "readiness": "Consumer FG-36 dapat masuk integrasi setelah provider FG-04 membuktikan alur inti “memilih ruang kerja berdasarkan slug”. Uji harus memastikan tenant_id, workspace_slug, membership_role, membership_status lengkap, tenant sama, identitas stabil, dan versi tidak mundur. Kontrak API-WSP-001 menolak scope berbeda atau field wajib kosong.",
+        "fallback": "Jika provider FG-04 belum memenuhi kondisi tersebut, tahan hanya alur inti FG-36 yang memerlukan data ini dan tunjukkan status tertunda beserta penyebabnya. Jangan memakai data sintetis atau mencatat sukses; jalur yang tidak bergantung pada edge ini tetap dapat berjalan.",
+        "parallelism": "Owner provider FG-04 menyiapkan bukti penerimaan “memilih ruang kerja berdasarkan slug”; owner consumer FG-36 dapat menyiapkan validasi field tenant_id, workspace_slug, membership_role, membership_status dan kasus tenant/versi gagal. Sepakati kontrak API-WSP-001 sebelum wiring runtime.",
+        "blocking_status": "BLOCKS_CONSUMER_CORE",
+        "provider_current_status": "NOT_STARTED"
+      }
+    ]
+  },
+  {
+    "id": "DEP-BIL-001",
+    "feature": "FG-37",
+    "hard": [
+      "FG-04"
+    ],
+    "contracts": [],
+    "edge_details": [
+      {
+        "provider": "FG-04",
+        "type": "HARD_DEPENDENCY",
+        "required_capability": "memilih ruang kerja berdasarkan slug",
+        "required_data": [
+          "tenant_id",
+          "workspace_slug",
+          "membership_role",
+          "membership_status"
+        ],
+        "required_contract": [
+          "API-WSP-001"
+        ],
+        "reason": "Subscription usage harus terikat workspace yang aktif.",
+        "readiness": "Consumer FG-37 dapat masuk integrasi setelah provider FG-04 membuktikan alur inti “memilih ruang kerja berdasarkan slug”. Uji harus memastikan tenant_id, workspace_slug, membership_role, membership_status lengkap, tenant sama, identitas stabil, dan versi tidak mundur. Kontrak API-WSP-001 menolak scope berbeda atau field wajib kosong.",
+        "fallback": "Jika provider FG-04 belum memenuhi kondisi tersebut, tahan hanya alur inti FG-37 yang memerlukan data ini dan tunjukkan status tertunda beserta penyebabnya. Jangan memakai data sintetis atau mencatat sukses; jalur yang tidak bergantung pada edge ini tetap dapat berjalan.",
+        "parallelism": "Owner provider FG-04 menyiapkan bukti penerimaan “memilih ruang kerja berdasarkan slug”; owner consumer FG-37 dapat menyiapkan validasi field tenant_id, workspace_slug, membership_role, membership_status dan kasus tenant/versi gagal. Sepakati kontrak API-WSP-001 sebelum wiring runtime.",
+        "blocking_status": "BLOCKS_CONSUMER_CORE",
+        "provider_current_status": "NOT_STARTED"
+      }
+    ]
+  },
+  {
+    "id": "DEP-SUP-001",
+    "feature": "FG-38",
+    "hard": [
+      "FG-36"
+    ],
+    "contracts": [],
+    "edge_details": [
+      {
+        "provider": "FG-36",
+        "type": "HARD_DEPENDENCY",
+        "required_capability": "mencabut izin pemrosesan opsional",
+        "required_data": [
+          "tenant_id",
+          "consent_id",
+          "purpose",
+          "decision",
+          "policy_version"
+        ],
+        "required_contract": [
+          "API-SEC-001"
+        ],
+        "reason": "Support request harus menghormati consent dan data access scope.",
+        "readiness": "Consumer FG-38 dapat masuk integrasi setelah provider FG-36 membuktikan alur inti “mencabut izin pemrosesan opsional”. Uji harus memastikan tenant_id, consent_id, purpose, decision, policy_version lengkap, tenant sama, identitas stabil, dan versi tidak mundur. Kontrak API-SEC-001 menolak scope berbeda atau field wajib kosong.",
+        "fallback": "Jika provider FG-36 belum memenuhi kondisi tersebut, tahan hanya alur inti FG-38 yang memerlukan data ini dan tunjukkan status tertunda beserta penyebabnya. Jangan memakai data sintetis atau mencatat sukses; jalur yang tidak bergantung pada edge ini tetap dapat berjalan.",
+        "parallelism": "Owner provider FG-36 menyiapkan bukti penerimaan “mencabut izin pemrosesan opsional”; owner consumer FG-38 dapat menyiapkan validasi field tenant_id, consent_id, purpose, decision, policy_version dan kasus tenant/versi gagal. Sepakati kontrak API-SEC-001 sebelum wiring runtime.",
+        "blocking_status": "BLOCKS_CONSUMER_CORE",
+        "provider_current_status": "NOT_STARTED"
+      }
+    ]
+  },
+  {
+    "id": "DEP-ADM-001",
+    "feature": "FG-39",
+    "hard": [
+      "FG-38"
+    ],
+    "contracts": [],
+    "edge_details": [
+      {
+        "provider": "FG-38",
+        "type": "HARD_DEPENDENCY",
+        "required_capability": "membuka tiket dengan kode insiden",
+        "required_data": [
+          "tenant_id",
+          "support_request_id",
+          "requester_id",
+          "scope",
+          "status"
+        ],
+        "required_contract": [
+          "API-SUP-001"
+        ],
+        "reason": "Administrative access request memerlukan support case dan incident context.",
+        "readiness": "Consumer FG-39 dapat masuk integrasi setelah provider FG-38 membuktikan alur inti “membuka tiket dengan kode insiden”. Uji harus memastikan tenant_id, support_request_id, requester_id, scope, status lengkap, tenant sama, identitas stabil, dan versi tidak mundur. Kontrak API-SUP-001 menolak scope berbeda atau field wajib kosong.",
+        "fallback": "Jika provider FG-38 belum memenuhi kondisi tersebut, tahan hanya alur inti FG-39 yang memerlukan data ini dan tunjukkan status tertunda beserta penyebabnya. Jangan memakai data sintetis atau mencatat sukses; jalur yang tidak bergantung pada edge ini tetap dapat berjalan.",
+        "parallelism": "Owner provider FG-38 menyiapkan bukti penerimaan “membuka tiket dengan kode insiden”; owner consumer FG-39 dapat menyiapkan validasi field tenant_id, support_request_id, requester_id, scope, status dan kasus tenant/versi gagal. Sepakati kontrak API-SUP-001 sebelum wiring runtime.",
+        "blocking_status": "BLOCKS_CONSUMER_CORE",
+        "provider_current_status": "NOT_STARTED"
+      }
+    ]
+  }
+]

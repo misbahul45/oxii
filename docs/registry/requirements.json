@@ -1,0 +1,698 @@
+[
+  {
+    "id": "REQ-PUB-001",
+    "feature": "FG-01",
+    "goal": "membuka ringkasan produk",
+    "result": "tautan pendaftaran tampil tanpa sesi",
+    "capability": "CAP-PUB-001",
+    "story": "US-PUB-001"
+  },
+  {
+    "id": "REQ-AUT-001",
+    "feature": "FG-02",
+    "goal": "mendaftarkan email dan sandi",
+    "result": "akun menunggu verifikasi email",
+    "capability": "CAP-AUT-001",
+    "story": "US-AUT-001"
+  },
+  {
+    "id": "REQ-ONB-001",
+    "feature": "FG-03",
+    "goal": "mengonfirmasi jenis usaha dan target omzet",
+    "result": "profil menyimpan jawaban yang dikonfirmasi",
+    "capability": "CAP-ONB-001",
+    "story": "US-ONB-001"
+  },
+  {
+    "id": "REQ-WSP-001",
+    "feature": "FG-04",
+    "goal": "memilih ruang kerja berdasarkan slug",
+    "result": "hanya data ruang kerja terpilih yang tampil",
+    "capability": "CAP-WSP-001",
+    "story": "US-WSP-001"
+  },
+  {
+    "id": "REQ-CMD-001",
+    "feature": "FG-05",
+    "goal": "memilih periode ringkasan penjualan",
+    "result": "kartu omzet menyertakan periode dan sumber",
+    "capability": "CAP-CMD-001",
+    "story": "US-CMD-001"
+  },
+  {
+    "id": "REQ-COP-001",
+    "feature": "FG-06",
+    "goal": "menanyakan kebijakan retur",
+    "result": "jawaban mencantumkan kutipan dokumen aktif",
+    "capability": "CAP-COP-001",
+    "story": "US-COP-001"
+  },
+  {
+    "id": "REQ-STR-001",
+    "feature": "FG-07",
+    "goal": "menentukan target margin dan tenggat",
+    "result": "rencana mencatat selisih dari margin awal",
+    "capability": "CAP-STR-001",
+    "story": "US-STR-001"
+  },
+  {
+    "id": "REQ-MKT-001",
+    "feature": "FG-08",
+    "goal": "mencatat harga pesaing beserta sumber",
+    "result": "observasi menampilkan tanggal dan asal harga",
+    "capability": "CAP-MKT-001",
+    "story": "US-MKT-001"
+  },
+  {
+    "id": "REQ-CAM-001",
+    "feature": "FG-09",
+    "goal": "menyusun kampanye dengan batas biaya",
+    "result": "draf memuat sasaran tanpa mengirim pesan",
+    "capability": "CAP-CAM-001",
+    "story": "US-CAM-001"
+  },
+  {
+    "id": "REQ-SAL-001",
+    "feature": "FG-10",
+    "goal": "mengonfirmasi dua unit produk dalam pesanan",
+    "result": "pesanan menyimpan harga saat konfirmasi dan reservasi dua unit",
+    "capability": "CAP-SAL-001",
+    "story": "US-SAL-001"
+  },
+  {
+    "id": "REQ-INB-001",
+    "feature": "FG-11",
+    "goal": "menautkan percakapan ke pelanggan",
+    "result": "riwayat tampil pada satu pelanggan yang dipilih",
+    "capability": "CAP-INB-001",
+    "story": "US-INB-001"
+  },
+  {
+    "id": "REQ-CUS-001",
+    "feature": "FG-12",
+    "goal": "mencatat nama dan kode pelanggan",
+    "result": "kode dapat dicari dalam ruang kerja",
+    "capability": "CAP-CUS-001",
+    "story": "US-CUS-001"
+  },
+  {
+    "id": "REQ-PRD-001",
+    "feature": "FG-13",
+    "goal": "mendaftarkan SKU dan nama produk",
+    "result": "produk muncul tepat sekali saat dicari lewat SKU",
+    "capability": "CAP-PRD-001",
+    "story": "US-PRD-001"
+  },
+  {
+    "id": "REQ-INV-001",
+    "feature": "FG-14",
+    "goal": "mencadangkan satu unit stok terakhir",
+    "result": "stok tersedia nol dan stok fisik tetap satu",
+    "capability": "CAP-INV-001",
+    "story": "US-INV-001"
+  },
+  {
+    "id": "REQ-PUR-001",
+    "feature": "FG-15",
+    "goal": "mencatat pesanan pembelian ke pemasok",
+    "result": "total mengikuti kuantitas dikali harga tanpa menambah stok",
+    "capability": "CAP-PUR-001",
+    "story": "US-PUR-001"
+  },
+  {
+    "id": "REQ-FIN-001",
+    "feature": "FG-16",
+    "goal": "membukukan pengeluaran Rp25000",
+    "result": "saldo akun berkurang tepat Rp25000",
+    "capability": "CAP-FIN-001",
+    "story": "US-FIN-001"
+  },
+  {
+    "id": "REQ-ANA-001",
+    "feature": "FG-17",
+    "goal": "menghitung omzet pesanan terpenuhi per hari",
+    "result": "hasil mengecualikan pesanan batal",
+    "capability": "CAP-ANA-001",
+    "story": "US-ANA-001"
+  },
+  {
+    "id": "REQ-TWN-001",
+    "feature": "FG-18",
+    "goal": "membekukan kondisi bisnis per tanggal",
+    "result": "snapshot mencatat versi metrik dan waktu potong",
+    "capability": "CAP-TWN-001",
+    "story": "US-TWN-001"
+  },
+  {
+    "id": "REQ-SIM-001",
+    "feature": "FG-19",
+    "goal": "menguji kenaikan harga sepuluh persen",
+    "result": "selisih margin tampil tanpa mengubah harga aktif",
+    "capability": "CAP-SIM-001",
+    "story": "US-SIM-001"
+  },
+  {
+    "id": "REQ-SIG-001",
+    "feature": "FG-20",
+    "goal": "meninjau sinyal penurunan omzet",
+    "result": "peringatan menunjukkan nilai awal dan selisih",
+    "capability": "CAP-SIG-001",
+    "story": "US-SIG-001"
+  },
+  {
+    "id": "REQ-ACT-001",
+    "feature": "FG-21",
+    "goal": "mengajukan perubahan harga beserta alasan",
+    "result": "usulan berversi menunggu keputusan tanpa efek eksternal",
+    "capability": "CAP-ACT-001",
+    "story": "US-ACT-001"
+  },
+  {
+    "id": "REQ-APR-001",
+    "feature": "FG-22",
+    "goal": "menyetujui versi usulan yang ditampilkan",
+    "result": "keputusan terikat pada versi dan identitas penyetuju",
+    "capability": "CAP-APR-001",
+    "story": "US-APR-001"
+  },
+  {
+    "id": "REQ-EXE-001",
+    "feature": "FG-23",
+    "goal": "menjalankan usulan yang disetujui",
+    "result": "satu pekerjaan memiliki bukti hasil untuk versi tersebut",
+    "capability": "CAP-EXE-001",
+    "story": "US-EXE-001"
+  },
+  {
+    "id": "REQ-OUT-001",
+    "feature": "FG-24",
+    "goal": "membandingkan hasil tindakan dengan target",
+    "result": "evaluasi mencatat selisih dan jendela pengukuran",
+    "capability": "CAP-OUT-001",
+    "story": "US-OUT-001"
+  },
+  {
+    "id": "REQ-MED-001",
+    "feature": "FG-25",
+    "goal": "mengunggah foto nota",
+    "result": "pratinjau menunggu konfirmasi tanpa pembukuan",
+    "capability": "CAP-MED-001",
+    "story": "US-MED-001"
+  },
+  {
+    "id": "REQ-KNO-001",
+    "feature": "FG-26",
+    "goal": "menerbitkan revisi panduan retur",
+    "result": "pencarian mengutip versi yang diterbitkan",
+    "capability": "CAP-KNO-001",
+    "story": "US-KNO-001"
+  },
+  {
+    "id": "REQ-KGR-001",
+    "feature": "FG-27",
+    "goal": "menautkan produk ke sumber pengetahuan",
+    "result": "relasi menyertakan bukti yang dapat dibuka",
+    "capability": "CAP-KGR-001",
+    "story": "US-KGR-001"
+  },
+  {
+    "id": "REQ-MEM-001",
+    "feature": "FG-28",
+    "goal": "mengonfirmasi preferensi dengan bukti",
+    "result": "memori dapat ditinjau dan dicabut",
+    "capability": "CAP-MEM-001",
+    "story": "US-MEM-001"
+  },
+  {
+    "id": "REQ-PER-001",
+    "feature": "FG-29",
+    "goal": "memilih urutan kartu ringkasan",
+    "result": "urutan tersimpan hanya untuk akun sendiri",
+    "capability": "CAP-PER-001",
+    "story": "US-PER-001"
+  },
+  {
+    "id": "REQ-LRN-001",
+    "feature": "FG-30",
+    "goal": "mencatat hipotesis dari evaluasi",
+    "result": "hipotesis menautkan bukti tanpa mengubah kebijakan aktif",
+    "capability": "CAP-LRN-001",
+    "story": "US-LRN-001"
+  },
+  {
+    "id": "REQ-INT-001",
+    "feature": "FG-31",
+    "goal": "mengizinkan koneksi baca katalog",
+    "result": "koneksi mencatat cakupan dan waktu persetujuan",
+    "capability": "CAP-INT-001",
+    "story": "US-INT-001"
+  },
+  {
+    "id": "REQ-SYN-001",
+    "feature": "FG-32",
+    "goal": "memeriksa baris impor SKU",
+    "result": "pratinjau memisahkan konflik sebelum penerapan",
+    "capability": "CAP-SYN-001",
+    "story": "US-SYN-001"
+  },
+  {
+    "id": "REQ-TEM-001",
+    "feature": "FG-33",
+    "goal": "mengundang anggota dengan peran terbatas",
+    "result": "undangan berlaku sekali dan memiliki tenggat",
+    "capability": "CAP-TEM-001",
+    "story": "US-TEM-001"
+  },
+  {
+    "id": "REQ-POL-001",
+    "feature": "FG-34",
+    "goal": "menetapkan batas persetujuan pengeluaran",
+    "result": "versi kebijakan baru berlaku untuk usulan berikutnya",
+    "capability": "CAP-POL-001",
+    "story": "US-POL-001"
+  },
+  {
+    "id": "REQ-NTF-001",
+    "feature": "FG-35",
+    "goal": "menandai pemberitahuan sebagai dibaca",
+    "result": "jumlah belum dibaca berkurang sekali",
+    "capability": "CAP-NTF-001",
+    "story": "US-NTF-001"
+  },
+  {
+    "id": "REQ-SEC-001",
+    "feature": "FG-36",
+    "goal": "mencabut izin pemrosesan opsional",
+    "result": "riwayat mencatat pencabutan dan tujuan pemrosesan",
+    "capability": "CAP-SEC-001",
+    "story": "US-SEC-001"
+  },
+  {
+    "id": "REQ-BIL-001",
+    "feature": "FG-37",
+    "goal": "memeriksa konsumsi kuota bulanan",
+    "result": "sisa kuota memakai hak paket periode aktif",
+    "capability": "CAP-BIL-001",
+    "story": "US-BIL-001"
+  },
+  {
+    "id": "REQ-SUP-001",
+    "feature": "FG-38",
+    "goal": "membuka tiket dengan kode insiden",
+    "result": "tiket memiliki nomor pelacakan tanpa akses otomatis ke data",
+    "capability": "CAP-SUP-001",
+    "story": "US-SUP-001"
+  },
+  {
+    "id": "REQ-ADM-001",
+    "feature": "FG-39",
+    "goal": "meninjau permintaan akses dukungan terbatas",
+    "result": "jejak audit memuat alasan dan masa berlaku akses",
+    "capability": "CAP-ADM-001",
+    "story": "US-ADM-001"
+  },
+  {
+    "id": "REQ-PUB-002",
+    "feature": "FG-01",
+    "goal": "membuka panduan penggunaan dan informasi privasi",
+    "result": "tautan panduan dan privasi tampil tanpa sesi",
+    "capability": "CAP-PUB-011",
+    "story": "US-PUB-002"
+  },
+  {
+    "id": "REQ-AUT-002",
+    "feature": "FG-02",
+    "goal": "meminta reset kata sandi",
+    "result": "tautan sekali pakai dikirim ke alamat terverifikasi tanpa mengungkap apakah akun terdaftar",
+    "capability": "CAP-AUT-007",
+    "story": "US-AUT-002"
+  },
+  {
+    "id": "REQ-ONB-002",
+    "feature": "FG-03",
+    "goal": "melengkapi profil usaha secara manual",
+    "result": "nama, kategori, lokasi, dan target usaha tersimpan sebagai draf onboarding",
+    "capability": "CAP-ONB-005",
+    "story": "US-ONB-002"
+  },
+  {
+    "id": "REQ-WSP-002",
+    "feature": "FG-04",
+    "goal": "berpindah ruang kerja aktif",
+    "result": "pembacaan berikutnya memakai ruang kerja yang dipilih",
+    "capability": "CAP-WSP-002",
+    "story": "US-WSP-002"
+  },
+  {
+    "id": "REQ-CMD-002",
+    "feature": "FG-05",
+    "goal": "menyimpan periode ringkasan pilihan",
+    "result": "ringkasan menampilkan periode, zona waktu, dan sumber metrik yang dipilih",
+    "capability": "CAP-CMD-001",
+    "story": "US-CMD-002"
+  },
+  {
+    "id": "REQ-COP-002",
+    "feature": "FG-06",
+    "goal": "menjawab pertanyaan usaha dengan bukti",
+    "result": "jawaban menyertakan rujukan sumber berwenang dan batas kepastian",
+    "capability": "CAP-COP-004",
+    "story": "US-COP-002"
+  },
+  {
+    "id": "REQ-STR-002",
+    "feature": "FG-07",
+    "goal": "meninjau kemajuan strategi terhadap KPI",
+    "result": "kemajuan dihitung dari baseline, target, dan periode yang disepakati",
+    "capability": "CAP-STR-007",
+    "story": "US-STR-002"
+  },
+  {
+    "id": "REQ-MKT-002",
+    "feature": "FG-08",
+    "goal": "membandingkan observasi harga pesaing",
+    "result": "perbandingan menunjukkan produk, harga, sumber, dan waktu observasi",
+    "capability": "CAP-MKT-003",
+    "story": "US-MKT-002"
+  },
+  {
+    "id": "REQ-CAM-002",
+    "feature": "FG-09",
+    "goal": "menyetujui kampanye sebelum penjadwalan",
+    "result": "kampanye hanya dijadwalkan setelah tinjauan dan pemeriksaan anggaran",
+    "capability": "CAP-CAM-002",
+    "story": "US-CAM-002"
+  },
+  {
+    "id": "REQ-SAL-002",
+    "feature": "FG-10",
+    "goal": "membatalkan pesanan sebelum pemenuhan",
+    "result": "pesanan dibatalkan dan reservasi stok dilepas satu kali",
+    "capability": "CAP-SAL-002",
+    "story": "US-SAL-002"
+  },
+  {
+    "id": "REQ-INB-002",
+    "feature": "FG-11",
+    "goal": "menetapkan prospek kepada staf aktif",
+    "result": "penugasan dan riwayat perubahan tercatat",
+    "capability": "CAP-INB-009",
+    "story": "US-INB-002"
+  },
+  {
+    "id": "REQ-CUS-002",
+    "feature": "FG-12",
+    "goal": "memperbarui kontak pelanggan dengan persetujuan",
+    "result": "kontak baru tersimpan dan perubahan sensitif diaudit",
+    "capability": "CAP-CUS-002",
+    "story": "US-CUS-002"
+  },
+  {
+    "id": "REQ-PRD-002",
+    "feature": "FG-13",
+    "goal": "mengarsipkan produk tanpa menghapus riwayat",
+    "result": "produk tidak tersedia untuk pesanan baru dan tetap ada di riwayat",
+    "capability": "CAP-PRD-002",
+    "story": "US-PRD-002"
+  },
+  {
+    "id": "REQ-INV-002",
+    "feature": "FG-14",
+    "goal": "melepas reservasi stok yang tidak lagi diperlukan",
+    "result": "stok tersedia bertambah satu kali dan riwayat pergerakan tetap utuh",
+    "capability": "CAP-INV-002",
+    "story": "US-INV-002"
+  },
+  {
+    "id": "REQ-PUR-002",
+    "feature": "FG-15",
+    "goal": "mencatat penerimaan barang sebagian",
+    "result": "jumlah diterima dan sisa pesanan pembelian tercatat terpisah",
+    "capability": "CAP-PUR-010",
+    "story": "US-PUR-002"
+  },
+  {
+    "id": "REQ-FIN-002",
+    "feature": "FG-16",
+    "goal": "mencatat pemasukan usaha",
+    "result": "akun, nilai, mata uang, tanggal efektif, dan kategori tercatat di ledger",
+    "capability": "CAP-FIN-003",
+    "story": "US-FIN-002"
+  },
+  {
+    "id": "REQ-ANA-002",
+    "feature": "FG-17",
+    "goal": "membandingkan periode yang setara",
+    "result": "perbandingan mencantumkan periode, zona waktu, sumber, dan perubahan nilai",
+    "capability": "CAP-ANA-001",
+    "story": "US-ANA-002"
+  },
+  {
+    "id": "REQ-TWN-002",
+    "feature": "FG-18",
+    "goal": "membandingkan snapshot usaha deterministik",
+    "result": "selisih metrik memakai versi sumber dan waktu potong yang tercatat",
+    "capability": "CAP-TWN-002",
+    "story": "US-TWN-002"
+  },
+  {
+    "id": "REQ-SIM-002",
+    "feature": "FG-19",
+    "goal": "membandingkan beberapa skenario harga",
+    "result": "proyeksi dan asumsi tampil berdampingan tanpa mengubah data operasional",
+    "capability": "CAP-SIM-005",
+    "story": "US-SIM-002"
+  },
+  {
+    "id": "REQ-SIG-002",
+    "feature": "FG-20",
+    "goal": "mengakui sinyal usaha yang telah ditinjau",
+    "result": "status, alasan, aktor, dan waktu tinjau tercatat",
+    "capability": "CAP-SIG-008",
+    "story": "US-SIG-002"
+  },
+  {
+    "id": "REQ-ACT-002",
+    "feature": "FG-21",
+    "goal": "membatalkan usulan tindakan yang belum disetujui",
+    "result": "usulan dibatalkan dan tidak dapat masuk antrean eksekusi",
+    "capability": "CAP-ACT-002",
+    "story": "US-ACT-002"
+  },
+  {
+    "id": "REQ-APR-002",
+    "feature": "FG-22",
+    "goal": "meminta revisi atas usulan yang belum layak",
+    "result": "usulan kembali ke status revisi dengan alasan dan versi sumber",
+    "capability": "CAP-APR-002",
+    "story": "US-APR-002"
+  },
+  {
+    "id": "REQ-EXE-002",
+    "feature": "FG-23",
+    "goal": "mencoba ulang langkah alur kerja yang gagal dengan aman",
+    "result": "langkah gagal dilanjutkan tanpa mengulang langkah yang sudah selesai",
+    "capability": "CAP-EXE-002",
+    "story": "US-EXE-002"
+  },
+  {
+    "id": "REQ-OUT-002",
+    "feature": "FG-24",
+    "goal": "mencatat umpan balik atas hasil terukur",
+    "result": "umpan balik terhubung ke jendela ukur, hasil, dan tindakan asal",
+    "capability": "CAP-OUT-002",
+    "story": "US-OUT-002"
+  },
+  {
+    "id": "REQ-MED-002",
+    "feature": "FG-25",
+    "goal": "memperbaiki hasil ekstraksi nota sebelum konfirmasi",
+    "result": "koreksi tampil pada pratinjau sebelum disimpan",
+    "capability": "CAP-MED-010",
+    "story": "US-MED-002"
+  },
+  {
+    "id": "REQ-KNO-002",
+    "feature": "FG-26",
+    "goal": "mengarsipkan versi pengetahuan yang usang",
+    "result": "versi lama tidak dipakai pada pencarian baru dan tetap dapat diaudit",
+    "capability": "CAP-KNO-002",
+    "story": "US-KNO-002"
+  },
+  {
+    "id": "REQ-KGR-002",
+    "feature": "FG-27",
+    "goal": "memastikan entitas produk yang ambigu",
+    "result": "tautan graph dibuat setelah identitas dan bukti dipastikan",
+    "capability": "CAP-KGR-006",
+    "story": "US-KGR-002"
+  },
+  {
+    "id": "REQ-MEM-002",
+    "feature": "FG-28",
+    "goal": "mencabut memori preferensi yang telah dikonfirmasi",
+    "result": "memori tidak dipakai pada konteks baru dan koreksi tercatat",
+    "capability": "CAP-MEM-003",
+    "story": "US-MEM-002"
+  },
+  {
+    "id": "REQ-PER-002",
+    "feature": "FG-29",
+    "goal": "mengembalikan personalisasi ke pengaturan awal",
+    "result": "urutan kartu dan kepadatan informasi kembali ke nilai awal tanpa mengubah data usaha",
+    "capability": "CAP-PER-011",
+    "story": "US-PER-002"
+  },
+  {
+    "id": "REQ-LRN-002",
+    "feature": "FG-30",
+    "goal": "meninjau hipotesis perbaikan sebelum diaktifkan",
+    "result": "hipotesis mencatat bukti, peninjau, versi kebijakan, dan keputusan",
+    "capability": "CAP-LRN-008",
+    "story": "US-LRN-002"
+  },
+  {
+    "id": "REQ-INT-002",
+    "feature": "FG-31",
+    "goal": "memutus koneksi penyedia eksternal",
+    "result": "rujukan kredensial dicabut dan sinkronisasi berikutnya berhenti",
+    "capability": "CAP-INT-003",
+    "story": "US-INT-002"
+  },
+  {
+    "id": "REQ-SYN-002",
+    "feature": "FG-32",
+    "goal": "mengonfirmasi impor sebagian setelah pratinjau",
+    "result": "baris valid diterapkan dan baris gagal tetap tersedia untuk diperbaiki",
+    "capability": "CAP-SYN-002",
+    "story": "US-SYN-002"
+  },
+  {
+    "id": "REQ-TEM-002",
+    "feature": "FG-33",
+    "goal": "menghapus anggota dan mencabut akses",
+    "result": "akses anggota berhenti dan pekerjaan aktif dialihkan dengan jejak audit",
+    "capability": "CAP-TEM-002",
+    "story": "US-TEM-002"
+  },
+  {
+    "id": "REQ-POL-002",
+    "feature": "FG-34",
+    "goal": "mengaktifkan revisi kebijakan baru",
+    "result": "evaluasi baru memakai revisi aktif dan keputusan lama tetap dapat diaudit",
+    "capability": "CAP-POL-002",
+    "story": "US-POL-002"
+  },
+  {
+    "id": "REQ-NTF-002",
+    "feature": "FG-35",
+    "goal": "mengubah preferensi pemberitahuan per kategori",
+    "result": "hanya kategori terpilih yang dikirim dan preferensi tersimpan per pengguna",
+    "capability": "CAP-NTF-002",
+    "story": "US-NTF-002"
+  },
+  {
+    "id": "REQ-SEC-002",
+    "feature": "FG-36",
+    "goal": "mencabut persetujuan pemrosesan AI opsional",
+    "result": "pemrosesan opsional berikutnya berhenti dan status persetujuan terbaru tercatat",
+    "capability": "CAP-SEC-008",
+    "story": "US-SEC-002"
+  },
+  {
+    "id": "REQ-BIL-002",
+    "feature": "FG-37",
+    "goal": "menangani kuota paket yang telah tercapai",
+    "result": "aksi di atas kuota ditolak dengan informasi pemakaian dan pilihan paket",
+    "capability": "CAP-BIL-008",
+    "story": "US-BIL-002"
+  },
+  {
+    "id": "REQ-SUP-002",
+    "feature": "FG-38",
+    "goal": "menyunting rahasia dari tiket dukungan",
+    "result": "tiket menyimpan ringkasan tersunting tanpa kredensial atau token",
+    "capability": "CAP-SUP-006",
+    "story": "US-SUP-002"
+  },
+  {
+    "id": "REQ-ADM-002",
+    "feature": "FG-39",
+    "goal": "mencabut akses dukungan sementara",
+    "result": "akses berakhir dan setiap penggunaan dapat diaudit",
+    "capability": "CAP-ADM-005",
+    "story": "US-ADM-002"
+  },
+  {
+    "id": "REQ-AUT-003",
+    "feature": "FG-02",
+    "goal": "memverifikasi alamat email",
+    "result": "akun aktif setelah token sekali pakai yang cocok digunakan",
+    "capability": "CAP-AUT-006",
+    "story": "US-AUT-003"
+  },
+  {
+    "id": "REQ-AUT-004",
+    "feature": "FG-02",
+    "goal": "mengakhiri sesi akun",
+    "result": "sesi terpilih dicabut dan permintaan terlindungi berikutnya ditolak",
+    "capability": "CAP-AUT-005",
+    "story": "US-AUT-004"
+  },
+  {
+    "id": "REQ-AUT-005",
+    "feature": "FG-02",
+    "goal": "menonaktifkan akun secara aman",
+    "result": "akun tidak dapat masuk dan tindakan serta masa retensi dicatat",
+    "capability": "CAP-AUT-013",
+    "story": "US-AUT-005"
+  },
+  {
+    "id": "REQ-SAL-003",
+    "feature": "FG-10",
+    "goal": "mencatat pembayaran pesanan",
+    "result": "pembayaran, mata uang, waktu, dan status terhubung ke pesanan yang benar",
+    "capability": "CAP-SAL-014",
+    "story": "US-SAL-003"
+  },
+  {
+    "id": "REQ-SAL-004",
+    "feature": "FG-10",
+    "goal": "mencatat retur dan pengembalian dana",
+    "result": "retur merujuk barang yang dipenuhi dan refund tidak melebihi pembayaran tertangkap",
+    "capability": "CAP-SAL-021",
+    "story": "US-SAL-004"
+  },
+  {
+    "id": "REQ-SAL-005",
+    "feature": "FG-10",
+    "goal": "mencatat pemenuhan dan pengiriman pesanan",
+    "result": "status pemenuhan dan bukti pengiriman terhubung ke pesanan dan tenant yang sama",
+    "capability": "CAP-SAL-017",
+    "story": "US-SAL-005"
+  },
+  {
+    "id": "REQ-INV-003",
+    "feature": "FG-14",
+    "goal": "memindahkan stok antar lokasi",
+    "result": "mutasi keluar dan masuk seimbang dalam satu transaksi dan riwayat tetap utuh",
+    "capability": "CAP-INV-002",
+    "story": "US-INV-003"
+  },
+  {
+    "id": "REQ-INV-004",
+    "feature": "FG-14",
+    "goal": "merekonsiliasi jumlah fisik dengan saldo stok",
+    "result": "selisih menghasilkan adjustment terlacak tanpa menghapus riwayat pergerakan",
+    "capability": "CAP-INV-003",
+    "story": "US-INV-004"
+  },
+  {
+    "id": "REQ-AUT-006",
+    "feature": "FG-02",
+    "goal": "masuk dengan email dan sandi",
+    "result": "sesi web aktif untuk pengguna dan tenant yang sama dan audit login tercatat",
+    "capability": "CAP-AUT-004",
+    "story": "US-AUT-006"
+  }
+]

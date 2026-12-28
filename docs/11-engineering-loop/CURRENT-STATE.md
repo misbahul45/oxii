@@ -1,0 +1,55 @@
+# Status saat ini
+
+**Tahap:** `SPECIFICATION_AND_DATABASE_FOUNDATION`, menunggu tinjauan Project Manager. Implementasi aplikasi bisnis belum dibuka. Database foundation boleh berkembang lewat tugas DB yang eksplisit.
+
+## Kemampuan yang ada
+
+Repo sudah memiliki aplikasi web Next.js, API FastAPI, autentikasi dan workspace dasar, job serta dispatch QStash/local test, model audit, checkpoint LangGraph, PostgreSQL, Redis, dan pipeline Docker. Fondasi skema baru menambah model operasional untuk profil usaha, cabang, katalog, pelanggan, order, stok, pembayaran, procurement, serta transaksi keuangan. Tabel itu belum dipakai oleh layanan bisnis.
+
+Dokumentasi produk, katalog fitur, alur, aturan, arsitektur, database, tes, rencana, registry dan handoff tersedia di `docs/`. Registry JSON menjadi sumber jumlah dan hubungan. Jangan salin hitungan yang sedang berubah ke dokumen naratif.
+
+## Database
+
+- Head Alembic lokal: `2a91d8c60f4e`.
+- `c617a30bf821` adalah fondasi operasional dan tetap immutable.
+- `2a91d8c60f4e` mengaktifkan RLS pada 16 tabel operasional baru.
+- RLS tidak aktif pada tabel autentikasi, audit, jobs, dispatch, events atau checkpoint yang sudah ada.
+- Tes DB memeriksa migrasi, integritas metadata, isolasi role terbatas, reuse koneksi setelah rollback dan kompetisi dua koneksi untuk satu unit stok.
+- Role lokal `oxii` adalah superuser/BYPASSRLS. Tes policy tidak membuktikan konfigurasi role runtime.
+
+## Status aplikasi dan penugasan
+
+Semua kelompok fitur produk tetap belum diimplementasikan sebagai fitur bisnis pada sesi ini. API dan UI lama tetap bagian dari repo dasar. Tugas aktif berikutnya perlu memilih satu task dari `docs/registry/implementation-tasks.json`, membaca dependensi dan kriteria penerimaan, lalu membuat branch terpisah saat DoR terpenuhi.
+
+Masalah kontrak terbuka: verifikasi OpenAPI melaporkan drift operasi `GET /ready` pada `operationId`, `summary`, dan `description`, berubah dari metadata Lambda lama ke `ready_check`. Tinjau terhadap HEAD sebelum memperbarui kontrak; jangan menyalin generated client atau mengubah API di luar tugas.
+
+## Verifikasi terbaru
+
+**Lulus:** migrasi CLI via container menerapkan head; tes `test_foundation.py` 8/8; role terbatas menemukan 16 policy dan 16 tabel dengan RLS; Ruff pada migrasi dan tes DB bersih. Hasil EXPLAIN lokal memakai query baca dan ID sintetis. Output memilih indeks yang diharapkan, tetapi data kosong tidak membuktikan performa beban.
+
+**Lulus pada pemeriksaan terpadu terbaru:** Docker lint, typecheck, build, 47 tes web, 5 tes API unit, 12 tes integration (termasuk 8 tes foundation), dan smoke. E2E lulus 2/2 dua kali setelah web service di-restart dengan `E2E_BASE_URL=http://localhost:3000`.
+
+**Gagal:** `bun run check` berhenti pada drift OpenAPI `GET /ready` tersebut. Ini perlu ditinjau pada branch dan HEAD yang sesuai.
+
+**Tidak dijalankan:** produksi, deploy, role produksi, backup restore, benchmark representatif, dan semua fitur aplikasi bisnis.
+
+## Git dan alat
+
+Branch tetap `master`, di depan perubahan yang belum staged. Perubahan `.gitignore` user yang mengabaikan `.e2e-next` dipertahankan. Jangan stage, commit, push, atau mengganti file itu tanpa tugas eksplisit.
+
+Arahan penulisan dokumentasi memilih Luna `gpt-6-luna`, bukan OpenCode. Tidak ada perubahan konfigurasi provider.
+
+## Keputusan terakhir
+
+1. `tenants` adalah batas usaha; tidak ada tabel workspace kedua.
+2. `financial_transactions` adalah satu catatan transaksi keuangan pada fondasi ini.
+3. `jobs` dan checkpoint tetap pemilik state eksekusi yang ada.
+4. RLS baru hanya menyentuh tabel foundation. Koneksi yang memakai tabel itu kelak harus menyetel tenant lokal di transaksi.
+5. Alembic CLI menggunakan `DATABASE_DIRECT_URL` bila disediakan. Pemanggilan programmatic tetap menghormati URL atau koneksi dari caller.
+
+## Langkah berikut
+
+1. Project Manager meninjau foundation dan bukti verifikasi.
+2. Pemilik API menyelesaikan keputusan kontrak OpenAPI `GET /ready` pada scope terpisah.
+3. Sebelum cerita aplikasi dimulai, sepakati retensi data, role runtime non-owner, dan integrasi tenant context untuk tabel RLS.
+4. Pilih task fitur mandiri dengan dependensi dan acceptance criteria yang lengkap.

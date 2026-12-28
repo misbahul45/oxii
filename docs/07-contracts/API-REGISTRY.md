@@ -1,0 +1,95 @@
+# Registri API
+
+Indeks ini memuat 87 kontrak API usulan. [Registry machine-readable](../registry/api-contracts.json) menjadi sumber canonical. Path merupakan usulan dan tidak membuktikan endpoint tersedia di OpenAPI atau runtime.
+
+| id | feature | api | event | status |
+|---|---|---|---|---|
+| API-PUB-001 | FG-01 | GET / | EVT-PUB-001 | PROPOSED |
+| API-AUT-001 | FG-02 | POST /api/v1/authentication/requests | EVT-AUT-001 | PROPOSED |
+| API-ONB-001 | FG-03 | POST /api/v1/onboarding/requests | EVT-ONB-001 | PROPOSED |
+| API-WSP-001 | FG-04 | POST /api/v1/workspace/requests | EVT-WSP-001 | PROPOSED |
+| API-CMD-001 | FG-05 | POST /api/v1/command-center/requests | EVT-CMD-001 | PROPOSED |
+| API-COP-001 | FG-06 | POST /api/v1/copilot/requests | EVT-COP-001 | PROPOSED |
+| API-STR-001 | FG-07 | POST /api/v1/strategy/requests | EVT-STR-001 | PROPOSED |
+| API-MKT-001 | FG-08 | POST /api/v1/market-intelligence/requests | EVT-MKT-001 | PROPOSED |
+| API-CAM-001 | FG-09 | POST /api/v1/marketing/requests | EVT-CAM-001 | PROPOSED |
+| API-SAL-001 | FG-10 | POST /api/v1/sales/requests | EVT-SAL-001 | PROPOSED |
+| API-INB-001 | FG-11 | POST /api/v1/inbox/requests | EVT-INB-001 | PROPOSED |
+| API-CUS-001 | FG-12 | POST /api/v1/customers/requests | EVT-CUS-001 | PROPOSED |
+| API-PRD-001 | FG-13 | POST /api/v1/catalog/requests | EVT-PRD-001 | PROPOSED |
+| API-INV-001 | FG-14 | POST /api/v1/inventory/requests | EVT-INV-001 | PROPOSED |
+| API-PUR-001 | FG-15 | POST /api/v1/procurement/requests | EVT-PUR-001 | PROPOSED |
+| API-FIN-001 | FG-16 | POST /api/v1/finance/requests | EVT-FIN-001 | PROPOSED |
+| API-ANA-001 | FG-17 | POST /api/v1/analytics/requests | EVT-ANA-001 | PROPOSED |
+| API-TWN-001 | FG-18 | POST /api/v1/digital-twin/requests | EVT-TWN-001 | PROPOSED |
+| API-SIM-001 | FG-19 | POST /api/v1/sandbox/requests | EVT-SIM-001 | PROPOSED |
+| API-SIG-001 | FG-20 | POST /api/v1/proactive-intelligence/requests | EVT-SIG-001 | PROPOSED |
+| API-ACT-001 | FG-21 | POST /api/v1/action-center/requests | EVT-ACT-001 | PROPOSED |
+| API-APR-001 | FG-22 | POST /api/v1/approval/requests | EVT-APR-001 | PROPOSED |
+| API-EXE-001 | FG-23 | POST /api/v1/execution/requests | EVT-EXE-001 | PROPOSED |
+| API-OUT-001 | FG-24 | POST /api/v1/outcome/requests | EVT-OUT-001 | PROPOSED |
+| API-MED-001 | FG-25 | POST /api/v1/multimodal/requests | EVT-MED-001 | PROPOSED |
+| API-KNO-001 | FG-26 | POST /api/v1/knowledge/requests | EVT-KNO-001 | PROPOSED |
+| API-KGR-001 | FG-27 | POST /api/v1/knowledge-graph/requests | EVT-KGR-001 | PROPOSED |
+| API-MEM-001 | FG-28 | POST /api/v1/memory/requests | EVT-MEM-001 | PROPOSED |
+| API-PER-001 | FG-29 | POST /api/v1/personalization/requests | EVT-PER-001 | PROPOSED |
+| API-LRN-001 | FG-30 | POST /api/v1/learning/requests | EVT-LRN-001 | PROPOSED |
+| API-INT-001 | FG-31 | POST /api/v1/integrations/requests | EVT-INT-001 | PROPOSED |
+| API-SYN-001 | FG-32 | POST /api/v1/import-sync/requests | EVT-SYN-001 | PROPOSED |
+| API-TEM-001 | FG-33 | POST /api/v1/team/requests | EVT-TEM-001 | PROPOSED |
+| API-POL-001 | FG-34 | POST /api/v1/automation-policy/requests | EVT-POL-001 | PROPOSED |
+| API-NTF-001 | FG-35 | POST /api/v1/notifications/requests | EVT-NTF-001 | PROPOSED |
+| API-SEC-001 | FG-36 | POST /api/v1/settings-security/requests | EVT-SEC-001 | PROPOSED |
+| API-BIL-001 | FG-37 | POST /api/v1/billing/requests | EVT-BIL-001 | PROPOSED |
+| API-SUP-001 | FG-38 | POST /api/v1/support/requests | EVT-SUP-001 | PROPOSED |
+| API-ADM-001 | FG-39 | POST /api/v1/administration/requests | EVT-ADM-001 | PROPOSED |
+| API-PUB-002 | FG-01 | GET /api/v1/help | EVT-PUB-002 | PROPOSED |
+| API-AUT-002 | FG-02 | POST /api/v1/auth/password/reset | EVT-AUT-002 | PROPOSED |
+| API-ONB-002 | FG-03 | POST /api/v1/onboarding/profile | EVT-ONB-002 | PROPOSED |
+| API-WSP-002 | FG-04 | POST /api/v1/workspaces/{workspace_id}/switch | EVT-WSP-002 | PROPOSED |
+| API-CMD-002 | FG-05 | POST /api/v1/command-center/period | EVT-CMD-002 | PROPOSED |
+| API-COP-002 | FG-06 | POST /api/v1/copilot/answers | EVT-COP-002 | PROPOSED |
+| API-STR-002 | FG-07 | POST /api/v1/strategy/reviews | EVT-STR-002 | PROPOSED |
+| API-MKT-002 | FG-08 | POST /api/v1/market/compare | EVT-MKT-002 | PROPOSED |
+| API-CAM-002 | FG-09 | POST /api/v1/campaigns/{campaign_id}/approval | EVT-CAM-002 | PROPOSED |
+| API-SAL-002 | FG-10 | POST /api/v1/orders/{order_id}/cancel | EVT-SAL-002 | PROPOSED |
+| API-INB-002 | FG-11 | POST /api/v1/leads/{lead_id}/assignment | EVT-INB-002 | PROPOSED |
+| API-CUS-002 | FG-12 | POST /api/v1/customers/{customer_id}/contact | EVT-CUS-002 | PROPOSED |
+| API-PRD-002 | FG-13 | POST /api/v1/products/{product_id}/archive | EVT-PRD-002 | PROPOSED |
+| API-INV-002 | FG-14 | POST /api/v1/stock-reservations/{reservation_id}/release | EVT-INV-002 | PROPOSED |
+| API-PUR-002 | FG-15 | POST /api/v1/purchase-orders/{order_id}/receipts | EVT-PUR-002 | PROPOSED |
+| API-FIN-002 | FG-16 | POST /api/v1/finance/income | EVT-FIN-002 | PROPOSED |
+| API-ANA-002 | FG-17 | POST /api/v1/analytics/period-comparison | EVT-ANA-002 | PROPOSED |
+| API-TWN-002 | FG-18 | POST /api/v1/digital-twin/snapshots/compare | EVT-TWN-002 | PROPOSED |
+| API-SIM-002 | FG-19 | POST /api/v1/sandbox/scenarios/compare | EVT-SIM-002 | PROPOSED |
+| API-SIG-002 | FG-20 | POST /api/v1/alerts/{alert_id}/acknowledge | EVT-SIG-002 | PROPOSED |
+| API-ACT-002 | FG-21 | POST /api/v1/actions/{action_id}/cancel | EVT-ACT-002 | PROPOSED |
+| API-APR-002 | FG-22 | POST /api/v1/approvals/{approval_id}/revision | EVT-APR-002 | PROPOSED |
+| API-EXE-002 | FG-23 | POST /api/v1/executions/{execution_id}/retry | EVT-EXE-002 | PROPOSED |
+| API-OUT-002 | FG-24 | POST /api/v1/outcomes/feedback | EVT-OUT-002 | PROPOSED |
+| API-MED-002 | FG-25 | POST /api/v1/documents/{document_id}/corrections | EVT-MED-002 | PROPOSED |
+| API-KNO-002 | FG-26 | POST /api/v1/knowledge/documents/{document_id}/archive | EVT-KNO-002 | PROPOSED |
+| API-KGR-002 | FG-27 | POST /api/v1/knowledge-graph/entities/resolve | EVT-KGR-002 | PROPOSED |
+| API-MEM-002 | FG-28 | POST /api/v1/memory/{memory_id}/revoke | EVT-MEM-002 | PROPOSED |
+| API-PER-002 | FG-29 | POST /api/v1/personalization/reset | EVT-PER-002 | PROPOSED |
+| API-LRN-002 | FG-30 | POST /api/v1/learning/hypotheses/{hypothesis_id}/review | EVT-LRN-002 | PROPOSED |
+| API-INT-002 | FG-31 | POST /api/v1/integrations/{integration_id}/disconnect | EVT-INT-002 | PROPOSED |
+| API-SYN-002 | FG-32 | POST /api/v1/imports/{import_id}/confirm | EVT-SYN-002 | PROPOSED |
+| API-TEM-002 | FG-33 | POST /api/v1/team/members/{member_id}/remove | EVT-TEM-002 | PROPOSED |
+| API-POL-002 | FG-34 | POST /api/v1/automation/policies/{policy_id}/activate | EVT-POL-002 | PROPOSED |
+| API-NTF-002 | FG-35 | POST /api/v1/notifications/preferences | EVT-NTF-002 | PROPOSED |
+| API-SEC-002 | FG-36 | POST /api/v1/settings/consent/revoke | EVT-SEC-002 | PROPOSED |
+| API-BIL-002 | FG-37 | POST /api/v1/billing/limits | EVT-BIL-002 | PROPOSED |
+| API-SUP-002 | FG-38 | POST /api/v1/support/tickets/{ticket_id}/redactions | EVT-SUP-002 | PROPOSED |
+| API-ADM-002 | FG-39 | POST /api/v1/admin/support-grants/{grant_id}/revoke | EVT-ADM-002 | PROPOSED |
+| API-AUT-003 | FG-02 | POST /api/v1/auth/email/verify | EVT-AUT-003 | PROPOSED |
+| API-AUT-004 | FG-02 | POST /api/v1/auth/sessions/revoke | EVT-AUT-004 | PROPOSED |
+| API-AUT-005 | FG-02 | POST /api/v1/auth/account/deactivate | EVT-AUT-005 | PROPOSED |
+| API-AUT-006 | FG-02 | POST /api/v1/auth/login | EVT-AUT-006 | EXISTING_API_PROPOSED_EVENT |
+| API-SAL-003 | FG-10 | POST /api/v1/orders/{order_id}/payments | EVT-SAL-003 | PROPOSED |
+| API-SAL-004 | FG-10 | POST /api/v1/orders/{order_id}/returns | EVT-SAL-004 | PROPOSED |
+| API-SAL-005 | FG-10 | POST /api/v1/orders/{order_id}/fulfillment | EVT-SAL-005 | PROPOSED |
+| API-INV-003 | FG-14 | POST /api/v1/stock-transfers | EVT-INV-003 | PROPOSED |
+| API-INV-004 | FG-14 | POST /api/v1/stock-reconciliations | EVT-INV-004 | PROPOSED |
+
+[Daftar bagian](README.md)

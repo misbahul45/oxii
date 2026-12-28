@@ -1,0 +1,2090 @@
+[
+  {
+    "id": "UT-PUB-001",
+    "feature": "FG-01",
+    "task": "TASK-PUB-001",
+    "plan": "04-features/FG-01-public-discovery/TEST-PLAN.md"
+  },
+  {
+    "id": "IT-PUB-001",
+    "feature": "FG-01",
+    "task": "TASK-PUB-001",
+    "plan": "04-features/FG-01-public-discovery/TEST-PLAN.md"
+  },
+  {
+    "id": "E2E-PUB-001",
+    "feature": "FG-01",
+    "task": "TASK-PUB-001",
+    "plan": "04-features/FG-01-public-discovery/TEST-PLAN.md"
+  },
+  {
+    "id": "K6-PUB-001",
+    "feature": "FG-01",
+    "task": "TASK-PUB-001",
+    "plan": "04-features/FG-01-public-discovery/TEST-PLAN.md"
+  },
+  {
+    "id": "UT-AUT-001",
+    "feature": "FG-02",
+    "task": "TASK-AUT-001",
+    "plan": "04-features/FG-02-authentication/TEST-PLAN.md"
+  },
+  {
+    "id": "IT-AUT-001",
+    "feature": "FG-02",
+    "task": "TASK-AUT-001",
+    "plan": "04-features/FG-02-authentication/TEST-PLAN.md"
+  },
+  {
+    "id": "E2E-AUT-001",
+    "feature": "FG-02",
+    "task": "TASK-AUT-001",
+    "plan": "04-features/FG-02-authentication/TEST-PLAN.md"
+  },
+  {
+    "id": "K6-AUT-001",
+    "feature": "FG-02",
+    "task": "TASK-AUT-001",
+    "plan": "04-features/FG-02-authentication/TEST-PLAN.md"
+  },
+  {
+    "id": "UT-ONB-001",
+    "feature": "FG-03",
+    "task": "TASK-ONB-001",
+    "plan": "04-features/FG-03-onboarding/TEST-PLAN.md"
+  },
+  {
+    "id": "IT-ONB-001",
+    "feature": "FG-03",
+    "task": "TASK-ONB-001",
+    "plan": "04-features/FG-03-onboarding/TEST-PLAN.md"
+  },
+  {
+    "id": "E2E-ONB-001",
+    "feature": "FG-03",
+    "task": "TASK-ONB-001",
+    "plan": "04-features/FG-03-onboarding/TEST-PLAN.md"
+  },
+  {
+    "id": "K6-ONB-001",
+    "feature": "FG-03",
+    "task": "TASK-ONB-001",
+    "plan": "04-features/FG-03-onboarding/TEST-PLAN.md"
+  },
+  {
+    "id": "UT-WSP-001",
+    "feature": "FG-04",
+    "task": "TASK-WSP-001",
+    "plan": "04-features/FG-04-workspace/TEST-PLAN.md"
+  },
+  {
+    "id": "IT-WSP-001",
+    "feature": "FG-04",
+    "task": "TASK-WSP-001",
+    "plan": "04-features/FG-04-workspace/TEST-PLAN.md"
+  },
+  {
+    "id": "E2E-WSP-001",
+    "feature": "FG-04",
+    "task": "TASK-WSP-001",
+    "plan": "04-features/FG-04-workspace/TEST-PLAN.md"
+  },
+  {
+    "id": "K6-WSP-001",
+    "feature": "FG-04",
+    "task": "TASK-WSP-001",
+    "plan": "04-features/FG-04-workspace/TEST-PLAN.md"
+  },
+  {
+    "id": "UT-CMD-001",
+    "feature": "FG-05",
+    "task": "TASK-CMD-001",
+    "plan": "04-features/FG-05-command-center/TEST-PLAN.md"
+  },
+  {
+    "id": "IT-CMD-001",
+    "feature": "FG-05",
+    "task": "TASK-CMD-001",
+    "plan": "04-features/FG-05-command-center/TEST-PLAN.md"
+  },
+  {
+    "id": "E2E-CMD-001",
+    "feature": "FG-05",
+    "task": "TASK-CMD-001",
+    "plan": "04-features/FG-05-command-center/TEST-PLAN.md"
+  },
+  {
+    "id": "K6-CMD-001",
+    "feature": "FG-05",
+    "task": "TASK-CMD-001",
+    "plan": "04-features/FG-05-command-center/TEST-PLAN.md"
+  },
+  {
+    "id": "UT-COP-001",
+    "feature": "FG-06",
+    "task": "TASK-COP-001",
+    "plan": "04-features/FG-06-copilot/TEST-PLAN.md"
+  },
+  {
+    "id": "IT-COP-001",
+    "feature": "FG-06",
+    "task": "TASK-COP-001",
+    "plan": "04-features/FG-06-copilot/TEST-PLAN.md"
+  },
+  {
+    "id": "E2E-COP-001",
+    "feature": "FG-06",
+    "task": "TASK-COP-001",
+    "plan": "04-features/FG-06-copilot/TEST-PLAN.md"
+  },
+  {
+    "id": "K6-COP-001",
+    "feature": "FG-06",
+    "task": "TASK-COP-001",
+    "plan": "04-features/FG-06-copilot/TEST-PLAN.md"
+  },
+  {
+    "id": "UT-STR-001",
+    "feature": "FG-07",
+    "task": "TASK-STR-001",
+    "plan": "04-features/FG-07-strategy/TEST-PLAN.md"
+  },
+  {
+    "id": "IT-STR-001",
+    "feature": "FG-07",
+    "task": "TASK-STR-001",
+    "plan": "04-features/FG-07-strategy/TEST-PLAN.md"
+  },
+  {
+    "id": "E2E-STR-001",
+    "feature": "FG-07",
+    "task": "TASK-STR-001",
+    "plan": "04-features/FG-07-strategy/TEST-PLAN.md"
+  },
+  {
+    "id": "K6-STR-001",
+    "feature": "FG-07",
+    "task": "TASK-STR-001",
+    "plan": "04-features/FG-07-strategy/TEST-PLAN.md"
+  },
+  {
+    "id": "UT-MKT-001",
+    "feature": "FG-08",
+    "task": "TASK-MKT-001",
+    "plan": "04-features/FG-08-market-intelligence/TEST-PLAN.md"
+  },
+  {
+    "id": "IT-MKT-001",
+    "feature": "FG-08",
+    "task": "TASK-MKT-001",
+    "plan": "04-features/FG-08-market-intelligence/TEST-PLAN.md"
+  },
+  {
+    "id": "E2E-MKT-001",
+    "feature": "FG-08",
+    "task": "TASK-MKT-001",
+    "plan": "04-features/FG-08-market-intelligence/TEST-PLAN.md"
+  },
+  {
+    "id": "K6-MKT-001",
+    "feature": "FG-08",
+    "task": "TASK-MKT-001",
+    "plan": "04-features/FG-08-market-intelligence/TEST-PLAN.md"
+  },
+  {
+    "id": "UT-CAM-001",
+    "feature": "FG-09",
+    "task": "TASK-CAM-001",
+    "plan": "04-features/FG-09-marketing/TEST-PLAN.md"
+  },
+  {
+    "id": "IT-CAM-001",
+    "feature": "FG-09",
+    "task": "TASK-CAM-001",
+    "plan": "04-features/FG-09-marketing/TEST-PLAN.md"
+  },
+  {
+    "id": "E2E-CAM-001",
+    "feature": "FG-09",
+    "task": "TASK-CAM-001",
+    "plan": "04-features/FG-09-marketing/TEST-PLAN.md"
+  },
+  {
+    "id": "K6-CAM-001",
+    "feature": "FG-09",
+    "task": "TASK-CAM-001",
+    "plan": "04-features/FG-09-marketing/TEST-PLAN.md"
+  },
+  {
+    "id": "UT-SAL-001",
+    "feature": "FG-10",
+    "task": "TASK-SAL-001",
+    "plan": "04-features/FG-10-sales/TEST-PLAN.md"
+  },
+  {
+    "id": "IT-SAL-001",
+    "feature": "FG-10",
+    "task": "TASK-SAL-001",
+    "plan": "04-features/FG-10-sales/TEST-PLAN.md"
+  },
+  {
+    "id": "E2E-SAL-001",
+    "feature": "FG-10",
+    "task": "TASK-SAL-001",
+    "plan": "04-features/FG-10-sales/TEST-PLAN.md"
+  },
+  {
+    "id": "K6-SAL-001",
+    "feature": "FG-10",
+    "task": "TASK-SAL-001",
+    "plan": "04-features/FG-10-sales/TEST-PLAN.md"
+  },
+  {
+    "id": "UT-INB-001",
+    "feature": "FG-11",
+    "task": "TASK-INB-001",
+    "plan": "04-features/FG-11-inbox/TEST-PLAN.md"
+  },
+  {
+    "id": "IT-INB-001",
+    "feature": "FG-11",
+    "task": "TASK-INB-001",
+    "plan": "04-features/FG-11-inbox/TEST-PLAN.md"
+  },
+  {
+    "id": "E2E-INB-001",
+    "feature": "FG-11",
+    "task": "TASK-INB-001",
+    "plan": "04-features/FG-11-inbox/TEST-PLAN.md"
+  },
+  {
+    "id": "K6-INB-001",
+    "feature": "FG-11",
+    "task": "TASK-INB-001",
+    "plan": "04-features/FG-11-inbox/TEST-PLAN.md"
+  },
+  {
+    "id": "UT-CUS-001",
+    "feature": "FG-12",
+    "task": "TASK-CUS-001",
+    "plan": "04-features/FG-12-customers/TEST-PLAN.md"
+  },
+  {
+    "id": "IT-CUS-001",
+    "feature": "FG-12",
+    "task": "TASK-CUS-001",
+    "plan": "04-features/FG-12-customers/TEST-PLAN.md"
+  },
+  {
+    "id": "E2E-CUS-001",
+    "feature": "FG-12",
+    "task": "TASK-CUS-001",
+    "plan": "04-features/FG-12-customers/TEST-PLAN.md"
+  },
+  {
+    "id": "K6-CUS-001",
+    "feature": "FG-12",
+    "task": "TASK-CUS-001",
+    "plan": "04-features/FG-12-customers/TEST-PLAN.md"
+  },
+  {
+    "id": "UT-PRD-001",
+    "feature": "FG-13",
+    "task": "TASK-PRD-001",
+    "plan": "04-features/FG-13-catalog/TEST-PLAN.md"
+  },
+  {
+    "id": "IT-PRD-001",
+    "feature": "FG-13",
+    "task": "TASK-PRD-001",
+    "plan": "04-features/FG-13-catalog/TEST-PLAN.md"
+  },
+  {
+    "id": "E2E-PRD-001",
+    "feature": "FG-13",
+    "task": "TASK-PRD-001",
+    "plan": "04-features/FG-13-catalog/TEST-PLAN.md"
+  },
+  {
+    "id": "K6-PRD-001",
+    "feature": "FG-13",
+    "task": "TASK-PRD-001",
+    "plan": "04-features/FG-13-catalog/TEST-PLAN.md"
+  },
+  {
+    "id": "UT-INV-001",
+    "feature": "FG-14",
+    "task": "TASK-INV-001",
+    "plan": "04-features/FG-14-inventory/TEST-PLAN.md"
+  },
+  {
+    "id": "IT-INV-001",
+    "feature": "FG-14",
+    "task": "TASK-INV-001",
+    "plan": "04-features/FG-14-inventory/TEST-PLAN.md"
+  },
+  {
+    "id": "E2E-INV-001",
+    "feature": "FG-14",
+    "task": "TASK-INV-001",
+    "plan": "04-features/FG-14-inventory/TEST-PLAN.md"
+  },
+  {
+    "id": "K6-INV-001",
+    "feature": "FG-14",
+    "task": "TASK-INV-001",
+    "plan": "04-features/FG-14-inventory/TEST-PLAN.md"
+  },
+  {
+    "id": "UT-PUR-001",
+    "feature": "FG-15",
+    "task": "TASK-PUR-001",
+    "plan": "04-features/FG-15-procurement/TEST-PLAN.md"
+  },
+  {
+    "id": "IT-PUR-001",
+    "feature": "FG-15",
+    "task": "TASK-PUR-001",
+    "plan": "04-features/FG-15-procurement/TEST-PLAN.md"
+  },
+  {
+    "id": "E2E-PUR-001",
+    "feature": "FG-15",
+    "task": "TASK-PUR-001",
+    "plan": "04-features/FG-15-procurement/TEST-PLAN.md"
+  },
+  {
+    "id": "K6-PUR-001",
+    "feature": "FG-15",
+    "task": "TASK-PUR-001",
+    "plan": "04-features/FG-15-procurement/TEST-PLAN.md"
+  },
+  {
+    "id": "UT-FIN-001",
+    "feature": "FG-16",
+    "task": "TASK-FIN-001",
+    "plan": "04-features/FG-16-finance/TEST-PLAN.md"
+  },
+  {
+    "id": "IT-FIN-001",
+    "feature": "FG-16",
+    "task": "TASK-FIN-001",
+    "plan": "04-features/FG-16-finance/TEST-PLAN.md"
+  },
+  {
+    "id": "E2E-FIN-001",
+    "feature": "FG-16",
+    "task": "TASK-FIN-001",
+    "plan": "04-features/FG-16-finance/TEST-PLAN.md"
+  },
+  {
+    "id": "K6-FIN-001",
+    "feature": "FG-16",
+    "task": "TASK-FIN-001",
+    "plan": "04-features/FG-16-finance/TEST-PLAN.md"
+  },
+  {
+    "id": "UT-ANA-001",
+    "feature": "FG-17",
+    "task": "TASK-ANA-001",
+    "plan": "04-features/FG-17-analytics/TEST-PLAN.md"
+  },
+  {
+    "id": "IT-ANA-001",
+    "feature": "FG-17",
+    "task": "TASK-ANA-001",
+    "plan": "04-features/FG-17-analytics/TEST-PLAN.md"
+  },
+  {
+    "id": "E2E-ANA-001",
+    "feature": "FG-17",
+    "task": "TASK-ANA-001",
+    "plan": "04-features/FG-17-analytics/TEST-PLAN.md"
+  },
+  {
+    "id": "K6-ANA-001",
+    "feature": "FG-17",
+    "task": "TASK-ANA-001",
+    "plan": "04-features/FG-17-analytics/TEST-PLAN.md"
+  },
+  {
+    "id": "UT-TWN-001",
+    "feature": "FG-18",
+    "task": "TASK-TWN-001",
+    "plan": "04-features/FG-18-digital-twin/TEST-PLAN.md"
+  },
+  {
+    "id": "IT-TWN-001",
+    "feature": "FG-18",
+    "task": "TASK-TWN-001",
+    "plan": "04-features/FG-18-digital-twin/TEST-PLAN.md"
+  },
+  {
+    "id": "E2E-TWN-001",
+    "feature": "FG-18",
+    "task": "TASK-TWN-001",
+    "plan": "04-features/FG-18-digital-twin/TEST-PLAN.md"
+  },
+  {
+    "id": "K6-TWN-001",
+    "feature": "FG-18",
+    "task": "TASK-TWN-001",
+    "plan": "04-features/FG-18-digital-twin/TEST-PLAN.md"
+  },
+  {
+    "id": "UT-SIM-001",
+    "feature": "FG-19",
+    "task": "TASK-SIM-001",
+    "plan": "04-features/FG-19-sandbox/TEST-PLAN.md"
+  },
+  {
+    "id": "IT-SIM-001",
+    "feature": "FG-19",
+    "task": "TASK-SIM-001",
+    "plan": "04-features/FG-19-sandbox/TEST-PLAN.md"
+  },
+  {
+    "id": "E2E-SIM-001",
+    "feature": "FG-19",
+    "task": "TASK-SIM-001",
+    "plan": "04-features/FG-19-sandbox/TEST-PLAN.md"
+  },
+  {
+    "id": "K6-SIM-001",
+    "feature": "FG-19",
+    "task": "TASK-SIM-001",
+    "plan": "04-features/FG-19-sandbox/TEST-PLAN.md"
+  },
+  {
+    "id": "UT-SIG-001",
+    "feature": "FG-20",
+    "task": "TASK-SIG-001",
+    "plan": "04-features/FG-20-proactive-intelligence/TEST-PLAN.md"
+  },
+  {
+    "id": "IT-SIG-001",
+    "feature": "FG-20",
+    "task": "TASK-SIG-001",
+    "plan": "04-features/FG-20-proactive-intelligence/TEST-PLAN.md"
+  },
+  {
+    "id": "E2E-SIG-001",
+    "feature": "FG-20",
+    "task": "TASK-SIG-001",
+    "plan": "04-features/FG-20-proactive-intelligence/TEST-PLAN.md"
+  },
+  {
+    "id": "K6-SIG-001",
+    "feature": "FG-20",
+    "task": "TASK-SIG-001",
+    "plan": "04-features/FG-20-proactive-intelligence/TEST-PLAN.md"
+  },
+  {
+    "id": "UT-ACT-001",
+    "feature": "FG-21",
+    "task": "TASK-ACT-001",
+    "plan": "04-features/FG-21-action-center/TEST-PLAN.md"
+  },
+  {
+    "id": "IT-ACT-001",
+    "feature": "FG-21",
+    "task": "TASK-ACT-001",
+    "plan": "04-features/FG-21-action-center/TEST-PLAN.md"
+  },
+  {
+    "id": "E2E-ACT-001",
+    "feature": "FG-21",
+    "task": "TASK-ACT-001",
+    "plan": "04-features/FG-21-action-center/TEST-PLAN.md"
+  },
+  {
+    "id": "K6-ACT-001",
+    "feature": "FG-21",
+    "task": "TASK-ACT-001",
+    "plan": "04-features/FG-21-action-center/TEST-PLAN.md"
+  },
+  {
+    "id": "UT-APR-001",
+    "feature": "FG-22",
+    "task": "TASK-APR-001",
+    "plan": "04-features/FG-22-approval/TEST-PLAN.md"
+  },
+  {
+    "id": "IT-APR-001",
+    "feature": "FG-22",
+    "task": "TASK-APR-001",
+    "plan": "04-features/FG-22-approval/TEST-PLAN.md"
+  },
+  {
+    "id": "E2E-APR-001",
+    "feature": "FG-22",
+    "task": "TASK-APR-001",
+    "plan": "04-features/FG-22-approval/TEST-PLAN.md"
+  },
+  {
+    "id": "K6-APR-001",
+    "feature": "FG-22",
+    "task": "TASK-APR-001",
+    "plan": "04-features/FG-22-approval/TEST-PLAN.md"
+  },
+  {
+    "id": "UT-EXE-001",
+    "feature": "FG-23",
+    "task": "TASK-EXE-001",
+    "plan": "04-features/FG-23-execution/TEST-PLAN.md"
+  },
+  {
+    "id": "IT-EXE-001",
+    "feature": "FG-23",
+    "task": "TASK-EXE-001",
+    "plan": "04-features/FG-23-execution/TEST-PLAN.md"
+  },
+  {
+    "id": "E2E-EXE-001",
+    "feature": "FG-23",
+    "task": "TASK-EXE-001",
+    "plan": "04-features/FG-23-execution/TEST-PLAN.md"
+  },
+  {
+    "id": "K6-EXE-001",
+    "feature": "FG-23",
+    "task": "TASK-EXE-001",
+    "plan": "04-features/FG-23-execution/TEST-PLAN.md"
+  },
+  {
+    "id": "UT-OUT-001",
+    "feature": "FG-24",
+    "task": "TASK-OUT-001",
+    "plan": "04-features/FG-24-outcome/TEST-PLAN.md"
+  },
+  {
+    "id": "IT-OUT-001",
+    "feature": "FG-24",
+    "task": "TASK-OUT-001",
+    "plan": "04-features/FG-24-outcome/TEST-PLAN.md"
+  },
+  {
+    "id": "E2E-OUT-001",
+    "feature": "FG-24",
+    "task": "TASK-OUT-001",
+    "plan": "04-features/FG-24-outcome/TEST-PLAN.md"
+  },
+  {
+    "id": "K6-OUT-001",
+    "feature": "FG-24",
+    "task": "TASK-OUT-001",
+    "plan": "04-features/FG-24-outcome/TEST-PLAN.md"
+  },
+  {
+    "id": "UT-MED-001",
+    "feature": "FG-25",
+    "task": "TASK-MED-001",
+    "plan": "04-features/FG-25-multimodal/TEST-PLAN.md"
+  },
+  {
+    "id": "IT-MED-001",
+    "feature": "FG-25",
+    "task": "TASK-MED-001",
+    "plan": "04-features/FG-25-multimodal/TEST-PLAN.md"
+  },
+  {
+    "id": "E2E-MED-001",
+    "feature": "FG-25",
+    "task": "TASK-MED-001",
+    "plan": "04-features/FG-25-multimodal/TEST-PLAN.md"
+  },
+  {
+    "id": "K6-MED-001",
+    "feature": "FG-25",
+    "task": "TASK-MED-001",
+    "plan": "04-features/FG-25-multimodal/TEST-PLAN.md"
+  },
+  {
+    "id": "UT-KNO-001",
+    "feature": "FG-26",
+    "task": "TASK-KNO-001",
+    "plan": "04-features/FG-26-knowledge/TEST-PLAN.md"
+  },
+  {
+    "id": "IT-KNO-001",
+    "feature": "FG-26",
+    "task": "TASK-KNO-001",
+    "plan": "04-features/FG-26-knowledge/TEST-PLAN.md"
+  },
+  {
+    "id": "E2E-KNO-001",
+    "feature": "FG-26",
+    "task": "TASK-KNO-001",
+    "plan": "04-features/FG-26-knowledge/TEST-PLAN.md"
+  },
+  {
+    "id": "K6-KNO-001",
+    "feature": "FG-26",
+    "task": "TASK-KNO-001",
+    "plan": "04-features/FG-26-knowledge/TEST-PLAN.md"
+  },
+  {
+    "id": "UT-KGR-001",
+    "feature": "FG-27",
+    "task": "TASK-KGR-001",
+    "plan": "04-features/FG-27-knowledge-graph/TEST-PLAN.md"
+  },
+  {
+    "id": "IT-KGR-001",
+    "feature": "FG-27",
+    "task": "TASK-KGR-001",
+    "plan": "04-features/FG-27-knowledge-graph/TEST-PLAN.md"
+  },
+  {
+    "id": "E2E-KGR-001",
+    "feature": "FG-27",
+    "task": "TASK-KGR-001",
+    "plan": "04-features/FG-27-knowledge-graph/TEST-PLAN.md"
+  },
+  {
+    "id": "K6-KGR-001",
+    "feature": "FG-27",
+    "task": "TASK-KGR-001",
+    "plan": "04-features/FG-27-knowledge-graph/TEST-PLAN.md"
+  },
+  {
+    "id": "UT-MEM-001",
+    "feature": "FG-28",
+    "task": "TASK-MEM-001",
+    "plan": "04-features/FG-28-memory/TEST-PLAN.md"
+  },
+  {
+    "id": "IT-MEM-001",
+    "feature": "FG-28",
+    "task": "TASK-MEM-001",
+    "plan": "04-features/FG-28-memory/TEST-PLAN.md"
+  },
+  {
+    "id": "E2E-MEM-001",
+    "feature": "FG-28",
+    "task": "TASK-MEM-001",
+    "plan": "04-features/FG-28-memory/TEST-PLAN.md"
+  },
+  {
+    "id": "K6-MEM-001",
+    "feature": "FG-28",
+    "task": "TASK-MEM-001",
+    "plan": "04-features/FG-28-memory/TEST-PLAN.md"
+  },
+  {
+    "id": "UT-PER-001",
+    "feature": "FG-29",
+    "task": "TASK-PER-001",
+    "plan": "04-features/FG-29-personalization/TEST-PLAN.md"
+  },
+  {
+    "id": "IT-PER-001",
+    "feature": "FG-29",
+    "task": "TASK-PER-001",
+    "plan": "04-features/FG-29-personalization/TEST-PLAN.md"
+  },
+  {
+    "id": "E2E-PER-001",
+    "feature": "FG-29",
+    "task": "TASK-PER-001",
+    "plan": "04-features/FG-29-personalization/TEST-PLAN.md"
+  },
+  {
+    "id": "K6-PER-001",
+    "feature": "FG-29",
+    "task": "TASK-PER-001",
+    "plan": "04-features/FG-29-personalization/TEST-PLAN.md"
+  },
+  {
+    "id": "UT-LRN-001",
+    "feature": "FG-30",
+    "task": "TASK-LRN-001",
+    "plan": "04-features/FG-30-learning/TEST-PLAN.md"
+  },
+  {
+    "id": "IT-LRN-001",
+    "feature": "FG-30",
+    "task": "TASK-LRN-001",
+    "plan": "04-features/FG-30-learning/TEST-PLAN.md"
+  },
+  {
+    "id": "E2E-LRN-001",
+    "feature": "FG-30",
+    "task": "TASK-LRN-001",
+    "plan": "04-features/FG-30-learning/TEST-PLAN.md"
+  },
+  {
+    "id": "K6-LRN-001",
+    "feature": "FG-30",
+    "task": "TASK-LRN-001",
+    "plan": "04-features/FG-30-learning/TEST-PLAN.md"
+  },
+  {
+    "id": "UT-INT-001",
+    "feature": "FG-31",
+    "task": "TASK-INT-001",
+    "plan": "04-features/FG-31-integrations/TEST-PLAN.md"
+  },
+  {
+    "id": "IT-INT-001",
+    "feature": "FG-31",
+    "task": "TASK-INT-001",
+    "plan": "04-features/FG-31-integrations/TEST-PLAN.md"
+  },
+  {
+    "id": "E2E-INT-001",
+    "feature": "FG-31",
+    "task": "TASK-INT-001",
+    "plan": "04-features/FG-31-integrations/TEST-PLAN.md"
+  },
+  {
+    "id": "K6-INT-001",
+    "feature": "FG-31",
+    "task": "TASK-INT-001",
+    "plan": "04-features/FG-31-integrations/TEST-PLAN.md"
+  },
+  {
+    "id": "UT-SYN-001",
+    "feature": "FG-32",
+    "task": "TASK-SYN-001",
+    "plan": "04-features/FG-32-import-sync/TEST-PLAN.md"
+  },
+  {
+    "id": "IT-SYN-001",
+    "feature": "FG-32",
+    "task": "TASK-SYN-001",
+    "plan": "04-features/FG-32-import-sync/TEST-PLAN.md"
+  },
+  {
+    "id": "E2E-SYN-001",
+    "feature": "FG-32",
+    "task": "TASK-SYN-001",
+    "plan": "04-features/FG-32-import-sync/TEST-PLAN.md"
+  },
+  {
+    "id": "K6-SYN-001",
+    "feature": "FG-32",
+    "task": "TASK-SYN-001",
+    "plan": "04-features/FG-32-import-sync/TEST-PLAN.md"
+  },
+  {
+    "id": "UT-TEM-001",
+    "feature": "FG-33",
+    "task": "TASK-TEM-001",
+    "plan": "04-features/FG-33-team/TEST-PLAN.md"
+  },
+  {
+    "id": "IT-TEM-001",
+    "feature": "FG-33",
+    "task": "TASK-TEM-001",
+    "plan": "04-features/FG-33-team/TEST-PLAN.md"
+  },
+  {
+    "id": "E2E-TEM-001",
+    "feature": "FG-33",
+    "task": "TASK-TEM-001",
+    "plan": "04-features/FG-33-team/TEST-PLAN.md"
+  },
+  {
+    "id": "K6-TEM-001",
+    "feature": "FG-33",
+    "task": "TASK-TEM-001",
+    "plan": "04-features/FG-33-team/TEST-PLAN.md"
+  },
+  {
+    "id": "UT-POL-001",
+    "feature": "FG-34",
+    "task": "TASK-POL-001",
+    "plan": "04-features/FG-34-automation-policy/TEST-PLAN.md"
+  },
+  {
+    "id": "IT-POL-001",
+    "feature": "FG-34",
+    "task": "TASK-POL-001",
+    "plan": "04-features/FG-34-automation-policy/TEST-PLAN.md"
+  },
+  {
+    "id": "E2E-POL-001",
+    "feature": "FG-34",
+    "task": "TASK-POL-001",
+    "plan": "04-features/FG-34-automation-policy/TEST-PLAN.md"
+  },
+  {
+    "id": "K6-POL-001",
+    "feature": "FG-34",
+    "task": "TASK-POL-001",
+    "plan": "04-features/FG-34-automation-policy/TEST-PLAN.md"
+  },
+  {
+    "id": "UT-NTF-001",
+    "feature": "FG-35",
+    "task": "TASK-NTF-001",
+    "plan": "04-features/FG-35-notifications/TEST-PLAN.md"
+  },
+  {
+    "id": "IT-NTF-001",
+    "feature": "FG-35",
+    "task": "TASK-NTF-001",
+    "plan": "04-features/FG-35-notifications/TEST-PLAN.md"
+  },
+  {
+    "id": "E2E-NTF-001",
+    "feature": "FG-35",
+    "task": "TASK-NTF-001",
+    "plan": "04-features/FG-35-notifications/TEST-PLAN.md"
+  },
+  {
+    "id": "K6-NTF-001",
+    "feature": "FG-35",
+    "task": "TASK-NTF-001",
+    "plan": "04-features/FG-35-notifications/TEST-PLAN.md"
+  },
+  {
+    "id": "UT-SEC-001",
+    "feature": "FG-36",
+    "task": "TASK-SEC-001",
+    "plan": "04-features/FG-36-settings-security/TEST-PLAN.md"
+  },
+  {
+    "id": "IT-SEC-001",
+    "feature": "FG-36",
+    "task": "TASK-SEC-001",
+    "plan": "04-features/FG-36-settings-security/TEST-PLAN.md"
+  },
+  {
+    "id": "E2E-SEC-001",
+    "feature": "FG-36",
+    "task": "TASK-SEC-001",
+    "plan": "04-features/FG-36-settings-security/TEST-PLAN.md"
+  },
+  {
+    "id": "K6-SEC-001",
+    "feature": "FG-36",
+    "task": "TASK-SEC-001",
+    "plan": "04-features/FG-36-settings-security/TEST-PLAN.md"
+  },
+  {
+    "id": "UT-BIL-001",
+    "feature": "FG-37",
+    "task": "TASK-BIL-001",
+    "plan": "04-features/FG-37-billing/TEST-PLAN.md"
+  },
+  {
+    "id": "IT-BIL-001",
+    "feature": "FG-37",
+    "task": "TASK-BIL-001",
+    "plan": "04-features/FG-37-billing/TEST-PLAN.md"
+  },
+  {
+    "id": "E2E-BIL-001",
+    "feature": "FG-37",
+    "task": "TASK-BIL-001",
+    "plan": "04-features/FG-37-billing/TEST-PLAN.md"
+  },
+  {
+    "id": "K6-BIL-001",
+    "feature": "FG-37",
+    "task": "TASK-BIL-001",
+    "plan": "04-features/FG-37-billing/TEST-PLAN.md"
+  },
+  {
+    "id": "UT-SUP-001",
+    "feature": "FG-38",
+    "task": "TASK-SUP-001",
+    "plan": "04-features/FG-38-support/TEST-PLAN.md"
+  },
+  {
+    "id": "IT-SUP-001",
+    "feature": "FG-38",
+    "task": "TASK-SUP-001",
+    "plan": "04-features/FG-38-support/TEST-PLAN.md"
+  },
+  {
+    "id": "E2E-SUP-001",
+    "feature": "FG-38",
+    "task": "TASK-SUP-001",
+    "plan": "04-features/FG-38-support/TEST-PLAN.md"
+  },
+  {
+    "id": "K6-SUP-001",
+    "feature": "FG-38",
+    "task": "TASK-SUP-001",
+    "plan": "04-features/FG-38-support/TEST-PLAN.md"
+  },
+  {
+    "id": "UT-ADM-001",
+    "feature": "FG-39",
+    "task": "TASK-ADM-001",
+    "plan": "04-features/FG-39-administration/TEST-PLAN.md"
+  },
+  {
+    "id": "IT-ADM-001",
+    "feature": "FG-39",
+    "task": "TASK-ADM-001",
+    "plan": "04-features/FG-39-administration/TEST-PLAN.md"
+  },
+  {
+    "id": "E2E-ADM-001",
+    "feature": "FG-39",
+    "task": "TASK-ADM-001",
+    "plan": "04-features/FG-39-administration/TEST-PLAN.md"
+  },
+  {
+    "id": "K6-ADM-001",
+    "feature": "FG-39",
+    "task": "TASK-ADM-001",
+    "plan": "04-features/FG-39-administration/TEST-PLAN.md"
+  },
+  {
+    "id": "UT-PUB-002",
+    "feature": "FG-01",
+    "task": "TASK-PUB-002",
+    "plan": "04-features/FG-01-public-discovery/TEST-PLAN.md"
+  },
+  {
+    "id": "IT-PUB-002",
+    "feature": "FG-01",
+    "task": "TASK-PUB-002",
+    "plan": "04-features/FG-01-public-discovery/TEST-PLAN.md"
+  },
+  {
+    "id": "E2E-PUB-002",
+    "feature": "FG-01",
+    "task": "TASK-PUB-002",
+    "plan": "04-features/FG-01-public-discovery/TEST-PLAN.md"
+  },
+  {
+    "id": "K6-PUB-002",
+    "feature": "FG-01",
+    "task": "TASK-PUB-002",
+    "plan": "04-features/FG-01-public-discovery/TEST-PLAN.md"
+  },
+  {
+    "id": "UT-AUT-002",
+    "feature": "FG-02",
+    "task": "TASK-AUT-002",
+    "plan": "04-features/FG-02-authentication/TEST-PLAN.md"
+  },
+  {
+    "id": "IT-AUT-002",
+    "feature": "FG-02",
+    "task": "TASK-AUT-002",
+    "plan": "04-features/FG-02-authentication/TEST-PLAN.md"
+  },
+  {
+    "id": "E2E-AUT-002",
+    "feature": "FG-02",
+    "task": "TASK-AUT-002",
+    "plan": "04-features/FG-02-authentication/TEST-PLAN.md"
+  },
+  {
+    "id": "K6-AUT-002",
+    "feature": "FG-02",
+    "task": "TASK-AUT-002",
+    "plan": "04-features/FG-02-authentication/TEST-PLAN.md"
+  },
+  {
+    "id": "UT-ONB-002",
+    "feature": "FG-03",
+    "task": "TASK-ONB-002",
+    "plan": "04-features/FG-03-onboarding/TEST-PLAN.md"
+  },
+  {
+    "id": "IT-ONB-002",
+    "feature": "FG-03",
+    "task": "TASK-ONB-002",
+    "plan": "04-features/FG-03-onboarding/TEST-PLAN.md"
+  },
+  {
+    "id": "E2E-ONB-002",
+    "feature": "FG-03",
+    "task": "TASK-ONB-002",
+    "plan": "04-features/FG-03-onboarding/TEST-PLAN.md"
+  },
+  {
+    "id": "K6-ONB-002",
+    "feature": "FG-03",
+    "task": "TASK-ONB-002",
+    "plan": "04-features/FG-03-onboarding/TEST-PLAN.md"
+  },
+  {
+    "id": "UT-WSP-002",
+    "feature": "FG-04",
+    "task": "TASK-WSP-002",
+    "plan": "04-features/FG-04-workspace/TEST-PLAN.md"
+  },
+  {
+    "id": "IT-WSP-002",
+    "feature": "FG-04",
+    "task": "TASK-WSP-002",
+    "plan": "04-features/FG-04-workspace/TEST-PLAN.md"
+  },
+  {
+    "id": "E2E-WSP-002",
+    "feature": "FG-04",
+    "task": "TASK-WSP-002",
+    "plan": "04-features/FG-04-workspace/TEST-PLAN.md"
+  },
+  {
+    "id": "K6-WSP-002",
+    "feature": "FG-04",
+    "task": "TASK-WSP-002",
+    "plan": "04-features/FG-04-workspace/TEST-PLAN.md"
+  },
+  {
+    "id": "UT-CMD-002",
+    "feature": "FG-05",
+    "task": "TASK-CMD-002",
+    "plan": "04-features/FG-05-command-center/TEST-PLAN.md"
+  },
+  {
+    "id": "IT-CMD-002",
+    "feature": "FG-05",
+    "task": "TASK-CMD-002",
+    "plan": "04-features/FG-05-command-center/TEST-PLAN.md"
+  },
+  {
+    "id": "E2E-CMD-002",
+    "feature": "FG-05",
+    "task": "TASK-CMD-002",
+    "plan": "04-features/FG-05-command-center/TEST-PLAN.md"
+  },
+  {
+    "id": "K6-CMD-002",
+    "feature": "FG-05",
+    "task": "TASK-CMD-002",
+    "plan": "04-features/FG-05-command-center/TEST-PLAN.md"
+  },
+  {
+    "id": "UT-COP-002",
+    "feature": "FG-06",
+    "task": "TASK-COP-002",
+    "plan": "04-features/FG-06-copilot/TEST-PLAN.md"
+  },
+  {
+    "id": "IT-COP-002",
+    "feature": "FG-06",
+    "task": "TASK-COP-002",
+    "plan": "04-features/FG-06-copilot/TEST-PLAN.md"
+  },
+  {
+    "id": "E2E-COP-002",
+    "feature": "FG-06",
+    "task": "TASK-COP-002",
+    "plan": "04-features/FG-06-copilot/TEST-PLAN.md"
+  },
+  {
+    "id": "K6-COP-002",
+    "feature": "FG-06",
+    "task": "TASK-COP-002",
+    "plan": "04-features/FG-06-copilot/TEST-PLAN.md"
+  },
+  {
+    "id": "UT-STR-002",
+    "feature": "FG-07",
+    "task": "TASK-STR-002",
+    "plan": "04-features/FG-07-strategy/TEST-PLAN.md"
+  },
+  {
+    "id": "IT-STR-002",
+    "feature": "FG-07",
+    "task": "TASK-STR-002",
+    "plan": "04-features/FG-07-strategy/TEST-PLAN.md"
+  },
+  {
+    "id": "E2E-STR-002",
+    "feature": "FG-07",
+    "task": "TASK-STR-002",
+    "plan": "04-features/FG-07-strategy/TEST-PLAN.md"
+  },
+  {
+    "id": "K6-STR-002",
+    "feature": "FG-07",
+    "task": "TASK-STR-002",
+    "plan": "04-features/FG-07-strategy/TEST-PLAN.md"
+  },
+  {
+    "id": "UT-MKT-002",
+    "feature": "FG-08",
+    "task": "TASK-MKT-002",
+    "plan": "04-features/FG-08-market-intelligence/TEST-PLAN.md"
+  },
+  {
+    "id": "IT-MKT-002",
+    "feature": "FG-08",
+    "task": "TASK-MKT-002",
+    "plan": "04-features/FG-08-market-intelligence/TEST-PLAN.md"
+  },
+  {
+    "id": "E2E-MKT-002",
+    "feature": "FG-08",
+    "task": "TASK-MKT-002",
+    "plan": "04-features/FG-08-market-intelligence/TEST-PLAN.md"
+  },
+  {
+    "id": "K6-MKT-002",
+    "feature": "FG-08",
+    "task": "TASK-MKT-002",
+    "plan": "04-features/FG-08-market-intelligence/TEST-PLAN.md"
+  },
+  {
+    "id": "UT-CAM-002",
+    "feature": "FG-09",
+    "task": "TASK-CAM-002",
+    "plan": "04-features/FG-09-marketing/TEST-PLAN.md"
+  },
+  {
+    "id": "IT-CAM-002",
+    "feature": "FG-09",
+    "task": "TASK-CAM-002",
+    "plan": "04-features/FG-09-marketing/TEST-PLAN.md"
+  },
+  {
+    "id": "E2E-CAM-002",
+    "feature": "FG-09",
+    "task": "TASK-CAM-002",
+    "plan": "04-features/FG-09-marketing/TEST-PLAN.md"
+  },
+  {
+    "id": "K6-CAM-002",
+    "feature": "FG-09",
+    "task": "TASK-CAM-002",
+    "plan": "04-features/FG-09-marketing/TEST-PLAN.md"
+  },
+  {
+    "id": "UT-SAL-002",
+    "feature": "FG-10",
+    "task": "TASK-SAL-002",
+    "plan": "04-features/FG-10-sales/TEST-PLAN.md"
+  },
+  {
+    "id": "IT-SAL-002",
+    "feature": "FG-10",
+    "task": "TASK-SAL-002",
+    "plan": "04-features/FG-10-sales/TEST-PLAN.md"
+  },
+  {
+    "id": "E2E-SAL-002",
+    "feature": "FG-10",
+    "task": "TASK-SAL-002",
+    "plan": "04-features/FG-10-sales/TEST-PLAN.md"
+  },
+  {
+    "id": "K6-SAL-002",
+    "feature": "FG-10",
+    "task": "TASK-SAL-002",
+    "plan": "04-features/FG-10-sales/TEST-PLAN.md"
+  },
+  {
+    "id": "UT-INB-002",
+    "feature": "FG-11",
+    "task": "TASK-INB-002",
+    "plan": "04-features/FG-11-inbox/TEST-PLAN.md"
+  },
+  {
+    "id": "IT-INB-002",
+    "feature": "FG-11",
+    "task": "TASK-INB-002",
+    "plan": "04-features/FG-11-inbox/TEST-PLAN.md"
+  },
+  {
+    "id": "E2E-INB-002",
+    "feature": "FG-11",
+    "task": "TASK-INB-002",
+    "plan": "04-features/FG-11-inbox/TEST-PLAN.md"
+  },
+  {
+    "id": "K6-INB-002",
+    "feature": "FG-11",
+    "task": "TASK-INB-002",
+    "plan": "04-features/FG-11-inbox/TEST-PLAN.md"
+  },
+  {
+    "id": "UT-CUS-002",
+    "feature": "FG-12",
+    "task": "TASK-CUS-002",
+    "plan": "04-features/FG-12-customers/TEST-PLAN.md"
+  },
+  {
+    "id": "IT-CUS-002",
+    "feature": "FG-12",
+    "task": "TASK-CUS-002",
+    "plan": "04-features/FG-12-customers/TEST-PLAN.md"
+  },
+  {
+    "id": "E2E-CUS-002",
+    "feature": "FG-12",
+    "task": "TASK-CUS-002",
+    "plan": "04-features/FG-12-customers/TEST-PLAN.md"
+  },
+  {
+    "id": "K6-CUS-002",
+    "feature": "FG-12",
+    "task": "TASK-CUS-002",
+    "plan": "04-features/FG-12-customers/TEST-PLAN.md"
+  },
+  {
+    "id": "UT-PRD-002",
+    "feature": "FG-13",
+    "task": "TASK-PRD-002",
+    "plan": "04-features/FG-13-catalog/TEST-PLAN.md"
+  },
+  {
+    "id": "IT-PRD-002",
+    "feature": "FG-13",
+    "task": "TASK-PRD-002",
+    "plan": "04-features/FG-13-catalog/TEST-PLAN.md"
+  },
+  {
+    "id": "E2E-PRD-002",
+    "feature": "FG-13",
+    "task": "TASK-PRD-002",
+    "plan": "04-features/FG-13-catalog/TEST-PLAN.md"
+  },
+  {
+    "id": "K6-PRD-002",
+    "feature": "FG-13",
+    "task": "TASK-PRD-002",
+    "plan": "04-features/FG-13-catalog/TEST-PLAN.md"
+  },
+  {
+    "id": "UT-INV-002",
+    "feature": "FG-14",
+    "task": "TASK-INV-002",
+    "plan": "04-features/FG-14-inventory/TEST-PLAN.md"
+  },
+  {
+    "id": "IT-INV-002",
+    "feature": "FG-14",
+    "task": "TASK-INV-002",
+    "plan": "04-features/FG-14-inventory/TEST-PLAN.md"
+  },
+  {
+    "id": "E2E-INV-002",
+    "feature": "FG-14",
+    "task": "TASK-INV-002",
+    "plan": "04-features/FG-14-inventory/TEST-PLAN.md"
+  },
+  {
+    "id": "K6-INV-002",
+    "feature": "FG-14",
+    "task": "TASK-INV-002",
+    "plan": "04-features/FG-14-inventory/TEST-PLAN.md"
+  },
+  {
+    "id": "UT-PUR-002",
+    "feature": "FG-15",
+    "task": "TASK-PUR-002",
+    "plan": "04-features/FG-15-procurement/TEST-PLAN.md"
+  },
+  {
+    "id": "IT-PUR-002",
+    "feature": "FG-15",
+    "task": "TASK-PUR-002",
+    "plan": "04-features/FG-15-procurement/TEST-PLAN.md"
+  },
+  {
+    "id": "E2E-PUR-002",
+    "feature": "FG-15",
+    "task": "TASK-PUR-002",
+    "plan": "04-features/FG-15-procurement/TEST-PLAN.md"
+  },
+  {
+    "id": "K6-PUR-002",
+    "feature": "FG-15",
+    "task": "TASK-PUR-002",
+    "plan": "04-features/FG-15-procurement/TEST-PLAN.md"
+  },
+  {
+    "id": "UT-FIN-002",
+    "feature": "FG-16",
+    "task": "TASK-FIN-002",
+    "plan": "04-features/FG-16-finance/TEST-PLAN.md"
+  },
+  {
+    "id": "IT-FIN-002",
+    "feature": "FG-16",
+    "task": "TASK-FIN-002",
+    "plan": "04-features/FG-16-finance/TEST-PLAN.md"
+  },
+  {
+    "id": "E2E-FIN-002",
+    "feature": "FG-16",
+    "task": "TASK-FIN-002",
+    "plan": "04-features/FG-16-finance/TEST-PLAN.md"
+  },
+  {
+    "id": "K6-FIN-002",
+    "feature": "FG-16",
+    "task": "TASK-FIN-002",
+    "plan": "04-features/FG-16-finance/TEST-PLAN.md"
+  },
+  {
+    "id": "UT-ANA-002",
+    "feature": "FG-17",
+    "task": "TASK-ANA-002",
+    "plan": "04-features/FG-17-analytics/TEST-PLAN.md"
+  },
+  {
+    "id": "IT-ANA-002",
+    "feature": "FG-17",
+    "task": "TASK-ANA-002",
+    "plan": "04-features/FG-17-analytics/TEST-PLAN.md"
+  },
+  {
+    "id": "E2E-ANA-002",
+    "feature": "FG-17",
+    "task": "TASK-ANA-002",
+    "plan": "04-features/FG-17-analytics/TEST-PLAN.md"
+  },
+  {
+    "id": "K6-ANA-002",
+    "feature": "FG-17",
+    "task": "TASK-ANA-002",
+    "plan": "04-features/FG-17-analytics/TEST-PLAN.md"
+  },
+  {
+    "id": "UT-TWN-002",
+    "feature": "FG-18",
+    "task": "TASK-TWN-002",
+    "plan": "04-features/FG-18-digital-twin/TEST-PLAN.md"
+  },
+  {
+    "id": "IT-TWN-002",
+    "feature": "FG-18",
+    "task": "TASK-TWN-002",
+    "plan": "04-features/FG-18-digital-twin/TEST-PLAN.md"
+  },
+  {
+    "id": "E2E-TWN-002",
+    "feature": "FG-18",
+    "task": "TASK-TWN-002",
+    "plan": "04-features/FG-18-digital-twin/TEST-PLAN.md"
+  },
+  {
+    "id": "K6-TWN-002",
+    "feature": "FG-18",
+    "task": "TASK-TWN-002",
+    "plan": "04-features/FG-18-digital-twin/TEST-PLAN.md"
+  },
+  {
+    "id": "UT-SIM-002",
+    "feature": "FG-19",
+    "task": "TASK-SIM-002",
+    "plan": "04-features/FG-19-sandbox/TEST-PLAN.md"
+  },
+  {
+    "id": "IT-SIM-002",
+    "feature": "FG-19",
+    "task": "TASK-SIM-002",
+    "plan": "04-features/FG-19-sandbox/TEST-PLAN.md"
+  },
+  {
+    "id": "E2E-SIM-002",
+    "feature": "FG-19",
+    "task": "TASK-SIM-002",
+    "plan": "04-features/FG-19-sandbox/TEST-PLAN.md"
+  },
+  {
+    "id": "K6-SIM-002",
+    "feature": "FG-19",
+    "task": "TASK-SIM-002",
+    "plan": "04-features/FG-19-sandbox/TEST-PLAN.md"
+  },
+  {
+    "id": "UT-SIG-002",
+    "feature": "FG-20",
+    "task": "TASK-SIG-002",
+    "plan": "04-features/FG-20-proactive-intelligence/TEST-PLAN.md"
+  },
+  {
+    "id": "IT-SIG-002",
+    "feature": "FG-20",
+    "task": "TASK-SIG-002",
+    "plan": "04-features/FG-20-proactive-intelligence/TEST-PLAN.md"
+  },
+  {
+    "id": "E2E-SIG-002",
+    "feature": "FG-20",
+    "task": "TASK-SIG-002",
+    "plan": "04-features/FG-20-proactive-intelligence/TEST-PLAN.md"
+  },
+  {
+    "id": "K6-SIG-002",
+    "feature": "FG-20",
+    "task": "TASK-SIG-002",
+    "plan": "04-features/FG-20-proactive-intelligence/TEST-PLAN.md"
+  },
+  {
+    "id": "UT-ACT-002",
+    "feature": "FG-21",
+    "task": "TASK-ACT-002",
+    "plan": "04-features/FG-21-action-center/TEST-PLAN.md"
+  },
+  {
+    "id": "IT-ACT-002",
+    "feature": "FG-21",
+    "task": "TASK-ACT-002",
+    "plan": "04-features/FG-21-action-center/TEST-PLAN.md"
+  },
+  {
+    "id": "E2E-ACT-002",
+    "feature": "FG-21",
+    "task": "TASK-ACT-002",
+    "plan": "04-features/FG-21-action-center/TEST-PLAN.md"
+  },
+  {
+    "id": "K6-ACT-002",
+    "feature": "FG-21",
+    "task": "TASK-ACT-002",
+    "plan": "04-features/FG-21-action-center/TEST-PLAN.md"
+  },
+  {
+    "id": "UT-APR-002",
+    "feature": "FG-22",
+    "task": "TASK-APR-002",
+    "plan": "04-features/FG-22-approval/TEST-PLAN.md"
+  },
+  {
+    "id": "IT-APR-002",
+    "feature": "FG-22",
+    "task": "TASK-APR-002",
+    "plan": "04-features/FG-22-approval/TEST-PLAN.md"
+  },
+  {
+    "id": "E2E-APR-002",
+    "feature": "FG-22",
+    "task": "TASK-APR-002",
+    "plan": "04-features/FG-22-approval/TEST-PLAN.md"
+  },
+  {
+    "id": "K6-APR-002",
+    "feature": "FG-22",
+    "task": "TASK-APR-002",
+    "plan": "04-features/FG-22-approval/TEST-PLAN.md"
+  },
+  {
+    "id": "UT-EXE-002",
+    "feature": "FG-23",
+    "task": "TASK-EXE-002",
+    "plan": "04-features/FG-23-execution/TEST-PLAN.md"
+  },
+  {
+    "id": "IT-EXE-002",
+    "feature": "FG-23",
+    "task": "TASK-EXE-002",
+    "plan": "04-features/FG-23-execution/TEST-PLAN.md"
+  },
+  {
+    "id": "E2E-EXE-002",
+    "feature": "FG-23",
+    "task": "TASK-EXE-002",
+    "plan": "04-features/FG-23-execution/TEST-PLAN.md"
+  },
+  {
+    "id": "K6-EXE-002",
+    "feature": "FG-23",
+    "task": "TASK-EXE-002",
+    "plan": "04-features/FG-23-execution/TEST-PLAN.md"
+  },
+  {
+    "id": "UT-OUT-002",
+    "feature": "FG-24",
+    "task": "TASK-OUT-002",
+    "plan": "04-features/FG-24-outcome/TEST-PLAN.md"
+  },
+  {
+    "id": "IT-OUT-002",
+    "feature": "FG-24",
+    "task": "TASK-OUT-002",
+    "plan": "04-features/FG-24-outcome/TEST-PLAN.md"
+  },
+  {
+    "id": "E2E-OUT-002",
+    "feature": "FG-24",
+    "task": "TASK-OUT-002",
+    "plan": "04-features/FG-24-outcome/TEST-PLAN.md"
+  },
+  {
+    "id": "K6-OUT-002",
+    "feature": "FG-24",
+    "task": "TASK-OUT-002",
+    "plan": "04-features/FG-24-outcome/TEST-PLAN.md"
+  },
+  {
+    "id": "UT-MED-002",
+    "feature": "FG-25",
+    "task": "TASK-MED-002",
+    "plan": "04-features/FG-25-multimodal/TEST-PLAN.md"
+  },
+  {
+    "id": "IT-MED-002",
+    "feature": "FG-25",
+    "task": "TASK-MED-002",
+    "plan": "04-features/FG-25-multimodal/TEST-PLAN.md"
+  },
+  {
+    "id": "E2E-MED-002",
+    "feature": "FG-25",
+    "task": "TASK-MED-002",
+    "plan": "04-features/FG-25-multimodal/TEST-PLAN.md"
+  },
+  {
+    "id": "K6-MED-002",
+    "feature": "FG-25",
+    "task": "TASK-MED-002",
+    "plan": "04-features/FG-25-multimodal/TEST-PLAN.md"
+  },
+  {
+    "id": "UT-KNO-002",
+    "feature": "FG-26",
+    "task": "TASK-KNO-002",
+    "plan": "04-features/FG-26-knowledge/TEST-PLAN.md"
+  },
+  {
+    "id": "IT-KNO-002",
+    "feature": "FG-26",
+    "task": "TASK-KNO-002",
+    "plan": "04-features/FG-26-knowledge/TEST-PLAN.md"
+  },
+  {
+    "id": "E2E-KNO-002",
+    "feature": "FG-26",
+    "task": "TASK-KNO-002",
+    "plan": "04-features/FG-26-knowledge/TEST-PLAN.md"
+  },
+  {
+    "id": "K6-KNO-002",
+    "feature": "FG-26",
+    "task": "TASK-KNO-002",
+    "plan": "04-features/FG-26-knowledge/TEST-PLAN.md"
+  },
+  {
+    "id": "UT-KGR-002",
+    "feature": "FG-27",
+    "task": "TASK-KGR-002",
+    "plan": "04-features/FG-27-knowledge-graph/TEST-PLAN.md"
+  },
+  {
+    "id": "IT-KGR-002",
+    "feature": "FG-27",
+    "task": "TASK-KGR-002",
+    "plan": "04-features/FG-27-knowledge-graph/TEST-PLAN.md"
+  },
+  {
+    "id": "E2E-KGR-002",
+    "feature": "FG-27",
+    "task": "TASK-KGR-002",
+    "plan": "04-features/FG-27-knowledge-graph/TEST-PLAN.md"
+  },
+  {
+    "id": "K6-KGR-002",
+    "feature": "FG-27",
+    "task": "TASK-KGR-002",
+    "plan": "04-features/FG-27-knowledge-graph/TEST-PLAN.md"
+  },
+  {
+    "id": "UT-MEM-002",
+    "feature": "FG-28",
+    "task": "TASK-MEM-002",
+    "plan": "04-features/FG-28-memory/TEST-PLAN.md"
+  },
+  {
+    "id": "IT-MEM-002",
+    "feature": "FG-28",
+    "task": "TASK-MEM-002",
+    "plan": "04-features/FG-28-memory/TEST-PLAN.md"
+  },
+  {
+    "id": "E2E-MEM-002",
+    "feature": "FG-28",
+    "task": "TASK-MEM-002",
+    "plan": "04-features/FG-28-memory/TEST-PLAN.md"
+  },
+  {
+    "id": "K6-MEM-002",
+    "feature": "FG-28",
+    "task": "TASK-MEM-002",
+    "plan": "04-features/FG-28-memory/TEST-PLAN.md"
+  },
+  {
+    "id": "UT-PER-002",
+    "feature": "FG-29",
+    "task": "TASK-PER-002",
+    "plan": "04-features/FG-29-personalization/TEST-PLAN.md"
+  },
+  {
+    "id": "IT-PER-002",
+    "feature": "FG-29",
+    "task": "TASK-PER-002",
+    "plan": "04-features/FG-29-personalization/TEST-PLAN.md"
+  },
+  {
+    "id": "E2E-PER-002",
+    "feature": "FG-29",
+    "task": "TASK-PER-002",
+    "plan": "04-features/FG-29-personalization/TEST-PLAN.md"
+  },
+  {
+    "id": "K6-PER-002",
+    "feature": "FG-29",
+    "task": "TASK-PER-002",
+    "plan": "04-features/FG-29-personalization/TEST-PLAN.md"
+  },
+  {
+    "id": "UT-LRN-002",
+    "feature": "FG-30",
+    "task": "TASK-LRN-002",
+    "plan": "04-features/FG-30-learning/TEST-PLAN.md"
+  },
+  {
+    "id": "IT-LRN-002",
+    "feature": "FG-30",
+    "task": "TASK-LRN-002",
+    "plan": "04-features/FG-30-learning/TEST-PLAN.md"
+  },
+  {
+    "id": "E2E-LRN-002",
+    "feature": "FG-30",
+    "task": "TASK-LRN-002",
+    "plan": "04-features/FG-30-learning/TEST-PLAN.md"
+  },
+  {
+    "id": "K6-LRN-002",
+    "feature": "FG-30",
+    "task": "TASK-LRN-002",
+    "plan": "04-features/FG-30-learning/TEST-PLAN.md"
+  },
+  {
+    "id": "UT-INT-002",
+    "feature": "FG-31",
+    "task": "TASK-INT-002",
+    "plan": "04-features/FG-31-integrations/TEST-PLAN.md"
+  },
+  {
+    "id": "IT-INT-002",
+    "feature": "FG-31",
+    "task": "TASK-INT-002",
+    "plan": "04-features/FG-31-integrations/TEST-PLAN.md"
+  },
+  {
+    "id": "E2E-INT-002",
+    "feature": "FG-31",
+    "task": "TASK-INT-002",
+    "plan": "04-features/FG-31-integrations/TEST-PLAN.md"
+  },
+  {
+    "id": "K6-INT-002",
+    "feature": "FG-31",
+    "task": "TASK-INT-002",
+    "plan": "04-features/FG-31-integrations/TEST-PLAN.md"
+  },
+  {
+    "id": "UT-SYN-002",
+    "feature": "FG-32",
+    "task": "TASK-SYN-002",
+    "plan": "04-features/FG-32-import-sync/TEST-PLAN.md"
+  },
+  {
+    "id": "IT-SYN-002",
+    "feature": "FG-32",
+    "task": "TASK-SYN-002",
+    "plan": "04-features/FG-32-import-sync/TEST-PLAN.md"
+  },
+  {
+    "id": "E2E-SYN-002",
+    "feature": "FG-32",
+    "task": "TASK-SYN-002",
+    "plan": "04-features/FG-32-import-sync/TEST-PLAN.md"
+  },
+  {
+    "id": "K6-SYN-002",
+    "feature": "FG-32",
+    "task": "TASK-SYN-002",
+    "plan": "04-features/FG-32-import-sync/TEST-PLAN.md"
+  },
+  {
+    "id": "UT-TEM-002",
+    "feature": "FG-33",
+    "task": "TASK-TEM-002",
+    "plan": "04-features/FG-33-team/TEST-PLAN.md"
+  },
+  {
+    "id": "IT-TEM-002",
+    "feature": "FG-33",
+    "task": "TASK-TEM-002",
+    "plan": "04-features/FG-33-team/TEST-PLAN.md"
+  },
+  {
+    "id": "E2E-TEM-002",
+    "feature": "FG-33",
+    "task": "TASK-TEM-002",
+    "plan": "04-features/FG-33-team/TEST-PLAN.md"
+  },
+  {
+    "id": "K6-TEM-002",
+    "feature": "FG-33",
+    "task": "TASK-TEM-002",
+    "plan": "04-features/FG-33-team/TEST-PLAN.md"
+  },
+  {
+    "id": "UT-POL-002",
+    "feature": "FG-34",
+    "task": "TASK-POL-002",
+    "plan": "04-features/FG-34-automation-policy/TEST-PLAN.md"
+  },
+  {
+    "id": "IT-POL-002",
+    "feature": "FG-34",
+    "task": "TASK-POL-002",
+    "plan": "04-features/FG-34-automation-policy/TEST-PLAN.md"
+  },
+  {
+    "id": "E2E-POL-002",
+    "feature": "FG-34",
+    "task": "TASK-POL-002",
+    "plan": "04-features/FG-34-automation-policy/TEST-PLAN.md"
+  },
+  {
+    "id": "K6-POL-002",
+    "feature": "FG-34",
+    "task": "TASK-POL-002",
+    "plan": "04-features/FG-34-automation-policy/TEST-PLAN.md"
+  },
+  {
+    "id": "UT-NTF-002",
+    "feature": "FG-35",
+    "task": "TASK-NTF-002",
+    "plan": "04-features/FG-35-notifications/TEST-PLAN.md"
+  },
+  {
+    "id": "IT-NTF-002",
+    "feature": "FG-35",
+    "task": "TASK-NTF-002",
+    "plan": "04-features/FG-35-notifications/TEST-PLAN.md"
+  },
+  {
+    "id": "E2E-NTF-002",
+    "feature": "FG-35",
+    "task": "TASK-NTF-002",
+    "plan": "04-features/FG-35-notifications/TEST-PLAN.md"
+  },
+  {
+    "id": "K6-NTF-002",
+    "feature": "FG-35",
+    "task": "TASK-NTF-002",
+    "plan": "04-features/FG-35-notifications/TEST-PLAN.md"
+  },
+  {
+    "id": "UT-SEC-002",
+    "feature": "FG-36",
+    "task": "TASK-SEC-002",
+    "plan": "04-features/FG-36-settings-security/TEST-PLAN.md"
+  },
+  {
+    "id": "IT-SEC-002",
+    "feature": "FG-36",
+    "task": "TASK-SEC-002",
+    "plan": "04-features/FG-36-settings-security/TEST-PLAN.md"
+  },
+  {
+    "id": "E2E-SEC-002",
+    "feature": "FG-36",
+    "task": "TASK-SEC-002",
+    "plan": "04-features/FG-36-settings-security/TEST-PLAN.md"
+  },
+  {
+    "id": "K6-SEC-002",
+    "feature": "FG-36",
+    "task": "TASK-SEC-002",
+    "plan": "04-features/FG-36-settings-security/TEST-PLAN.md"
+  },
+  {
+    "id": "UT-BIL-002",
+    "feature": "FG-37",
+    "task": "TASK-BIL-002",
+    "plan": "04-features/FG-37-billing/TEST-PLAN.md"
+  },
+  {
+    "id": "IT-BIL-002",
+    "feature": "FG-37",
+    "task": "TASK-BIL-002",
+    "plan": "04-features/FG-37-billing/TEST-PLAN.md"
+  },
+  {
+    "id": "E2E-BIL-002",
+    "feature": "FG-37",
+    "task": "TASK-BIL-002",
+    "plan": "04-features/FG-37-billing/TEST-PLAN.md"
+  },
+  {
+    "id": "K6-BIL-002",
+    "feature": "FG-37",
+    "task": "TASK-BIL-002",
+    "plan": "04-features/FG-37-billing/TEST-PLAN.md"
+  },
+  {
+    "id": "UT-SUP-002",
+    "feature": "FG-38",
+    "task": "TASK-SUP-002",
+    "plan": "04-features/FG-38-support/TEST-PLAN.md"
+  },
+  {
+    "id": "IT-SUP-002",
+    "feature": "FG-38",
+    "task": "TASK-SUP-002",
+    "plan": "04-features/FG-38-support/TEST-PLAN.md"
+  },
+  {
+    "id": "E2E-SUP-002",
+    "feature": "FG-38",
+    "task": "TASK-SUP-002",
+    "plan": "04-features/FG-38-support/TEST-PLAN.md"
+  },
+  {
+    "id": "K6-SUP-002",
+    "feature": "FG-38",
+    "task": "TASK-SUP-002",
+    "plan": "04-features/FG-38-support/TEST-PLAN.md"
+  },
+  {
+    "id": "UT-ADM-002",
+    "feature": "FG-39",
+    "task": "TASK-ADM-002",
+    "plan": "04-features/FG-39-administration/TEST-PLAN.md"
+  },
+  {
+    "id": "IT-ADM-002",
+    "feature": "FG-39",
+    "task": "TASK-ADM-002",
+    "plan": "04-features/FG-39-administration/TEST-PLAN.md"
+  },
+  {
+    "id": "E2E-ADM-002",
+    "feature": "FG-39",
+    "task": "TASK-ADM-002",
+    "plan": "04-features/FG-39-administration/TEST-PLAN.md"
+  },
+  {
+    "id": "K6-ADM-002",
+    "feature": "FG-39",
+    "task": "TASK-ADM-002",
+    "plan": "04-features/FG-39-administration/TEST-PLAN.md"
+  },
+  {
+    "id": "UT-AUT-003",
+    "feature": "FG-02",
+    "task": "TASK-AUT-003",
+    "plan": "04-features/FG-02-authentication/TEST-PLAN.md"
+  },
+  {
+    "id": "IT-AUT-003",
+    "feature": "FG-02",
+    "task": "TASK-AUT-003",
+    "plan": "04-features/FG-02-authentication/TEST-PLAN.md"
+  },
+  {
+    "id": "E2E-AUT-003",
+    "feature": "FG-02",
+    "task": "TASK-AUT-003",
+    "plan": "04-features/FG-02-authentication/TEST-PLAN.md"
+  },
+  {
+    "id": "K6-AUT-003",
+    "feature": "FG-02",
+    "task": "TASK-AUT-003",
+    "plan": "04-features/FG-02-authentication/TEST-PLAN.md"
+  },
+  {
+    "id": "UT-AUT-004",
+    "feature": "FG-02",
+    "task": "TASK-AUT-004",
+    "plan": "04-features/FG-02-authentication/TEST-PLAN.md"
+  },
+  {
+    "id": "IT-AUT-004",
+    "feature": "FG-02",
+    "task": "TASK-AUT-004",
+    "plan": "04-features/FG-02-authentication/TEST-PLAN.md"
+  },
+  {
+    "id": "E2E-AUT-004",
+    "feature": "FG-02",
+    "task": "TASK-AUT-004",
+    "plan": "04-features/FG-02-authentication/TEST-PLAN.md"
+  },
+  {
+    "id": "K6-AUT-004",
+    "feature": "FG-02",
+    "task": "TASK-AUT-004",
+    "plan": "04-features/FG-02-authentication/TEST-PLAN.md"
+  },
+  {
+    "id": "UT-AUT-005",
+    "feature": "FG-02",
+    "task": "TASK-AUT-005",
+    "plan": "04-features/FG-02-authentication/TEST-PLAN.md"
+  },
+  {
+    "id": "IT-AUT-005",
+    "feature": "FG-02",
+    "task": "TASK-AUT-005",
+    "plan": "04-features/FG-02-authentication/TEST-PLAN.md"
+  },
+  {
+    "id": "E2E-AUT-005",
+    "feature": "FG-02",
+    "task": "TASK-AUT-005",
+    "plan": "04-features/FG-02-authentication/TEST-PLAN.md"
+  },
+  {
+    "id": "K6-AUT-005",
+    "feature": "FG-02",
+    "task": "TASK-AUT-005",
+    "plan": "04-features/FG-02-authentication/TEST-PLAN.md"
+  },
+  {
+    "id": "UT-SAL-003",
+    "feature": "FG-10",
+    "task": "TASK-SAL-003",
+    "plan": "04-features/FG-10-sales/TEST-PLAN.md"
+  },
+  {
+    "id": "IT-SAL-003",
+    "feature": "FG-10",
+    "task": "TASK-SAL-003",
+    "plan": "04-features/FG-10-sales/TEST-PLAN.md"
+  },
+  {
+    "id": "E2E-SAL-003",
+    "feature": "FG-10",
+    "task": "TASK-SAL-003",
+    "plan": "04-features/FG-10-sales/TEST-PLAN.md"
+  },
+  {
+    "id": "K6-SAL-003",
+    "feature": "FG-10",
+    "task": "TASK-SAL-003",
+    "plan": "04-features/FG-10-sales/TEST-PLAN.md"
+  },
+  {
+    "id": "UT-SAL-004",
+    "feature": "FG-10",
+    "task": "TASK-SAL-004",
+    "plan": "04-features/FG-10-sales/TEST-PLAN.md"
+  },
+  {
+    "id": "IT-SAL-004",
+    "feature": "FG-10",
+    "task": "TASK-SAL-004",
+    "plan": "04-features/FG-10-sales/TEST-PLAN.md"
+  },
+  {
+    "id": "E2E-SAL-004",
+    "feature": "FG-10",
+    "task": "TASK-SAL-004",
+    "plan": "04-features/FG-10-sales/TEST-PLAN.md"
+  },
+  {
+    "id": "K6-SAL-004",
+    "feature": "FG-10",
+    "task": "TASK-SAL-004",
+    "plan": "04-features/FG-10-sales/TEST-PLAN.md"
+  },
+  {
+    "id": "UT-SAL-005",
+    "feature": "FG-10",
+    "task": "TASK-SAL-005",
+    "plan": "04-features/FG-10-sales/TEST-PLAN.md"
+  },
+  {
+    "id": "IT-SAL-005",
+    "feature": "FG-10",
+    "task": "TASK-SAL-005",
+    "plan": "04-features/FG-10-sales/TEST-PLAN.md"
+  },
+  {
+    "id": "E2E-SAL-005",
+    "feature": "FG-10",
+    "task": "TASK-SAL-005",
+    "plan": "04-features/FG-10-sales/TEST-PLAN.md"
+  },
+  {
+    "id": "K6-SAL-005",
+    "feature": "FG-10",
+    "task": "TASK-SAL-005",
+    "plan": "04-features/FG-10-sales/TEST-PLAN.md"
+  },
+  {
+    "id": "UT-INV-003",
+    "feature": "FG-14",
+    "task": "TASK-INV-003",
+    "plan": "04-features/FG-14-inventory/TEST-PLAN.md"
+  },
+  {
+    "id": "IT-INV-003",
+    "feature": "FG-14",
+    "task": "TASK-INV-003",
+    "plan": "04-features/FG-14-inventory/TEST-PLAN.md"
+  },
+  {
+    "id": "E2E-INV-003",
+    "feature": "FG-14",
+    "task": "TASK-INV-003",
+    "plan": "04-features/FG-14-inventory/TEST-PLAN.md"
+  },
+  {
+    "id": "K6-INV-003",
+    "feature": "FG-14",
+    "task": "TASK-INV-003",
+    "plan": "04-features/FG-14-inventory/TEST-PLAN.md"
+  },
+  {
+    "id": "UT-INV-004",
+    "feature": "FG-14",
+    "task": "TASK-INV-004",
+    "plan": "04-features/FG-14-inventory/TEST-PLAN.md"
+  },
+  {
+    "id": "IT-INV-004",
+    "feature": "FG-14",
+    "task": "TASK-INV-004",
+    "plan": "04-features/FG-14-inventory/TEST-PLAN.md"
+  },
+  {
+    "id": "E2E-INV-004",
+    "feature": "FG-14",
+    "task": "TASK-INV-004",
+    "plan": "04-features/FG-14-inventory/TEST-PLAN.md"
+  },
+  {
+    "id": "K6-INV-004",
+    "feature": "FG-14",
+    "task": "TASK-INV-004",
+    "plan": "04-features/FG-14-inventory/TEST-PLAN.md"
+  },
+  {
+    "id": "UT-AUT-006",
+    "feature": "FG-02",
+    "task": "TASK-AUT-006",
+    "plan": "04-features/FG-02-authentication/TEST-PLAN.md"
+  },
+  {
+    "id": "IT-AUT-006",
+    "feature": "FG-02",
+    "task": "TASK-AUT-006",
+    "plan": "04-features/FG-02-authentication/TEST-PLAN.md"
+  },
+  {
+    "id": "E2E-AUT-006",
+    "feature": "FG-02",
+    "task": "TASK-AUT-006",
+    "plan": "04-features/FG-02-authentication/TEST-PLAN.md"
+  },
+  {
+    "id": "K6-AUT-006",
+    "feature": "FG-02",
+    "task": "TASK-AUT-006",
+    "plan": "04-features/FG-02-authentication/TEST-PLAN.md"
+  }
+]

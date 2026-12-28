@@ -1,0 +1,524 @@
+[
+  {
+    "id": "BR-PUB-001",
+    "feature": "FG-01",
+    "rule": "Jika tautan tujuan tidak tersedia, hentikan proses pada `public`. Jangan terbitkan `public_discovery.published.v1`.",
+    "state": "SM-PUB-001"
+  },
+  {
+    "id": "BR-AUT-001",
+    "feature": "FG-02",
+    "rule": "Jika email sudah terdaftar, hentikan proses pada `anonymous`. Jangan terbitkan `authentication.pending_verification.v1`.",
+    "state": "SM-AUT-001"
+  },
+  {
+    "id": "BR-ONB-001",
+    "feature": "FG-03",
+    "rule": "Jika target omzet negatif, hentikan proses pada `draft`. Jangan terbitkan `onboarding.confirmed.v1`.",
+    "state": "SM-ONB-001"
+  },
+  {
+    "id": "BR-WSP-001",
+    "feature": "FG-04",
+    "rule": "Jika keanggotaan dicabut, hentikan proses pada `unselected`. Jangan terbitkan `workspace.active.v1`.",
+    "state": "SM-WSP-001"
+  },
+  {
+    "id": "BR-CMD-001",
+    "feature": "FG-05",
+    "rule": "Jika periode terbalik, hentikan proses pada `idle`. Jangan terbitkan `command_center.visible.v1`.",
+    "state": "SM-CMD-001"
+  },
+  {
+    "id": "BR-COP-001",
+    "feature": "FG-06",
+    "rule": "Jika dokumen rujukan sudah dicabut, hentikan proses pada `asked`. Jangan terbitkan `copilot.answered.v1`.",
+    "state": "SM-COP-001"
+  },
+  {
+    "id": "BR-STR-001",
+    "feature": "FG-07",
+    "rule": "Jika tenggat sudah lewat, hentikan proses pada `draft`. Jangan terbitkan `strategy.planned.v1`.",
+    "state": "SM-STR-001"
+  },
+  {
+    "id": "BR-MKT-001",
+    "feature": "FG-08",
+    "rule": "Jika sumber tidak diberikan, hentikan proses pada `draft`. Jangan terbitkan `market_intelligence.recorded.v1`.",
+    "state": "SM-MKT-001"
+  },
+  {
+    "id": "BR-CAM-001",
+    "feature": "FG-09",
+    "rule": "Jika biaya melebihi batas, hentikan proses pada `proposed`. Jangan terbitkan `marketing.draft.v1`.",
+    "state": "SM-CAM-001"
+  },
+  {
+    "id": "BR-SAL-001",
+    "feature": "FG-10",
+    "rule": "Kuantitas diminta tidak boleh melebihi stok tersedia saat konfirmasi; jika stok kurang, pesanan dan saldo stok tidak berubah.",
+    "state": "SM-SAL-001"
+  },
+  {
+    "id": "BR-INB-001",
+    "feature": "FG-11",
+    "rule": "Jika nomor cocok dengan dua pelanggan, hentikan proses pada `unassigned`. Jangan terbitkan `inbox.linked.v1`.",
+    "state": "SM-INB-001"
+  },
+  {
+    "id": "BR-CUS-001",
+    "feature": "FG-12",
+    "rule": "Jika kode pelanggan telah dipakai, hentikan proses pada `new`. Jangan terbitkan `customers.active.v1`.",
+    "state": "SM-CUS-001"
+  },
+  {
+    "id": "BR-PRD-001",
+    "feature": "FG-13",
+    "rule": "Jika SKU sudah digunakan, hentikan proses pada `new`. Jangan terbitkan `catalog.active.v1`.",
+    "state": "SM-PRD-001"
+  },
+  {
+    "id": "BR-INV-001",
+    "feature": "FG-14",
+    "rule": "Jika stok telah dicadangkan pesanan lain, hentikan proses pada `available`. Jangan terbitkan `inventory.reserved.v1`.",
+    "state": "SM-INV-001"
+  },
+  {
+    "id": "BR-PUR-001",
+    "feature": "FG-15",
+    "rule": "Jika kuantitas bernilai nol, hentikan proses pada `draft`. Jangan terbitkan `procurement.ordered.v1`.",
+    "state": "SM-PUR-001"
+  },
+  {
+    "id": "BR-FIN-001",
+    "feature": "FG-16",
+    "rule": "Jika referensi transaksi telah dibukukan, hentikan proses pada `draft`. Jangan terbitkan `finance.posted.v1`.",
+    "state": "SM-FIN-001"
+  },
+  {
+    "id": "BR-ANA-001",
+    "feature": "FG-17",
+    "rule": "Jika zona waktu usaha belum ditetapkan, hentikan proses pada `pending`. Jangan terbitkan `analytics.computed.v1`.",
+    "state": "SM-ANA-001"
+  },
+  {
+    "id": "BR-TWN-001",
+    "feature": "FG-18",
+    "rule": "Jika metrik berasal dari periode berbeda, hentikan proses pada `collecting`. Jangan terbitkan `digital_twin.frozen.v1`.",
+    "state": "SM-TWN-001"
+  },
+  {
+    "id": "BR-SIM-001",
+    "feature": "FG-19",
+    "rule": "Jika biaya dasar tidak diketahui, hentikan proses pada `draft`. Jangan terbitkan `sandbox.simulated.v1`.",
+    "state": "SM-SIM-001"
+  },
+  {
+    "id": "BR-SIG-001",
+    "feature": "FG-20",
+    "rule": "Jika periode pembanding kosong, hentikan proses pada `detected`. Jangan terbitkan `proactive_intelligence.reviewed.v1`.",
+    "state": "SM-SIG-001"
+  },
+  {
+    "id": "BR-ACT-001",
+    "feature": "FG-21",
+    "rule": "Jika harga usulan negatif, hentikan proses pada `draft`. Jangan terbitkan `action_center.proposed.v1`.",
+    "state": "SM-ACT-001"
+  },
+  {
+    "id": "BR-APR-001",
+    "feature": "FG-22",
+    "rule": "Jika versi berubah saat ditinjau, hentikan proses pada `pending`. Jangan terbitkan `approval.approved.v1`.",
+    "state": "SM-APR-001"
+  },
+  {
+    "id": "BR-EXE-001",
+    "feature": "FG-23",
+    "rule": "Jika persetujuan kedaluwarsa, hentikan proses pada `queued`. Jangan terbitkan `execution.completed.v1`.",
+    "state": "SM-EXE-001"
+  },
+  {
+    "id": "BR-OUT-001",
+    "feature": "FG-24",
+    "rule": "Jika jendela pengukuran belum selesai, hentikan proses pada `waiting`. Jangan terbitkan `outcome.evaluated.v1`.",
+    "state": "SM-OUT-001"
+  },
+  {
+    "id": "BR-MED-001",
+    "feature": "FG-25",
+    "rule": "Jika isi berkas berbeda dari tipe deklarasi, hentikan proses pada `received`. Jangan terbitkan `multimodal.previewed.v1`.",
+    "state": "SM-MED-001"
+  },
+  {
+    "id": "BR-KNO-001",
+    "feature": "FG-26",
+    "rule": "Jika dokumen sumber kosong, hentikan proses pada `draft`. Jangan terbitkan `knowledge.published.v1`.",
+    "state": "SM-KNO-001"
+  },
+  {
+    "id": "BR-KGR-001",
+    "feature": "FG-27",
+    "rule": "Jika simpul tujuan sudah diarsipkan, hentikan proses pada `candidate`. Jangan terbitkan `knowledge_graph.verified.v1`.",
+    "state": "SM-KGR-001"
+  },
+  {
+    "id": "BR-MEM-001",
+    "feature": "FG-28",
+    "rule": "Jika bukti tidak lagi tersedia, hentikan proses pada `candidate`. Jangan terbitkan `memory.confirmed.v1`.",
+    "state": "SM-MEM-001"
+  },
+  {
+    "id": "BR-PER-001",
+    "feature": "FG-29",
+    "rule": "Jika kartu tidak diizinkan, hentikan proses pada `default`. Jangan terbitkan `personalization.customized.v1`.",
+    "state": "SM-PER-001"
+  },
+  {
+    "id": "BR-LRN-001",
+    "feature": "FG-30",
+    "rule": "Jika evaluasi belum lengkap, hentikan proses pada `draft`. Jangan terbitkan `learning.proposed.v1`.",
+    "state": "SM-LRN-001"
+  },
+  {
+    "id": "BR-INT-001",
+    "feature": "FG-31",
+    "rule": "Jika penyedia meminta izin tulis, hentikan proses pada `pending`. Jangan terbitkan `integrations.connected.v1`.",
+    "state": "SM-INT-001"
+  },
+  {
+    "id": "BR-SYN-001",
+    "feature": "FG-32",
+    "rule": "Jika kolom SKU hilang, hentikan proses pada `uploaded`. Jangan terbitkan `import_sync.validated.v1`.",
+    "state": "SM-SYN-001"
+  },
+  {
+    "id": "BR-TEM-001",
+    "feature": "FG-33",
+    "rule": "Jika penerima sudah menjadi anggota, hentikan proses pada `draft`. Jangan terbitkan `team.invited.v1`.",
+    "state": "SM-TEM-001"
+  },
+  {
+    "id": "BR-POL-001",
+    "feature": "FG-34",
+    "rule": "Jika nilai ambang negatif, hentikan proses pada `draft`. Jangan terbitkan `automation_policy.active.v1`.",
+    "state": "SM-POL-001"
+  },
+  {
+    "id": "BR-NTF-001",
+    "feature": "FG-35",
+    "rule": "Jika pemberitahuan milik akun lain, hentikan proses pada `unread`. Jangan terbitkan `notifications.read.v1`.",
+    "state": "SM-NTF-001"
+  },
+  {
+    "id": "BR-SEC-001",
+    "feature": "FG-36",
+    "rule": "Jika tujuan pemrosesan tidak dikenal, hentikan proses pada `granted`. Jangan terbitkan `settings_security.revoked.v1`.",
+    "state": "SM-SEC-001"
+  },
+  {
+    "id": "BR-BIL-001",
+    "feature": "FG-37",
+    "rule": "Jika periode langganan tumpang tindih, hentikan proses pada `pending`. Jangan terbitkan `billing.calculated.v1`.",
+    "state": "SM-BIL-001"
+  },
+  {
+    "id": "BR-SUP-001",
+    "feature": "FG-38",
+    "rule": "Jika lampiran mengandung rahasia, hentikan proses pada `new`. Jangan terbitkan `support.open.v1`.",
+    "state": "SM-SUP-001"
+  },
+  {
+    "id": "BR-ADM-001",
+    "feature": "FG-39",
+    "rule": "Jika persetujuan pemilik tidak ada, hentikan proses pada `requested`. Jangan terbitkan `administration.reviewed.v1`.",
+    "state": "SM-ADM-001"
+  },
+  {
+    "id": "BR-PUB-002",
+    "feature": "FG-01",
+    "rule": "tautan panduan dan privasi tampil tanpa sesi. Jika tautan bantuan publik tidak tersedia, operasi ditolak sebelum commit dan kondisi sebelumnya tetap utuh.",
+    "state": "SM-PUB-001"
+  },
+  {
+    "id": "BR-AUT-002",
+    "feature": "FG-02",
+    "rule": "tautan sekali pakai dikirim ke alamat terverifikasi tanpa mengungkap apakah akun terdaftar. Jika alamat belum terverifikasi atau batas permintaan tercapai, operasi ditolak sebelum commit dan kondisi sebelumnya tetap utuh.",
+    "state": "SM-AUT-002"
+  },
+  {
+    "id": "BR-ONB-002",
+    "feature": "FG-03",
+    "rule": "nama, kategori, lokasi, dan target usaha tersimpan sebagai draf onboarding. Jika lokasi wajib kosong atau target tidak valid, operasi ditolak sebelum commit dan kondisi sebelumnya tetap utuh.",
+    "state": "SM-ONB-001"
+  },
+  {
+    "id": "BR-WSP-002",
+    "feature": "FG-04",
+    "rule": "pembacaan berikutnya memakai ruang kerja yang dipilih. Jika slug tidak dikenal atau keanggotaan telah dicabut, operasi ditolak sebelum commit dan kondisi sebelumnya tetap utuh.",
+    "state": "SM-WSP-001"
+  },
+  {
+    "id": "BR-CMD-002",
+    "feature": "FG-05",
+    "rule": "ringkasan menampilkan periode, zona waktu, dan sumber metrik yang dipilih. Jika rentang tanggal terbalik atau sumber data belum lengkap, operasi ditolak sebelum commit dan kondisi sebelumnya tetap utuh.",
+    "state": "SM-CMD-001"
+  },
+  {
+    "id": "BR-COP-002",
+    "feature": "FG-06",
+    "rule": "jawaban menyertakan rujukan sumber berwenang dan batas kepastian. Jika sumber tidak tersedia atau bertentangan, operasi ditolak sebelum commit dan kondisi sebelumnya tetap utuh.",
+    "state": "SM-COP-001"
+  },
+  {
+    "id": "BR-STR-002",
+    "feature": "FG-07",
+    "rule": "kemajuan dihitung dari baseline, target, dan periode yang disepakati. Jika baseline atau periode ukur tidak tersedia, operasi ditolak sebelum commit dan kondisi sebelumnya tetap utuh.",
+    "state": "SM-STR-001"
+  },
+  {
+    "id": "BR-MKT-002",
+    "feature": "FG-08",
+    "rule": "perbandingan menunjukkan produk, harga, sumber, dan waktu observasi. Jika produk pembanding atau sumber tidak dapat diverifikasi, operasi ditolak sebelum commit dan kondisi sebelumnya tetap utuh.",
+    "state": "SM-MKT-001"
+  },
+  {
+    "id": "BR-CAM-002",
+    "feature": "FG-09",
+    "rule": "kampanye hanya dijadwalkan setelah tinjauan dan pemeriksaan anggaran. Jika anggaran terlampaui atau konten belum ditinjau, operasi ditolak sebelum commit dan kondisi sebelumnya tetap utuh.",
+    "state": "SM-CAM-001"
+  },
+  {
+    "id": "BR-SAL-002",
+    "feature": "FG-10",
+    "rule": "Pembatalan hanya berlaku sebelum fulfilled. Sales meminta Inventory melepas reservation ID satu kali dan tidak mengubah saldo stok langsung.",
+    "state": "SM-SAL-002"
+  },
+  {
+    "id": "BR-INB-002",
+    "feature": "FG-11",
+    "rule": "penugasan dan riwayat perubahan tercatat. Jika staf tidak aktif atau tidak berwenang, operasi ditolak sebelum commit dan kondisi sebelumnya tetap utuh.",
+    "state": "SM-INB-001"
+  },
+  {
+    "id": "BR-CUS-002",
+    "feature": "FG-12",
+    "rule": "kontak baru tersimpan dan perubahan sensitif diaudit. Jika kontak duplikat atau tidak valid, operasi ditolak sebelum commit dan kondisi sebelumnya tetap utuh.",
+    "state": "SM-CUS-001"
+  },
+  {
+    "id": "BR-PRD-002",
+    "feature": "FG-13",
+    "rule": "produk tidak tersedia untuk pesanan baru dan tetap ada di riwayat. Jika pesanan terbuka atau reservasi masih merujuk produk, operasi ditolak sebelum commit dan kondisi sebelumnya tetap utuh.",
+    "state": "SM-PRD-001"
+  },
+  {
+    "id": "BR-INV-002",
+    "feature": "FG-14",
+    "rule": "Hanya reservasi pending dapat dilepas memakai reservation ID dan `Idempotency-Key`. Status consumed/released menjadi konflik tanpa menambah stok tersedia.",
+    "state": "SM-INV-002"
+  },
+  {
+    "id": "BR-PUR-002",
+    "feature": "FG-15",
+    "rule": "jumlah diterima dan sisa pesanan pembelian tercatat terpisah. Jika jumlah diterima melebihi jumlah pesanan, operasi ditolak sebelum commit dan kondisi sebelumnya tetap utuh.",
+    "state": "SM-PUR-001"
+  },
+  {
+    "id": "BR-FIN-002",
+    "feature": "FG-16",
+    "rule": "akun, nilai, mata uang, tanggal efektif, dan kategori tercatat di ledger. Jika nilai tidak positif atau mata uang tidak didukung, operasi ditolak sebelum commit dan kondisi sebelumnya tetap utuh.",
+    "state": "SM-FIN-001"
+  },
+  {
+    "id": "BR-ANA-002",
+    "feature": "FG-17",
+    "rule": "perbandingan mencantumkan periode, zona waktu, sumber, dan perubahan nilai. Jika periode atau definisi KPI tidak dapat dibandingkan, operasi ditolak sebelum commit dan kondisi sebelumnya tetap utuh.",
+    "state": "SM-ANA-001"
+  },
+  {
+    "id": "BR-TWN-002",
+    "feature": "FG-18",
+    "rule": "selisih metrik memakai versi sumber dan waktu potong yang tercatat. Jika snapshot berasal dari tenant atau definisi metrik berbeda, operasi ditolak sebelum commit dan kondisi sebelumnya tetap utuh.",
+    "state": "SM-TWN-001"
+  },
+  {
+    "id": "BR-SIM-002",
+    "feature": "FG-19",
+    "rule": "proyeksi dan asumsi tampil berdampingan tanpa mengubah data operasional. Jika asumsi tidak lengkap atau baseline kedaluwarsa, operasi ditolak sebelum commit dan kondisi sebelumnya tetap utuh.",
+    "state": "SM-SIM-001"
+  },
+  {
+    "id": "BR-SIG-002",
+    "feature": "FG-20",
+    "rule": "status, alasan, aktor, dan waktu tinjau tercatat. Jika sinyal sudah ditutup atau versi bukti berubah, operasi ditolak sebelum commit dan kondisi sebelumnya tetap utuh.",
+    "state": "SM-SIG-001"
+  },
+  {
+    "id": "BR-ACT-002",
+    "feature": "FG-21",
+    "rule": "usulan dibatalkan dan tidak dapat masuk antrean eksekusi. Jika usulan sudah disetujui atau dijalankan, operasi ditolak sebelum commit dan kondisi sebelumnya tetap utuh.",
+    "state": "SM-ACT-001"
+  },
+  {
+    "id": "BR-APR-002",
+    "feature": "FG-22",
+    "rule": "usulan kembali ke status revisi dengan alasan dan versi sumber. Jika aktor bukan penyetuju atau usulan kedaluwarsa, operasi ditolak sebelum commit dan kondisi sebelumnya tetap utuh.",
+    "state": "SM-APR-001"
+  },
+  {
+    "id": "BR-EXE-002",
+    "feature": "FG-23",
+    "rule": "langkah gagal dilanjutkan tanpa mengulang langkah yang sudah selesai. Jika lease dimiliki worker lain atau batas percobaan tercapai, operasi ditolak sebelum commit dan kondisi sebelumnya tetap utuh.",
+    "state": "SM-EXE-001"
+  },
+  {
+    "id": "BR-OUT-002",
+    "feature": "FG-24",
+    "rule": "umpan balik terhubung ke jendela ukur, hasil, dan tindakan asal. Jika jendela ukur masih terbuka atau hasil belum diverifikasi, operasi ditolak sebelum commit dan kondisi sebelumnya tetap utuh.",
+    "state": "SM-OUT-001"
+  },
+  {
+    "id": "BR-MED-002",
+    "feature": "FG-25",
+    "rule": "koreksi tampil pada pratinjau sebelum disimpan. Jika berkas tidak terbaca atau keyakinan di bawah ambang, operasi ditolak sebelum commit dan kondisi sebelumnya tetap utuh.",
+    "state": "SM-MED-001"
+  },
+  {
+    "id": "BR-KNO-002",
+    "feature": "FG-26",
+    "rule": "versi lama tidak dipakai pada pencarian baru dan tetap dapat diaudit. Jika dokumen tidak memiliki versi aktif lain, operasi ditolak sebelum commit dan kondisi sebelumnya tetap utuh.",
+    "state": "SM-KNO-001"
+  },
+  {
+    "id": "BR-KGR-002",
+    "feature": "FG-27",
+    "rule": "tautan graph dibuat setelah identitas dan bukti dipastikan. Jika entitas kandidat tidak dapat dibedakan, operasi ditolak sebelum commit dan kondisi sebelumnya tetap utuh.",
+    "state": "SM-KGR-001"
+  },
+  {
+    "id": "BR-MEM-002",
+    "feature": "FG-28",
+    "rule": "memori tidak dipakai pada konteks baru dan koreksi tercatat. Jika aktor tidak memiliki izin atau versi memori berubah, operasi ditolak sebelum commit dan kondisi sebelumnya tetap utuh.",
+    "state": "SM-MEM-001"
+  },
+  {
+    "id": "BR-PER-002",
+    "feature": "FG-29",
+    "rule": "urutan kartu dan kepadatan informasi kembali ke nilai awal tanpa mengubah data usaha. Jika kunci preferensi tidak dikenal atau skema profil berubah, operasi ditolak sebelum commit dan kondisi sebelumnya tetap utuh.",
+    "state": "SM-PER-001"
+  },
+  {
+    "id": "BR-LRN-002",
+    "feature": "FG-30",
+    "rule": "hipotesis mencatat bukti, peninjau, versi kebijakan, dan keputusan. Jika bukti tidak cukup atau perubahan kebijakan belum disetujui, operasi ditolak sebelum commit dan kondisi sebelumnya tetap utuh.",
+    "state": "SM-LRN-001"
+  },
+  {
+    "id": "BR-INT-002",
+    "feature": "FG-31",
+    "rule": "rujukan kredensial dicabut dan sinkronisasi berikutnya berhenti. Jika sinkronisasi aktif belum berhenti dengan aman, operasi ditolak sebelum commit dan kondisi sebelumnya tetap utuh.",
+    "state": "SM-INT-001"
+  },
+  {
+    "id": "BR-SYN-002",
+    "feature": "FG-32",
+    "rule": "baris valid diterapkan dan baris gagal tetap tersedia untuk diperbaiki. Jika pemetaan berubah setelah pratinjau atau ada konflik duplikat, operasi ditolak sebelum commit dan kondisi sebelumnya tetap utuh.",
+    "state": "SM-SYN-001"
+  },
+  {
+    "id": "BR-TEM-002",
+    "feature": "FG-33",
+    "rule": "akses anggota berhenti dan pekerjaan aktif dialihkan dengan jejak audit. Jika anggota pemilik tunggal atau pekerjaan penting belum dialihkan, operasi ditolak sebelum commit dan kondisi sebelumnya tetap utuh.",
+    "state": "SM-TEM-001"
+  },
+  {
+    "id": "BR-POL-002",
+    "feature": "FG-34",
+    "rule": "evaluasi baru memakai revisi aktif dan keputusan lama tetap dapat diaudit. Jika revisi tidak valid atau penyetuju tidak berwenang, operasi ditolak sebelum commit dan kondisi sebelumnya tetap utuh.",
+    "state": "SM-POL-001"
+  },
+  {
+    "id": "BR-NTF-002",
+    "feature": "FG-35",
+    "rule": "hanya kategori terpilih yang dikirim dan preferensi tersimpan per pengguna. Jika kategori tidak dikenal atau kanal tidak tersedia, operasi ditolak sebelum commit dan kondisi sebelumnya tetap utuh.",
+    "state": "SM-NTF-001"
+  },
+  {
+    "id": "BR-SEC-002",
+    "feature": "FG-36",
+    "rule": "pemrosesan opsional berikutnya berhenti dan status persetujuan terbaru tercatat. Jika peminta bukan pemilik data yang berwenang, operasi ditolak sebelum commit dan kondisi sebelumnya tetap utuh.",
+    "state": "SM-SEC-001"
+  },
+  {
+    "id": "BR-BIL-002",
+    "feature": "FG-37",
+    "rule": "aksi di atas kuota ditolak dengan informasi pemakaian dan pilihan paket. Jika meter periode atau hak paket tidak tersedia, operasi ditolak sebelum commit dan kondisi sebelumnya tetap utuh.",
+    "state": "SM-BIL-001"
+  },
+  {
+    "id": "BR-SUP-002",
+    "feature": "FG-38",
+    "rule": "tiket menyimpan ringkasan tersunting tanpa kredensial atau token. Jika rahasia masih ada di lampiran atau isi tiket, operasi ditolak sebelum commit dan kondisi sebelumnya tetap utuh.",
+    "state": "SM-SUP-001"
+  },
+  {
+    "id": "BR-ADM-002",
+    "feature": "FG-39",
+    "rule": "akses berakhir dan setiap penggunaan dapat diaudit. Jika grant tidak cocok dengan permintaan atau sesi operator masih aktif, operasi ditolak sebelum commit dan kondisi sebelumnya tetap utuh.",
+    "state": "SM-ADM-001"
+  },
+  {
+    "id": "BR-AUT-003",
+    "feature": "FG-02",
+    "rule": "akun aktif setelah token sekali pakai yang cocok digunakan. Jika token kedaluwarsa, sudah dipakai, atau tidak cocok, operasi ditolak sebelum commit dan data sebelumnya tetap utuh.",
+    "state": "SM-AUT-003"
+  },
+  {
+    "id": "BR-AUT-004",
+    "feature": "FG-02",
+    "rule": "sesi terpilih dicabut dan permintaan terlindungi berikutnya ditolak. Jika sesi sudah dicabut atau bukan milik aktor, operasi ditolak sebelum commit dan data sebelumnya tetap utuh.",
+    "state": "SM-AUT-004"
+  },
+  {
+    "id": "BR-AUT-005",
+    "feature": "FG-02",
+    "rule": "akun tidak dapat masuk dan tindakan serta masa retensi dicatat. Jika akun masih menjadi pemilik tunggal workspace aktif, operasi ditolak sebelum commit dan data sebelumnya tetap utuh.",
+    "state": "SM-AUT-005"
+  },
+  {
+    "id": "BR-SAL-003",
+    "feature": "FG-10",
+    "rule": "pembayaran, mata uang, waktu, dan status terhubung ke pesanan yang benar. Jika jumlah atau mata uang tidak cocok dengan saldo pesanan, operasi ditolak sebelum commit dan data sebelumnya tetap utuh.",
+    "state": "SM-SAL-003"
+  },
+  {
+    "id": "BR-SAL-004",
+    "feature": "FG-10",
+    "rule": "retur merujuk barang yang dipenuhi dan refund tidak melebihi pembayaran tertangkap. Jika barang belum dipenuhi atau refund melebihi nilai yang dibayar, operasi ditolak sebelum commit dan data sebelumnya tetap utuh.",
+    "state": "SM-SAL-004"
+  },
+  {
+    "id": "BR-SAL-005",
+    "feature": "FG-10",
+    "rule": "status pemenuhan dan bukti pengiriman terhubung ke pesanan dan tenant yang sama. Jika pesanan belum dibayar sesuai syarat atau sudah selesai, operasi ditolak sebelum commit dan data sebelumnya tetap utuh.",
+    "state": "SM-SAL-005"
+  },
+  {
+    "id": "BR-INV-003",
+    "feature": "FG-14",
+    "rule": "mutasi keluar dan masuk seimbang dalam satu transaksi dan riwayat tetap utuh. Jika lokasi tujuan tidak aktif atau stok tersedia tidak cukup, operasi ditolak sebelum commit dan data sebelumnya tetap utuh.",
+    "state": "SM-INV-003"
+  },
+  {
+    "id": "BR-INV-004",
+    "feature": "FG-14",
+    "rule": "selisih menghasilkan adjustment terlacak tanpa menghapus riwayat pergerakan. Jika hitung fisik belum disetujui atau saldo berubah sejak pembacaan, operasi ditolak sebelum commit dan data sebelumnya tetap utuh.",
+    "state": "SM-INV-004"
+  },
+  {
+    "id": "BR-AUT-006",
+    "feature": "FG-02",
+    "rule": "Kredensial valid untuk pengguna dan tenant aktif menghasilkan token sesi dan mencatat audit login. Kredensial salah atau akun/tenant tidak aktif menghasilkan respons generik tanpa token dan tanpa membocorkan keberadaan akun.",
+    "state": "SM-AUT-004"
+  }
+]

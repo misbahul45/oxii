@@ -1,0 +1,572 @@
+[
+  {
+    "id": "PG-PUB-001",
+    "feature": "FG-01",
+    "route": "/",
+    "flow": "UF-PUB-001"
+  },
+  {
+    "id": "PG-AUT-001",
+    "feature": "FG-02",
+    "route": "/authentication",
+    "flow": "UF-AUT-001"
+  },
+  {
+    "id": "PG-ONB-001",
+    "feature": "FG-03",
+    "route": "/onboarding",
+    "flow": "UF-ONB-001"
+  },
+  {
+    "id": "PG-WSP-001",
+    "feature": "FG-04",
+    "route": "/workspace",
+    "flow": "UF-WSP-001"
+  },
+  {
+    "id": "PG-CMD-001",
+    "feature": "FG-05",
+    "route": "/command-center",
+    "flow": "UF-CMD-001"
+  },
+  {
+    "id": "PG-COP-001",
+    "feature": "FG-06",
+    "route": "/copilot",
+    "flow": "UF-COP-001"
+  },
+  {
+    "id": "PG-STR-001",
+    "feature": "FG-07",
+    "route": "/strategy",
+    "flow": "UF-STR-001"
+  },
+  {
+    "id": "PG-MKT-001",
+    "feature": "FG-08",
+    "route": "/market-intelligence",
+    "flow": "UF-MKT-001"
+  },
+  {
+    "id": "PG-CAM-001",
+    "feature": "FG-09",
+    "route": "/marketing",
+    "flow": "UF-CAM-001"
+  },
+  {
+    "id": "PG-SAL-001",
+    "feature": "FG-10",
+    "route": "/sales",
+    "flow": "UF-SAL-001"
+  },
+  {
+    "id": "PG-INB-001",
+    "feature": "FG-11",
+    "route": "/inbox",
+    "flow": "UF-INB-001"
+  },
+  {
+    "id": "PG-CUS-001",
+    "feature": "FG-12",
+    "route": "/customers",
+    "flow": "UF-CUS-001"
+  },
+  {
+    "id": "PG-PRD-001",
+    "feature": "FG-13",
+    "route": "/catalog",
+    "flow": "UF-PRD-001"
+  },
+  {
+    "id": "PG-INV-001",
+    "feature": "FG-14",
+    "route": "/inventory",
+    "flow": "UF-INV-001"
+  },
+  {
+    "id": "PG-PUR-001",
+    "feature": "FG-15",
+    "route": "/procurement",
+    "flow": "UF-PUR-001"
+  },
+  {
+    "id": "PG-FIN-001",
+    "feature": "FG-16",
+    "route": "/finance",
+    "flow": "UF-FIN-001"
+  },
+  {
+    "id": "PG-ANA-001",
+    "feature": "FG-17",
+    "route": "/analytics",
+    "flow": "UF-ANA-001"
+  },
+  {
+    "id": "PG-TWN-001",
+    "feature": "FG-18",
+    "route": "/digital-twin",
+    "flow": "UF-TWN-001"
+  },
+  {
+    "id": "PG-SIM-001",
+    "feature": "FG-19",
+    "route": "/sandbox",
+    "flow": "UF-SIM-001"
+  },
+  {
+    "id": "PG-SIG-001",
+    "feature": "FG-20",
+    "route": "/proactive-intelligence",
+    "flow": "UF-SIG-001"
+  },
+  {
+    "id": "PG-ACT-001",
+    "feature": "FG-21",
+    "route": "/action-center",
+    "flow": "UF-ACT-001"
+  },
+  {
+    "id": "PG-APR-001",
+    "feature": "FG-22",
+    "route": "/approval",
+    "flow": "UF-APR-001"
+  },
+  {
+    "id": "PG-EXE-001",
+    "feature": "FG-23",
+    "route": "/execution",
+    "flow": "UF-EXE-001"
+  },
+  {
+    "id": "PG-OUT-001",
+    "feature": "FG-24",
+    "route": "/outcome",
+    "flow": "UF-OUT-001"
+  },
+  {
+    "id": "PG-MED-001",
+    "feature": "FG-25",
+    "route": "/multimodal",
+    "flow": "UF-MED-001"
+  },
+  {
+    "id": "PG-KNO-001",
+    "feature": "FG-26",
+    "route": "/knowledge",
+    "flow": "UF-KNO-001"
+  },
+  {
+    "id": "PG-KGR-001",
+    "feature": "FG-27",
+    "route": "/knowledge-graph",
+    "flow": "UF-KGR-001"
+  },
+  {
+    "id": "PG-MEM-001",
+    "feature": "FG-28",
+    "route": "/memory",
+    "flow": "UF-MEM-001"
+  },
+  {
+    "id": "PG-PER-001",
+    "feature": "FG-29",
+    "route": "/personalization",
+    "flow": "UF-PER-001"
+  },
+  {
+    "id": "PG-LRN-001",
+    "feature": "FG-30",
+    "route": "/learning",
+    "flow": "UF-LRN-001"
+  },
+  {
+    "id": "PG-INT-001",
+    "feature": "FG-31",
+    "route": "/integrations",
+    "flow": "UF-INT-001"
+  },
+  {
+    "id": "PG-SYN-001",
+    "feature": "FG-32",
+    "route": "/import-sync",
+    "flow": "UF-SYN-001"
+  },
+  {
+    "id": "PG-TEM-001",
+    "feature": "FG-33",
+    "route": "/team",
+    "flow": "UF-TEM-001"
+  },
+  {
+    "id": "PG-POL-001",
+    "feature": "FG-34",
+    "route": "/automation-policy",
+    "flow": "UF-POL-001"
+  },
+  {
+    "id": "PG-NTF-001",
+    "feature": "FG-35",
+    "route": "/notifications",
+    "flow": "UF-NTF-001"
+  },
+  {
+    "id": "PG-SEC-001",
+    "feature": "FG-36",
+    "route": "/settings-security",
+    "flow": "UF-SEC-001"
+  },
+  {
+    "id": "PG-BIL-001",
+    "feature": "FG-37",
+    "route": "/billing",
+    "flow": "UF-BIL-001"
+  },
+  {
+    "id": "PG-SUP-001",
+    "feature": "FG-38",
+    "route": "/support",
+    "flow": "UF-SUP-001"
+  },
+  {
+    "id": "PG-ADM-001",
+    "feature": "FG-39",
+    "route": "/administration",
+    "flow": "UF-ADM-001"
+  },
+  {
+    "id": "PG-PUB-002",
+    "feature": "FG-01",
+    "route": "/help",
+    "flow": "UF-PUB-002",
+    "status": "PROPOSED"
+  },
+  {
+    "id": "PG-AUT-002",
+    "feature": "FG-02",
+    "route": "/auth/password/reset",
+    "flow": "UF-AUT-002",
+    "status": "PROPOSED"
+  },
+  {
+    "id": "PG-ONB-002",
+    "feature": "FG-03",
+    "route": "/onboarding/profile",
+    "flow": "UF-ONB-002",
+    "status": "PROPOSED"
+  },
+  {
+    "id": "PG-WSP-002",
+    "feature": "FG-04",
+    "route": "/workspaces/{workspace_id}/switch",
+    "flow": "UF-WSP-002",
+    "status": "PROPOSED"
+  },
+  {
+    "id": "PG-CMD-002",
+    "feature": "FG-05",
+    "route": "/command-center/period",
+    "flow": "UF-CMD-002",
+    "status": "PROPOSED"
+  },
+  {
+    "id": "PG-COP-002",
+    "feature": "FG-06",
+    "route": "/copilot/answers",
+    "flow": "UF-COP-002",
+    "status": "PROPOSED"
+  },
+  {
+    "id": "PG-STR-002",
+    "feature": "FG-07",
+    "route": "/strategy/reviews",
+    "flow": "UF-STR-002",
+    "status": "PROPOSED"
+  },
+  {
+    "id": "PG-MKT-002",
+    "feature": "FG-08",
+    "route": "/market/compare",
+    "flow": "UF-MKT-002",
+    "status": "PROPOSED"
+  },
+  {
+    "id": "PG-CAM-002",
+    "feature": "FG-09",
+    "route": "/campaigns/{campaign_id}/approval",
+    "flow": "UF-CAM-002",
+    "status": "PROPOSED"
+  },
+  {
+    "id": "PG-SAL-002",
+    "feature": "FG-10",
+    "route": "/orders/{order_id}/cancel",
+    "flow": "UF-SAL-002",
+    "status": "PROPOSED"
+  },
+  {
+    "id": "PG-INB-002",
+    "feature": "FG-11",
+    "route": "/leads/{lead_id}/assignment",
+    "flow": "UF-INB-002",
+    "status": "PROPOSED"
+  },
+  {
+    "id": "PG-CUS-002",
+    "feature": "FG-12",
+    "route": "/customers/{customer_id}/contact",
+    "flow": "UF-CUS-002",
+    "status": "PROPOSED"
+  },
+  {
+    "id": "PG-PRD-002",
+    "feature": "FG-13",
+    "route": "/products/{product_id}/archive",
+    "flow": "UF-PRD-002",
+    "status": "PROPOSED"
+  },
+  {
+    "id": "PG-INV-002",
+    "feature": "FG-14",
+    "route": "/stock-reservations/{reservation_id}/release",
+    "flow": "UF-INV-002",
+    "status": "PROPOSED"
+  },
+  {
+    "id": "PG-PUR-002",
+    "feature": "FG-15",
+    "route": "/purchase-orders/{order_id}/receipts",
+    "flow": "UF-PUR-002",
+    "status": "PROPOSED"
+  },
+  {
+    "id": "PG-FIN-002",
+    "feature": "FG-16",
+    "route": "/finance/income",
+    "flow": "UF-FIN-002",
+    "status": "PROPOSED"
+  },
+  {
+    "id": "PG-ANA-002",
+    "feature": "FG-17",
+    "route": "/analytics/period-comparison",
+    "flow": "UF-ANA-002",
+    "status": "PROPOSED"
+  },
+  {
+    "id": "PG-TWN-002",
+    "feature": "FG-18",
+    "route": "/digital-twin/snapshots/compare",
+    "flow": "UF-TWN-002",
+    "status": "PROPOSED"
+  },
+  {
+    "id": "PG-SIM-002",
+    "feature": "FG-19",
+    "route": "/sandbox/scenarios/compare",
+    "flow": "UF-SIM-002",
+    "status": "PROPOSED"
+  },
+  {
+    "id": "PG-SIG-002",
+    "feature": "FG-20",
+    "route": "/alerts/{alert_id}/acknowledge",
+    "flow": "UF-SIG-002",
+    "status": "PROPOSED"
+  },
+  {
+    "id": "PG-ACT-002",
+    "feature": "FG-21",
+    "route": "/actions/{action_id}/cancel",
+    "flow": "UF-ACT-002",
+    "status": "PROPOSED"
+  },
+  {
+    "id": "PG-APR-002",
+    "feature": "FG-22",
+    "route": "/approvals/{approval_id}/revision",
+    "flow": "UF-APR-002",
+    "status": "PROPOSED"
+  },
+  {
+    "id": "PG-EXE-002",
+    "feature": "FG-23",
+    "route": "/executions/{execution_id}/retry",
+    "flow": "UF-EXE-002",
+    "status": "PROPOSED"
+  },
+  {
+    "id": "PG-OUT-002",
+    "feature": "FG-24",
+    "route": "/outcomes/feedback",
+    "flow": "UF-OUT-002",
+    "status": "PROPOSED"
+  },
+  {
+    "id": "PG-MED-002",
+    "feature": "FG-25",
+    "route": "/documents/{document_id}/corrections",
+    "flow": "UF-MED-002",
+    "status": "PROPOSED"
+  },
+  {
+    "id": "PG-KNO-002",
+    "feature": "FG-26",
+    "route": "/knowledge/documents/{document_id}/archive",
+    "flow": "UF-KNO-002",
+    "status": "PROPOSED"
+  },
+  {
+    "id": "PG-KGR-002",
+    "feature": "FG-27",
+    "route": "/knowledge-graph/entities/resolve",
+    "flow": "UF-KGR-002",
+    "status": "PROPOSED"
+  },
+  {
+    "id": "PG-MEM-002",
+    "feature": "FG-28",
+    "route": "/memory/{memory_id}/revoke",
+    "flow": "UF-MEM-002",
+    "status": "PROPOSED"
+  },
+  {
+    "id": "PG-PER-002",
+    "feature": "FG-29",
+    "route": "/personalization/reset",
+    "flow": "UF-PER-002",
+    "status": "PROPOSED"
+  },
+  {
+    "id": "PG-LRN-002",
+    "feature": "FG-30",
+    "route": "/learning/hypotheses/{hypothesis_id}/review",
+    "flow": "UF-LRN-002",
+    "status": "PROPOSED"
+  },
+  {
+    "id": "PG-INT-002",
+    "feature": "FG-31",
+    "route": "/integrations/{integration_id}/disconnect",
+    "flow": "UF-INT-002",
+    "status": "PROPOSED"
+  },
+  {
+    "id": "PG-SYN-002",
+    "feature": "FG-32",
+    "route": "/imports/{import_id}/confirm",
+    "flow": "UF-SYN-002",
+    "status": "PROPOSED"
+  },
+  {
+    "id": "PG-TEM-002",
+    "feature": "FG-33",
+    "route": "/team/members/{member_id}/remove",
+    "flow": "UF-TEM-002",
+    "status": "PROPOSED"
+  },
+  {
+    "id": "PG-POL-002",
+    "feature": "FG-34",
+    "route": "/automation/policies/{policy_id}/activate",
+    "flow": "UF-POL-002",
+    "status": "PROPOSED"
+  },
+  {
+    "id": "PG-NTF-002",
+    "feature": "FG-35",
+    "route": "/notifications/preferences",
+    "flow": "UF-NTF-002",
+    "status": "PROPOSED"
+  },
+  {
+    "id": "PG-SEC-002",
+    "feature": "FG-36",
+    "route": "/settings/consent/revoke",
+    "flow": "UF-SEC-002",
+    "status": "PROPOSED"
+  },
+  {
+    "id": "PG-BIL-002",
+    "feature": "FG-37",
+    "route": "/billing/limits",
+    "flow": "UF-BIL-002",
+    "status": "PROPOSED"
+  },
+  {
+    "id": "PG-SUP-002",
+    "feature": "FG-38",
+    "route": "/support/tickets/{ticket_id}/redactions",
+    "flow": "UF-SUP-002",
+    "status": "PROPOSED"
+  },
+  {
+    "id": "PG-ADM-002",
+    "feature": "FG-39",
+    "route": "/admin/support-grants/{grant_id}/revoke",
+    "flow": "UF-ADM-002",
+    "status": "PROPOSED"
+  },
+  {
+    "id": "PG-AUT-003",
+    "feature": "FG-02",
+    "route": "/auth/email/verify",
+    "flow": "UF-AUT-003",
+    "status": "PROPOSED"
+  },
+  {
+    "id": "PG-AUT-004",
+    "feature": "FG-02",
+    "route": "/auth/sessions/revoke",
+    "flow": "UF-AUT-004",
+    "status": "PROPOSED"
+  },
+  {
+    "id": "PG-AUT-005",
+    "feature": "FG-02",
+    "route": "/auth/account/deactivate",
+    "flow": "UF-AUT-005",
+    "status": "PROPOSED"
+  },
+  {
+    "id": "PG-SAL-003",
+    "feature": "FG-10",
+    "route": "/orders/{order_id}/payments",
+    "flow": "UF-SAL-003",
+    "status": "PROPOSED"
+  },
+  {
+    "id": "PG-SAL-004",
+    "feature": "FG-10",
+    "route": "/orders/{order_id}/returns",
+    "flow": "UF-SAL-004",
+    "status": "PROPOSED"
+  },
+  {
+    "id": "PG-SAL-005",
+    "feature": "FG-10",
+    "route": "/orders/{order_id}/fulfillment",
+    "flow": "UF-SAL-005",
+    "status": "PROPOSED"
+  },
+  {
+    "id": "PG-INV-003",
+    "feature": "FG-14",
+    "route": "/stock-transfers",
+    "flow": "UF-INV-003",
+    "status": "PROPOSED"
+  },
+  {
+    "id": "PG-INV-004",
+    "feature": "FG-14",
+    "route": "/stock-reconciliations",
+    "flow": "UF-INV-004",
+    "status": "PROPOSED"
+  },
+  {
+    "id": "PG-AUT-006",
+    "feature": "FG-02",
+    "route": "/login",
+    "flow": "UF-AUT-006",
+    "status": "EXISTING"
+  }
+]

@@ -1,0 +1,438 @@
+[
+  {
+    "id": "EVT-PUB-001",
+    "feature": "FG-01",
+    "event": "public_discovery.published.v1"
+  },
+  {
+    "id": "EVT-AUT-001",
+    "feature": "FG-02",
+    "event": "authentication.pending_verification.v1"
+  },
+  {
+    "id": "EVT-ONB-001",
+    "feature": "FG-03",
+    "event": "onboarding.confirmed.v1"
+  },
+  {
+    "id": "EVT-WSP-001",
+    "feature": "FG-04",
+    "event": "workspace.active.v1"
+  },
+  {
+    "id": "EVT-CMD-001",
+    "feature": "FG-05",
+    "event": "command_center.visible.v1"
+  },
+  {
+    "id": "EVT-COP-001",
+    "feature": "FG-06",
+    "event": "copilot.answered.v1"
+  },
+  {
+    "id": "EVT-STR-001",
+    "feature": "FG-07",
+    "event": "strategy.planned.v1"
+  },
+  {
+    "id": "EVT-MKT-001",
+    "feature": "FG-08",
+    "event": "market_intelligence.recorded.v1"
+  },
+  {
+    "id": "EVT-CAM-001",
+    "feature": "FG-09",
+    "event": "marketing.draft.v1"
+  },
+  {
+    "id": "EVT-SAL-001",
+    "feature": "FG-10",
+    "event": "sales.confirmed.v1"
+  },
+  {
+    "id": "EVT-INB-001",
+    "feature": "FG-11",
+    "event": "inbox.linked.v1"
+  },
+  {
+    "id": "EVT-CUS-001",
+    "feature": "FG-12",
+    "event": "customers.active.v1"
+  },
+  {
+    "id": "EVT-PRD-001",
+    "feature": "FG-13",
+    "event": "catalog.active.v1"
+  },
+  {
+    "id": "EVT-INV-001",
+    "feature": "FG-14",
+    "event": "inventory.reserved.v1"
+  },
+  {
+    "id": "EVT-PUR-001",
+    "feature": "FG-15",
+    "event": "procurement.ordered.v1"
+  },
+  {
+    "id": "EVT-FIN-001",
+    "feature": "FG-16",
+    "event": "finance.posted.v1"
+  },
+  {
+    "id": "EVT-ANA-001",
+    "feature": "FG-17",
+    "event": "analytics.computed.v1"
+  },
+  {
+    "id": "EVT-TWN-001",
+    "feature": "FG-18",
+    "event": "digital_twin.frozen.v1"
+  },
+  {
+    "id": "EVT-SIM-001",
+    "feature": "FG-19",
+    "event": "sandbox.simulated.v1"
+  },
+  {
+    "id": "EVT-SIG-001",
+    "feature": "FG-20",
+    "event": "proactive_intelligence.reviewed.v1"
+  },
+  {
+    "id": "EVT-ACT-001",
+    "feature": "FG-21",
+    "event": "action_center.proposed.v1"
+  },
+  {
+    "id": "EVT-APR-001",
+    "feature": "FG-22",
+    "event": "approval.approved.v1"
+  },
+  {
+    "id": "EVT-EXE-001",
+    "feature": "FG-23",
+    "event": "execution.completed.v1"
+  },
+  {
+    "id": "EVT-OUT-001",
+    "feature": "FG-24",
+    "event": "outcome.evaluated.v1"
+  },
+  {
+    "id": "EVT-MED-001",
+    "feature": "FG-25",
+    "event": "multimodal.previewed.v1"
+  },
+  {
+    "id": "EVT-KNO-001",
+    "feature": "FG-26",
+    "event": "knowledge.published.v1"
+  },
+  {
+    "id": "EVT-KGR-001",
+    "feature": "FG-27",
+    "event": "knowledge_graph.verified.v1"
+  },
+  {
+    "id": "EVT-MEM-001",
+    "feature": "FG-28",
+    "event": "memory.confirmed.v1"
+  },
+  {
+    "id": "EVT-PER-001",
+    "feature": "FG-29",
+    "event": "personalization.customized.v1"
+  },
+  {
+    "id": "EVT-LRN-001",
+    "feature": "FG-30",
+    "event": "learning.proposed.v1"
+  },
+  {
+    "id": "EVT-INT-001",
+    "feature": "FG-31",
+    "event": "integrations.connected.v1"
+  },
+  {
+    "id": "EVT-SYN-001",
+    "feature": "FG-32",
+    "event": "import_sync.validated.v1"
+  },
+  {
+    "id": "EVT-TEM-001",
+    "feature": "FG-33",
+    "event": "team.invited.v1"
+  },
+  {
+    "id": "EVT-POL-001",
+    "feature": "FG-34",
+    "event": "automation_policy.active.v1"
+  },
+  {
+    "id": "EVT-NTF-001",
+    "feature": "FG-35",
+    "event": "notifications.read.v1"
+  },
+  {
+    "id": "EVT-SEC-001",
+    "feature": "FG-36",
+    "event": "settings_security.revoked.v1"
+  },
+  {
+    "id": "EVT-BIL-001",
+    "feature": "FG-37",
+    "event": "billing.calculated.v1"
+  },
+  {
+    "id": "EVT-SUP-001",
+    "feature": "FG-38",
+    "event": "support.open.v1"
+  },
+  {
+    "id": "EVT-ADM-001",
+    "feature": "FG-39",
+    "event": "administration.reviewed.v1"
+  },
+  {
+    "id": "EVT-PUB-002",
+    "feature": "FG-01",
+    "event": "public_help.viewed.v1"
+  },
+  {
+    "id": "EVT-AUT-002",
+    "feature": "FG-02",
+    "event": "auth.password_reset.requested.v1"
+  },
+  {
+    "id": "EVT-ONB-002",
+    "feature": "FG-03",
+    "event": "onboarding.profile_saved.v1"
+  },
+  {
+    "id": "EVT-WSP-002",
+    "feature": "FG-04",
+    "event": "workspace.switched.v1"
+  },
+  {
+    "id": "EVT-CMD-002",
+    "feature": "FG-05",
+    "event": "command_center.period_selected.v1"
+  },
+  {
+    "id": "EVT-COP-002",
+    "feature": "FG-06",
+    "event": "copilot.answer_provided.v1"
+  },
+  {
+    "id": "EVT-STR-002",
+    "feature": "FG-07",
+    "event": "strategy.progress_reviewed.v1"
+  },
+  {
+    "id": "EVT-MKT-002",
+    "feature": "FG-08",
+    "event": "market.observations_compared.v1"
+  },
+  {
+    "id": "EVT-CAM-002",
+    "feature": "FG-09",
+    "event": "campaign.approved.v1"
+  },
+  {
+    "id": "EVT-SAL-002",
+    "feature": "FG-10",
+    "event": "sales.order_cancelled.v1"
+  },
+  {
+    "id": "EVT-INB-002",
+    "feature": "FG-11",
+    "event": "inbox.lead_assigned.v1"
+  },
+  {
+    "id": "EVT-CUS-002",
+    "feature": "FG-12",
+    "event": "customer.contact_updated.v1"
+  },
+  {
+    "id": "EVT-PRD-002",
+    "feature": "FG-13",
+    "event": "catalog.product_archived.v1"
+  },
+  {
+    "id": "EVT-INV-002",
+    "feature": "FG-14",
+    "event": "inventory.reservation_released.v1"
+  },
+  {
+    "id": "EVT-PUR-002",
+    "feature": "FG-15",
+    "event": "procurement.goods_partially_received.v1"
+  },
+  {
+    "id": "EVT-FIN-002",
+    "feature": "FG-16",
+    "event": "finance.income_recorded.v1"
+  },
+  {
+    "id": "EVT-ANA-002",
+    "feature": "FG-17",
+    "event": "analytics.periods_compared.v1"
+  },
+  {
+    "id": "EVT-TWN-002",
+    "feature": "FG-18",
+    "event": "digital_twin.snapshots_compared.v1"
+  },
+  {
+    "id": "EVT-SIM-002",
+    "feature": "FG-19",
+    "event": "sandbox.scenarios_compared.v1"
+  },
+  {
+    "id": "EVT-SIG-002",
+    "feature": "FG-20",
+    "event": "intelligence.signal_acknowledged.v1"
+  },
+  {
+    "id": "EVT-ACT-002",
+    "feature": "FG-21",
+    "event": "action.proposal_cancelled.v1"
+  },
+  {
+    "id": "EVT-APR-002",
+    "feature": "FG-22",
+    "event": "approval.revision_requested.v1"
+  },
+  {
+    "id": "EVT-EXE-002",
+    "feature": "FG-23",
+    "event": "execution.retry_requested.v1"
+  },
+  {
+    "id": "EVT-OUT-002",
+    "feature": "FG-24",
+    "event": "outcome.feedback_recorded.v1"
+  },
+  {
+    "id": "EVT-MED-002",
+    "feature": "FG-25",
+    "event": "multimodal.extraction_corrected.v1"
+  },
+  {
+    "id": "EVT-KNO-002",
+    "feature": "FG-26",
+    "event": "knowledge.version_archived.v1"
+  },
+  {
+    "id": "EVT-KGR-002",
+    "feature": "FG-27",
+    "event": "knowledge_graph.entity_resolved.v1"
+  },
+  {
+    "id": "EVT-MEM-002",
+    "feature": "FG-28",
+    "event": "memory.preference_revoked.v1"
+  },
+  {
+    "id": "EVT-PER-002",
+    "feature": "FG-29",
+    "event": "personalization.reset.v1"
+  },
+  {
+    "id": "EVT-LRN-002",
+    "feature": "FG-30",
+    "event": "learning.hypothesis_reviewed.v1"
+  },
+  {
+    "id": "EVT-INT-002",
+    "feature": "FG-31",
+    "event": "integration.disconnected.v1"
+  },
+  {
+    "id": "EVT-SYN-002",
+    "feature": "FG-32",
+    "event": "import.partially_confirmed.v1"
+  },
+  {
+    "id": "EVT-TEM-002",
+    "feature": "FG-33",
+    "event": "team.member_removed.v1"
+  },
+  {
+    "id": "EVT-POL-002",
+    "feature": "FG-34",
+    "event": "automation.policy_activated.v1"
+  },
+  {
+    "id": "EVT-NTF-002",
+    "feature": "FG-35",
+    "event": "notification.preferences_updated.v1"
+  },
+  {
+    "id": "EVT-SEC-002",
+    "feature": "FG-36",
+    "event": "privacy.ai_consent_revoked.v1"
+  },
+  {
+    "id": "EVT-BIL-002",
+    "feature": "FG-37",
+    "event": "billing.quota_limit_reached.v1"
+  },
+  {
+    "id": "EVT-SUP-002",
+    "feature": "FG-38",
+    "event": "support.ticket_redacted.v1"
+  },
+  {
+    "id": "EVT-ADM-002",
+    "feature": "FG-39",
+    "event": "administration.support_access_revoked.v1"
+  },
+  {
+    "id": "EVT-AUT-003",
+    "feature": "FG-02",
+    "event": "auth.email_verified.v1"
+  },
+  {
+    "id": "EVT-AUT-004",
+    "feature": "FG-02",
+    "event": "auth.session_revoked.v1"
+  },
+  {
+    "id": "EVT-AUT-005",
+    "feature": "FG-02",
+    "event": "auth.account_deactivated.v1"
+  },
+  {
+    "id": "EVT-SAL-003",
+    "feature": "FG-10",
+    "event": "sales.payment_recorded.v1"
+  },
+  {
+    "id": "EVT-SAL-004",
+    "feature": "FG-10",
+    "event": "sales.return_refunded.v1"
+  },
+  {
+    "id": "EVT-SAL-005",
+    "feature": "FG-10",
+    "event": "sales.order_fulfilled.v1"
+  },
+  {
+    "id": "EVT-INV-003",
+    "feature": "FG-14",
+    "event": "inventory.stock_transferred.v1"
+  },
+  {
+    "id": "EVT-INV-004",
+    "feature": "FG-14",
+    "event": "inventory.stock_reconciled.v1"
+  },
+  {
+    "id": "EVT-AUT-006",
+    "feature": "FG-02",
+    "event": "auth.login_recorded.v1",
+    "status": "PROPOSED"
+  }
+]

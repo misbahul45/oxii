@@ -1,0 +1,1052 @@
+[
+  {
+    "name": "users",
+    "owner": "IDENTITY AND WORKSPACE",
+    "feature": "FG-02",
+    "id": "DB-SQL-001",
+    "status": "REUSE_EXISTING",
+    "revision": "8d0821d0ce43"
+  },
+  {
+    "name": "tenants",
+    "owner": "IDENTITY AND WORKSPACE",
+    "feature": "FG-04",
+    "id": "DB-SQL-002",
+    "status": "REUSE_EXISTING",
+    "revision": "8d0821d0ce43"
+  },
+  {
+    "name": "business_profiles",
+    "owner": "IDENTITY AND WORKSPACE",
+    "feature": "FG-04",
+    "id": "DB-SQL-003",
+    "status": "CREATE_NOW",
+    "revision": "c617a30bf821"
+  },
+  {
+    "name": "branches",
+    "owner": "IDENTITY AND WORKSPACE",
+    "feature": "FG-04",
+    "id": "DB-SQL-004",
+    "status": "CREATE_NOW",
+    "revision": "c617a30bf821"
+  },
+  {
+    "name": "memberships",
+    "owner": "TEAM",
+    "feature": "FG-33",
+    "id": "DB-SQL-005",
+    "status": "DESIGN_ONLY"
+  },
+  {
+    "name": "roles",
+    "owner": "TEAM",
+    "feature": "FG-33",
+    "id": "DB-SQL-006",
+    "status": "DESIGN_ONLY"
+  },
+  {
+    "name": "permissions",
+    "owner": "TEAM",
+    "feature": "FG-33",
+    "id": "DB-SQL-007",
+    "status": "DESIGN_ONLY"
+  },
+  {
+    "name": "role_permissions",
+    "owner": "TEAM",
+    "feature": "FG-33",
+    "id": "DB-SQL-008",
+    "status": "DESIGN_ONLY"
+  },
+  {
+    "name": "invitations",
+    "owner": "TEAM",
+    "feature": "FG-33",
+    "id": "DB-SQL-009",
+    "status": "DESIGN_ONLY"
+  },
+  {
+    "name": "sessions",
+    "owner": "IDENTITY AND WORKSPACE",
+    "feature": "FG-02",
+    "id": "DB-SQL-010",
+    "status": "DESIGN_ONLY"
+  },
+  {
+    "name": "user_mfa_factors",
+    "owner": "IDENTITY AND WORKSPACE",
+    "feature": "FG-02",
+    "id": "DB-SQL-011",
+    "status": "DESIGN_ONLY"
+  },
+  {
+    "name": "user_preferences",
+    "owner": "PERSONALIZATION",
+    "feature": "FG-29",
+    "id": "DB-SQL-012",
+    "status": "DESIGN_ONLY"
+  },
+  {
+    "name": "workspace_settings",
+    "owner": "IDENTITY AND WORKSPACE",
+    "feature": "FG-04",
+    "id": "DB-SQL-013",
+    "status": "DESIGN_ONLY"
+  },
+  {
+    "name": "audit_logs",
+    "owner": "GOVERNANCE",
+    "feature": "FG-36",
+    "id": "DB-SQL-014",
+    "status": "REUSE_EXISTING",
+    "revision": "8d0821d0ce43"
+  },
+  {
+    "name": "consent_records",
+    "owner": "GOVERNANCE",
+    "feature": "FG-36",
+    "id": "DB-SQL-015",
+    "status": "DESIGN_ONLY"
+  },
+  {
+    "name": "privacy_requests",
+    "owner": "GOVERNANCE",
+    "feature": "FG-36",
+    "id": "DB-SQL-016",
+    "status": "DESIGN_ONLY"
+  },
+  {
+    "name": "deletion_requests",
+    "owner": "GOVERNANCE",
+    "feature": "FG-36",
+    "id": "DB-SQL-017",
+    "status": "REJECTED_DUPLICATE"
+  },
+  {
+    "name": "support_grants",
+    "owner": "ADMINISTRATION",
+    "feature": "FG-39",
+    "id": "DB-SQL-018",
+    "status": "DESIGN_ONLY"
+  },
+  {
+    "name": "idempotency_keys",
+    "owner": "GOVERNANCE",
+    "feature": "FG-36",
+    "id": "DB-SQL-019",
+    "status": "DESIGN_ONLY"
+  },
+  {
+    "name": "outbox_events",
+    "owner": "GOVERNANCE",
+    "feature": "FG-36",
+    "id": "DB-SQL-020",
+    "status": "DESIGN_ONLY"
+  },
+  {
+    "name": "notifications",
+    "owner": "GOVERNANCE",
+    "feature": "FG-36",
+    "id": "DB-SQL-021",
+    "status": "DESIGN_ONLY"
+  },
+  {
+    "name": "notification_preferences",
+    "owner": "GOVERNANCE",
+    "feature": "FG-36",
+    "id": "DB-SQL-022",
+    "status": "DESIGN_ONLY"
+  },
+  {
+    "name": "onboarding_sessions",
+    "owner": "ONBOARDING",
+    "feature": "FG-03",
+    "id": "DB-SQL-023",
+    "status": "DESIGN_ONLY"
+  },
+  {
+    "name": "onboarding_responses",
+    "owner": "ONBOARDING",
+    "feature": "FG-03",
+    "id": "DB-SQL-024",
+    "status": "DESIGN_ONLY"
+  },
+  {
+    "name": "business_goals",
+    "owner": "ONBOARDING",
+    "feature": "FG-03",
+    "id": "DB-SQL-025",
+    "status": "DESIGN_ONLY"
+  },
+  {
+    "name": "business_preferences",
+    "owner": "ONBOARDING",
+    "feature": "FG-03",
+    "id": "DB-SQL-026",
+    "status": "DESIGN_ONLY"
+  },
+  {
+    "name": "business_maturity_assessments",
+    "owner": "ONBOARDING",
+    "feature": "FG-03",
+    "id": "DB-SQL-027",
+    "status": "DESIGN_ONLY"
+  },
+  {
+    "name": "product_categories",
+    "owner": "CATALOG",
+    "feature": "FG-13",
+    "id": "DB-SQL-028",
+    "status": "DESIGN_ONLY"
+  },
+  {
+    "name": "products",
+    "owner": "CATALOG",
+    "feature": "FG-13",
+    "id": "DB-SQL-029",
+    "status": "CREATE_NOW",
+    "revision": "c617a30bf821"
+  },
+  {
+    "name": "product_variants",
+    "owner": "CATALOG",
+    "feature": "FG-13",
+    "id": "DB-SQL-030",
+    "status": "DESIGN_ONLY"
+  },
+  {
+    "name": "product_units",
+    "owner": "CATALOG",
+    "feature": "FG-13",
+    "id": "DB-SQL-031",
+    "status": "DESIGN_ONLY"
+  },
+  {
+    "name": "product_prices",
+    "owner": "CATALOG",
+    "feature": "FG-13",
+    "id": "DB-SQL-032",
+    "status": "CREATE_NOW",
+    "revision": "c617a30bf821"
+  },
+  {
+    "name": "services",
+    "owner": "CATALOG",
+    "feature": "FG-13",
+    "id": "DB-SQL-033",
+    "status": "DESIGN_ONLY"
+  },
+  {
+    "name": "service_bookings",
+    "owner": "CATALOG",
+    "feature": "FG-13",
+    "id": "DB-SQL-034",
+    "status": "DESIGN_ONLY"
+  },
+  {
+    "name": "customers",
+    "owner": "CUSTOMERS AND SALES",
+    "feature": "FG-12",
+    "id": "DB-SQL-035",
+    "status": "CREATE_NOW",
+    "revision": "c617a30bf821"
+  },
+  {
+    "name": "customer_identities",
+    "owner": "CUSTOMERS",
+    "feature": "FG-12",
+    "id": "DB-SQL-036",
+    "status": "DESIGN_ONLY"
+  },
+  {
+    "name": "customer_contacts",
+    "owner": "CUSTOMERS",
+    "feature": "FG-12",
+    "id": "DB-SQL-037",
+    "status": "DESIGN_ONLY"
+  },
+  {
+    "name": "customer_consents",
+    "owner": "CUSTOMERS",
+    "feature": "FG-12",
+    "id": "DB-SQL-038",
+    "status": "DESIGN_ONLY"
+  },
+  {
+    "name": "customer_segments",
+    "owner": "CUSTOMERS",
+    "feature": "FG-12",
+    "id": "DB-SQL-039",
+    "status": "DESIGN_ONLY"
+  },
+  {
+    "name": "customer_activities",
+    "owner": "CUSTOMERS",
+    "feature": "FG-12",
+    "id": "DB-SQL-040",
+    "status": "DESIGN_ONLY"
+  },
+  {
+    "name": "leads",
+    "owner": "CUSTOMERS",
+    "feature": "FG-12",
+    "id": "DB-SQL-041",
+    "status": "DESIGN_ONLY"
+  },
+  {
+    "name": "conversations",
+    "owner": "INBOX",
+    "feature": "FG-11",
+    "id": "DB-SQL-042",
+    "status": "DESIGN_ONLY"
+  },
+  {
+    "name": "messages",
+    "owner": "INBOX",
+    "feature": "FG-11",
+    "id": "DB-SQL-043",
+    "status": "DESIGN_ONLY"
+  },
+  {
+    "name": "orders",
+    "owner": "CUSTOMERS AND SALES",
+    "feature": "FG-10",
+    "id": "DB-SQL-044",
+    "status": "CREATE_NOW",
+    "revision": "c617a30bf821"
+  },
+  {
+    "name": "order_items",
+    "owner": "CUSTOMERS AND SALES",
+    "feature": "FG-10",
+    "id": "DB-SQL-045",
+    "status": "CREATE_NOW",
+    "revision": "c617a30bf821"
+  },
+  {
+    "name": "order_status_history",
+    "owner": "CUSTOMERS AND SALES",
+    "feature": "FG-10",
+    "id": "DB-SQL-046",
+    "status": "DESIGN_ONLY"
+  },
+  {
+    "name": "payments",
+    "owner": "CUSTOMERS AND SALES",
+    "feature": "FG-10",
+    "id": "DB-SQL-047",
+    "status": "CREATE_NOW",
+    "revision": "c617a30bf821"
+  },
+  {
+    "name": "payment_allocations",
+    "owner": "CUSTOMERS AND SALES",
+    "feature": "FG-10",
+    "id": "DB-SQL-048",
+    "status": "DESIGN_ONLY"
+  },
+  {
+    "name": "fulfillments",
+    "owner": "CUSTOMERS AND SALES",
+    "feature": "FG-10",
+    "id": "DB-SQL-049",
+    "status": "DESIGN_ONLY"
+  },
+  {
+    "name": "fulfillment_items",
+    "owner": "CUSTOMERS AND SALES",
+    "feature": "FG-10",
+    "id": "DB-SQL-050",
+    "status": "DESIGN_ONLY"
+  },
+  {
+    "name": "returns",
+    "owner": "CUSTOMERS AND SALES",
+    "feature": "FG-10",
+    "id": "DB-SQL-051",
+    "status": "DESIGN_ONLY"
+  },
+  {
+    "name": "return_items",
+    "owner": "CUSTOMERS AND SALES",
+    "feature": "FG-10",
+    "id": "DB-SQL-052",
+    "status": "DESIGN_ONLY"
+  },
+  {
+    "name": "refunds",
+    "owner": "CUSTOMERS AND SALES",
+    "feature": "FG-10",
+    "id": "DB-SQL-053",
+    "status": "DESIGN_ONLY"
+  },
+  {
+    "name": "stock_locations",
+    "owner": "INVENTORY",
+    "feature": "FG-14",
+    "id": "DB-SQL-054",
+    "status": "DESIGN_ONLY"
+  },
+  {
+    "name": "stock_balances",
+    "owner": "INVENTORY",
+    "feature": "FG-14",
+    "id": "DB-SQL-055",
+    "status": "CREATE_NOW",
+    "revision": "c617a30bf821"
+  },
+  {
+    "name": "stock_moves",
+    "owner": "INVENTORY",
+    "feature": "FG-14",
+    "id": "DB-SQL-056",
+    "status": "CREATE_NOW",
+    "revision": "c617a30bf821"
+  },
+  {
+    "name": "stock_reservations",
+    "owner": "INVENTORY",
+    "feature": "FG-14",
+    "id": "DB-SQL-057",
+    "status": "CREATE_NOW",
+    "revision": "c617a30bf821"
+  },
+  {
+    "name": "stock_adjustments",
+    "owner": "INVENTORY",
+    "feature": "FG-14",
+    "id": "DB-SQL-058",
+    "status": "DESIGN_ONLY"
+  },
+  {
+    "name": "stock_transfers",
+    "owner": "INVENTORY",
+    "feature": "FG-14",
+    "id": "DB-SQL-059",
+    "status": "DESIGN_ONLY"
+  },
+  {
+    "name": "stock_transfer_items",
+    "owner": "INVENTORY",
+    "feature": "FG-14",
+    "id": "DB-SQL-060",
+    "status": "DESIGN_ONLY"
+  },
+  {
+    "name": "inventory_thresholds",
+    "owner": "INVENTORY",
+    "feature": "FG-14",
+    "id": "DB-SQL-061",
+    "status": "DESIGN_ONLY"
+  },
+  {
+    "name": "suppliers",
+    "owner": "PROCUREMENT",
+    "feature": "FG-15",
+    "id": "DB-SQL-062",
+    "status": "CREATE_NOW",
+    "revision": "c617a30bf821"
+  },
+  {
+    "name": "supplier_products",
+    "owner": "PROCUREMENT",
+    "feature": "FG-15",
+    "id": "DB-SQL-063",
+    "status": "DESIGN_ONLY"
+  },
+  {
+    "name": "purchase_requests",
+    "owner": "PROCUREMENT",
+    "feature": "FG-15",
+    "id": "DB-SQL-064",
+    "status": "DESIGN_ONLY"
+  },
+  {
+    "name": "purchase_orders",
+    "owner": "PROCUREMENT",
+    "feature": "FG-15",
+    "id": "DB-SQL-065",
+    "status": "CREATE_NOW",
+    "revision": "c617a30bf821"
+  },
+  {
+    "name": "purchase_order_items",
+    "owner": "PROCUREMENT",
+    "feature": "FG-15",
+    "id": "DB-SQL-066",
+    "status": "CREATE_NOW",
+    "revision": "c617a30bf821"
+  },
+  {
+    "name": "goods_receipts",
+    "owner": "PROCUREMENT",
+    "feature": "FG-15",
+    "id": "DB-SQL-067",
+    "status": "DESIGN_ONLY"
+  },
+  {
+    "name": "goods_receipt_items",
+    "owner": "PROCUREMENT",
+    "feature": "FG-15",
+    "id": "DB-SQL-068",
+    "status": "DESIGN_ONLY"
+  },
+  {
+    "name": "supplier_obligations",
+    "owner": "PROCUREMENT",
+    "feature": "FG-15",
+    "id": "DB-SQL-069",
+    "status": "DESIGN_ONLY"
+  },
+  {
+    "name": "financial_accounts",
+    "owner": "FINANCE",
+    "feature": "FG-16",
+    "id": "DB-SQL-070",
+    "status": "CREATE_NOW",
+    "revision": "c617a30bf821"
+  },
+  {
+    "name": "financial_categories",
+    "owner": "FINANCE",
+    "feature": "FG-16",
+    "id": "DB-SQL-071",
+    "status": "DESIGN_ONLY"
+  },
+  {
+    "name": "financial_transactions",
+    "owner": "FINANCE",
+    "feature": "FG-16",
+    "id": "DB-SQL-072",
+    "status": "CREATE_NOW",
+    "revision": "c617a30bf821"
+  },
+  {
+    "name": "journal_entries",
+    "owner": "FINANCE",
+    "feature": "FG-16",
+    "id": "DB-SQL-073",
+    "status": "REJECTED_DUPLICATE"
+  },
+  {
+    "name": "journal_lines",
+    "owner": "FINANCE",
+    "feature": "FG-16",
+    "id": "DB-SQL-074",
+    "status": "REJECTED_DUPLICATE"
+  },
+  {
+    "name": "expenses",
+    "owner": "FINANCE",
+    "feature": "FG-16",
+    "id": "DB-SQL-075",
+    "status": "DESIGN_ONLY"
+  },
+  {
+    "name": "receivables",
+    "owner": "FINANCE",
+    "feature": "FG-16",
+    "id": "DB-SQL-076",
+    "status": "DESIGN_ONLY"
+  },
+  {
+    "name": "payables",
+    "owner": "FINANCE",
+    "feature": "FG-16",
+    "id": "DB-SQL-077",
+    "status": "DESIGN_ONLY"
+  },
+  {
+    "name": "cost_records",
+    "owner": "FINANCE",
+    "feature": "FG-16",
+    "id": "DB-SQL-078",
+    "status": "DESIGN_ONLY"
+  },
+  {
+    "name": "pricing_rules",
+    "owner": "FINANCE",
+    "feature": "FG-16",
+    "id": "DB-SQL-079",
+    "status": "DESIGN_ONLY"
+  },
+  {
+    "name": "strategic_goals",
+    "owner": "STRATEGY",
+    "feature": "FG-07",
+    "id": "DB-SQL-080",
+    "status": "DESIGN_ONLY"
+  },
+  {
+    "name": "strategic_plans",
+    "owner": "STRATEGY",
+    "feature": "FG-07",
+    "id": "DB-SQL-081",
+    "status": "DESIGN_ONLY"
+  },
+  {
+    "name": "strategy_milestones",
+    "owner": "STRATEGY",
+    "feature": "FG-07",
+    "id": "DB-SQL-082",
+    "status": "DESIGN_ONLY"
+  },
+  {
+    "name": "campaigns",
+    "owner": "MARKETING",
+    "feature": "FG-09",
+    "id": "DB-SQL-083",
+    "status": "DESIGN_ONLY"
+  },
+  {
+    "name": "campaign_contents",
+    "owner": "MARKETING",
+    "feature": "FG-09",
+    "id": "DB-SQL-084",
+    "status": "DESIGN_ONLY"
+  },
+  {
+    "name": "campaign_audiences",
+    "owner": "MARKETING",
+    "feature": "FG-09",
+    "id": "DB-SQL-085",
+    "status": "DESIGN_ONLY"
+  },
+  {
+    "name": "market_observations",
+    "owner": "MARKET INTELLIGENCE",
+    "feature": "FG-08",
+    "id": "DB-SQL-086",
+    "status": "DESIGN_ONLY"
+  },
+  {
+    "name": "competitor_records",
+    "owner": "MARKET INTELLIGENCE",
+    "feature": "FG-08",
+    "id": "DB-SQL-087",
+    "status": "DESIGN_ONLY"
+  },
+  {
+    "name": "metric_definitions",
+    "owner": "ANALYTICS",
+    "feature": "FG-17",
+    "id": "DB-SQL-088",
+    "status": "DESIGN_ONLY"
+  },
+  {
+    "name": "metric_snapshots",
+    "owner": "ANALYTICS",
+    "feature": "FG-17",
+    "id": "DB-SQL-089",
+    "status": "DESIGN_ONLY"
+  },
+  {
+    "name": "business_snapshots",
+    "owner": "DIGITAL TWIN",
+    "feature": "FG-18",
+    "id": "DB-SQL-090",
+    "status": "DESIGN_ONLY"
+  },
+  {
+    "name": "business_signals",
+    "owner": "PROACTIVE INTELLIGENCE",
+    "feature": "FG-20",
+    "id": "DB-SQL-091",
+    "status": "DESIGN_ONLY"
+  },
+  {
+    "name": "business_insights",
+    "owner": "PROACTIVE INTELLIGENCE",
+    "feature": "FG-20",
+    "id": "DB-SQL-092",
+    "status": "DESIGN_ONLY"
+  },
+  {
+    "name": "alerts",
+    "owner": "PROACTIVE INTELLIGENCE",
+    "feature": "FG-20",
+    "id": "DB-SQL-093",
+    "status": "DESIGN_ONLY"
+  },
+  {
+    "name": "knowledge_sources",
+    "owner": "KNOWLEDGE AND MEMORY",
+    "feature": "FG-26",
+    "id": "DB-SQL-094",
+    "status": "DESIGN_ONLY"
+  },
+  {
+    "name": "documents",
+    "owner": "KNOWLEDGE AND MEMORY",
+    "feature": "FG-26",
+    "id": "DB-SQL-095",
+    "status": "DESIGN_ONLY"
+  },
+  {
+    "name": "document_versions",
+    "owner": "KNOWLEDGE AND MEMORY",
+    "feature": "FG-26",
+    "id": "DB-SQL-096",
+    "status": "DESIGN_ONLY"
+  },
+  {
+    "name": "document_chunks",
+    "owner": "KNOWLEDGE AND MEMORY",
+    "feature": "FG-26",
+    "id": "DB-SQL-097",
+    "status": "DESIGN_ONLY"
+  },
+  {
+    "name": "knowledge_entities",
+    "owner": "KNOWLEDGE GRAPH",
+    "feature": "FG-27",
+    "id": "DB-SQL-098",
+    "status": "DESIGN_ONLY"
+  },
+  {
+    "name": "knowledge_relationships",
+    "owner": "KNOWLEDGE GRAPH",
+    "feature": "FG-27",
+    "id": "DB-SQL-099",
+    "status": "DESIGN_ONLY"
+  },
+  {
+    "name": "memory_records",
+    "owner": "MEMORY",
+    "feature": "FG-28",
+    "id": "DB-SQL-100",
+    "status": "DESIGN_ONLY"
+  },
+  {
+    "name": "memory_evidence",
+    "owner": "MEMORY",
+    "feature": "FG-28",
+    "id": "DB-SQL-101",
+    "status": "DESIGN_ONLY"
+  },
+  {
+    "name": "conversation_threads",
+    "owner": "AGENTIC EXECUTION",
+    "feature": "FG-23",
+    "id": "DB-SQL-102",
+    "status": "DESIGN_ONLY"
+  },
+  {
+    "name": "agent_runs",
+    "owner": "AGENTIC EXECUTION",
+    "feature": "FG-23",
+    "id": "DB-SQL-103",
+    "status": "REUSE_EXISTING",
+    "revision": "8d0821d0ce43"
+  },
+  {
+    "name": "agent_steps",
+    "owner": "AGENTIC EXECUTION",
+    "feature": "FG-23",
+    "id": "DB-SQL-104",
+    "status": "DESIGN_ONLY"
+  },
+  {
+    "name": "tool_calls",
+    "owner": "AGENTIC EXECUTION",
+    "feature": "FG-23",
+    "id": "DB-SQL-105",
+    "status": "DESIGN_ONLY"
+  },
+  {
+    "name": "action_proposals",
+    "owner": "ACTION CENTER",
+    "feature": "FG-21",
+    "id": "DB-SQL-106",
+    "status": "DESIGN_ONLY"
+  },
+  {
+    "name": "action_versions",
+    "owner": "ACTION CENTER",
+    "feature": "FG-21",
+    "id": "DB-SQL-107",
+    "status": "DESIGN_ONLY"
+  },
+  {
+    "name": "approval_requests",
+    "owner": "APPROVAL",
+    "feature": "FG-22",
+    "id": "DB-SQL-108",
+    "status": "DESIGN_ONLY"
+  },
+  {
+    "name": "approval_decisions",
+    "owner": "APPROVAL",
+    "feature": "FG-22",
+    "id": "DB-SQL-109",
+    "status": "DESIGN_ONLY"
+  },
+  {
+    "name": "automation_policies",
+    "owner": "AUTOMATION POLICY",
+    "feature": "FG-34",
+    "id": "DB-SQL-110",
+    "status": "DESIGN_ONLY"
+  },
+  {
+    "name": "policy_versions",
+    "owner": "AUTOMATION POLICY",
+    "feature": "FG-34",
+    "id": "DB-SQL-111",
+    "status": "DESIGN_ONLY"
+  },
+  {
+    "name": "workflow_runs",
+    "owner": "AGENTIC EXECUTION",
+    "feature": "FG-23",
+    "id": "DB-SQL-112",
+    "status": "REJECTED_DUPLICATE"
+  },
+  {
+    "name": "execution_attempts",
+    "owner": "AGENTIC EXECUTION",
+    "feature": "FG-23",
+    "id": "DB-SQL-113",
+    "status": "DESIGN_ONLY"
+  },
+  {
+    "name": "execution_evidence",
+    "owner": "AGENTIC EXECUTION",
+    "feature": "FG-23",
+    "id": "DB-SQL-114",
+    "status": "DESIGN_ONLY"
+  },
+  {
+    "name": "expected_outcomes",
+    "owner": "OUTCOME EVALUATION",
+    "feature": "FG-24",
+    "id": "DB-SQL-115",
+    "status": "DESIGN_ONLY"
+  },
+  {
+    "name": "observed_outcomes",
+    "owner": "OUTCOME EVALUATION",
+    "feature": "FG-24",
+    "id": "DB-SQL-116",
+    "status": "DESIGN_ONLY"
+  },
+  {
+    "name": "feedback_records",
+    "owner": "OUTCOME EVALUATION",
+    "feature": "FG-24",
+    "id": "DB-SQL-117",
+    "status": "DESIGN_ONLY"
+  },
+  {
+    "name": "evaluation_runs",
+    "owner": "OUTCOME EVALUATION",
+    "feature": "FG-24",
+    "id": "DB-SQL-118",
+    "status": "DESIGN_ONLY"
+  },
+  {
+    "name": "experience_records",
+    "owner": "LEARNING",
+    "feature": "FG-30",
+    "id": "DB-SQL-119",
+    "status": "DESIGN_ONLY"
+  },
+  {
+    "name": "improvement_hypotheses",
+    "owner": "LEARNING",
+    "feature": "FG-30",
+    "id": "DB-SQL-120",
+    "status": "DESIGN_ONLY"
+  },
+  {
+    "name": "integration_connections",
+    "owner": "INTEGRATIONS",
+    "feature": "FG-31",
+    "id": "DB-SQL-121",
+    "status": "DESIGN_ONLY"
+  },
+  {
+    "name": "integration_capabilities",
+    "owner": "INTEGRATIONS",
+    "feature": "FG-31",
+    "id": "DB-SQL-122",
+    "status": "DESIGN_ONLY"
+  },
+  {
+    "name": "sync_cursors",
+    "owner": "INTEGRATIONS",
+    "feature": "FG-31",
+    "id": "DB-SQL-123",
+    "status": "DESIGN_ONLY"
+  },
+  {
+    "name": "import_jobs",
+    "owner": "IMPORT AND SYNC",
+    "feature": "FG-32",
+    "id": "DB-SQL-124",
+    "status": "DESIGN_ONLY"
+  },
+  {
+    "name": "import_rows",
+    "owner": "IMPORT AND SYNC",
+    "feature": "FG-32",
+    "id": "DB-SQL-125",
+    "status": "DESIGN_ONLY"
+  },
+  {
+    "name": "reconciliation_records",
+    "owner": "IMPORT AND SYNC",
+    "feature": "FG-32",
+    "id": "DB-SQL-126",
+    "status": "DESIGN_ONLY"
+  },
+  {
+    "name": "webhook_receipts",
+    "owner": "INTEGRATIONS",
+    "feature": "FG-31",
+    "id": "DB-SQL-127",
+    "status": "DESIGN_ONLY"
+  },
+  {
+    "name": "plans",
+    "owner": "PLATFORM AND RESOURCES",
+    "feature": "FG-37",
+    "id": "DB-SQL-128",
+    "status": "DESIGN_ONLY"
+  },
+  {
+    "name": "subscriptions",
+    "owner": "PLATFORM AND RESOURCES",
+    "feature": "FG-37",
+    "id": "DB-SQL-129",
+    "status": "DESIGN_ONLY"
+  },
+  {
+    "name": "entitlements",
+    "owner": "PLATFORM AND RESOURCES",
+    "feature": "FG-37",
+    "id": "DB-SQL-130",
+    "status": "DESIGN_ONLY"
+  },
+  {
+    "name": "usage_records",
+    "owner": "PLATFORM AND RESOURCES",
+    "feature": "FG-37",
+    "id": "DB-SQL-131",
+    "status": "DESIGN_ONLY"
+  },
+  {
+    "name": "support_requests",
+    "owner": "SUPPORT",
+    "feature": "FG-38",
+    "id": "DB-SQL-132",
+    "status": "DESIGN_ONLY"
+  },
+  {
+    "name": "administrative_actions",
+    "owner": "ADMINISTRATION",
+    "feature": "FG-39",
+    "id": "DB-SQL-133",
+    "status": "DESIGN_ONLY"
+  },
+  {
+    "name": "simulation_scenarios",
+    "owner": "SIMULATION",
+    "feature": "FG-19",
+    "id": "DB-SQL-134",
+    "status": "DESIGN_ONLY"
+  },
+  {
+    "name": "simulation_parameters",
+    "owner": "SIMULATION",
+    "feature": "FG-19",
+    "id": "DB-SQL-135",
+    "status": "DESIGN_ONLY"
+  },
+  {
+    "name": "simulation_results",
+    "owner": "SIMULATION",
+    "feature": "FG-19",
+    "id": "DB-SQL-136",
+    "status": "DESIGN_ONLY"
+  },
+  {
+    "name": "experiment_definitions",
+    "owner": "SIMULATION",
+    "feature": "FG-19",
+    "id": "DB-SQL-137",
+    "status": "DESIGN_ONLY"
+  },
+  {
+    "name": "experiment_results",
+    "owner": "SIMULATION",
+    "feature": "FG-19",
+    "id": "DB-SQL-138",
+    "status": "DESIGN_ONLY"
+  },
+  {
+    "name": "alembic_version",
+    "owner": "Infrastructure",
+    "feature": "FG-23",
+    "id": "DB-SQL-139",
+    "status": "REUSE_EXISTING",
+    "revision": "Alembic"
+  },
+  {
+    "name": "jobs",
+    "owner": "Infrastructure",
+    "feature": "FG-23",
+    "id": "DB-SQL-140",
+    "status": "REUSE_EXISTING",
+    "revision": "8d0821d0ce43"
+  },
+  {
+    "name": "dispatch_outbox",
+    "owner": "Infrastructure",
+    "feature": "FG-23",
+    "id": "DB-SQL-141",
+    "status": "REUSE_EXISTING",
+    "revision": "8d0821d0ce43"
+  },
+  {
+    "name": "job_events",
+    "owner": "Infrastructure",
+    "feature": "FG-23",
+    "id": "DB-SQL-142",
+    "status": "REUSE_EXISTING",
+    "revision": "8d0821d0ce43"
+  },
+  {
+    "name": "checkpoint_migrations",
+    "owner": "LangGraph",
+    "feature": "FG-23",
+    "id": "DB-SQL-143",
+    "status": "REUSE_EXISTING",
+    "revision": "LangGraph"
+  },
+  {
+    "name": "checkpoints",
+    "owner": "LangGraph",
+    "feature": "FG-23",
+    "id": "DB-SQL-144",
+    "status": "REUSE_EXISTING",
+    "revision": "LangGraph"
+  },
+  {
+    "name": "checkpoint_blobs",
+    "owner": "LangGraph",
+    "feature": "FG-23",
+    "id": "DB-SQL-145",
+    "status": "REUSE_EXISTING",
+    "revision": "LangGraph"
+  },
+  {
+    "name": "checkpoint_writes",
+    "owner": "LangGraph",
+    "feature": "FG-23",
+    "id": "DB-SQL-146",
+    "status": "REUSE_EXISTING",
+    "revision": "LangGraph"
+  }
+]

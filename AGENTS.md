@@ -1,5 +1,15 @@
 # OXII Engineering Instructions
 
+## OXII Product Development Protocol
+
+**CURRENT STAGE — SPECIFICATION AND DATABASE FOUNDATION.** Batasi pekerjaan pada dokumentasi, rencana, tata kelola, skema dan pengujian basis data. Penugasan fitur eksplisit berikutnya hanya membuka implementasi dalam lingkup tugas itu.
+
+1. Baca [panduan](docs/README.md), [indeks](docs/INDEX.md) dan [status](docs/11-engineering-loop/CURRENT-STATE.md). Temukan tugas di [registri](docs/registry/implementation-tasks.json).
+2. Periksa spesifikasi, rencana implementasi, dependensi, kriteria penerimaan tiap alur inti, BDD, kontrak data dan ADR terkait. Baca AGENTS.md setempat dan playbook PStack sebelum mengubah berkas.
+3. Periksa Git dan Definition of Ready. Setiap cerita mandiri membutuhkan cabang khusus sesuai registri. Buat hanya saat aman dan diizinkan. Jangan mengubah pekerjaan lain.
+4. Tulis uji untuk setiap aturan deterministik sebelum implementasi. Jaga modul per fitur, kode bersih, shadcn/ui, isolasi tenant, otorisasi alat AI dan persetujuan tindakan kritis. Setiap perubahan skema wajib memakai Alembic. Bahas perubahan kontrak publik sebelum penerapan.
+5. Jalankan pemeriksaan Docker, sinkronkan dokumentasi dan rantai bukti, catat hasil serta risiko, lalu siapkan PR untuk ditinjau. Hanya Project Manager yang boleh menggabungkan PR. Dilarang menggabungkan PR sendiri.
+
 OXII (Orchestrated eXecution & Iterative Intelligence) is a polyglot monorepo. Write less code, of higher quality, proven to work.
 
 | Part | Stack |

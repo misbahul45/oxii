@@ -1,0 +1,402 @@
+[
+  {
+    "id": "SM-PUB-001",
+    "feature": "FG-01",
+    "start": "public",
+    "end": "published",
+    "table": "-",
+    "api": "API-PUB-001"
+  },
+  {
+    "id": "SM-AUT-001",
+    "feature": "FG-02",
+    "start": "anonymous",
+    "end": "pending_verification",
+    "table": "users",
+    "api": "API-AUT-001"
+  },
+  {
+    "id": "SM-ONB-001",
+    "feature": "FG-03",
+    "start": "draft",
+    "end": "confirmed",
+    "table": "business_profiles",
+    "api": "API-ONB-001"
+  },
+  {
+    "id": "SM-WSP-001",
+    "feature": "FG-04",
+    "start": "unselected",
+    "end": "active",
+    "table": "tenants",
+    "api": "API-WSP-001"
+  },
+  {
+    "id": "SM-CMD-001",
+    "feature": "FG-05",
+    "start": "idle",
+    "end": "visible",
+    "table": "metric_snapshots",
+    "api": "API-CMD-001"
+  },
+  {
+    "id": "SM-COP-001",
+    "feature": "FG-06",
+    "start": "asked",
+    "end": "answered",
+    "table": "conversation_threads",
+    "api": "API-COP-001"
+  },
+  {
+    "id": "SM-STR-001",
+    "feature": "FG-07",
+    "start": "draft",
+    "end": "planned",
+    "table": "strategic_plans",
+    "api": "API-STR-001"
+  },
+  {
+    "id": "SM-MKT-001",
+    "feature": "FG-08",
+    "start": "draft",
+    "end": "recorded",
+    "table": "market_observations",
+    "api": "API-MKT-001"
+  },
+  {
+    "id": "SM-CAM-001",
+    "feature": "FG-09",
+    "start": "proposed",
+    "end": "draft",
+    "table": "campaigns",
+    "api": "API-CAM-001"
+  },
+  {
+    "id": "SM-SAL-001",
+    "feature": "FG-10",
+    "start": "draft",
+    "end": "confirmed",
+    "table": "orders",
+    "api": "API-SAL-001"
+  },
+  {
+    "id": "SM-INB-001",
+    "feature": "FG-11",
+    "start": "unassigned",
+    "end": "linked",
+    "table": "conversations",
+    "api": "API-INB-001"
+  },
+  {
+    "id": "SM-CUS-001",
+    "feature": "FG-12",
+    "start": "new",
+    "end": "active",
+    "table": "customers",
+    "api": "API-CUS-001"
+  },
+  {
+    "id": "SM-PRD-001",
+    "feature": "FG-13",
+    "start": "new",
+    "end": "active",
+    "table": "products",
+    "api": "API-PRD-001"
+  },
+  {
+    "id": "SM-INV-001",
+    "feature": "FG-14",
+    "start": "available",
+    "end": "reserved",
+    "table": "stock_balances",
+    "api": "API-INV-001"
+  },
+  {
+    "id": "SM-PUR-001",
+    "feature": "FG-15",
+    "start": "draft",
+    "end": "ordered",
+    "table": "purchase_orders",
+    "api": "API-PUR-001"
+  },
+  {
+    "id": "SM-FIN-001",
+    "feature": "FG-16",
+    "start": "draft",
+    "end": "posted",
+    "table": "financial_transactions",
+    "api": "API-FIN-001"
+  },
+  {
+    "id": "SM-ANA-001",
+    "feature": "FG-17",
+    "start": "pending",
+    "end": "computed",
+    "table": "metric_snapshots",
+    "api": "API-ANA-001"
+  },
+  {
+    "id": "SM-TWN-001",
+    "feature": "FG-18",
+    "start": "collecting",
+    "end": "frozen",
+    "table": "business_snapshots",
+    "api": "API-TWN-001"
+  },
+  {
+    "id": "SM-SIM-001",
+    "feature": "FG-19",
+    "start": "draft",
+    "end": "simulated",
+    "table": "simulation_scenarios",
+    "api": "API-SIM-001"
+  },
+  {
+    "id": "SM-SIG-001",
+    "feature": "FG-20",
+    "start": "detected",
+    "end": "reviewed",
+    "table": "business_signals",
+    "api": "API-SIG-001"
+  },
+  {
+    "id": "SM-ACT-001",
+    "feature": "FG-21",
+    "start": "draft",
+    "end": "proposed",
+    "table": "action_proposals",
+    "api": "API-ACT-001"
+  },
+  {
+    "id": "SM-APR-001",
+    "feature": "FG-22",
+    "start": "pending",
+    "end": "approved",
+    "table": "approval_decisions",
+    "api": "API-APR-001"
+  },
+  {
+    "id": "SM-EXE-001",
+    "feature": "FG-23",
+    "start": "queued",
+    "end": "completed",
+    "table": "jobs",
+    "api": "API-EXE-001"
+  },
+  {
+    "id": "SM-OUT-001",
+    "feature": "FG-24",
+    "start": "waiting",
+    "end": "evaluated",
+    "table": "observed_outcomes",
+    "api": "API-OUT-001"
+  },
+  {
+    "id": "SM-MED-001",
+    "feature": "FG-25",
+    "start": "received",
+    "end": "previewed",
+    "table": "documents",
+    "api": "API-MED-001"
+  },
+  {
+    "id": "SM-KNO-001",
+    "feature": "FG-26",
+    "start": "draft",
+    "end": "published",
+    "table": "document_versions",
+    "api": "API-KNO-001"
+  },
+  {
+    "id": "SM-KGR-001",
+    "feature": "FG-27",
+    "start": "candidate",
+    "end": "verified",
+    "table": "knowledge_relationships",
+    "api": "API-KGR-001"
+  },
+  {
+    "id": "SM-MEM-001",
+    "feature": "FG-28",
+    "start": "candidate",
+    "end": "confirmed",
+    "table": "memory_records",
+    "api": "API-MEM-001"
+  },
+  {
+    "id": "SM-PER-001",
+    "feature": "FG-29",
+    "start": "default",
+    "end": "customized",
+    "table": "user_preferences",
+    "api": "API-PER-001"
+  },
+  {
+    "id": "SM-LRN-001",
+    "feature": "FG-30",
+    "start": "draft",
+    "end": "proposed",
+    "table": "improvement_hypotheses",
+    "api": "API-LRN-001"
+  },
+  {
+    "id": "SM-INT-001",
+    "feature": "FG-31",
+    "start": "pending",
+    "end": "connected",
+    "table": "integration_connections",
+    "api": "API-INT-001"
+  },
+  {
+    "id": "SM-SYN-001",
+    "feature": "FG-32",
+    "start": "uploaded",
+    "end": "validated",
+    "table": "import_rows",
+    "api": "API-SYN-001"
+  },
+  {
+    "id": "SM-TEM-001",
+    "feature": "FG-33",
+    "start": "draft",
+    "end": "invited",
+    "table": "invitations",
+    "api": "API-TEM-001"
+  },
+  {
+    "id": "SM-POL-001",
+    "feature": "FG-34",
+    "start": "draft",
+    "end": "active",
+    "table": "policy_versions",
+    "api": "API-POL-001"
+  },
+  {
+    "id": "SM-NTF-001",
+    "feature": "FG-35",
+    "start": "unread",
+    "end": "read",
+    "table": "notifications",
+    "api": "API-NTF-001"
+  },
+  {
+    "id": "SM-SEC-001",
+    "feature": "FG-36",
+    "start": "granted",
+    "end": "revoked",
+    "table": "consent_records",
+    "api": "API-SEC-001"
+  },
+  {
+    "id": "SM-BIL-001",
+    "feature": "FG-37",
+    "start": "pending",
+    "end": "calculated",
+    "table": "usage_records",
+    "api": "API-BIL-001"
+  },
+  {
+    "id": "SM-SUP-001",
+    "feature": "FG-38",
+    "start": "new",
+    "end": "open",
+    "table": "support_requests",
+    "api": "API-SUP-001"
+  },
+  {
+    "id": "SM-ADM-001",
+    "feature": "FG-39",
+    "start": "requested",
+    "end": "reviewed",
+    "table": "administrative_actions",
+    "api": "API-ADM-001"
+  },
+  {
+    "id": "SM-AUT-002",
+    "feature": "FG-02",
+    "start": "requested",
+    "end": "consumed",
+    "table": "users",
+    "api": "API-AUT-002"
+  },
+  {
+    "id": "SM-AUT-003",
+    "feature": "FG-02",
+    "start": "pending_verification",
+    "end": "active",
+    "table": "users",
+    "api": "API-AUT-003"
+  },
+  {
+    "id": "SM-AUT-004",
+    "feature": "FG-02",
+    "start": "active",
+    "end": "revoked",
+    "table": "sessions",
+    "api": "API-AUT-004"
+  },
+  {
+    "id": "SM-AUT-005",
+    "feature": "FG-02",
+    "start": "active",
+    "end": "deactivated",
+    "table": "users",
+    "api": "API-AUT-005"
+  },
+  {
+    "id": "SM-SAL-002",
+    "feature": "FG-10",
+    "start": "confirmed",
+    "end": "cancelled",
+    "table": "orders",
+    "api": "API-SAL-002"
+  },
+  {
+    "id": "SM-SAL-003",
+    "feature": "FG-10",
+    "start": "unpaid",
+    "end": "paid",
+    "table": "payments",
+    "api": "API-SAL-003"
+  },
+  {
+    "id": "SM-SAL-004",
+    "feature": "FG-10",
+    "start": "fulfilled",
+    "end": "refunded",
+    "table": "orders",
+    "api": "API-SAL-004"
+  },
+  {
+    "id": "SM-SAL-005",
+    "feature": "FG-10",
+    "start": "confirmed",
+    "end": "fulfilled",
+    "table": "orders",
+    "api": "API-SAL-005"
+  },
+  {
+    "id": "SM-INV-002",
+    "feature": "FG-14",
+    "start": "pending",
+    "end": "released",
+    "table": "stock_reservations",
+    "api": "API-INV-002"
+  },
+  {
+    "id": "SM-INV-003",
+    "feature": "FG-14",
+    "start": "available_at_source",
+    "end": "transferred",
+    "table": "stock_movements",
+    "api": "API-INV-003"
+  },
+  {
+    "id": "SM-INV-004",
+    "feature": "FG-14",
+    "start": "counted",
+    "end": "adjusted",
+    "table": "stock_balances",
+    "api": "API-INV-004"
+  }
+]

@@ -1090,7 +1090,8 @@
     },
     "/ready": {
       "get": {
-        "operationId": "_lambda__ready_get",
+        "description": "Check if required infrastructure is ready.\n\nVerifies PostgreSQL and Redis connectivity.",
+        "operationId": "ready_check_ready_get",
         "responses": {
           "200": {
             "content": {
@@ -1101,7 +1102,7 @@
             "description": "Successful Response"
           }
         },
-        "summary": "<Lambda>"
+        "summary": "Ready Check"
       }
     }
   }

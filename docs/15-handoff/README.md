@@ -1,0 +1,15 @@
+# 15-handoff
+
+Mulai dengan [tinjauan foundation](FOUNDATION-REVIEW.md) dan [laporan verifikasi](VERIFICATION-REPORT.md). Gunakan laporan sebagai bukti command, bukan sebagai status release.
+
+- [TEAM-ONBOARDING](TEAM-ONBOARDING.md)
+- [IMPLEMENTATION-HANDOFF](IMPLEMENTATION-HANDOFF.md)
+- [DATABASE-HANDOFF](DATABASE-HANDOFF.md)
+- [FIRST-SPRINT](FIRST-SPRINT.md)
+- [NEXT-TASKS](NEXT-TASKS.md)
+- [VERIFICATION-REPORT](VERIFICATION-REPORT.md)
+- [FINAL-REPORT](FINAL-REPORT.md)
+- [REMAINING-RISKS](REMAINING-RISKS.md)
+- [MANAGER-REVIEW](MANAGER-REVIEW.md)
+
+[Indeks](../INDEX.md)

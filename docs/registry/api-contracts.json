@@ -1,0 +1,1138 @@
+[
+  {
+    "id": "API-PUB-001",
+    "feature": "FG-01",
+    "api": "GET /",
+    "event": "EVT-PUB-001",
+    "status": "PROPOSED",
+    "bdd": [
+      "BDD-PUB-001",
+      "BDD-PUB-002",
+      "BDD-PUB-003",
+      "BDD-PUB-004",
+      "BDD-PUB-005",
+      "BDD-PUB-006"
+    ]
+  },
+  {
+    "id": "API-AUT-001",
+    "feature": "FG-02",
+    "api": "POST /api/v1/authentication/requests",
+    "event": "EVT-AUT-001",
+    "status": "PROPOSED",
+    "bdd": [
+      "BDD-AUT-001",
+      "BDD-AUT-002",
+      "BDD-AUT-003",
+      "BDD-AUT-004",
+      "BDD-AUT-005",
+      "BDD-AUT-006",
+      "BDD-AUT-007",
+      "BDD-AUT-008",
+      "BDD-AUT-009",
+      "BDD-AUT-010",
+      "BDD-AUT-011",
+      "BDD-AUT-012"
+    ]
+  },
+  {
+    "id": "API-ONB-001",
+    "feature": "FG-03",
+    "api": "POST /api/v1/onboarding/requests",
+    "event": "EVT-ONB-001",
+    "status": "PROPOSED",
+    "bdd": [
+      "BDD-ONB-001",
+      "BDD-ONB-002",
+      "BDD-ONB-003",
+      "BDD-ONB-004",
+      "BDD-ONB-005",
+      "BDD-ONB-006"
+    ]
+  },
+  {
+    "id": "API-WSP-001",
+    "feature": "FG-04",
+    "api": "POST /api/v1/workspace/requests",
+    "event": "EVT-WSP-001",
+    "status": "PROPOSED",
+    "bdd": [
+      "BDD-WSP-001",
+      "BDD-WSP-002",
+      "BDD-WSP-003",
+      "BDD-WSP-004",
+      "BDD-WSP-005",
+      "BDD-WSP-006"
+    ]
+  },
+  {
+    "id": "API-CMD-001",
+    "feature": "FG-05",
+    "api": "POST /api/v1/command-center/requests",
+    "event": "EVT-CMD-001",
+    "status": "PROPOSED",
+    "bdd": [
+      "BDD-CMD-001",
+      "BDD-CMD-002",
+      "BDD-CMD-003",
+      "BDD-CMD-004",
+      "BDD-CMD-005",
+      "BDD-CMD-006"
+    ]
+  },
+  {
+    "id": "API-COP-001",
+    "feature": "FG-06",
+    "api": "POST /api/v1/copilot/requests",
+    "event": "EVT-COP-001",
+    "status": "PROPOSED",
+    "bdd": [
+      "BDD-COP-001",
+      "BDD-COP-002",
+      "BDD-COP-003",
+      "BDD-COP-004",
+      "BDD-COP-005",
+      "BDD-COP-006"
+    ]
+  },
+  {
+    "id": "API-STR-001",
+    "feature": "FG-07",
+    "api": "POST /api/v1/strategy/requests",
+    "event": "EVT-STR-001",
+    "status": "PROPOSED",
+    "bdd": [
+      "BDD-STR-001",
+      "BDD-STR-002",
+      "BDD-STR-003",
+      "BDD-STR-004",
+      "BDD-STR-005",
+      "BDD-STR-006"
+    ]
+  },
+  {
+    "id": "API-MKT-001",
+    "feature": "FG-08",
+    "api": "POST /api/v1/market-intelligence/requests",
+    "event": "EVT-MKT-001",
+    "status": "PROPOSED",
+    "bdd": [
+      "BDD-MKT-001",
+      "BDD-MKT-002",
+      "BDD-MKT-003",
+      "BDD-MKT-004",
+      "BDD-MKT-005",
+      "BDD-MKT-006"
+    ]
+  },
+  {
+    "id": "API-CAM-001",
+    "feature": "FG-09",
+    "api": "POST /api/v1/marketing/requests",
+    "event": "EVT-CAM-001",
+    "status": "PROPOSED",
+    "bdd": [
+      "BDD-CAM-001",
+      "BDD-CAM-002",
+      "BDD-CAM-003",
+      "BDD-CAM-004",
+      "BDD-CAM-005",
+      "BDD-CAM-006"
+    ]
+  },
+  {
+    "id": "API-SAL-001",
+    "feature": "FG-10",
+    "api": "POST /api/v1/sales/requests",
+    "event": "EVT-SAL-001",
+    "status": "PROPOSED",
+    "bdd": [
+      "BDD-SAL-005",
+      "BDD-SAL-001",
+      "BDD-SAL-002",
+      "BDD-SAL-003",
+      "BDD-SAL-004",
+      "BDD-SAL-006",
+      "BDD-SAL-007",
+      "BDD-SAL-008",
+      "BDD-SAL-009",
+      "BDD-SAL-010",
+      "BDD-SAL-011",
+      "BDD-SAL-012",
+      "BDD-SAL-013"
+    ]
+  },
+  {
+    "id": "API-INB-001",
+    "feature": "FG-11",
+    "api": "POST /api/v1/inbox/requests",
+    "event": "EVT-INB-001",
+    "status": "PROPOSED",
+    "bdd": [
+      "BDD-INB-001",
+      "BDD-INB-002",
+      "BDD-INB-003",
+      "BDD-INB-004",
+      "BDD-INB-005",
+      "BDD-INB-006"
+    ]
+  },
+  {
+    "id": "API-CUS-001",
+    "feature": "FG-12",
+    "api": "POST /api/v1/customers/requests",
+    "event": "EVT-CUS-001",
+    "status": "PROPOSED",
+    "bdd": [
+      "BDD-CUS-001",
+      "BDD-CUS-002",
+      "BDD-CUS-003",
+      "BDD-CUS-004",
+      "BDD-CUS-005",
+      "BDD-CUS-006"
+    ]
+  },
+  {
+    "id": "API-PRD-001",
+    "feature": "FG-13",
+    "api": "POST /api/v1/catalog/requests",
+    "event": "EVT-PRD-001",
+    "status": "PROPOSED",
+    "bdd": [
+      "BDD-PRD-001",
+      "BDD-PRD-002",
+      "BDD-PRD-003",
+      "BDD-PRD-004",
+      "BDD-PRD-005",
+      "BDD-PRD-006"
+    ]
+  },
+  {
+    "id": "API-INV-001",
+    "feature": "FG-14",
+    "api": "POST /api/v1/inventory/requests",
+    "event": "EVT-INV-001",
+    "status": "PROPOSED",
+    "bdd": [
+      "BDD-INV-005",
+      "BDD-INV-001",
+      "BDD-INV-002",
+      "BDD-INV-003",
+      "BDD-INV-004",
+      "BDD-INV-006",
+      "BDD-INV-007",
+      "BDD-INV-008",
+      "BDD-INV-009",
+      "BDD-INV-010",
+      "BDD-INV-011"
+    ]
+  },
+  {
+    "id": "API-PUR-001",
+    "feature": "FG-15",
+    "api": "POST /api/v1/procurement/requests",
+    "event": "EVT-PUR-001",
+    "status": "PROPOSED",
+    "bdd": [
+      "BDD-PUR-001",
+      "BDD-PUR-002",
+      "BDD-PUR-003",
+      "BDD-PUR-004",
+      "BDD-PUR-005",
+      "BDD-PUR-006"
+    ]
+  },
+  {
+    "id": "API-FIN-001",
+    "feature": "FG-16",
+    "api": "POST /api/v1/finance/requests",
+    "event": "EVT-FIN-001",
+    "status": "PROPOSED",
+    "bdd": [
+      "BDD-FIN-005",
+      "BDD-FIN-001",
+      "BDD-FIN-002",
+      "BDD-FIN-003",
+      "BDD-FIN-004",
+      "BDD-FIN-006",
+      "BDD-FIN-007"
+    ]
+  },
+  {
+    "id": "API-ANA-001",
+    "feature": "FG-17",
+    "api": "POST /api/v1/analytics/requests",
+    "event": "EVT-ANA-001",
+    "status": "PROPOSED",
+    "bdd": [
+      "BDD-ANA-001",
+      "BDD-ANA-002",
+      "BDD-ANA-003",
+      "BDD-ANA-004",
+      "BDD-ANA-005",
+      "BDD-ANA-006"
+    ]
+  },
+  {
+    "id": "API-TWN-001",
+    "feature": "FG-18",
+    "api": "POST /api/v1/digital-twin/requests",
+    "event": "EVT-TWN-001",
+    "status": "PROPOSED",
+    "bdd": [
+      "BDD-TWN-001",
+      "BDD-TWN-002",
+      "BDD-TWN-003",
+      "BDD-TWN-004",
+      "BDD-TWN-005",
+      "BDD-TWN-006"
+    ]
+  },
+  {
+    "id": "API-SIM-001",
+    "feature": "FG-19",
+    "api": "POST /api/v1/sandbox/requests",
+    "event": "EVT-SIM-001",
+    "status": "PROPOSED",
+    "bdd": [
+      "BDD-SIM-001",
+      "BDD-SIM-002",
+      "BDD-SIM-003",
+      "BDD-SIM-004",
+      "BDD-SIM-005",
+      "BDD-SIM-006"
+    ]
+  },
+  {
+    "id": "API-SIG-001",
+    "feature": "FG-20",
+    "api": "POST /api/v1/proactive-intelligence/requests",
+    "event": "EVT-SIG-001",
+    "status": "PROPOSED",
+    "bdd": [
+      "BDD-SIG-001",
+      "BDD-SIG-002",
+      "BDD-SIG-003",
+      "BDD-SIG-004",
+      "BDD-SIG-005",
+      "BDD-SIG-006"
+    ]
+  },
+  {
+    "id": "API-ACT-001",
+    "feature": "FG-21",
+    "api": "POST /api/v1/action-center/requests",
+    "event": "EVT-ACT-001",
+    "status": "PROPOSED",
+    "bdd": [
+      "BDD-ACT-001",
+      "BDD-ACT-002",
+      "BDD-ACT-003",
+      "BDD-ACT-004",
+      "BDD-ACT-005",
+      "BDD-ACT-006"
+    ]
+  },
+  {
+    "id": "API-APR-001",
+    "feature": "FG-22",
+    "api": "POST /api/v1/approval/requests",
+    "event": "EVT-APR-001",
+    "status": "PROPOSED",
+    "bdd": [
+      "BDD-APR-005",
+      "BDD-APR-001",
+      "BDD-APR-002",
+      "BDD-APR-003",
+      "BDD-APR-004",
+      "BDD-APR-006",
+      "BDD-APR-007"
+    ]
+  },
+  {
+    "id": "API-EXE-001",
+    "feature": "FG-23",
+    "api": "POST /api/v1/execution/requests",
+    "event": "EVT-EXE-001",
+    "status": "PROPOSED",
+    "bdd": [
+      "BDD-EXE-005",
+      "BDD-EXE-001",
+      "BDD-EXE-002",
+      "BDD-EXE-003",
+      "BDD-EXE-004",
+      "BDD-EXE-006",
+      "BDD-EXE-007"
+    ]
+  },
+  {
+    "id": "API-OUT-001",
+    "feature": "FG-24",
+    "api": "POST /api/v1/outcome/requests",
+    "event": "EVT-OUT-001",
+    "status": "PROPOSED",
+    "bdd": [
+      "BDD-OUT-001",
+      "BDD-OUT-002",
+      "BDD-OUT-003",
+      "BDD-OUT-004",
+      "BDD-OUT-005",
+      "BDD-OUT-006"
+    ]
+  },
+  {
+    "id": "API-MED-001",
+    "feature": "FG-25",
+    "api": "POST /api/v1/multimodal/requests",
+    "event": "EVT-MED-001",
+    "status": "PROPOSED",
+    "bdd": [
+      "BDD-MED-001",
+      "BDD-MED-002",
+      "BDD-MED-003",
+      "BDD-MED-004",
+      "BDD-MED-005",
+      "BDD-MED-006"
+    ]
+  },
+  {
+    "id": "API-KNO-001",
+    "feature": "FG-26",
+    "api": "POST /api/v1/knowledge/requests",
+    "event": "EVT-KNO-001",
+    "status": "PROPOSED",
+    "bdd": [
+      "BDD-KNO-001",
+      "BDD-KNO-002",
+      "BDD-KNO-003",
+      "BDD-KNO-004",
+      "BDD-KNO-005",
+      "BDD-KNO-006"
+    ]
+  },
+  {
+    "id": "API-KGR-001",
+    "feature": "FG-27",
+    "api": "POST /api/v1/knowledge-graph/requests",
+    "event": "EVT-KGR-001",
+    "status": "PROPOSED",
+    "bdd": [
+      "BDD-KGR-001",
+      "BDD-KGR-002",
+      "BDD-KGR-003",
+      "BDD-KGR-004",
+      "BDD-KGR-005",
+      "BDD-KGR-006"
+    ]
+  },
+  {
+    "id": "API-MEM-001",
+    "feature": "FG-28",
+    "api": "POST /api/v1/memory/requests",
+    "event": "EVT-MEM-001",
+    "status": "PROPOSED",
+    "bdd": [
+      "BDD-MEM-001",
+      "BDD-MEM-002",
+      "BDD-MEM-003",
+      "BDD-MEM-004",
+      "BDD-MEM-005",
+      "BDD-MEM-006"
+    ]
+  },
+  {
+    "id": "API-PER-001",
+    "feature": "FG-29",
+    "api": "POST /api/v1/personalization/requests",
+    "event": "EVT-PER-001",
+    "status": "PROPOSED",
+    "bdd": [
+      "BDD-PER-001",
+      "BDD-PER-002",
+      "BDD-PER-003",
+      "BDD-PER-004",
+      "BDD-PER-005",
+      "BDD-PER-006"
+    ]
+  },
+  {
+    "id": "API-LRN-001",
+    "feature": "FG-30",
+    "api": "POST /api/v1/learning/requests",
+    "event": "EVT-LRN-001",
+    "status": "PROPOSED",
+    "bdd": [
+      "BDD-LRN-001",
+      "BDD-LRN-002",
+      "BDD-LRN-003",
+      "BDD-LRN-004",
+      "BDD-LRN-005",
+      "BDD-LRN-006"
+    ]
+  },
+  {
+    "id": "API-INT-001",
+    "feature": "FG-31",
+    "api": "POST /api/v1/integrations/requests",
+    "event": "EVT-INT-001",
+    "status": "PROPOSED",
+    "bdd": [
+      "BDD-INT-001",
+      "BDD-INT-002",
+      "BDD-INT-003",
+      "BDD-INT-004",
+      "BDD-INT-005",
+      "BDD-INT-006"
+    ]
+  },
+  {
+    "id": "API-SYN-001",
+    "feature": "FG-32",
+    "api": "POST /api/v1/import-sync/requests",
+    "event": "EVT-SYN-001",
+    "status": "PROPOSED",
+    "bdd": [
+      "BDD-SYN-005",
+      "BDD-SYN-001",
+      "BDD-SYN-002",
+      "BDD-SYN-003",
+      "BDD-SYN-004",
+      "BDD-SYN-006",
+      "BDD-SYN-007"
+    ]
+  },
+  {
+    "id": "API-TEM-001",
+    "feature": "FG-33",
+    "api": "POST /api/v1/team/requests",
+    "event": "EVT-TEM-001",
+    "status": "PROPOSED",
+    "bdd": [
+      "BDD-TEM-001",
+      "BDD-TEM-002",
+      "BDD-TEM-003",
+      "BDD-TEM-004",
+      "BDD-TEM-005",
+      "BDD-TEM-006"
+    ]
+  },
+  {
+    "id": "API-POL-001",
+    "feature": "FG-34",
+    "api": "POST /api/v1/automation-policy/requests",
+    "event": "EVT-POL-001",
+    "status": "PROPOSED",
+    "bdd": [
+      "BDD-POL-001",
+      "BDD-POL-002",
+      "BDD-POL-003",
+      "BDD-POL-004",
+      "BDD-POL-005",
+      "BDD-POL-006"
+    ]
+  },
+  {
+    "id": "API-NTF-001",
+    "feature": "FG-35",
+    "api": "POST /api/v1/notifications/requests",
+    "event": "EVT-NTF-001",
+    "status": "PROPOSED",
+    "bdd": [
+      "BDD-NTF-001",
+      "BDD-NTF-002",
+      "BDD-NTF-003",
+      "BDD-NTF-004",
+      "BDD-NTF-005",
+      "BDD-NTF-006"
+    ]
+  },
+  {
+    "id": "API-SEC-001",
+    "feature": "FG-36",
+    "api": "POST /api/v1/settings-security/requests",
+    "event": "EVT-SEC-001",
+    "status": "PROPOSED",
+    "bdd": [
+      "BDD-SEC-001",
+      "BDD-SEC-002",
+      "BDD-SEC-003",
+      "BDD-SEC-004",
+      "BDD-SEC-005",
+      "BDD-SEC-006"
+    ]
+  },
+  {
+    "id": "API-BIL-001",
+    "feature": "FG-37",
+    "api": "POST /api/v1/billing/requests",
+    "event": "EVT-BIL-001",
+    "status": "PROPOSED",
+    "bdd": [
+      "BDD-BIL-001",
+      "BDD-BIL-002",
+      "BDD-BIL-003",
+      "BDD-BIL-004",
+      "BDD-BIL-005",
+      "BDD-BIL-006"
+    ]
+  },
+  {
+    "id": "API-SUP-001",
+    "feature": "FG-38",
+    "api": "POST /api/v1/support/requests",
+    "event": "EVT-SUP-001",
+    "status": "PROPOSED",
+    "bdd": [
+      "BDD-SUP-001",
+      "BDD-SUP-002",
+      "BDD-SUP-003",
+      "BDD-SUP-004",
+      "BDD-SUP-005",
+      "BDD-SUP-006"
+    ]
+  },
+  {
+    "id": "API-ADM-001",
+    "feature": "FG-39",
+    "api": "POST /api/v1/administration/requests",
+    "event": "EVT-ADM-001",
+    "status": "PROPOSED",
+    "bdd": [
+      "BDD-ADM-001",
+      "BDD-ADM-002",
+      "BDD-ADM-003",
+      "BDD-ADM-004",
+      "BDD-ADM-005",
+      "BDD-ADM-006"
+    ]
+  },
+  {
+    "id": "API-PUB-002",
+    "feature": "FG-01",
+    "api": "GET /api/v1/help",
+    "event": "EVT-PUB-002",
+    "status": "PROPOSED",
+    "bdd": [
+      "BDD-PUB-005",
+      "BDD-PUB-006"
+    ]
+  },
+  {
+    "id": "API-AUT-002",
+    "feature": "FG-02",
+    "api": "POST /api/v1/auth/password/reset",
+    "event": "EVT-AUT-002",
+    "status": "PROPOSED",
+    "bdd": [
+      "BDD-AUT-005",
+      "BDD-AUT-006"
+    ]
+  },
+  {
+    "id": "API-ONB-002",
+    "feature": "FG-03",
+    "api": "POST /api/v1/onboarding/profile",
+    "event": "EVT-ONB-002",
+    "status": "PROPOSED",
+    "bdd": [
+      "BDD-ONB-005",
+      "BDD-ONB-006"
+    ]
+  },
+  {
+    "id": "API-WSP-002",
+    "feature": "FG-04",
+    "api": "POST /api/v1/workspaces/{workspace_id}/switch",
+    "event": "EVT-WSP-002",
+    "status": "PROPOSED",
+    "bdd": [
+      "BDD-WSP-005",
+      "BDD-WSP-006"
+    ]
+  },
+  {
+    "id": "API-CMD-002",
+    "feature": "FG-05",
+    "api": "POST /api/v1/command-center/period",
+    "event": "EVT-CMD-002",
+    "status": "PROPOSED",
+    "bdd": [
+      "BDD-CMD-005",
+      "BDD-CMD-006"
+    ]
+  },
+  {
+    "id": "API-COP-002",
+    "feature": "FG-06",
+    "api": "POST /api/v1/copilot/answers",
+    "event": "EVT-COP-002",
+    "status": "PROPOSED",
+    "bdd": [
+      "BDD-COP-005",
+      "BDD-COP-006"
+    ]
+  },
+  {
+    "id": "API-STR-002",
+    "feature": "FG-07",
+    "api": "POST /api/v1/strategy/reviews",
+    "event": "EVT-STR-002",
+    "status": "PROPOSED",
+    "bdd": [
+      "BDD-STR-005",
+      "BDD-STR-006"
+    ]
+  },
+  {
+    "id": "API-MKT-002",
+    "feature": "FG-08",
+    "api": "POST /api/v1/market/compare",
+    "event": "EVT-MKT-002",
+    "status": "PROPOSED",
+    "bdd": [
+      "BDD-MKT-005",
+      "BDD-MKT-006"
+    ]
+  },
+  {
+    "id": "API-CAM-002",
+    "feature": "FG-09",
+    "api": "POST /api/v1/campaigns/{campaign_id}/approval",
+    "event": "EVT-CAM-002",
+    "status": "PROPOSED",
+    "bdd": [
+      "BDD-CAM-005",
+      "BDD-CAM-006"
+    ]
+  },
+  {
+    "id": "API-SAL-002",
+    "feature": "FG-10",
+    "api": "POST /api/v1/orders/{order_id}/cancel",
+    "event": "EVT-SAL-002",
+    "status": "PROPOSED",
+    "bdd": [
+      "BDD-SAL-006",
+      "BDD-SAL-007"
+    ]
+  },
+  {
+    "id": "API-INB-002",
+    "feature": "FG-11",
+    "api": "POST /api/v1/leads/{lead_id}/assignment",
+    "event": "EVT-INB-002",
+    "status": "PROPOSED",
+    "bdd": [
+      "BDD-INB-005",
+      "BDD-INB-006"
+    ]
+  },
+  {
+    "id": "API-CUS-002",
+    "feature": "FG-12",
+    "api": "POST /api/v1/customers/{customer_id}/contact",
+    "event": "EVT-CUS-002",
+    "status": "PROPOSED",
+    "bdd": [
+      "BDD-CUS-005",
+      "BDD-CUS-006"
+    ]
+  },
+  {
+    "id": "API-PRD-002",
+    "feature": "FG-13",
+    "api": "POST /api/v1/products/{product_id}/archive",
+    "event": "EVT-PRD-002",
+    "status": "PROPOSED",
+    "bdd": [
+      "BDD-PRD-005",
+      "BDD-PRD-006"
+    ]
+  },
+  {
+    "id": "API-INV-002",
+    "feature": "FG-14",
+    "api": "POST /api/v1/stock-reservations/{reservation_id}/release",
+    "event": "EVT-INV-002",
+    "status": "PROPOSED",
+    "bdd": [
+      "BDD-INV-006",
+      "BDD-INV-007"
+    ]
+  },
+  {
+    "id": "API-PUR-002",
+    "feature": "FG-15",
+    "api": "POST /api/v1/purchase-orders/{order_id}/receipts",
+    "event": "EVT-PUR-002",
+    "status": "PROPOSED",
+    "bdd": [
+      "BDD-PUR-005",
+      "BDD-PUR-006"
+    ]
+  },
+  {
+    "id": "API-FIN-002",
+    "feature": "FG-16",
+    "api": "POST /api/v1/finance/income",
+    "event": "EVT-FIN-002",
+    "status": "PROPOSED",
+    "bdd": [
+      "BDD-FIN-006",
+      "BDD-FIN-007"
+    ]
+  },
+  {
+    "id": "API-ANA-002",
+    "feature": "FG-17",
+    "api": "POST /api/v1/analytics/period-comparison",
+    "event": "EVT-ANA-002",
+    "status": "PROPOSED",
+    "bdd": [
+      "BDD-ANA-005",
+      "BDD-ANA-006"
+    ]
+  },
+  {
+    "id": "API-TWN-002",
+    "feature": "FG-18",
+    "api": "POST /api/v1/digital-twin/snapshots/compare",
+    "event": "EVT-TWN-002",
+    "status": "PROPOSED",
+    "bdd": [
+      "BDD-TWN-005",
+      "BDD-TWN-006"
+    ]
+  },
+  {
+    "id": "API-SIM-002",
+    "feature": "FG-19",
+    "api": "POST /api/v1/sandbox/scenarios/compare",
+    "event": "EVT-SIM-002",
+    "status": "PROPOSED",
+    "bdd": [
+      "BDD-SIM-005",
+      "BDD-SIM-006"
+    ]
+  },
+  {
+    "id": "API-SIG-002",
+    "feature": "FG-20",
+    "api": "POST /api/v1/alerts/{alert_id}/acknowledge",
+    "event": "EVT-SIG-002",
+    "status": "PROPOSED",
+    "bdd": [
+      "BDD-SIG-005",
+      "BDD-SIG-006"
+    ]
+  },
+  {
+    "id": "API-ACT-002",
+    "feature": "FG-21",
+    "api": "POST /api/v1/actions/{action_id}/cancel",
+    "event": "EVT-ACT-002",
+    "status": "PROPOSED",
+    "bdd": [
+      "BDD-ACT-005",
+      "BDD-ACT-006"
+    ]
+  },
+  {
+    "id": "API-APR-002",
+    "feature": "FG-22",
+    "api": "POST /api/v1/approvals/{approval_id}/revision",
+    "event": "EVT-APR-002",
+    "status": "PROPOSED",
+    "bdd": [
+      "BDD-APR-006",
+      "BDD-APR-007"
+    ]
+  },
+  {
+    "id": "API-EXE-002",
+    "feature": "FG-23",
+    "api": "POST /api/v1/executions/{execution_id}/retry",
+    "event": "EVT-EXE-002",
+    "status": "PROPOSED",
+    "bdd": [
+      "BDD-EXE-006",
+      "BDD-EXE-007"
+    ]
+  },
+  {
+    "id": "API-OUT-002",
+    "feature": "FG-24",
+    "api": "POST /api/v1/outcomes/feedback",
+    "event": "EVT-OUT-002",
+    "status": "PROPOSED",
+    "bdd": [
+      "BDD-OUT-005",
+      "BDD-OUT-006"
+    ]
+  },
+  {
+    "id": "API-MED-002",
+    "feature": "FG-25",
+    "api": "POST /api/v1/documents/{document_id}/corrections",
+    "event": "EVT-MED-002",
+    "status": "PROPOSED",
+    "bdd": [
+      "BDD-MED-005",
+      "BDD-MED-006"
+    ]
+  },
+  {
+    "id": "API-KNO-002",
+    "feature": "FG-26",
+    "api": "POST /api/v1/knowledge/documents/{document_id}/archive",
+    "event": "EVT-KNO-002",
+    "status": "PROPOSED",
+    "bdd": [
+      "BDD-KNO-005",
+      "BDD-KNO-006"
+    ]
+  },
+  {
+    "id": "API-KGR-002",
+    "feature": "FG-27",
+    "api": "POST /api/v1/knowledge-graph/entities/resolve",
+    "event": "EVT-KGR-002",
+    "status": "PROPOSED",
+    "bdd": [
+      "BDD-KGR-005",
+      "BDD-KGR-006"
+    ]
+  },
+  {
+    "id": "API-MEM-002",
+    "feature": "FG-28",
+    "api": "POST /api/v1/memory/{memory_id}/revoke",
+    "event": "EVT-MEM-002",
+    "status": "PROPOSED",
+    "bdd": [
+      "BDD-MEM-005",
+      "BDD-MEM-006"
+    ]
+  },
+  {
+    "id": "API-PER-002",
+    "feature": "FG-29",
+    "api": "POST /api/v1/personalization/reset",
+    "event": "EVT-PER-002",
+    "status": "PROPOSED",
+    "bdd": [
+      "BDD-PER-005",
+      "BDD-PER-006"
+    ]
+  },
+  {
+    "id": "API-LRN-002",
+    "feature": "FG-30",
+    "api": "POST /api/v1/learning/hypotheses/{hypothesis_id}/review",
+    "event": "EVT-LRN-002",
+    "status": "PROPOSED",
+    "bdd": [
+      "BDD-LRN-005",
+      "BDD-LRN-006"
+    ]
+  },
+  {
+    "id": "API-INT-002",
+    "feature": "FG-31",
+    "api": "POST /api/v1/integrations/{integration_id}/disconnect",
+    "event": "EVT-INT-002",
+    "status": "PROPOSED",
+    "bdd": [
+      "BDD-INT-005",
+      "BDD-INT-006"
+    ]
+  },
+  {
+    "id": "API-SYN-002",
+    "feature": "FG-32",
+    "api": "POST /api/v1/imports/{import_id}/confirm",
+    "event": "EVT-SYN-002",
+    "status": "PROPOSED",
+    "bdd": [
+      "BDD-SYN-006",
+      "BDD-SYN-007"
+    ]
+  },
+  {
+    "id": "API-TEM-002",
+    "feature": "FG-33",
+    "api": "POST /api/v1/team/members/{member_id}/remove",
+    "event": "EVT-TEM-002",
+    "status": "PROPOSED",
+    "bdd": [
+      "BDD-TEM-005",
+      "BDD-TEM-006"
+    ]
+  },
+  {
+    "id": "API-POL-002",
+    "feature": "FG-34",
+    "api": "POST /api/v1/automation/policies/{policy_id}/activate",
+    "event": "EVT-POL-002",
+    "status": "PROPOSED",
+    "bdd": [
+      "BDD-POL-005",
+      "BDD-POL-006"
+    ]
+  },
+  {
+    "id": "API-NTF-002",
+    "feature": "FG-35",
+    "api": "POST /api/v1/notifications/preferences",
+    "event": "EVT-NTF-002",
+    "status": "PROPOSED",
+    "bdd": [
+      "BDD-NTF-005",
+      "BDD-NTF-006"
+    ]
+  },
+  {
+    "id": "API-SEC-002",
+    "feature": "FG-36",
+    "api": "POST /api/v1/settings/consent/revoke",
+    "event": "EVT-SEC-002",
+    "status": "PROPOSED",
+    "bdd": [
+      "BDD-SEC-005",
+      "BDD-SEC-006"
+    ]
+  },
+  {
+    "id": "API-BIL-002",
+    "feature": "FG-37",
+    "api": "POST /api/v1/billing/limits",
+    "event": "EVT-BIL-002",
+    "status": "PROPOSED",
+    "bdd": [
+      "BDD-BIL-005",
+      "BDD-BIL-006"
+    ]
+  },
+  {
+    "id": "API-SUP-002",
+    "feature": "FG-38",
+    "api": "POST /api/v1/support/tickets/{ticket_id}/redactions",
+    "event": "EVT-SUP-002",
+    "status": "PROPOSED",
+    "bdd": [
+      "BDD-SUP-005",
+      "BDD-SUP-006"
+    ]
+  },
+  {
+    "id": "API-ADM-002",
+    "feature": "FG-39",
+    "api": "POST /api/v1/admin/support-grants/{grant_id}/revoke",
+    "event": "EVT-ADM-002",
+    "status": "PROPOSED",
+    "bdd": [
+      "BDD-ADM-005",
+      "BDD-ADM-006"
+    ]
+  },
+  {
+    "id": "API-AUT-003",
+    "feature": "FG-02",
+    "api": "POST /api/v1/auth/email/verify",
+    "event": "EVT-AUT-003",
+    "status": "PROPOSED",
+    "bdd": [
+      "BDD-AUT-007",
+      "BDD-AUT-008"
+    ]
+  },
+  {
+    "id": "API-AUT-004",
+    "feature": "FG-02",
+    "api": "POST /api/v1/auth/sessions/revoke",
+    "event": "EVT-AUT-004",
+    "status": "PROPOSED",
+    "bdd": [
+      "BDD-AUT-009",
+      "BDD-AUT-010"
+    ]
+  },
+  {
+    "id": "API-AUT-005",
+    "feature": "FG-02",
+    "api": "POST /api/v1/auth/account/deactivate",
+    "event": "EVT-AUT-005",
+    "status": "PROPOSED",
+    "bdd": [
+      "BDD-AUT-011",
+      "BDD-AUT-012"
+    ]
+  },
+  {
+    "id": "API-SAL-003",
+    "feature": "FG-10",
+    "api": "POST /api/v1/orders/{order_id}/payments",
+    "event": "EVT-SAL-003",
+    "status": "PROPOSED",
+    "bdd": [
+      "BDD-SAL-008",
+      "BDD-SAL-009"
+    ]
+  },
+  {
+    "id": "API-SAL-004",
+    "feature": "FG-10",
+    "api": "POST /api/v1/orders/{order_id}/returns",
+    "event": "EVT-SAL-004",
+    "status": "PROPOSED",
+    "bdd": [
+      "BDD-SAL-010",
+      "BDD-SAL-011"
+    ]
+  },
+  {
+    "id": "API-SAL-005",
+    "feature": "FG-10",
+    "api": "POST /api/v1/orders/{order_id}/fulfillment",
+    "event": "EVT-SAL-005",
+    "status": "PROPOSED",
+    "bdd": [
+      "BDD-SAL-012",
+      "BDD-SAL-013"
+    ]
+  },
+  {
+    "id": "API-INV-003",
+    "feature": "FG-14",
+    "api": "POST /api/v1/stock-transfers",
+    "event": "EVT-INV-003",
+    "status": "PROPOSED",
+    "bdd": [
+      "BDD-INV-008",
+      "BDD-INV-009"
+    ]
+  },
+  {
+    "id": "API-INV-004",
+    "feature": "FG-14",
+    "api": "POST /api/v1/stock-reconciliations",
+    "event": "EVT-INV-004",
+    "status": "PROPOSED",
+    "bdd": [
+      "BDD-INV-010",
+      "BDD-INV-011"
+    ]
+  },
+  {
+    "id": "API-AUT-006",
+    "feature": "FG-02",
+    "api": "POST /api/v1/auth/login",
+    "event": "EVT-AUT-006",
+    "status": "EXISTING_API_PROPOSED_EVENT",
+    "bdd": [
+      "BDD-AUT-013",
+      "BDD-AUT-014",
+      "BDD-AUT-015"
+    ]
+  }
+]

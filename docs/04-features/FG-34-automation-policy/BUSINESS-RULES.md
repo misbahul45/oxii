@@ -1,0 +1,16 @@
+# FG-34 · Aturan bisnis
+
+## BR-POL-001
+
+Jika nilai ambang negatif, hentikan proses pada `draft`. Jangan terbitkan `automation_policy.active.v1`.
+
+## Invarian
+
+1. Pembacaan/perubahan dibatasi pada tenant aktif dan izin diperiksa saat operasi dilakukan.
+2. Kegagalan validasi tidak menimbulkan perubahan parsial atau event sukses.
+3. Retry dengan idempotency key sama tidak menggandakan efek; konflik versi meminta pembacaan ulang.
+4. Audit mencatat aktor, tenant, objek, waktu, hasil, dan korelasi tanpa payload sensitif yang tidak diperlukan.
+
+## BR-POL-002
+
+evaluasi baru memakai revisi aktif dan keputusan lama tetap dapat diaudit. Jika revisi tidak valid atau penyetuju tidak berwenang, operasi ditolak sebelum commit dan state sebelumnya tetap utuh.

@@ -1,0 +1,9 @@
+# FG-04 · USER-FLOWS
+
+UF-WSP-001 · pemilik membuka `/workspace` untuk memilih ruang kerja berdasarkan slug. Sistem memeriksa identitas aktif dan izin workspace:use pada tenant terpilih. Jika diterima, hanya data ruang kerja terpilih yang tampil.
+
+Jika batal, kembali ke unselected. Jika hasil belum diketahui, cari berdasarkan request ID sebelum mengulang. Periksa penyebab (keanggotaan dicabut), perbarui masukan dari sumber terbaru lalu ulangi dengan referensi baru bila isi berubah.
+
+## UF-WSP-002 · berpindah ruang kerja aktif
+
+pemilik menggunakan `/workspaces/switch` untuk berpindah ruang kerja aktif. Hasil berhasil: **pembacaan berikutnya memakai ruang kerja yang dipilih**. Jika slug tidak dikenal atau keanggotaan telah dicabut, operasi tidak menghasilkan efek parsial. Request/correlation ID melacak percobaan; `Idempotency-Key` mencegah efek ganda.

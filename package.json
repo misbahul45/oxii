@@ -33,6 +33,7 @@
     "db:reset": "bash scripts/db-reset.sh",
     "generate:api": "bash scripts/generate-api.sh",
     "check": "bash scripts/check.sh",
+    "check:ci": "bun run format:check && bun run check && bun run test:integration && bun run smoke",
     "smoke": "bash scripts/smoke-test.sh",
     "deploy:web": "bash scripts/deploy.sh web",
     "deploy:api": "bash scripts/deploy.sh api"

@@ -1,0 +1,91 @@
+# JOBS-TO-BE-DONE
+
+- **US-PUB-001** · pengunjung perlu membuka ringkasan produk supaya tautan pendaftaran tampil tanpa sesi.
+- **US-AUT-001** · pemilik perlu mendaftarkan email dan sandi supaya akun menunggu verifikasi email.
+- **US-ONB-001** · pemilik perlu mengonfirmasi jenis usaha dan target omzet supaya profil menyimpan jawaban yang dikonfirmasi.
+- **US-WSP-001** · pemilik perlu memilih ruang kerja berdasarkan slug supaya hanya data ruang kerja terpilih yang tampil.
+- **US-CMD-001** · pemilik perlu memilih periode ringkasan penjualan supaya kartu omzet menyertakan periode dan sumber.
+- **US-COP-001** · pemilik perlu menanyakan kebijakan retur supaya jawaban mencantumkan kutipan dokumen aktif.
+- **US-STR-001** · pemilik perlu menentukan target margin dan tenggat supaya rencana mencatat selisih dari margin awal.
+- **US-MKT-001** · analis perlu mencatat harga pesaing beserta sumber supaya observasi menampilkan tanggal dan asal harga.
+- **US-CAM-001** · pemasar perlu menyusun kampanye dengan batas biaya supaya draf memuat sasaran tanpa mengirim pesan.
+- **US-SAL-001** · kasir perlu mengonfirmasi dua unit produk dalam pesanan supaya pesanan menyimpan harga saat konfirmasi dan reservasi dua unit.
+- **US-INB-001** · staf penjualan perlu menautkan percakapan ke pelanggan supaya riwayat tampil pada satu pelanggan yang dipilih.
+- **US-CUS-001** · staf penjualan perlu mencatat nama dan kode pelanggan supaya kode dapat dicari dalam ruang kerja.
+- **US-PRD-001** · pengelola katalog perlu mendaftarkan SKU dan nama produk supaya produk muncul tepat sekali saat dicari lewat SKU.
+- **US-INV-001** · petugas gudang perlu mencadangkan satu unit stok terakhir supaya stok tersedia nol dan stok fisik tetap satu.
+- **US-PUR-001** · pembeli perlu mencatat pesanan pembelian ke pemasok supaya total mengikuti kuantitas dikali harga tanpa menambah stok.
+- **US-FIN-001** · bendahara perlu membukukan pengeluaran Rp25000 supaya saldo akun berkurang tepat Rp25000.
+- **US-ANA-001** · analis perlu menghitung omzet pesanan terpenuhi per hari supaya hasil mengecualikan pesanan batal.
+- **US-TWN-001** · analis perlu membekukan kondisi bisnis per tanggal supaya snapshot mencatat versi metrik dan waktu potong.
+- **US-SIM-001** · pemilik perlu menguji kenaikan harga sepuluh persen supaya selisih margin tampil tanpa mengubah harga aktif.
+- **US-SIG-001** · pemilik perlu meninjau sinyal penurunan omzet supaya peringatan menunjukkan nilai awal dan selisih.
+- **US-ACT-001** · manajer perlu mengajukan perubahan harga beserta alasan supaya usulan berversi menunggu keputusan tanpa efek eksternal.
+- **US-APR-001** · penyetuju perlu menyetujui versi usulan yang ditampilkan supaya keputusan terikat pada versi dan identitas penyetuju.
+- **US-EXE-001** · operator perlu menjalankan usulan yang disetujui supaya satu pekerjaan memiliki bukti hasil untuk versi tersebut.
+- **US-OUT-001** · analis perlu membandingkan hasil tindakan dengan target supaya evaluasi mencatat selisih dan jendela pengukuran.
+- **US-MED-001** · operator perlu mengunggah foto nota supaya pratinjau menunggu konfirmasi tanpa pembukuan.
+- **US-KNO-001** · editor perlu menerbitkan revisi panduan retur supaya pencarian mengutip versi yang diterbitkan.
+- **US-KGR-001** · editor perlu menautkan produk ke sumber pengetahuan supaya relasi menyertakan bukti yang dapat dibuka.
+- **US-MEM-001** · pemilik perlu mengonfirmasi preferensi dengan bukti supaya memori dapat ditinjau dan dicabut.
+- **US-PER-001** · anggota perlu memilih urutan kartu ringkasan supaya urutan tersimpan hanya untuk akun sendiri.
+- **US-LRN-001** · analis perlu mencatat hipotesis dari evaluasi supaya hipotesis menautkan bukti tanpa mengubah kebijakan aktif.
+- **US-INT-001** · pemilik perlu mengizinkan koneksi baca katalog supaya koneksi mencatat cakupan dan waktu persetujuan.
+- **US-SYN-001** · operator perlu memeriksa baris impor SKU supaya pratinjau memisahkan konflik sebelum penerapan.
+- **US-TEM-001** · pemilik perlu mengundang anggota dengan peran terbatas supaya undangan berlaku sekali dan memiliki tenggat.
+- **US-POL-001** · pemilik perlu menetapkan batas persetujuan pengeluaran supaya versi kebijakan baru berlaku untuk usulan berikutnya.
+- **US-NTF-001** · anggota perlu menandai pemberitahuan sebagai dibaca supaya jumlah belum dibaca berkurang sekali.
+- **US-SEC-001** · pemilik perlu mencabut izin pemrosesan opsional supaya riwayat mencatat pencabutan dan tujuan pemrosesan.
+- **US-BIL-001** · pemilik perlu memeriksa konsumsi kuota bulanan supaya sisa kuota memakai hak paket periode aktif.
+- **US-SUP-001** · anggota perlu membuka tiket dengan kode insiden supaya tiket memiliki nomor pelacakan tanpa akses otomatis ke data.
+- **US-ADM-001** · administrator perlu meninjau permintaan akses dukungan terbatas supaya jejak audit memuat alasan dan masa berlaku akses.
+- **US-PUB-002** · pengunjung perlu membuka panduan penggunaan dan informasi privasi supaya tautan panduan dan privasi tampil tanpa sesi.
+- **US-AUT-002** · pemilik perlu meminta reset kata sandi supaya tautan sekali pakai dikirim ke alamat terverifikasi tanpa mengungkap apakah akun terdaftar.
+- **US-ONB-002** · pemilik perlu melengkapi profil usaha secara manual supaya nama, kategori, lokasi, dan target usaha tersimpan sebagai draf onboarding.
+- **US-WSP-002** · pemilik perlu berpindah ruang kerja aktif supaya pembacaan berikutnya memakai ruang kerja yang dipilih.
+- **US-CMD-002** · pemilik perlu menyimpan periode ringkasan pilihan supaya ringkasan menampilkan periode, zona waktu, dan sumber metrik yang dipilih.
+- **US-COP-002** · pemilik perlu menjawab pertanyaan usaha dengan bukti supaya jawaban menyertakan rujukan sumber berwenang dan batas kepastian.
+- **US-STR-002** · pemilik perlu meninjau kemajuan strategi terhadap KPI supaya kemajuan dihitung dari baseline, target, dan periode yang disepakati.
+- **US-MKT-002** · analis perlu membandingkan observasi harga pesaing supaya perbandingan menunjukkan produk, harga, sumber, dan waktu observasi.
+- **US-CAM-002** · pemasar perlu menyetujui kampanye sebelum penjadwalan supaya kampanye hanya dijadwalkan setelah tinjauan dan pemeriksaan anggaran.
+- **US-SAL-002** · kasir perlu membatalkan pesanan sebelum pemenuhan supaya pesanan dibatalkan dan reservasi stok dilepas satu kali.
+- **US-INB-002** · staf penjualan perlu menetapkan prospek kepada staf aktif supaya penugasan dan riwayat perubahan tercatat.
+- **US-CUS-002** · staf penjualan perlu memperbarui kontak pelanggan dengan persetujuan supaya kontak baru tersimpan dan perubahan sensitif diaudit.
+- **US-PRD-002** · pengelola katalog perlu mengarsipkan produk tanpa menghapus riwayat supaya produk tidak tersedia untuk pesanan baru dan tetap ada di riwayat.
+- **US-INV-002** · petugas gudang perlu melepas reservasi stok yang tidak lagi diperlukan supaya stok tersedia bertambah satu kali dan riwayat pergerakan tetap utuh.
+- **US-PUR-002** · pembeli perlu mencatat penerimaan barang sebagian supaya jumlah diterima dan sisa pesanan pembelian tercatat terpisah.
+- **US-FIN-002** · bendahara perlu mencatat pemasukan usaha supaya akun, nilai, mata uang, tanggal efektif, dan kategori tercatat di ledger.
+- **US-ANA-002** · analis perlu membandingkan periode yang setara supaya perbandingan mencantumkan periode, zona waktu, sumber, dan perubahan nilai.
+- **US-TWN-002** · analis perlu membandingkan snapshot usaha deterministik supaya selisih metrik memakai versi sumber dan waktu potong yang tercatat.
+- **US-SIM-002** · pemilik perlu membandingkan beberapa skenario harga supaya proyeksi dan asumsi tampil berdampingan tanpa mengubah data operasional.
+- **US-SIG-002** · pemilik perlu mengakui sinyal usaha yang telah ditinjau supaya status, alasan, aktor, dan waktu tinjau tercatat.
+- **US-ACT-002** · manajer perlu membatalkan usulan tindakan yang belum disetujui supaya usulan dibatalkan dan tidak dapat masuk antrean eksekusi.
+- **US-APR-002** · penyetuju perlu meminta revisi atas usulan yang belum layak supaya usulan kembali ke status revisi dengan alasan dan versi sumber.
+- **US-EXE-002** · operator perlu mencoba ulang langkah alur kerja yang gagal dengan aman supaya langkah gagal dilanjutkan tanpa mengulang langkah yang sudah selesai.
+- **US-OUT-002** · analis perlu mencatat umpan balik atas hasil terukur supaya umpan balik terhubung ke jendela ukur, hasil, dan tindakan asal.
+- **US-MED-002** · operator perlu memperbaiki hasil ekstraksi nota sebelum konfirmasi supaya koreksi tampil pada pratinjau sebelum disimpan.
+- **US-KNO-002** · editor perlu mengarsipkan versi pengetahuan yang usang supaya versi lama tidak dipakai pada pencarian baru dan tetap dapat diaudit.
+- **US-KGR-002** · editor perlu memastikan entitas produk yang ambigu supaya tautan graph dibuat setelah identitas dan bukti dipastikan.
+- **US-MEM-002** · pemilik perlu mencabut memori preferensi yang telah dikonfirmasi supaya memori tidak dipakai pada konteks baru dan koreksi tercatat.
+- **US-PER-002** · anggota perlu mengembalikan personalisasi ke pengaturan awal supaya urutan kartu dan kepadatan informasi kembali ke nilai awal tanpa mengubah data usaha.
+- **US-LRN-002** · analis perlu meninjau hipotesis perbaikan sebelum diaktifkan supaya hipotesis mencatat bukti, peninjau, versi kebijakan, dan keputusan.
+- **US-INT-002** · pemilik perlu memutus koneksi penyedia eksternal supaya rujukan kredensial dicabut dan sinkronisasi berikutnya berhenti.
+- **US-SYN-002** · operator perlu mengonfirmasi impor sebagian setelah pratinjau supaya baris valid diterapkan dan baris gagal tetap tersedia untuk diperbaiki.
+- **US-TEM-002** · pemilik perlu menghapus anggota dan mencabut akses supaya akses anggota berhenti dan pekerjaan aktif dialihkan dengan jejak audit.
+- **US-POL-002** · pemilik perlu mengaktifkan revisi kebijakan baru supaya evaluasi baru memakai revisi aktif dan keputusan lama tetap dapat diaudit.
+- **US-NTF-002** · anggota perlu mengubah preferensi pemberitahuan per kategori supaya hanya kategori terpilih yang dikirim dan preferensi tersimpan per pengguna.
+- **US-SEC-002** · pemilik perlu mencabut persetujuan pemrosesan AI opsional supaya pemrosesan opsional berikutnya berhenti dan status persetujuan terbaru tercatat.
+- **US-BIL-002** · pemilik perlu menangani kuota paket yang telah tercapai supaya aksi di atas kuota ditolak dengan informasi pemakaian dan pilihan paket.
+- **US-SUP-002** · anggota perlu menyunting rahasia dari tiket dukungan supaya tiket menyimpan ringkasan tersunting tanpa kredensial atau token.
+- **US-ADM-002** · administrator perlu mencabut akses dukungan sementara supaya akses berakhir dan setiap penggunaan dapat diaudit.
+- **US-AUT-003** · pemilik perlu memverifikasi alamat email supaya akun aktif setelah token sekali pakai yang cocok digunakan.
+- **US-AUT-004** · pemilik perlu mengakhiri sesi akun supaya sesi terpilih dicabut dan permintaan terlindungi berikutnya ditolak.
+- **US-AUT-005** · pemilik perlu menonaktifkan akun secara aman supaya akun tidak dapat masuk dan tindakan serta masa retensi dicatat.
+- **US-SAL-003** · kasir perlu mencatat pembayaran pesanan supaya pembayaran, mata uang, waktu, dan status terhubung ke pesanan yang benar.
+- **US-SAL-004** · kasir perlu mencatat retur dan pengembalian dana supaya retur merujuk barang yang dipenuhi dan refund tidak melebihi pembayaran tertangkap.
+- **US-SAL-005** · kasir perlu mencatat pemenuhan dan pengiriman pesanan supaya status pemenuhan dan bukti pengiriman terhubung ke pesanan dan tenant yang sama.
+- **US-INV-003** · petugas gudang perlu memindahkan stok antar lokasi supaya mutasi keluar dan masuk seimbang dalam satu transaksi dan riwayat tetap utuh.
+- **US-INV-004** · petugas gudang perlu merekonsiliasi jumlah fisik dengan saldo stok supaya selisih menghasilkan adjustment terlacak tanpa menghapus riwayat pergerakan.
+- **US-AUT-006** · pemilik perlu masuk dengan email dan sandi supaya sesi web aktif untuk pengguna dan tenant yang sama dan audit login tercatat.
+
+[Daftar bagian](README.md)

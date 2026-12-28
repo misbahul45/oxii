@@ -49,7 +49,9 @@ else
   note "System python3 not found; uv will provide Python 3.12"
 fi
 
-if command -v docker >/dev/null 2>&1; then
+if [[ "${OXII_DEV_CONTAINER:-}" == "1" ]]; then
+  pass "Running inside the OXII development container"
+elif command -v docker >/dev/null 2>&1; then
   pass "$(docker --version 2>/dev/null || echo docker)"
   if docker compose version >/dev/null 2>&1; then
     pass "Docker Compose $(docker compose version --short 2>/dev/null || true)"
@@ -147,13 +149,21 @@ port_check() {
   fi
 }
 
-port_check 5432 "PostgreSQL" required
-port_check 6379 "Redis" required
+if [[ "${OXII_DEV_CONTAINER:-}" != "1" ]]; then
+  port_check 5432 "PostgreSQL" required
+  port_check 6379 "Redis" required
+fi
 port_check 8000 "FastAPI" optional
 port_check 3000 "Next.js" optional
 port_check "${QSTASH_DEV_PORT:-8080}" "QStash dev server" optional
 
-if port_in_use 127.0.0.1 5432; then
+if [[ "${OXII_DEV_CONTAINER:-}" == "1" ]]; then
+  if uv run --locked --project "${REPO_ROOT}/apps/api" python "${SCRIPT_DIR}/check-infra-readiness.py"; then
+    pass "PostgreSQL query and Redis PING succeeded from the development container"
+  else
+    fail "PostgreSQL query or Redis PING failed from the development container"
+  fi
+elif port_in_use 127.0.0.1 5432; then
   if docker compose -f "${REPO_ROOT}/compose.yaml" ps --status running --services 2>/dev/null | grep -qx postgres; then
     health="$(docker inspect --format '{{.State.Health.Status}}' oxii-postgres 2>/dev/null || echo unknown)"
     if [[ "${health}" == "healthy" ]]; then
@@ -168,7 +178,7 @@ else
   note "PostgreSQL is not listening on 127.0.0.1:5432; run 'bun run infra:up'"
 fi
 
-if port_in_use 127.0.0.1 6379; then
+if [[ "${OXII_DEV_CONTAINER:-}" != "1" ]] && port_in_use 127.0.0.1 6379; then
   if docker compose -f "${REPO_ROOT}/compose.yaml" ps --status running --services 2>/dev/null | grep -qx redis; then
     if docker compose -f "${REPO_ROOT}/compose.yaml" exec -T redis redis-cli ping 2>/dev/null | grep -q PONG; then
       pass "Redis responds to PING"
@@ -176,13 +186,13 @@ if port_in_use 127.0.0.1 6379; then
       note "Redis container is running but did not answer PING"
     fi
   fi
-else
+elif [[ "${OXII_DEV_CONTAINER:-}" != "1" ]]; then
   note "Redis is not listening on 127.0.0.1:6379; run 'bun run infra:up'"
 fi
 
 log "QStash / job dispatch configuration"
-qstash_url="$(env_file_get "${REPO_ROOT}/apps/api/.env" QSTASH_URL "http://127.0.0.1:8080")"
-qstash_provider="$(env_file_get "${REPO_ROOT}/apps/api/.env" JOB_DISPATCH_PROVIDER "local_test")"
+qstash_url="$(effective_env_get QSTASH_URL "http://127.0.0.1:8080")"
+qstash_provider="$(effective_env_get JOB_DISPATCH_PROVIDER "local_test")"
 if [[ "${qstash_provider}" == "local_test" ]]; then
   pass "JOB_DISPATCH_PROVIDER=local_test (explicit local fallback; dev/test only, no QStash server required)"
 elif [[ "${qstash_provider}" == "qstash" ]]; then
@@ -193,7 +203,7 @@ fi
 
 if [[ "${qstash_provider}" == "qstash" ]]; then
   for key in QSTASH_TOKEN QSTASH_CURRENT_SIGNING_KEY QSTASH_NEXT_SIGNING_KEY; do
-    value="$(env_file_get "${REPO_ROOT}/apps/api/.env" "${key}" "")"
+    value="$(effective_env_get "${key}" "")"
     if [[ -z "${value}" || "${value}" == "REPLACE_ME" ]]; then
       note "${key} is not configured in apps/api/.env"
     fi

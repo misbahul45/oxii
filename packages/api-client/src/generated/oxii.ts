@@ -524,16 +524,19 @@ export const getLambdaHealthGetUrl = () => {
 }
 
 /**
- * @summary <Lambda>
+ * Check if required infrastructure is ready.
+ *
+ * Verifies PostgreSQL and Redis connectivity.
+ * @summary Ready Check
  */
-export const lambdaReadyGet = (
+export const readyCheckReadyGet = (
      options?: AxiosRequestConfig
  ): Promise<AxiosResponse<unknown>> => {
     return axios.get(
       `/ready`,options
     );
   }
-export const getLambdaReadyGetUrl = () => {
+export const getReadyCheckReadyGetUrl = () => {
 
   return axios.create({
     baseURL: '',
@@ -559,4 +562,4 @@ export type GetJobEventsApiV1JobsJobIdEventsGetResult = AxiosResponse<JobEventsR
 export type ReadyCheckApiV1SystemReadyGetResult = AxiosResponse<unknown>
 export type SystemStatusApiV1SystemStatusGetResult = AxiosResponse<unknown>
 export type LambdaHealthGetResult = AxiosResponse<unknown>
-export type LambdaReadyGetResult = AxiosResponse<unknown>
+export type ReadyCheckReadyGetResult = AxiosResponse<unknown>

@@ -1,13 +1,21 @@
+import os
 from logging.config import fileConfig
 
 from alembic import context
 from sqlalchemy import engine_from_config, pool
 
-from oxii.core.database import Base, import_models
+from oxii.core.database import Base, import_models, sync_sqlalchemy_url
 
 # this is the Alembic Config object, which provides
 # access to the values within the .ini file in use.
 config = context.config
+
+if (
+    config.cmd_opts is not None
+    and not config.attributes.get("connection")
+    and (direct_url := os.environ.get("DATABASE_DIRECT_URL"))
+):
+    config.set_main_option("sqlalchemy.url", sync_sqlalchemy_url(direct_url).replace("%", "%%"))
 
 # Interpret the config file for Python logging.
 # This line sets up loggers basically.
@@ -56,6 +64,12 @@ def run_migrations_online() -> None:
     and associate a connection with the context.
 
     """
+    if connection := config.attributes.get("connection"):
+        context.configure(connection=connection, target_metadata=target_metadata)
+        with context.begin_transaction():
+            context.run_migrations()
+        return
+
     connectable = engine_from_config(
         config.get_section(config.config_ini_section, {}),
         prefix="sqlalchemy.",
@@ -63,9 +77,7 @@ def run_migrations_online() -> None:
     )
 
     with connectable.connect() as connection:
-        context.configure(
-            connection=connection, target_metadata=target_metadata
-        )
+        context.configure(connection=connection, target_metadata=target_metadata)
 
         with context.begin_transaction():
             context.run_migrations()

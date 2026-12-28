@@ -1,0 +1,4193 @@
+[
+  {
+    "id": "FG-01",
+    "name": "PUBLIC DISCOVERY",
+    "slug": "public-discovery",
+    "domain": "PUB",
+    "description": "membuka ringkasan produk",
+    "priority": "P0",
+    "release_scope": "CORE",
+    "phase": 1,
+    "owner_role": "Frontend Engineer",
+    "specification_status": "DRAFT",
+    "implementation_status": "NOT_STARTED",
+    "database_status": "NOT_REQUIRED",
+    "testing_status": "SPECIFIED",
+    "dependencies": [],
+    "documents": [
+      "04-features/FG-01-public-discovery/PRODUCT-SPEC.md",
+      "04-features/FG-01-public-discovery/USER-FLOWS.md",
+      "04-features/FG-01-public-discovery/BUSINESS-RULES.md",
+      "04-features/FG-01-public-discovery/STATE-MACHINES.md",
+      "04-features/FG-01-public-discovery/DATA-MODEL.md",
+      "04-features/FG-01-public-discovery/CONTRACTS.md",
+      "04-features/FG-01-public-discovery/DEPENDENCIES.md",
+      "04-features/FG-01-public-discovery/ACCEPTANCE-CRITERIA.md",
+      "04-features/FG-01-public-discovery/TEST-PLAN.md",
+      "04-features/FG-01-public-discovery/IMPLEMENTATION-PLAN.md",
+      "04-features/FG-01-public-discovery/README.md"
+    ],
+    "user_flows": [
+      "UF-PUB-001",
+      "UF-PUB-002"
+    ],
+    "business_rules": [
+      "BR-PUB-001",
+      "BR-PUB-002"
+    ],
+    "database_entities": [],
+    "api_contracts": [
+      "API-PUB-001",
+      "API-PUB-002"
+    ],
+    "bdd_scenarios": [
+      "BDD-PUB-001",
+      "BDD-PUB-002",
+      "BDD-PUB-003",
+      "BDD-PUB-004",
+      "BDD-PUB-005",
+      "BDD-PUB-006"
+    ],
+    "test_cases": [
+      "UT-PUB-001",
+      "IT-PUB-001",
+      "E2E-PUB-001",
+      "K6-PUB-001",
+      "UT-PUB-002",
+      "IT-PUB-002",
+      "E2E-PUB-002",
+      "K6-PUB-002"
+    ],
+    "tasks": [
+      "TASK-PUB-001",
+      "TASK-PUB-002"
+    ],
+    "future_branches": [
+      "feat/fg01-task-pub-001-public-discovery",
+      "feat/fg01-task-pub-002-view-public-help-and-privacy"
+    ],
+    "blockers": [],
+    "evidence": [],
+    "capabilities": [
+      "CAP-PUB-001",
+      "CAP-PUB-002",
+      "CAP-PUB-003",
+      "CAP-PUB-004",
+      "CAP-PUB-005",
+      "CAP-PUB-006",
+      "CAP-PUB-007",
+      "CAP-PUB-008",
+      "CAP-PUB-009",
+      "CAP-PUB-010",
+      "CAP-PUB-011",
+      "CAP-PUB-012",
+      "CAP-PUB-013",
+      "CAP-PUB-014",
+      "CAP-PUB-015",
+      "CAP-PUB-016",
+      "CAP-PUB-017"
+    ],
+    "stories": [
+      "US-PUB-001",
+      "US-PUB-002"
+    ],
+    "state_machines": [
+      "SM-PUB-001"
+    ]
+  },
+  {
+    "id": "FG-02",
+    "name": "AUTHENTICATION AND ACCOUNT LIFECYCLE",
+    "slug": "authentication",
+    "domain": "AUT",
+    "description": "mendaftarkan akun dan masuk dengan email dan sandi",
+    "priority": "P0",
+    "release_scope": "CORE",
+    "phase": 1,
+    "owner_role": "Backend Engineer",
+    "specification_status": "DRAFT",
+    "implementation_status": "NOT_STARTED",
+    "database_status": "PLANNED",
+    "testing_status": "SPECIFIED",
+    "dependencies": [],
+    "documents": [
+      "04-features/FG-02-authentication/PRODUCT-SPEC.md",
+      "04-features/FG-02-authentication/USER-FLOWS.md",
+      "04-features/FG-02-authentication/BUSINESS-RULES.md",
+      "04-features/FG-02-authentication/STATE-MACHINES.md",
+      "04-features/FG-02-authentication/DATA-MODEL.md",
+      "04-features/FG-02-authentication/CONTRACTS.md",
+      "04-features/FG-02-authentication/DEPENDENCIES.md",
+      "04-features/FG-02-authentication/ACCEPTANCE-CRITERIA.md",
+      "04-features/FG-02-authentication/TEST-PLAN.md",
+      "04-features/FG-02-authentication/IMPLEMENTATION-PLAN.md",
+      "04-features/FG-02-authentication/README.md"
+    ],
+    "user_flows": [
+      "UF-AUT-001",
+      "UF-AUT-002",
+      "UF-AUT-003",
+      "UF-AUT-004",
+      "UF-AUT-005",
+      "UF-AUT-006"
+    ],
+    "business_rules": [
+      "BR-AUT-001",
+      "BR-AUT-002",
+      "BR-AUT-003",
+      "BR-AUT-004",
+      "BR-AUT-005",
+      "BR-AUT-006"
+    ],
+    "database_entities": [
+      "users",
+      "sessions"
+    ],
+    "api_contracts": [
+      "API-AUT-001",
+      "API-AUT-002",
+      "API-AUT-003",
+      "API-AUT-004",
+      "API-AUT-005",
+      "API-AUT-006"
+    ],
+    "bdd_scenarios": [
+      "BDD-AUT-001",
+      "BDD-AUT-002",
+      "BDD-AUT-003",
+      "BDD-AUT-004",
+      "BDD-AUT-005",
+      "BDD-AUT-006",
+      "BDD-AUT-007",
+      "BDD-AUT-008",
+      "BDD-AUT-009",
+      "BDD-AUT-010",
+      "BDD-AUT-011",
+      "BDD-AUT-012",
+      "BDD-AUT-013",
+      "BDD-AUT-014",
+      "BDD-AUT-015"
+    ],
+    "test_cases": [
+      "UT-AUT-001",
+      "IT-AUT-001",
+      "E2E-AUT-001",
+      "K6-AUT-001",
+      "UT-AUT-002",
+      "IT-AUT-002",
+      "E2E-AUT-002",
+      "K6-AUT-002",
+      "UT-AUT-003",
+      "IT-AUT-003",
+      "E2E-AUT-003",
+      "K6-AUT-003",
+      "UT-AUT-004",
+      "IT-AUT-004",
+      "E2E-AUT-004",
+      "K6-AUT-004",
+      "UT-AUT-005",
+      "IT-AUT-005",
+      "E2E-AUT-005",
+      "K6-AUT-005",
+      "UT-AUT-006",
+      "IT-AUT-006",
+      "E2E-AUT-006",
+      "K6-AUT-006"
+    ],
+    "tasks": [
+      "TASK-AUT-001",
+      "TASK-AUT-002",
+      "TASK-AUT-003",
+      "TASK-AUT-004",
+      "TASK-AUT-005",
+      "TASK-AUT-006"
+    ],
+    "future_branches": [
+      "feat/fg02-task-aut-001-authentication",
+      "feat/fg02-task-aut-002-request-a-password-reset",
+      "feat/fg02-task-aut-003-email-verification",
+      "feat/fg02-task-aut-004-session-revocation",
+      "feat/fg02-task-aut-005-account-deactivation",
+      "feat/fg02-task-aut-006-login"
+    ],
+    "blockers": [],
+    "evidence": [],
+    "capabilities": [
+      "CAP-AUT-001",
+      "CAP-AUT-002",
+      "CAP-AUT-003",
+      "CAP-AUT-004",
+      "CAP-AUT-005",
+      "CAP-AUT-006",
+      "CAP-AUT-007",
+      "CAP-AUT-008",
+      "CAP-AUT-009",
+      "CAP-AUT-010",
+      "CAP-AUT-011",
+      "CAP-AUT-012",
+      "CAP-AUT-013",
+      "CAP-AUT-014",
+      "CAP-AUT-015",
+      "CAP-AUT-016",
+      "CAP-AUT-017",
+      "CAP-AUT-018",
+      "CAP-AUT-019",
+      "CAP-AUT-020",
+      "CAP-AUT-021",
+      "CAP-AUT-022",
+      "CAP-AUT-023"
+    ],
+    "stories": [
+      "US-AUT-001",
+      "US-AUT-002",
+      "US-AUT-003",
+      "US-AUT-004",
+      "US-AUT-005",
+      "US-AUT-006"
+    ],
+    "state_machines": [
+      "SM-AUT-001",
+      "SM-AUT-002",
+      "SM-AUT-003",
+      "SM-AUT-004",
+      "SM-AUT-005"
+    ]
+  },
+  {
+    "id": "FG-03",
+    "name": "CONVERSATIONAL BUSINESS ONBOARDING",
+    "slug": "onboarding",
+    "domain": "ONB",
+    "description": "mengonfirmasi jenis usaha dan target omzet",
+    "priority": "P0",
+    "release_scope": "CORE",
+    "phase": 1,
+    "owner_role": "Backend Engineer",
+    "specification_status": "DRAFT",
+    "implementation_status": "NOT_STARTED",
+    "database_status": "PLANNED",
+    "testing_status": "SPECIFIED",
+    "dependencies": [
+      "FG-04"
+    ],
+    "documents": [
+      "04-features/FG-03-onboarding/PRODUCT-SPEC.md",
+      "04-features/FG-03-onboarding/USER-FLOWS.md",
+      "04-features/FG-03-onboarding/BUSINESS-RULES.md",
+      "04-features/FG-03-onboarding/STATE-MACHINES.md",
+      "04-features/FG-03-onboarding/DATA-MODEL.md",
+      "04-features/FG-03-onboarding/CONTRACTS.md",
+      "04-features/FG-03-onboarding/DEPENDENCIES.md",
+      "04-features/FG-03-onboarding/ACCEPTANCE-CRITERIA.md",
+      "04-features/FG-03-onboarding/TEST-PLAN.md",
+      "04-features/FG-03-onboarding/IMPLEMENTATION-PLAN.md",
+      "04-features/FG-03-onboarding/README.md"
+    ],
+    "user_flows": [
+      "UF-ONB-001",
+      "UF-ONB-002"
+    ],
+    "business_rules": [
+      "BR-ONB-001",
+      "BR-ONB-002"
+    ],
+    "database_entities": [
+      "business_profiles"
+    ],
+    "api_contracts": [
+      "API-ONB-001",
+      "API-ONB-002"
+    ],
+    "bdd_scenarios": [
+      "BDD-ONB-001",
+      "BDD-ONB-002",
+      "BDD-ONB-003",
+      "BDD-ONB-004",
+      "BDD-ONB-005",
+      "BDD-ONB-006"
+    ],
+    "test_cases": [
+      "UT-ONB-001",
+      "IT-ONB-001",
+      "E2E-ONB-001",
+      "K6-ONB-001",
+      "UT-ONB-002",
+      "IT-ONB-002",
+      "E2E-ONB-002",
+      "K6-ONB-002"
+    ],
+    "tasks": [
+      "TASK-ONB-001",
+      "TASK-ONB-002"
+    ],
+    "future_branches": [
+      "feat/fg03-task-onb-001-onboarding",
+      "feat/fg03-task-onb-002-complete-business-profile-manual"
+    ],
+    "blockers": [
+      "FG-04"
+    ],
+    "evidence": [],
+    "capabilities": [
+      "CAP-ONB-001",
+      "CAP-ONB-002",
+      "CAP-ONB-003",
+      "CAP-ONB-004",
+      "CAP-ONB-005",
+      "CAP-ONB-006",
+      "CAP-ONB-007",
+      "CAP-ONB-008",
+      "CAP-ONB-009",
+      "CAP-ONB-010",
+      "CAP-ONB-011",
+      "CAP-ONB-012",
+      "CAP-ONB-013",
+      "CAP-ONB-014",
+      "CAP-ONB-015",
+      "CAP-ONB-016",
+      "CAP-ONB-017",
+      "CAP-ONB-018",
+      "CAP-ONB-019",
+      "CAP-ONB-020",
+      "CAP-ONB-021",
+      "CAP-ONB-022",
+      "CAP-ONB-023",
+      "CAP-ONB-024",
+      "CAP-ONB-025",
+      "CAP-ONB-026",
+      "CAP-ONB-027"
+    ],
+    "stories": [
+      "US-ONB-001",
+      "US-ONB-002"
+    ],
+    "state_machines": [
+      "SM-ONB-001"
+    ]
+  },
+  {
+    "id": "FG-04",
+    "name": "WORKSPACE AND ORGANIZATION",
+    "slug": "workspace",
+    "domain": "WSP",
+    "description": "memilih ruang kerja berdasarkan slug",
+    "priority": "P0",
+    "release_scope": "CORE",
+    "phase": 1,
+    "owner_role": "Backend Engineer",
+    "specification_status": "DRAFT",
+    "implementation_status": "NOT_STARTED",
+    "database_status": "PLANNED",
+    "testing_status": "SPECIFIED",
+    "dependencies": [
+      "FG-02"
+    ],
+    "documents": [
+      "04-features/FG-04-workspace/PRODUCT-SPEC.md",
+      "04-features/FG-04-workspace/USER-FLOWS.md",
+      "04-features/FG-04-workspace/BUSINESS-RULES.md",
+      "04-features/FG-04-workspace/STATE-MACHINES.md",
+      "04-features/FG-04-workspace/DATA-MODEL.md",
+      "04-features/FG-04-workspace/CONTRACTS.md",
+      "04-features/FG-04-workspace/DEPENDENCIES.md",
+      "04-features/FG-04-workspace/ACCEPTANCE-CRITERIA.md",
+      "04-features/FG-04-workspace/TEST-PLAN.md",
+      "04-features/FG-04-workspace/IMPLEMENTATION-PLAN.md",
+      "04-features/FG-04-workspace/README.md"
+    ],
+    "user_flows": [
+      "UF-WSP-001",
+      "UF-WSP-002"
+    ],
+    "business_rules": [
+      "BR-WSP-001",
+      "BR-WSP-002"
+    ],
+    "database_entities": [
+      "tenants"
+    ],
+    "api_contracts": [
+      "API-WSP-001",
+      "API-WSP-002"
+    ],
+    "bdd_scenarios": [
+      "BDD-WSP-001",
+      "BDD-WSP-002",
+      "BDD-WSP-003",
+      "BDD-WSP-004",
+      "BDD-WSP-005",
+      "BDD-WSP-006"
+    ],
+    "test_cases": [
+      "UT-WSP-001",
+      "IT-WSP-001",
+      "E2E-WSP-001",
+      "K6-WSP-001",
+      "UT-WSP-002",
+      "IT-WSP-002",
+      "E2E-WSP-002",
+      "K6-WSP-002"
+    ],
+    "tasks": [
+      "TASK-WSP-001",
+      "TASK-WSP-002"
+    ],
+    "future_branches": [
+      "feat/fg04-task-wsp-001-workspace",
+      "feat/fg04-task-wsp-002-switch-active-workspace"
+    ],
+    "blockers": [
+      "FG-02"
+    ],
+    "evidence": [],
+    "capabilities": [
+      "CAP-WSP-001",
+      "CAP-WSP-002",
+      "CAP-WSP-003",
+      "CAP-WSP-004",
+      "CAP-WSP-005",
+      "CAP-WSP-006",
+      "CAP-WSP-007",
+      "CAP-WSP-008",
+      "CAP-WSP-009",
+      "CAP-WSP-010",
+      "CAP-WSP-011",
+      "CAP-WSP-012",
+      "CAP-WSP-013",
+      "CAP-WSP-014",
+      "CAP-WSP-015",
+      "CAP-WSP-016",
+      "CAP-WSP-017"
+    ],
+    "stories": [
+      "US-WSP-001",
+      "US-WSP-002"
+    ],
+    "state_machines": [
+      "SM-WSP-001"
+    ]
+  },
+  {
+    "id": "FG-05",
+    "name": "ADAPTIVE BUSINESS COMMAND CENTER",
+    "slug": "command-center",
+    "domain": "CMD",
+    "description": "memilih periode ringkasan penjualan",
+    "priority": "P0",
+    "release_scope": "CORE",
+    "phase": 3,
+    "owner_role": "Backend Engineer",
+    "specification_status": "DRAFT",
+    "implementation_status": "NOT_STARTED",
+    "database_status": "PLANNED",
+    "testing_status": "SPECIFIED",
+    "dependencies": [
+      "FG-17"
+    ],
+    "documents": [
+      "04-features/FG-05-command-center/PRODUCT-SPEC.md",
+      "04-features/FG-05-command-center/USER-FLOWS.md",
+      "04-features/FG-05-command-center/BUSINESS-RULES.md",
+      "04-features/FG-05-command-center/STATE-MACHINES.md",
+      "04-features/FG-05-command-center/DATA-MODEL.md",
+      "04-features/FG-05-command-center/CONTRACTS.md",
+      "04-features/FG-05-command-center/DEPENDENCIES.md",
+      "04-features/FG-05-command-center/ACCEPTANCE-CRITERIA.md",
+      "04-features/FG-05-command-center/TEST-PLAN.md",
+      "04-features/FG-05-command-center/IMPLEMENTATION-PLAN.md",
+      "04-features/FG-05-command-center/README.md"
+    ],
+    "user_flows": [
+      "UF-CMD-001",
+      "UF-CMD-002"
+    ],
+    "business_rules": [
+      "BR-CMD-001",
+      "BR-CMD-002"
+    ],
+    "database_entities": [
+      "metric_snapshots"
+    ],
+    "api_contracts": [
+      "API-CMD-001",
+      "API-CMD-002"
+    ],
+    "bdd_scenarios": [
+      "BDD-CMD-001",
+      "BDD-CMD-002",
+      "BDD-CMD-003",
+      "BDD-CMD-004",
+      "BDD-CMD-005",
+      "BDD-CMD-006"
+    ],
+    "test_cases": [
+      "UT-CMD-001",
+      "IT-CMD-001",
+      "E2E-CMD-001",
+      "K6-CMD-001",
+      "UT-CMD-002",
+      "IT-CMD-002",
+      "E2E-CMD-002",
+      "K6-CMD-002"
+    ],
+    "tasks": [
+      "TASK-CMD-001",
+      "TASK-CMD-002"
+    ],
+    "future_branches": [
+      "feat/fg05-task-cmd-001-command-center",
+      "feat/fg05-task-cmd-002-save-a-preferred-summary-period"
+    ],
+    "blockers": [
+      "FG-17"
+    ],
+    "evidence": [],
+    "capabilities": [
+      "CAP-CMD-001",
+      "CAP-CMD-002",
+      "CAP-CMD-003",
+      "CAP-CMD-004",
+      "CAP-CMD-005",
+      "CAP-CMD-006",
+      "CAP-CMD-007",
+      "CAP-CMD-008",
+      "CAP-CMD-009",
+      "CAP-CMD-010",
+      "CAP-CMD-011",
+      "CAP-CMD-012",
+      "CAP-CMD-013",
+      "CAP-CMD-014",
+      "CAP-CMD-015",
+      "CAP-CMD-016",
+      "CAP-CMD-017",
+      "CAP-CMD-018",
+      "CAP-CMD-019",
+      "CAP-CMD-020",
+      "CAP-CMD-021"
+    ],
+    "stories": [
+      "US-CMD-001",
+      "US-CMD-002"
+    ],
+    "state_machines": [
+      "SM-CMD-001"
+    ]
+  },
+  {
+    "id": "FG-06",
+    "name": "AI BUSINESS COPILOT",
+    "slug": "copilot",
+    "domain": "COP",
+    "description": "menanyakan kebijakan retur",
+    "priority": "P0",
+    "release_scope": "CORE",
+    "phase": 5,
+    "owner_role": "AI Engineer",
+    "specification_status": "DRAFT",
+    "implementation_status": "NOT_STARTED",
+    "database_status": "PLANNED",
+    "testing_status": "SPECIFIED",
+    "dependencies": [
+      "FG-26"
+    ],
+    "documents": [
+      "04-features/FG-06-copilot/PRODUCT-SPEC.md",
+      "04-features/FG-06-copilot/USER-FLOWS.md",
+      "04-features/FG-06-copilot/BUSINESS-RULES.md",
+      "04-features/FG-06-copilot/STATE-MACHINES.md",
+      "04-features/FG-06-copilot/DATA-MODEL.md",
+      "04-features/FG-06-copilot/CONTRACTS.md",
+      "04-features/FG-06-copilot/DEPENDENCIES.md",
+      "04-features/FG-06-copilot/ACCEPTANCE-CRITERIA.md",
+      "04-features/FG-06-copilot/TEST-PLAN.md",
+      "04-features/FG-06-copilot/IMPLEMENTATION-PLAN.md",
+      "04-features/FG-06-copilot/README.md"
+    ],
+    "user_flows": [
+      "UF-COP-001",
+      "UF-COP-002"
+    ],
+    "business_rules": [
+      "BR-COP-001",
+      "BR-COP-002"
+    ],
+    "database_entities": [
+      "conversation_threads"
+    ],
+    "api_contracts": [
+      "API-COP-001",
+      "API-COP-002"
+    ],
+    "bdd_scenarios": [
+      "BDD-COP-001",
+      "BDD-COP-002",
+      "BDD-COP-003",
+      "BDD-COP-004",
+      "BDD-COP-005",
+      "BDD-COP-006"
+    ],
+    "test_cases": [
+      "UT-COP-001",
+      "IT-COP-001",
+      "E2E-COP-001",
+      "K6-COP-001",
+      "UT-COP-002",
+      "IT-COP-002",
+      "E2E-COP-002",
+      "K6-COP-002"
+    ],
+    "tasks": [
+      "TASK-COP-001",
+      "TASK-COP-002"
+    ],
+    "future_branches": [
+      "feat/fg06-task-cop-001-copilot",
+      "feat/fg06-task-cop-002-answer-a-business-question-with"
+    ],
+    "blockers": [
+      "FG-26"
+    ],
+    "evidence": [],
+    "capabilities": [
+      "CAP-COP-001",
+      "CAP-COP-002",
+      "CAP-COP-003",
+      "CAP-COP-004",
+      "CAP-COP-005",
+      "CAP-COP-006",
+      "CAP-COP-007",
+      "CAP-COP-008",
+      "CAP-COP-009",
+      "CAP-COP-010",
+      "CAP-COP-011",
+      "CAP-COP-012",
+      "CAP-COP-013",
+      "CAP-COP-014",
+      "CAP-COP-015",
+      "CAP-COP-016",
+      "CAP-COP-017",
+      "CAP-COP-018",
+      "CAP-COP-019",
+      "CAP-COP-020",
+      "CAP-COP-021",
+      "CAP-COP-022",
+      "CAP-COP-023",
+      "CAP-COP-024",
+      "CAP-COP-025",
+      "CAP-COP-026"
+    ],
+    "stories": [
+      "US-COP-001",
+      "US-COP-002"
+    ],
+    "state_machines": [
+      "SM-COP-001"
+    ]
+  },
+  {
+    "id": "FG-07",
+    "name": "STRATEGY WORKSPACE",
+    "slug": "strategy",
+    "domain": "STR",
+    "description": "menentukan target margin dan tenggat",
+    "priority": "P0",
+    "release_scope": "CORE",
+    "phase": 6,
+    "owner_role": "Backend Engineer",
+    "specification_status": "DRAFT",
+    "implementation_status": "NOT_STARTED",
+    "database_status": "PLANNED",
+    "testing_status": "SPECIFIED",
+    "dependencies": [
+      "FG-18"
+    ],
+    "documents": [
+      "04-features/FG-07-strategy/PRODUCT-SPEC.md",
+      "04-features/FG-07-strategy/USER-FLOWS.md",
+      "04-features/FG-07-strategy/BUSINESS-RULES.md",
+      "04-features/FG-07-strategy/STATE-MACHINES.md",
+      "04-features/FG-07-strategy/DATA-MODEL.md",
+      "04-features/FG-07-strategy/CONTRACTS.md",
+      "04-features/FG-07-strategy/DEPENDENCIES.md",
+      "04-features/FG-07-strategy/ACCEPTANCE-CRITERIA.md",
+      "04-features/FG-07-strategy/TEST-PLAN.md",
+      "04-features/FG-07-strategy/IMPLEMENTATION-PLAN.md",
+      "04-features/FG-07-strategy/README.md"
+    ],
+    "user_flows": [
+      "UF-STR-001",
+      "UF-STR-002"
+    ],
+    "business_rules": [
+      "BR-STR-001",
+      "BR-STR-002"
+    ],
+    "database_entities": [
+      "strategic_plans"
+    ],
+    "api_contracts": [
+      "API-STR-001",
+      "API-STR-002"
+    ],
+    "bdd_scenarios": [
+      "BDD-STR-001",
+      "BDD-STR-002",
+      "BDD-STR-003",
+      "BDD-STR-004",
+      "BDD-STR-005",
+      "BDD-STR-006"
+    ],
+    "test_cases": [
+      "UT-STR-001",
+      "IT-STR-001",
+      "E2E-STR-001",
+      "K6-STR-001",
+      "UT-STR-002",
+      "IT-STR-002",
+      "E2E-STR-002",
+      "K6-STR-002"
+    ],
+    "tasks": [
+      "TASK-STR-001",
+      "TASK-STR-002"
+    ],
+    "future_branches": [
+      "feat/fg07-task-str-001-strategy",
+      "feat/fg07-task-str-002-review-strategy-progress-against"
+    ],
+    "blockers": [
+      "FG-18"
+    ],
+    "evidence": [],
+    "capabilities": [
+      "CAP-STR-001",
+      "CAP-STR-002",
+      "CAP-STR-003",
+      "CAP-STR-004",
+      "CAP-STR-005",
+      "CAP-STR-006",
+      "CAP-STR-007",
+      "CAP-STR-008",
+      "CAP-STR-009",
+      "CAP-STR-010",
+      "CAP-STR-011",
+      "CAP-STR-012",
+      "CAP-STR-013",
+      "CAP-STR-014",
+      "CAP-STR-015",
+      "CAP-STR-016",
+      "CAP-STR-017",
+      "CAP-STR-018"
+    ],
+    "stories": [
+      "US-STR-001",
+      "US-STR-002"
+    ],
+    "state_machines": [
+      "SM-STR-001"
+    ]
+  },
+  {
+    "id": "FG-08",
+    "name": "MARKET INTELLIGENCE",
+    "slug": "market-intelligence",
+    "domain": "MKT",
+    "description": "mencatat harga pesaing beserta sumber",
+    "priority": "P0",
+    "release_scope": "CORE",
+    "phase": 6,
+    "owner_role": "Backend Engineer",
+    "specification_status": "DRAFT",
+    "implementation_status": "NOT_STARTED",
+    "database_status": "PLANNED",
+    "testing_status": "SPECIFIED",
+    "dependencies": [
+      "FG-04"
+    ],
+    "documents": [
+      "04-features/FG-08-market-intelligence/PRODUCT-SPEC.md",
+      "04-features/FG-08-market-intelligence/USER-FLOWS.md",
+      "04-features/FG-08-market-intelligence/BUSINESS-RULES.md",
+      "04-features/FG-08-market-intelligence/STATE-MACHINES.md",
+      "04-features/FG-08-market-intelligence/DATA-MODEL.md",
+      "04-features/FG-08-market-intelligence/CONTRACTS.md",
+      "04-features/FG-08-market-intelligence/DEPENDENCIES.md",
+      "04-features/FG-08-market-intelligence/ACCEPTANCE-CRITERIA.md",
+      "04-features/FG-08-market-intelligence/TEST-PLAN.md",
+      "04-features/FG-08-market-intelligence/IMPLEMENTATION-PLAN.md",
+      "04-features/FG-08-market-intelligence/README.md"
+    ],
+    "user_flows": [
+      "UF-MKT-001",
+      "UF-MKT-002"
+    ],
+    "business_rules": [
+      "BR-MKT-001",
+      "BR-MKT-002"
+    ],
+    "database_entities": [
+      "market_observations"
+    ],
+    "api_contracts": [
+      "API-MKT-001",
+      "API-MKT-002"
+    ],
+    "bdd_scenarios": [
+      "BDD-MKT-001",
+      "BDD-MKT-002",
+      "BDD-MKT-003",
+      "BDD-MKT-004",
+      "BDD-MKT-005",
+      "BDD-MKT-006"
+    ],
+    "test_cases": [
+      "UT-MKT-001",
+      "IT-MKT-001",
+      "E2E-MKT-001",
+      "K6-MKT-001",
+      "UT-MKT-002",
+      "IT-MKT-002",
+      "E2E-MKT-002",
+      "K6-MKT-002"
+    ],
+    "tasks": [
+      "TASK-MKT-001",
+      "TASK-MKT-002"
+    ],
+    "future_branches": [
+      "feat/fg08-task-mkt-001-market-intelligence",
+      "feat/fg08-task-mkt-002-compare-competitor-price-observa"
+    ],
+    "blockers": [
+      "FG-04"
+    ],
+    "evidence": [],
+    "capabilities": [
+      "CAP-MKT-001",
+      "CAP-MKT-002",
+      "CAP-MKT-003",
+      "CAP-MKT-004",
+      "CAP-MKT-005",
+      "CAP-MKT-006",
+      "CAP-MKT-007",
+      "CAP-MKT-008",
+      "CAP-MKT-009",
+      "CAP-MKT-010",
+      "CAP-MKT-011",
+      "CAP-MKT-012",
+      "CAP-MKT-013",
+      "CAP-MKT-014",
+      "CAP-MKT-015"
+    ],
+    "stories": [
+      "US-MKT-001",
+      "US-MKT-002"
+    ],
+    "state_machines": [
+      "SM-MKT-001"
+    ]
+  },
+  {
+    "id": "FG-09",
+    "name": "MARKETING STUDIO",
+    "slug": "marketing",
+    "domain": "CAM",
+    "description": "menyusun kampanye dengan batas biaya",
+    "priority": "P0",
+    "release_scope": "CORE",
+    "phase": 6,
+    "owner_role": "Backend Engineer",
+    "specification_status": "DRAFT",
+    "implementation_status": "NOT_STARTED",
+    "database_status": "PLANNED",
+    "testing_status": "SPECIFIED",
+    "dependencies": [
+      "FG-07"
+    ],
+    "documents": [
+      "04-features/FG-09-marketing/PRODUCT-SPEC.md",
+      "04-features/FG-09-marketing/USER-FLOWS.md",
+      "04-features/FG-09-marketing/BUSINESS-RULES.md",
+      "04-features/FG-09-marketing/STATE-MACHINES.md",
+      "04-features/FG-09-marketing/DATA-MODEL.md",
+      "04-features/FG-09-marketing/CONTRACTS.md",
+      "04-features/FG-09-marketing/DEPENDENCIES.md",
+      "04-features/FG-09-marketing/ACCEPTANCE-CRITERIA.md",
+      "04-features/FG-09-marketing/TEST-PLAN.md",
+      "04-features/FG-09-marketing/IMPLEMENTATION-PLAN.md",
+      "04-features/FG-09-marketing/README.md"
+    ],
+    "user_flows": [
+      "UF-CAM-001",
+      "UF-CAM-002"
+    ],
+    "business_rules": [
+      "BR-CAM-001",
+      "BR-CAM-002"
+    ],
+    "database_entities": [
+      "campaigns"
+    ],
+    "api_contracts": [
+      "API-CAM-001",
+      "API-CAM-002"
+    ],
+    "bdd_scenarios": [
+      "BDD-CAM-001",
+      "BDD-CAM-002",
+      "BDD-CAM-003",
+      "BDD-CAM-004",
+      "BDD-CAM-005",
+      "BDD-CAM-006"
+    ],
+    "test_cases": [
+      "UT-CAM-001",
+      "IT-CAM-001",
+      "E2E-CAM-001",
+      "K6-CAM-001",
+      "UT-CAM-002",
+      "IT-CAM-002",
+      "E2E-CAM-002",
+      "K6-CAM-002"
+    ],
+    "tasks": [
+      "TASK-CAM-001",
+      "TASK-CAM-002"
+    ],
+    "future_branches": [
+      "feat/fg09-task-cam-001-marketing",
+      "feat/fg09-task-cam-002-approve-campaign-before-scheduli"
+    ],
+    "blockers": [
+      "FG-07"
+    ],
+    "evidence": [],
+    "capabilities": [
+      "CAP-CAM-001",
+      "CAP-CAM-002",
+      "CAP-CAM-003",
+      "CAP-CAM-004",
+      "CAP-CAM-005",
+      "CAP-CAM-006",
+      "CAP-CAM-007",
+      "CAP-CAM-008",
+      "CAP-CAM-009",
+      "CAP-CAM-010",
+      "CAP-CAM-011",
+      "CAP-CAM-012",
+      "CAP-CAM-013",
+      "CAP-CAM-014",
+      "CAP-CAM-015",
+      "CAP-CAM-016",
+      "CAP-CAM-017",
+      "CAP-CAM-018",
+      "CAP-CAM-019",
+      "CAP-CAM-020",
+      "CAP-CAM-021",
+      "CAP-CAM-022"
+    ],
+    "stories": [
+      "US-CAM-001",
+      "US-CAM-002"
+    ],
+    "state_machines": [
+      "SM-CAM-001"
+    ]
+  },
+  {
+    "id": "FG-10",
+    "name": "SALES AND ORDER MANAGEMENT",
+    "slug": "sales",
+    "domain": "SAL",
+    "description": "mengonfirmasi dua unit produk dalam pesanan",
+    "priority": "P0",
+    "release_scope": "CORE",
+    "phase": 2,
+    "owner_role": "Backend Engineer",
+    "specification_status": "DRAFT",
+    "implementation_status": "NOT_STARTED",
+    "database_status": "PLANNED",
+    "testing_status": "SPECIFIED",
+    "dependencies": [
+      "FG-12",
+      "FG-13"
+    ],
+    "documents": [
+      "04-features/FG-10-sales/PRODUCT-SPEC.md",
+      "04-features/FG-10-sales/USER-FLOWS.md",
+      "04-features/FG-10-sales/BUSINESS-RULES.md",
+      "04-features/FG-10-sales/STATE-MACHINES.md",
+      "04-features/FG-10-sales/DATA-MODEL.md",
+      "04-features/FG-10-sales/CONTRACTS.md",
+      "04-features/FG-10-sales/DEPENDENCIES.md",
+      "04-features/FG-10-sales/ACCEPTANCE-CRITERIA.md",
+      "04-features/FG-10-sales/TEST-PLAN.md",
+      "04-features/FG-10-sales/IMPLEMENTATION-PLAN.md",
+      "04-features/FG-10-sales/README.md"
+    ],
+    "user_flows": [
+      "UF-SAL-001",
+      "UF-SAL-002",
+      "UF-SAL-003",
+      "UF-SAL-004",
+      "UF-SAL-005"
+    ],
+    "business_rules": [
+      "BR-SAL-001",
+      "BR-SAL-002",
+      "BR-SAL-003",
+      "BR-SAL-004",
+      "BR-SAL-005"
+    ],
+    "database_entities": [
+      "orders",
+      "order_items",
+      "order_status_history",
+      "payments",
+      "payment_allocations",
+      "fulfillments",
+      "fulfillment_items",
+      "returns",
+      "return_items",
+      "refunds",
+      "stock_reservations"
+    ],
+    "api_contracts": [
+      "API-SAL-001",
+      "API-SAL-002",
+      "API-SAL-003",
+      "API-SAL-004",
+      "API-SAL-005"
+    ],
+    "bdd_scenarios": [
+      "BDD-SAL-001",
+      "BDD-SAL-002",
+      "BDD-SAL-003",
+      "BDD-SAL-004",
+      "BDD-SAL-005",
+      "BDD-SAL-006",
+      "BDD-SAL-007",
+      "BDD-SAL-008",
+      "BDD-SAL-009",
+      "BDD-SAL-010",
+      "BDD-SAL-011",
+      "BDD-SAL-012",
+      "BDD-SAL-013"
+    ],
+    "test_cases": [
+      "UT-SAL-001",
+      "IT-SAL-001",
+      "E2E-SAL-001",
+      "K6-SAL-001",
+      "UT-SAL-002",
+      "IT-SAL-002",
+      "E2E-SAL-002",
+      "K6-SAL-002",
+      "UT-SAL-003",
+      "IT-SAL-003",
+      "E2E-SAL-003",
+      "K6-SAL-003",
+      "UT-SAL-004",
+      "IT-SAL-004",
+      "E2E-SAL-004",
+      "K6-SAL-004",
+      "UT-SAL-005",
+      "IT-SAL-005",
+      "E2E-SAL-005",
+      "K6-SAL-005"
+    ],
+    "tasks": [
+      "TASK-SAL-001",
+      "TASK-SAL-002",
+      "TASK-SAL-003",
+      "TASK-SAL-004",
+      "TASK-SAL-005"
+    ],
+    "future_branches": [
+      "feat/fg10-task-sal-001-sales",
+      "feat/fg10-task-sal-002-cancel-an-order-before-fulfillme",
+      "feat/fg10-task-sal-003-order-payment",
+      "feat/fg10-task-sal-004-return-refund",
+      "feat/fg10-task-sal-005-order-fulfillment"
+    ],
+    "blockers": [
+      "FG-12",
+      "FG-13"
+    ],
+    "evidence": [],
+    "capabilities": [
+      "CAP-SAL-001",
+      "CAP-SAL-002",
+      "CAP-SAL-003",
+      "CAP-SAL-004",
+      "CAP-SAL-005",
+      "CAP-SAL-006",
+      "CAP-SAL-007",
+      "CAP-SAL-008",
+      "CAP-SAL-009",
+      "CAP-SAL-010",
+      "CAP-SAL-011",
+      "CAP-SAL-012",
+      "CAP-SAL-013",
+      "CAP-SAL-014",
+      "CAP-SAL-015",
+      "CAP-SAL-016",
+      "CAP-SAL-017",
+      "CAP-SAL-018",
+      "CAP-SAL-019",
+      "CAP-SAL-020",
+      "CAP-SAL-021",
+      "CAP-SAL-022",
+      "CAP-SAL-023",
+      "CAP-SAL-024",
+      "CAP-SAL-025",
+      "CAP-SAL-026",
+      "CAP-SAL-027",
+      "CAP-SAL-028",
+      "CAP-SAL-029",
+      "CAP-SAL-030",
+      "CAP-SAL-031"
+    ],
+    "stories": [
+      "US-SAL-001",
+      "US-SAL-002",
+      "US-SAL-003",
+      "US-SAL-004",
+      "US-SAL-005"
+    ],
+    "state_machines": [
+      "SM-SAL-001",
+      "SM-SAL-002",
+      "SM-SAL-003",
+      "SM-SAL-004",
+      "SM-SAL-005"
+    ]
+  },
+  {
+    "id": "FG-11",
+    "name": "LEADS AND UNIFIED INBOX",
+    "slug": "inbox",
+    "domain": "INB",
+    "description": "menautkan percakapan ke pelanggan",
+    "priority": "P0",
+    "release_scope": "CORE",
+    "phase": 2,
+    "owner_role": "Backend Engineer",
+    "specification_status": "DRAFT",
+    "implementation_status": "NOT_STARTED",
+    "database_status": "PLANNED",
+    "testing_status": "SPECIFIED",
+    "dependencies": [
+      "FG-12"
+    ],
+    "documents": [
+      "04-features/FG-11-inbox/PRODUCT-SPEC.md",
+      "04-features/FG-11-inbox/USER-FLOWS.md",
+      "04-features/FG-11-inbox/BUSINESS-RULES.md",
+      "04-features/FG-11-inbox/STATE-MACHINES.md",
+      "04-features/FG-11-inbox/DATA-MODEL.md",
+      "04-features/FG-11-inbox/CONTRACTS.md",
+      "04-features/FG-11-inbox/DEPENDENCIES.md",
+      "04-features/FG-11-inbox/ACCEPTANCE-CRITERIA.md",
+      "04-features/FG-11-inbox/TEST-PLAN.md",
+      "04-features/FG-11-inbox/IMPLEMENTATION-PLAN.md",
+      "04-features/FG-11-inbox/README.md"
+    ],
+    "user_flows": [
+      "UF-INB-001",
+      "UF-INB-002"
+    ],
+    "business_rules": [
+      "BR-INB-001",
+      "BR-INB-002"
+    ],
+    "database_entities": [
+      "conversations"
+    ],
+    "api_contracts": [
+      "API-INB-001",
+      "API-INB-002"
+    ],
+    "bdd_scenarios": [
+      "BDD-INB-001",
+      "BDD-INB-002",
+      "BDD-INB-003",
+      "BDD-INB-004",
+      "BDD-INB-005",
+      "BDD-INB-006"
+    ],
+    "test_cases": [
+      "UT-INB-001",
+      "IT-INB-001",
+      "E2E-INB-001",
+      "K6-INB-001",
+      "UT-INB-002",
+      "IT-INB-002",
+      "E2E-INB-002",
+      "K6-INB-002"
+    ],
+    "tasks": [
+      "TASK-INB-001",
+      "TASK-INB-002"
+    ],
+    "future_branches": [
+      "feat/fg11-task-inb-001-inbox",
+      "feat/fg11-task-inb-002-assign-a-lead-to-an-active-staff"
+    ],
+    "blockers": [
+      "FG-12"
+    ],
+    "evidence": [],
+    "capabilities": [
+      "CAP-INB-001",
+      "CAP-INB-002",
+      "CAP-INB-003",
+      "CAP-INB-004",
+      "CAP-INB-005",
+      "CAP-INB-006",
+      "CAP-INB-007",
+      "CAP-INB-008",
+      "CAP-INB-009",
+      "CAP-INB-010",
+      "CAP-INB-011",
+      "CAP-INB-012",
+      "CAP-INB-013",
+      "CAP-INB-014",
+      "CAP-INB-015",
+      "CAP-INB-016",
+      "CAP-INB-017",
+      "CAP-INB-018",
+      "CAP-INB-019"
+    ],
+    "stories": [
+      "US-INB-001",
+      "US-INB-002"
+    ],
+    "state_machines": [
+      "SM-INB-001"
+    ]
+  },
+  {
+    "id": "FG-12",
+    "name": "CUSTOMER INTELLIGENCE AND RETENTION",
+    "slug": "customers",
+    "domain": "CUS",
+    "description": "mencatat nama dan kode pelanggan",
+    "priority": "P0",
+    "release_scope": "CORE",
+    "phase": 2,
+    "owner_role": "Backend Engineer",
+    "specification_status": "DRAFT",
+    "implementation_status": "NOT_STARTED",
+    "database_status": "PLANNED",
+    "testing_status": "SPECIFIED",
+    "dependencies": [
+      "FG-04"
+    ],
+    "documents": [
+      "04-features/FG-12-customers/PRODUCT-SPEC.md",
+      "04-features/FG-12-customers/USER-FLOWS.md",
+      "04-features/FG-12-customers/BUSINESS-RULES.md",
+      "04-features/FG-12-customers/STATE-MACHINES.md",
+      "04-features/FG-12-customers/DATA-MODEL.md",
+      "04-features/FG-12-customers/CONTRACTS.md",
+      "04-features/FG-12-customers/DEPENDENCIES.md",
+      "04-features/FG-12-customers/ACCEPTANCE-CRITERIA.md",
+      "04-features/FG-12-customers/TEST-PLAN.md",
+      "04-features/FG-12-customers/IMPLEMENTATION-PLAN.md",
+      "04-features/FG-12-customers/README.md"
+    ],
+    "user_flows": [
+      "UF-CUS-001",
+      "UF-CUS-002"
+    ],
+    "business_rules": [
+      "BR-CUS-001",
+      "BR-CUS-002"
+    ],
+    "database_entities": [
+      "customers"
+    ],
+    "api_contracts": [
+      "API-CUS-001",
+      "API-CUS-002"
+    ],
+    "bdd_scenarios": [
+      "BDD-CUS-001",
+      "BDD-CUS-002",
+      "BDD-CUS-003",
+      "BDD-CUS-004",
+      "BDD-CUS-005",
+      "BDD-CUS-006"
+    ],
+    "test_cases": [
+      "UT-CUS-001",
+      "IT-CUS-001",
+      "E2E-CUS-001",
+      "K6-CUS-001",
+      "UT-CUS-002",
+      "IT-CUS-002",
+      "E2E-CUS-002",
+      "K6-CUS-002"
+    ],
+    "tasks": [
+      "TASK-CUS-001",
+      "TASK-CUS-002"
+    ],
+    "future_branches": [
+      "feat/fg12-task-cus-001-customers",
+      "feat/fg12-task-cus-002-update-customer-contact-with-con"
+    ],
+    "blockers": [
+      "FG-04"
+    ],
+    "evidence": [],
+    "capabilities": [
+      "CAP-CUS-001",
+      "CAP-CUS-002",
+      "CAP-CUS-003",
+      "CAP-CUS-004",
+      "CAP-CUS-005",
+      "CAP-CUS-006",
+      "CAP-CUS-007",
+      "CAP-CUS-008",
+      "CAP-CUS-009",
+      "CAP-CUS-010",
+      "CAP-CUS-011",
+      "CAP-CUS-012",
+      "CAP-CUS-013",
+      "CAP-CUS-014",
+      "CAP-CUS-015",
+      "CAP-CUS-016",
+      "CAP-CUS-017",
+      "CAP-CUS-018",
+      "CAP-CUS-019"
+    ],
+    "stories": [
+      "US-CUS-001",
+      "US-CUS-002"
+    ],
+    "state_machines": [
+      "SM-CUS-001"
+    ]
+  },
+  {
+    "id": "FG-13",
+    "name": "PRODUCT AND SERVICE CATALOG",
+    "slug": "catalog",
+    "domain": "PRD",
+    "description": "mendaftarkan SKU dan nama produk",
+    "priority": "P0",
+    "release_scope": "CORE",
+    "phase": 2,
+    "owner_role": "Backend Engineer",
+    "specification_status": "DRAFT",
+    "implementation_status": "NOT_STARTED",
+    "database_status": "PLANNED",
+    "testing_status": "SPECIFIED",
+    "dependencies": [
+      "FG-04"
+    ],
+    "documents": [
+      "04-features/FG-13-catalog/PRODUCT-SPEC.md",
+      "04-features/FG-13-catalog/USER-FLOWS.md",
+      "04-features/FG-13-catalog/BUSINESS-RULES.md",
+      "04-features/FG-13-catalog/STATE-MACHINES.md",
+      "04-features/FG-13-catalog/DATA-MODEL.md",
+      "04-features/FG-13-catalog/CONTRACTS.md",
+      "04-features/FG-13-catalog/DEPENDENCIES.md",
+      "04-features/FG-13-catalog/ACCEPTANCE-CRITERIA.md",
+      "04-features/FG-13-catalog/TEST-PLAN.md",
+      "04-features/FG-13-catalog/IMPLEMENTATION-PLAN.md",
+      "04-features/FG-13-catalog/README.md"
+    ],
+    "user_flows": [
+      "UF-PRD-001",
+      "UF-PRD-002"
+    ],
+    "business_rules": [
+      "BR-PRD-001",
+      "BR-PRD-002"
+    ],
+    "database_entities": [
+      "products"
+    ],
+    "api_contracts": [
+      "API-PRD-001",
+      "API-PRD-002"
+    ],
+    "bdd_scenarios": [
+      "BDD-PRD-001",
+      "BDD-PRD-002",
+      "BDD-PRD-003",
+      "BDD-PRD-004",
+      "BDD-PRD-005",
+      "BDD-PRD-006"
+    ],
+    "test_cases": [
+      "UT-PRD-001",
+      "IT-PRD-001",
+      "E2E-PRD-001",
+      "K6-PRD-001",
+      "UT-PRD-002",
+      "IT-PRD-002",
+      "E2E-PRD-002",
+      "K6-PRD-002"
+    ],
+    "tasks": [
+      "TASK-PRD-001",
+      "TASK-PRD-002"
+    ],
+    "future_branches": [
+      "feat/fg13-task-prd-001-catalog",
+      "feat/fg13-task-prd-002-archive-product-without-deleting"
+    ],
+    "blockers": [
+      "FG-04"
+    ],
+    "evidence": [],
+    "capabilities": [
+      "CAP-PRD-001",
+      "CAP-PRD-002",
+      "CAP-PRD-003",
+      "CAP-PRD-004",
+      "CAP-PRD-005",
+      "CAP-PRD-006",
+      "CAP-PRD-007",
+      "CAP-PRD-008",
+      "CAP-PRD-009",
+      "CAP-PRD-010",
+      "CAP-PRD-011",
+      "CAP-PRD-012",
+      "CAP-PRD-013",
+      "CAP-PRD-014",
+      "CAP-PRD-015",
+      "CAP-PRD-016",
+      "CAP-PRD-017",
+      "CAP-PRD-018",
+      "CAP-PRD-019",
+      "CAP-PRD-020",
+      "CAP-PRD-021",
+      "CAP-PRD-022"
+    ],
+    "stories": [
+      "US-PRD-001",
+      "US-PRD-002"
+    ],
+    "state_machines": [
+      "SM-PRD-001"
+    ]
+  },
+  {
+    "id": "FG-14",
+    "name": "INVENTORY AND OPERATIONS",
+    "slug": "inventory",
+    "domain": "INV",
+    "description": "mencadangkan satu unit stok terakhir",
+    "priority": "P0",
+    "release_scope": "CORE",
+    "phase": 2,
+    "owner_role": "Backend Engineer",
+    "specification_status": "DRAFT",
+    "implementation_status": "NOT_STARTED",
+    "database_status": "PLANNED",
+    "testing_status": "SPECIFIED",
+    "dependencies": [
+      "FG-13"
+    ],
+    "documents": [
+      "04-features/FG-14-inventory/PRODUCT-SPEC.md",
+      "04-features/FG-14-inventory/USER-FLOWS.md",
+      "04-features/FG-14-inventory/BUSINESS-RULES.md",
+      "04-features/FG-14-inventory/STATE-MACHINES.md",
+      "04-features/FG-14-inventory/DATA-MODEL.md",
+      "04-features/FG-14-inventory/CONTRACTS.md",
+      "04-features/FG-14-inventory/DEPENDENCIES.md",
+      "04-features/FG-14-inventory/ACCEPTANCE-CRITERIA.md",
+      "04-features/FG-14-inventory/TEST-PLAN.md",
+      "04-features/FG-14-inventory/IMPLEMENTATION-PLAN.md",
+      "04-features/FG-14-inventory/README.md"
+    ],
+    "user_flows": [
+      "UF-INV-001",
+      "UF-INV-002",
+      "UF-INV-003",
+      "UF-INV-004"
+    ],
+    "business_rules": [
+      "BR-INV-001",
+      "BR-INV-002",
+      "BR-INV-003",
+      "BR-INV-004"
+    ],
+    "database_entities": [
+      "stock_balances"
+    ],
+    "api_contracts": [
+      "API-INV-001",
+      "API-INV-002",
+      "API-INV-003",
+      "API-INV-004"
+    ],
+    "bdd_scenarios": [
+      "BDD-INV-001",
+      "BDD-INV-002",
+      "BDD-INV-003",
+      "BDD-INV-004",
+      "BDD-INV-005",
+      "BDD-INV-006",
+      "BDD-INV-007",
+      "BDD-INV-008",
+      "BDD-INV-009",
+      "BDD-INV-010",
+      "BDD-INV-011"
+    ],
+    "test_cases": [
+      "UT-INV-001",
+      "IT-INV-001",
+      "E2E-INV-001",
+      "K6-INV-001",
+      "UT-INV-002",
+      "IT-INV-002",
+      "E2E-INV-002",
+      "K6-INV-002",
+      "UT-INV-003",
+      "IT-INV-003",
+      "E2E-INV-003",
+      "K6-INV-003",
+      "UT-INV-004",
+      "IT-INV-004",
+      "E2E-INV-004",
+      "K6-INV-004"
+    ],
+    "tasks": [
+      "TASK-INV-001",
+      "TASK-INV-002",
+      "TASK-INV-003",
+      "TASK-INV-004"
+    ],
+    "future_branches": [
+      "feat/fg14-task-inv-001-inventory",
+      "feat/fg14-task-inv-002-release-an-unused-stock-reservat",
+      "feat/fg14-task-inv-003-stock-transfer",
+      "feat/fg14-task-inv-004-stock-reconciliation"
+    ],
+    "blockers": [
+      "FG-13"
+    ],
+    "evidence": [],
+    "capabilities": [
+      "CAP-INV-001",
+      "CAP-INV-002",
+      "CAP-INV-003",
+      "CAP-INV-004",
+      "CAP-INV-005",
+      "CAP-INV-006",
+      "CAP-INV-007",
+      "CAP-INV-008",
+      "CAP-INV-009",
+      "CAP-INV-010",
+      "CAP-INV-011",
+      "CAP-INV-012",
+      "CAP-INV-013",
+      "CAP-INV-014",
+      "CAP-INV-015",
+      "CAP-INV-016",
+      "CAP-INV-017",
+      "CAP-INV-018",
+      "CAP-INV-019",
+      "CAP-INV-020",
+      "CAP-INV-021",
+      "CAP-INV-022",
+      "CAP-INV-023",
+      "CAP-INV-024",
+      "CAP-INV-025",
+      "CAP-INV-026",
+      "CAP-INV-027",
+      "CAP-INV-028"
+    ],
+    "stories": [
+      "US-INV-001",
+      "US-INV-002",
+      "US-INV-003",
+      "US-INV-004"
+    ],
+    "state_machines": [
+      "SM-INV-001",
+      "SM-INV-002",
+      "SM-INV-003",
+      "SM-INV-004"
+    ]
+  },
+  {
+    "id": "FG-15",
+    "name": "SUPPLIER AND PROCUREMENT",
+    "slug": "procurement",
+    "domain": "PUR",
+    "description": "mencatat pesanan pembelian ke pemasok",
+    "priority": "P0",
+    "release_scope": "CORE",
+    "phase": 2,
+    "owner_role": "Backend Engineer",
+    "specification_status": "DRAFT",
+    "implementation_status": "NOT_STARTED",
+    "database_status": "PLANNED",
+    "testing_status": "SPECIFIED",
+    "dependencies": [
+      "FG-13"
+    ],
+    "documents": [
+      "04-features/FG-15-procurement/PRODUCT-SPEC.md",
+      "04-features/FG-15-procurement/USER-FLOWS.md",
+      "04-features/FG-15-procurement/BUSINESS-RULES.md",
+      "04-features/FG-15-procurement/STATE-MACHINES.md",
+      "04-features/FG-15-procurement/DATA-MODEL.md",
+      "04-features/FG-15-procurement/CONTRACTS.md",
+      "04-features/FG-15-procurement/DEPENDENCIES.md",
+      "04-features/FG-15-procurement/ACCEPTANCE-CRITERIA.md",
+      "04-features/FG-15-procurement/TEST-PLAN.md",
+      "04-features/FG-15-procurement/IMPLEMENTATION-PLAN.md",
+      "04-features/FG-15-procurement/README.md"
+    ],
+    "user_flows": [
+      "UF-PUR-001",
+      "UF-PUR-002"
+    ],
+    "business_rules": [
+      "BR-PUR-001",
+      "BR-PUR-002"
+    ],
+    "database_entities": [
+      "purchase_orders"
+    ],
+    "api_contracts": [
+      "API-PUR-001",
+      "API-PUR-002"
+    ],
+    "bdd_scenarios": [
+      "BDD-PUR-001",
+      "BDD-PUR-002",
+      "BDD-PUR-003",
+      "BDD-PUR-004",
+      "BDD-PUR-005",
+      "BDD-PUR-006"
+    ],
+    "test_cases": [
+      "UT-PUR-001",
+      "IT-PUR-001",
+      "E2E-PUR-001",
+      "K6-PUR-001",
+      "UT-PUR-002",
+      "IT-PUR-002",
+      "E2E-PUR-002",
+      "K6-PUR-002"
+    ],
+    "tasks": [
+      "TASK-PUR-001",
+      "TASK-PUR-002"
+    ],
+    "future_branches": [
+      "feat/fg15-task-pur-001-procurement",
+      "feat/fg15-task-pur-002-record-partial-goods-receipt"
+    ],
+    "blockers": [
+      "FG-13"
+    ],
+    "evidence": [],
+    "capabilities": [
+      "CAP-PUR-001",
+      "CAP-PUR-002",
+      "CAP-PUR-003",
+      "CAP-PUR-004",
+      "CAP-PUR-005",
+      "CAP-PUR-006",
+      "CAP-PUR-007",
+      "CAP-PUR-008",
+      "CAP-PUR-009",
+      "CAP-PUR-010",
+      "CAP-PUR-011",
+      "CAP-PUR-012",
+      "CAP-PUR-013",
+      "CAP-PUR-014",
+      "CAP-PUR-015",
+      "CAP-PUR-016",
+      "CAP-PUR-017",
+      "CAP-PUR-018",
+      "CAP-PUR-019"
+    ],
+    "stories": [
+      "US-PUR-001",
+      "US-PUR-002"
+    ],
+    "state_machines": [
+      "SM-PUR-001"
+    ]
+  },
+  {
+    "id": "FG-16",
+    "name": "FINANCE AND PRICING",
+    "slug": "finance",
+    "domain": "FIN",
+    "description": "membukukan pengeluaran Rp25000",
+    "priority": "P0",
+    "release_scope": "CORE",
+    "phase": 2,
+    "owner_role": "Backend Engineer",
+    "specification_status": "DRAFT",
+    "implementation_status": "NOT_STARTED",
+    "database_status": "PLANNED",
+    "testing_status": "SPECIFIED",
+    "dependencies": [
+      "FG-04"
+    ],
+    "documents": [
+      "04-features/FG-16-finance/PRODUCT-SPEC.md",
+      "04-features/FG-16-finance/USER-FLOWS.md",
+      "04-features/FG-16-finance/BUSINESS-RULES.md",
+      "04-features/FG-16-finance/STATE-MACHINES.md",
+      "04-features/FG-16-finance/DATA-MODEL.md",
+      "04-features/FG-16-finance/CONTRACTS.md",
+      "04-features/FG-16-finance/DEPENDENCIES.md",
+      "04-features/FG-16-finance/ACCEPTANCE-CRITERIA.md",
+      "04-features/FG-16-finance/TEST-PLAN.md",
+      "04-features/FG-16-finance/IMPLEMENTATION-PLAN.md",
+      "04-features/FG-16-finance/README.md"
+    ],
+    "user_flows": [
+      "UF-FIN-001",
+      "UF-FIN-002"
+    ],
+    "business_rules": [
+      "BR-FIN-001",
+      "BR-FIN-002"
+    ],
+    "database_entities": [
+      "financial_transactions"
+    ],
+    "api_contracts": [
+      "API-FIN-001",
+      "API-FIN-002"
+    ],
+    "bdd_scenarios": [
+      "BDD-FIN-001",
+      "BDD-FIN-002",
+      "BDD-FIN-003",
+      "BDD-FIN-004",
+      "BDD-FIN-005",
+      "BDD-FIN-006",
+      "BDD-FIN-007"
+    ],
+    "test_cases": [
+      "UT-FIN-001",
+      "IT-FIN-001",
+      "E2E-FIN-001",
+      "K6-FIN-001",
+      "UT-FIN-002",
+      "IT-FIN-002",
+      "E2E-FIN-002",
+      "K6-FIN-002"
+    ],
+    "tasks": [
+      "TASK-FIN-001",
+      "TASK-FIN-002"
+    ],
+    "future_branches": [
+      "feat/fg16-task-fin-001-finance",
+      "feat/fg16-task-fin-002-record-business-income"
+    ],
+    "blockers": [
+      "FG-04"
+    ],
+    "evidence": [],
+    "capabilities": [
+      "CAP-FIN-001",
+      "CAP-FIN-002",
+      "CAP-FIN-003",
+      "CAP-FIN-004",
+      "CAP-FIN-005",
+      "CAP-FIN-006",
+      "CAP-FIN-007",
+      "CAP-FIN-008",
+      "CAP-FIN-009",
+      "CAP-FIN-010",
+      "CAP-FIN-011",
+      "CAP-FIN-012",
+      "CAP-FIN-013",
+      "CAP-FIN-014",
+      "CAP-FIN-015",
+      "CAP-FIN-016",
+      "CAP-FIN-017",
+      "CAP-FIN-018",
+      "CAP-FIN-019",
+      "CAP-FIN-020",
+      "CAP-FIN-021",
+      "CAP-FIN-022",
+      "CAP-FIN-023",
+      "CAP-FIN-024",
+      "CAP-FIN-025",
+      "CAP-FIN-026",
+      "CAP-FIN-027",
+      "CAP-FIN-028",
+      "CAP-FIN-029"
+    ],
+    "stories": [
+      "US-FIN-001",
+      "US-FIN-002"
+    ],
+    "state_machines": [
+      "SM-FIN-001"
+    ]
+  },
+  {
+    "id": "FG-17",
+    "name": "BUSINESS INTELLIGENCE AND ANALYTICS",
+    "slug": "analytics",
+    "domain": "ANA",
+    "description": "menghitung omzet pesanan terpenuhi per hari",
+    "priority": "P0",
+    "release_scope": "CORE",
+    "phase": 3,
+    "owner_role": "Backend Engineer",
+    "specification_status": "DRAFT",
+    "implementation_status": "NOT_STARTED",
+    "database_status": "PLANNED",
+    "testing_status": "SPECIFIED",
+    "dependencies": [],
+    "documents": [
+      "04-features/FG-17-analytics/PRODUCT-SPEC.md",
+      "04-features/FG-17-analytics/USER-FLOWS.md",
+      "04-features/FG-17-analytics/BUSINESS-RULES.md",
+      "04-features/FG-17-analytics/STATE-MACHINES.md",
+      "04-features/FG-17-analytics/DATA-MODEL.md",
+      "04-features/FG-17-analytics/CONTRACTS.md",
+      "04-features/FG-17-analytics/DEPENDENCIES.md",
+      "04-features/FG-17-analytics/ACCEPTANCE-CRITERIA.md",
+      "04-features/FG-17-analytics/TEST-PLAN.md",
+      "04-features/FG-17-analytics/IMPLEMENTATION-PLAN.md",
+      "04-features/FG-17-analytics/README.md"
+    ],
+    "user_flows": [
+      "UF-ANA-001",
+      "UF-ANA-002"
+    ],
+    "business_rules": [
+      "BR-ANA-001",
+      "BR-ANA-002"
+    ],
+    "database_entities": [
+      "metric_snapshots"
+    ],
+    "api_contracts": [
+      "API-ANA-001",
+      "API-ANA-002"
+    ],
+    "bdd_scenarios": [
+      "BDD-ANA-001",
+      "BDD-ANA-002",
+      "BDD-ANA-003",
+      "BDD-ANA-004",
+      "BDD-ANA-005",
+      "BDD-ANA-006"
+    ],
+    "test_cases": [
+      "UT-ANA-001",
+      "IT-ANA-001",
+      "E2E-ANA-001",
+      "K6-ANA-001",
+      "UT-ANA-002",
+      "IT-ANA-002",
+      "E2E-ANA-002",
+      "K6-ANA-002"
+    ],
+    "tasks": [
+      "TASK-ANA-001",
+      "TASK-ANA-002"
+    ],
+    "future_branches": [
+      "feat/fg17-task-ana-001-analytics",
+      "feat/fg17-task-ana-002-compare-equivalent-periods"
+    ],
+    "blockers": [],
+    "evidence": [],
+    "capabilities": [
+      "CAP-ANA-001",
+      "CAP-ANA-002",
+      "CAP-ANA-003",
+      "CAP-ANA-004",
+      "CAP-ANA-005",
+      "CAP-ANA-006",
+      "CAP-ANA-007",
+      "CAP-ANA-008",
+      "CAP-ANA-009",
+      "CAP-ANA-010",
+      "CAP-ANA-011",
+      "CAP-ANA-012",
+      "CAP-ANA-013",
+      "CAP-ANA-014",
+      "CAP-ANA-015",
+      "CAP-ANA-016",
+      "CAP-ANA-017",
+      "CAP-ANA-018",
+      "CAP-ANA-019",
+      "CAP-ANA-020",
+      "CAP-ANA-021",
+      "CAP-ANA-022",
+      "CAP-ANA-023",
+      "CAP-ANA-024"
+    ],
+    "stories": [
+      "US-ANA-001",
+      "US-ANA-002"
+    ],
+    "state_machines": [
+      "SM-ANA-001"
+    ]
+  },
+  {
+    "id": "FG-18",
+    "name": "BUSINESS DIGITAL TWIN",
+    "slug": "digital-twin",
+    "domain": "TWN",
+    "description": "membekukan kondisi bisnis per tanggal",
+    "priority": "P0",
+    "release_scope": "CORE",
+    "phase": 3,
+    "owner_role": "Backend Engineer",
+    "specification_status": "DRAFT",
+    "implementation_status": "NOT_STARTED",
+    "database_status": "PLANNED",
+    "testing_status": "SPECIFIED",
+    "dependencies": [
+      "FG-17"
+    ],
+    "documents": [
+      "04-features/FG-18-digital-twin/PRODUCT-SPEC.md",
+      "04-features/FG-18-digital-twin/USER-FLOWS.md",
+      "04-features/FG-18-digital-twin/BUSINESS-RULES.md",
+      "04-features/FG-18-digital-twin/STATE-MACHINES.md",
+      "04-features/FG-18-digital-twin/DATA-MODEL.md",
+      "04-features/FG-18-digital-twin/CONTRACTS.md",
+      "04-features/FG-18-digital-twin/DEPENDENCIES.md",
+      "04-features/FG-18-digital-twin/ACCEPTANCE-CRITERIA.md",
+      "04-features/FG-18-digital-twin/TEST-PLAN.md",
+      "04-features/FG-18-digital-twin/IMPLEMENTATION-PLAN.md",
+      "04-features/FG-18-digital-twin/README.md"
+    ],
+    "user_flows": [
+      "UF-TWN-001",
+      "UF-TWN-002"
+    ],
+    "business_rules": [
+      "BR-TWN-001",
+      "BR-TWN-002"
+    ],
+    "database_entities": [
+      "business_snapshots"
+    ],
+    "api_contracts": [
+      "API-TWN-001",
+      "API-TWN-002"
+    ],
+    "bdd_scenarios": [
+      "BDD-TWN-001",
+      "BDD-TWN-002",
+      "BDD-TWN-003",
+      "BDD-TWN-004",
+      "BDD-TWN-005",
+      "BDD-TWN-006"
+    ],
+    "test_cases": [
+      "UT-TWN-001",
+      "IT-TWN-001",
+      "E2E-TWN-001",
+      "K6-TWN-001",
+      "UT-TWN-002",
+      "IT-TWN-002",
+      "E2E-TWN-002",
+      "K6-TWN-002"
+    ],
+    "tasks": [
+      "TASK-TWN-001",
+      "TASK-TWN-002"
+    ],
+    "future_branches": [
+      "feat/fg18-task-twn-001-digital-twin",
+      "feat/fg18-task-twn-002-compare-deterministic-business-s"
+    ],
+    "blockers": [
+      "FG-17"
+    ],
+    "evidence": [],
+    "capabilities": [
+      "CAP-TWN-001",
+      "CAP-TWN-002",
+      "CAP-TWN-003",
+      "CAP-TWN-004",
+      "CAP-TWN-005",
+      "CAP-TWN-006",
+      "CAP-TWN-007",
+      "CAP-TWN-008",
+      "CAP-TWN-009",
+      "CAP-TWN-010",
+      "CAP-TWN-011",
+      "CAP-TWN-012",
+      "CAP-TWN-013"
+    ],
+    "stories": [
+      "US-TWN-001",
+      "US-TWN-002"
+    ],
+    "state_machines": [
+      "SM-TWN-001"
+    ]
+  },
+  {
+    "id": "FG-19",
+    "name": "VIRTUAL BUSINESS STRATEGY SANDBOX",
+    "slug": "sandbox",
+    "domain": "SIM",
+    "description": "menguji kenaikan harga sepuluh persen",
+    "priority": "P0",
+    "release_scope": "CORE",
+    "phase": 6,
+    "owner_role": "Backend Engineer",
+    "specification_status": "DRAFT",
+    "implementation_status": "NOT_STARTED",
+    "database_status": "PLANNED",
+    "testing_status": "SPECIFIED",
+    "dependencies": [
+      "FG-18"
+    ],
+    "documents": [
+      "04-features/FG-19-sandbox/PRODUCT-SPEC.md",
+      "04-features/FG-19-sandbox/USER-FLOWS.md",
+      "04-features/FG-19-sandbox/BUSINESS-RULES.md",
+      "04-features/FG-19-sandbox/STATE-MACHINES.md",
+      "04-features/FG-19-sandbox/DATA-MODEL.md",
+      "04-features/FG-19-sandbox/CONTRACTS.md",
+      "04-features/FG-19-sandbox/DEPENDENCIES.md",
+      "04-features/FG-19-sandbox/ACCEPTANCE-CRITERIA.md",
+      "04-features/FG-19-sandbox/TEST-PLAN.md",
+      "04-features/FG-19-sandbox/IMPLEMENTATION-PLAN.md",
+      "04-features/FG-19-sandbox/README.md"
+    ],
+    "user_flows": [
+      "UF-SIM-001",
+      "UF-SIM-002"
+    ],
+    "business_rules": [
+      "BR-SIM-001",
+      "BR-SIM-002"
+    ],
+    "database_entities": [
+      "simulation_scenarios"
+    ],
+    "api_contracts": [
+      "API-SIM-001",
+      "API-SIM-002"
+    ],
+    "bdd_scenarios": [
+      "BDD-SIM-001",
+      "BDD-SIM-002",
+      "BDD-SIM-003",
+      "BDD-SIM-004",
+      "BDD-SIM-005",
+      "BDD-SIM-006"
+    ],
+    "test_cases": [
+      "UT-SIM-001",
+      "IT-SIM-001",
+      "E2E-SIM-001",
+      "K6-SIM-001",
+      "UT-SIM-002",
+      "IT-SIM-002",
+      "E2E-SIM-002",
+      "K6-SIM-002"
+    ],
+    "tasks": [
+      "TASK-SIM-001",
+      "TASK-SIM-002"
+    ],
+    "future_branches": [
+      "feat/fg19-task-sim-001-sandbox",
+      "feat/fg19-task-sim-002-compare-multiple-price-scenarios"
+    ],
+    "blockers": [
+      "FG-18"
+    ],
+    "evidence": [],
+    "capabilities": [
+      "CAP-SIM-001",
+      "CAP-SIM-002",
+      "CAP-SIM-003",
+      "CAP-SIM-004",
+      "CAP-SIM-005",
+      "CAP-SIM-006",
+      "CAP-SIM-007",
+      "CAP-SIM-008",
+      "CAP-SIM-009",
+      "CAP-SIM-010",
+      "CAP-SIM-011",
+      "CAP-SIM-012",
+      "CAP-SIM-013",
+      "CAP-SIM-014",
+      "CAP-SIM-015",
+      "CAP-SIM-016",
+      "CAP-SIM-017",
+      "CAP-SIM-018",
+      "CAP-SIM-019"
+    ],
+    "stories": [
+      "US-SIM-001",
+      "US-SIM-002"
+    ],
+    "state_machines": [
+      "SM-SIM-001"
+    ]
+  },
+  {
+    "id": "FG-20",
+    "name": "PROACTIVE INTELLIGENCE",
+    "slug": "proactive-intelligence",
+    "domain": "SIG",
+    "description": "meninjau sinyal penurunan omzet",
+    "priority": "P0",
+    "release_scope": "CORE",
+    "phase": 5,
+    "owner_role": "AI Engineer",
+    "specification_status": "DRAFT",
+    "implementation_status": "NOT_STARTED",
+    "database_status": "PLANNED",
+    "testing_status": "SPECIFIED",
+    "dependencies": [
+      "FG-17"
+    ],
+    "documents": [
+      "04-features/FG-20-proactive-intelligence/PRODUCT-SPEC.md",
+      "04-features/FG-20-proactive-intelligence/USER-FLOWS.md",
+      "04-features/FG-20-proactive-intelligence/BUSINESS-RULES.md",
+      "04-features/FG-20-proactive-intelligence/STATE-MACHINES.md",
+      "04-features/FG-20-proactive-intelligence/DATA-MODEL.md",
+      "04-features/FG-20-proactive-intelligence/CONTRACTS.md",
+      "04-features/FG-20-proactive-intelligence/DEPENDENCIES.md",
+      "04-features/FG-20-proactive-intelligence/ACCEPTANCE-CRITERIA.md",
+      "04-features/FG-20-proactive-intelligence/TEST-PLAN.md",
+      "04-features/FG-20-proactive-intelligence/IMPLEMENTATION-PLAN.md",
+      "04-features/FG-20-proactive-intelligence/README.md"
+    ],
+    "user_flows": [
+      "UF-SIG-001",
+      "UF-SIG-002"
+    ],
+    "business_rules": [
+      "BR-SIG-001",
+      "BR-SIG-002"
+    ],
+    "database_entities": [
+      "business_signals"
+    ],
+    "api_contracts": [
+      "API-SIG-001",
+      "API-SIG-002"
+    ],
+    "bdd_scenarios": [
+      "BDD-SIG-001",
+      "BDD-SIG-002",
+      "BDD-SIG-003",
+      "BDD-SIG-004",
+      "BDD-SIG-005",
+      "BDD-SIG-006"
+    ],
+    "test_cases": [
+      "UT-SIG-001",
+      "IT-SIG-001",
+      "E2E-SIG-001",
+      "K6-SIG-001",
+      "UT-SIG-002",
+      "IT-SIG-002",
+      "E2E-SIG-002",
+      "K6-SIG-002"
+    ],
+    "tasks": [
+      "TASK-SIG-001",
+      "TASK-SIG-002"
+    ],
+    "future_branches": [
+      "feat/fg20-task-sig-001-proactive-intelligence",
+      "feat/fg20-task-sig-002-acknowledge-a-reviewed-business"
+    ],
+    "blockers": [
+      "FG-17"
+    ],
+    "evidence": [],
+    "capabilities": [
+      "CAP-SIG-001",
+      "CAP-SIG-002",
+      "CAP-SIG-003",
+      "CAP-SIG-004",
+      "CAP-SIG-005",
+      "CAP-SIG-006",
+      "CAP-SIG-007",
+      "CAP-SIG-008",
+      "CAP-SIG-009",
+      "CAP-SIG-010",
+      "CAP-SIG-011",
+      "CAP-SIG-012",
+      "CAP-SIG-013",
+      "CAP-SIG-014",
+      "CAP-SIG-015",
+      "CAP-SIG-016",
+      "CAP-SIG-017"
+    ],
+    "stories": [
+      "US-SIG-001",
+      "US-SIG-002"
+    ],
+    "state_machines": [
+      "SM-SIG-001"
+    ]
+  },
+  {
+    "id": "FG-21",
+    "name": "ACTION CENTER",
+    "slug": "action-center",
+    "domain": "ACT",
+    "description": "mengajukan perubahan harga beserta alasan",
+    "priority": "P0",
+    "release_scope": "CORE",
+    "phase": 5,
+    "owner_role": "Backend Engineer",
+    "specification_status": "DRAFT",
+    "implementation_status": "NOT_STARTED",
+    "database_status": "PLANNED",
+    "testing_status": "SPECIFIED",
+    "dependencies": [
+      "FG-04"
+    ],
+    "documents": [
+      "04-features/FG-21-action-center/PRODUCT-SPEC.md",
+      "04-features/FG-21-action-center/USER-FLOWS.md",
+      "04-features/FG-21-action-center/BUSINESS-RULES.md",
+      "04-features/FG-21-action-center/STATE-MACHINES.md",
+      "04-features/FG-21-action-center/DATA-MODEL.md",
+      "04-features/FG-21-action-center/CONTRACTS.md",
+      "04-features/FG-21-action-center/DEPENDENCIES.md",
+      "04-features/FG-21-action-center/ACCEPTANCE-CRITERIA.md",
+      "04-features/FG-21-action-center/TEST-PLAN.md",
+      "04-features/FG-21-action-center/IMPLEMENTATION-PLAN.md",
+      "04-features/FG-21-action-center/README.md"
+    ],
+    "user_flows": [
+      "UF-ACT-001",
+      "UF-ACT-002"
+    ],
+    "business_rules": [
+      "BR-ACT-001",
+      "BR-ACT-002"
+    ],
+    "database_entities": [
+      "action_proposals"
+    ],
+    "api_contracts": [
+      "API-ACT-001",
+      "API-ACT-002"
+    ],
+    "bdd_scenarios": [
+      "BDD-ACT-001",
+      "BDD-ACT-002",
+      "BDD-ACT-003",
+      "BDD-ACT-004",
+      "BDD-ACT-005",
+      "BDD-ACT-006"
+    ],
+    "test_cases": [
+      "UT-ACT-001",
+      "IT-ACT-001",
+      "E2E-ACT-001",
+      "K6-ACT-001",
+      "UT-ACT-002",
+      "IT-ACT-002",
+      "E2E-ACT-002",
+      "K6-ACT-002"
+    ],
+    "tasks": [
+      "TASK-ACT-001",
+      "TASK-ACT-002"
+    ],
+    "future_branches": [
+      "feat/fg21-task-act-001-action-center",
+      "feat/fg21-task-act-002-cancel-an-unapproved-action-prop"
+    ],
+    "blockers": [
+      "FG-04"
+    ],
+    "evidence": [],
+    "capabilities": [
+      "CAP-ACT-001",
+      "CAP-ACT-002",
+      "CAP-ACT-003",
+      "CAP-ACT-004",
+      "CAP-ACT-005",
+      "CAP-ACT-006",
+      "CAP-ACT-007",
+      "CAP-ACT-008",
+      "CAP-ACT-009",
+      "CAP-ACT-010",
+      "CAP-ACT-011",
+      "CAP-ACT-012",
+      "CAP-ACT-013",
+      "CAP-ACT-014",
+      "CAP-ACT-015",
+      "CAP-ACT-016",
+      "CAP-ACT-017",
+      "CAP-ACT-018",
+      "CAP-ACT-019",
+      "CAP-ACT-020",
+      "CAP-ACT-021",
+      "CAP-ACT-022",
+      "CAP-ACT-023"
+    ],
+    "stories": [
+      "US-ACT-001",
+      "US-ACT-002"
+    ],
+    "state_machines": [
+      "SM-ACT-001"
+    ]
+  },
+  {
+    "id": "FG-22",
+    "name": "HUMAN-IN-THE-LOOP AND APPROVAL",
+    "slug": "approval",
+    "domain": "APR",
+    "description": "menyetujui versi usulan yang ditampilkan",
+    "priority": "P0",
+    "release_scope": "CORE",
+    "phase": 5,
+    "owner_role": "Backend Engineer",
+    "specification_status": "DRAFT",
+    "implementation_status": "NOT_STARTED",
+    "database_status": "PLANNED",
+    "testing_status": "SPECIFIED",
+    "dependencies": [
+      "FG-21",
+      "FG-34"
+    ],
+    "documents": [
+      "04-features/FG-22-approval/PRODUCT-SPEC.md",
+      "04-features/FG-22-approval/USER-FLOWS.md",
+      "04-features/FG-22-approval/BUSINESS-RULES.md",
+      "04-features/FG-22-approval/STATE-MACHINES.md",
+      "04-features/FG-22-approval/DATA-MODEL.md",
+      "04-features/FG-22-approval/CONTRACTS.md",
+      "04-features/FG-22-approval/DEPENDENCIES.md",
+      "04-features/FG-22-approval/ACCEPTANCE-CRITERIA.md",
+      "04-features/FG-22-approval/TEST-PLAN.md",
+      "04-features/FG-22-approval/IMPLEMENTATION-PLAN.md",
+      "04-features/FG-22-approval/README.md"
+    ],
+    "user_flows": [
+      "UF-APR-001",
+      "UF-APR-002"
+    ],
+    "business_rules": [
+      "BR-APR-001",
+      "BR-APR-002"
+    ],
+    "database_entities": [
+      "approval_decisions"
+    ],
+    "api_contracts": [
+      "API-APR-001",
+      "API-APR-002"
+    ],
+    "bdd_scenarios": [
+      "BDD-APR-001",
+      "BDD-APR-002",
+      "BDD-APR-003",
+      "BDD-APR-004",
+      "BDD-APR-005",
+      "BDD-APR-006",
+      "BDD-APR-007"
+    ],
+    "test_cases": [
+      "UT-APR-001",
+      "IT-APR-001",
+      "E2E-APR-001",
+      "K6-APR-001",
+      "UT-APR-002",
+      "IT-APR-002",
+      "E2E-APR-002",
+      "K6-APR-002"
+    ],
+    "tasks": [
+      "TASK-APR-001",
+      "TASK-APR-002"
+    ],
+    "future_branches": [
+      "feat/fg22-task-apr-001-approval",
+      "feat/fg22-task-apr-002-request-revision-of-an-unsuitabl"
+    ],
+    "blockers": [
+      "FG-21",
+      "FG-34"
+    ],
+    "evidence": [],
+    "capabilities": [
+      "CAP-APR-001",
+      "CAP-APR-002",
+      "CAP-APR-003",
+      "CAP-APR-004",
+      "CAP-APR-005",
+      "CAP-APR-006",
+      "CAP-APR-007",
+      "CAP-APR-008",
+      "CAP-APR-009",
+      "CAP-APR-010",
+      "CAP-APR-011",
+      "CAP-APR-012",
+      "CAP-APR-013",
+      "CAP-APR-014",
+      "CAP-APR-015",
+      "CAP-APR-016",
+      "CAP-APR-017",
+      "CAP-APR-018",
+      "CAP-APR-019",
+      "CAP-APR-020",
+      "CAP-APR-021",
+      "CAP-APR-022",
+      "CAP-APR-023"
+    ],
+    "stories": [
+      "US-APR-001",
+      "US-APR-002"
+    ],
+    "state_machines": [
+      "SM-APR-001"
+    ]
+  },
+  {
+    "id": "FG-23",
+    "name": "EXECUTION WORKFLOW AND MONITORING",
+    "slug": "execution",
+    "domain": "EXE",
+    "description": "menjalankan usulan yang disetujui",
+    "priority": "P0",
+    "release_scope": "CORE",
+    "phase": 5,
+    "owner_role": "Backend Engineer",
+    "specification_status": "DRAFT",
+    "implementation_status": "NOT_STARTED",
+    "database_status": "PLANNED",
+    "testing_status": "SPECIFIED",
+    "dependencies": [
+      "FG-22"
+    ],
+    "documents": [
+      "04-features/FG-23-execution/PRODUCT-SPEC.md",
+      "04-features/FG-23-execution/USER-FLOWS.md",
+      "04-features/FG-23-execution/BUSINESS-RULES.md",
+      "04-features/FG-23-execution/STATE-MACHINES.md",
+      "04-features/FG-23-execution/DATA-MODEL.md",
+      "04-features/FG-23-execution/CONTRACTS.md",
+      "04-features/FG-23-execution/DEPENDENCIES.md",
+      "04-features/FG-23-execution/ACCEPTANCE-CRITERIA.md",
+      "04-features/FG-23-execution/TEST-PLAN.md",
+      "04-features/FG-23-execution/IMPLEMENTATION-PLAN.md",
+      "04-features/FG-23-execution/README.md"
+    ],
+    "user_flows": [
+      "UF-EXE-001",
+      "UF-EXE-002"
+    ],
+    "business_rules": [
+      "BR-EXE-001",
+      "BR-EXE-002"
+    ],
+    "database_entities": [
+      "jobs"
+    ],
+    "api_contracts": [
+      "API-EXE-001",
+      "API-EXE-002"
+    ],
+    "bdd_scenarios": [
+      "BDD-EXE-001",
+      "BDD-EXE-002",
+      "BDD-EXE-003",
+      "BDD-EXE-004",
+      "BDD-EXE-005",
+      "BDD-EXE-006",
+      "BDD-EXE-007"
+    ],
+    "test_cases": [
+      "UT-EXE-001",
+      "IT-EXE-001",
+      "E2E-EXE-001",
+      "K6-EXE-001",
+      "UT-EXE-002",
+      "IT-EXE-002",
+      "E2E-EXE-002",
+      "K6-EXE-002"
+    ],
+    "tasks": [
+      "TASK-EXE-001",
+      "TASK-EXE-002"
+    ],
+    "future_branches": [
+      "feat/fg23-task-exe-001-execution",
+      "feat/fg23-task-exe-002-retry-a-failed-workflow-step-saf"
+    ],
+    "blockers": [
+      "FG-22"
+    ],
+    "evidence": [],
+    "capabilities": [
+      "CAP-EXE-001",
+      "CAP-EXE-002",
+      "CAP-EXE-003",
+      "CAP-EXE-004",
+      "CAP-EXE-005",
+      "CAP-EXE-006",
+      "CAP-EXE-007",
+      "CAP-EXE-008",
+      "CAP-EXE-009",
+      "CAP-EXE-010",
+      "CAP-EXE-011",
+      "CAP-EXE-012",
+      "CAP-EXE-013",
+      "CAP-EXE-014",
+      "CAP-EXE-015",
+      "CAP-EXE-016",
+      "CAP-EXE-017"
+    ],
+    "stories": [
+      "US-EXE-001",
+      "US-EXE-002"
+    ],
+    "state_machines": [
+      "SM-EXE-001"
+    ]
+  },
+  {
+    "id": "FG-24",
+    "name": "OUTCOME EVALUATION",
+    "slug": "outcome",
+    "domain": "OUT",
+    "description": "membandingkan hasil tindakan dengan target",
+    "priority": "P0",
+    "release_scope": "CORE",
+    "phase": 5,
+    "owner_role": "Backend Engineer",
+    "specification_status": "DRAFT",
+    "implementation_status": "NOT_STARTED",
+    "database_status": "PLANNED",
+    "testing_status": "SPECIFIED",
+    "dependencies": [
+      "FG-23"
+    ],
+    "documents": [
+      "04-features/FG-24-outcome/PRODUCT-SPEC.md",
+      "04-features/FG-24-outcome/USER-FLOWS.md",
+      "04-features/FG-24-outcome/BUSINESS-RULES.md",
+      "04-features/FG-24-outcome/STATE-MACHINES.md",
+      "04-features/FG-24-outcome/DATA-MODEL.md",
+      "04-features/FG-24-outcome/CONTRACTS.md",
+      "04-features/FG-24-outcome/DEPENDENCIES.md",
+      "04-features/FG-24-outcome/ACCEPTANCE-CRITERIA.md",
+      "04-features/FG-24-outcome/TEST-PLAN.md",
+      "04-features/FG-24-outcome/IMPLEMENTATION-PLAN.md",
+      "04-features/FG-24-outcome/README.md"
+    ],
+    "user_flows": [
+      "UF-OUT-001",
+      "UF-OUT-002"
+    ],
+    "business_rules": [
+      "BR-OUT-001",
+      "BR-OUT-002"
+    ],
+    "database_entities": [
+      "observed_outcomes"
+    ],
+    "api_contracts": [
+      "API-OUT-001",
+      "API-OUT-002"
+    ],
+    "bdd_scenarios": [
+      "BDD-OUT-001",
+      "BDD-OUT-002",
+      "BDD-OUT-003",
+      "BDD-OUT-004",
+      "BDD-OUT-005",
+      "BDD-OUT-006"
+    ],
+    "test_cases": [
+      "UT-OUT-001",
+      "IT-OUT-001",
+      "E2E-OUT-001",
+      "K6-OUT-001",
+      "UT-OUT-002",
+      "IT-OUT-002",
+      "E2E-OUT-002",
+      "K6-OUT-002"
+    ],
+    "tasks": [
+      "TASK-OUT-001",
+      "TASK-OUT-002"
+    ],
+    "future_branches": [
+      "feat/fg24-task-out-001-outcome",
+      "feat/fg24-task-out-002-record-feedback-on-measured-outc"
+    ],
+    "blockers": [
+      "FG-23"
+    ],
+    "evidence": [],
+    "capabilities": [
+      "CAP-OUT-001",
+      "CAP-OUT-002",
+      "CAP-OUT-003",
+      "CAP-OUT-004",
+      "CAP-OUT-005",
+      "CAP-OUT-006",
+      "CAP-OUT-007",
+      "CAP-OUT-008",
+      "CAP-OUT-009",
+      "CAP-OUT-010",
+      "CAP-OUT-011",
+      "CAP-OUT-012",
+      "CAP-OUT-013"
+    ],
+    "stories": [
+      "US-OUT-001",
+      "US-OUT-002"
+    ],
+    "state_machines": [
+      "SM-OUT-001"
+    ]
+  },
+  {
+    "id": "FG-25",
+    "name": "MULTIMODAL INPUT",
+    "slug": "multimodal",
+    "domain": "MED",
+    "description": "mengunggah foto nota",
+    "priority": "P0",
+    "release_scope": "CORE",
+    "phase": 4,
+    "owner_role": "Backend Engineer",
+    "specification_status": "DRAFT",
+    "implementation_status": "NOT_STARTED",
+    "database_status": "PLANNED",
+    "testing_status": "SPECIFIED",
+    "dependencies": [
+      "FG-04"
+    ],
+    "documents": [
+      "04-features/FG-25-multimodal/PRODUCT-SPEC.md",
+      "04-features/FG-25-multimodal/USER-FLOWS.md",
+      "04-features/FG-25-multimodal/BUSINESS-RULES.md",
+      "04-features/FG-25-multimodal/STATE-MACHINES.md",
+      "04-features/FG-25-multimodal/DATA-MODEL.md",
+      "04-features/FG-25-multimodal/CONTRACTS.md",
+      "04-features/FG-25-multimodal/DEPENDENCIES.md",
+      "04-features/FG-25-multimodal/ACCEPTANCE-CRITERIA.md",
+      "04-features/FG-25-multimodal/TEST-PLAN.md",
+      "04-features/FG-25-multimodal/IMPLEMENTATION-PLAN.md",
+      "04-features/FG-25-multimodal/README.md"
+    ],
+    "user_flows": [
+      "UF-MED-001",
+      "UF-MED-002"
+    ],
+    "business_rules": [
+      "BR-MED-001",
+      "BR-MED-002"
+    ],
+    "database_entities": [
+      "documents"
+    ],
+    "api_contracts": [
+      "API-MED-001",
+      "API-MED-002"
+    ],
+    "bdd_scenarios": [
+      "BDD-MED-001",
+      "BDD-MED-002",
+      "BDD-MED-003",
+      "BDD-MED-004",
+      "BDD-MED-005",
+      "BDD-MED-006"
+    ],
+    "test_cases": [
+      "UT-MED-001",
+      "IT-MED-001",
+      "E2E-MED-001",
+      "K6-MED-001",
+      "UT-MED-002",
+      "IT-MED-002",
+      "E2E-MED-002",
+      "K6-MED-002"
+    ],
+    "tasks": [
+      "TASK-MED-001",
+      "TASK-MED-002"
+    ],
+    "future_branches": [
+      "feat/fg25-task-med-001-multimodal",
+      "feat/fg25-task-med-002-correct-extracted-receipt-data-b"
+    ],
+    "blockers": [
+      "FG-04"
+    ],
+    "evidence": [],
+    "capabilities": [
+      "CAP-MED-001",
+      "CAP-MED-002",
+      "CAP-MED-003",
+      "CAP-MED-004",
+      "CAP-MED-005",
+      "CAP-MED-006",
+      "CAP-MED-007",
+      "CAP-MED-008",
+      "CAP-MED-009",
+      "CAP-MED-010",
+      "CAP-MED-011",
+      "CAP-MED-012",
+      "CAP-MED-013",
+      "CAP-MED-014",
+      "CAP-MED-015",
+      "CAP-MED-016",
+      "CAP-MED-017",
+      "CAP-MED-018"
+    ],
+    "stories": [
+      "US-MED-001",
+      "US-MED-002"
+    ],
+    "state_machines": [
+      "SM-MED-001"
+    ]
+  },
+  {
+    "id": "FG-26",
+    "name": "KNOWLEDGE BASE AND RAG",
+    "slug": "knowledge",
+    "domain": "KNO",
+    "description": "menerbitkan revisi panduan retur",
+    "priority": "P0",
+    "release_scope": "CORE",
+    "phase": 4,
+    "owner_role": "AI Engineer",
+    "specification_status": "DRAFT",
+    "implementation_status": "NOT_STARTED",
+    "database_status": "PLANNED",
+    "testing_status": "SPECIFIED",
+    "dependencies": [
+      "FG-04"
+    ],
+    "documents": [
+      "04-features/FG-26-knowledge/PRODUCT-SPEC.md",
+      "04-features/FG-26-knowledge/USER-FLOWS.md",
+      "04-features/FG-26-knowledge/BUSINESS-RULES.md",
+      "04-features/FG-26-knowledge/STATE-MACHINES.md",
+      "04-features/FG-26-knowledge/DATA-MODEL.md",
+      "04-features/FG-26-knowledge/CONTRACTS.md",
+      "04-features/FG-26-knowledge/DEPENDENCIES.md",
+      "04-features/FG-26-knowledge/ACCEPTANCE-CRITERIA.md",
+      "04-features/FG-26-knowledge/TEST-PLAN.md",
+      "04-features/FG-26-knowledge/IMPLEMENTATION-PLAN.md",
+      "04-features/FG-26-knowledge/README.md"
+    ],
+    "user_flows": [
+      "UF-KNO-001",
+      "UF-KNO-002"
+    ],
+    "business_rules": [
+      "BR-KNO-001",
+      "BR-KNO-002"
+    ],
+    "database_entities": [
+      "document_versions"
+    ],
+    "api_contracts": [
+      "API-KNO-001",
+      "API-KNO-002"
+    ],
+    "bdd_scenarios": [
+      "BDD-KNO-001",
+      "BDD-KNO-002",
+      "BDD-KNO-003",
+      "BDD-KNO-004",
+      "BDD-KNO-005",
+      "BDD-KNO-006"
+    ],
+    "test_cases": [
+      "UT-KNO-001",
+      "IT-KNO-001",
+      "E2E-KNO-001",
+      "K6-KNO-001",
+      "UT-KNO-002",
+      "IT-KNO-002",
+      "E2E-KNO-002",
+      "K6-KNO-002"
+    ],
+    "tasks": [
+      "TASK-KNO-001",
+      "TASK-KNO-002"
+    ],
+    "future_branches": [
+      "feat/fg26-task-kno-001-knowledge",
+      "feat/fg26-task-kno-002-archive-an-obsolete-knowledge-ve"
+    ],
+    "blockers": [
+      "FG-04"
+    ],
+    "evidence": [],
+    "capabilities": [
+      "CAP-KNO-001",
+      "CAP-KNO-002",
+      "CAP-KNO-003",
+      "CAP-KNO-004",
+      "CAP-KNO-005",
+      "CAP-KNO-006",
+      "CAP-KNO-007",
+      "CAP-KNO-008",
+      "CAP-KNO-009",
+      "CAP-KNO-010",
+      "CAP-KNO-011",
+      "CAP-KNO-012",
+      "CAP-KNO-013",
+      "CAP-KNO-014",
+      "CAP-KNO-015",
+      "CAP-KNO-016",
+      "CAP-KNO-017",
+      "CAP-KNO-018",
+      "CAP-KNO-019",
+      "CAP-KNO-020"
+    ],
+    "stories": [
+      "US-KNO-001",
+      "US-KNO-002"
+    ],
+    "state_machines": [
+      "SM-KNO-001"
+    ]
+  },
+  {
+    "id": "FG-27",
+    "name": "BUSINESS KNOWLEDGE GRAPH",
+    "slug": "knowledge-graph",
+    "domain": "KGR",
+    "description": "menautkan produk ke sumber pengetahuan",
+    "priority": "P0",
+    "release_scope": "CORE",
+    "phase": 4,
+    "owner_role": "AI Engineer",
+    "specification_status": "DRAFT",
+    "implementation_status": "NOT_STARTED",
+    "database_status": "PLANNED",
+    "testing_status": "SPECIFIED",
+    "dependencies": [
+      "FG-26"
+    ],
+    "documents": [
+      "04-features/FG-27-knowledge-graph/PRODUCT-SPEC.md",
+      "04-features/FG-27-knowledge-graph/USER-FLOWS.md",
+      "04-features/FG-27-knowledge-graph/BUSINESS-RULES.md",
+      "04-features/FG-27-knowledge-graph/STATE-MACHINES.md",
+      "04-features/FG-27-knowledge-graph/DATA-MODEL.md",
+      "04-features/FG-27-knowledge-graph/CONTRACTS.md",
+      "04-features/FG-27-knowledge-graph/DEPENDENCIES.md",
+      "04-features/FG-27-knowledge-graph/ACCEPTANCE-CRITERIA.md",
+      "04-features/FG-27-knowledge-graph/TEST-PLAN.md",
+      "04-features/FG-27-knowledge-graph/IMPLEMENTATION-PLAN.md",
+      "04-features/FG-27-knowledge-graph/README.md"
+    ],
+    "user_flows": [
+      "UF-KGR-001",
+      "UF-KGR-002"
+    ],
+    "business_rules": [
+      "BR-KGR-001",
+      "BR-KGR-002"
+    ],
+    "database_entities": [
+      "knowledge_relationships"
+    ],
+    "api_contracts": [
+      "API-KGR-001",
+      "API-KGR-002"
+    ],
+    "bdd_scenarios": [
+      "BDD-KGR-001",
+      "BDD-KGR-002",
+      "BDD-KGR-003",
+      "BDD-KGR-004",
+      "BDD-KGR-005",
+      "BDD-KGR-006"
+    ],
+    "test_cases": [
+      "UT-KGR-001",
+      "IT-KGR-001",
+      "E2E-KGR-001",
+      "K6-KGR-001",
+      "UT-KGR-002",
+      "IT-KGR-002",
+      "E2E-KGR-002",
+      "K6-KGR-002"
+    ],
+    "tasks": [
+      "TASK-KGR-001",
+      "TASK-KGR-002"
+    ],
+    "future_branches": [
+      "feat/fg27-task-kgr-001-knowledge-graph",
+      "feat/fg27-task-kgr-002-resolve-an-ambiguous-product-ent"
+    ],
+    "blockers": [
+      "FG-26"
+    ],
+    "evidence": [],
+    "capabilities": [
+      "CAP-KGR-001",
+      "CAP-KGR-002",
+      "CAP-KGR-003",
+      "CAP-KGR-004",
+      "CAP-KGR-005",
+      "CAP-KGR-006",
+      "CAP-KGR-007",
+      "CAP-KGR-008",
+      "CAP-KGR-009",
+      "CAP-KGR-010"
+    ],
+    "stories": [
+      "US-KGR-001",
+      "US-KGR-002"
+    ],
+    "state_machines": [
+      "SM-KGR-001"
+    ]
+  },
+  {
+    "id": "FG-28",
+    "name": "AGENT MEMORY MANAGEMENT",
+    "slug": "memory",
+    "domain": "MEM",
+    "description": "mengonfirmasi preferensi dengan bukti",
+    "priority": "P0",
+    "release_scope": "CORE",
+    "phase": 4,
+    "owner_role": "AI Engineer",
+    "specification_status": "DRAFT",
+    "implementation_status": "NOT_STARTED",
+    "database_status": "PLANNED",
+    "testing_status": "SPECIFIED",
+    "dependencies": [
+      "FG-26"
+    ],
+    "documents": [
+      "04-features/FG-28-memory/PRODUCT-SPEC.md",
+      "04-features/FG-28-memory/USER-FLOWS.md",
+      "04-features/FG-28-memory/BUSINESS-RULES.md",
+      "04-features/FG-28-memory/STATE-MACHINES.md",
+      "04-features/FG-28-memory/DATA-MODEL.md",
+      "04-features/FG-28-memory/CONTRACTS.md",
+      "04-features/FG-28-memory/DEPENDENCIES.md",
+      "04-features/FG-28-memory/ACCEPTANCE-CRITERIA.md",
+      "04-features/FG-28-memory/TEST-PLAN.md",
+      "04-features/FG-28-memory/IMPLEMENTATION-PLAN.md",
+      "04-features/FG-28-memory/README.md"
+    ],
+    "user_flows": [
+      "UF-MEM-001",
+      "UF-MEM-002"
+    ],
+    "business_rules": [
+      "BR-MEM-001",
+      "BR-MEM-002"
+    ],
+    "database_entities": [
+      "memory_records"
+    ],
+    "api_contracts": [
+      "API-MEM-001",
+      "API-MEM-002"
+    ],
+    "bdd_scenarios": [
+      "BDD-MEM-001",
+      "BDD-MEM-002",
+      "BDD-MEM-003",
+      "BDD-MEM-004",
+      "BDD-MEM-005",
+      "BDD-MEM-006"
+    ],
+    "test_cases": [
+      "UT-MEM-001",
+      "IT-MEM-001",
+      "E2E-MEM-001",
+      "K6-MEM-001",
+      "UT-MEM-002",
+      "IT-MEM-002",
+      "E2E-MEM-002",
+      "K6-MEM-002"
+    ],
+    "tasks": [
+      "TASK-MEM-001",
+      "TASK-MEM-002"
+    ],
+    "future_branches": [
+      "feat/fg28-task-mem-001-memory",
+      "feat/fg28-task-mem-002-revoke-a-confirmed-preference-me"
+    ],
+    "blockers": [
+      "FG-26"
+    ],
+    "evidence": [],
+    "capabilities": [
+      "CAP-MEM-001",
+      "CAP-MEM-002",
+      "CAP-MEM-003",
+      "CAP-MEM-004",
+      "CAP-MEM-005",
+      "CAP-MEM-006",
+      "CAP-MEM-007",
+      "CAP-MEM-008",
+      "CAP-MEM-009",
+      "CAP-MEM-010",
+      "CAP-MEM-011",
+      "CAP-MEM-012",
+      "CAP-MEM-013",
+      "CAP-MEM-014",
+      "CAP-MEM-015",
+      "CAP-MEM-016",
+      "CAP-MEM-017",
+      "CAP-MEM-018",
+      "CAP-MEM-019",
+      "CAP-MEM-020",
+      "CAP-MEM-021"
+    ],
+    "stories": [
+      "US-MEM-001",
+      "US-MEM-002"
+    ],
+    "state_machines": [
+      "SM-MEM-001"
+    ]
+  },
+  {
+    "id": "FG-29",
+    "name": "PERSONALIZATION AND ADAPTIVE UX",
+    "slug": "personalization",
+    "domain": "PER",
+    "description": "memilih urutan kartu ringkasan",
+    "priority": "P0",
+    "release_scope": "CORE",
+    "phase": 8,
+    "owner_role": "Backend Engineer",
+    "specification_status": "DRAFT",
+    "implementation_status": "NOT_STARTED",
+    "database_status": "PLANNED",
+    "testing_status": "SPECIFIED",
+    "dependencies": [
+      "FG-28"
+    ],
+    "documents": [
+      "04-features/FG-29-personalization/PRODUCT-SPEC.md",
+      "04-features/FG-29-personalization/USER-FLOWS.md",
+      "04-features/FG-29-personalization/BUSINESS-RULES.md",
+      "04-features/FG-29-personalization/STATE-MACHINES.md",
+      "04-features/FG-29-personalization/DATA-MODEL.md",
+      "04-features/FG-29-personalization/CONTRACTS.md",
+      "04-features/FG-29-personalization/DEPENDENCIES.md",
+      "04-features/FG-29-personalization/ACCEPTANCE-CRITERIA.md",
+      "04-features/FG-29-personalization/TEST-PLAN.md",
+      "04-features/FG-29-personalization/IMPLEMENTATION-PLAN.md",
+      "04-features/FG-29-personalization/README.md"
+    ],
+    "user_flows": [
+      "UF-PER-001",
+      "UF-PER-002"
+    ],
+    "business_rules": [
+      "BR-PER-001",
+      "BR-PER-002"
+    ],
+    "database_entities": [
+      "user_preferences"
+    ],
+    "api_contracts": [
+      "API-PER-001",
+      "API-PER-002"
+    ],
+    "bdd_scenarios": [
+      "BDD-PER-001",
+      "BDD-PER-002",
+      "BDD-PER-003",
+      "BDD-PER-004",
+      "BDD-PER-005",
+      "BDD-PER-006"
+    ],
+    "test_cases": [
+      "UT-PER-001",
+      "IT-PER-001",
+      "E2E-PER-001",
+      "K6-PER-001",
+      "UT-PER-002",
+      "IT-PER-002",
+      "E2E-PER-002",
+      "K6-PER-002"
+    ],
+    "tasks": [
+      "TASK-PER-001",
+      "TASK-PER-002"
+    ],
+    "future_branches": [
+      "feat/fg29-task-per-001-personalization",
+      "feat/fg29-task-per-002-reset-personalization-to-default"
+    ],
+    "blockers": [
+      "FG-28"
+    ],
+    "evidence": [],
+    "capabilities": [
+      "CAP-PER-001",
+      "CAP-PER-002",
+      "CAP-PER-003",
+      "CAP-PER-004",
+      "CAP-PER-005",
+      "CAP-PER-006",
+      "CAP-PER-007",
+      "CAP-PER-008",
+      "CAP-PER-009",
+      "CAP-PER-010",
+      "CAP-PER-011",
+      "CAP-PER-012",
+      "CAP-PER-013",
+      "CAP-PER-014",
+      "CAP-PER-015"
+    ],
+    "stories": [
+      "US-PER-001",
+      "US-PER-002"
+    ],
+    "state_machines": [
+      "SM-PER-001"
+    ]
+  },
+  {
+    "id": "FG-30",
+    "name": "CONTINUOUS LEARNING",
+    "slug": "learning",
+    "domain": "LRN",
+    "description": "mencatat hipotesis dari evaluasi",
+    "priority": "P0",
+    "release_scope": "CORE",
+    "phase": 8,
+    "owner_role": "AI Engineer",
+    "specification_status": "DRAFT",
+    "implementation_status": "NOT_STARTED",
+    "database_status": "PLANNED",
+    "testing_status": "SPECIFIED",
+    "dependencies": [
+      "FG-24"
+    ],
+    "documents": [
+      "04-features/FG-30-learning/PRODUCT-SPEC.md",
+      "04-features/FG-30-learning/USER-FLOWS.md",
+      "04-features/FG-30-learning/BUSINESS-RULES.md",
+      "04-features/FG-30-learning/STATE-MACHINES.md",
+      "04-features/FG-30-learning/DATA-MODEL.md",
+      "04-features/FG-30-learning/CONTRACTS.md",
+      "04-features/FG-30-learning/DEPENDENCIES.md",
+      "04-features/FG-30-learning/ACCEPTANCE-CRITERIA.md",
+      "04-features/FG-30-learning/TEST-PLAN.md",
+      "04-features/FG-30-learning/IMPLEMENTATION-PLAN.md",
+      "04-features/FG-30-learning/README.md"
+    ],
+    "user_flows": [
+      "UF-LRN-001",
+      "UF-LRN-002"
+    ],
+    "business_rules": [
+      "BR-LRN-001",
+      "BR-LRN-002"
+    ],
+    "database_entities": [
+      "improvement_hypotheses"
+    ],
+    "api_contracts": [
+      "API-LRN-001",
+      "API-LRN-002"
+    ],
+    "bdd_scenarios": [
+      "BDD-LRN-001",
+      "BDD-LRN-002",
+      "BDD-LRN-003",
+      "BDD-LRN-004",
+      "BDD-LRN-005",
+      "BDD-LRN-006"
+    ],
+    "test_cases": [
+      "UT-LRN-001",
+      "IT-LRN-001",
+      "E2E-LRN-001",
+      "K6-LRN-001",
+      "UT-LRN-002",
+      "IT-LRN-002",
+      "E2E-LRN-002",
+      "K6-LRN-002"
+    ],
+    "tasks": [
+      "TASK-LRN-001",
+      "TASK-LRN-002"
+    ],
+    "future_branches": [
+      "feat/fg30-task-lrn-001-learning",
+      "feat/fg30-task-lrn-002-review-an-improvement-hypothesis"
+    ],
+    "blockers": [
+      "FG-24"
+    ],
+    "evidence": [],
+    "capabilities": [
+      "CAP-LRN-001",
+      "CAP-LRN-002",
+      "CAP-LRN-003",
+      "CAP-LRN-004",
+      "CAP-LRN-005",
+      "CAP-LRN-006",
+      "CAP-LRN-007",
+      "CAP-LRN-008",
+      "CAP-LRN-009",
+      "CAP-LRN-010",
+      "CAP-LRN-011",
+      "CAP-LRN-012",
+      "CAP-LRN-013",
+      "CAP-LRN-014",
+      "CAP-LRN-015",
+      "CAP-LRN-016"
+    ],
+    "stories": [
+      "US-LRN-001",
+      "US-LRN-002"
+    ],
+    "state_machines": [
+      "SM-LRN-001"
+    ]
+  },
+  {
+    "id": "FG-31",
+    "name": "CONNECTED ECOSYSTEM AND INTEGRATION HUB",
+    "slug": "integrations",
+    "domain": "INT",
+    "description": "mengizinkan koneksi baca katalog",
+    "priority": "P0",
+    "release_scope": "CORE",
+    "phase": 7,
+    "owner_role": "Backend Engineer",
+    "specification_status": "DRAFT",
+    "implementation_status": "NOT_STARTED",
+    "database_status": "PLANNED",
+    "testing_status": "SPECIFIED",
+    "dependencies": [
+      "FG-36"
+    ],
+    "documents": [
+      "04-features/FG-31-integrations/PRODUCT-SPEC.md",
+      "04-features/FG-31-integrations/USER-FLOWS.md",
+      "04-features/FG-31-integrations/BUSINESS-RULES.md",
+      "04-features/FG-31-integrations/STATE-MACHINES.md",
+      "04-features/FG-31-integrations/DATA-MODEL.md",
+      "04-features/FG-31-integrations/CONTRACTS.md",
+      "04-features/FG-31-integrations/DEPENDENCIES.md",
+      "04-features/FG-31-integrations/ACCEPTANCE-CRITERIA.md",
+      "04-features/FG-31-integrations/TEST-PLAN.md",
+      "04-features/FG-31-integrations/IMPLEMENTATION-PLAN.md",
+      "04-features/FG-31-integrations/README.md"
+    ],
+    "user_flows": [
+      "UF-INT-001",
+      "UF-INT-002"
+    ],
+    "business_rules": [
+      "BR-INT-001",
+      "BR-INT-002"
+    ],
+    "database_entities": [
+      "integration_connections"
+    ],
+    "api_contracts": [
+      "API-INT-001",
+      "API-INT-002"
+    ],
+    "bdd_scenarios": [
+      "BDD-INT-001",
+      "BDD-INT-002",
+      "BDD-INT-003",
+      "BDD-INT-004",
+      "BDD-INT-005",
+      "BDD-INT-006"
+    ],
+    "test_cases": [
+      "UT-INT-001",
+      "IT-INT-001",
+      "E2E-INT-001",
+      "K6-INT-001",
+      "UT-INT-002",
+      "IT-INT-002",
+      "E2E-INT-002",
+      "K6-INT-002"
+    ],
+    "tasks": [
+      "TASK-INT-001",
+      "TASK-INT-002"
+    ],
+    "future_branches": [
+      "feat/fg31-task-int-001-integrations",
+      "feat/fg31-task-int-002-disconnect-an-external-provider"
+    ],
+    "blockers": [
+      "FG-36"
+    ],
+    "evidence": [],
+    "capabilities": [
+      "CAP-INT-001",
+      "CAP-INT-002",
+      "CAP-INT-003",
+      "CAP-INT-004",
+      "CAP-INT-005",
+      "CAP-INT-006",
+      "CAP-INT-007",
+      "CAP-INT-008",
+      "CAP-INT-009",
+      "CAP-INT-010",
+      "CAP-INT-011",
+      "CAP-INT-012",
+      "CAP-INT-013",
+      "CAP-INT-014",
+      "CAP-INT-015",
+      "CAP-INT-016",
+      "CAP-INT-017",
+      "CAP-INT-018",
+      "CAP-INT-019",
+      "CAP-INT-020",
+      "CAP-INT-021"
+    ],
+    "stories": [
+      "US-INT-001",
+      "US-INT-002"
+    ],
+    "state_machines": [
+      "SM-INT-001"
+    ]
+  },
+  {
+    "id": "FG-32",
+    "name": "IMPORT, SYNCHRONIZATION AND RECONCILIATION",
+    "slug": "import-sync",
+    "domain": "SYN",
+    "description": "memeriksa baris impor SKU",
+    "priority": "P0",
+    "release_scope": "CORE",
+    "phase": 7,
+    "owner_role": "Backend Engineer",
+    "specification_status": "DRAFT",
+    "implementation_status": "NOT_STARTED",
+    "database_status": "PLANNED",
+    "testing_status": "SPECIFIED",
+    "dependencies": [
+      "FG-13"
+    ],
+    "documents": [
+      "04-features/FG-32-import-sync/PRODUCT-SPEC.md",
+      "04-features/FG-32-import-sync/USER-FLOWS.md",
+      "04-features/FG-32-import-sync/BUSINESS-RULES.md",
+      "04-features/FG-32-import-sync/STATE-MACHINES.md",
+      "04-features/FG-32-import-sync/DATA-MODEL.md",
+      "04-features/FG-32-import-sync/CONTRACTS.md",
+      "04-features/FG-32-import-sync/DEPENDENCIES.md",
+      "04-features/FG-32-import-sync/ACCEPTANCE-CRITERIA.md",
+      "04-features/FG-32-import-sync/TEST-PLAN.md",
+      "04-features/FG-32-import-sync/IMPLEMENTATION-PLAN.md",
+      "04-features/FG-32-import-sync/README.md"
+    ],
+    "user_flows": [
+      "UF-SYN-001",
+      "UF-SYN-002"
+    ],
+    "business_rules": [
+      "BR-SYN-001",
+      "BR-SYN-002"
+    ],
+    "database_entities": [
+      "import_rows"
+    ],
+    "api_contracts": [
+      "API-SYN-001",
+      "API-SYN-002"
+    ],
+    "bdd_scenarios": [
+      "BDD-SYN-001",
+      "BDD-SYN-002",
+      "BDD-SYN-003",
+      "BDD-SYN-004",
+      "BDD-SYN-005",
+      "BDD-SYN-006",
+      "BDD-SYN-007"
+    ],
+    "test_cases": [
+      "UT-SYN-001",
+      "IT-SYN-001",
+      "E2E-SYN-001",
+      "K6-SYN-001",
+      "UT-SYN-002",
+      "IT-SYN-002",
+      "E2E-SYN-002",
+      "K6-SYN-002"
+    ],
+    "tasks": [
+      "TASK-SYN-001",
+      "TASK-SYN-002"
+    ],
+    "future_branches": [
+      "feat/fg32-task-syn-001-import-sync",
+      "feat/fg32-task-syn-002-confirm-partial-import-after-pre"
+    ],
+    "blockers": [
+      "FG-13"
+    ],
+    "evidence": [],
+    "capabilities": [
+      "CAP-SYN-001",
+      "CAP-SYN-002",
+      "CAP-SYN-003",
+      "CAP-SYN-004",
+      "CAP-SYN-005",
+      "CAP-SYN-006",
+      "CAP-SYN-007",
+      "CAP-SYN-008",
+      "CAP-SYN-009",
+      "CAP-SYN-010",
+      "CAP-SYN-011",
+      "CAP-SYN-012",
+      "CAP-SYN-013",
+      "CAP-SYN-014",
+      "CAP-SYN-015",
+      "CAP-SYN-016",
+      "CAP-SYN-017",
+      "CAP-SYN-018",
+      "CAP-SYN-019",
+      "CAP-SYN-020",
+      "CAP-SYN-021",
+      "CAP-SYN-022",
+      "CAP-SYN-023",
+      "CAP-SYN-024"
+    ],
+    "stories": [
+      "US-SYN-001",
+      "US-SYN-002"
+    ],
+    "state_machines": [
+      "SM-SYN-001"
+    ]
+  },
+  {
+    "id": "FG-33",
+    "name": "TEAM COLLABORATION AND GOVERNANCE",
+    "slug": "team",
+    "domain": "TEM",
+    "description": "mengundang anggota dengan peran terbatas",
+    "priority": "P0",
+    "release_scope": "CORE",
+    "phase": 1,
+    "owner_role": "Backend Engineer",
+    "specification_status": "DRAFT",
+    "implementation_status": "NOT_STARTED",
+    "database_status": "PLANNED",
+    "testing_status": "SPECIFIED",
+    "dependencies": [
+      "FG-04"
+    ],
+    "documents": [
+      "04-features/FG-33-team/PRODUCT-SPEC.md",
+      "04-features/FG-33-team/USER-FLOWS.md",
+      "04-features/FG-33-team/BUSINESS-RULES.md",
+      "04-features/FG-33-team/STATE-MACHINES.md",
+      "04-features/FG-33-team/DATA-MODEL.md",
+      "04-features/FG-33-team/CONTRACTS.md",
+      "04-features/FG-33-team/DEPENDENCIES.md",
+      "04-features/FG-33-team/ACCEPTANCE-CRITERIA.md",
+      "04-features/FG-33-team/TEST-PLAN.md",
+      "04-features/FG-33-team/IMPLEMENTATION-PLAN.md",
+      "04-features/FG-33-team/README.md"
+    ],
+    "user_flows": [
+      "UF-TEM-001",
+      "UF-TEM-002"
+    ],
+    "business_rules": [
+      "BR-TEM-001",
+      "BR-TEM-002"
+    ],
+    "database_entities": [
+      "invitations"
+    ],
+    "api_contracts": [
+      "API-TEM-001",
+      "API-TEM-002"
+    ],
+    "bdd_scenarios": [
+      "BDD-TEM-001",
+      "BDD-TEM-002",
+      "BDD-TEM-003",
+      "BDD-TEM-004",
+      "BDD-TEM-005",
+      "BDD-TEM-006"
+    ],
+    "test_cases": [
+      "UT-TEM-001",
+      "IT-TEM-001",
+      "E2E-TEM-001",
+      "K6-TEM-001",
+      "UT-TEM-002",
+      "IT-TEM-002",
+      "E2E-TEM-002",
+      "K6-TEM-002"
+    ],
+    "tasks": [
+      "TASK-TEM-001",
+      "TASK-TEM-002"
+    ],
+    "future_branches": [
+      "feat/fg33-task-tem-001-team",
+      "feat/fg33-task-tem-002-remove-a-member-and-revoke-acces"
+    ],
+    "blockers": [
+      "FG-04"
+    ],
+    "evidence": [],
+    "capabilities": [
+      "CAP-TEM-001",
+      "CAP-TEM-002",
+      "CAP-TEM-003",
+      "CAP-TEM-004",
+      "CAP-TEM-005",
+      "CAP-TEM-006",
+      "CAP-TEM-007",
+      "CAP-TEM-008",
+      "CAP-TEM-009",
+      "CAP-TEM-010",
+      "CAP-TEM-011",
+      "CAP-TEM-012"
+    ],
+    "stories": [
+      "US-TEM-001",
+      "US-TEM-002"
+    ],
+    "state_machines": [
+      "SM-TEM-001"
+    ]
+  },
+  {
+    "id": "FG-34",
+    "name": "AUTOMATION POLICY",
+    "slug": "automation-policy",
+    "domain": "POL",
+    "description": "menetapkan batas persetujuan pengeluaran",
+    "priority": "P0",
+    "release_scope": "CORE",
+    "phase": 5,
+    "owner_role": "Backend Engineer",
+    "specification_status": "DRAFT",
+    "implementation_status": "NOT_STARTED",
+    "database_status": "PLANNED",
+    "testing_status": "SPECIFIED",
+    "dependencies": [
+      "FG-33"
+    ],
+    "documents": [
+      "04-features/FG-34-automation-policy/PRODUCT-SPEC.md",
+      "04-features/FG-34-automation-policy/USER-FLOWS.md",
+      "04-features/FG-34-automation-policy/BUSINESS-RULES.md",
+      "04-features/FG-34-automation-policy/STATE-MACHINES.md",
+      "04-features/FG-34-automation-policy/DATA-MODEL.md",
+      "04-features/FG-34-automation-policy/CONTRACTS.md",
+      "04-features/FG-34-automation-policy/DEPENDENCIES.md",
+      "04-features/FG-34-automation-policy/ACCEPTANCE-CRITERIA.md",
+      "04-features/FG-34-automation-policy/TEST-PLAN.md",
+      "04-features/FG-34-automation-policy/IMPLEMENTATION-PLAN.md",
+      "04-features/FG-34-automation-policy/README.md"
+    ],
+    "user_flows": [
+      "UF-POL-001",
+      "UF-POL-002"
+    ],
+    "business_rules": [
+      "BR-POL-001",
+      "BR-POL-002"
+    ],
+    "database_entities": [
+      "policy_versions"
+    ],
+    "api_contracts": [
+      "API-POL-001",
+      "API-POL-002"
+    ],
+    "bdd_scenarios": [
+      "BDD-POL-001",
+      "BDD-POL-002",
+      "BDD-POL-003",
+      "BDD-POL-004",
+      "BDD-POL-005",
+      "BDD-POL-006"
+    ],
+    "test_cases": [
+      "UT-POL-001",
+      "IT-POL-001",
+      "E2E-POL-001",
+      "K6-POL-001",
+      "UT-POL-002",
+      "IT-POL-002",
+      "E2E-POL-002",
+      "K6-POL-002"
+    ],
+    "tasks": [
+      "TASK-POL-001",
+      "TASK-POL-002"
+    ],
+    "future_branches": [
+      "feat/fg34-task-pol-001-automation-policy",
+      "feat/fg34-task-pol-002-activate-a-new-policy-revision"
+    ],
+    "blockers": [
+      "FG-33"
+    ],
+    "evidence": [],
+    "capabilities": [
+      "CAP-POL-001",
+      "CAP-POL-002",
+      "CAP-POL-003",
+      "CAP-POL-004",
+      "CAP-POL-005",
+      "CAP-POL-006",
+      "CAP-POL-007",
+      "CAP-POL-008",
+      "CAP-POL-009",
+      "CAP-POL-010",
+      "CAP-POL-011",
+      "CAP-POL-012",
+      "CAP-POL-013",
+      "CAP-POL-014"
+    ],
+    "stories": [
+      "US-POL-001",
+      "US-POL-002"
+    ],
+    "state_machines": [
+      "SM-POL-001"
+    ]
+  },
+  {
+    "id": "FG-35",
+    "name": "NOTIFICATIONS",
+    "slug": "notifications",
+    "domain": "NTF",
+    "description": "menandai pemberitahuan sebagai dibaca",
+    "priority": "P0",
+    "release_scope": "CORE",
+    "phase": 7,
+    "owner_role": "Backend Engineer",
+    "specification_status": "DRAFT",
+    "implementation_status": "NOT_STARTED",
+    "database_status": "PLANNED",
+    "testing_status": "SPECIFIED",
+    "dependencies": [
+      "FG-04"
+    ],
+    "documents": [
+      "04-features/FG-35-notifications/PRODUCT-SPEC.md",
+      "04-features/FG-35-notifications/USER-FLOWS.md",
+      "04-features/FG-35-notifications/BUSINESS-RULES.md",
+      "04-features/FG-35-notifications/STATE-MACHINES.md",
+      "04-features/FG-35-notifications/DATA-MODEL.md",
+      "04-features/FG-35-notifications/CONTRACTS.md",
+      "04-features/FG-35-notifications/DEPENDENCIES.md",
+      "04-features/FG-35-notifications/ACCEPTANCE-CRITERIA.md",
+      "04-features/FG-35-notifications/TEST-PLAN.md",
+      "04-features/FG-35-notifications/IMPLEMENTATION-PLAN.md",
+      "04-features/FG-35-notifications/README.md"
+    ],
+    "user_flows": [
+      "UF-NTF-001",
+      "UF-NTF-002"
+    ],
+    "business_rules": [
+      "BR-NTF-001",
+      "BR-NTF-002"
+    ],
+    "database_entities": [
+      "notifications"
+    ],
+    "api_contracts": [
+      "API-NTF-001",
+      "API-NTF-002"
+    ],
+    "bdd_scenarios": [
+      "BDD-NTF-001",
+      "BDD-NTF-002",
+      "BDD-NTF-003",
+      "BDD-NTF-004",
+      "BDD-NTF-005",
+      "BDD-NTF-006"
+    ],
+    "test_cases": [
+      "UT-NTF-001",
+      "IT-NTF-001",
+      "E2E-NTF-001",
+      "K6-NTF-001",
+      "UT-NTF-002",
+      "IT-NTF-002",
+      "E2E-NTF-002",
+      "K6-NTF-002"
+    ],
+    "tasks": [
+      "TASK-NTF-001",
+      "TASK-NTF-002"
+    ],
+    "future_branches": [
+      "feat/fg35-task-ntf-001-notifications",
+      "feat/fg35-task-ntf-002-change-notification-preferences"
+    ],
+    "blockers": [
+      "FG-04"
+    ],
+    "evidence": [],
+    "capabilities": [
+      "CAP-NTF-001",
+      "CAP-NTF-002",
+      "CAP-NTF-003",
+      "CAP-NTF-004",
+      "CAP-NTF-005",
+      "CAP-NTF-006",
+      "CAP-NTF-007",
+      "CAP-NTF-008",
+      "CAP-NTF-009",
+      "CAP-NTF-010",
+      "CAP-NTF-011",
+      "CAP-NTF-012",
+      "CAP-NTF-013",
+      "CAP-NTF-014"
+    ],
+    "stories": [
+      "US-NTF-001",
+      "US-NTF-002"
+    ],
+    "state_machines": [
+      "SM-NTF-001"
+    ]
+  },
+  {
+    "id": "FG-36",
+    "name": "SETTINGS, SECURITY, PRIVACY AND DATA GOVERNANCE",
+    "slug": "settings-security",
+    "domain": "SEC",
+    "description": "mencabut izin pemrosesan opsional",
+    "priority": "P0",
+    "release_scope": "CORE",
+    "phase": 1,
+    "owner_role": "Backend Engineer",
+    "specification_status": "DRAFT",
+    "implementation_status": "NOT_STARTED",
+    "database_status": "PLANNED",
+    "testing_status": "SPECIFIED",
+    "dependencies": [
+      "FG-04"
+    ],
+    "documents": [
+      "04-features/FG-36-settings-security/PRODUCT-SPEC.md",
+      "04-features/FG-36-settings-security/USER-FLOWS.md",
+      "04-features/FG-36-settings-security/BUSINESS-RULES.md",
+      "04-features/FG-36-settings-security/STATE-MACHINES.md",
+      "04-features/FG-36-settings-security/DATA-MODEL.md",
+      "04-features/FG-36-settings-security/CONTRACTS.md",
+      "04-features/FG-36-settings-security/DEPENDENCIES.md",
+      "04-features/FG-36-settings-security/ACCEPTANCE-CRITERIA.md",
+      "04-features/FG-36-settings-security/TEST-PLAN.md",
+      "04-features/FG-36-settings-security/IMPLEMENTATION-PLAN.md",
+      "04-features/FG-36-settings-security/README.md"
+    ],
+    "user_flows": [
+      "UF-SEC-001",
+      "UF-SEC-002"
+    ],
+    "business_rules": [
+      "BR-SEC-001",
+      "BR-SEC-002"
+    ],
+    "database_entities": [
+      "consent_records"
+    ],
+    "api_contracts": [
+      "API-SEC-001",
+      "API-SEC-002"
+    ],
+    "bdd_scenarios": [
+      "BDD-SEC-001",
+      "BDD-SEC-002",
+      "BDD-SEC-003",
+      "BDD-SEC-004",
+      "BDD-SEC-005",
+      "BDD-SEC-006"
+    ],
+    "test_cases": [
+      "UT-SEC-001",
+      "IT-SEC-001",
+      "E2E-SEC-001",
+      "K6-SEC-001",
+      "UT-SEC-002",
+      "IT-SEC-002",
+      "E2E-SEC-002",
+      "K6-SEC-002"
+    ],
+    "tasks": [
+      "TASK-SEC-001",
+      "TASK-SEC-002"
+    ],
+    "future_branches": [
+      "feat/fg36-task-sec-001-settings-security",
+      "feat/fg36-task-sec-002-revoke-optional-ai-processing-co"
+    ],
+    "blockers": [
+      "FG-04"
+    ],
+    "evidence": [],
+    "capabilities": [
+      "CAP-SEC-001",
+      "CAP-SEC-002",
+      "CAP-SEC-003",
+      "CAP-SEC-004",
+      "CAP-SEC-005",
+      "CAP-SEC-006",
+      "CAP-SEC-007",
+      "CAP-SEC-008",
+      "CAP-SEC-009",
+      "CAP-SEC-010",
+      "CAP-SEC-011",
+      "CAP-SEC-012",
+      "CAP-SEC-013",
+      "CAP-SEC-014",
+      "CAP-SEC-015",
+      "CAP-SEC-016",
+      "CAP-SEC-017",
+      "CAP-SEC-018",
+      "CAP-SEC-019",
+      "CAP-SEC-020",
+      "CAP-SEC-021",
+      "CAP-SEC-022",
+      "CAP-SEC-023"
+    ],
+    "stories": [
+      "US-SEC-001",
+      "US-SEC-002"
+    ],
+    "state_machines": [
+      "SM-SEC-001"
+    ]
+  },
+  {
+    "id": "FG-37",
+    "name": "BILLING, SUBSCRIPTIONS AND RESOURCE MANAGEMENT",
+    "slug": "billing",
+    "domain": "BIL",
+    "description": "memeriksa konsumsi kuota bulanan",
+    "priority": "P0",
+    "release_scope": "CORE",
+    "phase": 8,
+    "owner_role": "Backend Engineer",
+    "specification_status": "DRAFT",
+    "implementation_status": "NOT_STARTED",
+    "database_status": "PLANNED",
+    "testing_status": "SPECIFIED",
+    "dependencies": [
+      "FG-04"
+    ],
+    "documents": [
+      "04-features/FG-37-billing/PRODUCT-SPEC.md",
+      "04-features/FG-37-billing/USER-FLOWS.md",
+      "04-features/FG-37-billing/BUSINESS-RULES.md",
+      "04-features/FG-37-billing/STATE-MACHINES.md",
+      "04-features/FG-37-billing/DATA-MODEL.md",
+      "04-features/FG-37-billing/CONTRACTS.md",
+      "04-features/FG-37-billing/DEPENDENCIES.md",
+      "04-features/FG-37-billing/ACCEPTANCE-CRITERIA.md",
+      "04-features/FG-37-billing/TEST-PLAN.md",
+      "04-features/FG-37-billing/IMPLEMENTATION-PLAN.md",
+      "04-features/FG-37-billing/README.md"
+    ],
+    "user_flows": [
+      "UF-BIL-001",
+      "UF-BIL-002"
+    ],
+    "business_rules": [
+      "BR-BIL-001",
+      "BR-BIL-002"
+    ],
+    "database_entities": [
+      "usage_records"
+    ],
+    "api_contracts": [
+      "API-BIL-001",
+      "API-BIL-002"
+    ],
+    "bdd_scenarios": [
+      "BDD-BIL-001",
+      "BDD-BIL-002",
+      "BDD-BIL-003",
+      "BDD-BIL-004",
+      "BDD-BIL-005",
+      "BDD-BIL-006"
+    ],
+    "test_cases": [
+      "UT-BIL-001",
+      "IT-BIL-001",
+      "E2E-BIL-001",
+      "K6-BIL-001",
+      "UT-BIL-002",
+      "IT-BIL-002",
+      "E2E-BIL-002",
+      "K6-BIL-002"
+    ],
+    "tasks": [
+      "TASK-BIL-001",
+      "TASK-BIL-002"
+    ],
+    "future_branches": [
+      "feat/fg37-task-bil-001-billing",
+      "feat/fg37-task-bil-002-handle-a-reached-plan-quota"
+    ],
+    "blockers": [
+      "FG-04"
+    ],
+    "evidence": [],
+    "capabilities": [
+      "CAP-BIL-001",
+      "CAP-BIL-002",
+      "CAP-BIL-003",
+      "CAP-BIL-004",
+      "CAP-BIL-005",
+      "CAP-BIL-006",
+      "CAP-BIL-007",
+      "CAP-BIL-008",
+      "CAP-BIL-009",
+      "CAP-BIL-010",
+      "CAP-BIL-011",
+      "CAP-BIL-012",
+      "CAP-BIL-013",
+      "CAP-BIL-014",
+      "CAP-BIL-015",
+      "CAP-BIL-016",
+      "CAP-BIL-017"
+    ],
+    "stories": [
+      "US-BIL-001",
+      "US-BIL-002"
+    ],
+    "state_machines": [
+      "SM-BIL-001"
+    ]
+  },
+  {
+    "id": "FG-38",
+    "name": "HELP, SUPPORT AND ERROR RECOVERY",
+    "slug": "support",
+    "domain": "SUP",
+    "description": "membuka tiket dengan kode insiden",
+    "priority": "P0",
+    "release_scope": "CORE",
+    "phase": 8,
+    "owner_role": "Backend Engineer",
+    "specification_status": "DRAFT",
+    "implementation_status": "NOT_STARTED",
+    "database_status": "PLANNED",
+    "testing_status": "SPECIFIED",
+    "dependencies": [
+      "FG-36"
+    ],
+    "documents": [
+      "04-features/FG-38-support/PRODUCT-SPEC.md",
+      "04-features/FG-38-support/USER-FLOWS.md",
+      "04-features/FG-38-support/BUSINESS-RULES.md",
+      "04-features/FG-38-support/STATE-MACHINES.md",
+      "04-features/FG-38-support/DATA-MODEL.md",
+      "04-features/FG-38-support/CONTRACTS.md",
+      "04-features/FG-38-support/DEPENDENCIES.md",
+      "04-features/FG-38-support/ACCEPTANCE-CRITERIA.md",
+      "04-features/FG-38-support/TEST-PLAN.md",
+      "04-features/FG-38-support/IMPLEMENTATION-PLAN.md",
+      "04-features/FG-38-support/README.md"
+    ],
+    "user_flows": [
+      "UF-SUP-001",
+      "UF-SUP-002"
+    ],
+    "business_rules": [
+      "BR-SUP-001",
+      "BR-SUP-002"
+    ],
+    "database_entities": [
+      "support_requests"
+    ],
+    "api_contracts": [
+      "API-SUP-001",
+      "API-SUP-002"
+    ],
+    "bdd_scenarios": [
+      "BDD-SUP-001",
+      "BDD-SUP-002",
+      "BDD-SUP-003",
+      "BDD-SUP-004",
+      "BDD-SUP-005",
+      "BDD-SUP-006"
+    ],
+    "test_cases": [
+      "UT-SUP-001",
+      "IT-SUP-001",
+      "E2E-SUP-001",
+      "K6-SUP-001",
+      "UT-SUP-002",
+      "IT-SUP-002",
+      "E2E-SUP-002",
+      "K6-SUP-002"
+    ],
+    "tasks": [
+      "TASK-SUP-001",
+      "TASK-SUP-002"
+    ],
+    "future_branches": [
+      "feat/fg38-task-sup-001-support",
+      "feat/fg38-task-sup-002-redact-secrets-from-a-support-ti"
+    ],
+    "blockers": [
+      "FG-36"
+    ],
+    "evidence": [],
+    "capabilities": [
+      "CAP-SUP-001",
+      "CAP-SUP-002",
+      "CAP-SUP-003",
+      "CAP-SUP-004",
+      "CAP-SUP-005",
+      "CAP-SUP-006",
+      "CAP-SUP-007",
+      "CAP-SUP-008",
+      "CAP-SUP-009",
+      "CAP-SUP-010",
+      "CAP-SUP-011"
+    ],
+    "stories": [
+      "US-SUP-001",
+      "US-SUP-002"
+    ],
+    "state_machines": [
+      "SM-SUP-001"
+    ]
+  },
+  {
+    "id": "FG-39",
+    "name": "PLATFORM ADMINISTRATION",
+    "slug": "administration",
+    "domain": "ADM",
+    "description": "meninjau permintaan akses dukungan terbatas",
+    "priority": "P0",
+    "release_scope": "CORE",
+    "phase": 8,
+    "owner_role": "Backend Engineer",
+    "specification_status": "DRAFT",
+    "implementation_status": "NOT_STARTED",
+    "database_status": "PLANNED",
+    "testing_status": "SPECIFIED",
+    "dependencies": [
+      "FG-38"
+    ],
+    "documents": [
+      "04-features/FG-39-administration/PRODUCT-SPEC.md",
+      "04-features/FG-39-administration/USER-FLOWS.md",
+      "04-features/FG-39-administration/BUSINESS-RULES.md",
+      "04-features/FG-39-administration/STATE-MACHINES.md",
+      "04-features/FG-39-administration/DATA-MODEL.md",
+      "04-features/FG-39-administration/CONTRACTS.md",
+      "04-features/FG-39-administration/DEPENDENCIES.md",
+      "04-features/FG-39-administration/ACCEPTANCE-CRITERIA.md",
+      "04-features/FG-39-administration/TEST-PLAN.md",
+      "04-features/FG-39-administration/IMPLEMENTATION-PLAN.md",
+      "04-features/FG-39-administration/README.md"
+    ],
+    "user_flows": [
+      "UF-ADM-001",
+      "UF-ADM-002"
+    ],
+    "business_rules": [
+      "BR-ADM-001",
+      "BR-ADM-002"
+    ],
+    "database_entities": [
+      "administrative_actions"
+    ],
+    "api_contracts": [
+      "API-ADM-001",
+      "API-ADM-002"
+    ],
+    "bdd_scenarios": [
+      "BDD-ADM-001",
+      "BDD-ADM-002",
+      "BDD-ADM-003",
+      "BDD-ADM-004",
+      "BDD-ADM-005",
+      "BDD-ADM-006"
+    ],
+    "test_cases": [
+      "UT-ADM-001",
+      "IT-ADM-001",
+      "E2E-ADM-001",
+      "K6-ADM-001",
+      "UT-ADM-002",
+      "IT-ADM-002",
+      "E2E-ADM-002",
+      "K6-ADM-002"
+    ],
+    "tasks": [
+      "TASK-ADM-001",
+      "TASK-ADM-002"
+    ],
+    "future_branches": [
+      "feat/fg39-task-adm-001-administration",
+      "feat/fg39-task-adm-002-revoke-temporary-support-access"
+    ],
+    "blockers": [
+      "FG-38"
+    ],
+    "evidence": [],
+    "capabilities": [
+      "CAP-ADM-001",
+      "CAP-ADM-002",
+      "CAP-ADM-003",
+      "CAP-ADM-004",
+      "CAP-ADM-005",
+      "CAP-ADM-006",
+      "CAP-ADM-007",
+      "CAP-ADM-008",
+      "CAP-ADM-009",
+      "CAP-ADM-010",
+      "CAP-ADM-011"
+    ],
+    "stories": [
+      "US-ADM-001",
+      "US-ADM-002"
+    ],
+    "state_machines": [
+      "SM-ADM-001"
+    ]
+  }
+]

@@ -1,0 +1,16 @@
+# FG-27 · Aturan bisnis
+
+## BR-KGR-001
+
+Jika simpul tujuan sudah diarsipkan, hentikan proses pada `candidate`. Jangan terbitkan `knowledge_graph.verified.v1`.
+
+## Invarian
+
+1. Pembacaan/perubahan dibatasi pada tenant aktif dan izin diperiksa saat operasi dilakukan.
+2. Kegagalan validasi tidak menimbulkan perubahan parsial atau event sukses.
+3. Retry dengan idempotency key sama tidak menggandakan efek; konflik versi meminta pembacaan ulang.
+4. Audit mencatat aktor, tenant, objek, waktu, hasil, dan korelasi tanpa payload sensitif yang tidak diperlukan.
+
+## BR-KGR-002
+
+tautan graph dibuat setelah identitas dan bukti dipastikan. Jika entitas kandidat tidak dapat dibedakan, operasi ditolak sebelum commit dan state sebelumnya tetap utuh.

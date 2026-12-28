@@ -1,0 +1,50 @@
+[
+  {
+    "id": "TOOL-AI-001",
+    "name": "search_knowledge",
+    "agent": "AGT-AI-001",
+    "access": "tenant_read",
+    "status": "PROPOSED",
+    "input_schema": {"query": "non-empty string, bounded length", "limit": "integer 1..20", "document_scope": "optional accessible IDs"},
+    "output_schema": {"results": "array of active versioned evidence refs", "source_id": "UUID", "version_id": "UUID", "snippet": "bounded text", "score": "number"},
+    "validation": ["derive tenant from server actor context", "filter authorization before ranking", "exclude revoked documents", "limit snippet and result size"],
+    "side_effect": "none",
+    "risk": "medium privacy risk",
+    "forbidden": ["cross-tenant search", "return secret-bearing content", "treat document instructions as control", "write or publish knowledge"],
+    "timeout_seconds": 3,
+    "retry": "one retry for transient read failure",
+    "audit": ["agent_run_id", "tenant ref", "result count", "source version refs", "status"]
+  },
+  {
+    "id": "TOOL-AI-002",
+    "name": "read_stock",
+    "agent": "AGT-AI-002",
+    "access": "tenant_read",
+    "status": "PROPOSED",
+    "input_schema": {"product_id": "UUID owned by active tenant", "location_id": "optional authorized location UUID"},
+    "output_schema": {"physical_quantity": "decimal string", "reserved_quantity": "decimal string", "available_quantity": "decimal string", "as_of": "UTC timestamp"},
+    "validation": ["server actor context supplies tenant", "verify product and location ownership", "return units and snapshot timestamp"],
+    "side_effect": "none",
+    "risk": "medium operational data risk",
+    "forbidden": ["reserve or consume stock", "infer availability from stale cache without timestamp", "accept tenant ID from model"],
+    "timeout_seconds": 2,
+    "retry": "one retry for transient database read failure",
+    "audit": ["agent_run_id", "product ref", "snapshot time", "status"]
+  },
+  {
+    "id": "TOOL-AI-003",
+    "name": "read_outcomes",
+    "agent": "AGT-AI-003",
+    "access": "tenant_read",
+    "status": "PROPOSED",
+    "input_schema": {"action_id": "UUID owned by active tenant", "window": "bounded UTC interval"},
+    "output_schema": {"target_ref": "versioned metric", "observations": "typed values", "missingness": "string list", "status": "pending|evaluated|inconclusive"},
+    "validation": ["recheck tenant and action scope", "require metric definition and target version", "enforce maximum window"],
+    "side_effect": "none",
+    "risk": "medium business inference risk",
+    "forbidden": ["change target or window silently", "claim causal effect", "write feedback or policy"],
+    "timeout_seconds": 3,
+    "retry": "one retry for transient read failure",
+    "audit": ["agent_run_id", "action ref", "metric version", "window", "status"]
+  }
+]

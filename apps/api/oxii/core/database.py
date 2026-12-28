@@ -55,9 +55,12 @@ def sync_sqlalchemy_url(direct_url: str) -> str:
 
 def import_models() -> None:
     """Import model modules so SQLAlchemy metadata is complete."""
-    from oxii.modules.accounts import models as _accounts  # noqa: F401
-    from oxii.modules.audit import models as _audit  # noqa: F401
-    from oxii.modules.jobs import models as _jobs  # noqa: F401
+    from oxii.modules.accounts import models as accounts
+    from oxii.modules.audit import models as audit
+    from oxii.modules.foundation import models as foundation
+    from oxii.modules.jobs import models as jobs
+
+    _ = accounts, audit, foundation, jobs
 
 
 async def session_scope(

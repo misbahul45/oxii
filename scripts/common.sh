@@ -73,6 +73,16 @@ env_file_get() {
   printf '%s' "${line}"
 }
 
+effective_env_get() {
+  local key="$1" default_value="${2:-}" value=""
+  value="${!key:-}"
+  if [[ -n "${value}" ]]; then
+    printf '%s' "${value}"
+  else
+    env_file_get "${REPO_ROOT}/apps/api/.env" "${key}" "${default_value}"
+  fi
+}
+
 api_base_url() {
   env_file_get "${REPO_ROOT}/apps/api/.env" "API_BASE_URL" "http://127.0.0.1:8000"
 }

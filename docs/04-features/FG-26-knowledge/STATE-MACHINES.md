@@ -1,0 +1,13 @@
+# FG-26 · STATE-MACHINES
+
+SM-KNO-001 · Siklus interaksi knowledge
+
+```mermaid
+stateDiagram-v2
+    [*] --> draft
+    draft --> published: valid
+    draft --> draft: dokumen sumber kosong
+    published --> [*]
+```
+
+Status ini menggambarkan alur pengguna. Nilai kolom penyimpanan mengikuti kontrak tabel.
