@@ -1,10 +1,12 @@
 'use client'
 
+import Image from 'next/image'
 import { useDashboardJobs, useDashboardSummary } from '@/features/dashboard/hooks/use-dashboard'
 import { requireAuth } from '@/lib/auth/route-guard'
 import { useEffect } from 'react'
 import { useRouter } from 'next/navigation'
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card'
+import oxiiLogo from '../../../../public/logo.png'
 
 export default function DashboardPage() {
   const router = useRouter()
@@ -39,7 +41,8 @@ export default function DashboardPage() {
     <main className="flex-1 p-6">
       <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
         <Card>
-          <CardHeader>
+          <CardHeader className="gap-3">
+            <Image src={oxiiLogo} alt="OXII" sizes="112px" className="h-auto w-28" />
             <CardTitle>Dashboard</CardTitle>
           </CardHeader>
           <CardContent>

@@ -19,7 +19,7 @@ const geistMono = Geist_Mono({
 
 export const metadata: Metadata = {
   title: {
-    default: 'OXII — Orchestrated eXecution & Iterative Intelligence',
+    default: 'OXII | Orchestrated eXecution & Iterative Intelligence',
     template: '%s · OXII',
   },
   description:
@@ -43,7 +43,10 @@ export default function RootLayout({ children }: { children: ReactNode }) {
       suppressHydrationWarning
       className={`${geistSans.variable} ${geistMono.variable} h-full antialiased`}
     >
-      <body className="flex min-h-full flex-col">
+      <body
+        className="flex min-h-full flex-col"
+        suppressHydrationWarning={process.env.NODE_ENV === 'development'}
+      >
         <Providers>
           {children}
           <Toaster position="top-right" richColors closeButton />
