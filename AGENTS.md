@@ -71,9 +71,10 @@ Read the `principle-<kebab-title>` skill before applying it. Cite only the ones 
 
 ## Autonomy
 
+- **Only the repository owner may commit or push.** The owner must do both personally. No CLI agent or subagent may create or amend a Git commit or push to any remote, including force pushes. This applies to all branches and tools, including scripts and delegated actions. Owner approval and session overrides do not waive this rule.
 - **Just do it.** Read, edit, test, lint, generate contracts, run local infra, run local dev/test migrations and seeds.
-- **Always ask first.** `deploy:web`, `deploy:api`, `db:reset`, any data deletion, force-push to shared branches, anything using production credentials, messages to customers or third parties.
-- **Session override.** "Run until done" → keep going. The ask-first list still applies.
+- **Always ask first.** `deploy:web`, `deploy:api`, `db:reset`, any data deletion, anything using production credentials, messages to customers or third parties.
+- **Session override.** "Run until done" → keep going. All restrictions in this section still apply.
 - **Candor.** "No" is a valid answer. Push back when a change does not earn its place.
 
 ## Playbooks
@@ -88,7 +89,7 @@ Playbooks live in `poteto-mode/playbooks/`. Apply the OXII gate on top of the pl
 | Restructure | `refactoring` | Behavior unchanged, existing tests green. |
 | Slowness | `perf-issue` | Measure a baseline before changing anything. |
 | Design fork | `prototype` | Throwaway. Never merged. |
-| Pull request | `opening-a-pr` | Small ordered commits, Conventional Commits title. |
+| Pull request | `opening-a-pr` | Suggest small, ordered commits for the owner. Use a Conventional Commits title. |
 | Nothing fits | `figure-it-out` skill | Define checks before starting. |
 
 ## Cross-app order
@@ -125,7 +126,7 @@ For changes spanning both apps, verify each unit before the next.
 - No premature abstraction, unnecessary dependencies or duplicated business logic.
 - Fail explicitly. Never fall back to insecure defaults.
 - Small, cohesive files and functions.
-- **Never add comments** to source, scripts or tests. Use descriptive names. Document intent and invariants in project docs.
+- **No comments in code.** Never add inline comments, block comments, documentation comments, or commented out code to source files, scripts, or tests. Use descriptive names. Document intent and invariants in project docs.
 
 ## Tests
 

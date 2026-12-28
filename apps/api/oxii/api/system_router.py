@@ -7,7 +7,6 @@ from __future__ import annotations
 
 from fastapi import APIRouter, Depends
 from fastapi.responses import JSONResponse
-from redis import asyncio as redis_asyncio
 from sqlalchemy import text
 
 from oxii.core.config import get_settings
@@ -15,6 +14,7 @@ from oxii.core.database import create_engine, create_session_factory
 from oxii.core.dependencies import get_identity
 from oxii.core.logging import get_logger
 from oxii.core.security import Identity
+from oxii.infrastructure.redis.service import create_redis_service
 
 logger = get_logger("oxii.system_api")
 
@@ -69,16 +69,14 @@ async def ready_check() -> JSONResponse:
         if engine is not None:
             await engine.dispose()
 
-    # Check Redis connectivity
+    # Check Redis connectivity through the configured provider
+    redis_service = create_redis_service(settings)
     try:
-        redis = redis_asyncio.Redis.from_url(settings.redis_url)
-        try:
-            await redis.ping()
-        finally:
-            await redis.aclose()
-    except Exception as exc:
-        ready = False
-        logger.warning("redis_unready", error_type=type(exc).__name__)
+        if not await redis_service.health():
+            ready = False
+            logger.warning("redis_unready", error_type="RedisHealthCheckFailed")
+    finally:
+        await redis_service.close()
 
     status = "ready" if ready else "not_ready"
     return JSONResponse(
