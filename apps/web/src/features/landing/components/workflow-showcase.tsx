@@ -129,7 +129,7 @@ export function WorkflowShowcase() {
     <div className="landing-border landing-demo" data-landing-border="">
       <div className="landing-demo-bar">
         <span className="text-sm font-medium">Illustrative run</span>
-        <span className="font-mono text-xs text-muted-foreground">Local preview</span>
+        <span className="text-xs text-muted-foreground">Local preview</span>
       </div>
       <Tabs defaultValue={scenarios[0].id}>
         <TabsList aria-label="Example scenarios" className="landing-demo-tabs" variant="line">

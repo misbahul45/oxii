@@ -17,7 +17,7 @@ export function JobList() {
 
   return (
     <main className="mx-auto w-full max-w-6xl p-6">
-      <h1 className="text-2xl font-semibold">Jobs</h1>
+      <h1 className="type-page-heading">Jobs</h1>
       <label className="mt-4 block">
         Status
         <select
@@ -41,35 +41,37 @@ export function JobList() {
       {error ? <p role="alert">{error}</p> : null}
       {!isLoading && !error && jobs.length === 0 ? <p>No jobs found</p> : null}
       {jobs.length > 0 ? (
-        <table className="mt-4 w-full text-left text-sm">
-          <thead>
-            <tr>
-              <th>Task</th>
-              <th>Status</th>
-              <th>Created</th>
-              <th>Details</th>
-            </tr>
-          </thead>
-          <tbody>
-            {jobs.map((job) => (
-              <tr key={job.job_id}>
-                <td>{job.task}</td>
-                <td>{job.status}</td>
-                <td>{formatDate(job.created_at)}</td>
-                <td>
-                  <Link href={`/jobs/${job.job_id}`}>View</Link>
-                </td>
+        <div className="mt-4 overflow-x-auto">
+          <table className="w-full text-left text-sm">
+            <thead>
+              <tr>
+                <th>Task</th>
+                <th>Status</th>
+                <th>Created</th>
+                <th>Details</th>
               </tr>
-            ))}
-          </tbody>
-        </table>
+            </thead>
+            <tbody>
+              {jobs.map((job) => (
+                <tr key={job.job_id}>
+                  <td>{job.task}</td>
+                  <td>{job.status}</td>
+                  <td className="tabular-nums">{formatDate(job.created_at)}</td>
+                  <td>
+                    <Link href={`/jobs/${job.job_id}`}>View</Link>
+                  </td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
       ) : null}
       {totalPages > 1 ? (
         <div className="mt-4 flex items-center gap-4">
           <Button variant="outline" disabled={page <= 1} onClick={() => setPage(page - 1)}>
             Previous
           </Button>
-          <span>
+          <span className="tabular-nums">
             Page {page} of {totalPages}
           </span>
           <Button variant="outline" disabled={page >= totalPages} onClick={() => setPage(page + 1)}>

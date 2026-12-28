@@ -3,7 +3,7 @@
 import { requireAuth } from '@/lib/auth/route-guard'
 import { useEffect } from 'react'
 import { useRouter } from 'next/navigation'
-import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card'
+import { Card, CardContent, CardHeader } from '@/components/ui/card'
 import { api } from '@oxii/api-client'
 import { useQuery } from '@tanstack/react-query'
 import { Loader2 } from 'lucide-react'
@@ -50,7 +50,7 @@ export default function SettingsPage() {
       <div className="mx-auto max-w-3xl">
         <Card>
           <CardHeader>
-            <CardTitle>Settings</CardTitle>
+            <h1 className="type-page-heading">Settings</h1>
           </CardHeader>
           <CardContent>
             <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">

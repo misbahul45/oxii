@@ -63,7 +63,7 @@
 }
 
 .landing-logo-slot {
-  --logo-aspect: 2095 / 567;
+  --logo-aspect: 2170 / 725;
   aspect-ratio: var(--logo-aspect);
   position: relative;
 }
@@ -150,11 +150,7 @@
 }
 
 .landing-logo-art img {
-  position: absolute;
-  top: -10.4056%;
-  left: -3.1026%;
-  width: 103.6754%;
-  max-width: none;
+  width: 100%;
   height: auto;
 }
 
@@ -167,27 +163,31 @@
 
 .landing-hero h1,
 .landing-title {
-  font-weight: 600;
-  line-height: 1.02;
-  letter-spacing: -0.04em;
+  font-family: var(--font-heading);
   text-wrap: balance;
 }
 
 .landing-hero h1 {
-  max-width: 12.4ch;
-  font-size: clamp(2.125rem, 6.4vw, 5.5rem);
+  max-width: 16ch;
+  font-size: clamp(2.125rem, 6.25vw, 5.5rem);
+  font-weight: 700;
+  line-height: 1.04;
+  letter-spacing: -0.05em;
 }
 
 .landing-hero-copy > p {
   max-width: 49ch;
-  font-size: clamp(1rem, 1.75vw, 1.2rem);
-  line-height: 1.55;
+  font-size: clamp(1rem, 1.55vw, 1.125rem);
+  line-height: 1.6;
   color: var(--muted-foreground);
   text-wrap: pretty;
 }
 
 .landing-title {
-  font-size: clamp(2rem, 4.6vw, 4.375rem);
+  font-size: clamp(1.875rem, 4.2vw, 4rem);
+  font-weight: 600;
+  line-height: 1.1;
+  letter-spacing: -0.035em;
 }
 
 @media (min-width: 48rem) {
@@ -292,7 +292,7 @@
   min-height: 2.75rem;
   gap: 0.55rem;
   font-size: 0.875rem;
-  font-weight: 550;
+  font-weight: 600;
   text-decoration: underline;
   text-decoration-color: var(--brand-orange);
   text-decoration-thickness: 1px;
@@ -585,7 +585,7 @@
   min-height: 3.5rem;
   border-bottom: 1px solid var(--border);
   font-size: 1rem;
-  font-weight: 550;
+  font-weight: 600;
 }
 
 .landing-review-cycle svg {

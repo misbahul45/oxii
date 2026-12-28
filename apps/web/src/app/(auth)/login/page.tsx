@@ -4,7 +4,7 @@ import { redirect } from 'next/navigation'
 import { LoginForm } from '@/features/auth/components/login-form'
 import { safeNextPath } from '@/lib/auth/route-guard'
 import { getSession } from '@/lib/auth/session'
-import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card'
+import { Card, CardContent, CardDescription, CardHeader } from '@/components/ui/card'
 
 export const metadata: Metadata = {
   title: 'Sign in',
@@ -23,7 +23,7 @@ export default async function LoginPage({
   return (
     <Card className="w-full max-w-sm">
       <CardHeader>
-        <CardTitle>Sign in to OXII</CardTitle>
+        <h1 className="type-page-heading">Sign in to OXII</h1>
         <CardDescription>Use your demo workspace credentials to continue.</CardDescription>
       </CardHeader>
       <CardContent>

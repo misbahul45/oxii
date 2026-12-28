@@ -64,7 +64,7 @@ function WorkspacePreview() {
             <li key={label}>
               <Icon aria-hidden="true" className="size-4 shrink-0" />
               <span>{label}</span>
-              <time className="font-mono" dateTime={time}>
+              <time className="font-mono tabular-nums" dateTime={time}>
                 {time}
               </time>
             </li>

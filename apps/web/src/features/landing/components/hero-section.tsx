@@ -2,6 +2,7 @@ import { ArrowDown, ArrowUpRight } from 'lucide-react'
 import Image from 'next/image'
 import Link from 'next/link'
 import { Button } from '@/components/ui/button'
+import oxiiLogo from '../../../../public/logo.png'
 
 export function HeroSection({ hasSession }: { hasSession: boolean }) {
   return (
@@ -12,10 +13,8 @@ export function HeroSection({ hasSession }: { hasSession: boolean }) {
           <div className="landing-logo-visual" data-shared-logo="">
             <div className="landing-logo-art">
               <Image
-                src="/logo.png"
+                src={oxiiLogo}
                 alt="OXII"
-                width={2172}
-                height={724}
                 sizes="(max-width: 400px) 72vw, (max-width: 768px) 76vw, (max-width: 1240px) 60vw, 750px"
                 preload
               />

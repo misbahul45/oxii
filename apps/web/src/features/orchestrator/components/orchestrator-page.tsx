@@ -4,7 +4,7 @@ import { useRouter } from 'next/navigation'
 import { Loader2 } from 'lucide-react'
 import { requireAuth } from '@/lib/auth/route-guard'
 import { useEffect } from 'react'
-import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card'
+import { Card, CardContent, CardHeader } from '@/components/ui/card'
 import { useState } from 'react'
 import { bffRequest } from '@/lib/api/bff-client'
 import { ExecutionTimeline } from '@/features/orchestrator/components/execution-timeline'
@@ -29,7 +29,7 @@ export default function OrchestratorPage() {
       <div className="mx-auto max-w-3xl">
         <Card>
           <CardHeader>
-            <CardTitle>Orchestrator</CardTitle>
+            <h1 className="type-page-heading">Orchestrator</h1>
           </CardHeader>
           <CardContent>
             <div className="grid grid-cols-1 gap-4 md:grid-cols-2">

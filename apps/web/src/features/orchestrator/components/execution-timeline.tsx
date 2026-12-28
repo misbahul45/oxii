@@ -66,7 +66,7 @@ export function ExecutionTimeline({ jobId }: ExecutionTimelineProps) {
           {execution.current_node && (
             <div>
               <p className="text-sm text-muted-foreground">Current Node</p>
-              <p className="font-medium">{execution.current_node}</p>
+              <p className="font-mono text-sm">{execution.current_node}</p>
             </div>
           )}
 
@@ -77,8 +77,8 @@ export function ExecutionTimeline({ jobId }: ExecutionTimelineProps) {
               <ul className="list-disc space-y-1 pl-5 text-xs">
                 {execution.execution_timeline.map((step, i) => (
                   <li key={i}>
-                    <span className="font-medium">{step.node}</span>
-                    <span className="ml-2 text-xs text-muted-foreground">
+                    <span className="font-mono">{step.node}</span>
+                    <span className="ml-2 text-xs text-muted-foreground tabular-nums">
                       {step.started_at} → {step.completed_at || 'ongoing'}
                     </span>
                   </li>
@@ -91,7 +91,9 @@ export function ExecutionTimeline({ jobId }: ExecutionTimelineProps) {
           {execution.result && (
             <div>
               <p className="text-sm text-muted-foreground">Result</p>
-              <p className="break-all">{JSON.stringify(execution.result, null, 2)}</p>
+              <pre className="overflow-x-auto font-mono text-xs leading-relaxed">
+                {JSON.stringify(execution.result, null, 2)}
+              </pre>
             </div>
           )}
 

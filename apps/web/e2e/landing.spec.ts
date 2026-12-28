@@ -10,7 +10,7 @@ async function openLanding(page: Page) {
 
 async function scrollLogo(page: Page, progress: number) {
   await page.locator('[data-hero]').evaluate((hero, position) => {
-    window.scrollTo(0, Math.ceil(hero.clientHeight * 0.64 * position))
+    window.scrollTo({ top: Math.ceil(hero.clientHeight * 0.64 * position), behavior: 'instant' })
   }, progress)
   await page.evaluate(async () => {
     await new Promise<void>((resolve) =>
@@ -138,6 +138,10 @@ test('remeasures on resize and offers a keyboard-operated mobile menu', async ({
   await trigger.focus()
   await page.keyboard.press('Enter')
   await expect(page.getByRole('dialog', { name: 'Explore OXII' })).toBeVisible()
+  await expect(page.locator('[data-slot=sheet-title]')).toHaveCSS(
+    'font-family',
+    /geist(?![\s_-]*mono)/i,
+  )
   await page.keyboard.press('Escape')
   await expect(trigger).toBeFocused()
   await trigger.click()
