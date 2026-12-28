@@ -36,5 +36,6 @@ test-results/
 playwright/.cache/
 qstash-dev/
 .oxii-demo-credentials
+.vercel/
 
 .e2e-next

@@ -154,7 +154,7 @@ async function request<T>(
 
   let response: Response
   try {
-    response = await fetch(path, {
+    response = await fetch(`/bff${path}`, {
       method: options.method ?? 'GET',
       headers,
       body: options.body === undefined ? undefined : JSON.stringify(options.body),
@@ -201,11 +201,11 @@ export function listJobs(input: JobListQuery & RequestOptions = {}): Promise<Job
   if (input.page_size !== undefined) query.set('page_size', String(input.page_size))
   if (input.status !== undefined) query.set('status', input.status)
   const suffix = query.size > 0 ? `?${query.toString()}` : ''
-  return request(`/api/jobs${suffix}`, jobListSchema, { signal: input.signal })
+  return request(`/jobs${suffix}`, jobListSchema, { signal: input.signal })
 }
 
 export function getJob(input: { id: string } & RequestOptions): Promise<JobDetail> {
-  return request(`/api/jobs/${encodeURIComponent(input.id)}`, jobDetailSchema, {
+  return request(`/jobs/${encodeURIComponent(input.id)}`, jobDetailSchema, {
     signal: input.signal,
   })
 }
@@ -213,7 +213,7 @@ export function getJob(input: { id: string } & RequestOptions): Promise<JobDetai
 export function createJob(
   input: { task: string; idempotencyKey?: string } & RequestOptions,
 ): Promise<JobAcceptedData> {
-  return request('/api/jobs', jobAcceptedSchema, {
+  return request('/jobs', jobAcceptedSchema, {
     method: 'POST',
     body: { task: input.task },
     headers: { 'Idempotency-Key': input.idempotencyKey ?? crypto.randomUUID() },
@@ -222,21 +222,21 @@ export function createJob(
 }
 
 export function getJobEvents(input: { id: string } & RequestOptions): Promise<JobEventsData> {
-  return request(`/api/jobs/${encodeURIComponent(input.id)}/events`, jobEventsSchema, {
+  return request(`/jobs/${encodeURIComponent(input.id)}/events`, jobEventsSchema, {
     signal: input.signal,
   })
 }
 
 export function getJobSummary(options: RequestOptions = {}): Promise<JobSummaryData> {
-  return request('/api/jobs/summary', jobSummarySchema, { signal: options.signal })
+  return request('/jobs/summary', jobSummarySchema, { signal: options.signal })
 }
 
 export function getSystemStatus(options: RequestOptions = {}): Promise<SystemStatus> {
-  return request('/api/system/status', systemStatusSchema, { signal: options.signal })
+  return request('/system/status', systemStatusSchema, { signal: options.signal })
 }
 
 export function getAgents(options: RequestOptions = {}): Promise<AgentListData> {
-  return request('/api/agents', agentListSchema, { signal: options.signal })
+  return request('/agents', agentListSchema, { signal: options.signal })
 }
 
 export const api = {

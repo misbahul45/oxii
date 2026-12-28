@@ -18,6 +18,18 @@ def test_job_listing_requires_authentication() -> None:
     UUID(response.json()["request_id"])
 
 
+def test_api_prefix_serves_liveness_and_existing_contract() -> None:
+    with TestClient(create_app()) as client:
+        for path in ("/api", "/api/health"):
+            response = client.get(path)
+            assert response.status_code == 200
+            assert response.json() == {"status": "ok"}
+
+        schema = client.get("/api/openapi.json")
+        assert schema.status_code == 200
+        assert schema.json() == client.get("/openapi.json").json()
+
+
 def test_readiness_reports_infrastructure_failure(monkeypatch: MonkeyPatch) -> None:
     def unavailable(_: object) -> None:
         raise RuntimeError("database unavailable")
@@ -71,10 +83,11 @@ def test_readiness_uses_provider_aware_redis_health(monkeypatch: MonkeyPatch) ->
     monkeypatch.setattr("oxii.api.system_router.create_redis_service", lambda _: service)
 
     with TestClient(create_app(), raise_server_exceptions=False) as client:
-        response = client.get("/ready")
+        for path in ("/ready", "/api/ready"):
+            response = client.get(path)
+            assert response.status_code == 200
+            assert response.json()["status"] == "ready"
 
-    assert response.status_code == 200
-    assert response.json()["status"] == "ready"
     assert service.closed is True
 
 

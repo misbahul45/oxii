@@ -20,7 +20,7 @@ async def smoke() -> None:
     headers = {"Host": "127.0.0.1:3000", "Origin": "http://127.0.0.1:3000"}
     async with httpx.AsyncClient(base_url=web_url, headers=headers, timeout=15) as client:
         login = await client.post(
-            "/api/auth/login",
+            "/bff/auth/login",
             json={
                 "email": credentials["OXII_DEMO_EMAIL"],
                 "password": credentials["OXII_DEMO_PASSWORD"],
@@ -28,18 +28,18 @@ async def smoke() -> None:
         )
         login.raise_for_status()
         submitted = await client.post(
-            "/api/jobs",
+            "/bff/jobs",
             json={"task": "Validate the OXII development workflow"},
             headers={"Idempotency-Key": f"smoke-{uuid4()}"},
         )
         submitted.raise_for_status()
         job_id = submitted.json()["data"]["job_id"]
         for _ in range(30):
-            response = await client.get(f"/api/jobs/{job_id}")
+            response = await client.get(f"/bff/jobs/{job_id}")
             response.raise_for_status()
             status = response.json()["data"]["status"]
             if status == "completed":
-                events = await client.get(f"/api/jobs/{job_id}/events")
+                events = await client.get(f"/bff/jobs/{job_id}/events")
                 events.raise_for_status()
                 if not events.json()["data"]["items"]:
                     raise RuntimeError("Completed job has no events")

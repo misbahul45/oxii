@@ -35,12 +35,13 @@
     "check": "bash scripts/check.sh",
     "check:ci": "bun run format:check && bun run check && bun run test && bun run test:integration && bun run smoke",
     "smoke": "bash scripts/smoke-test.sh",
-    "deploy:web": "bash scripts/deploy.sh web",
-    "deploy:api": "bash scripts/deploy.sh api"
+    "deploy": "bash scripts/deploy.sh",
+    "prepare": "bun .husky/install.mjs"
   },
   "devDependencies": {
     "turbo": "latest",
-    "@types/bun": "latest"
+    "@types/bun": "latest",
+    "husky": "9.1.7"
   },
   "module": "index.ts",
   "type": "module",

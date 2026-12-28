@@ -32,6 +32,16 @@ bun run index.ts
 
 This project was created using `bun init` in bun v1.4.0. [Bun](https://bun.com) is a fast all-in-one JavaScript runtime.
 
+## Git hooks
+
+Run `bun install --frozen-lockfile` at the repository root on the host to install Husky. The pre-commit hook checks staged changes across OXII for whitespace errors and conflict markers. Only the repository owner commits and pushes.
+
+CI, the Docker development container, and production installs skip hook setup.
+
+## Vercel
+
+Deploy Web and API together from the repository root. See the [Vercel deployment runbook](docs/DEPLOYMENT.md) for project setup, environment variables, and cutover checks.
+
 ## Observed Limitations
 
 ### QStash local development (host binary not launched)

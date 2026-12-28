@@ -55,7 +55,7 @@ Read the `principle-<kebab-title>` skill before applying it. Cite only the ones 
 - **Type System Discipline.** Make illegal states unrepresentable. Parse external data. Never lie to the compiler.
 - **Make Operations Idempotent.** Jobs, seeds and migrations converge after retries and partial runs.
 - **Separate Before Serializing Shared State.** Parallel workers never share a file, branch or key by accident.
-- **Migrate Callers Then Delete Legacy APIs.** Applies to internal code. `web` and `api` deploy separately, so HTTP contract changes stay backward-compatible until both are live.
+- **Migrate Callers Then Delete Legacy APIs.** Migrate internal callers first. Keep public HTTP contracts backward-compatible during deployment transitions.
 
 ### Verification
 - **Prove It Works.** Check the real artifact, not "it compiles".
@@ -73,7 +73,7 @@ Read the `principle-<kebab-title>` skill before applying it. Cite only the ones 
 
 - **Only the repository owner may commit or push.** The owner must do both personally. No CLI agent or subagent may create or amend a Git commit or push to any remote, including force pushes. This applies to all branches and tools, including scripts and delegated actions. Owner approval and session overrides do not waive this rule.
 - **Just do it.** Read, edit, test, lint, generate contracts, run local infra, run local dev/test migrations and seeds.
-- **Always ask first.** `deploy:web`, `deploy:api`, `db:reset`, any data deletion, anything using production credentials, messages to customers or third parties.
+- **Always ask first.** Vercel deployments, `db:reset`, any data deletion, anything using production credentials, messages to customers or third parties.
 - **Session override.** "Run until done" → keep going. All restrictions in this section still apply.
 - **Candor.** "No" is a valid answer. Push back when a change does not earn its place.
 
@@ -146,7 +146,7 @@ For changes spanning both apps, verify each unit before the next.
 - Never disable QStash signature verification or bypass authentication.
 - Never reset or destroy a database automatically. `db:reset` is local only and needs explicit confirmation.
 - Never run `db:migrate` or integration tests with production credentials.
-- Vercel: `apps/web` → `oxii-web` (Next.js), `apps/api` → `oxii-api` (FastAPI, Python runtime).
+- Deploy `apps/web` and `apps/api` to one Vercel project named `oxii` using the root `vercel.json`.
 - No persistent production workers, always-running processes in Vercel Functions, filesystem-only durable state, unbounded SSE or infinite loops.
 - Deployment steps and env vars: `docs/DEPLOYMENT.md`.
 
@@ -221,6 +221,6 @@ Run from the root as `bun run <script>`.
 | Infra | `infra:up`, `infra:down`, `infra:logs` |
 | Database | `db:migrate`, `db:seed`, `db:checkpoint`, `db:reset` (ask, local only) |
 | Contract | `generate:api` (`-- --verify` checks sync) |
-| Deploy | `deploy:web`, `deploy:api` (ask first) |
+| Deploy | `deploy`, `deploy --prod` (ask first) |
 
 Never add a package script that references a nonexistent command. Keep this file compact and put detailed rules in scoped files.

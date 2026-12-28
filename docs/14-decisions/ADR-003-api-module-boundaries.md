@@ -16,6 +16,6 @@ Satu service global atau repository global akan memudahkan import awal, tetapi m
 
 ## Konsekuensi
 
-Gunakan unique constraints untuk invariant akhir dan unit/integration tests pada boundary. Hindari siklus import serta penulisan tabel modul lain. Web dan API menjaga HTTP compatibility karena deployment terpisah.
+Gunakan unique constraints untuk invariant akhir dan unit/integration tests pada boundary. Hindari siklus import serta penulisan tabel modul lain. Web dan API dirilis bersama melalui Vercel Services. Jaga kompatibilitas kontrak `/api/v1` saat deployment berpindah.
 
 [Batas modul](../03-architecture/MODULE-BOUNDARIES.md)

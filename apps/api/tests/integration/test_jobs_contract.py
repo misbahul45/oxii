@@ -30,10 +30,18 @@ def test_job_submission_accepts_json_body_and_idempotency_header() -> None:
     )
 
 
-def test_internal_delivery_rejects_unsigned_request() -> None:
+@pytest.mark.parametrize(
+    "path",
+    [
+        "/internal/jobs/execute",
+        "/api/internal/jobs/execute",
+        "/api/internal/jobs/recover-dispatch",
+    ],
+)
+def test_internal_delivery_rejects_unsigned_request(path: str) -> None:
     with TestClient(create_app()) as client:
         response = client.post(
-            "/internal/jobs/execute", json={"job_id": str(uuid4()), "dispatch_id": str(uuid4())}
+            path, json={"job_id": str(uuid4()), "dispatch_id": str(uuid4())}
         )
     assert response.status_code == 401
 

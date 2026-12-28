@@ -1,75 +1,36 @@
 #!/usr/bin/env bash
-# Deploy one OXII application to Vercel production after explicit confirmation.
-# Usage: bun run deploy:web | bun run deploy:api
-# Optional flags: --yes (skip the interactive confirmation prompt)
-
 set -euo pipefail
 source "$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)/common.sh"
 
-target="${1:-}"
-shift || true
-assume_yes=0
-for arg in "$@"; do
-  case "${arg}" in
-    --yes|-y) assume_yes=1 ;;
-    -h|--help)
-      cat <<EOF
-Usage: bash scripts/deploy.sh <web|api> [--yes]
-
-Runs a Vercel production deployment for the selected project after checking
-the Vercel CLI, authentication and required project files.
-EOF
-      exit 0
-      ;;
-    *) die "Unknown argument '${arg}'." ;;
-  esac
-done
-
-case "${target}" in
-  web)
-    project="oxii-web"
-    target_dir="${REPO_ROOT}/apps/web"
+case "${1:-}" in
+  -h|--help)
+    echo "Usage: bun run deploy [--prod]"
+    exit 0
     ;;
-  api)
-    project="oxii-api"
-    target_dir="${REPO_ROOT}/apps/api"
-    ;;
-  *)
-    die "Usage: bash scripts/deploy.sh <web|api> [--yes]"
-    ;;
+  --prod|"") ;;
+  *) die "Usage: bun run deploy [--prod]." ;;
 esac
+(( $# <= 1 )) || die "Usage: bun run deploy [--prod]."
 
-[[ -d "${target_dir}" ]] || die "Missing ${target_dir}."
+cd "${REPO_ROOT}"
+[[ -f vercel.json && -f apps/web/package.json && -f apps/api/main.py ]] ||
+  die "Run deployment from a checkout containing both OXII services."
+[[ -f .vercel/project.json ]] || die "Link the repository root to the oxii project first."
 
-if [[ "${target}" == "web" ]]; then
-  [[ -f "${target_dir}/vercel.json" ]] || die "Missing apps/web/vercel.json."
-else
-  [[ -f "${target_dir}/main.py" ]] || die "Missing apps/api/main.py (FastAPI entrypoint for Vercel)."
-fi
+linked_project="$(bun -e 'const project = await Bun.file(".vercel/project.json").json(); console.log(project.projectName ?? "");')"
+[[ "${linked_project}" == "oxii" ]] || die "The repository root must be linked to the oxii project."
 
 if command -v vercel >/dev/null 2>&1; then
   vercel_cmd=(vercel)
-elif command -v bunx >/dev/null 2>&1; then
-  vercel_cmd=(bunx vercel@latest)
 else
-  die "Vercel CLI not found. Install it with 'bun add -g vercel' or use bunx."
+  vercel_cmd=(bun x vercel@69.2.0)
 fi
 
-if ! "${vercel_cmd[@]}" whoami >/dev/null 2>&1; then
-  die "Not signed in to Vercel. Run 'bunx vercel login' or export VERCEL_TOKEN and retry."
+if [[ "${1:-}" == "--prod" ]]; then
+  [[ -t 0 ]] || die "Production deployment requires interactive confirmation."
+  read -r -p "Type 'deploy oxii' to deploy to production: " confirmation
+  [[ "${confirmation}" == "deploy oxii" ]] || die "Deployment cancelled."
+  exec "${vercel_cmd[@]}" deploy --prod
 fi
 
-log "Target: Vercel project ${project} (root directory: ${target_dir#"${REPO_ROOT}/"})"
-log "This runs 'vercel deploy --prod' and creates a production deployment."
-
-if [[ "${assume_yes}" != "1" ]]; then
-  if [[ ! -t 0 ]]; then
-    die "Non-interactive shell: pass --yes to confirm the production deployment."
-  fi
-  printf "Type 'deploy' to continue: "
-  read -r answer
-  [[ "${answer}" == "deploy" ]] || die "Aborted; nothing was deployed."
-fi
-
-cd "${target_dir}"
-"${vercel_cmd[@]}" deploy --prod --yes
+exec "${vercel_cmd[@]}" deploy

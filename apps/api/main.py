@@ -70,13 +70,18 @@ def create_app() -> FastAPI:
     # Include API routers
     app.include_router(jobs_router, prefix="/api/v1/jobs", tags=["jobs"])
     app.include_router(internal_jobs_router, prefix="/internal/jobs")
+    app.include_router(internal_jobs_router, prefix="/api/internal/jobs", include_in_schema=False)
     app.include_router(agents_router, prefix="/api/v1/agents", tags=["agents"])
     app.include_router(system_router, prefix="/api/v1/system", tags=["system"])
     app.include_router(auth_router, prefix="/api/v1/auth", tags=["auth"])
 
     # Root health checks (no prefix)
-    app.get("/health")(lambda: {"status": "ok"})
+    health = app.get("/health")(lambda: {"status": "ok"})
     app.get("/ready")(ready_check)
+    app.get("/api", include_in_schema=False)(health)
+    app.get("/api/health", include_in_schema=False)(health)
+    app.get("/api/ready", include_in_schema=False)(ready_check)
+    app.get("/api/openapi.json", include_in_schema=False)(app.openapi)
 
     return app
 

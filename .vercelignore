@@ -3,11 +3,12 @@ node_modules
 **/.next
 .next
 .turbo
+**/.turbo
 .vercel
+**/.vercel
 .git
 **/.env
-**/.env.local
-**/.env.*.local
+**/.env.*
 **/__pycache__
 **/.venv
 .venv
@@ -18,4 +19,5 @@ node_modules
 .e2e-next
 playwright-report
 test-results
+apps/web/e2e
 .oxii-demo-credentials
