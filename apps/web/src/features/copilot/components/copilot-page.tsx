@@ -5,7 +5,7 @@ import { requireAuth } from '@/lib/auth/route-guard'
 import { useEffect, useState } from 'react'
 import { bffRequest } from '@/lib/api/bff-client'
 import { JobStatus } from '@/lib/types/api'
-import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card'
+import { Card, CardContent, CardHeader } from '@/components/ui/card'
 import { TaskInput } from '@/features/copilot/components/task-input'
 import { CopilotPanel } from '@/features/copilot/components/copilot-panel'
 
@@ -36,7 +36,7 @@ export default function CopilotPage() {
       <div className="mx-auto max-w-3xl">
         <Card>
           <CardHeader>
-            <CardTitle>Copilot</CardTitle>
+            <h1 className="type-page-heading">Copilot</h1>
           </CardHeader>
           <CardContent>
             <div className="grid grid-cols-1 gap-4 md:grid-cols-2">

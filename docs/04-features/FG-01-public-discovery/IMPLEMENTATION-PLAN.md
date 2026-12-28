@@ -75,6 +75,14 @@ Acceptance setiap task di bawah menunjukkan hasil teramati dan batas kegagalanny
 **Perintah verifikasi.** Jalankan command yang relevan dalam Docker. E2E memakai service e2e pada testing profile. Perintah terpisah dicantumkan pada rujukan di bawah.
 **Rollback dan bukti penyelesaian.** Hentikan rollout yang terdampak dan pulihkan revision aplikasi sebelumnya. Rollback migration hanya jika aman untuk data; jika tidak, buat revision korektif. Catat output aktual, observasi acceptance/penolakan, diff contract/schema, bukti tenant/keamanan, reviewer dan risiko tersisa.
 
+#### Implementasi halaman publik
+
+Rute [`/`](../../../apps/web/src/app/(public)/page.tsx) menyajikan ringkasan produk dan contoh alur kerja. Pengunjung memakai CTA menuju `/login`, sedangkan pengguna dengan sesi yang sudah ada menuju `/dashboard`. Kriteria pendaftaran publik tetap menunggu rute pendaftaran. Demo memakai data contoh lokal dan CTA publik memakai rute yang tersedia.
+
+[Pengendali animasi](../../../apps/web/src/features/landing/components/landing-motion.tsx) mengukur dua posisi tetap untuk satu logo yang bergerak. ScrollTrigger memberi satu progres untuk kedua arah. Prototipe GSAP Flip dan overlay mencapai geometri yang setara pada lebar 390 dan 1440 piksel. Implementasi memilih overlay karena kedua posisi dapat diukur ulang tanpa memindahkan elemen logo di DOM. Navigasi tersedia langsung saat pengguna memilih reduced motion atau mematikan JavaScript.
+
+Bukti frontend tercatat di [uji geometri](../../../apps/web/src/features/landing/lib/logo-geometry.test.ts), [uji demo](../../../apps/web/src/features/landing/components/workflow-showcase.test.tsx), dan [E2E landing](../../../apps/web/e2e/landing.spec.ts). Pengujian Docker mencakup scroll bolak-balik, resize, reload, menu keyboard, reduced motion, serta akses tanpa JavaScript. Delapan E2E lulus di Chromium. Pemeriksaan navigasi dan scroll juga lulus di Firefox dan WebKit. `bun run check` lulus. `bun run check:ci` berhenti karena format `globals.css` yang sudah ada saat pekerjaan dimulai.
+
 ### TASK-PUB-002 — membuka panduan penggunaan dan informasi privasi
 
 **Metadata.** US-PUB-002; P0; 3 poin relatif; Frontend Engineer; NOT_STARTED; usulan sprint P1-02; target branch feat/fg01-task-pub-002-view-public-help-and-privacy.

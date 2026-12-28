@@ -1,5 +1,5 @@
 import type { Metadata, Viewport } from 'next'
-import { Geist, Geist_Mono } from 'next/font/google'
+import { Geist, Geist_Mono, Space_Grotesk } from 'next/font/google'
 import type { ReactNode } from 'react'
 
 import { Toaster } from '@/components/ui/sonner'
@@ -10,16 +10,24 @@ import './globals.css'
 const geistSans = Geist({
   variable: '--font-geist-sans',
   subsets: ['latin'],
+  display: 'swap',
 })
 
 const geistMono = Geist_Mono({
   variable: '--font-geist-mono',
   subsets: ['latin'],
+  display: 'swap',
+})
+
+const spaceGrotesk = Space_Grotesk({
+  variable: '--font-space-grotesk',
+  subsets: ['latin'],
+  display: 'swap',
 })
 
 export const metadata: Metadata = {
   title: {
-    default: 'OXII — Orchestrated eXecution & Iterative Intelligence',
+    default: 'OXII | Orchestrated eXecution & Iterative Intelligence',
     template: '%s · OXII',
   },
   description:
@@ -41,9 +49,12 @@ export default function RootLayout({ children }: { children: ReactNode }) {
     <html
       lang="en"
       suppressHydrationWarning
-      className={`${geistSans.variable} ${geistMono.variable} h-full antialiased`}
+      className={`${geistSans.variable} ${geistMono.variable} ${spaceGrotesk.variable} h-full antialiased`}
     >
-      <body className="flex min-h-full flex-col">
+      <body
+        className="flex min-h-full flex-col"
+        suppressHydrationWarning={process.env.NODE_ENV === 'development'}
+      >
         <Providers>
           {children}
           <Toaster position="top-right" richColors closeButton />
