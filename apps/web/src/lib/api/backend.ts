@@ -31,7 +31,12 @@ export type BackendResult<T> = {
 }
 
 function assertRelativePath(path: string): void {
-  if (!path.startsWith('/') || path.startsWith('//') || path.includes('://') || path.includes('..')) {
+  if (
+    !path.startsWith('/') ||
+    path.startsWith('//') ||
+    path.includes('://') ||
+    path.includes('..')
+  ) {
     throw new Error('Backend path must be an allowlisted relative path')
   }
 }
@@ -41,7 +46,10 @@ function asRecord(value: unknown): Record<string, unknown> | null {
   return value as Record<string, unknown>
 }
 
-function extractRequestId(request: Request | Response, body: Record<string, unknown> | null): string | null {
+function extractRequestId(
+  request: Request | Response,
+  body: Record<string, unknown> | null,
+): string | null {
   const headerValue = request.headers.get('x-request-id')?.trim()
   if (headerValue && /^[A-Za-z0-9_-]{8,128}$/.test(headerValue)) return headerValue
   const bodyValue = body?.request_id

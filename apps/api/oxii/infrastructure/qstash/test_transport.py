@@ -14,9 +14,7 @@ from oxii.core.errors import ConfigError
 
 
 class TestDispatcher:
-    def __init__(
-        self, *, settings: Settings, runner: BackgroundTaskRunner
-    ) -> None:
+    def __init__(self, *, settings: Settings, runner: BackgroundTaskRunner) -> None:
         if (
             settings.app_env in {AppEnv.PRODUCTION, AppEnv.PREVIEW}
             or settings.job_dispatch_provider is not JobDispatchProvider.LOCAL_TEST

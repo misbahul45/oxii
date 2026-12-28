@@ -38,4 +38,3 @@ export async function clearSessionCookie(): Promise<void> {
     maxAge: 0,
   })
 }
-

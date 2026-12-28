@@ -1,11 +1,6 @@
 import { backendFetch } from '@/lib/api/backend'
 import { isSameOriginRequest } from '@/lib/api/csrf'
-import {
-  errorResponse,
-  getRequestId,
-  jsonResponse,
-  parseJsonBody,
-} from '@/lib/api/http'
+import { errorResponse, getRequestId, jsonResponse, parseJsonBody } from '@/lib/api/http'
 import { handleRouteError, RouteError } from '@/lib/api/route-error'
 import { loginBodySchema, loginResponseDataSchema } from '@/lib/api/schemas'
 import { setSessionCookie } from '@/lib/auth/session'

@@ -62,7 +62,11 @@ export async function signSessionToken(
 ): Promise<string> {
   const body = toBase64Url(encoder.encode(JSON.stringify(payload)))
   const key = await importKey(secret)
-  const signature = await crypto.subtle.sign('HMAC', key, encoder.encode(`${TOKEN_VERSION}.${body}`))
+  const signature = await crypto.subtle.sign(
+    'HMAC',
+    key,
+    encoder.encode(`${TOKEN_VERSION}.${body}`),
+  )
   return `${TOKEN_VERSION}.${body}.${toBase64Url(new Uint8Array(signature))}`
 }
 

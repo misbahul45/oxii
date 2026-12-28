@@ -9,8 +9,12 @@ export function MarkdownContent({ content, className }: { content: string; class
       <ReactMarkdown
         remarkPlugins={[remarkGfm]}
         components={{
-          h1: ({ children }) => <h2 className="mt-4 text-base font-semibold first:mt-0">{children}</h2>,
-          h2: ({ children }) => <h3 className="mt-4 text-base font-semibold first:mt-0">{children}</h3>,
+          h1: ({ children }) => (
+            <h2 className="mt-4 text-base font-semibold first:mt-0">{children}</h2>
+          ),
+          h2: ({ children }) => (
+            <h3 className="mt-4 text-base font-semibold first:mt-0">{children}</h3>
+          ),
           h3: ({ children }) => (
             <h4 className="mt-3 text-sm font-semibold first:mt-0">{children}</h4>
           ),
@@ -31,12 +35,12 @@ export function MarkdownContent({ content, className }: { content: string; class
           code: ({ children, className: codeClassName }) => {
             const isBlock = Boolean(codeClassName)
             if (isBlock) {
-              return (
-                <code className={cn('font-mono text-xs', codeClassName)}>{children}</code>
-              )
+              return <code className={cn('font-mono text-xs', codeClassName)}>{children}</code>
             }
             return (
-              <code className="rounded bg-muted px-1.5 py-0.5 font-mono text-[0.8em]">{children}</code>
+              <code className="rounded bg-muted px-1.5 py-0.5 font-mono text-[0.8em]">
+                {children}
+              </code>
             )
           },
           pre: ({ children }) => (

@@ -6,6 +6,5 @@
 - Uji RLS lokal memakai role disposable yang tidak punya BYPASSRLS. Role produksi tidak diperiksa.
 - Uji konkurensi membuktikan satu operasi bersyarat di satu baris saldo. Order confirmation service, retry policy, idempotency table dan fulfillment logic belum dibangun.
 - EXPLAIN lokal memakai tabel kecil dan predicate sintetis. Angka waktunya tidak mewakili produksi.
-- `bun run check` mempunyai drift OpenAPI `/ready`. Perbaikan memerlukan pemilik API dan scope terpisah.
-- Doctor dan `infra:up` tidak dapat menjalankan Docker CLI dari container API. Compose harus dijalankan oleh host.
+- Verifikasi OpenAPI `/ready`, `doctor`, `infra:up`, `bun run check`, dan `bun run check:ci` lulus setelah stack Docker development dibangun ulang. Lint melaporkan dua peringatan navigasi Next tanpa error.
 - Tidak ada test terhadap database produksi, deployment, backup restore atau k6.

@@ -4,13 +4,7 @@ import { redirect } from 'next/navigation'
 import { LoginForm } from '@/features/auth/components/login-form'
 import { safeNextPath } from '@/lib/auth/route-guard'
 import { getSession } from '@/lib/auth/session'
-import {
-  Card,
-  CardContent,
-  CardDescription,
-  CardHeader,
-  CardTitle,
-} from '@/components/ui/card'
+import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card'
 
 export const metadata: Metadata = {
   title: 'Sign in',

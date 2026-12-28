@@ -42,9 +42,7 @@ def build_graph(
         if not task:
             errors.append({"code": "EMPTY_TASK", "message": "Task must not be empty"})
         elif len(task) > 20000:
-            errors.append(
-                {"code": "TASK_TOO_LONG", "message": "Task exceeds maximum length"}
-            )
+            errors.append({"code": "TASK_TOO_LONG", "message": "Task exceeds maximum length"})
         max_iterations = int(state.get("max_iterations", 3))
         max_iterations = max(1, min(max_iterations, 5))
         return {
@@ -62,9 +60,7 @@ def build_graph(
         return {"intent": intent}
 
     async def load_business_context(state: AgentState) -> dict[str, Any]:
-        await events.record(
-            event_type="workflow_node", workflow_node="load_business_context"
-        )
+        await events.record(event_type="workflow_node", workflow_node="load_business_context")
         # The Business Digital Twin is a planned extension point; the starter uses
         # a clearly labelled tenant-scoped default context rather than fake data.
         context = {
@@ -130,9 +126,7 @@ def build_graph(
         }
 
     async def evaluate_result_node(state: AgentState) -> dict[str, Any]:
-        await events.record(
-            event_type="workflow_node", workflow_node="evaluate_result"
-        )
+        await events.record(event_type="workflow_node", workflow_node="evaluate_result")
         evaluation = evaluate_result(state.get("result"), state.get("errors", []))
         await events.record(
             event_type="evaluation_completed",
@@ -142,9 +136,7 @@ def build_graph(
         return {"evaluation": evaluation}
 
     async def persist_final_result(state: AgentState) -> dict[str, Any]:
-        await events.record(
-            event_type="workflow_node", workflow_node="persist_final_result"
-        )
+        await events.record(event_type="workflow_node", workflow_node="persist_final_result")
         evaluation = state.get("evaluation", {})
         result = state.get("result")
         if evaluation.get("status") == "completed" and isinstance(result, dict):

@@ -68,6 +68,7 @@ async def get_job_service(request: Request) -> JobService:
         ),
     )
     if test_dispatcher is not None:
+
         async def execute_local(job_id: str, dispatch_id: str) -> None:
             await service.execute_delivery(UUID(job_id), UUID(dispatch_id))
 

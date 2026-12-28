@@ -6,7 +6,12 @@ export const JOB_POLL_INTERVAL_MS = 2000
 export const DASHBOARD_POLL_INTERVAL_MS = 15_000
 export const MAX_TASK_CHARS = 4000
 export const API_REQUEST_TIMEOUT_MS = 8000
-export const TERMINAL_JOB_STATUSES = ['completed', 'failed', 'cancelled', 'dispatch_failed'] as const
+export const TERMINAL_JOB_STATUSES = [
+  'completed',
+  'failed',
+  'cancelled',
+  'dispatch_failed',
+] as const
 export const ACTIVE_JOB_STATUSES = [
   'queued',
   'dispatching',

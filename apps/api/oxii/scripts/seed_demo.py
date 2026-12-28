@@ -32,10 +32,11 @@ async def ensure_demo_user(
 
 async def seed() -> None:
     settings = get_settings()
-    if (
-        settings.app_env is not AppEnv.DEVELOPMENT
-        or make_url(settings.database_url).host not in {"postgres", "localhost", "127.0.0.1"}
-    ):
+    if settings.app_env is not AppEnv.DEVELOPMENT or make_url(settings.database_url).host not in {
+        "postgres",
+        "localhost",
+        "127.0.0.1",
+    }:
         raise RuntimeError("Demo seeding is restricted to a local development database")
     if not settings.demo_password_hash_value.startswith("$argon2"):
         raise RuntimeError("DEMO_PASSWORD_HASH must be a configured Argon2 hash")

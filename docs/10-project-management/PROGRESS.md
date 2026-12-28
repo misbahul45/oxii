@@ -1,5 +1,5 @@
 # PROGRESS
 
-Fase 0 masih dalam tinjauan. Spesifikasi masih DRAFT dan implementasi produk belum ditugaskan. Skema lokal telah dimigrasikan sampai revision head yang tercatat pada [laporan verifikasi](../15-handoff/VERIFICATION-REPORT.md). Pemeriksaan terpadu lulus lint, typecheck, build, unit, integration, smoke, serta dua putaran E2E; `bun run check` tetap gagal pada drift metadata `/ready`. Docker CLI tidak tersedia di kontainer API untuk doctor/infra:up, sementara Compose host berhasil menjalankan stack. Lihat laporan untuk cakupan, urutan, dan batas bukti. Status cerita tetap mengikuti registry.
+Fase 0 masih dalam tinjauan. Spesifikasi masih DRAFT dan implementasi produk belum ditugaskan. Stack Docker yang dibangun ulang lulus `doctor`, `infra:up`, migrasi database, verifikasi kontrak OpenAPI, `bun run check`, `bun run check:ci`, dan E2E. Unit seluruh workspace serta cakupan API lulus. E2E lulus 2/2 dengan URL default dan tanpa restart setelah production build. Lihat [laporan verifikasi](../15-handoff/VERIFICATION-REPORT.md). Status cerita tetap mengikuti registry.
 
 [Daftar bagian](README.md)

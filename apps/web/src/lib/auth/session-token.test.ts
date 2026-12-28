@@ -39,7 +39,9 @@ describe('session secret resolution', () => {
     expect(resolveSessionSecret({ NODE_ENV: 'development' })).toBe(LOCAL_DEV_SESSION_SECRET)
     expect(resolveSessionSecret({ NODE_ENV: 'production' })).toBeNull()
     expect(resolveSessionSecret({ APP_ENV: 'preview' })).toBeNull()
-    expect(resolveSessionSecret({ NODE_ENV: 'production', SESSION_SECRET: 'replace_me' })).toBeNull()
+    expect(
+      resolveSessionSecret({ NODE_ENV: 'production', SESSION_SECRET: 'replace_me' }),
+    ).toBeNull()
     expect(resolveSessionSecret({ NODE_ENV: 'production', SESSION_SECRET: SECRET })).toBe(SECRET)
   })
 })

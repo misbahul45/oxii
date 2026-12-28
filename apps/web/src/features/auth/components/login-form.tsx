@@ -86,8 +86,8 @@ export function LoginForm({ nextPath }: { nextPath: string }) {
       </Button>
 
       <p className="text-xs leading-relaxed text-muted-foreground">
-        Demonstration authentication uses a server-side session cookie for a single tenant. It is not
-        a multi-tenant identity provider.
+        Demonstration authentication uses a server-side session cookie for a single tenant. It is
+        not a multi-tenant identity provider.
       </p>
     </form>
   )

@@ -2,7 +2,7 @@
 set -euo pipefail
 
 if [[ "$(id -u)" == "0" ]]; then
-  chown -R vscode:vscode /workspace/node_modules /workspace/apps/web/node_modules /workspace/packages/api-client/node_modules /workspace/packages/contracts/node_modules /workspace/apps/api/.venv /workspace/apps/web/.next /workspace/.turbo /workspace/apps/api/.turbo /workspace/apps/web/.turbo /workspace/apps/api/.mypy_cache /workspace/apps/api/.pytest_cache /workspace/apps/api/.ruff_cache /workspace/.e2e-next
+  chown -R vscode:vscode /workspace/node_modules /workspace/apps/web/node_modules /workspace/packages/api-client/node_modules /workspace/packages/contracts/node_modules /workspace/apps/api/.venv /workspace/apps/web/.next /tmp/oxii-next-dev /workspace/.turbo /workspace/apps/api/.turbo /workspace/apps/web/.turbo /workspace/apps/api/.mypy_cache /workspace/apps/api/.pytest_cache /workspace/apps/api/.ruff_cache /workspace/.e2e-next
   exec runuser -u vscode -- env HOME=/home/vscode bash "$0"
 fi
 

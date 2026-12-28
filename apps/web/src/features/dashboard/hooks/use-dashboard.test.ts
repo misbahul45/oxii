@@ -43,7 +43,13 @@ describe('useDashboardSummary', () => {
   beforeEach(() => vi.resetAllMocks())
 
   it('returns summary counts', async () => {
-    vi.mocked(api.getJobSummary).mockResolvedValue({ total: 10, by_status: {}, completed: 4, failed: 1, active: 5 })
+    vi.mocked(api.getJobSummary).mockResolvedValue({
+      total: 10,
+      by_status: {},
+      completed: 4,
+      failed: 1,
+      active: 5,
+    })
     const { result } = renderHook(() => useDashboardSummary(), { wrapper })
     await waitFor(() => expect(result.current.isLoading).toBe(false))
     expect(result.current.summary?.total).toBe(10)

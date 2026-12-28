@@ -131,9 +131,7 @@ class DispatchOutbox(Base):
     __table_args__ = (
         Index("ix_dispatch_outbox_status_created_at", "status", "created_at"),
         Index("ix_dispatch_outbox_job_id", "job_id"),
-        CheckConstraint(
-            "status IN ('pending', 'dispatched', 'failed')", name="status_valid"
-        ),
+        CheckConstraint("status IN ('pending', 'dispatched', 'failed')", name="status_valid"),
     )
 
     id: Mapped[uuid.UUID] = mapped_column(Uuid, primary_key=True, default=uuid.uuid4)

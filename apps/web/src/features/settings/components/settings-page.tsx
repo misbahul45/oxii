@@ -17,15 +17,19 @@ export default function SettingsPage() {
     requireAuth().catch(() => router.replace('/login'))
   }, [router])
 
-  const { data: config, isLoading, error } = useQuery({
+  const {
+    data: config,
+    isLoading,
+    error,
+  } = useQuery({
     queryKey: ['system-status'],
     queryFn: ({ signal }) => api.getSystemStatus({ signal }),
   })
 
   if (isLoading) {
     return (
-      <main className="flex-1 flex flex-col items-center justify-center py-12">
-        <Loader2 className="animate-spin size-6" aria-hidden="true" />
+      <main className="flex flex-1 flex-col items-center justify-center py-12">
+        <Loader2 className="size-6 animate-spin" aria-hidden="true" />
         <p>Loading settings...</p>
       </main>
     )
@@ -33,8 +37,10 @@ export default function SettingsPage() {
 
   if (error || !config) {
     return (
-      <main className="p-6 bg-red-50 border border-red-200 rounded-md">
-        <p className="text-red-600">{error instanceof Error ? error.message : 'Failed to load settings'}</p>
+      <main className="rounded-md border border-red-200 bg-red-50 p-6">
+        <p className="text-red-600">
+          {error instanceof Error ? error.message : 'Failed to load settings'}
+        </p>
       </main>
     )
   }
@@ -75,11 +81,7 @@ export default function SettingsPage() {
               {/* Redis Status */}
               <div>
                 <p className="text-sm text-muted-foreground">Redis Status</p>
-                <Badge
-                  variant={
-                    config.checks.redis.status === 'ok' ? 'default' : 'destructive'
-                  }
-                >
+                <Badge variant={config.checks.redis.status === 'ok' ? 'default' : 'destructive'}>
                   {config.checks.redis.status}
                 </Badge>
               </div>

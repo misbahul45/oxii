@@ -26,11 +26,7 @@ export function errorResponse(
   message: string,
   requestId: string,
 ): Response {
-  return jsonResponse(
-    { error: { code, message }, request_id: requestId },
-    status,
-    requestId,
-  )
+  return jsonResponse({ error: { code, message }, request_id: requestId }, status, requestId)
 }
 
 export type ParseResult<T> = { ok: true; data: T } | { ok: false; response: Response }

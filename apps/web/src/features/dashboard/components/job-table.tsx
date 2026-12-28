@@ -13,19 +13,14 @@ interface JobTableProps {
   statusFilter?: JobStatus
 }
 
-export function JobTable({
-  jobs,
-  total,
-  onJobDetail,
-  statusFilter,
-}: JobTableProps) {
+export function JobTable({ jobs, total, onJobDetail, statusFilter }: JobTableProps) {
   const emptyStateMessage = statusFilter
     ? `No jobs found with status: ${statusFilter}`
     : 'No jobs found'
 
   if (jobs.length === 0) {
     return (
-      <div className="col-span-full text-center py-8 text-muted-foreground">
+      <div className="col-span-full py-8 text-center text-muted-foreground">
         <svg
           className="mx-auto mb-3 size-12 opacity-50"
           viewBox="0 0 24 24"
@@ -45,26 +40,22 @@ export function JobTable({
   return (
     <div className="overflow-x-auto">
       <table className="w-full caption-bottom text-sm">
-        <caption className="p-4 font-medium text-muted-foreground mb-2">
+        <caption className="mb-2 p-4 font-medium text-muted-foreground">
           {total} job{total > 1 ? 's' : ''}
         </caption>
         <thead>
           <tr>
-            <th className="p-4 text-left text-xs font-medium text-muted-foreground border-b">
+            <th className="border-b p-4 text-left text-xs font-medium text-muted-foreground">
               Task
             </th>
-            <th
-              className="p-4 text-left text-xs font-medium text-muted-foreground border-b"
-            >
+            <th className="border-b p-4 text-left text-xs font-medium text-muted-foreground">
               Status
             </th>
-            <th
-              className="p-4 text-left text-xs font-medium text-muted-foreground border-b"
-            >
+            <th className="border-b p-4 text-left text-xs font-medium text-muted-foreground">
               Created
             </th>
             <th
-              className="p-4 text-left text-xs font-medium text-muted-foreground border-b"
+              className="border-b p-4 text-left text-xs font-medium text-muted-foreground"
               style={{ width: '120px' }}
             >
               Actions
@@ -75,18 +66,17 @@ export function JobTable({
           {jobs.map((job) => (
             <tr key={job.job_id} className="border-b hover:bg-card/50">
               <td className="p-4 font-medium">
-                {job.task?.substring(0, 50)}{job.task?.length > 50 && '...'}
+                {job.task?.substring(0, 50)}
+                {job.task?.length > 50 && '...'}
               </td>
               <td className="p-4">
                 <StatusBadge>{job.status}</StatusBadge>
               </td>
-              <td className="p-4 text-xs text-muted-foreground">
-                {formatDate(job.created_at)}
-              </td>
+              <td className="p-4 text-xs text-muted-foreground">{formatDate(job.created_at)}</td>
               <td className="p-4">
                 <button
                   onClick={() => onJobDetail(job.job_id)}
-                  className="underline underline-offset-1 hover:text-primary flex items-center gap-1"
+                  className="flex items-center gap-1 underline underline-offset-1 hover:text-primary"
                   aria-label="View job details"
                 >
                   View

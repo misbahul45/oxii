@@ -44,19 +44,13 @@ class AuthService:
             user = await get_user_by_email(session, normalized_email)
             if user is None or user.status != "active":
                 await asyncio.to_thread(verify_password, password, _DUMMY_HASH)
-                raise AppError(
-                    ErrorCode.INVALID_CREDENTIALS, "Invalid email or password", 401
-                )
+                raise AppError(ErrorCode.INVALID_CREDENTIALS, "Invalid email or password", 401)
             tenant = await session.get(Tenant, user.tenant_id)
             if tenant is None or tenant.status != "active":
-                raise AppError(
-                    ErrorCode.INVALID_CREDENTIALS, "Invalid email or password", 401
-                )
+                raise AppError(ErrorCode.INVALID_CREDENTIALS, "Invalid email or password", 401)
             valid = await asyncio.to_thread(verify_password, password, user.password_hash)
             if not valid:
-                raise AppError(
-                    ErrorCode.INVALID_CREDENTIALS, "Invalid email or password", 401
-                )
+                raise AppError(ErrorCode.INVALID_CREDENTIALS, "Invalid email or password", 401)
             token = create_session_token(
                 user_id=user.id,
                 tenant_id=user.tenant_id,

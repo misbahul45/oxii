@@ -126,9 +126,7 @@ class RequestContextMiddleware:
         )
         await send({"type": "http.response.body", "body": body})
 
-    def _log(
-        self, method: str, path: str, status: int, started: float, request_id: str
-    ) -> None:
+    def _log(self, method: str, path: str, status: int, started: float, request_id: str) -> None:
         duration_ms = max(0, int((time.perf_counter() - started) * 1000))
         event: dict[str, Any] = {
             "method": method,

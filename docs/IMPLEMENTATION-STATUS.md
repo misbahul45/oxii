@@ -11,8 +11,8 @@
 | Database foundation | Diterapkan lokal, head `2a91d8c60f4e`. |
 | Database RLS | Aktif pada 16 tabel foundation baru. Runtime lama tidak berubah. Role production belum diverifikasi. |
 | DB verification | 8 foundation integration tests lulus; suite integration berjumlah 12 tes; lihat [bukti](15-handoff/VERIFICATION-REPORT.md). |
-| Full quality gate | `bun run check` gagal pada drift metadata OpenAPI `GET /ready`. |
-| E2E dan smoke | Smoke dan E2E 2/2 dua kali lulus pada stack lokal terbaru. |
+| Full quality gate | `bun run check` dan `bun run check:ci` lulus pada Docker. Lint mencatat 0 error dan 2 peringatan navigasi Next. |
+| E2E dan smoke | Smoke lulus pada pemeriksaan terpadu sebelumnya. E2E lulus 2/2 setelah production build, tanpa override URL atau restart. |
 | Deployment dan production database | Tidak dijalankan. |
 
 Gunakan `docs/registry/implementation-tasks.json` untuk status task terkini. Jangan gunakan dokumen ini sebagai pengganti registry. Baca [state eksekusi](11-engineering-loop/context/CURRENT-EXECUTION-STATE.md) sebelum memulai task.

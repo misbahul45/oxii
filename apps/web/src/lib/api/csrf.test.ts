@@ -29,10 +29,11 @@ describe('same-origin CSRF check', () => {
   it('compares the browser host when the server listens on a wildcard address', () => {
     vi.stubEnv('NODE_ENV', 'development')
     vi.stubEnv('APP_ENV', 'development')
-    const local = (origin: string) => new Request('http://0.0.0.0:3000/api/jobs', {
-      method: 'POST',
-      headers: { host: '127.0.0.1:3000', origin },
-    })
+    const local = (origin: string) =>
+      new Request('http://0.0.0.0:3000/api/jobs', {
+        method: 'POST',
+        headers: { host: '127.0.0.1:3000', origin },
+      })
     expect(isSameOriginRequest(local('http://127.0.0.1:3000'))).toBe(true)
     expect(isSameOriginRequest(local('http://evil.test'))).toBe(false)
     vi.stubEnv('APP_ENV', 'preview')

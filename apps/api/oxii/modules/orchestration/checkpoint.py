@@ -21,7 +21,5 @@ class PostgresCheckpointerFactory:
 
     @asynccontextmanager
     async def session(self) -> AsyncIterator[BaseCheckpointSaver[Any]]:
-        async with AsyncPostgresSaver.from_conn_string(
-            self._direct_database_url
-        ) as checkpointer:
+        async with AsyncPostgresSaver.from_conn_string(self._direct_database_url) as checkpointer:
             yield checkpointer

@@ -21,7 +21,7 @@ Dokumentasi produk, katalog fitur, alur, aturan, arsitektur, database, tes, renc
 
 Semua kelompok fitur produk tetap belum diimplementasikan sebagai fitur bisnis pada sesi ini. API dan UI lama tetap bagian dari repo dasar. Tugas aktif berikutnya perlu memilih satu task dari `docs/registry/implementation-tasks.json`, membaca dependensi dan kriteria penerimaan, lalu membuat branch terpisah saat DoR terpenuhi.
 
-Masalah kontrak terbuka: verifikasi OpenAPI melaporkan drift operasi `GET /ready` pada `operationId`, `summary`, dan `description`, berubah dari metadata Lambda lama ke `ready_check`. Tinjau terhadap HEAD sebelum memperbarui kontrak; jangan menyalin generated client atau mengubah API di luar tugas.
+Drift OpenAPI `GET /ready` yang tercatat pada verifikasi sebelumnya sudah diperbaiki. `bun run generate:api -- --verify`, `bun run check`, dan `bun run check:ci` lulus pada stack Docker yang dibangun ulang. E2E lulus 2/2 dengan URL default dan tanpa restart setelah production build.
 
 ## Verifikasi terbaru
 
@@ -29,13 +29,13 @@ Masalah kontrak terbuka: verifikasi OpenAPI melaporkan drift operasi `GET /ready
 
 **Lulus pada pemeriksaan terpadu terbaru:** Docker lint, typecheck, build, 47 tes web, 5 tes API unit, 12 tes integration (termasuk 8 tes foundation), dan smoke. E2E lulus 2/2 dua kali setelah web service di-restart dengan `E2E_BASE_URL=http://localhost:3000`.
 
-**Gagal:** `bun run check` berhenti pada drift OpenAPI `GET /ready` tersebut. Ini perlu ditinjau pada branch dan HEAD yang sesuai.
+**Lulus pada pemeriksaan terbaru:** `doctor`, `infra:up`, `db:migrate`, verifikasi sinkronisasi OpenAPI, `bun run check`, dan `bun run check:ci` lulus setelah stack development dibangun ulang. Pemeriksaan format menemukan 81 berkas API dan 62 berkas web yang sudah diformat sesuai Prettier. Lint melaporkan nol error dan dua peringatan navigasi Next. Typecheck, build, unit seluruh workspace, 12 tes integration, smoke, dan E2E lulus. E2E lulus 2/2 dengan URL default dan tanpa restart setelah production build. Suite unit mencakup 47 tes web, 5 tes API, 6 tes contracts, dan 1 tes adapter client. Cakupan API lulus pada 50%.
 
 **Tidak dijalankan:** produksi, deploy, role produksi, backup restore, benchmark representatif, dan semua fitur aplikasi bisnis.
 
 ## Git dan alat
 
-Branch tetap `master`, di depan perubahan yang belum staged. Perubahan `.gitignore` user yang mengabaikan `.e2e-next` dipertahankan. Jangan stage, commit, push, atau mengganti file itu tanpa tugas eksplisit.
+Branch `master` bergerak ke HEAD `4395e50` selama pemeriksaan Docker. Jangan menyimpulkan siapa yang membuat perubahan tersebut. Perubahan `.gitignore` user untuk `.e2e-next` tetap dipertahankan.
 
 Arahan penulisan dokumentasi memilih Luna `gpt-6-luna`, bukan OpenCode. Tidak ada perubahan konfigurasi provider.
 
@@ -50,6 +50,5 @@ Arahan penulisan dokumentasi memilih Luna `gpt-6-luna`, bukan OpenCode. Tidak ad
 ## Langkah berikut
 
 1. Project Manager meninjau foundation dan bukti verifikasi.
-2. Pemilik API menyelesaikan keputusan kontrak OpenAPI `GET /ready` pada scope terpisah.
-3. Sebelum cerita aplikasi dimulai, sepakati retensi data, role runtime non-owner, dan integrasi tenant context untuk tabel RLS.
-4. Pilih task fitur mandiri dengan dependensi dan acceptance criteria yang lengkap.
+2. Sebelum cerita aplikasi dimulai, sepakati retensi data, role runtime non-owner, dan integrasi tenant context untuk tabel RLS.
+3. Pilih task fitur mandiri dengan dependensi dan acceptance criteria yang lengkap.

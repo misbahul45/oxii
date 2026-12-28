@@ -7,9 +7,7 @@ from datetime import datetime
 from oxii.modules.jobs.types import JobStatus
 
 ALLOWED_TRANSITIONS: dict[JobStatus, frozenset[JobStatus]] = {
-    JobStatus.QUEUED: frozenset(
-        {JobStatus.DISPATCHING, JobStatus.RUNNING, JobStatus.CANCELLED}
-    ),
+    JobStatus.QUEUED: frozenset({JobStatus.DISPATCHING, JobStatus.RUNNING, JobStatus.CANCELLED}),
     JobStatus.DISPATCHING: frozenset(
         {
             JobStatus.RUNNING,

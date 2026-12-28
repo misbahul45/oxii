@@ -16,7 +16,11 @@ import {
 
 export function ThemeSwitcher() {
   const { theme, setTheme } = useTheme()
-  const mounted = useSyncExternalStore(() => () => {}, () => true, () => false)
+  const mounted = useSyncExternalStore(
+    () => () => {},
+    () => true,
+    () => false,
+  )
 
   const current = mounted ? (theme ?? 'system') : 'system'
   const Icon = current === 'light' ? Sun : current === 'dark' ? Moon : Monitor

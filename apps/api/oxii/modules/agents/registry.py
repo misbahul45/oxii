@@ -96,9 +96,7 @@ def resolve_operational_agent(agent_id: str | None = None) -> AgentDefinition:
     requested = agent_id or DEFAULT_AGENT_ID
     agent = get_agent(requested)
     if agent is None:
-        raise AppError(
-            ErrorCode.VALIDATION_ERROR, f"Unknown agent: {requested}", 422
-        )
+        raise AppError(ErrorCode.VALIDATION_ERROR, f"Unknown agent: {requested}", 422)
     if agent.status != "operational":
         raise AppError(
             ErrorCode.VALIDATION_ERROR,

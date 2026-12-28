@@ -13,6 +13,7 @@ _api_root = Path(__file__).parent.parent.parent
 if str(_api_root) not in sys.path:
     sys.path.insert(0, str(_api_root))
 
+
 def main() -> None:
     """Run the OpenAPI export and print JSON to stdout."""
     from main import create_app

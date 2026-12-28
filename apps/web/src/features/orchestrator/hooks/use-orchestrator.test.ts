@@ -6,12 +6,21 @@ import { beforeEach, describe, expect, it, vi } from 'vitest'
 
 import { useOrchestratorExecution, useOrchestratorSummary } from './use-orchestrator'
 
-vi.mock('@oxii/api-client', () => ({ api: { getJob: vi.fn(), getJobEvents: vi.fn(), getJobSummary: vi.fn() } }))
+vi.mock('@oxii/api-client', () => ({
+  api: { getJob: vi.fn(), getJobEvents: vi.fn(), getJobSummary: vi.fn() },
+}))
 
 const job: JobDetail = {
-  job_id: 'job-1', task: 'Task', job_type: 'agent_run', status: 'running',
-  attempt_count: 1, max_attempts: 3, created_at: '2026-01-01', updated_at: '2026-01-01',
-  result: null, error: null,
+  job_id: 'job-1',
+  task: 'Task',
+  job_type: 'agent_run',
+  status: 'running',
+  attempt_count: 1,
+  max_attempts: 3,
+  created_at: '2026-01-01',
+  updated_at: '2026-01-01',
+  result: null,
+  error: null,
   checkpoint: { thread_id: 'thread-1', graph_version: 'v1' },
 }
 
@@ -25,7 +34,18 @@ describe('useOrchestratorExecution', () => {
 
   it('loads job status and events', async () => {
     vi.mocked(api.getJob).mockResolvedValue(job)
-    vi.mocked(api.getJobEvents).mockResolvedValue({ items: [{ event_id: 'event-1', job_id: 'job-1', event_type: 'workflow_node', workflow_node: 'node-1', payload: null, created_at: '2026-01-01' }] })
+    vi.mocked(api.getJobEvents).mockResolvedValue({
+      items: [
+        {
+          event_id: 'event-1',
+          job_id: 'job-1',
+          event_type: 'workflow_node',
+          workflow_node: 'node-1',
+          payload: null,
+          created_at: '2026-01-01',
+        },
+      ],
+    })
     const { result } = renderHook(() => useOrchestratorExecution('job-1'), { wrapper })
     await waitFor(() => expect(result.current.isLoading).toBe(false))
     expect(result.current.execution?.status).toBe('running')
@@ -46,7 +66,13 @@ describe('useOrchestratorSummary', () => {
   beforeEach(() => vi.resetAllMocks())
 
   it('maps summary counts from the jobs API', async () => {
-    vi.mocked(api.getJobSummary).mockResolvedValue({ total: 18, by_status: { running: 2, queued: 5 }, active: 7, completed: 10, failed: 1 })
+    vi.mocked(api.getJobSummary).mockResolvedValue({
+      total: 18,
+      by_status: { running: 2, queued: 5 },
+      active: 7,
+      completed: 10,
+      failed: 1,
+    })
     const { result } = renderHook(() => useOrchestratorSummary(), { wrapper })
     await waitFor(() => expect(result.current.isLoading).toBe(false))
     expect(result.current.summary?.total_running).toBe(2)

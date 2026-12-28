@@ -56,9 +56,7 @@ class LocalRedisBackend:
     async def get(self, key: str) -> Any:
         return await self._client.get(key)
 
-    async def set(
-        self, key: str, value: str, *, ex: int | None = None, nx: bool = False
-    ) -> Any:
+    async def set(self, key: str, value: str, *, ex: int | None = None, nx: bool = False) -> Any:
         return await self._client.set(key, value, ex=ex, nx=nx)
 
     async def delete(self, *keys: str) -> Any:
@@ -84,9 +82,7 @@ class UpstashRedisBackend:
     async def get(self, key: str) -> Any:
         return await self._client.get(key)
 
-    async def set(
-        self, key: str, value: str, *, ex: int | None = None, nx: bool = False
-    ) -> Any:
+    async def set(self, key: str, value: str, *, ex: int | None = None, nx: bool = False) -> Any:
         return await self._client.set(key, value, ex=ex, nx=nx)
 
     async def delete(self, *keys: str) -> Any:
@@ -238,9 +234,7 @@ class RedisService:
         if ttl_seconds <= 0:
             raise ValueError("Redis increments require a positive TTL")
         try:
-            result = await self._backend.eval(
-                _RATE_LIMIT_SCRIPT, [key], [str(ttl_seconds)]
-            )
+            result = await self._backend.eval(_RATE_LIMIT_SCRIPT, [key], [str(ttl_seconds)])
             return int(result)
         except Exception as exc:
             self._logger.warning("redis_increment_failed", error_type=type(exc).__name__)
@@ -264,9 +258,7 @@ class RedisService:
 
     async def release_lock(self, key: str, *, token: str) -> bool:
         try:
-            result = await self._backend.eval(
-                _RELEASE_LOCK_SCRIPT, [key], [token]
-            )
+            result = await self._backend.eval(_RELEASE_LOCK_SCRIPT, [key], [token])
             return bool(int(result))
         except Exception as exc:
             self._logger.warning("redis_release_lock_failed", error_type=type(exc).__name__)

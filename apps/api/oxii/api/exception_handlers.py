@@ -68,9 +68,7 @@ async def app_error_handler(request: Request, exc: AppError) -> JSONResponse:
     )
 
 
-async def validation_error_handler(
-    request: Request, exc: RequestValidationError
-) -> JSONResponse:
+async def validation_error_handler(request: Request, exc: RequestValidationError) -> JSONResponse:
     request_id = _request_id(request)
     message = "Request validation failed"
     errors = exc.errors()
@@ -94,9 +92,7 @@ async def validation_error_handler(
     )
 
 
-async def http_exception_handler(
-    request: Request, exc: StarletteHTTPException
-) -> JSONResponse:
+async def http_exception_handler(request: Request, exc: StarletteHTTPException) -> JSONResponse:
     request_id = _request_id(request)
     code = _STATUS_TO_CODE.get(exc.status_code, ErrorCode.INTERNAL_ERROR)
     message = exc.detail if isinstance(exc.detail, str) else "Request failed"

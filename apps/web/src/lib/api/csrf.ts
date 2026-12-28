@@ -3,8 +3,11 @@ export function isSameOriginRequest(request: Request): boolean {
   const host = request.headers.get('host')
   const localHosts = new Set([`localhost:${requestUrl.port}`, `127.0.0.1:${requestUrl.port}`])
   const expectedHost =
-    process.env.NODE_ENV === 'development' && process.env.APP_ENV === 'development' &&
-    requestUrl.hostname === '0.0.0.0' && host && localHosts.has(host)
+    process.env.NODE_ENV === 'development' &&
+    process.env.APP_ENV === 'development' &&
+    requestUrl.hostname === '0.0.0.0' &&
+    host &&
+    localHosts.has(host)
       ? host
       : requestUrl.host
   const origin = request.headers.get('origin')

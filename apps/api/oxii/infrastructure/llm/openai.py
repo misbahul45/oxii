@@ -71,13 +71,9 @@ class OpenAIReasoningProvider(ReasoningProvider):
                 timeout=self._timeout_seconds + 1.0,
             )
         except TimeoutError as exc:
-            raise ProviderError(
-                "LLM_TIMEOUT", "The language model request timed out"
-            ) from exc
+            raise ProviderError("LLM_TIMEOUT", "The language model request timed out") from exc
         except Exception as exc:
-            raise ProviderError(
-                "LLM_PROVIDER_ERROR", "The language model request failed"
-            ) from exc
+            raise ProviderError("LLM_PROVIDER_ERROR", "The language model request failed") from exc
         if not isinstance(result, LLMStructuredOutput):
             try:
                 result = LLMStructuredOutput.model_validate(result)

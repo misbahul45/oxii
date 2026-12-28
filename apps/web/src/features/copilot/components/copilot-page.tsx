@@ -42,17 +42,12 @@ export default function CopilotPage() {
             <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
               {/* Task Input */}
               <div>
-                <TaskInput
-                  onSubmit={handleSubmit}
-                />
+                <TaskInput onSubmit={handleSubmit} />
               </div>
 
               {/* Job Status Panel */}
               <div>
-                <CopilotPanel
-                  jobId={jobId}
-                  onRefresh={() => setJobId(null)}
-                />
+                <CopilotPanel jobId={jobId} onRefresh={() => setJobId(null)} />
               </div>
             </div>
           </CardContent>

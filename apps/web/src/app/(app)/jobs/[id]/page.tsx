@@ -13,4 +13,3 @@ export default function JobDetailRoute() {
 
   return <JobDetailPage />
 }
-

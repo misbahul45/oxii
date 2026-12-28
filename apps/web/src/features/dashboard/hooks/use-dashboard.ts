@@ -4,14 +4,11 @@ import { useQuery } from '@tanstack/react-query'
 import { api } from '@oxii/api-client'
 import type { JobStatus } from '@/lib/types/api'
 
-export function useDashboardJobs(
-  page = 1,
-  pageSize = 10,
-  statusFilter?: JobStatus
-) {
+export function useDashboardJobs(page = 1, pageSize = 10, statusFilter?: JobStatus) {
   const { data, isLoading, isError, error } = useQuery({
     queryKey: ['dashboard-jobs', page, pageSize, statusFilter],
-    queryFn: ({ signal }) => api.listJobs({ page, page_size: pageSize, status: statusFilter, signal }),
+    queryFn: ({ signal }) =>
+      api.listJobs({ page, page_size: pageSize, status: statusFilter, signal }),
     staleTime: 30_000,
     refetchInterval: false,
   })

@@ -29,7 +29,7 @@ PM meninjau acceptance dan bukti di review; Technical Lead meninjau kontrak/auth
 
 ## Kondisi mulai
 
-PM menerima foundation dan menetapkan sprint; Product Owner menerima outcome; setiap story lulus DoR; Feature Owner ditunjuk; branch target dicek agar tidak menimpa pekerjaan lain. `GET /ready` drift tetap blocker kualitas untuk `bun run check` dan harus diselesaikan lewat scope kontrak/API yang berwenang sebelum DoD dapat diklaim. Kegagalan login 404 yang tercatat sebelumnya telah diikuti E2E pass setelah restart; perlakukan sebagai riwayat, bukan blocker aktif tanpa reproduksi baru.
+PM menerima foundation dan menetapkan sprint; Product Owner menerima outcome; setiap story lulus DoR; Feature Owner ditunjuk; branch target dicek agar tidak menimpa pekerjaan lain. OpenAPI sync untuk `GET /ready` lulus pada stack Docker yang dibangun ulang. Catat hasil akhir `bun run check:ci` dan E2E sebelum DoD dapat diklaim. Kegagalan login 404 terdahulu bersifat historis setelah E2E lulus pada stack sebelumnya.
 
 ## Checkpoint dan carry-over
 

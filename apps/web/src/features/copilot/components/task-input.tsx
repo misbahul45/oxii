@@ -15,7 +15,13 @@ const TaskSchema = z.object({
 
 type TaskFormValues = z.infer<typeof TaskSchema>
 
-export function TaskInput({ onSubmit, error }: { onSubmit: (values: TaskFormValues) => void; error?: string }) {
+export function TaskInput({
+  onSubmit,
+  error,
+}: {
+  onSubmit: (values: TaskFormValues) => void
+  error?: string
+}) {
   const {
     register,
     handleSubmit,
@@ -60,7 +66,7 @@ export function TaskInput({ onSubmit, error }: { onSubmit: (values: TaskFormValu
       <Button type="submit" disabled={pending} className="w-full">
         {pending ? (
           <>
-            <Loader2 className="animate-spin mr-2 size-4" aria-hidden="true" />
+            <Loader2 className="mr-2 size-4 animate-spin" aria-hidden="true" />
             Submitting…
           </>
         ) : (

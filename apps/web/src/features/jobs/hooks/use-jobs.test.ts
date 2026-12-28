@@ -6,12 +6,21 @@ import { beforeEach, describe, expect, it, vi } from 'vitest'
 
 import { useJobDetail, useJobEvents, useJobsList, useJobSummary } from './use-jobs'
 
-vi.mock('@oxii/api-client', () => ({ api: { listJobs: vi.fn(), getJob: vi.fn(), getJobEvents: vi.fn(), getJobSummary: vi.fn() } }))
+vi.mock('@oxii/api-client', () => ({
+  api: { listJobs: vi.fn(), getJob: vi.fn(), getJobEvents: vi.fn(), getJobSummary: vi.fn() },
+}))
 
 const job: JobDetail = {
-  job_id: 'job-1', task: 'Test task', job_type: 'agent_run', status: 'completed',
-  attempt_count: 1, max_attempts: 3, created_at: '2026-01-01', updated_at: '2026-01-01',
-  result: null, error: null,
+  job_id: 'job-1',
+  task: 'Test task',
+  job_type: 'agent_run',
+  status: 'completed',
+  attempt_count: 1,
+  max_attempts: 3,
+  created_at: '2026-01-01',
+  updated_at: '2026-01-01',
+  result: null,
+  error: null,
 }
 
 function wrapper({ children }: { children: ReactNode }) {
@@ -65,7 +74,17 @@ describe('useJobDetail', () => {
 
 describe('useJobEvents', () => {
   it('returns job events', async () => {
-    vi.mocked(api.getJobEvents).mockResolvedValue({ items: [{ event_id: '1', job_id: 'job-1', event_type: 'created', payload: null, created_at: '2026-01-01' }] })
+    vi.mocked(api.getJobEvents).mockResolvedValue({
+      items: [
+        {
+          event_id: '1',
+          job_id: 'job-1',
+          event_type: 'created',
+          payload: null,
+          created_at: '2026-01-01',
+        },
+      ],
+    })
     const { result } = renderHook(() => useJobEvents('job-1'), { wrapper })
     await waitFor(() => expect(result.current.isLoading).toBe(false))
     expect(result.current.events).toHaveLength(1)
@@ -88,7 +107,13 @@ describe('useJobEvents', () => {
 
 describe('useJobSummary', () => {
   it('returns summary counts', async () => {
-    vi.mocked(api.getJobSummary).mockResolvedValue({ total: 10, by_status: {}, completed: 4, failed: 1, active: 5 })
+    vi.mocked(api.getJobSummary).mockResolvedValue({
+      total: 10,
+      by_status: {},
+      completed: 4,
+      failed: 1,
+      active: 5,
+    })
     const { result } = renderHook(() => useJobSummary(), { wrapper })
     await waitFor(() => expect(result.current.isLoading).toBe(false))
     expect(result.current.summary?.total).toBe(10)
@@ -96,11 +121,19 @@ describe('useJobSummary', () => {
   })
 
   it('requests the authenticated session summary', async () => {
-    vi.mocked(api.getJobSummary).mockResolvedValue({ total: 5, by_status: {}, completed: 3, failed: 0, active: 2 })
+    vi.mocked(api.getJobSummary).mockResolvedValue({
+      total: 5,
+      by_status: {},
+      completed: 3,
+      failed: 0,
+      active: 2,
+    })
     const { result } = renderHook(() => useJobSummary(), { wrapper })
     await waitFor(() => expect(result.current.isLoading).toBe(false))
     expect(result.current.summary?.total).toBe(5)
-    expect(api.getJobSummary).toHaveBeenCalledWith(expect.objectContaining({ signal: expect.any(AbortSignal) }))
+    expect(api.getJobSummary).toHaveBeenCalledWith(
+      expect.objectContaining({ signal: expect.any(AbortSignal) }),
+    )
   })
 
   it('reports request errors', async () => {

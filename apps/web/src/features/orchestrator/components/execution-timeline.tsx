@@ -15,7 +15,7 @@ export function ExecutionTimeline({ jobId }: ExecutionTimelineProps) {
   if (isLoading) {
     return (
       <Card className="p-6">
-        <Loader2 className="animate-spin size-6 margin-auto" aria-hidden="true" />
+        <Loader2 className="margin-auto size-6 animate-spin" aria-hidden="true" />
         <p>Loading execution state...</p>
       </Card>
     )
@@ -74,11 +74,11 @@ export function ExecutionTimeline({ jobId }: ExecutionTimelineProps) {
           {execution.execution_timeline && execution.execution_timeline.length > 0 && (
             <div>
               <p className="text-sm text-muted-foreground">Timeline</p>
-              <ul className="list-disc pl-5 space-y-1 text-xs">
+              <ul className="list-disc space-y-1 pl-5 text-xs">
                 {execution.execution_timeline.map((step, i) => (
                   <li key={i}>
                     <span className="font-medium">{step.node}</span>
-                    <span className="text-xs ml-2 text-muted-foreground">
+                    <span className="ml-2 text-xs text-muted-foreground">
                       {step.started_at} → {step.completed_at || 'ongoing'}
                     </span>
                   </li>
@@ -99,7 +99,7 @@ export function ExecutionTimeline({ jobId }: ExecutionTimelineProps) {
           {execution.errors && execution.errors.length > 0 && (
             <div>
               <p className="text-sm text-muted-foreground">Errors</p>
-              <ul className="list-disc pl-5 space-y-1 text-xs text-red-600">
+              <ul className="list-disc space-y-1 pl-5 text-xs text-red-600">
                 {execution.errors.map((err, i) => (
                   <li key={i}>{err.message || err.code || 'Unknown error'}</li>
                 ))}

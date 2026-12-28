@@ -30,7 +30,11 @@ export function JobList() {
           }}
         >
           <option value="">All</option>
-          {statuses.map((item) => <option key={item} value={item}>{item}</option>)}
+          {statuses.map((item) => (
+            <option key={item} value={item}>
+              {item}
+            </option>
+          ))}
         </select>
       </label>
       {isLoading ? <p>Loading jobs...</p> : null}
@@ -38,14 +42,23 @@ export function JobList() {
       {!isLoading && !error && jobs.length === 0 ? <p>No jobs found</p> : null}
       {jobs.length > 0 ? (
         <table className="mt-4 w-full text-left text-sm">
-          <thead><tr><th>Task</th><th>Status</th><th>Created</th><th>Details</th></tr></thead>
+          <thead>
+            <tr>
+              <th>Task</th>
+              <th>Status</th>
+              <th>Created</th>
+              <th>Details</th>
+            </tr>
+          </thead>
           <tbody>
             {jobs.map((job) => (
               <tr key={job.job_id}>
                 <td>{job.task}</td>
                 <td>{job.status}</td>
                 <td>{formatDate(job.created_at)}</td>
-                <td><Link href={`/jobs/${job.job_id}`}>View</Link></td>
+                <td>
+                  <Link href={`/jobs/${job.job_id}`}>View</Link>
+                </td>
               </tr>
             ))}
           </tbody>
@@ -53,9 +66,15 @@ export function JobList() {
       ) : null}
       {totalPages > 1 ? (
         <div className="mt-4 flex items-center gap-4">
-          <Button variant="outline" disabled={page <= 1} onClick={() => setPage(page - 1)}>Previous</Button>
-          <span>Page {page} of {totalPages}</span>
-          <Button variant="outline" disabled={page >= totalPages} onClick={() => setPage(page + 1)}>Next</Button>
+          <Button variant="outline" disabled={page <= 1} onClick={() => setPage(page - 1)}>
+            Previous
+          </Button>
+          <span>
+            Page {page} of {totalPages}
+          </span>
+          <Button variant="outline" disabled={page >= totalPages} onClick={() => setPage(page + 1)}>
+            Next
+          </Button>
         </div>
       ) : null}
     </main>

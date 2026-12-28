@@ -24,5 +24,11 @@ export async function proxy(request: NextRequest): Promise<NextResponse> {
 }
 
 export const config = {
-  matcher: ['/dashboard/:path*', '/copilot/:path*', '/orchestrator/:path*', '/jobs/:path*', '/settings/:path*'],
+  matcher: [
+    '/dashboard/:path*',
+    '/copilot/:path*',
+    '/orchestrator/:path*',
+    '/jobs/:path*',
+    '/settings/:path*',
+  ],
 }

@@ -59,9 +59,9 @@ describe('buildSystemStatus', () => {
 
 describe('normalizeAgents', () => {
   it('normalizes agent lists and drops invalid entries', () => {
-    expect(normalizeAgents({ items: [{ id: 'a1', name: 'Planner', model: 'm' }, null, 'x'] })).toEqual([
-      { id: 'a1', name: 'Planner', model: 'm' },
-    ])
+    expect(
+      normalizeAgents({ items: [{ id: 'a1', name: 'Planner', model: 'm' }, null, 'x'] }),
+    ).toEqual([{ id: 'a1', name: 'Planner', model: 'm' }])
     expect(normalizeAgents(['bad'])).toEqual([])
   })
 })

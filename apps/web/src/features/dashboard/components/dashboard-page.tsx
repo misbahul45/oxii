@@ -15,14 +15,13 @@ export default function DashboardPage() {
   }, [router])
 
   const { jobs, total, isLoading, error } = useDashboardJobs(1, 10)
-  const { summary, isLoading: summaryLoading, error: summaryError } =
-    useDashboardSummary()
+  const { summary, isLoading: summaryLoading, error: summaryError } = useDashboardSummary()
 
   const activeCount = summary?.active ?? 0
 
   if (isLoading || summaryLoading) {
     return (
-      <div className="min-h-svh flex flex-col items-center justify-center py-12">
+      <div className="flex min-h-svh flex-col items-center justify-center py-12">
         <span className="text-lg text-muted-foreground">Loading dashboard...</span>
       </div>
     )
@@ -30,7 +29,7 @@ export default function DashboardPage() {
 
   if (error || summaryError) {
     return (
-      <div className="p-6 bg-red-50 border border-red-200 rounded-md">
+      <div className="rounded-md border border-red-200 bg-red-50 p-6">
         <p className="text-red-600">{error || summaryError}</p>
       </div>
     )
@@ -46,13 +45,13 @@ export default function DashboardPage() {
           <CardContent>
             <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
               {/* Total Jobs Card */}
-              <div className="rounded-lg border p-4 hover:border-primary transition-colors">
+              <div className="rounded-lg border p-4 transition-colors hover:border-primary">
                 <div className="flex items-center justify-between">
                   <div>
                     <p className="text-sm text-muted-foreground">Total Jobs</p>
                     <p className="text-2xl font-bold">{total}</p>
                   </div>
-                  <div className="p-3 rounded-lg bg-primary/10">
+                  <div className="rounded-lg bg-primary/10 p-3">
                     <svg
                       className="size-5 text-primary"
                       viewBox="0 0 24 24"
@@ -67,16 +66,20 @@ export default function DashboardPage() {
               </div>
 
               {/* Completed Card */}
-              <div className="rounded-lg border p-4 hover:border-primary transition-colors">
+              <div className="rounded-lg border p-4 transition-colors hover:border-primary">
                 <div className="flex items-center justify-between">
                   <div>
                     <p className="text-sm text-muted-foreground">Completed</p>
-                    <p className="text-2xl font-bold text-primary">
-                      {summary?.completed ?? 0}
-                    </p>
+                    <p className="text-2xl font-bold text-primary">{summary?.completed ?? 0}</p>
                   </div>
-                  <div className="p-3 rounded-lg bg-green-100">
-                    <svg className="size-5 text-green-600" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1">
+                  <div className="rounded-lg bg-green-100 p-3">
+                    <svg
+                      className="size-5 text-green-600"
+                      viewBox="0 0 24 24"
+                      fill="none"
+                      stroke="currentColor"
+                      strokeWidth="1"
+                    >
                       <path d="M12 2v4l2 5h9l2-5h-4" />
                     </svg>
                   </div>
@@ -84,16 +87,20 @@ export default function DashboardPage() {
               </div>
 
               {/* Failed Card */}
-              <div className="rounded-lg border p-4 hover:border-primary transition-colors">
+              <div className="rounded-lg border p-4 transition-colors hover:border-primary">
                 <div className="flex items-center justify-between">
                   <div>
                     <p className="text-sm text-muted-foreground">Failed</p>
-                    <p className="text-2xl font-bold text-destructive">
-                      {summary?.failed ?? 0}
-                    </p>
+                    <p className="text-2xl font-bold text-destructive">{summary?.failed ?? 0}</p>
                   </div>
-                  <div className="p-3 rounded-lg bg-red-100">
-                    <svg className="size-5 text-red-600" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1">
+                  <div className="rounded-lg bg-red-100 p-3">
+                    <svg
+                      className="size-5 text-red-600"
+                      viewBox="0 0 24 24"
+                      fill="none"
+                      stroke="currentColor"
+                      strokeWidth="1"
+                    >
                       <path d="M18 6L6 18M6 6l12 12" />
                     </svg>
                   </div>
@@ -101,16 +108,20 @@ export default function DashboardPage() {
               </div>
 
               {/* Active Card */}
-              <div className="rounded-lg border p-4 hover:border-primary transition-colors">
+              <div className="rounded-lg border p-4 transition-colors hover:border-primary">
                 <div className="flex items-center justify-between">
                   <div>
                     <p className="text-sm text-muted-foreground">Active</p>
-                    <p className="text-2xl font-bold text-primary">
-                      {activeCount}
-                    </p>
+                    <p className="text-2xl font-bold text-primary">{activeCount}</p>
                   </div>
-                  <div className="p-3 rounded-lg bg-primary/10">
-                    <svg className="size-5 text-primary" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1">
+                  <div className="rounded-lg bg-primary/10 p-3">
+                    <svg
+                      className="size-5 text-primary"
+                      viewBox="0 0 24 24"
+                      fill="none"
+                      stroke="currentColor"
+                      strokeWidth="1"
+                    >
                       <circle cx="12" cy="12" r="10" />
                       <path d="M16 12a4 4 0 0 1-8 0" />
                     </svg>
@@ -124,21 +135,28 @@ export default function DashboardPage() {
               <table className="w-full caption-bottom text-sm">
                 <thead>
                   <tr>
-                    <th className="font-medium text-uppercase text-xs font-medium tracking-widest text-muted-foreground mb-1">Task</th>
-                    <th className="text-uppercase text-xs font-medium tracking-widest text-muted-foreground mb-1">Status</th>
-                    <th className="text-uppercase text-xs font-medium tracking-widest text-muted-foreground mb-1">Created</th>
-                    <th className="text-uppercase text-xs font-medium tracking-widest text-muted-foreground mb-1"></th>
+                    <th className="text-uppercase mb-1 text-xs font-medium tracking-widest text-muted-foreground">
+                      Task
+                    </th>
+                    <th className="text-uppercase mb-1 text-xs font-medium tracking-widest text-muted-foreground">
+                      Status
+                    </th>
+                    <th className="text-uppercase mb-1 text-xs font-medium tracking-widest text-muted-foreground">
+                      Created
+                    </th>
+                    <th className="text-uppercase mb-1 text-xs font-medium tracking-widest text-muted-foreground"></th>
                   </tr>
                 </thead>
                 <tbody>
                   {jobs.map((job) => (
                     <tr key={job.job_id} className="border-b">
                       <td className="font-medium">
-                        {job.task?.substring(0, 40)}{job.task?.length > 40 && '...'}
+                        {job.task?.substring(0, 40)}
+                        {job.task?.length > 40 && '...'}
                       </td>
                       <td>
                         <span
-                          className={`inline-flex items-center px-2 rounded text-xs ${
+                          className={`inline-flex items-center rounded px-2 text-xs ${
                             job.status === 'completed'
                               ? 'bg-green-100 text-green-600'
                               : job.status === 'failed'
@@ -154,8 +172,8 @@ export default function DashboardPage() {
                       <td>{formatDate(job.created_at)}</td>
                       <td>
                         <button
-                          onClick={() => window.location.href = `/jobs/${job.job_id}`}
-                          className="underline underline-offset-1 hover:text-primary text-sm flex items-center gap-1"
+                          onClick={() => (window.location.href = `/jobs/${job.job_id}`)}
+                          className="flex items-center gap-1 text-sm underline underline-offset-1 hover:text-primary"
                           aria-label="View job details"
                         >
                           View

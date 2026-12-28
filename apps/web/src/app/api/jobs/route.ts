@@ -8,11 +8,7 @@ import {
   parseSearchParams,
 } from '@/lib/api/http'
 import { handleRouteError } from '@/lib/api/route-error'
-import {
-  createJobBodySchema,
-  idempotencyKeySchema,
-  jobListQuerySchema,
-} from '@/lib/api/schemas'
+import { createJobBodySchema, idempotencyKeySchema, jobListQuerySchema } from '@/lib/api/schemas'
 import { getSession } from '@/lib/auth/session'
 import type { JobAcceptedData, JobListData } from '@/lib/types/api'
 

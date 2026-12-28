@@ -33,7 +33,11 @@ function normalizeStatusToken(value: string): HealthCheck['status'] {
   const token = value.toLowerCase()
   if (['ok', 'ready', 'healthy', 'up', 'connected', 'available'].includes(token)) return 'ok'
   if (['degraded', 'warning', 'starting'].includes(token)) return 'degraded'
-  if (['down', 'unavailable', 'disconnected', 'failed', 'error', 'not_ready', 'unhealthy'].includes(token)) {
+  if (
+    ['down', 'unavailable', 'disconnected', 'failed', 'error', 'not_ready', 'unhealthy'].includes(
+      token,
+    )
+  ) {
     return 'unavailable'
   }
   return 'unknown'
@@ -135,12 +139,18 @@ export function buildSystemStatus(input: {
 
   const environmentSource = input.system.ok
     ? input.system
-    : ({ ok: input.health.ok, data: input.health.ok ? input.health.data : undefined } as ProbeResult)
+    : ({
+        ok: input.health.ok,
+        data: input.health.ok ? input.health.data : undefined,
+      } as ProbeResult)
 
   return {
     status: overall,
     environment: parseEnvironment(environmentSource, input.fallback.environment),
-    app_version: parseVersion(input.system.ok ? input.system.data : null, input.fallback.appVersion),
+    app_version: parseVersion(
+      input.system.ok ? input.system.data : null,
+      input.fallback.appVersion,
+    ),
     checks: { api, database, redis },
     ai: { provider, model, mock },
     dispatch: { provider: dispatchProvider },

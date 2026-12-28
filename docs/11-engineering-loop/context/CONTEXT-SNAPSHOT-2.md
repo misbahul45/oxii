@@ -1,4 +1,6 @@
-# Snapshot 2
+# Snapshot 2, riwayat pemeriksaan awal
+
+Dokumen ini merekam hasil pemeriksaan awal. Untuk status terbaru, gunakan [state eksekusi](CURRENT-EXECUTION-STATE.md) dan [laporan verifikasi](../../15-handoff/VERIFICATION-REPORT.md). Hasil awal yang gagal di bawah bukan status aktif.
 
 ```yaml
 context_version: 2
@@ -34,7 +36,7 @@ OXII adalah sistem operasi bisnis adaptif untuk UMKM Indonesia. Aplikasi akhirny
 
 ## Bukti pemeriksaan terkini
 
-Docker lint, typecheck, build, 47 tes web, 5 tes API unit, 8 integration, smoke, dan E2E 2/2 dua kali lulus dalam pemeriksaan terpadu terbaru. Migrasi database via container dan tes foundation 4/4 lulus. `bun run check` masih gagal pada drift OpenAPI metadata `GET /ready` (`operationId`, `summary`, `description`) dari HEAD lama ke `ready_check`.
+Pada pemeriksaan awal, Docker lint, typecheck, build, 47 tes web, 5 tes API unit, 8 integration, smoke, dan E2E 2/2 dua kali lulus. Pemeriksaan awal `bun run check` gagal pada drift metadata OpenAPI `GET /ready`. Hasil itu sudah ditindaklanjuti pada stack Docker yang dibangun ulang.
 
 Hasil browser E2E awal gagal setelah login dan menyimpan kredensial demo pada URL artefak. Jangan salin nilai atau tautan artefak tersebut. Setelah restart web, E2E lulus dua kali. Jangan simpulkan bahwa kegagalan awal masih berlaku.
 
@@ -42,7 +44,7 @@ Hasil browser E2E awal gagal setelah login dan menyimpan kredensial demo pada UR
 
 OpenCode pada gelombang awal kehabisan kuota model gratis DeepSeek dan MiniMax. Arahan terbaru memakai Luna `gpt-6-luna` untuk penulisan fitur, data, arsitektur dan handoff. Konfigurasi provider tetap tidak berubah. Jangan menyebut model/agen telah digunakan selain yang tercatat dalam handoff aktual.
 
-Docker CLI tidak tersedia di dalam container API untuk `doctor` dan `infra:up`; host Docker Compose berhasil menjalankan stack. Gunakan container API untuk semua test dan quality checks. Aplikasi memakai `postgres` sebagai hostname dari jaringan Compose.
+Pada pemeriksaan awal, Docker CLI tidak tersedia di container API untuk `doctor` dan `infra:up`; host Compose berhasil menjalankan stack. Pemeriksaan baru setelah stack dibangun ulang lulus untuk kedua perintah. Aplikasi memakai `postgres` sebagai hostname dari jaringan Compose.
 
 ## Keputusan penting
 

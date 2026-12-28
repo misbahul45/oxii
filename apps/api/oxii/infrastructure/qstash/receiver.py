@@ -34,6 +34,4 @@ def verify_qstash_signature(
             url=url if url is not None else settings.qstash_callback_url,
         )
     except SignatureError as exc:
-        raise AppError(
-            ErrorCode.INVALID_SIGNATURE, "Invalid QStash signature", 401
-        ) from exc
+        raise AppError(ErrorCode.INVALID_SIGNATURE, "Invalid QStash signature", 401) from exc

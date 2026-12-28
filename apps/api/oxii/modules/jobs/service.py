@@ -140,9 +140,7 @@ def build_job_detail(job: Job, run: AgentRun | None) -> JobDetail:
     )
     duration_ms: int | None = None
     if job.started_at is not None and job.completed_at is not None:
-        duration_ms = max(
-            0, int((job.completed_at - job.started_at).total_seconds() * 1000)
-        )
+        duration_ms = max(0, int((job.completed_at - job.started_at).total_seconds() * 1000))
     return JobDetail(
         job_id=job.id,
         task=job.task,
@@ -285,13 +283,9 @@ class JobService:
                 "Idempotency-Key was already used with a different task",
                 409,
             )
-        return JobSubmission(
-            job_id=job.id, status=JobStatus(job.status), duplicate=True
-        )
+        return JobSubmission(job_id=job.id, status=JobStatus(job.status), duplicate=True)
 
-    async def _find_by_idempotency_key(
-        self, tenant_id: uuid.UUID, key: str
-    ) -> Job | None:
+    async def _find_by_idempotency_key(self, tenant_id: uuid.UUID, key: str) -> Job | None:
         async with self._session_factory() as session:
             return await repo.get_job_by_idempotency_key(
                 session, tenant_id=tenant_id, idempotency_key=key
@@ -301,9 +295,7 @@ class JobService:
         key = self._redis.keys.rate(identity.tenant_id, identity.user_id)
         count = await self._redis.increment(key, ttl_seconds=60)
         if count is None:
-            self._logger.warning(
-                "rate_limit_redis_unavailable", tenant_id=str(identity.tenant_id)
-            )
+            self._logger.warning("rate_limit_redis_unavailable", tenant_id=str(identity.tenant_id))
             return
         if count > self._settings.job_rate_limit_per_minute:
             raise RateLimitedError()
@@ -419,9 +411,7 @@ class JobService:
         self, *, outbox_id: uuid.UUID, job_id: uuid.UUID, attempt_count: int
     ) -> uuid.UUID | None:
         async with self._session_factory() as session, session.begin():
-            await repo.mark_outbox_failed(
-                session, outbox_id=outbox_id, attempt_count=attempt_count
-            )
+            await repo.mark_outbox_failed(session, outbox_id=outbox_id, attempt_count=attempt_count)
             job = await repo.get_job_by_id(session, job_id)
             if job is None:
                 return None
@@ -518,10 +508,7 @@ class JobService:
             return ExecutionOutcome(job_id, status, "terminal_skipped")
         now = datetime.now(UTC)
         if status is JobStatus.RUNNING:
-            expired = (
-                current.lease_expires_at is not None
-                and current.lease_expires_at <= now
-            )
+            expired = current.lease_expires_at is not None and current.lease_expires_at <= now
             if expired and current.attempt_count >= current.max_attempts:
                 changed = await repo.fail_exhausted_expired_lease(
                     session,
@@ -670,9 +657,7 @@ class JobService:
                     },
                 )
         if not persisted:
-            self._logger.warning(
-                "job_execution_ownership_lost", job_id=str(job.id)
-            )
+            self._logger.warning("job_execution_ownership_lost", job_id=str(job.id))
             raise AppError(
                 ErrorCode.EXECUTION_CONFLICT,
                 "Job execution ownership was lost before completion",
@@ -767,9 +752,7 @@ class JobService:
         leases_recovered = 0
         leases_failed = 0
         async with self._session_factory() as session, session.begin():
-            expired_jobs = await repo.list_expired_lease_jobs(
-                session, limit=limit, now=now
-            )
+            expired_jobs = await repo.list_expired_lease_jobs(session, limit=limit, now=now)
             for job in expired_jobs:
                 remaining = job.attempt_count < job.max_attempts
                 changed = await repo.recover_expired_lease_job(
@@ -778,9 +761,7 @@ class JobService:
                     execution_token=job.execution_token,
                     attempts_remaining=remaining,
                     error_code=(
-                        "LEASE_EXPIRED_RECOVERED"
-                        if remaining
-                        else "EXECUTION_LEASE_EXPIRED"
+                        "LEASE_EXPIRED_RECOVERED" if remaining else "EXECUTION_LEASE_EXPIRED"
                     ),
                     error_summary=(
                         "Execution lease expired; job recovered for retry"
@@ -874,9 +855,7 @@ class JobService:
                 page=page,
                 page_size=page_size,
             )
-            runs = await repo.get_agent_runs_by_job_ids(
-                session, [job.id for job in jobs]
-            )
+            runs = await repo.get_agent_runs_by_job_ids(session, [job.id for job in jobs])
             items = [build_job_detail(job, runs.get(job.id)) for job in jobs]
         return JobListData(
             items=items,
@@ -885,9 +864,7 @@ class JobService:
             total=total,
         )
 
-    async def get_job_events(
-        self, *, identity: Identity, job_id: uuid.UUID
-    ) -> JobEventsData:
+    async def get_job_events(self, *, identity: Identity, job_id: uuid.UUID) -> JobEventsData:
         async with self._session_factory() as session:
             job = await repo.get_job_for_tenant(
                 session, tenant_id=identity.tenant_id, job_id=job_id

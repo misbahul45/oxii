@@ -20,11 +20,13 @@ export function useOrchestratorExecution(jobId: string) {
         result: job.result,
         errors: job.error ? [job.error] : [],
         checkpoint_id: job.checkpoint?.thread_id ?? null,
-        execution_timeline: events.items.filter((event) => event.workflow_node).map((event) => ({
-          node: event.workflow_node ?? event.event_type,
-          started_at: event.created_at,
-          completed_at: null,
-        })),
+        execution_timeline: events.items
+          .filter((event) => event.workflow_node)
+          .map((event) => ({
+            node: event.workflow_node ?? event.event_type,
+            started_at: event.created_at,
+            completed_at: null,
+          })),
       }
     },
     enabled: Boolean(jobId),
@@ -59,6 +61,10 @@ export function useOrchestratorSummary() {
     summary: data,
     isLoading,
     isError,
-    error: isError ? (error instanceof Error ? error.message : 'Failed to load orchestrator summary') : null,
+    error: isError
+      ? error instanceof Error
+        ? error.message
+        : 'Failed to load orchestrator summary'
+      : null,
   }
 }

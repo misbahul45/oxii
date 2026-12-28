@@ -14,7 +14,9 @@ export function PageHeader({
   className?: string
 }) {
   return (
-    <header className={cn('flex flex-col gap-3 sm:flex-row sm:items-start sm:justify-between', className)}>
+    <header
+      className={cn('flex flex-col gap-3 sm:flex-row sm:items-start sm:justify-between', className)}
+    >
       <div className="min-w-0 space-y-1">
         <h1 className="font-heading text-2xl font-semibold tracking-tight text-balance">{title}</h1>
         {description ? (

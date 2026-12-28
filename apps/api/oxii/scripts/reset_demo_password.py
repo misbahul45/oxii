@@ -50,10 +50,15 @@ async def reset() -> None:
     lines = original_env.splitlines()
     if sum(line.startswith("DEMO_PASSWORD_HASH=") for line in lines) != 1:
         raise RuntimeError("Expected exactly one DEMO_PASSWORD_HASH entry")
-    updated_env = "\n".join(
-        f"DEMO_PASSWORD_HASH={password_hash}" if line.startswith("DEMO_PASSWORD_HASH=") else line
-        for line in lines
-    ) + "\n"
+    updated_env = (
+        "\n".join(
+            f"DEMO_PASSWORD_HASH={password_hash}"
+            if line.startswith("DEMO_PASSWORD_HASH=")
+            else line
+            for line in lines
+        )
+        + "\n"
+    )
     engine = create_engine(settings)
     try:
         async with create_session_factory(engine)() as session, session.begin():

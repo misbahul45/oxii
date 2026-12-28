@@ -87,9 +87,7 @@ async def get_job_by_idempotency_key(
     session: AsyncSession, *, tenant_id: uuid.UUID, idempotency_key: str
 ) -> Job | None:
     result = await session.execute(
-        select(Job).where(
-            Job.tenant_id == tenant_id, Job.idempotency_key == idempotency_key
-        )
+        select(Job).where(Job.tenant_id == tenant_id, Job.idempotency_key == idempotency_key)
     )
     return result.scalar_one_or_none()
 
@@ -97,9 +95,7 @@ async def get_job_by_idempotency_key(
 async def get_job_for_tenant(
     session: AsyncSession, *, tenant_id: uuid.UUID, job_id: uuid.UUID
 ) -> Job | None:
-    result = await session.execute(
-        select(Job).where(Job.id == job_id, Job.tenant_id == tenant_id)
-    )
+    result = await session.execute(select(Job).where(Job.id == job_id, Job.tenant_id == tenant_id))
     return result.scalar_one_or_none()
 
 
@@ -315,9 +311,7 @@ async def transition_job_status(
 
 
 async def get_outbox_by_id(session: AsyncSession, outbox_id: uuid.UUID) -> DispatchOutbox | None:
-    result = await session.execute(
-        select(DispatchOutbox).where(DispatchOutbox.id == outbox_id)
-    )
+    result = await session.execute(select(DispatchOutbox).where(DispatchOutbox.id == outbox_id))
     return result.scalar_one_or_none()
 
 
@@ -328,9 +322,7 @@ async def claim_outbox_attempt(
         update(DispatchOutbox)
         .where(
             DispatchOutbox.id == outbox_id,
-            DispatchOutbox.status.in_(
-                [OutboxStatus.PENDING.value, OutboxStatus.FAILED.value]
-            ),
+            DispatchOutbox.status.in_([OutboxStatus.PENDING.value, OutboxStatus.FAILED.value]),
             DispatchOutbox.attempt_count < max_attempts,
         )
         .values(attempt_count=DispatchOutbox.attempt_count + 1)
@@ -376,9 +368,7 @@ async def list_recoverable_outbox(
         select(DispatchOutbox)
         .join(Job, Job.id == DispatchOutbox.job_id)
         .where(
-            DispatchOutbox.status.in_(
-                [OutboxStatus.PENDING.value, OutboxStatus.FAILED.value]
-            ),
+            DispatchOutbox.status.in_([OutboxStatus.PENDING.value, OutboxStatus.FAILED.value]),
             DispatchOutbox.attempt_count < max_attempts,
             Job.status.in_(
                 [
@@ -395,9 +385,7 @@ async def list_recoverable_outbox(
     return list((await session.execute(stmt)).scalars().all())
 
 
-async def list_expired_lease_jobs(
-    session: AsyncSession, *, limit: int, now: datetime
-) -> list[Job]:
+async def list_expired_lease_jobs(session: AsyncSession, *, limit: int, now: datetime) -> list[Job]:
     stmt = (
         select(Job)
         .where(

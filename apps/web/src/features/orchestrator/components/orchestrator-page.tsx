@@ -40,12 +40,13 @@ export default function OrchestratorPage() {
                   {jobId ? (
                     <button
                       onClick={() => setJobId(null)}
-                      className="underline underline-offset-1 hover:text-primary text-sm"
+                      className="text-sm underline underline-offset-1 hover:text-primary"
                     >
                       Remove job
                     </button>
                   ) : (
-                    <p className="text-muted-foreground text-sm cursor-pointer hover:underline"
+                    <p
+                      className="cursor-pointer text-sm text-muted-foreground hover:underline"
                       onClick={() =>
                         bffRequest<{ job_id: string }>('/api/jobs', {
                           method: 'POST',
@@ -60,9 +61,7 @@ export default function OrchestratorPage() {
               </div>
 
               {/* Execution Timeline */}
-              <div>
-                {jobId ? <ExecutionTimeline jobId={jobId} /> : null}
-              </div>
+              <div>{jobId ? <ExecutionTimeline jobId={jobId} /> : null}</div>
             </div>
 
             {/* Refresh button */}
@@ -70,9 +69,9 @@ export default function OrchestratorPage() {
               <div className="mt-4">
                 <button
                   onClick={refreshExecution}
-                  className="w-full flex items-center justify-center gap-2"
+                  className="flex w-full items-center justify-center gap-2"
                 >
-                  <Loader2 className="animate-spin size-4" aria-hidden="true" />
+                  <Loader2 className="size-4 animate-spin" aria-hidden="true" />
                   Refresh {refreshCount}
                 </button>
               </div>

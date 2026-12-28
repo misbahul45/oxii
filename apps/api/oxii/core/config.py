@@ -55,12 +55,8 @@ class Settings(BaseSettings):
     app_version: str = "0.1.0"
     log_level: str = "INFO"
 
-    database_url: str = (
-        "postgresql+asyncpg://oxii:oxii_local_dev_password@127.0.0.1:5432/oxii"
-    )
-    database_direct_url: str = (
-        "postgresql://oxii:oxii_local_dev_password@127.0.0.1:5432/oxii"
-    )
+    database_url: str = "postgresql+asyncpg://oxii:oxii_local_dev_password@127.0.0.1:5432/oxii"
+    database_direct_url: str = "postgresql://oxii:oxii_local_dev_password@127.0.0.1:5432/oxii"
 
     redis_provider: RedisProvider = RedisProvider.LOCAL
     redis_url: str = "redis://127.0.0.1:6379/0"
@@ -113,9 +109,7 @@ class Settings(BaseSettings):
     @classmethod
     def _validate_async_database_url(cls, value: str) -> str:
         if not value.startswith("postgresql+asyncpg://"):
-            raise ValueError(
-                "DATABASE_URL must use the asyncpg driver (postgresql+asyncpg://...)"
-            )
+            raise ValueError("DATABASE_URL must use the asyncpg driver (postgresql+asyncpg://...)")
         return value
 
     @field_validator("database_direct_url")

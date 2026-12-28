@@ -1,5 +1,5 @@
 # BLOCKERS
 
-Blocker yang diketahui pada baseline: drift metadata OpenAPI untuk `GET /ready` (operationId, summary, description), jalur login yang sempat mengembalikan 404 sebelum restart web, dan belum terbuktinya hak runtime non-owner untuk mengakses tabel baru. Bukti pembedaannya ada di [laporan verifikasi](../15-handoff/VERIFICATION-REPORT.md). Jangan tandai fondasi siap sebelum tiap blocker memiliki pemilik peran, perbaikan atau keputusan, dan bukti penutupan. Status registry item tidak boleh diubah untuk menyamarkan blocker.
+Drift OpenAPI `GET /ready` dan kegagalan doctor/infra:up dari container API adalah hasil pemeriksaan terdahulu. Verifikasi kontrak, doctor/infra:up, `bun run check`, `bun run check:ci`, dan E2E lulus setelah stack Docker dibangun ulang. Risiko RLS runtime tetap terbuka karena role produksi dan tenant context belum diverifikasi. Lihat [laporan verifikasi](../15-handoff/VERIFICATION-REPORT.md). Jangan ubah status registry untuk menyamarkan blocker.
 
 [Daftar bagian](README.md)

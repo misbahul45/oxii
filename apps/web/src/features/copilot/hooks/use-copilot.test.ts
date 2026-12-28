@@ -18,23 +18,40 @@ describe('useCopilot', () => {
   beforeEach(() => vi.resetAllMocks())
 
   it('submits a task to the jobs endpoint', async () => {
-    vi.mocked(bffRequest).mockResolvedValue({ job_id: 'job-123', status: 'queued', request_id: 'req-1' })
+    vi.mocked(bffRequest).mockResolvedValue({
+      job_id: 'job-123',
+      status: 'queued',
+      request_id: 'req-1',
+    })
     const { result } = renderHook(() => useCopilot(), { wrapper })
-    await act(async () => { await result.current.submitTask.mutateAsync('Test task') })
-    expect(bffRequest).toHaveBeenCalledWith('/api/jobs', { method: 'POST', body: { task: 'Test task' } })
+    await act(async () => {
+      await result.current.submitTask.mutateAsync('Test task')
+    })
+    expect(bffRequest).toHaveBeenCalledWith('/api/jobs', {
+      method: 'POST',
+      body: { task: 'Test task' },
+    })
     await waitFor(() => expect(result.current.isRunning).toBe(false))
   })
 
   it('rejects an empty task without making a request', async () => {
     const { result } = renderHook(() => useCopilot(), { wrapper })
-    await act(async () => { await expect(result.current.submitTask.mutateAsync('')).rejects.toThrow('Task must not be empty') })
+    await act(async () => {
+      await expect(result.current.submitTask.mutateAsync('')).rejects.toThrow(
+        'Task must not be empty',
+      )
+    })
     expect(bffRequest).not.toHaveBeenCalled()
   })
 
   it('reports submission errors', async () => {
     vi.mocked(bffRequest).mockRejectedValue(new Error('Submission failed'))
     const { result } = renderHook(() => useCopilot(), { wrapper })
-    await act(async () => { await expect(result.current.submitTask.mutateAsync('Task')).rejects.toThrow('Submission failed') })
+    await act(async () => {
+      await expect(result.current.submitTask.mutateAsync('Task')).rejects.toThrow(
+        'Submission failed',
+      )
+    })
     await waitFor(() => expect(result.current.lastError).toBe('Submission failed'))
   })
 })

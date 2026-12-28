@@ -13,6 +13,6 @@ Fase spesifikasi dan fondasi database menunggu tinjauan. Implementasi fitur prod
 5. Jalankan checks dalam Docker dan lampirkan command serta hasil.
 6. Sinkronkan registry dan docs. Project Manager saja yang merge.
 
-Drift OpenAPI `GET /ready` perlu pemilik API. Jangan mencampurnya dengan task database atau memilih kontrak tanpa review.
+Verifikasi OpenAPI `GET /ready` lulus setelah stack Docker dibangun ulang. Catat hasil akhir quality gate dan E2E sebelum handoff review.
 
 [Daftar bagian](README.md)

@@ -28,11 +28,7 @@ export default async function PublicLayout({ children }: { children: ReactNode }
               <Link href="/login">Sign in</Link>
             </Button>
             {user ? (
-              <Button
-                size="sm" asChild
-                className="hidden md:block"
-                aria-label="Open dashboard"
-              >
+              <Button size="sm" asChild className="hidden md:block" aria-label="Open dashboard">
                 <Link href="/dashboard">
                   Open app
                   <ArrowRight aria-hidden="true" />
@@ -49,15 +45,10 @@ export default async function PublicLayout({ children }: { children: ReactNode }
       <div className="flex flex-1 flex-col">{children}</div>
       <footer className="border-t">
         <div className="mx-auto flex w-full max-w-6xl flex-col items-start justify-between gap-2 px-4 py-6 text-sm text-muted-foreground sm:flex-row sm:items-center sm:px-6">
-          <p>
-            OXII — Orchestrated eXecution &amp; Iterative Intelligence
-          </p>
+          <p>OXII — Orchestrated eXecution &amp; Iterative Intelligence</p>
           {user ? (
             <>
-              <Link
-                href="/settings"
-                className="underline-offset-4 hover:underline"
-              >
+              <Link href="/settings" className="underline-offset-4 hover:underline">
                 Settings
               </Link>
               <span className="mx-2">|</span>

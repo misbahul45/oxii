@@ -12,7 +12,11 @@ interface CopilotPanelProps {
 }
 
 export function CopilotPanel({ jobId, onRefresh }: CopilotPanelProps) {
-  const { data: job, isLoading, error } = useQuery({
+  const {
+    data: job,
+    isLoading,
+    error,
+  } = useQuery({
     queryKey: ['copilot-job', jobId],
     queryFn: ({ signal }) => api.getJob({ id: jobId ?? '', signal }),
     enabled: Boolean(jobId),
@@ -21,12 +25,20 @@ export function CopilotPanel({ jobId, onRefresh }: CopilotPanelProps) {
 
   if (!jobId) return <p>Submit a task to see results here</p>
   if (isLoading) return <p>Processing job...</p>
-  if (error || !job) return <p role="alert">{error instanceof Error ? error.message : 'Failed to fetch job status'}</p>
+  if (error || !job)
+    return (
+      <p role="alert">{error instanceof Error ? error.message : 'Failed to fetch job status'}</p>
+    )
 
   return (
     <div className="space-y-4 p-6">
-      <div><p>Status</p><Badge>{job.status}</Badge></div>
-      {job.result ? <pre className="overflow-auto">{JSON.stringify(job.result, null, 2)}</pre> : null}
+      <div>
+        <p>Status</p>
+        <Badge>{job.status}</Badge>
+      </div>
+      {job.result ? (
+        <pre className="overflow-auto">{JSON.stringify(job.result, null, 2)}</pre>
+      ) : null}
       {job.error ? <p role="alert">{job.error.message}</p> : null}
       <Button onClick={onRefresh}>New task</Button>
     </div>

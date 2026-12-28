@@ -14,6 +14,8 @@ x-development: &development
     - oxii_dev_client_node_modules:/workspace/packages/api-client/node_modules
     - oxii_dev_contracts_node_modules:/workspace/packages/contracts/node_modules
     - oxii_dev_venv:/workspace/apps/api/.venv
+    - oxii_dev_build_next:/workspace/apps/web/.next
+    - oxii_dev_next:/tmp/oxii-next-dev
     - oxii_dev_turbo:/workspace/.turbo
     - oxii_dev_api_turbo:/workspace/apps/api/.turbo
     - oxii_dev_web_turbo:/workspace/apps/web/.turbo
@@ -53,8 +55,6 @@ services:
     user: vscode
     command: uv run --locked uvicorn main:app --host 0.0.0.0 --port 8000 --reload
     working_dir: /workspace/apps/api
-    volumes:
-      - oxii_dev_build_next:/workspace/apps/web/.next
     ports:
       - "127.0.0.1:8000:8000"
     depends_on:
@@ -66,6 +66,12 @@ services:
     user: vscode
     command: bun run --cwd apps/web next dev --hostname 0.0.0.0 --port 3000
     volumes:
+      - .:/workspace
+      - oxii_dev_node_modules:/workspace/node_modules
+      - oxii_dev_web_node_modules:/workspace/apps/web/node_modules
+      - oxii_dev_client_node_modules:/workspace/packages/api-client/node_modules
+      - oxii_dev_contracts_node_modules:/workspace/packages/contracts/node_modules
+      - oxii_dev_web_turbo:/workspace/apps/web/.turbo
       - oxii_dev_next:/workspace/apps/web/.next
     ports:
       - "127.0.0.1:3000:3000"
@@ -84,7 +90,7 @@ services:
     user: "${OXII_UID:-1000}:${OXII_GID:-1000}"
     environment:
       PLAYWRIGHT_BROWSERS_PATH: /ms-playwright
-      E2E_BASE_URL: http://127.0.0.1:3000
+      E2E_BASE_URL: http://localhost:3000
     volumes:
       - .:/workspace
       - oxii_dev_node_modules:/workspace/node_modules

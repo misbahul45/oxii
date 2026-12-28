@@ -26,6 +26,7 @@ class BackgroundTaskRunner:
         except RuntimeError:
             self._logger.warning("background_task_no_loop", task_name=name)
             return
+
         async def run() -> Any:
             return await factory()
 
