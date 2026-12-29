@@ -412,7 +412,8 @@
       "BR-WSP-002"
     ],
     "database_entities": [
-      "tenants"
+      "tenants",
+      "workspace_records"
     ],
     "api_contracts": [
       "API-WSP-001",

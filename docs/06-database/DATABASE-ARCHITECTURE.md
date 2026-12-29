@@ -4,7 +4,7 @@ PostgreSQL adalah sumber fakta tahan lama. Redis hanya cache dan koordinasi. Ske
 
 ## Fondasi yang aktif
 
-Revisi `8d0821d0ce43` menyediakan pengguna, tenant, audit, pekerjaan dan checkpoint. Revisi `c617a30bf821` menambahkan profil usaha, cabang, katalog, pelanggan, pesanan, persediaan, pembayaran, pemasok, pembelian dan transaksi keuangan. Revisi `2a91d8c60f4e` mengaktifkan RLS pada 16 tabel baru saja. Semua revisi bersifat aditif; revisi yang sudah diterapkan tidak diedit.
+Revisi `8d0821d0ce43` menyediakan pengguna, tenant, audit, pekerjaan dan checkpoint. Revisi `c617a30bf821` menambahkan profil usaha, cabang, katalog, pelanggan, pesanan, persediaan, pembayaran, pemasok, pembelian dan transaksi keuangan. Revisi `2a91d8c60f4e` mengaktifkan RLS pada 16 tabel operasional. Dua [migrasi berikutnya](MIGRATIONS.md) menambahkan siklus autentikasi, waktu pemenuhan pesanan dan rekaman workspace dengan RLS. Semua revisi bersifat aditif; revisi yang sudah diterapkan tidak diedit.
 
 `financial_transactions` menjadi catatan transaksi keuangan tunggal untuk versi fondasi. `jobs` tetap menjadi unit eksekusi. Tabel checkpoint LangGraph tetap dimiliki integrasi checkpoint. Tidak ada tabel alternatif untuk buku besar, alur kerja, atau penghapusan privasi.
 

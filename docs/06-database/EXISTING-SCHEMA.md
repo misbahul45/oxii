@@ -1,7 +1,13 @@
 # EXISTING-SCHEMA
 
-Riwayat Alembic tunggal adalah `4a7fb5bcba8f` → `8d0821d0ce43` → `c617a30bf821` → `2a91d8c60f4e`. Alembic mencatat versi sendiri dan LangGraph mengelola checkpoint terpisah.
+Riwayat [migrasi](MIGRATIONS.md) memiliki satu head di `c236ed9b7a01`. Alembic mencatat versi sendiri dan LangGraph mengelola checkpoint terpisah.
 
+- [auth_tokens](DATA-DICTIONARY.md#auth_tokens)
+- [auth_email_deliveries](DATA-DICTIONARY.md#auth_email_deliveries)
+- [auth_idempotency_records](DATA-DICTIONARY.md#auth_idempotency_records)
+- [auth_sessions](DATA-DICTIONARY.md#auth_sessions)
+- [auth_rate_limit_buckets](DATA-DICTIONARY.md#auth_rate_limit_buckets)
+- [workspace_records](DATA-DICTIONARY.md#workspace_records)
 - [users](DATA-DICTIONARY.md#users)
 - [tenants](DATA-DICTIONARY.md#tenants)
 - [audit_logs](DATA-DICTIONARY.md#audit_logs)

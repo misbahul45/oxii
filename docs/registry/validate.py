@@ -91,6 +91,44 @@ for row in records.values():
 tables = {t["name"]: t["owner"] for t in registries["database-tables"]}
 if not all(tables.values()):
     raise ValueError("Missing database owner")
+coverage = {
+    tuple(cell.strip() for cell in line.strip("|").split("|"))
+    for line in (root / "06-database/TABLE-COVERAGE.md").read_text().splitlines()
+    if line.startswith("|")
+}
+dictionary = set((root / "06-database/DATA-DICTIONARY.md").read_text().splitlines())
+for table in registries["database-tables"]:
+    row = tuple(table[field] for field in ("name", "owner", "feature", "status"))
+    if row not in coverage:
+        raise ValueError(f"{table['id']} missing or inconsistent table coverage")
+    physical = table["status"] in {"CREATE_NOW", "REUSE_EXISTING"}
+    if physical and "## " + table["name"] not in dictionary:
+        raise ValueError(f"{table['id']} missing from data dictionary")
+
+for registry, field in (
+    ("user-stories", "stories"),
+    ("implementation-tasks", "tasks"),
+    ("test-cases", "test_cases"),
+):
+    indexed = [ref for feature in features.values() for ref in feature[field]]
+    if sorted(indexed) != sorted(row["id"] for row in registries[registry]):
+        raise ValueError(f"Incomplete or duplicate {registry} index")
+story_tasks = {story["task"] for story in registries["user-stories"]}
+tests_by_task = {}
+for case in registries["test-cases"]:
+    tests_by_task.setdefault(case["task"], set()).add(case["id"])
+for task in registries["implementation-tasks"]:
+    if task["id"] not in story_tasks:
+        raise ValueError(f"{task['id']} has no story")
+    if not task.get("owner", "").strip():
+        raise ValueError(f"{task['id']} missing owner")
+    assigned = tests_by_task.get(task["id"])
+    if not assigned or assigned != set(task["tests"]):
+        raise ValueError(f"{task['id']} inconsistent test assignments")
+for story in registries["user-stories"]:
+    if not story.get("owner", "").strip() or set(story["tests"]) != tests_by_task.get(story["task"]):
+        raise ValueError(f"{story['id']} missing owner or inconsistent task tests")
+
 pages_by_flow = {}
 for page in registries["pages"]:
     flow = records.get(page.get("flow"))

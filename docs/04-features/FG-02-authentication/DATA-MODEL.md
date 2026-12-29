@@ -1,6 +1,6 @@
 # FG-02 · DATA-MODEL
 
-Semua perubahan skema di bawah berasal dari migrasi `b7f1c4d92e30` ([apps/api/migrations/versions/b7f1c4d92e30_auth_lifecycle.py](../../../apps/api/migrations/versions/b7f1c4d92e30_auth_lifecycle.py)) di atas `2a91d8c60f4e`. Migrasi dan model berikut berada di working tree branch task dan belum di-commit.
+Semua perubahan skema di bawah berasal dari migrasi `b7f1c4d92e30` ([apps/api/migrations/versions/b7f1c4d92e30_auth_lifecycle.py](../../../apps/api/migrations/versions/b7f1c4d92e30_auth_lifecycle.py)) di atas `2a91d8c60f4e`. Migrasi dan model ini sudah ada pada `master`.
 
 ## Tabel yang berubah
 

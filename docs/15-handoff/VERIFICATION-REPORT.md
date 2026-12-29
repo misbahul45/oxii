@@ -1,5 +1,16 @@
 # Hasil verifikasi
 
+## Fase 0 pada 29 Desember 2026
+
+Basis `master` di `4783137` dengan pembaruan registri lokal. [Tinjauan fondasi](FOUNDATION-REVIEW.md) memisahkan status teknis dan keputusan PM.
+
+- Di container API dari `/workspace`, `apps/api/.venv/bin/python docs/registry/validate.py` lulus. Pemeriksaan meliputi hubungan fitur, cerita, tugas, kasus uji, kontrak, dokumen, pemilik tugas dan cakupan tabel.
+- Pada salinan sementara, validator menolak pemilik tugas kosong, tes terhubung ke tugas yang salah, daftar tes cerita yang tidak cocok, cerita hilang dari indeks dan nama tabel yang tidak sesuai. Registri asli tetap utuh.
+- `bun run check:ci` lulus termasuk lint, typecheck, build, OpenAPI, 180 unit API, 161 unit web, 64 integrasi dan smoke login, penyelesaian job serta event. Sebagian hasil memakai cache Turbo. [Delapan tes fondasi](../06-database/DATABASE-VERIFICATION.md) juga dijalankan terpisah.
+- GET `/ready` menghasilkan HTTP 200 di API lokal. Pengujian browser dan k6 tidak diulang untuk perubahan dokumentasi dan validator ini. Hasil sebelumnya ada di [catatan eksekusi](../11-engineering-loop/context/CURRENT-EXECUTION-STATE.md). Produksi, pemulihan cadangan dan role produksi belum diuji.
+
+## Riwayat sebelum pemeriksaan Fase 0 terbaru
+
 Semua test dan quality gate yang disebut di bawah berjalan di stack Docker development. Hasil lokal tidak menyatakan kesiapan produksi.
 
 | Pemeriksaan | Status | Bukti |

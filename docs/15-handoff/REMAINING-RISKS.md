@@ -3,7 +3,7 @@
 ## Risiko
 
 - Role aplikasi lokal adalah superuser/BYPASSRLS. Role produksi dan pemisahan table owner belum diperiksa.
-- Runtime belum menetapkan `app.tenant_id` transaction-local. Tabel RLS baru belum boleh dipakai lewat query aplikasi sampai jalur ini ditambah dan diuji.
+- `open_context` pada workspace mengatur `app.tenant_id` untuk transaksi lokal. Jalur aplikasi dan worker lain masih memerlukan bukti dengan role terbatas.
 - GUC tenant bisa diubah oleh koneksi bercredential; RLS bukan autentikasi. Middleware harus mengatur tenant sesudah verifikasi izin.
 - Saldo aktif belum mencakup lokasi/gudang. Transfer perlu desain tabel serta aturan ledger sebelum implementasi.
 - Data retention untuk customer, conversation, import, document, audit, dan memory masih perlu disetujui.

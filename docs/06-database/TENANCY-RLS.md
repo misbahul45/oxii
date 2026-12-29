@@ -6,6 +6,8 @@ RLS aktif pada tabel operasional fondasi yang baru. Tabel runtime lama tetap tid
 
 Revisi `2a91d8c60f4e` mengaktifkan Row-Level Security dan membuat satu kebijakan `tenant_isolation` untuk masing-masing tabel berikut: `business_profiles`, `branches`, `customers`, `products`, `product_prices`, `stock_balances`, `orders`, `order_items`, `stock_reservations`, `stock_moves`, `payments`, `suppliers`, `purchase_orders`, `purchase_order_items`, `financial_accounts`, dan `financial_transactions`.
 
+Revisi `c236ed9b7a01` menerapkan kebijakan yang sama pada `workspace_records`. Tabel `auth_*` tetap di luar cakupan RLS.
+
 Kebijakan memakai kondisi yang sama untuk `USING` dan `WITH CHECK`:
 
 ```sql
@@ -25,7 +27,7 @@ Nilai kosong atau belum disetel menjadi `NULL`, sehingga pembacaan tidak mengemb
 
 ## Kontrak integrasi yang masih diperlukan
 
-Sebelum kode aplikasi membaca 16 tabel baru, lapisan sesi perlu mengatur konteks tenant lokal setelah otorisasi identitas, dalam transaksi yang sama, lalu membersihkannya otomatis saat commit atau rollback. Jangan memakai `SET` sesi biasa pada koneksi pool. Jalur worker perlu tenant eksplisit dari job yang sudah diverifikasi. Dukungan admin atau support memerlukan grant eksplisit dan jejak audit; jangan menambahkan bypass generik.
+Jalur workspace lokal memakai `open_context` untuk memasang konteks tenant dari sesi pada transaksi yang sama. Database Engineer dan Technical Lead perlu memverifikasi setiap jalur lain memakai role terbatas sebelum akses produksi. Jangan memakai `SET` sesi biasa pada koneksi pool. Jalur worker perlu tenant eksplisit dari job yang sudah diverifikasi. Dukungan admin atau support memerlukan grant eksplisit dan jejak audit; jangan menambahkan bypass generik.
 
 Uji disposable mencakup baca, insert, update, perubahan `tenant_id`, delete, konteks kosong, metadata kebijakan, serta penggunaan ulang koneksi setelah rollback. Uji tidak mengklaim verifikasi role produksi.
 

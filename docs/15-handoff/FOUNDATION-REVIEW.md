@@ -1,29 +1,26 @@
 # Tinjauan fondasi
 
-**Status: menunggu tinjauan.** Branch `master` tidak berpindah. Perubahan `.gitignore` user untuk `.e2e-next` tetap ada. Tidak ada staging, commit, push, merge atau deployment.
+**Menunggu keputusan Project Manager.** Pemeriksaan teknis Fase 0 lulus pada basis `master` di `4783137` dengan perubahan dokumentasi dan validator lokal. Keputusan menerima fondasi terpisah dari izin rilis produksi dan penerimaan fitur.
 
-## Cakupan terukur
+## Bukti untuk gerbang Fase 0
 
-| Bidang | Hasil |
-|---|---|
-| Produk | 39 feature group, 729 capability, 15 guardrail, serta 5 state capability tercatat. Total registry adalah 2.386 entri. Gunakan JSON canonical untuk angka. |
-| Persyaratan | Registry mencatat 87 requirement, story, flow, business rule, page, API contract, event, task, dan branch. Acceptance criteria belum membuktikan fitur aplikasi. |
-| Rencana | Planning belum menjadi assignment implementasi. Status fitur aplikasi harus dibaca dari registry terkini. |
-| BDD | Registry mencatat 259 skenario Gherkin. Skenario belum dijalankan terhadap fitur yang belum dibangun. |
-| Pengujian | Ada 87 referensi per kategori unit, integration, E2E, dan k6 dalam 348 test reference; 25 workload k6 lintas sistem; 15 AI evaluation case. Benchmark dan evaluasi model belum dijalankan. |
-| Data | Dari 146 disposition tabel: 12 reuse existing, 16 created, 114 `DESIGN_ONLY`, dan 4 ditolak sebagai duplikat. |
-| Verifikasi | Migrasi, metadata PK/unique/FK/index, constraint, RLS disposable dan konkurensi dua koneksi diverifikasi. Role runtime produksi belum diverifikasi. |
+| Kriteria | Hasil lokal | Bukti |
+|---|---|---|
+| Keterkaitan spesifikasi, pemilik, dependensi, kontrak dan rencana uji | Lulus | Validator memeriksa 39 fitur, 87 cerita, 87 tugas, 259 skenario BDD dan 348 referensi tes dalam 2.392 entri. Lima kasus negatif ditolak. |
+| Kesesuaian skema dan metadata | Lulus | [Pemeriksaan PostgreSQL](../06-database/DATABASE-VERIFICATION.md) mencakup 34 tabel, 226 kolom dan satu head. |
+| Reversibilitas dan isolasi | Lulus di skema uji | Delapan tes fondasi mencakup downgrade lalu upgrade, metadata, pembatasan tenant, penggunaan ulang koneksi dan kompetisi stok. |
+| Kompatibilitas API | Lulus | GET `/ready` mengembalikan 200 dan tercantum di OpenAPI. Pemeriksaan sinkronisasi klien lulus. |
+| Status produk | Dipertahankan | FG-02 masih `IN_REVIEW`. Sebanyak 38 fitur lain masih `NOT_STARTED` di registri. Bukti lokal tidak otomatis mengubah status. |
 
-## Pelaksanaan
+## Keputusan dan pemilik
 
-Satu agen data berhenti karena kuota. Gelombang dokumentasi registry, planning, dan handoff memakai Luna `gpt-6-luna` sesuai arahan. Hasil dianggap valid setelah diperiksa pada artefak dan command; model bukan bukti. Konfigurasi penyedia tidak berubah.
+| Hal | Pemilik | Keputusan atau syarat berikutnya |
+|---|---|---|
+| Drift OpenAPI | Technical Lead | Tutup temuan lokal untuk `/ready`. Pertahankan pemeriksaan sinkronisasi pada CI. |
+| Role dan konteks tenant | Database Engineer dan Technical Lead | Batasi hasil RLS pada skema uji. Sebelum produksi, buktikan role non-owner tanpa superuser atau BYPASSRLS dan uji konteks transaksi pada setiap jalur pengguna serta worker. |
+| Retensi | Product Owner dan Security | Tentukan masa simpan data pribadi, hasil operasi workspace, audit, dokumen dan memori sebelum memakai data nyata. |
+| Aturan transaksi | Product Owner dan Feature Owner | Validasi saldo per lokasi, nominal IDR, pembayaran parsial, retur dan pengembalian dana sebelum menerima cerita terkait. |
+| Pemulihan | DevOps dan Database Engineer | Buktikan pemulihan cadangan di lingkungan terisolasi sebelum rilis. Siklus migrasi hanya menguji struktur. |
+| Penerimaan baseline | Project Manager | Terima fondasi dengan risiko tercatat atau minta revisi spesifik. Keputusan belum diberikan. |
 
-Foundational Thinking menetapkan tenant key dan nilai uang sebelum perubahan schema. Separate Before Serializing Shared State memisahkan schema tes disposable dari database aplikasi. Boundary Discipline membuat konteks tenant ditetapkan pada transaksi setelah otorisasi. Prove It Works mensyaratkan hasil PostgreSQL, bukan kompilasi saja.
-
-## Keputusan tinjauan
-
-[Laporan verifikasi](VERIFICATION-REPORT.md) menunjukkan status setiap gate. OpenAPI sync, quality gate, dan E2E lulus setelah stack Docker dibangun ulang. Tinjau retensi, tenant context runtime, role non-owner dan batas stok per lokasi. [Sprint pertama](FIRST-SPRINT.md) tetap draft sampai manager memberi keputusan.
-
-Kontrak HTTP dan event tetap usulan. Tabel DESIGN_ONLY belum dimigrasikan. RLS policy dan uji konkurensi sudah ada untuk foundation, tetapi role produksi, konteks aplikasi, backup restore dan beban representatif belum diverifikasi. Jangan menandai hasil ini siap rilis.
-
-Perubahan berada pada docs, AGENTS.md, metadata database, model foundation, Alembic dan pengujian basis data. Jumlah tambahan untuk fitur frontend, komponen UI, endpoint bisnis, layanan bisnis, logika bisnis, alur AI dan integrasi eksternal masing-masing nol.
+[Gerbang fase](../09-implementation/phases/0.md) · [Laporan verifikasi](VERIFICATION-REPORT.md) · [Risiko tersisa](REMAINING-RISKS.md)

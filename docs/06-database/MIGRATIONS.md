@@ -1,8 +1,10 @@
 # Migrasi
 
-4a7fb5bcba8f → 8d0821d0ce43 → c617a30bf821. Setup Compose memakai postgres. Downgrade menghapus tabel baru sehingga hanya boleh diuji di skema sementara. Untuk data nyata gunakan perbaikan maju dan cadangan teruji.
+Graf Alembic memiliki satu head. Urutan revisi berlaku untuk PostgreSQL lokal.
 
-Alembic adalah satu-satunya sistem migrasi. Graf saat ini linear: `4a7fb5bcba8f` → `8d0821d0ce43` → `c617a30bf821` → `2a91d8c60f4e`. Jangan mengedit revision yang pernah diterapkan; koreksi dibuat sebagai revision baru. Hindari downgrade pada database bersama. Uji upgrade dan downgrade hanya terhadap schema disposable yang dibuat oleh tes.
+`4a7fb5bcba8f` → `8d0821d0ce43` → `c617a30bf821` → `2a91d8c60f4e` → `b7f1c4d92e30` → `c236ed9b7a01`
+
+Revisi `b7f1c4d92e30` menambah lima tabel autentikasi dan `users.email_verified_at`. Revisi `c236ed9b7a01` menambah `workspace_records` dengan RLS dan `orders.fulfilled_at`. Kedua kolom waktu boleh kosong. Jangan mengubah revisi yang pernah diterapkan. Uji downgrade hanya di skema sementara karena operasi tersebut menghapus data. Gunakan perbaikan maju dan cadangan teruji untuk data nyata.
 
 Saat Alembic CLI dipanggil, `DATABASE_DIRECT_URL` menggantikan URL fallback di `alembic.ini` bila variabel tersedia. Pemanggilan programmatic mempertahankan URL atau koneksi yang telah dipasok pemanggil. URL migrasi memakai driver psycopg sinkron.
 

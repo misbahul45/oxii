@@ -1088,5 +1088,13 @@
     "id": "DB-SQL-151",
     "status": "CREATE_NOW",
     "revision": "b7f1c4d92e30"
+  },
+  {
+    "name": "workspace_records",
+    "owner": "IDENTITY AND WORKSPACE",
+    "feature": "FG-04",
+    "id": "DB-SQL-152",
+    "status": "CREATE_NOW",
+    "revision": "c236ed9b7a01"
   }
 ]

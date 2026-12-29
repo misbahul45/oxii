@@ -5,7 +5,13 @@ DESIGN_ONLY menunggu kontrak alur dan retensi. `financial_transactions` menjadi 
 | Entitas | Domain | Fitur | Keputusan |
 |---|---|---|---|
 | users | IDENTITY AND WORKSPACE | FG-02 | REUSE_EXISTING |
+| auth_tokens | IDENTITY AND WORKSPACE | FG-02 | CREATE_NOW |
+| auth_email_deliveries | IDENTITY AND WORKSPACE | FG-02 | CREATE_NOW |
+| auth_idempotency_records | IDENTITY AND WORKSPACE | FG-02 | CREATE_NOW |
+| auth_sessions | IDENTITY AND WORKSPACE | FG-02 | CREATE_NOW |
+| auth_rate_limit_buckets | IDENTITY AND WORKSPACE | FG-02 | CREATE_NOW |
 | tenants | IDENTITY AND WORKSPACE | FG-04 | REUSE_EXISTING |
+| workspace_records | IDENTITY AND WORKSPACE | FG-04 | CREATE_NOW |
 | business_profiles | IDENTITY AND WORKSPACE | FG-04 | CREATE_NOW |
 | branches | IDENTITY AND WORKSPACE | FG-04 | CREATE_NOW |
 | memberships | TEAM | FG-33 | DESIGN_ONLY |

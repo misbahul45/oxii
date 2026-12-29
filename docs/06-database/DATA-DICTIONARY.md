@@ -12,6 +12,7 @@ DB-SQL-001 · IDENTITY AND WORKSPACE · FG-02 · 8d0821d0ce43. PK `id`. Batasi p
 | tenant_id | UUID | tidak | — |
 | email | VARCHAR(320) | tidak | — |
 | password_hash | VARCHAR(512) | tidak | — |
+| email_verified_at | TIMESTAMP WITH TIME ZONE | ya | — |
 | role | VARCHAR(64) | tidak | — |
 | status | VARCHAR(32) | tidak | — |
 | created_at | TIMESTAMP | tidak | now() |
@@ -148,6 +149,7 @@ DB-SQL-044 · CUSTOMERS AND SALES · FG-10 · c617a30bf821. PK `id`. Batasi pemb
 | customer_id | UUID | tidak | — |
 | reference | VARCHAR(200) | tidak | — |
 | status | VARCHAR(200) | tidak | — |
+| fulfilled_at | TIMESTAMP WITH TIME ZONE | ya | — |
 | created_at | TIMESTAMP | tidak | now() |
 
 - FK (tenant_id,customer_id) → customers (tenant_id,id)
@@ -504,5 +506,117 @@ DB-SQL-146 · LangGraph · FG-23 · LangGraph. PK `thread_id,checkpoint_ns,check
 
 - INDEX checkpoint_writes_thread_id_idx (thread_id)
 
+
+## auth_tokens
+
+DB-SQL-147 · IDENTITY AND WORKSPACE · FG-02 · b7f1c4d92e30. PK `id`.
+
+| Kolom | Tipe | NULL | Default SQL |
+|---|---|---|---|
+| id | UUID | tidak | — |
+| tenant_id | UUID | tidak | — |
+| user_id | UUID | tidak | — |
+| purpose | VARCHAR(32) | tidak | — |
+| token_hash | VARCHAR(64) | tidak | — |
+| expires_at | TIMESTAMP WITH TIME ZONE | tidak | — |
+| consumed_at | TIMESTAMP WITH TIME ZONE | ya | — |
+| revoked_at | TIMESTAMP WITH TIME ZONE | ya | — |
+| created_at | TIMESTAMP WITH TIME ZONE | tidak | now() |
+
+- FK (tenant_id) → tenants (id)
+- FK (user_id) → users (id)
+- INDEX ix_auth_tokens_expires_at (expires_at)
+- INDEX ix_auth_tokens_user_id_purpose (user_id,purpose)
+- UNIQUE uq_auth_tokens_token_hash (token_hash)
+
+## auth_email_deliveries
+
+DB-SQL-148 · IDENTITY AND WORKSPACE · FG-02 · b7f1c4d92e30. PK `id`.
+
+| Kolom | Tipe | NULL | Default SQL |
+|---|---|---|---|
+| id | UUID | tidak | — |
+| tenant_id | UUID | tidak | — |
+| user_id | UUID | tidak | — |
+| token_id | UUID | tidak | — |
+| purpose | VARCHAR(32) | tidak | — |
+| recipient | VARCHAR(320) | tidak | — |
+| status | VARCHAR(16) | tidak | — |
+| attempts | INTEGER | tidak | — |
+| next_attempt_at | TIMESTAMP WITH TIME ZONE | tidak | — |
+| last_error | VARCHAR(64) | ya | — |
+| created_at | TIMESTAMP WITH TIME ZONE | tidak | now() |
+| updated_at | TIMESTAMP WITH TIME ZONE | tidak | now() |
+
+- FK (tenant_id) → tenants (id)
+- FK (token_id) → auth_tokens (id)
+- FK (user_id) → users (id)
+- INDEX ix_auth_email_deliveries_status_next_attempt_at (status,next_attempt_at)
+
+## auth_idempotency_records
+
+DB-SQL-149 · IDENTITY AND WORKSPACE · FG-02 · b7f1c4d92e30. PK `id`.
+
+| Kolom | Tipe | NULL | Default SQL |
+|---|---|---|---|
+| id | UUID | tidak | — |
+| idempotency_key | VARCHAR(200) | tidak | — |
+| operation | VARCHAR(32) | tidak | — |
+| request_hash | VARCHAR(64) | tidak | — |
+| outcome | VARCHAR(64) | tidak | — |
+| user_id | UUID | ya | — |
+| tenant_id | UUID | ya | — |
+| created_at | TIMESTAMP WITH TIME ZONE | tidak | now() |
+| expires_at | TIMESTAMP WITH TIME ZONE | tidak | — |
+
+- FK (tenant_id) → tenants (id)
+- FK (user_id) → users (id)
+- INDEX ix_auth_idempotency_records_expires_at (expires_at)
+- UNIQUE uq_auth_idempotency_records_idempotency_key (idempotency_key)
+
+## auth_sessions
+
+DB-SQL-150 · IDENTITY AND WORKSPACE · FG-02 · b7f1c4d92e30. PK `id`.
+
+| Kolom | Tipe | NULL | Default SQL |
+|---|---|---|---|
+| id | UUID | tidak | — |
+| tenant_id | UUID | tidak | — |
+| user_id | UUID | tidak | — |
+| created_at | TIMESTAMP WITH TIME ZONE | tidak | now() |
+| expires_at | TIMESTAMP WITH TIME ZONE | tidak | — |
+| revoked_at | TIMESTAMP WITH TIME ZONE | ya | — |
+| revoked_reason | VARCHAR(64) | ya | — |
+
+- FK (tenant_id) → tenants (id)
+- FK (user_id) → users (id)
+- INDEX ix_auth_sessions_expires_at (expires_at)
+- INDEX ix_auth_sessions_user_id (user_id)
+
+## auth_rate_limit_buckets
+
+DB-SQL-151 · IDENTITY AND WORKSPACE · FG-02 · b7f1c4d92e30. PK `bucket`.
+
+| Kolom | Tipe | NULL | Default SQL |
+|---|---|---|---|
+| bucket | VARCHAR(128) | tidak | — |
+| window_started_at | TIMESTAMP WITH TIME ZONE | tidak | — |
+| hits | INTEGER | tidak | — |
+| expires_at | TIMESTAMP WITH TIME ZONE | tidak | — |
+
+- INDEX ix_auth_rate_limit_buckets_expires_at (expires_at)
+
+## workspace_records
+
+DB-SQL-152 · IDENTITY AND WORKSPACE · FG-04 · c236ed9b7a01. PK `tenant_id, kind, id`.
+
+| Kolom | Tipe | NULL | Default SQL |
+|---|---|---|---|
+| tenant_id | UUID | tidak | — |
+| kind | VARCHAR(64) | tidak | — |
+| id | UUID | tidak | — |
+| payload | JSONB | tidak | — |
+
+- FK (tenant_id) → tenants (id)
 
 [Indeks](../INDEX.md)

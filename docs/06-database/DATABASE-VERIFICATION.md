@@ -1,18 +1,18 @@
-# DATABASE-VERIFICATION
+# Verifikasi database
 
-## Hasil fondasi database
+## Pemeriksaan lokal pada 29 Desember 2026
 
-| Pemeriksaan | Hasil | Bukti |
-|---|---|---|
-| `bun run db:migrate` dalam service API | Lulus | Alembic meng-upgrade `c617a30bf821 → 2a91d8c60f4e` |
-| Tes fondasi DB di container | Lulus, 8 kasus | `uv run --locked pytest -m integration tests/test_foundation.py` |
-| RLS schema lokal | Lulus | Query PostgreSQL menghasilkan head `2a91d8c60f4e`, 16 policy `tenant_isolation`, 16 tabel `relrowsecurity=true` |
-| Ruff untuk berkas migrasi dan tes DB | Lulus | `uv run --locked ruff check migrations/env.py tests/test_foundation.py` |
-| Integration suite | Lulus, 12 kasus | Run Docker terakhir; 8 di antaranya adalah tes foundation |
-| Metadata dan indeks lokal | Lulus terbatas | `compare_metadata` menghasilkan 0 selisih; `public` memiliki 75 index termasuk PK, 47 di luar PK |
+PostgreSQL Docker memiliki satu head Alembic `c236ed9b7a01`. Pengujian memakai database lokal `oxii`. Tidak ada downgrade terhadap skema aplikasi.
 
-Tes migrasi memakai schema disposable. RLS diuji dengan role sementara non-owner tanpa `BYPASSRLS`; role koneksi `oxii` adalah superuser sehingga hasil tersebut tidak membuktikan profil runtime. Tidak ada tabel runtime lama yang diberi RLS.
+| Pemeriksaan | Hasil |
+|---|---|
+| `pytest -m integration tests/test_foundation.py` | 8/8 lulus. Siklus migrasi mencapai head, turun ke `8d0821d0ce43` lalu kembali ke head di skema sementara. Data tenant dasar tetap ada. |
+| Metadata SQLAlchemy | 29 tabel model cocok dengan hasil migrasi untuk nama kolom, nullability dan PK. Tes juga memeriksa keberadaan FK, batas unik dan indeks model. |
+| Inventaris PostgreSQL | 34 tabel publik terdiri atas 29 tabel model, empat tabel checkpoint LangGraph dan `alembic_version`. Nama dan aturan NULL 226 kolom cocok dengan [kamus data](DATA-DICTIONARY.md). |
+| Perbandingan Alembic | Perbandingan seluruh skema terhadap ORM mengusulkan penghapusan empat tabel checkpoint dan tiga indeks yang dikelola LangGraph. Jangan menerapkan usulan tersebut. Tidak ada selisih lain yang terdeteksi. |
+| RLS | 17 tabel dan 17 kebijakan `tenant_isolation`. Role sementara non-owner `NOBYPASSRLS` menolak akses lintas tenant termasuk penulisan ke `workspace_records`. |
+| Konkurensi | Dua koneksi mencoba mencadangkan unit stok terakhir. Tes lulus. |
 
-Pemeriksaan penuh lint/typecheck/unit/integration/smoke dari sesi terpadu dicatat pada laporan rekayasa utama. Tes produksi, deploy dan perubahan konfigurasi role produksi tidak dijalankan.
+Role lokal `oxii` memiliki superuser dan BYPASSRLS. Bukti kebijakan tidak mencakup kredensial produksi. [Tinjauan fondasi](../15-handoff/FOUNDATION-REVIEW.md) mencatat penanggung jawab dan keputusan yang masih diperlukan.
 
 [Daftar bagian](README.md)

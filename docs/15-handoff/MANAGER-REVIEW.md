@@ -2,7 +2,7 @@
 
 ## Keputusan review yang dibutuhkan
 
-Project Manager menilai apakah dokumentasi dan database foundation siap menjadi baseline berikutnya. Laporan verifikasi mencatat migrasi DB, doctor, infra:up, OpenAPI sync, quality gate, unit workspace, cakupan API, dan E2E lulus pada stack Docker yang dibangun ulang. Hasil belum disetujui Project Manager.
+Project Manager menilai [bukti Fase 0 dan pemilik risiko](FOUNDATION-REVIEW.md). Pemeriksaan teknis lokal sudah lulus. Persetujuan baseline dan izin produksi adalah dua keputusan terpisah.
 
 Tinjau role runtime RLS, jalur tenant context, retensi PII, asumsi saldo/lokasi, dan backlog task sebelum menyetujui story produk. Pertimbangkan artifact E2E awal yang memuat URL dengan credential; nilainya sengaja tidak disalin ke docs.
 
