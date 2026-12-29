@@ -1,6 +1,8 @@
 'use client'
 
 import { useQuery } from '@tanstack/react-query'
+import Link from 'next/link'
+
 import { Button } from '@/components/ui/button'
 import { fetchSessionUser } from '@/features/auth/api/auth.api'
 import { useLogout } from '@/features/auth/hooks/use-auth'
@@ -18,7 +20,14 @@ export function AppNav() {
   }
 
   return (
-    <div className="flex items-center gap-4">
+    <nav aria-label="Navigasi aplikasi" className="flex items-center gap-2">
+      <Button asChild variant="ghost" size="sm">
+        <Link href="/workspace">Ruang kerja</Link>
+      </Button>
+      <Button asChild variant="ghost" size="sm">
+        <Link href="/workspaces/switch">Ganti ruang kerja</Link>
+      </Button>
+
       <Button variant="ghost" size="icon" aria-label="Open menu" className="hidden md:block">
         {user.email}
       </Button>
@@ -32,6 +41,6 @@ export function AppNav() {
       >
         Sign out
       </Button>
-    </div>
+    </nav>
   )
 }

@@ -17,7 +17,7 @@ export class BackendError extends Error {
 }
 
 export type BackendFetchOptions = {
-  method?: 'GET' | 'POST'
+  method?: 'GET' | 'POST' | 'PATCH'
   body?: unknown
   backendToken?: string
   timeoutMs?: number

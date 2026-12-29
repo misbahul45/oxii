@@ -28,6 +28,9 @@ describe('route guard', () => {
     expect(isProtectedPath('/settings')).toBe(true)
     expect(isProtectedPath('/account')).toBe(true)
     expect(isProtectedPath('/account/security')).toBe(true)
+    expect(isProtectedPath('/workspace')).toBe(true)
+    expect(isProtectedPath('/workspaces')).toBe(true)
+    expect(isProtectedPath('/workspaces/switch')).toBe(true)
     expect(isProtectedPath('/jobsaway')).toBe(false)
     expect(isProtectedPath('/login')).toBe(false)
     expect(isProtectedPath('/')).toBe(false)
@@ -56,6 +59,14 @@ describe('route guard', () => {
       action: 'redirect',
       destination: '/login?next=%2Fdashboard',
     })
+    expect(resolveRouteGuard({ pathname: '/workspace', hasSession: false })).toEqual({
+      action: 'redirect',
+      destination: '/login?next=%2Fworkspace',
+    })
+    expect(resolveRouteGuard({ pathname: '/workspaces/switch', hasSession: false })).toEqual({
+      action: 'redirect',
+      destination: '/login?next=%2Fworkspaces%2Fswitch',
+    })
   })
 
   it('allows a protected route once the session is selected', () => {
@@ -80,6 +91,8 @@ describe('route guard', () => {
       '/jobs',
       '/orchestrator',
       '/settings',
+      '/workspace',
+      '/workspaces',
     ])
   })
 })

@@ -32,7 +32,7 @@ export type ServerConfig = {
   appVersion: string
 }
 
-function isProductionLike(env: NodeJS.ProcessEnv = process.env): boolean {
+export function isProductionLike(env: NodeJS.ProcessEnv = process.env): boolean {
   const appEnv = env.APP_ENV?.toLowerCase()
   return env.NODE_ENV === 'production' || appEnv === 'production' || appEnv === 'preview'
 }

@@ -10,7 +10,7 @@ Tenant berasal dari sesi terverifikasi. Operasi workspace memakai konteks transa
 
 ## Status aplikasi dan penugasan
 
-FG-02 berstatus `IN_REVIEW`. [Catatan pengujian lokal](context/CURRENT-EXECUTION-STATE.md) mencakup alur HTTP PM dan UI Copilot. Catatan tersebut tidak memberikan persetujuan produksi atau mengubah status cerita.
+FG-02 berstatus `IN_REVIEW`. FG-04 (`TASK-WSP-001`, `TASK-WSP-002`) berada di working tree `master` di atas `a54c04f` dengan migrasi `c8e4a1f39b12` (`down_revision = c236ed9b7a01`), belum di-commit. [Catatan pengujian lokal](context/CURRENT-EXECUTION-STATE.md) mencakup alur HTTP PM dan UI Copilot. Catatan tersebut tidak memberikan persetujuan produksi atau mengubah status cerita.
 
 ## Verifikasi terbaru
 

@@ -27,6 +27,7 @@ from oxii.modules.auth.tokens import (
     require_secret,
     secret_fingerprint,
 )
+from oxii.modules.workspaces.models import WorkspaceMembership
 
 OPERATION = "register"
 Outcome = Literal["pending_verification"]
@@ -162,6 +163,15 @@ class RegistrationService:
             status=PENDING_STATUS,
         )
         session.add(user)
+        await session.flush()
+        session.add(
+            WorkspaceMembership(
+                tenant_id=tenant.id,
+                user_id=user.id,
+                role="owner",
+                status="active",
+            )
+        )
         await session.flush()
         token_id = uuid.uuid4()
         raw_token = derive_token(secret=secret, token_id=token_id, purpose=VERIFY_PURPOSE)

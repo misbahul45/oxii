@@ -42,6 +42,20 @@ describe('proxy', () => {
     )
   })
 
+  it('redirects unauthenticated workspace routes to login', async () => {
+    const workspaceResponse = await proxy(request('/workspace'))
+    expect(workspaceResponse.status).toBe(307)
+    expect(workspaceResponse.headers.get('location')).toBe(
+      'http://localhost:3000/login?next=%2Fworkspace',
+    )
+
+    const switchResponse = await proxy(request('/workspaces/switch'))
+    expect(switchResponse.status).toBe(307)
+    expect(switchResponse.headers.get('location')).toBe(
+      'http://localhost:3000/login?next=%2Fworkspaces%2Fswitch',
+    )
+  })
+
   it('drops a session cookie that fails verification', async () => {
     const response = await proxy(request('/account/security', `${SESSION_COOKIE_NAME}=tampered`))
 

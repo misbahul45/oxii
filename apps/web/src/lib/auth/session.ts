@@ -3,7 +3,7 @@ import 'server-only'
 import { cookies } from 'next/headers'
 
 import { SESSION_COOKIE_NAME } from '@/lib/config/app'
-import { getServerConfig } from '@/lib/env'
+import { getServerConfig, isProductionLike } from '@/lib/env'
 import { resolveSessionSecret } from './session-secret'
 import { verifySessionToken, type SessionPayload } from './session-token'
 
@@ -33,7 +33,7 @@ export async function clearSessionCookie(): Promise<void> {
   store.set(SESSION_COOKIE_NAME, '', {
     httpOnly: true,
     sameSite: 'lax',
-    secure: process.env.NODE_ENV === 'production',
+    secure: isProductionLike(),
     path: '/',
     maxAge: 0,
   })

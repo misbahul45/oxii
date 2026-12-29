@@ -8,9 +8,11 @@ checkpointer use the plain psycopg ``DATABASE_DIRECT_URL`` instead.
 
 from __future__ import annotations
 
+import uuid
 from collections.abc import AsyncIterator
+from contextlib import asynccontextmanager
 
-from sqlalchemy import MetaData
+from sqlalchemy import MetaData, text
 from sqlalchemy.ext.asyncio import (
     AsyncEngine,
     AsyncSession,
@@ -61,12 +63,26 @@ def import_models() -> None:
     from oxii.modules.foundation import models as foundation
     from oxii.modules.jobs import models as jobs
     from oxii.modules.workspace import models as workspace
+    from oxii.modules.workspaces import models as workspaces
 
-    _ = accounts, audit, auth, foundation, jobs, workspace
+    _ = accounts, audit, auth, foundation, jobs, workspace, workspaces
 
 
 async def session_scope(
     session_factory: async_sessionmaker[AsyncSession],
 ) -> AsyncIterator[AsyncSession]:
     async with session_factory() as session, session.begin():
+        yield session
+
+
+@asynccontextmanager
+async def tenant_session_scope(
+    session_factory: async_sessionmaker[AsyncSession],
+    tenant_id: uuid.UUID,
+) -> AsyncIterator[AsyncSession]:
+    async with session_factory() as session, session.begin():
+        await session.execute(
+            text("SELECT set_config('app.tenant_id', :tenant_id, true)"),
+            {"tenant_id": str(tenant_id)},
+        )
         yield session

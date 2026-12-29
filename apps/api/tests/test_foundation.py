@@ -96,7 +96,11 @@ def test_foundation_upgrade_and_integrity() -> None:
         tables = Base.metadata.tables
         for tenant in tenants:
             connection.execute(
-                tables["tenants"].insert().values(id=tenant, name="A", slug=str(tenant))
+                sa.text(
+                    "INSERT INTO tenants (id, name, slug, status) "
+                    "VALUES (:id, :name, :slug, :status)"
+                ),
+                {"id": tenant, "name": "A", "slug": str(tenant), "status": "active"},
             )
         command.upgrade(config, "head")
         assert "products" in sa.inspect(connection).get_table_names(schema=schema)

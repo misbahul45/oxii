@@ -92,6 +92,28 @@ export interface AskReturns {
   workspace_slug: string;
 }
 
+export interface BranchCreateRequest {
+  code: string;
+  name: string;
+}
+
+export interface BranchSummary {
+  code: string;
+  id: string;
+  name: string;
+  tenant_id: string;
+}
+
+export interface BranchResponse {
+  data: BranchSummary;
+  request_id: string;
+}
+
+export interface BranchUpdateRequest {
+  code?: string | null;
+  name?: string | null;
+}
+
 export interface CancelInput {
   expected_version: number;
   reason: string;
@@ -370,6 +392,24 @@ export interface MeResponse {
   request_id: string;
 }
 
+export interface OwnershipTransferData {
+  new_owner_user_id: string;
+  previous_owner_user_id: string;
+  version: number;
+  workspace_id: string;
+}
+
+export interface OwnershipTransferRequest {
+  /** @minimum 1 */
+  expected_version: number;
+  new_owner_user_id: string;
+}
+
+export interface OwnershipTransferResponse {
+  data: OwnershipTransferData;
+  request_id: string;
+}
+
 export const PasswordResetConfirmDataValue = {
   status: 'password_reset',
 } as const;
@@ -571,6 +611,141 @@ export interface SetPolicy {
   workspace_slug: string;
 }
 
+export interface WorkspaceArchiveData {
+  revoked_sessions: number;
+  status: 'archived';
+  version: number;
+  workspace_id: string;
+}
+
+export interface WorkspaceArchiveRequest {
+  /** @minimum 1 */
+  expected_version: number;
+}
+
+export interface WorkspaceArchiveResponse {
+  data: WorkspaceArchiveData;
+  request_id: string;
+}
+
+export type WorkspaceCreateRequestBusinessHours = { [key: string]: unknown };
+
+export interface WorkspaceCreateRequest {
+  business_hours?: WorkspaceCreateRequestBusinessHours;
+  currency?: 'IDR';
+  name: string;
+  slug: string;
+  timezone?: string;
+}
+
+export type WorkspaceDetailBusinessHours = { [key: string]: unknown };
+
+export interface WorkspaceDetail {
+  branches: BranchSummary[];
+  business_hours: WorkspaceDetailBusinessHours;
+  currency: 'IDR';
+  id: string;
+  membership_role: string;
+  membership_status: string;
+  name: string;
+  slug: string;
+  status: string;
+  tenant_id: string;
+  timezone: string;
+  version: number;
+  workspace_slug: string;
+}
+
+export interface WorkspaceDetailResponse {
+  data: WorkspaceDetail;
+  request_id: string;
+}
+
+export interface WorkspaceSummary {
+  id: string;
+  membership_role: string;
+  membership_status: string;
+  name: string;
+  slug: string;
+  status: string;
+  version: number;
+}
+
+export interface WorkspaceListData {
+  items: WorkspaceSummary[];
+  limit: number;
+  offset: number;
+  total: number;
+}
+
+export interface WorkspaceListResponse {
+  data: WorkspaceListData;
+  request_id: string;
+}
+
+export interface WorkspaceMemberSummary {
+  email: string;
+  id: string;
+  role: string;
+  status: string;
+  user_id: string;
+  user_status: string;
+}
+
+export interface WorkspaceMemberListData {
+  items: WorkspaceMemberSummary[];
+  limit: number;
+  offset: number;
+  total: number;
+}
+
+export interface WorkspaceMemberListResponse {
+  data: WorkspaceMemberListData;
+  request_id: string;
+}
+
+export interface WorkspaceSelectRequest {
+  expected_version?: number | null;
+  slug: string;
+}
+
+export type WorkspaceSessionDataEventType = typeof WorkspaceSessionDataEventType[keyof typeof WorkspaceSessionDataEventType];
+
+
+export const WorkspaceSessionDataEventType = {
+  workspaceactivev1: 'workspace.active.v1',
+  workspaceswitchedv1: 'workspace.switched.v1',
+} as const;
+
+export interface WorkspaceSessionData {
+  event_type: WorkspaceSessionDataEventType;
+  session_id: string;
+  status: 'active';
+  token: string;
+  workspace: WorkspaceDetail;
+}
+
+export interface WorkspaceSessionResponse {
+  data: WorkspaceSessionData;
+  request_id: string;
+}
+
+export interface WorkspaceSwitchRequest {
+  expected_version?: number | null;
+  slug?: string | null;
+}
+
+export type WorkspaceUpdateRequestBusinessHours = { [key: string]: unknown } | null;
+
+export interface WorkspaceUpdateRequest {
+  business_hours?: WorkspaceUpdateRequestBusinessHours;
+  currency?: 'IDR' | null;
+  /** @minimum 1 */
+  expected_version: number;
+  name?: string | null;
+  timezone?: string | null;
+}
+
 export type ListAgentsApiV1AgentsGet200 = { [key: string]: unknown };
 
 export type RunAgentApiV1AgentsRunPost200 = {[key: string]: string};
@@ -594,6 +769,26 @@ export type OpenSourceApiV1KnowledgeVersionsVersionIdGetParams = {
 
 export type ListPreferencesApiV1MemoryGetParams = {
   workspace_slug: string;
+};
+
+export type ListWorkspacesApiV1WorkspacesGetParams = {
+  /**
+   * @minimum 1
+   * @maximum 100
+   */
+  limit?: number;
+  /** @minimum 0 */
+  offset?: number;
+};
+
+export type ListMembersApiV1WorkspacesCurrentMembersGetParams = {
+  /**
+   * @minimum 1
+   * @maximum 100
+   */
+  limit?: number;
+  /** @minimum 0 */
+  offset?: number;
 };
 
 /**
@@ -1600,6 +1795,30 @@ export const getSystemStatusApiV1SystemStatusGetUrl = () => {
 }
 
 /**
+ * @summary Select an active workspace by slug
+ */
+export const selectWorkspaceApiV1WorkspaceRequestsPost = (
+    workspaceSelectRequest: WorkspaceSelectRequest, options?: AxiosRequestConfig
+ ): Promise<AxiosResponse<WorkspaceSessionResponse>> => {
+    return axios.post(
+      `/api/v1/workspace/requests`,
+      workspaceSelectRequest,options
+    );
+  }
+export const getSelectWorkspaceApiV1WorkspaceRequestsPostUrl = () => {
+
+  return axios.create({
+    baseURL: '',
+    params: null,
+  }).getUri({
+    url: `/api/v1/workspace/requests`,
+    baseURL: '',
+
+
+  });
+}
+
+/**
  * @summary Configure Workspace
  */
 export const configureWorkspaceApiV1WorkspaceSettingsPost = (
@@ -1617,6 +1836,249 @@ export const getConfigureWorkspaceApiV1WorkspaceSettingsPostUrl = () => {
     params: null,
   }).getUri({
     url: `/api/v1/workspace/settings`,
+    baseURL: '',
+
+
+  });
+}
+
+/**
+ * @summary List active workspaces for the current user
+ */
+export const listWorkspacesApiV1WorkspacesGet = (
+    params?: ListWorkspacesApiV1WorkspacesGetParams, options?: AxiosRequestConfig
+ ): Promise<AxiosResponse<WorkspaceListResponse>> => {
+    return axios.get(
+      `/api/v1/workspaces`,{
+    ...options,
+        params: {...params, ...options?.params},}
+    );
+  }
+export const getListWorkspacesApiV1WorkspacesGetUrl = (params?: ListWorkspacesApiV1WorkspacesGetParams,) => {
+
+  return axios.create({
+    baseURL: '',
+    params: null,
+  }).getUri({
+    url: `/api/v1/workspaces`,
+    baseURL: '',
+    params,
+
+  });
+}
+
+/**
+ * @summary Create a new workspace
+ */
+export const createWorkspaceApiV1WorkspacesPost = (
+    workspaceCreateRequest: WorkspaceCreateRequest, options?: AxiosRequestConfig
+ ): Promise<AxiosResponse<WorkspaceDetailResponse>> => {
+    return axios.post(
+      `/api/v1/workspaces`,
+      workspaceCreateRequest,options
+    );
+  }
+export const getCreateWorkspaceApiV1WorkspacesPostUrl = () => {
+
+  return axios.create({
+    baseURL: '',
+    params: null,
+  }).getUri({
+    url: `/api/v1/workspaces`,
+    baseURL: '',
+
+
+  });
+}
+
+/**
+ * @summary Get the currently active workspace
+ */
+export const getCurrentWorkspaceApiV1WorkspacesCurrentGet = (
+     options?: AxiosRequestConfig
+ ): Promise<AxiosResponse<WorkspaceDetailResponse>> => {
+    return axios.get(
+      `/api/v1/workspaces/current`,options
+    );
+  }
+export const getGetCurrentWorkspaceApiV1WorkspacesCurrentGetUrl = () => {
+
+  return axios.create({
+    baseURL: '',
+    params: null,
+  }).getUri({
+    url: `/api/v1/workspaces/current`,
+    baseURL: '',
+
+
+  });
+}
+
+/**
+ * @summary Update identity and settings of the active workspace
+ */
+export const updateCurrentWorkspaceApiV1WorkspacesCurrentPatch = (
+    workspaceUpdateRequest: WorkspaceUpdateRequest, options?: AxiosRequestConfig
+ ): Promise<AxiosResponse<WorkspaceDetailResponse>> => {
+    return axios.patch(
+      `/api/v1/workspaces/current`,
+      workspaceUpdateRequest,options
+    );
+  }
+export const getUpdateCurrentWorkspaceApiV1WorkspacesCurrentPatchUrl = () => {
+
+  return axios.create({
+    baseURL: '',
+    params: null,
+  }).getUri({
+    url: `/api/v1/workspaces/current`,
+    baseURL: '',
+
+
+  });
+}
+
+/**
+ * @summary Archive the active workspace and revoke all sessions
+ */
+export const archiveCurrentWorkspaceApiV1WorkspacesCurrentArchivePost = (
+    workspaceArchiveRequest: WorkspaceArchiveRequest, options?: AxiosRequestConfig
+ ): Promise<AxiosResponse<WorkspaceArchiveResponse>> => {
+    return axios.post(
+      `/api/v1/workspaces/current/archive`,
+      workspaceArchiveRequest,options
+    );
+  }
+export const getArchiveCurrentWorkspaceApiV1WorkspacesCurrentArchivePostUrl = () => {
+
+  return axios.create({
+    baseURL: '',
+    params: null,
+  }).getUri({
+    url: `/api/v1/workspaces/current/archive`,
+    baseURL: '',
+
+
+  });
+}
+
+/**
+ * @summary Create a branch in the active workspace
+ */
+export const createBranchApiV1WorkspacesCurrentBranchesPost = (
+    branchCreateRequest: BranchCreateRequest, options?: AxiosRequestConfig
+ ): Promise<AxiosResponse<BranchResponse>> => {
+    return axios.post(
+      `/api/v1/workspaces/current/branches`,
+      branchCreateRequest,options
+    );
+  }
+export const getCreateBranchApiV1WorkspacesCurrentBranchesPostUrl = () => {
+
+  return axios.create({
+    baseURL: '',
+    params: null,
+  }).getUri({
+    url: `/api/v1/workspaces/current/branches`,
+    baseURL: '',
+
+
+  });
+}
+
+/**
+ * @summary Update a branch in the active workspace
+ */
+export const updateBranchApiV1WorkspacesCurrentBranchesBranchIdPatch = (
+    branchId: string,
+    branchUpdateRequest: BranchUpdateRequest, options?: AxiosRequestConfig
+ ): Promise<AxiosResponse<BranchResponse>> => {
+    return axios.patch(
+      `/api/v1/workspaces/current/branches/${branchId}`,
+      branchUpdateRequest,options
+    );
+  }
+export const getUpdateBranchApiV1WorkspacesCurrentBranchesBranchIdPatchUrl = (branchId: string,) => {
+
+  return axios.create({
+    baseURL: '',
+    params: null,
+  }).getUri({
+    url: `/api/v1/workspaces/current/branches/${branchId}`,
+    baseURL: '',
+
+
+  });
+}
+
+/**
+ * @summary List members of the active workspace
+ */
+export const listMembersApiV1WorkspacesCurrentMembersGet = (
+    params?: ListMembersApiV1WorkspacesCurrentMembersGetParams, options?: AxiosRequestConfig
+ ): Promise<AxiosResponse<WorkspaceMemberListResponse>> => {
+    return axios.get(
+      `/api/v1/workspaces/current/members`,{
+    ...options,
+        params: {...params, ...options?.params},}
+    );
+  }
+export const getListMembersApiV1WorkspacesCurrentMembersGetUrl = (params?: ListMembersApiV1WorkspacesCurrentMembersGetParams,) => {
+
+  return axios.create({
+    baseURL: '',
+    params: null,
+  }).getUri({
+    url: `/api/v1/workspaces/current/members`,
+    baseURL: '',
+    params,
+
+  });
+}
+
+/**
+ * @summary Transfer ownership of the active workspace
+ */
+export const transferOwnershipApiV1WorkspacesCurrentOwnershipTransferPost = (
+    ownershipTransferRequest: OwnershipTransferRequest, options?: AxiosRequestConfig
+ ): Promise<AxiosResponse<OwnershipTransferResponse>> => {
+    return axios.post(
+      `/api/v1/workspaces/current/ownership/transfer`,
+      ownershipTransferRequest,options
+    );
+  }
+export const getTransferOwnershipApiV1WorkspacesCurrentOwnershipTransferPostUrl = () => {
+
+  return axios.create({
+    baseURL: '',
+    params: null,
+  }).getUri({
+    url: `/api/v1/workspaces/current/ownership/transfer`,
+    baseURL: '',
+
+
+  });
+}
+
+/**
+ * @summary Switch the active workspace for the current user
+ */
+export const switchWorkspaceApiV1WorkspacesWorkspaceIdSwitchPost = (
+    workspaceId: string,
+    workspaceSwitchRequest?: WorkspaceSwitchRequest, options?: AxiosRequestConfig
+ ): Promise<AxiosResponse<WorkspaceSessionResponse>> => {
+    return axios.post(
+      `/api/v1/workspaces/${workspaceId}/switch`,
+      workspaceSwitchRequest,options
+    );
+  }
+export const getSwitchWorkspaceApiV1WorkspacesWorkspaceIdSwitchPostUrl = (workspaceId: string,) => {
+
+  return axios.create({
+    baseURL: '',
+    params: null,
+  }).getUri({
+    url: `/api/v1/workspaces/${workspaceId}/switch`,
     baseURL: '',
 
 
@@ -1713,6 +2175,17 @@ export type EvaluateApiV1OutcomeRequestsPostResult = AxiosResponse<Response>
 export type ReviewSignalApiV1ProactiveIntelligenceRequestsPostResult = AxiosResponse<Response>
 export type ReadyCheckApiV1SystemReadyGetResult = AxiosResponse<unknown>
 export type SystemStatusApiV1SystemStatusGetResult = AxiosResponse<unknown>
+export type SelectWorkspaceApiV1WorkspaceRequestsPostResult = AxiosResponse<WorkspaceSessionResponse>
 export type ConfigureWorkspaceApiV1WorkspaceSettingsPostResult = AxiosResponse<Response>
+export type ListWorkspacesApiV1WorkspacesGetResult = AxiosResponse<WorkspaceListResponse>
+export type CreateWorkspaceApiV1WorkspacesPostResult = AxiosResponse<WorkspaceDetailResponse>
+export type GetCurrentWorkspaceApiV1WorkspacesCurrentGetResult = AxiosResponse<WorkspaceDetailResponse>
+export type UpdateCurrentWorkspaceApiV1WorkspacesCurrentPatchResult = AxiosResponse<WorkspaceDetailResponse>
+export type ArchiveCurrentWorkspaceApiV1WorkspacesCurrentArchivePostResult = AxiosResponse<WorkspaceArchiveResponse>
+export type CreateBranchApiV1WorkspacesCurrentBranchesPostResult = AxiosResponse<BranchResponse>
+export type UpdateBranchApiV1WorkspacesCurrentBranchesBranchIdPatchResult = AxiosResponse<BranchResponse>
+export type ListMembersApiV1WorkspacesCurrentMembersGetResult = AxiosResponse<WorkspaceMemberListResponse>
+export type TransferOwnershipApiV1WorkspacesCurrentOwnershipTransferPostResult = AxiosResponse<OwnershipTransferResponse>
+export type SwitchWorkspaceApiV1WorkspacesWorkspaceIdSwitchPostResult = AxiosResponse<WorkspaceSessionResponse>
 export type LambdaHealthGetResult = AxiosResponse<unknown>
 export type ReadyCheckReadyGetResult = AxiosResponse<unknown>

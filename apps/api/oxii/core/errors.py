@@ -20,6 +20,8 @@ class ErrorCode(StrEnum):
     INVALID_AUTH_TOKEN = "INVALID_AUTH_TOKEN"  # noqa: S105
     SESSION_UNAVAILABLE = "SESSION_UNAVAILABLE"
     ACCOUNT_OWNERSHIP_CONFLICT = "ACCOUNT_OWNERSHIP_CONFLICT"
+    VERSION_CONFLICT = "VERSION_CONFLICT"
+    WORKSPACE_UNAVAILABLE = "WORKSPACE_UNAVAILABLE"
     INVALID_SIGNATURE = "INVALID_SIGNATURE"
     EXECUTION_CONFLICT = "EXECUTION_CONFLICT"
     DISPATCH_FAILED = "DISPATCH_FAILED"
@@ -106,3 +108,19 @@ class IdempotencyConflictError(AppError):
         self, message: str = "Idempotency-Key was already used with different content"
     ) -> None:
         super().__init__(ErrorCode.IDEMPOTENCY_CONFLICT, message, 409)
+
+
+class VersionConflictError(AppError):
+    def __init__(
+        self, message: str = "Workspace was updated by another request; reload and retry"
+    ) -> None:
+        super().__init__(ErrorCode.VERSION_CONFLICT, message, 409)
+
+
+class WorkspaceUnavailableError(AppError):
+    def __init__(
+        self,
+        message: str = "Workspace is unavailable or access has been revoked",
+        status_code: int = 403,
+    ) -> None:
+        super().__init__(ErrorCode.WORKSPACE_UNAVAILABLE, message, status_code)

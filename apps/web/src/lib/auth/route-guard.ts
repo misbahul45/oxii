@@ -5,6 +5,8 @@ export const PROTECTED_PATHS = [
   '/jobs',
   '/orchestrator',
   '/settings',
+  '/workspace',
+  '/workspaces',
 ] as const
 
 export type RouteDecision = { action: 'allow' } | { action: 'redirect'; destination: string }

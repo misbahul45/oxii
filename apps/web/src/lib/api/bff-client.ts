@@ -11,7 +11,7 @@ export class BffError extends Error {
 }
 
 export type BffRequestOptions = {
-  method?: 'GET' | 'POST'
+  method?: 'GET' | 'POST' | 'PATCH'
   body?: unknown
   headers?: Record<string, string>
   redirectOnUnauthorized?: boolean

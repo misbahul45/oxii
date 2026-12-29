@@ -1,5 +1,3 @@
-"""Single-use e-mail verification that activates the owner and workspace."""
-
 from __future__ import annotations
 
 import uuid
@@ -16,6 +14,7 @@ from oxii.modules.audit.repository import create_audit_log
 from oxii.modules.auth import repository as repo
 from oxii.modules.auth.idempotency import IdempotencyGuard, normalize_key
 from oxii.modules.auth.tokens import fingerprint, hash_token
+from oxii.modules.workspaces.models import WorkspaceMembership
 
 OPERATION = "email_verify"
 Outcome = Literal["active"]
@@ -55,7 +54,7 @@ class EmailVerificationService:
                 ):
                     raise InvalidAuthTokenError()
                 user = await repo.lock_user(session, record.user_id)
-                tenant = await repo.get_tenant_by_id(session, record.tenant_id)
+                tenant = await repo.lock_tenant_by_id(session, record.tenant_id)
                 if (
                     user is None
                     or tenant is None
@@ -65,7 +64,21 @@ class EmailVerificationService:
                 record.consumed_at = now
                 user.status = ACTIVE_STATUS
                 user.email_verified_at = user.email_verified_at or now
-                tenant.status = ACTIVE_STATUS
+                if tenant.status == "pending_verification":
+                    tenant.status = ACTIVE_STATUS
+                membership = await repo.get_membership(
+                    session, user_id=user.id, tenant_id=tenant.id
+                )
+                if membership is None:
+                    session.add(
+                        WorkspaceMembership(
+                            tenant_id=tenant.id,
+                            user_id=user.id,
+                            role=user.role,
+                            status=ACTIVE_STATUS,
+                        )
+                    )
+                    await session.flush()
                 await repo.revoke_open_tokens(
                     session,
                     user_id=user.id,

@@ -9,6 +9,7 @@ from sqlalchemy.ext.asyncio import AsyncSession
 from oxii.core.config import AppEnv, get_settings
 from oxii.core.database import create_engine, create_session_factory
 from oxii.modules.accounts.models import Tenant, User
+from oxii.modules.workspaces.models import WorkspaceMembership
 
 
 async def ensure_demo_user(
@@ -21,12 +22,40 @@ async def ensure_demo_user(
     if user is not None:
         if tenant is None or user.tenant_id != tenant.id:
             raise ValueError("Demo email already belongs to a different tenant")
+        membership = (
+            await session.execute(
+                select(WorkspaceMembership).where(
+                    WorkspaceMembership.tenant_id == tenant.id,
+                    WorkspaceMembership.user_id == user.id,
+                )
+            )
+        ).scalar_one_or_none()
+        if membership is None:
+            session.add(
+                WorkspaceMembership(
+                    tenant_id=tenant.id,
+                    user_id=user.id,
+                    role=user.role,
+                    status="active",
+                )
+            )
+            await session.flush()
         return
     if tenant is None:
         tenant = Tenant(name="OXII Demo", slug=tenant_slug, status="active")
         session.add(tenant)
         await session.flush()
-    session.add(User(tenant_id=tenant.id, email=email, password_hash=password_hash, role="admin"))
+    user = User(tenant_id=tenant.id, email=email, password_hash=password_hash, role="admin")
+    session.add(user)
+    await session.flush()
+    session.add(
+        WorkspaceMembership(
+            tenant_id=tenant.id,
+            user_id=user.id,
+            role=user.role,
+            status="active",
+        )
+    )
     await session.flush()
 
 

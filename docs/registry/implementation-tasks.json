@@ -87,7 +87,9 @@
       "K6-WSP-001"
     ],
     "plan": "04-features/FG-04-workspace/IMPLEMENTATION-PLAN.md",
-    "evidence": [],
+    "evidence": [
+      "Docker check:ci passed (API unit 78, integration 66 including BDD-WSP-001..004 and NOBYPASSRLS RLS proof, web unit 168, smoke passed, OpenAPI 29 paths). Docker E2E passed 26/26 (workspace mutations simulated). Pending commit and PM review."
+    ],
     "dependencies": [
       "FG-02"
     ],
@@ -1060,7 +1062,9 @@
       "K6-WSP-002"
     ],
     "plan": "04-features/FG-04-workspace/IMPLEMENTATION-PLAN.md",
-    "evidence": [],
+    "evidence": [
+      "Docker check:ci and E2E passed on shared branch feat/fg04-task-wsp-001-workspace covering BDD-WSP-005..006 session rotation, stale JWT 401 rejection, and /workspaces/switch UI. Separate story review pending."
+    ],
     "dependencies": [
       "FG-02"
     ],

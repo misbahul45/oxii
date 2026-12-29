@@ -384,9 +384,9 @@
     "phase": 1,
     "owner_role": "Backend Engineer",
     "specification_status": "DRAFT",
-    "implementation_status": "NOT_STARTED",
-    "database_status": "PLANNED",
-    "testing_status": "SPECIFIED",
+    "implementation_status": "IN_REVIEW",
+    "database_status": "MIGRATED",
+    "testing_status": "IMPLEMENTED",
     "dependencies": [
       "FG-02"
     ],
@@ -448,7 +448,10 @@
     "blockers": [
       "FG-02"
     ],
-    "evidence": [],
+    "evidence": [
+      "Migration c8e4a1f39b12 applied cleanly on top of c236ed9b7a01 with downgrade verified. See FG-04 TEST-PLAN.md.",
+      "Re-verified against origin/master a54c04f. Pending owner commit and PM review."
+    ],
     "capabilities": [
       "CAP-WSP-001",
       "CAP-WSP-002",

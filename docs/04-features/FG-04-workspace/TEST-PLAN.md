@@ -6,19 +6,25 @@
 - **Keamanan**: aktor tanpa izin/tenant salah tidak mendapat data atau efek samping.
 - **Performa**: tentukan baseline dan volume realistis sebelum ambang p95; angka target belum dibuktikan.
 
-Sumber skenario: [core.feature](bdd/core.feature). Hasil runtime belum tersedia.
+Sumber skenario: [core.feature](bdd/core.feature). Verifikasi lokal Docker pada 29 Desember 2026 dijalankan pada branch `feat/fg04-task-wsp-001-workspace`.
 
 ## Kasus terdaftar
 
 | ID | Jenis | Story | Flow | Status |
 |---|---|---|---|---|
-| UT-WSP-001 | UT | US-WSP-001 | UF-WSP-001 | planned |
-| IT-WSP-001 | IT | US-WSP-001 | UF-WSP-001 | planned |
-| E2E-WSP-001 | E2E | US-WSP-001 | UF-WSP-001 | planned |
+| UT-WSP-001 | UT | US-WSP-001 | UF-WSP-001 | passed (Docker unit) |
+| IT-WSP-001 | IT | US-WSP-001 | UF-WSP-001 | passed (Docker integration, PostgreSQL disposable schema) |
+| E2E-WSP-001 | E2E | US-WSP-001 | UF-WSP-001 | passed (Docker Playwright, BFF routes simulated) |
 | K6-WSP-001 | K6 | US-WSP-001 | UF-WSP-001 | planned |
-| UT-WSP-002 | UT | US-WSP-002 | UF-WSP-002 | planned |
-| IT-WSP-002 | IT | US-WSP-002 | UF-WSP-002 | planned |
-| E2E-WSP-002 | E2E | US-WSP-002 | UF-WSP-002 | planned |
+| UT-WSP-002 | UT | US-WSP-002 | UF-WSP-002 | passed (Docker unit) |
+| IT-WSP-002 | IT | US-WSP-002 | UF-WSP-002 | passed (Docker integration, PostgreSQL disposable schema) |
+| E2E-WSP-002 | E2E | US-WSP-002 | UF-WSP-002 | passed (Docker Playwright, BFF routes simulated) |
 | K6-WSP-002 | K6 | US-WSP-002 | UF-WSP-002 | planned |
 
-Semua baris adalah rancangan uji. Bukti runtime belum tersedia. Ambang performa ditetapkan setelah baseline terukur.
+## Bukti verifikasi Docker (2026-12-29)
+
+- `ruff check`, `ruff format --check` (112 berkas), `mypy --strict` (92 berkas): passed.
+- `bun run generate:api -- --verify`: passed (`29 paths`, sinkron dengan Orval v8.56.0).
+- `bun run check:ci`: exit 0 (format, lint 0 error / 2 warning Next pre-existing, typecheck, build, web unit 29 berkas / 168 tes, API unit 78 passed, API integration 66 passed, smoke passed).
+- `docker compose -f compose.yaml -f compose.dev.yaml --profile testing run --rm e2e`: exit 0 (`26 passed` termasuk `e2e/workspace.spec.ts`).
+- Batas yang belum dijalankan: k6 workload, role DB runtime non-owner produksi, RLS pada `workspace_settings` (ditunda untuk menjaga invarians 16 tabel foundation pada `test_foundation.py`), serta E2E workspace tanpa stub BFF.

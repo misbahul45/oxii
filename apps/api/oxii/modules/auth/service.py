@@ -25,8 +25,6 @@ from oxii.modules.auth.idempotency import IdempotencyGuard, normalize_key
 from oxii.modules.auth.schemas import PublicUser
 from oxii.modules.auth.tokens import fingerprint
 
-# Valid Argon2id hash of a throwaway value, used only to keep missing-user
-# verification timing closer to a real user check. Never a real credential.
 _DUMMY_HASH = (
     "$argon2id$v=19$m=65536,t=3,p=4$"
     "MDEyMzQ1Njc4OWFiY2RlZg$"
@@ -79,38 +77,37 @@ class AuthService:
             if user is None or user.status != "active":
                 await asyncio.to_thread(verify_password, password, _DUMMY_HASH)
                 raise AppError(ErrorCode.INVALID_CREDENTIALS, "Invalid email or password", 401)
-            tenant = await repo.get_tenant_by_id(session, user.tenant_id)
-            if tenant is None or tenant.status != "active":
-                raise AppError(ErrorCode.INVALID_CREDENTIALS, "Invalid email or password", 401)
             valid = await asyncio.to_thread(verify_password, password, user.password_hash)
             if not valid:
                 raise AppError(ErrorCode.INVALID_CREDENTIALS, "Invalid email or password", 401)
 
+            target_tenant_id, target_role = await self._resolve_login_workspace(session, user)
+
             await repo.create_session(
                 session,
                 session_id=session_id,
-                tenant_id=user.tenant_id,
+                tenant_id=target_tenant_id,
                 user_id=user.id,
                 expires_at=expires_at,
             )
             token = create_session_token(
                 user_id=user.id,
-                tenant_id=user.tenant_id,
+                tenant_id=target_tenant_id,
                 email=user.email,
-                role=user.role,
+                role=target_role,
                 secret=secret,
                 ttl_seconds=self._settings.session_ttl_seconds,
                 session_id=session_id,
             )
             public_user = PublicUser(
                 id=user.id,
-                tenant_id=user.tenant_id,
+                tenant_id=target_tenant_id,
                 email=user.email,
-                role=user.role,
+                role=target_role,
             )
             await create_audit_log(
                 session,
-                tenant_id=user.tenant_id,
+                tenant_id=target_tenant_id,
                 user_id=user.id,
                 action="auth.login",
                 resource_type="user",
@@ -120,23 +117,63 @@ class AuthService:
 
         return SessionGrant(token=token, session_id=session_id, user=public_user)
 
+    async def _resolve_login_workspace(
+        self, session: AsyncSession, user: User
+    ) -> tuple[uuid.UUID, str]:
+        home_membership = await repo.get_membership(
+            session, user_id=user.id, tenant_id=user.tenant_id
+        )
+        home_tenant = await repo.get_tenant_by_id(session, user.tenant_id)
+        if (
+            home_membership is not None
+            and home_membership.status == "active"
+            and home_tenant is not None
+            and home_tenant.status == "active"
+        ):
+            return home_tenant.id, home_membership.role
+
+        primary = await repo.get_primary_active_membership(session, user.id)
+        if primary is not None:
+            return primary[1].id, primary[0].role
+
+        if home_membership is None and home_tenant is not None and home_tenant.status == "active":
+            return home_tenant.id, user.role
+
+        raise AppError(ErrorCode.INVALID_CREDENTIALS, "Invalid email or password", 401)
+
     async def resolve_identity(self, identity: Identity) -> Identity:
         if identity.session_id is None:
             raise UnauthorizedError("Session is no longer valid")
         async with self._session_factory() as session:
-            user = await repo.get_active_user_with_active_tenant(
-                session, user_id=identity.user_id, tenant_id=identity.tenant_id
-            )
-            if user is None:
-                raise UnauthorizedError("Account is not active or no longer valid")
             live = await repo.get_live_session(session, identity.session_id)
-            if live is None or live.user_id != user.id:
+            if (
+                live is None
+                or live.user_id != identity.user_id
+                or live.tenant_id != identity.tenant_id
+            ):
                 raise UnauthorizedError("Session is no longer valid")
+            user = await session.get(User, live.user_id)
+            if user is None or user.status != "active":
+                raise UnauthorizedError("Account is not active or no longer valid")
+            tenant = await repo.get_tenant_by_id(session, live.tenant_id)
+            if tenant is None or tenant.status != "active":
+                raise UnauthorizedError("Account is not active or no longer valid")
+            membership = await repo.get_membership(
+                session, user_id=user.id, tenant_id=live.tenant_id
+            )
+            if membership is not None:
+                if membership.status != "active":
+                    raise UnauthorizedError("Workspace access has been revoked")
+                resolved_role = membership.role
+            elif user.tenant_id == live.tenant_id:
+                resolved_role = user.role
+            else:
+                raise UnauthorizedError("Workspace access has been revoked")
             return Identity(
                 user_id=user.id,
-                tenant_id=user.tenant_id,
+                tenant_id=live.tenant_id,
                 email=user.email,
-                role=user.role,
+                role=resolved_role,
                 source=identity.source,
                 session_id=identity.session_id,
             )
@@ -232,12 +269,25 @@ class AuthService:
         now = datetime.now(UTC)
         try:
             async with self._session_factory() as session, session.begin():
+                user_snapshot = await session.get(User, identity.user_id)
+                if user_snapshot is None or user_snapshot.status != "active":
+                    raise UnauthorizedError("Account is not active or no longer valid")
+                candidate_ids = await repo.list_active_owner_tenant_ids(session, user_snapshot)
+                locked_tenant_ids: set[uuid.UUID] = set()
+                for tenant_id in sorted(candidate_ids, key=str):
+                    await repo.lock_tenant_by_id(session, tenant_id)
+                    locked_tenant_ids.add(tenant_id)
                 user = await repo.lock_user(session, identity.user_id)
                 if user is None or user.status != "active":
                     raise UnauthorizedError("Account is not active or no longer valid")
-                owners = await repo.count_active_owners(session, user.tenant_id)
-                if user.role == "owner" and owners <= 1:
-                    raise AccountOwnershipConflictError()
+                owner_tenant_ids = await repo.list_active_owner_tenant_ids(session, user)
+                for owner_tenant_id in sorted(owner_tenant_ids, key=str):
+                    if owner_tenant_id not in locked_tenant_ids:
+                        await repo.lock_tenant_by_id(session, owner_tenant_id)
+                        locked_tenant_ids.add(owner_tenant_id)
+                    owners = await repo.count_active_owners(session, owner_tenant_id)
+                    if owners <= 1:
+                        raise AccountOwnershipConflictError()
                 user.status = "deactivated"
                 await repo.revoke_user_sessions(
                     session,

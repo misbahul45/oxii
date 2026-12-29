@@ -3,7 +3,7 @@ from __future__ import annotations
 import uuid
 from datetime import datetime, timedelta
 
-from sqlalchemy import func, select, text
+from sqlalchemy import exists, func, select, text
 from sqlalchemy.ext.asyncio import AsyncSession
 
 from oxii.modules.accounts.models import Tenant, User
@@ -14,6 +14,7 @@ from oxii.modules.auth.models import (
     AuthSession,
     AuthToken,
 )
+from oxii.modules.workspaces.models import WorkspaceMembership
 
 _RATE_LIMIT_UPSERT = text(
     """
@@ -69,11 +70,95 @@ async def lock_user(session: AsyncSession, user_id: uuid.UUID) -> User | None:
     return result.scalar_one_or_none()
 
 
+async def lock_tenant_by_id(session: AsyncSession, tenant_id: uuid.UUID) -> Tenant | None:
+    result = await session.execute(select(Tenant).where(Tenant.id == tenant_id).with_for_update())
+    return result.scalar_one_or_none()
+
+
+async def get_membership(
+    session: AsyncSession, *, user_id: uuid.UUID, tenant_id: uuid.UUID
+) -> WorkspaceMembership | None:
+    result = await session.execute(
+        select(WorkspaceMembership).where(
+            WorkspaceMembership.user_id == user_id,
+            WorkspaceMembership.tenant_id == tenant_id,
+        )
+    )
+    return result.scalar_one_or_none()
+
+
+async def get_primary_active_membership(
+    session: AsyncSession, user_id: uuid.UUID
+) -> tuple[WorkspaceMembership, Tenant] | None:
+    result = await session.execute(
+        select(WorkspaceMembership, Tenant)
+        .join(Tenant, Tenant.id == WorkspaceMembership.tenant_id)
+        .where(
+            WorkspaceMembership.user_id == user_id,
+            WorkspaceMembership.status == "active",
+            Tenant.status == "active",
+        )
+        .order_by(WorkspaceMembership.created_at.asc())
+        .limit(1)
+    )
+    row = result.first()
+    if row is None:
+        return None
+    return row[0], row[1]
+
+
+async def has_any_membership(session: AsyncSession, user_id: uuid.UUID) -> bool:
+    result = await session.scalar(
+        select(WorkspaceMembership.id).where(WorkspaceMembership.user_id == user_id).limit(1)
+    )
+    return result is not None
+
+
+async def list_active_owner_tenant_ids(session: AsyncSession, user: User) -> list[uuid.UUID]:
+    rows = (
+        await session.scalars(
+            select(WorkspaceMembership.tenant_id)
+            .join(Tenant, Tenant.id == WorkspaceMembership.tenant_id)
+            .where(
+                WorkspaceMembership.user_id == user.id,
+                WorkspaceMembership.role == "owner",
+                WorkspaceMembership.status == "active",
+                Tenant.status == "active",
+            )
+        )
+    ).all()
+    tenant_ids = list(dict.fromkeys(rows))
+    if user.role == "owner" and user.tenant_id not in tenant_ids:
+        home_tenant = await get_tenant_by_id(session, user.tenant_id)
+        if home_tenant is not None and home_tenant.status == "active":
+            home_membership = await get_membership(
+                session, user_id=user.id, tenant_id=user.tenant_id
+            )
+            if home_membership is None:
+                tenant_ids.append(user.tenant_id)
+    return sorted(tenant_ids, key=str)
+
+
 async def count_active_owners(session: AsyncSession, tenant_id: uuid.UUID) -> int:
+    member_owner = exists(
+        select(WorkspaceMembership.id).where(
+            WorkspaceMembership.tenant_id == tenant_id,
+            WorkspaceMembership.user_id == User.id,
+            WorkspaceMembership.role == "owner",
+            WorkspaceMembership.status == "active",
+        )
+    )
+    any_membership = exists(
+        select(WorkspaceMembership.id).where(
+            WorkspaceMembership.tenant_id == tenant_id,
+            WorkspaceMembership.user_id == User.id,
+        )
+    )
+    legacy_owner = (User.tenant_id == tenant_id) & (User.role == "owner") & (~any_membership)
     total = await session.scalar(
-        select(func.count())
+        select(func.count(func.distinct(User.id)))
         .select_from(User)
-        .where(User.tenant_id == tenant_id, User.role == "owner", User.status == "active")
+        .where(User.status == "active", member_owner | legacy_owner)
     )
     return int(total or 0)
 
@@ -311,7 +396,6 @@ async def consume_rate_limit_bucket(
     window_seconds: int,
     now: datetime,
 ) -> int:
-    """Increment the fixed-window counter for ``bucket`` and return the new count."""
     result = await session.execute(
         _RATE_LIMIT_UPSERT,
         {
