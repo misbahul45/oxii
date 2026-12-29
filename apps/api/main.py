@@ -71,6 +71,10 @@ def create_app() -> FastAPI:
     register_exception_handlers(app)
 
     # Include API routers
+    if settings.app_env in {AppEnv.DEVELOPMENT, AppEnv.TEST}:
+        from oxii.api.workspace_router import router as workspace_router
+
+        app.include_router(workspace_router, prefix="/api/v1")
     app.include_router(jobs_router, prefix="/api/v1/jobs", tags=["jobs"])
     app.include_router(internal_jobs_router, prefix="/internal/jobs")
     app.include_router(internal_jobs_router, prefix="/api/internal/jobs", include_in_schema=False)

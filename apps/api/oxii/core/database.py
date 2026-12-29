@@ -60,8 +60,9 @@ def import_models() -> None:
     from oxii.modules.auth import models as auth
     from oxii.modules.foundation import models as foundation
     from oxii.modules.jobs import models as jobs
+    from oxii.modules.workspace import models as workspace
 
-    _ = accounts, audit, auth, foundation, jobs
+    _ = accounts, audit, auth, foundation, jobs, workspace
 
 
 async def session_scope(

@@ -1,0 +1,67 @@
+from datetime import timedelta
+from typing import Any
+from uuid import UUID, uuid4
+
+from pydantic import Field
+
+from oxii.core.errors import ForbiddenError
+from oxii.modules.workspace.operations import Command, Context
+
+
+class Approve(Command):
+    action_id: UUID
+    expected_version: int
+    ttl_seconds: int = Field(default=3600, ge=1, le=86400)
+
+    async def apply(self, ctx: Context) -> dict[str, Any]:
+        ctx.require("approver", "owner")
+        record = await ctx.get("action_proposal", self.action_id)
+        if self.expected_version < 1 or int(record["version"]) != self.expected_version:
+            raise ValueError("Refresh the proposal before continuing")
+        if record["status"] != "proposed":
+            raise ValueError("Only proposed actions can be approved")
+        if UUID(str(record["proposer_id"])) == ctx.actor.user_id:
+            raise ForbiddenError("The proposer cannot approve their own action")
+        policy = await ctx.get("policy", ctx.actor.tenant_id)
+        if policy["status"] != "active":
+            raise ValueError("Active policy required")
+        if record["amount"] >= policy["threshold"]:
+            ctx.require("owner")
+        policy_version = str(policy["version"])
+        if record["policy_version"] != policy_version:
+            raise ValueError("Proposal requires a fresh policy review")
+        decision_id = uuid4()
+        expires_at = ctx.now + timedelta(seconds=self.ttl_seconds)
+        decision = {
+            "tenant_id": str(ctx.actor.tenant_id),
+            "decision_id": str(decision_id),
+            "proposal_id": str(self.action_id),
+            "proposal_version": int(record["version"]),
+            "policy_version": policy_version,
+            "proposer_id": str(record["proposer_id"]),
+            "actor_id": str(ctx.actor.user_id),
+            "decision": "approved",
+            "expires_at": expires_at.isoformat(),
+            "recorded_at": ctx.now.isoformat(),
+        }
+        await ctx.put("approval_decision", decision_id, decision)
+        await ctx.put(
+            "action_proposal",
+            self.action_id,
+            {
+                **record,
+                "status": "approved",
+                "decision_id": str(decision_id),
+                "approved_by": str(ctx.actor.user_id),
+                "approved_at": ctx.now.isoformat(),
+            },
+        )
+        return {
+            "decision_id": str(decision_id),
+            "action_id": str(self.action_id),
+            "status": "approved",
+            "proposal_version": int(record["version"]),
+            "policy_version": policy_version,
+            "approver_id": str(ctx.actor.user_id),
+            "expires_at": expires_at.isoformat(),
+        }

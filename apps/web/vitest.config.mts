@@ -14,7 +14,7 @@ export default defineConfig({
         test: {
           name: 'web',
           environment: 'jsdom',
-          exclude: [...configDefaults.exclude, 'e2e/**', 'src/**/*.node.test.ts'],
+          exclude: [...configDefaults.exclude, 'e2e/**', 'acceptance/**', 'src/**/*.node.test.ts'],
         },
       },
     ],

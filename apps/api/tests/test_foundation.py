@@ -191,12 +191,23 @@ def test_rls_blocks_cross_tenant_crud_and_missing_context(
             ),
             {"schema": schema},
         )
-        assert enabled_rls == 16
+        assert enabled_rls == 17
         policies = connection.scalar(
             sa.text("SELECT count(*) FROM pg_policies WHERE schemaname = :schema"),
             {"schema": schema},
         )
-        assert policies == 16
+        assert policies == 17
+        with (
+            pytest.raises(sa.exc.DBAPIError, match="row-level security"),
+            connection.begin_nested(),
+        ):
+            connection.execute(
+                sa.text(
+                    "INSERT INTO workspace_records (tenant_id, kind, id, payload) "
+                    "VALUES (:tenant, 'test', :id, '{}')"
+                ),
+                {"tenant": other_tenant_id, "id": uuid4()},
+            )
         with (
             pytest.raises(sa.exc.DBAPIError, match="row-level security"),
             connection.begin_nested(),

@@ -124,6 +124,7 @@ class Order(Base):
     customer_id: Mapped[uuid.UUID] = mapped_column(sa.Uuid())
     reference: Mapped[str] = mapped_column(sa.String(200))
     status: Mapped[str] = mapped_column(sa.String(200))
+    fulfilled_at: Mapped[datetime | None] = mapped_column(sa.DateTime(timezone=True))
     created_at: Mapped[datetime] = mapped_column(
         sa.DateTime(timezone=True), server_default=sa.func.now()
     )

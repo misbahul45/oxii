@@ -1,0 +1,213 @@
+from abc import ABC, abstractmethod
+from dataclasses import dataclass, replace
+from datetime import datetime
+from hashlib import sha256
+from typing import Any
+from uuid import UUID, uuid5
+from zoneinfo import ZoneInfo, ZoneInfoNotFoundError
+
+from pydantic import BaseModel, ConfigDict, Field
+from sqlalchemy import func, select
+from sqlalchemy.dialects.postgresql import insert
+from sqlalchemy.ext.asyncio import AsyncSession
+
+from oxii.core.errors import ForbiddenError, IdempotencyConflictError
+from oxii.core.security import Identity
+from oxii.modules.accounts.models import Tenant
+from oxii.modules.audit.models import AuditLog
+from oxii.modules.auth.idempotency import normalize_key
+from oxii.modules.foundation.models import Product, ProductPrice
+from oxii.modules.jobs.models import Job
+from oxii.modules.jobs.repository import create_event
+from oxii.modules.workspace.models import WorkspaceRecord
+from oxii.modules.workspace.repository import resolve_workspace
+
+type Data = dict[str, Any]
+
+
+@dataclass(frozen=True, slots=True)
+class Context:
+    db: AsyncSession
+    actor: Identity
+    now: datetime
+
+    def require(self, *roles: str) -> None:
+        if self.actor.role not in roles:
+            raise ForbiddenError()
+
+    async def lookup(self, kind: str, key: UUID) -> Data | None:
+        record: Data | None = await self.db.scalar(
+            select(WorkspaceRecord.payload).where(
+                WorkspaceRecord.tenant_id == self.actor.tenant_id,
+                WorkspaceRecord.kind == kind,
+                WorkspaceRecord.id == key,
+            )
+        )
+
+        return record
+
+    async def get(self, kind: str, key: UUID) -> Data:
+        if kind in {"product", "product_price"}:
+            product = await self.db.scalar(
+                select(Product)
+                .where(Product.tenant_id == self.actor.tenant_id, Product.id == key)
+                .with_for_update()
+            )
+            if product is None:
+                raise ForbiddenError()
+            if kind == "product":
+                return {"id": str(key), "sku": product.sku, "name": product.name}
+            prices = await self.db.scalars(
+                select(ProductPrice)
+                .where(
+                    ProductPrice.tenant_id == self.actor.tenant_id,
+                    ProductPrice.product_id == key,
+                    ProductPrice.effective_at <= self.now,
+                )
+                .order_by(ProductPrice.effective_at.desc())
+            )
+            history = prices.all()
+            if not history:
+                raise ValueError("No effective product price")
+            return {
+                "tenant_id": str(self.actor.tenant_id),
+                "amount": int(history[0].amount),
+                "version": len(history),
+                "active": not await self.find("archived_product", product_id=str(key)),
+            }
+        record = await self.lookup(kind, key)
+        if record is None:
+            if kind in {"settings", "policy"} and key == self.actor.tenant_id:
+                raise ValueError("Configure workspace settings and policy first")
+            raise ForbiddenError()
+        return record
+
+    async def find(self, kind: str, **filters: str) -> list[Data]:
+        statement = select(WorkspaceRecord.payload).where(
+            WorkspaceRecord.tenant_id == self.actor.tenant_id,
+            WorkspaceRecord.kind == kind,
+            WorkspaceRecord.payload.contains(filters),
+        )
+        return list(await self.db.scalars(statement.order_by(WorkspaceRecord.id)))
+
+    async def put(self, kind: str, key: UUID, value: Data) -> None:
+        if kind == "product_price":
+            self.db.add(
+                ProductPrice(
+                    tenant_id=self.actor.tenant_id,
+                    product_id=key,
+                    effective_at=self.now,
+                    amount=value["amount"],
+                )
+            )
+            await self.db.flush()
+            latest = await self.get(kind, key)
+            if latest["amount"] != value["amount"] or latest["version"] != value["version"]:
+                raise ValueError("Price update conflict")
+            return
+        if kind == "execution" and value["status"] == "completed":
+            existing = await self.lookup(kind, key)
+            if existing is None:
+                self.db.add(
+                    Job(
+                        id=key,
+                        tenant_id=self.actor.tenant_id,
+                        user_id=self.actor.user_id,
+                        task="Apply approved product price",
+                        job_type="price_change",
+                        status="completed",
+                        attempt_count=1,
+                        started_at=self.now,
+                        completed_at=self.now,
+                        result=value["result"],
+                    )
+                )
+                await self.db.flush()
+            await create_event(
+                self.db,
+                job_id=key,
+                tenant_id=self.actor.tenant_id,
+                event_type="execution.completed.v1"
+                if existing is None
+                else "execution.verified.v1",
+                payload={"action_id": value["action_id"], "version": value["proposal_version"]},
+            )
+        statement = insert(WorkspaceRecord).values(
+            tenant_id=self.actor.tenant_id, kind=kind, id=key, payload=value
+        )
+        await self.db.execute(
+            statement.on_conflict_do_update(
+                index_elements=["tenant_id", "kind", "id"], set_={"payload": value}
+            )
+        )
+
+
+class WorkspaceInput(BaseModel):
+    model_config = ConfigDict(extra="forbid", str_strip_whitespace=True)
+    workspace_slug: str = Field(min_length=1, max_length=100)
+
+
+class Command(WorkspaceInput, ABC):
+    @abstractmethod
+    async def apply(self, ctx: Context) -> Data: ...
+
+    async def validate_replay(self, ctx: Context, result: Data) -> None:
+        return None
+
+
+class ConfigureWorkspace(Command):
+    timezone: str = Field(min_length=1, max_length=100)
+
+    async def apply(self, ctx: Context) -> Data:
+        ctx.require("owner")
+        try:
+            ZoneInfo(self.timezone)
+        except ZoneInfoNotFoundError as exc:
+            raise ValueError("Unknown business timezone") from exc
+        await ctx.put("settings", ctx.actor.tenant_id, {"timezone": self.timezone})
+        return await ctx.get("settings", ctx.actor.tenant_id)
+
+
+async def open_context(db: AsyncSession, actor: Identity, slug: str) -> Context:
+    await db.execute(select(func.set_config("app.tenant_id", str(actor.tenant_id), True)))
+    await db.execute(select(Tenant.id).where(Tenant.id == actor.tenant_id).with_for_update())
+    workspace = await resolve_workspace(db, actor, slug)
+    current = replace(actor, role=workspace.membership_role)
+    now = (await db.execute(select(func.clock_timestamp()))).scalar_one()
+    return Context(db, current, now)
+
+
+async def perform(db: AsyncSession, actor: Identity, command: Command, key: str) -> Data:
+    receipt_id = uuid5(actor.user_id, normalize_key(key))
+    operation = type(command).__name__
+    digest = sha256(command.model_dump_json().encode()).hexdigest()
+    ctx = await open_context(db, actor, command.workspace_slug)
+    current = ctx.actor
+    receipt = await ctx.lookup("receipt", receipt_id)
+    if receipt is not None:
+        ctx.require(receipt["role"])
+        if receipt["operation"] != operation or receipt["digest"] != digest:
+            raise IdempotencyConflictError()
+        result: Data = receipt["result"]
+        await command.validate_replay(ctx, result)
+        return result
+    result = await command.apply(ctx)
+    await db.flush()
+    if (await resolve_workspace(db, actor, command.workspace_slug)).membership_role != current.role:
+        raise ForbiddenError()
+    await ctx.put(
+        "receipt",
+        receipt_id,
+        {"operation": operation, "digest": digest, "role": current.role, "result": result},
+    )
+    db.add(
+        AuditLog(
+            tenant_id=current.tenant_id,
+            user_id=current.user_id,
+            action=operation,
+            resource_type="workspace_operation",
+            resource_id=str(receipt_id),
+        )
+    )
+    await db.flush()
+    return result

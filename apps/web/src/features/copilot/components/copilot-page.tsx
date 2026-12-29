@@ -8,6 +8,7 @@ import { JobStatus } from '@/lib/types/api'
 import { Card, CardContent, CardHeader } from '@/components/ui/card'
 import { TaskInput } from '@/features/copilot/components/task-input'
 import { CopilotPanel } from '@/features/copilot/components/copilot-panel'
+import { EvidenceForm } from './evidence-form'
 
 export default function CopilotPage() {
   const router = useRouter()
@@ -50,6 +51,7 @@ export default function CopilotPage() {
                 <CopilotPanel jobId={jobId} onRefresh={() => setJobId(null)} />
               </div>
             </div>
+            {process.env.NODE_ENV === 'development' && <EvidenceForm />}
           </CardContent>
         </Card>
       </div>

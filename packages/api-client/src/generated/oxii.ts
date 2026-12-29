@@ -21,6 +21,137 @@ export interface AccountDeactivateResponse {
   request_id: string;
 }
 
+export interface AcknowledgeInput {
+  /** @minimum 1 */
+  expected_version: number;
+  /**
+     * @minLength 1
+     * @maxLength 2000
+     */
+  reason: string;
+  /**
+     * @minLength 1
+     * @maxLength 100
+     */
+  workspace_slug: string;
+}
+
+export interface Answer {
+  /**
+     * @minLength 3
+     * @maxLength 1000
+     */
+  question: string;
+  /**
+     * @minLength 1
+     * @maxLength 150
+     */
+  subject?: string;
+  /**
+     * @minLength 1
+     * @maxLength 100
+     */
+  workspace_slug: string;
+}
+
+export interface Approve {
+  action_id: string;
+  expected_version: number;
+  /**
+     * @minimum 1
+     * @maximum 86400
+     */
+  ttl_seconds?: number;
+  /**
+     * @minLength 1
+     * @maxLength 100
+     */
+  workspace_slug: string;
+}
+
+export interface ArchiveInput {
+  version_id: string;
+  /**
+     * @minLength 1
+     * @maxLength 100
+     */
+  workspace_slug: string;
+}
+
+export interface AskReturns {
+  /**
+     * @minLength 3
+     * @maxLength 1000
+     */
+  question: string;
+  subject?: 'retur';
+  /**
+     * @minLength 1
+     * @maxLength 100
+     */
+  workspace_slug: string;
+}
+
+export interface CancelInput {
+  expected_version: number;
+  reason: string;
+  /**
+     * @minLength 1
+     * @maxLength 100
+     */
+  workspace_slug: string;
+}
+
+export interface ComputeMetric {
+  day: string;
+  /**
+     * @minLength 1
+     * @maxLength 100
+     */
+  workspace_slug: string;
+}
+
+export interface ConfigureWorkspace {
+  /**
+     * @minLength 1
+     * @maxLength 100
+     */
+  timezone: string;
+  /**
+     * @minLength 1
+     * @maxLength 100
+     */
+  workspace_slug: string;
+}
+
+export interface Confirm {
+  preference: string;
+  version_id: string;
+  /**
+     * @minLength 1
+     * @maxLength 100
+     */
+  workspace_slug: string;
+}
+
+export interface Data { [key: string]: unknown }
+
+export interface DraftHypothesis {
+  /** @minimum 1 */
+  expected_version: number;
+  outcome_id: string;
+  /**
+     * @minLength 1
+     * @maxLength 2000
+     */
+  text: string;
+  /**
+     * @minLength 1
+     * @maxLength 100
+     */
+  workspace_slug: string;
+}
+
 export const EmailVerifyDataValue = {
   status: 'active',
 } as const;
@@ -33,6 +164,27 @@ export interface EmailVerifyRequest {
 export interface EmailVerifyResponse {
   data: EmailVerifyData;
   request_id: string;
+}
+
+export interface Evaluate {
+  execution_id: string;
+  metric_id: string;
+  /** @minimum 0 */
+  target: number;
+  /**
+     * @minLength 1
+     * @maxLength 100
+     */
+  workspace_slug: string;
+}
+
+export interface Execute {
+  action_id: string;
+  /**
+     * @minLength 1
+     * @maxLength 100
+     */
+  workspace_slug: string;
 }
 
 export type ValidationErrorCtx = { [key: string]: unknown };
@@ -172,6 +324,16 @@ export interface JobSummaryResponse {
   request_id: string;
 }
 
+export interface Link {
+  product_id: string;
+  version_id: string;
+  /**
+     * @minLength 1
+     * @maxLength 100
+     */
+  workspace_slug: string;
+}
+
 export interface PublicUser {
   email: string;
   id: string;
@@ -245,6 +407,39 @@ export interface PasswordResetResponse {
   request_id: string;
 }
 
+export interface Propose {
+  amount: number;
+  expected_version: number;
+  product_id: string;
+  reason: string;
+  /**
+     * @minLength 1
+     * @maxLength 100
+     */
+  workspace_slug: string;
+}
+
+export interface Publish {
+  /**
+     * @minLength 1
+     * @maxLength 16000
+     */
+  content: string;
+  document_id: string;
+  /**
+     * @minLength 1
+     * @maxLength 150
+     */
+  subject: string;
+  /** @minimum 1 */
+  version: number;
+  /**
+     * @minLength 1
+     * @maxLength 100
+     */
+  workspace_slug: string;
+}
+
 export const RegistrationDataValue = {
   status: 'pending_verification',
 } as const;
@@ -266,6 +461,69 @@ export interface RegistrationRequest {
 export interface RegistrationResponse {
   data: RegistrationData;
   request_id: string;
+}
+
+export interface Resolve {
+  candidate_ids: string[];
+  selected_id: string;
+  version_id: string;
+  /**
+     * @minLength 1
+     * @maxLength 100
+     */
+  workspace_slug: string;
+}
+
+export interface Response {
+  data: Data;
+  request_id: string;
+}
+
+export interface RetryInput {
+  /**
+     * @minLength 1
+     * @maxLength 100
+     */
+  workspace_slug: string;
+}
+
+export type ReviewHypothesisInputDecision = typeof ReviewHypothesisInputDecision[keyof typeof ReviewHypothesisInputDecision];
+
+
+export const ReviewHypothesisInputDecision = {
+  accept: 'accept',
+  reject: 'reject',
+} as const;
+
+export interface ReviewHypothesisInput {
+  decision: ReviewHypothesisInputDecision;
+  /**
+     * @minLength 1
+     * @maxLength 100
+     */
+  workspace_slug: string;
+}
+
+export interface ReviewSignal {
+  baseline_end: string;
+  baseline_start: string;
+  current_end: string;
+  current_start: string;
+  /**
+     * @minLength 1
+     * @maxLength 100
+     */
+  workspace_slug: string;
+}
+
+export interface RevokeInput {
+  correction: string;
+  expected_version: number;
+  /**
+     * @minLength 1
+     * @maxLength 100
+     */
+  workspace_slug: string;
 }
 
 export interface SessionSummary {
@@ -298,6 +556,21 @@ export interface SessionRevokeResponse {
   request_id: string;
 }
 
+export interface SetPolicy {
+  /** @minimum 0 */
+  expected_version: number;
+  /**
+     * @minimum 0
+     * @exclusiveMaximum 100000000000000000000
+     */
+  threshold: number;
+  /**
+     * @minLength 1
+     * @maxLength 100
+     */
+  workspace_slug: string;
+}
+
 export type ListAgentsApiV1AgentsGet200 = { [key: string]: unknown };
 
 export type RunAgentApiV1AgentsRunPost200 = {[key: string]: string};
@@ -314,6 +587,63 @@ export type ListJobsApiV1JobsGetParams = {
   page_size?: number;
   status?: JobStatus | null;
 };
+
+export type OpenSourceApiV1KnowledgeVersionsVersionIdGetParams = {
+  workspace_slug: string;
+};
+
+export type ListPreferencesApiV1MemoryGetParams = {
+  workspace_slug: string;
+};
+
+/**
+ * @summary Propose
+ */
+export const proposeApiV1ActionCenterRequestsPost = (
+    propose: Propose, options?: AxiosRequestConfig
+ ): Promise<AxiosResponse<Response>> => {
+    return axios.post(
+      `/api/v1/action-center/requests`,
+      propose,options
+    );
+  }
+export const getProposeApiV1ActionCenterRequestsPostUrl = () => {
+
+  return axios.create({
+    baseURL: '',
+    params: null,
+  }).getUri({
+    url: `/api/v1/action-center/requests`,
+    baseURL: '',
+
+
+  });
+}
+
+/**
+ * @summary Cancel
+ */
+export const cancelApiV1ActionsActionIdCancelPost = (
+    actionId: string,
+    cancelInput: CancelInput, options?: AxiosRequestConfig
+ ): Promise<AxiosResponse<Response>> => {
+    return axios.post(
+      `/api/v1/actions/${actionId}/cancel`,
+      cancelInput,options
+    );
+  }
+export const getCancelApiV1ActionsActionIdCancelPostUrl = (actionId: string,) => {
+
+  return axios.create({
+    baseURL: '',
+    params: null,
+  }).getUri({
+    url: `/api/v1/actions/${actionId}/cancel`,
+    baseURL: '',
+
+
+  });
+}
 
 /**
  * List available agents for the authenticated user.
@@ -358,6 +688,79 @@ export const getRunAgentApiV1AgentsRunPostUrl = () => {
     params: null,
   }).getUri({
     url: `/api/v1/agents/run`,
+    baseURL: '',
+
+
+  });
+}
+
+/**
+ * @summary Acknowledge
+ */
+export const acknowledgeApiV1AlertsAlertIdAcknowledgePost = (
+    alertId: string,
+    acknowledgeInput: AcknowledgeInput, options?: AxiosRequestConfig
+ ): Promise<AxiosResponse<Response>> => {
+    return axios.post(
+      `/api/v1/alerts/${alertId}/acknowledge`,
+      acknowledgeInput,options
+    );
+  }
+export const getAcknowledgeApiV1AlertsAlertIdAcknowledgePostUrl = (alertId: string,) => {
+
+  return axios.create({
+    baseURL: '',
+    params: null,
+  }).getUri({
+    url: `/api/v1/alerts/${alertId}/acknowledge`,
+    baseURL: '',
+
+
+  });
+}
+
+/**
+ * @summary Compute Metric
+ */
+export const computeMetricApiV1AnalyticsRequestsPost = (
+    computeMetric: ComputeMetric, options?: AxiosRequestConfig
+ ): Promise<AxiosResponse<Response>> => {
+    return axios.post(
+      `/api/v1/analytics/requests`,
+      computeMetric,options
+    );
+  }
+export const getComputeMetricApiV1AnalyticsRequestsPostUrl = () => {
+
+  return axios.create({
+    baseURL: '',
+    params: null,
+  }).getUri({
+    url: `/api/v1/analytics/requests`,
+    baseURL: '',
+
+
+  });
+}
+
+/**
+ * @summary Approve
+ */
+export const approveApiV1ApprovalRequestsPost = (
+    approve: Approve, options?: AxiosRequestConfig
+ ): Promise<AxiosResponse<Response>> => {
+    return axios.post(
+      `/api/v1/approval/requests`,
+      approve,options
+    );
+  }
+export const getApproveApiV1ApprovalRequestsPostUrl = () => {
+
+  return axios.create({
+    baseURL: '',
+    params: null,
+  }).getUri({
+    url: `/api/v1/approval/requests`,
     baseURL: '',
 
 
@@ -611,6 +1014,127 @@ export const getRequestAuthenticationApiV1AuthenticationRequestsPostUrl = () => 
 }
 
 /**
+ * @summary Set Policy
+ */
+export const setPolicyApiV1AutomationPolicyRequestsPost = (
+    setPolicy: SetPolicy, options?: AxiosRequestConfig
+ ): Promise<AxiosResponse<Response>> => {
+    return axios.post(
+      `/api/v1/automation-policy/requests`,
+      setPolicy,options
+    );
+  }
+export const getSetPolicyApiV1AutomationPolicyRequestsPostUrl = () => {
+
+  return axios.create({
+    baseURL: '',
+    params: null,
+  }).getUri({
+    url: `/api/v1/automation-policy/requests`,
+    baseURL: '',
+
+
+  });
+}
+
+/**
+ * @summary Answer
+ */
+export const answerApiV1CopilotAnswersPost = (
+    answer: Answer, options?: AxiosRequestConfig
+ ): Promise<AxiosResponse<Response>> => {
+    return axios.post(
+      `/api/v1/copilot/answers`,
+      answer,options
+    );
+  }
+export const getAnswerApiV1CopilotAnswersPostUrl = () => {
+
+  return axios.create({
+    baseURL: '',
+    params: null,
+  }).getUri({
+    url: `/api/v1/copilot/answers`,
+    baseURL: '',
+
+
+  });
+}
+
+/**
+ * @summary Ask Returns
+ */
+export const askReturnsApiV1CopilotRequestsPost = (
+    askReturns: AskReturns, options?: AxiosRequestConfig
+ ): Promise<AxiosResponse<Response>> => {
+    return axios.post(
+      `/api/v1/copilot/requests`,
+      askReturns,options
+    );
+  }
+export const getAskReturnsApiV1CopilotRequestsPostUrl = () => {
+
+  return axios.create({
+    baseURL: '',
+    params: null,
+  }).getUri({
+    url: `/api/v1/copilot/requests`,
+    baseURL: '',
+
+
+  });
+}
+
+/**
+ * @summary Execute
+ */
+export const executeApiV1ExecutionRequestsPost = (
+    execute: Execute, options?: AxiosRequestConfig
+ ): Promise<AxiosResponse<Response>> => {
+    return axios.post(
+      `/api/v1/execution/requests`,
+      execute,options
+    );
+  }
+export const getExecuteApiV1ExecutionRequestsPostUrl = () => {
+
+  return axios.create({
+    baseURL: '',
+    params: null,
+  }).getUri({
+    url: `/api/v1/execution/requests`,
+    baseURL: '',
+
+
+  });
+}
+
+/**
+ * @summary Retry
+ */
+export const retryApiV1ExecutionsExecutionIdRetryPost = (
+    executionId: string,
+    retryInput: RetryInput, options?: AxiosRequestConfig
+ ): Promise<AxiosResponse<Response>> => {
+    return axios.post(
+      `/api/v1/executions/${executionId}/retry`,
+      retryInput,options
+    );
+  }
+export const getRetryApiV1ExecutionsExecutionIdRetryPostUrl = (executionId: string,) => {
+
+  return axios.create({
+    baseURL: '',
+    params: null,
+  }).getUri({
+    url: `/api/v1/executions/${executionId}/retry`,
+    baseURL: '',
+
+
+  });
+}
+
+/**
  * @summary List Jobs
  */
 export const listJobsApiV1JobsGet = (
@@ -729,6 +1253,301 @@ export const getGetJobEventsApiV1JobsJobIdEventsGetUrl = (jobId: string,) => {
 }
 
 /**
+ * @summary Resolve
+ */
+export const resolveApiV1KnowledgeGraphEntitiesResolvePost = (
+    resolve: Resolve, options?: AxiosRequestConfig
+ ): Promise<AxiosResponse<Response>> => {
+    return axios.post(
+      `/api/v1/knowledge-graph/entities/resolve`,
+      resolve,options
+    );
+  }
+export const getResolveApiV1KnowledgeGraphEntitiesResolvePostUrl = () => {
+
+  return axios.create({
+    baseURL: '',
+    params: null,
+  }).getUri({
+    url: `/api/v1/knowledge-graph/entities/resolve`,
+    baseURL: '',
+
+
+  });
+}
+
+/**
+ * @summary Link
+ */
+export const linkApiV1KnowledgeGraphRequestsPost = (
+    link: Link, options?: AxiosRequestConfig
+ ): Promise<AxiosResponse<Response>> => {
+    return axios.post(
+      `/api/v1/knowledge-graph/requests`,
+      link,options
+    );
+  }
+export const getLinkApiV1KnowledgeGraphRequestsPostUrl = () => {
+
+  return axios.create({
+    baseURL: '',
+    params: null,
+  }).getUri({
+    url: `/api/v1/knowledge-graph/requests`,
+    baseURL: '',
+
+
+  });
+}
+
+/**
+ * @summary Archive
+ */
+export const archiveApiV1KnowledgeDocumentsDocumentIdArchivePost = (
+    documentId: string,
+    archiveInput: ArchiveInput, options?: AxiosRequestConfig
+ ): Promise<AxiosResponse<Response>> => {
+    return axios.post(
+      `/api/v1/knowledge/documents/${documentId}/archive`,
+      archiveInput,options
+    );
+  }
+export const getArchiveApiV1KnowledgeDocumentsDocumentIdArchivePostUrl = (documentId: string,) => {
+
+  return axios.create({
+    baseURL: '',
+    params: null,
+  }).getUri({
+    url: `/api/v1/knowledge/documents/${documentId}/archive`,
+    baseURL: '',
+
+
+  });
+}
+
+/**
+ * @summary Publish
+ */
+export const publishApiV1KnowledgeRequestsPost = (
+    publish: Publish, options?: AxiosRequestConfig
+ ): Promise<AxiosResponse<Response>> => {
+    return axios.post(
+      `/api/v1/knowledge/requests`,
+      publish,options
+    );
+  }
+export const getPublishApiV1KnowledgeRequestsPostUrl = () => {
+
+  return axios.create({
+    baseURL: '',
+    params: null,
+  }).getUri({
+    url: `/api/v1/knowledge/requests`,
+    baseURL: '',
+
+
+  });
+}
+
+/**
+ * @summary Open Source
+ */
+export const openSourceApiV1KnowledgeVersionsVersionIdGet = (
+    versionId: string,
+    params: OpenSourceApiV1KnowledgeVersionsVersionIdGetParams, options?: AxiosRequestConfig
+ ): Promise<AxiosResponse<Response>> => {
+    return axios.get(
+      `/api/v1/knowledge/versions/${versionId}`,{
+    ...options,
+        params: {...params, ...options?.params},}
+    );
+  }
+export const getOpenSourceApiV1KnowledgeVersionsVersionIdGetUrl = (versionId: string,
+    params: OpenSourceApiV1KnowledgeVersionsVersionIdGetParams,) => {
+
+  return axios.create({
+    baseURL: '',
+    params: null,
+  }).getUri({
+    url: `/api/v1/knowledge/versions/${versionId}`,
+    baseURL: '',
+    params,
+
+  });
+}
+
+/**
+ * @summary Review Hypothesis
+ */
+export const reviewHypothesisApiV1LearningHypothesesHypothesisIdReviewPost = (
+    hypothesisId: string,
+    reviewHypothesisInput: ReviewHypothesisInput, options?: AxiosRequestConfig
+ ): Promise<AxiosResponse<Response>> => {
+    return axios.post(
+      `/api/v1/learning/hypotheses/${hypothesisId}/review`,
+      reviewHypothesisInput,options
+    );
+  }
+export const getReviewHypothesisApiV1LearningHypothesesHypothesisIdReviewPostUrl = (hypothesisId: string,) => {
+
+  return axios.create({
+    baseURL: '',
+    params: null,
+  }).getUri({
+    url: `/api/v1/learning/hypotheses/${hypothesisId}/review`,
+    baseURL: '',
+
+
+  });
+}
+
+/**
+ * @summary Draft Hypothesis
+ */
+export const draftHypothesisApiV1LearningRequestsPost = (
+    draftHypothesis: DraftHypothesis, options?: AxiosRequestConfig
+ ): Promise<AxiosResponse<Response>> => {
+    return axios.post(
+      `/api/v1/learning/requests`,
+      draftHypothesis,options
+    );
+  }
+export const getDraftHypothesisApiV1LearningRequestsPostUrl = () => {
+
+  return axios.create({
+    baseURL: '',
+    params: null,
+  }).getUri({
+    url: `/api/v1/learning/requests`,
+    baseURL: '',
+
+
+  });
+}
+
+/**
+ * @summary List Preferences
+ */
+export const listPreferencesApiV1MemoryGet = (
+    params: ListPreferencesApiV1MemoryGetParams, options?: AxiosRequestConfig
+ ): Promise<AxiosResponse<Response>> => {
+    return axios.get(
+      `/api/v1/memory`,{
+    ...options,
+        params: {...params, ...options?.params},}
+    );
+  }
+export const getListPreferencesApiV1MemoryGetUrl = (params: ListPreferencesApiV1MemoryGetParams,) => {
+
+  return axios.create({
+    baseURL: '',
+    params: null,
+  }).getUri({
+    url: `/api/v1/memory`,
+    baseURL: '',
+    params,
+
+  });
+}
+
+/**
+ * @summary Confirm
+ */
+export const confirmApiV1MemoryRequestsPost = (
+    confirm: Confirm, options?: AxiosRequestConfig
+ ): Promise<AxiosResponse<Response>> => {
+    return axios.post(
+      `/api/v1/memory/requests`,
+      confirm,options
+    );
+  }
+export const getConfirmApiV1MemoryRequestsPostUrl = () => {
+
+  return axios.create({
+    baseURL: '',
+    params: null,
+  }).getUri({
+    url: `/api/v1/memory/requests`,
+    baseURL: '',
+
+
+  });
+}
+
+/**
+ * @summary Revoke
+ */
+export const revokeApiV1MemoryMemoryIdRevokePost = (
+    memoryId: string,
+    revokeInput: RevokeInput, options?: AxiosRequestConfig
+ ): Promise<AxiosResponse<Response>> => {
+    return axios.post(
+      `/api/v1/memory/${memoryId}/revoke`,
+      revokeInput,options
+    );
+  }
+export const getRevokeApiV1MemoryMemoryIdRevokePostUrl = (memoryId: string,) => {
+
+  return axios.create({
+    baseURL: '',
+    params: null,
+  }).getUri({
+    url: `/api/v1/memory/${memoryId}/revoke`,
+    baseURL: '',
+
+
+  });
+}
+
+/**
+ * @summary Evaluate
+ */
+export const evaluateApiV1OutcomeRequestsPost = (
+    evaluate: Evaluate, options?: AxiosRequestConfig
+ ): Promise<AxiosResponse<Response>> => {
+    return axios.post(
+      `/api/v1/outcome/requests`,
+      evaluate,options
+    );
+  }
+export const getEvaluateApiV1OutcomeRequestsPostUrl = () => {
+
+  return axios.create({
+    baseURL: '',
+    params: null,
+  }).getUri({
+    url: `/api/v1/outcome/requests`,
+    baseURL: '',
+
+
+  });
+}
+
+/**
+ * @summary Review Signal
+ */
+export const reviewSignalApiV1ProactiveIntelligenceRequestsPost = (
+    reviewSignal: ReviewSignal, options?: AxiosRequestConfig
+ ): Promise<AxiosResponse<Response>> => {
+    return axios.post(
+      `/api/v1/proactive-intelligence/requests`,
+      reviewSignal,options
+    );
+  }
+export const getReviewSignalApiV1ProactiveIntelligenceRequestsPostUrl = () => {
+
+  return axios.create({
+    baseURL: '',
+    params: null,
+  }).getUri({
+    url: `/api/v1/proactive-intelligence/requests`,
+    baseURL: '',
+
+
+  });
+}
+
+/**
  * Check if required infrastructure is ready.
  *
  * Verifies PostgreSQL and Redis connectivity.
@@ -774,6 +1593,30 @@ export const getSystemStatusApiV1SystemStatusGetUrl = () => {
     params: null,
   }).getUri({
     url: `/api/v1/system/status`,
+    baseURL: '',
+
+
+  });
+}
+
+/**
+ * @summary Configure Workspace
+ */
+export const configureWorkspaceApiV1WorkspaceSettingsPost = (
+    configureWorkspace: ConfigureWorkspace, options?: AxiosRequestConfig
+ ): Promise<AxiosResponse<Response>> => {
+    return axios.post(
+      `/api/v1/workspace/settings`,
+      configureWorkspace,options
+    );
+  }
+export const getConfigureWorkspaceApiV1WorkspaceSettingsPostUrl = () => {
+
+  return axios.create({
+    baseURL: '',
+    params: null,
+  }).getUri({
+    url: `/api/v1/workspace/settings`,
     baseURL: '',
 
 
@@ -829,8 +1672,13 @@ export const getReadyCheckReadyGetUrl = () => {
   });
 }
 
+export type ProposeApiV1ActionCenterRequestsPostResult = AxiosResponse<Response>
+export type CancelApiV1ActionsActionIdCancelPostResult = AxiosResponse<Response>
 export type ListAgentsApiV1AgentsGetResult = AxiosResponse<ListAgentsApiV1AgentsGet200>
 export type RunAgentApiV1AgentsRunPostResult = AxiosResponse<RunAgentApiV1AgentsRunPost200>
+export type AcknowledgeApiV1AlertsAlertIdAcknowledgePostResult = AxiosResponse<Response>
+export type ComputeMetricApiV1AnalyticsRequestsPostResult = AxiosResponse<Response>
+export type ApproveApiV1ApprovalRequestsPostResult = AxiosResponse<Response>
 export type DeactivateAccountApiV1AuthAccountDeactivatePostResult = AxiosResponse<AccountDeactivateResponse>
 export type VerifyEmailApiV1AuthEmailVerifyPostResult = AxiosResponse<EmailVerifyResponse>
 export type LoginApiV1AuthLoginPostResult = AxiosResponse<LoginResponse>
@@ -841,12 +1689,30 @@ export type ConfirmPasswordResetApiV1AuthPasswordResetConfirmPostResult = AxiosR
 export type ListSessionsApiV1AuthSessionsGetResult = AxiosResponse<SessionListResponse>
 export type RevokeSessionApiV1AuthSessionsRevokePostResult = AxiosResponse<SessionRevokeResponse>
 export type RequestAuthenticationApiV1AuthenticationRequestsPostResult = AxiosResponse<RegistrationResponse>
+export type SetPolicyApiV1AutomationPolicyRequestsPostResult = AxiosResponse<Response>
+export type AnswerApiV1CopilotAnswersPostResult = AxiosResponse<Response>
+export type AskReturnsApiV1CopilotRequestsPostResult = AxiosResponse<Response>
+export type ExecuteApiV1ExecutionRequestsPostResult = AxiosResponse<Response>
+export type RetryApiV1ExecutionsExecutionIdRetryPostResult = AxiosResponse<Response>
 export type ListJobsApiV1JobsGetResult = AxiosResponse<JobListResponse>
 export type SubmitJobApiV1JobsPostResult = AxiosResponse<JobAcceptedResponse>
 export type GetSummaryApiV1JobsSummaryGetResult = AxiosResponse<JobSummaryResponse>
 export type GetJobApiV1JobsJobIdGetResult = AxiosResponse<JobDetailResponse>
 export type GetJobEventsApiV1JobsJobIdEventsGetResult = AxiosResponse<JobEventsResponse>
+export type ResolveApiV1KnowledgeGraphEntitiesResolvePostResult = AxiosResponse<Response>
+export type LinkApiV1KnowledgeGraphRequestsPostResult = AxiosResponse<Response>
+export type ArchiveApiV1KnowledgeDocumentsDocumentIdArchivePostResult = AxiosResponse<Response>
+export type PublishApiV1KnowledgeRequestsPostResult = AxiosResponse<Response>
+export type OpenSourceApiV1KnowledgeVersionsVersionIdGetResult = AxiosResponse<Response>
+export type ReviewHypothesisApiV1LearningHypothesesHypothesisIdReviewPostResult = AxiosResponse<Response>
+export type DraftHypothesisApiV1LearningRequestsPostResult = AxiosResponse<Response>
+export type ListPreferencesApiV1MemoryGetResult = AxiosResponse<Response>
+export type ConfirmApiV1MemoryRequestsPostResult = AxiosResponse<Response>
+export type RevokeApiV1MemoryMemoryIdRevokePostResult = AxiosResponse<Response>
+export type EvaluateApiV1OutcomeRequestsPostResult = AxiosResponse<Response>
+export type ReviewSignalApiV1ProactiveIntelligenceRequestsPostResult = AxiosResponse<Response>
 export type ReadyCheckApiV1SystemReadyGetResult = AxiosResponse<unknown>
 export type SystemStatusApiV1SystemStatusGetResult = AxiosResponse<unknown>
+export type ConfigureWorkspaceApiV1WorkspaceSettingsPostResult = AxiosResponse<Response>
 export type LambdaHealthGetResult = AxiosResponse<unknown>
 export type ReadyCheckReadyGetResult = AxiosResponse<unknown>
