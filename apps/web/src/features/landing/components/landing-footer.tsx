@@ -16,20 +16,9 @@ interface LandingFooterProps {
 
 export function LandingFooter({ hasSession }: LandingFooterProps) {
   return (
-    <footer
-      className="
-        border-t border-border
-        bg-card/40
-      "
-    >
+    <footer className="border-t border-border bg-card/40">
       <div className={`py-12 lg:py-16 ${landingStyles.container}`}>
-        <div
-          className="
-            flex flex-col justify-between
-            gap-10 lg:flex-row
-            lg:items-start
-          "
-        >
+        <div className="flex flex-col justify-between gap-10 lg:flex-row lg:items-start">
           <div className="min-w-0">
             <a href="#top" aria-label="OXII home" className="inline-flex">
               <Image
@@ -41,24 +30,14 @@ export function LandingFooter({ hasSession }: LandingFooterProps) {
               />
             </a>
 
-            <p
-              className="
-                mt-5 max-w-xs
-                text-sm leading-6
-                text-muted-foreground
-              "
-            >
+            <p className="mt-5 max-w-xs text-sm leading-6 text-muted-foreground">
               An AI-powered workspace for everyday business operations.
             </p>
           </div>
 
           <nav
             aria-label="Footer navigation"
-            className="
-              flex min-w-0 flex-wrap
-              items-center gap-x-7 gap-y-4
-              text-sm font-medium
-            "
+            className="flex min-w-0 flex-wrap items-center gap-x-7 gap-y-4 text-sm font-medium"
           >
             {landingLinks.map(({ href, label }) => (
               <a key={href} href={href} className={landingStyles.navigationLink}>
@@ -84,18 +63,8 @@ export function LandingFooter({ hasSession }: LandingFooterProps) {
 
         <div data-divider="" aria-hidden="true" className="mt-12 h-px w-full bg-border" />
 
-        <div
-          className="
-            flex items-center
-            justify-between gap-4 pt-6
-          "
-        >
-          <small
-            className="
-              text-xs text-muted-foreground
-              sm:text-sm
-            "
-          >
+        <div className="flex items-center justify-between gap-4 pt-6">
+          <small className="text-xs text-muted-foreground sm:text-sm">
             © {new Date().getFullYear()} OXII. All rights reserved.
           </small>
 
@@ -103,14 +72,7 @@ export function LandingFooter({ hasSession }: LandingFooterProps) {
             asChild
             variant="outline"
             size="icon"
-            className="
-              size-11 shrink-0
-              rounded-full bg-transparent
-              shadow-none transition-all
-              hover:-translate-y-1
-              hover:bg-primary
-              hover:text-primary-foreground
-            "
+            className="size-11 shrink-0 rounded-full bg-transparent shadow-none transition-all hover:-translate-y-1 hover:bg-primary hover:text-primary-foreground"
           >
             <a href="#top" aria-label="Back to top">
               <ArrowUp className="size-4" />

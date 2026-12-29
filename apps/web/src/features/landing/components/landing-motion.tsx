@@ -22,8 +22,7 @@ export function LandingMotion({ children }: LandingMotionProps) {
 
       const media = gsap.matchMedia()
 
-      const getElement = <T extends Element>(selector: string) =>
-        root.querySelector<T>(selector)
+      const getElement = <T extends Element>(selector: string) => root.querySelector<T>(selector)
 
       const getElements = <T extends Element>(selector: string) =>
         Array.from(root.querySelectorAll<T>(selector))
@@ -52,11 +51,7 @@ export function LandingMotion({ children }: LandingMotionProps) {
             const targetRect = target.getBoundingClientRect()
 
             return {
-              x:
-                sourceRect.left +
-                sourceRect.width / 2 -
-                targetRect.left -
-                targetRect.width / 2,
+              x: sourceRect.left + sourceRect.width / 2 - targetRect.left - targetRect.width / 2,
 
               y:
                 sourceRect.top +
@@ -421,13 +416,7 @@ export function LandingMotion({ children }: LandingMotionProps) {
     <div
       ref={rootRef}
       id="top"
-      className="
-        relative isolate
-        min-h-screen overflow-x-clip
-        bg-background text-foreground
-        antialiased
-        [&_section[id]]:scroll-mt-24
-      "
+      className="relative isolate min-h-screen overflow-x-clip bg-background text-foreground antialiased [&_section[id]]:scroll-mt-24"
     >
       {children}
     </div>

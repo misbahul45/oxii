@@ -1,6 +1,13 @@
 import { z } from 'zod'
 
-import { DEFAULT_PAGE_SIZE, MAX_TASK_CHARS } from '@/lib/config/app'
+import {
+  AUTH_TOKEN_MAX_CHARS,
+  AUTH_TOKEN_MIN_CHARS,
+  DEFAULT_PAGE_SIZE,
+  MAX_TASK_CHARS,
+  PASSWORD_MAX_CHARS,
+  PASSWORD_MIN_CHARS,
+} from '@/lib/config/app'
 
 export const jobStatusSchema = z.enum([
   'queued',
@@ -63,4 +70,60 @@ export const publicUserSchema = z.object({
 export const loginResponseDataSchema = z.object({
   token: z.string().min(1),
   user: publicUserSchema,
+})
+
+const accountEmailSchema = z.string().trim().toLowerCase().max(320).pipe(z.email())
+
+const accountPasswordSchema = z
+  .string()
+  .min(PASSWORD_MIN_CHARS, `Password must be at least ${PASSWORD_MIN_CHARS} characters`)
+  .max(PASSWORD_MAX_CHARS, `Password must be ${PASSWORD_MAX_CHARS} characters or fewer`)
+
+const authTokenSchema = z
+  .string()
+  .trim()
+  .min(AUTH_TOKEN_MIN_CHARS, 'Verification token is invalid')
+  .max(AUTH_TOKEN_MAX_CHARS, 'Verification token is invalid')
+  .regex(/^\S+$/, 'Verification token is invalid')
+
+export const registrationBodySchema = z
+  .object({
+    email: accountEmailSchema,
+    password: accountPasswordSchema,
+  })
+  .strict()
+
+export const passwordResetRequestBodySchema = z
+  .object({
+    email: accountEmailSchema,
+  })
+  .strict()
+
+export const emailVerificationBodySchema = z
+  .object({
+    token: authTokenSchema,
+  })
+  .strict()
+
+export const passwordResetConfirmBodySchema = z
+  .object({
+    token: authTokenSchema,
+    password: accountPasswordSchema,
+  })
+  .strict()
+
+export const pendingVerificationDataSchema = z.object({
+  status: z.literal('pending_verification'),
+})
+
+export const emailVerificationDataSchema = z.object({
+  status: z.literal('active'),
+})
+
+export const passwordResetRequestDataSchema = z.object({
+  status: z.literal('reset_requested'),
+})
+
+export const passwordResetConfirmDataSchema = z.object({
+  status: z.literal('password_reset'),
 })

@@ -3,8 +3,8 @@
 ## Metadata fitur
 
 - Authentication and account lifecycle; domain AUT; fase P01; prioritas P0; release scope CORE.
-- Spesifikasi DRAFT; implementasi NOT_STARTED; database PLANNED; pengujian SPECIFIED.
-- Peran owner Backend Engineer. Dokumen ini mencatat story dan target branch; tidak mengklaim implementasi.
+- Spesifikasi DRAFT; implementasi TASK-AUT-001 berjalan pada branch `feat/fg02-task-aut-001-authentication` dengan perubahan yang belum di-commit; database dimigrasi lokal oleh migrasi `b7f1c4d92e30` pada working tree; pengujian sebagian dieksekusi (lihat [TEST-PLAN.md](TEST-PLAN.md)).
+- Peran owner Backend Engineer. Dokumen ini mencatat story dan target branch; status di atas tidak menyatakan review selesai.
 
 ## Tujuan, pengguna, masalah, nilai
 
@@ -61,9 +61,10 @@ Acceptance setiap story di bawah menjadi acuan. DoR memerlukan semantik error au
 
 ### TASK-AUT-001 — mendaftarkan email dan sandi
 
-**Metadata.** US-AUT-001; prioritas P0; 5 relative points; Backend Engineer; NOT_STARTED; sprint P1-02; branch target feat/fg02-task-aut-001-authentication.
+**Metadata.** US-AUT-001; prioritas P0; 5 relative points; Backend Engineer; IN_REVIEW pada working tree branch `feat/fg02-task-aut-001-authentication` (belum di-commit); sprint P1-02; branch target feat/fg02-task-aut-001-authentication.
 **Tujuan/nilai bisnis.** mendaftarkan email dan sandi; akun menunggu verifikasi email.
 **Dependensi.** tidak ada; no tenant workspace dependency for login.
+**Status pekerjaan.** Branch sudah ada. Working tree memuat registrasi `POST /api/v1/authentication/requests`, migrasi `b7f1c4d92e30`, serta fondasi bersama untuk verifikasi email, reset kata sandi, pencabutan sesi, daftar sesi, dan penonaktifan akun. Fondasi itu dipakai story TASK-AUT-002 sampai TASK-AUT-006, tetapi kelima story itu masih menunggu review terpisah. Bukti eksekusi tercatat pada [TEST-PLAN.md](TEST-PLAN.md); OpenAPI telah diverifikasi, commit dan review PM masih terbuka.
 **Spesifikasi dan file untuk diperiksa.** 04-features/FG-02-authentication/README.md; existing apps/api/oxii/api/auth_router.py, apps/api/oxii/modules/auth/service.py, apps/api/oxii/modules/auth/repository.py, apps/web/src/features/auth/api/auth.api.ts, apps/web/src/features/auth/hooks/use-auth.ts, apps/web/src/app/(auth)/login/page.tsx, apps/web/src/app/bff/auth/login/route.ts, apps/api/tests/unit/test_api.py and apps/web/src/lib/auth/session-token.test.ts, apps/web/src/lib/auth/route-guard.test.ts if present. Existing route/service should be extended in place.
 **Kandidat file mendatang.** Prefer the existing auth module and login UI/BFF route. Add an auth module/schema/migration only if DATA-MODEL and API contract require it; do not create modules/aut or a duplicate /login route.
 **Database dan aturan.** users and session/account lifecycle; BR-AUT-001, BR-AUT-002, BR-AUT-003, BR-AUT-004, BR-AUT-005, BR-AUT-006; schema changes via Alembic.
@@ -75,7 +76,7 @@ Acceptance setiap story di bawah menjadi acuan. DoR memerlukan semantik error au
 
 ### TASK-AUT-002 — meminta reset kata sandi
 
-**Metadata.** US-AUT-002; prioritas P0; 3 relative points; Backend Engineer; NOT_STARTED; sprint P1-02; branch target feat/fg02-task-aut-002-request-a-password-reset.
+**Metadata.** US-AUT-002; prioritas P0; 3 relative points; Backend Engineer; IN_PROGRESS pada branch bersama TASK-AUT-001; sprint P1-02; branch target feat/fg02-task-aut-002-request-a-password-reset.
 **Tujuan/nilai bisnis.** meminta reset kata sandi; tautan sekali pakai dikirim ke alamat terverifikasi tanpa mengungkap apakah akun terdaftar.
 **Dependensi.** tidak ada; no tenant workspace dependency for login.
 **Spesifikasi dan file untuk diperiksa.** 04-features/FG-02-authentication/USER-FLOWS.md; existing apps/api/oxii/api/auth_router.py, apps/api/oxii/modules/auth/service.py, apps/api/oxii/modules/auth/repository.py, apps/web/src/features/auth/api/auth.api.ts, apps/web/src/features/auth/hooks/use-auth.ts, apps/web/src/app/(auth)/login/page.tsx, apps/web/src/app/bff/auth/login/route.ts, apps/api/tests/unit/test_api.py and apps/web/src/lib/auth/session-token.test.ts, apps/web/src/lib/auth/route-guard.test.ts if present. Existing route/service should be extended in place.
@@ -89,7 +90,7 @@ Acceptance setiap story di bawah menjadi acuan. DoR memerlukan semantik error au
 
 ### TASK-AUT-003 — memverifikasi alamat email
 
-**Metadata.** US-AUT-003; prioritas P0; 3 relative points; Backend Engineer; NOT_STARTED; sprint P1-03; branch target feat/fg02-task-aut-003-email-verification.
+**Metadata.** US-AUT-003; prioritas P0; 3 relative points; Backend Engineer; IN_PROGRESS pada branch bersama TASK-AUT-001; sprint P1-03; branch target feat/fg02-task-aut-003-email-verification.
 **Tujuan/nilai bisnis.** memverifikasi alamat email; akun aktif setelah token sekali pakai yang cocok digunakan.
 **Dependensi.** tidak ada; no tenant workspace dependency for login.
 **Spesifikasi dan file untuk diperiksa.** 04-features/FG-02-authentication/USER-FLOWS.md; existing apps/api/oxii/api/auth_router.py, apps/api/oxii/modules/auth/service.py, apps/api/oxii/modules/auth/repository.py, apps/web/src/features/auth/api/auth.api.ts, apps/web/src/features/auth/hooks/use-auth.ts, apps/web/src/app/(auth)/login/page.tsx, apps/web/src/app/bff/auth/login/route.ts, apps/api/tests/unit/test_api.py and apps/web/src/lib/auth/session-token.test.ts, apps/web/src/lib/auth/route-guard.test.ts if present. Existing route/service should be extended in place.
@@ -103,7 +104,7 @@ Acceptance setiap story di bawah menjadi acuan. DoR memerlukan semantik error au
 
 ### TASK-AUT-004 — mengakhiri sesi akun
 
-**Metadata.** US-AUT-004; prioritas P0; 3 relative points; Backend Engineer; NOT_STARTED; sprint P1-04; branch target feat/fg02-task-aut-004-session-revocation.
+**Metadata.** US-AUT-004; prioritas P0; 3 relative points; Backend Engineer; IN_PROGRESS pada branch bersama TASK-AUT-001; sprint P1-04; branch target feat/fg02-task-aut-004-session-revocation.
 **Tujuan/nilai bisnis.** mengakhiri sesi akun; sesi terpilih dicabut dan permintaan terlindungi berikutnya ditolak.
 **Dependensi.** tidak ada; no tenant workspace dependency for login.
 **Spesifikasi dan file untuk diperiksa.** 04-features/FG-02-authentication/USER-FLOWS.md; existing apps/api/oxii/api/auth_router.py, apps/api/oxii/modules/auth/service.py, apps/api/oxii/modules/auth/repository.py, apps/web/src/features/auth/api/auth.api.ts, apps/web/src/features/auth/hooks/use-auth.ts, apps/web/src/app/(auth)/login/page.tsx, apps/web/src/app/bff/auth/login/route.ts, apps/api/tests/unit/test_api.py and apps/web/src/lib/auth/session-token.test.ts, apps/web/src/lib/auth/route-guard.test.ts if present. Existing route/service should be extended in place.
@@ -117,7 +118,7 @@ Acceptance setiap story di bawah menjadi acuan. DoR memerlukan semantik error au
 
 ### TASK-AUT-005 — menonaktifkan akun secara aman
 
-**Metadata.** US-AUT-005; prioritas P0; 3 relative points; Backend Engineer; NOT_STARTED; sprint P1-05; branch target feat/fg02-task-aut-005-account-deactivation.
+**Metadata.** US-AUT-005; prioritas P0; 3 relative points; Backend Engineer; IN_PROGRESS pada branch bersama TASK-AUT-001; sprint P1-05; branch target feat/fg02-task-aut-005-account-deactivation.
 **Tujuan/nilai bisnis.** menonaktifkan akun secara aman; akun tidak dapat masuk dan tindakan serta masa retensi dicatat.
 **Dependensi.** tidak ada; no tenant workspace dependency for login.
 **Spesifikasi dan file untuk diperiksa.** 04-features/FG-02-authentication/USER-FLOWS.md; existing apps/api/oxii/api/auth_router.py, apps/api/oxii/modules/auth/service.py, apps/api/oxii/modules/auth/repository.py, apps/web/src/features/auth/api/auth.api.ts, apps/web/src/features/auth/hooks/use-auth.ts, apps/web/src/app/(auth)/login/page.tsx, apps/web/src/app/bff/auth/login/route.ts, apps/api/tests/unit/test_api.py and apps/web/src/lib/auth/session-token.test.ts, apps/web/src/lib/auth/route-guard.test.ts if present. Existing route/service should be extended in place.
@@ -131,7 +132,7 @@ Acceptance setiap story di bawah menjadi acuan. DoR memerlukan semantik error au
 
 ### TASK-AUT-006 — masuk dengan email dan sandi
 
-**Metadata.** US-AUT-006; prioritas P0; 3 relative points; Backend Engineer; NOT_STARTED; sprint P1-06; branch target feat/fg02-task-aut-006-login.
+**Metadata.** US-AUT-006; prioritas P0; 3 relative points; Backend Engineer; IN_PROGRESS pada branch bersama TASK-AUT-001; sprint P1-06; branch target feat/fg02-task-aut-006-login.
 **Tujuan/nilai bisnis.** masuk dengan email dan sandi; sesi web aktif untuk pengguna dan tenant yang sama dan audit login tercatat.
 **Dependensi.** tidak ada; no tenant workspace dependency for login.
 **Spesifikasi dan file untuk diperiksa.** 04-features/FG-02-authentication/USER-FLOWS.md; existing apps/api/oxii/api/auth_router.py, apps/api/oxii/modules/auth/service.py, apps/api/oxii/modules/auth/repository.py, apps/web/src/features/auth/api/auth.api.ts, apps/web/src/features/auth/hooks/use-auth.ts, apps/web/src/app/(auth)/login/page.tsx, apps/web/src/app/bff/auth/login/route.ts, apps/api/tests/unit/test_api.py and apps/web/src/lib/auth/session-token.test.ts, apps/web/src/lib/auth/route-guard.test.ts if present. Existing route/service should be extended in place.
@@ -152,4 +153,4 @@ Acceptance setiap story di bawah menjadi acuan. DoR memerlukan semantik error au
 - [ ] Run affected tests and required Docker checks; verify secret redaction and retry behavior.
 - [ ] Sync contracts, docs, registry and evidence; prepare manager review.
 
-These boxes remain unchecked because feature work is not assigned.
+Checklist tetap terbuka sampai perubahan dicatat dalam commit oleh pemilik dan bukti per cerita ditinjau. [Rencana pengujian](TEST-PLAN.md) mencatat pemeriksaan pada branch bersama.

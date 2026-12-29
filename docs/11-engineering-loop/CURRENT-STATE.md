@@ -10,12 +10,17 @@ Dokumentasi produk, katalog fitur, alur, aturan, arsitektur, database, tes, renc
 
 ## Database
 
-- Head Alembic lokal: `2a91d8c60f4e`.
+- Head Alembic lokal pada `master`: `2a91d8c60f4e`.
+- Branch `feat/fg02-task-aut-001-authentication` menambah migrasi `b7f1c4d92e30` yang belum di-commit; migrasi itu membuat `auth_tokens`, `auth_email_deliveries`, `auth_idempotency_records`, `auth_sessions`, `auth_rate_limit_buckets`, dan kolom `users.email_verified_at`.
 - `c617a30bf821` adalah fondasi operasional dan tetap immutable.
 - `2a91d8c60f4e` mengaktifkan RLS pada 16 tabel operasional baru.
-- RLS tidak aktif pada tabel autentikasi, audit, jobs, dispatch, events atau checkpoint yang sudah ada.
+- RLS tidak aktif pada tabel autentikasi, audit, jobs, dispatch, events atau checkpoint yang sudah ada. Tabel `auth_*` baru dari migrasi `b7f1c4d92e30` juga tidak mengaktifkan RLS.
 - Tes DB memeriksa migrasi, integritas metadata, isolasi role terbatas, reuse koneksi setelah rollback dan kompetisi dua koneksi untuk satu unit stok.
 - Role lokal `oxii` adalah superuser/BYPASSRLS. Tes policy tidak membuktikan konfigurasi role runtime.
+
+## FG-02 TASK-AUT-001 pada branch task
+
+Branch `feat/fg02-task-aut-001-authentication` memuat [FG-02](../04-features/FG-02-authentication/README.md) yang belum di-commit. [Verifikasi Docker](../04-features/FG-02-authentication/TEST-PLAN.md) pada 29 Desember 2026 lulus untuk `check:ci` dan `test:coverage`. OpenAPI sinkron pada 20 path. E2E Docker lulus 23/23 termasuk dua tes keamanan akun dengan login demo dan simulasi mutasi. [Smoke k6](../08-testing/performance/FG-02.md) lulus pada API tanpa reload. Pengiriman Resend langsung dan DNS produksi belum diverifikasi.
 
 ## Status aplikasi dan penugasan
 

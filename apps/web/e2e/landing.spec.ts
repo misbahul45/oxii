@@ -1,195 +1,173 @@
-import { expect, test, type Page } from '@playwright/test'
+import { expect, test, type Locator, type Page } from '@playwright/test'
 
-const motionLogo = (page: Page) => page.locator('[data-shared-logo]')
-const primaryNav = (page: Page) => page.getByRole('navigation', { name: 'Primary', exact: true })
+const header = (page: Page) => page.locator('[data-oxii-header]')
+const headerShell = (page: Page) => header(page).locator('div').first()
+const headerSurface = (page: Page) => headerShell(page).locator('div').first()
+const primaryNav = (page: Page) => page.getByRole('navigation', { name: 'Main navigation' })
+const brandImage = (page: Page) => header(page).getByRole('img', { name: 'OXII', exact: true })
 
 async function openLanding(page: Page) {
   await page.goto('/')
-  await expect(page.locator('[data-landing]')).toHaveAttribute('data-cinematic', '')
+  await expect(page.getByRole('heading', { level: 1 })).toBeVisible()
 }
 
-async function scrollLogo(page: Page, progress: number) {
-  await page.locator('[data-hero]').evaluate((hero, position) => {
-    window.scrollTo({ top: Math.ceil(hero.clientHeight * 0.64 * position), behavior: 'instant' })
-  }, progress)
-  await page.evaluate(async () => {
-    await new Promise<void>((resolve) =>
-      requestAnimationFrame(() => requestAnimationFrame(() => resolve())),
-    )
-  })
-}
-
-async function logoBox(page: Page) {
-  const box = await motionLogo(page).boundingBox()
-  if (!box) throw new Error('The shared logo is outside the page')
+async function boxOf(locator: Locator) {
+  const box = await locator.boundingBox()
+  if (!box) throw new Error('The element is outside the page')
   return box
 }
 
-async function expectAligned(page: Page, anchorSelector: string) {
-  const anchor = await page.locator(anchorSelector).boundingBox()
-  if (!anchor) throw new Error(`Missing logo anchor ${anchorSelector}`)
-  await expect
-    .poll(async () => {
-      const logo = await logoBox(page)
-      return Math.max(
-        Math.abs(logo.x - anchor.x),
-        Math.abs(logo.y - anchor.y),
-        Math.abs(logo.width - anchor.width),
-        Math.abs(logo.height - anchor.height),
-      )
-    })
-    .toBeLessThan(2)
+async function sectionTop(page: Page, id: string) {
+  const box = await page.locator(`#${id}`).boundingBox()
+  if (!box) throw new Error(`The #${id} section is outside the page`)
+  return box.y
 }
 
-test('opens on a single centered original wordmark and usable public links', async ({ page }) => {
+test('menampilkan hero publik, merek, dan tautan yang benar', async ({ page }) => {
   await openLanding(page)
+
   await expect(page.getByRole('heading', { level: 1 })).toHaveText(
-    'Your business. Operating smarter.',
+    /your business\.\s*operating smarter\./i,
   )
-  await expect(page.getByRole('img', { name: 'OXII', exact: true })).toHaveCount(1)
   await expect(page.getByRole('link', { name: 'Get started' }).first()).toHaveAttribute(
+    'href',
+    '/authentication',
+  )
+  await expect(page.getByRole('link', { name: 'Sign in' }).first()).toHaveAttribute(
     'href',
     '/login',
   )
   await expect(page.getByRole('link', { name: 'Explore OXII' })).toHaveAttribute('href', '#product')
-  await expect(primaryNav(page)).toHaveCount(0)
-  await expect(page.locator('[data-landing-header]')).toHaveCSS('opacity', '0')
-  await expectAligned(page, '[data-logo-source]')
-  const logo = await logoBox(page)
-  expect(logo.width).toBeGreaterThan(480)
-  expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(
-    page.viewportSize()?.width,
-  )
-})
 
-test('traverses the same scale and position in both directions', async ({ page }) => {
-  await openLanding(page)
-  await expectAligned(page, '[data-logo-source]')
-  const samples = new Map<number, Awaited<ReturnType<typeof logoBox>>>()
-  for (const point of [0, 0.25, 0.5, 0.75, 1]) {
-    await scrollLogo(page, point)
-    samples.set(point, await logoBox(page))
-    if (point === 0.5) {
-      const opacity = await page
-        .locator('[data-hero-copy]')
-        .evaluate((copy) => Number(getComputedStyle(copy).opacity))
-      expect(opacity).toBeLessThan(0.05)
-    }
-  }
-
-  await expectAligned(page, '[data-logo-target]')
+  await expect(brandImage(page)).toBeVisible()
+  expect((await boxOf(brandImage(page))).width).toBeGreaterThan(80)
   await expect(primaryNav(page)).toBeVisible()
-  await expect(page.locator('[data-landing-header]')).toHaveCSS('opacity', '1')
-  let previousWidth = 0
-  for (const point of [1, 0.75, 0.5, 0.25, 0]) {
-    await scrollLogo(page, point)
-    const current = await logoBox(page)
-    const forward = samples.get(point)!
-    expect(Math.abs(current.width - forward.width)).toBeLessThan(2)
-    expect(Math.abs(current.x - forward.x)).toBeLessThan(2)
-    expect(Math.abs(current.y - forward.y)).toBeLessThan(2)
-    expect(current.width).toBeGreaterThan(previousWidth)
-    previousWidth = current.width
-  }
+  await expect(primaryNav(page).getByRole('link')).toHaveCount(5)
 
-  await expectAligned(page, '[data-logo-source]')
-  await expect(primaryNav(page)).toHaveCount(0)
-  await expect(page.locator('[data-landing-header]')).toHaveCSS('opacity', '0')
+  const overflow = await page.evaluate(() => document.documentElement.scrollWidth)
+  const viewport = await page.evaluate(() => document.documentElement.clientWidth)
+  expect(overflow).toBe(viewport)
 })
 
-test('interrupts repeated reversals and restores mid-scroll and docked after reload', async ({
-  page,
-}) => {
-  const errors: string[] = []
-  page.on('pageerror', (error) => errors.push(error.message))
+test('menggulir ke seksi yang dituju dari navigasi utama', async ({ page }) => {
   await openLanding(page)
-  for (const position of [0.48, 0.7, 0.36, 0.6, 0.36, 1, 0, 1, 0]) {
-    await scrollLogo(page, position)
-    await expect(motionLogo(page)).toHaveCount(1)
-  }
-  await expectAligned(page, '[data-logo-source]')
-  for (const point of [0, 0.5, 1.2]) {
-    await scrollLogo(page, point)
-    const before = await logoBox(page)
-    await page.reload()
-    await expect(page.locator('[data-landing]')).toHaveAttribute('data-cinematic', '')
-    await expect
-      .poll(async () => Math.abs((await logoBox(page)).width - before.width))
-      .toBeLessThan(2)
-  }
-  await expectAligned(page, '[data-logo-target]')
-  expect(errors).toEqual([])
+
+  await primaryNav(page).getByRole('link', { name: 'Product' }).click()
+
+  await expect(page).toHaveURL(/#product$/)
+  await expect.poll(() => sectionTop(page, 'product')).toBeLessThan(200)
+  await expect.poll(() => sectionTop(page, 'product')).toBeGreaterThan(-40)
 })
 
-test('remeasures on resize and offers a keyboard-operated mobile menu', async ({ page }) => {
+test('memunculkan seksi yang belum terlihat saat digulir', async ({ page }) => {
   await openLanding(page)
-  await page.setViewportSize({ width: 768, height: 960 })
-  await expectAligned(page, '[data-logo-source]')
-  await scrollLogo(page, 0.5)
+
+  const firstSection = page.locator('[data-reveal]').first()
+  await expect(firstSection).toHaveCSS('opacity', '0')
+
+  await page.locator('[data-reveal]').nth(1).scrollIntoViewIfNeeded()
+
+  await expect.poll(() => firstSection.evaluate((node) => getComputedStyle(node).opacity)).toBe('1')
+  await expect
+    .poll(() =>
+      page
+        .locator('[data-reveal]')
+        .nth(1)
+        .evaluate((node) => getComputedStyle(node).opacity),
+    )
+    .toBe('1')
+})
+
+test('mengubah header menjadi permukaan mengambang saat digulir', async ({ page }) => {
+  await openLanding(page)
+
+  const headerBox = await boxOf(header(page))
+  const restingBox = await boxOf(headerSurface(page))
+  expect(Math.abs(restingBox.width - headerBox.width)).toBeLessThan(2)
+
+  await page.evaluate(() => window.scrollTo({ top: 600, behavior: 'instant' }))
+
+  await expect
+    .poll(async () => (await boxOf(headerSurface(page))).width)
+    .toBeLessThan(headerBox.width - 100)
+  await expect.poll(() => boxOf(headerShell(page)).then((box) => box.y)).toBeGreaterThan(8)
+  await expect.poll(() => boxOf(headerSurface(page)).then((box) => box.x)).toBeGreaterThan(40)
+})
+
+test('mengoperasikan menu navigasi mobile dengan keyboard', async ({ page }) => {
   await page.setViewportSize({ width: 390, height: 844 })
-  await scrollLogo(page, 0.5)
-  const mobileMiddle = await logoBox(page)
-  expect(mobileMiddle.width).toBeGreaterThan(110)
-  expect(mobileMiddle.width).toBeLessThan(320)
-  await scrollLogo(page, 1)
-  await expectAligned(page, '[data-logo-target]')
+  await openLanding(page)
 
   const trigger = page.getByRole('button', { name: 'Open navigation' })
   await trigger.focus()
   await page.keyboard.press('Enter')
-  await expect(page.getByRole('dialog', { name: 'Explore OXII' })).toBeVisible()
+
+  const dialog = page.getByRole('dialog')
+  await expect(dialog).toBeVisible()
   await expect(page.locator('[data-slot=sheet-title]')).toHaveCSS(
     'font-family',
     /geist(?![\s_-]*mono)/i,
   )
+
   await page.keyboard.press('Escape')
+  await expect(dialog).toHaveCount(0)
   await expect(trigger).toBeFocused()
+
   await trigger.click()
-  await page.getByRole('dialog').getByRole('link', { name: 'How it works' }).click()
+  await page.getByRole('dialog').getByRole('link', { name: 'Workflow' }).click()
   await expect(page).toHaveURL(/#workflow$/)
   await expect(page.getByRole('dialog')).toHaveCount(0)
+
   expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(390)
 
-  await scrollLogo(page, 0)
-  await expectAligned(page, '[data-logo-source]')
-  await expect(primaryNav(page)).toHaveCount(0)
   await page.setViewportSize({ width: 360, height: 780 })
-  await expectAligned(page, '[data-logo-source]')
   expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(360)
 })
 
-test('supports reduced motion and reinitializes on return from sign in', async ({ page }) => {
+test('menampilkan semua konten tanpa animasi saat reduced motion aktif', async ({ page }) => {
   await page.emulateMedia({ reducedMotion: 'reduce' })
-  await page.goto('/')
-  await expect(primaryNav(page)).toBeVisible()
-  await expect(page.locator('[data-landing]')).not.toHaveAttribute('data-cinematic', '')
-  await expectAligned(page, '[data-logo-source]')
-  await scrollLogo(page, 0.65)
-  await expect(primaryNav(page)).toBeVisible()
-  await expectAligned(page, '[data-logo-source]')
+  await openLanding(page)
 
-  await page.emulateMedia({ reducedMotion: 'no-preference' })
-  await expect(page.locator('[data-landing]')).toHaveAttribute('data-cinematic', '')
-  await scrollLogo(page, 1)
-  await primaryNav(page).getByRole('link', { name: 'Sign in', exact: true }).click()
-  await expect(page).toHaveURL(/\/login$/)
-  await page.goBack()
-  await expect(page.locator('[data-landing]')).toHaveAttribute('data-cinematic', '')
-  await scrollLogo(page, 0)
-  await expectAligned(page, '[data-logo-source]')
+  for (const index of [0, 1, 2]) {
+    await expect
+      .poll(() =>
+        page
+          .locator('[data-reveal]')
+          .nth(index)
+          .evaluate((node) => getComputedStyle(node).opacity),
+      )
+      .toBe('1')
+  }
+
+  await expect(primaryNav(page)).toBeVisible()
+  await expect(page.getByRole('heading', { level: 1 })).toBeVisible()
+
+  const overflow = await page.evaluate(() => document.documentElement.scrollWidth)
+  const viewport = await page.evaluate(() => document.documentElement.clientWidth)
+  expect(overflow).toBe(viewport)
 })
 
-test('leaves readable content and working links without JavaScript', async ({
-  browser,
-  baseURL,
-}) => {
+test('tetap terbaca dan bisa dinavigasi tanpa JavaScript', async ({ browser, baseURL }) => {
   const context = await browser.newContext({ baseURL, javaScriptEnabled: false })
   try {
     const page = await context.newPage()
     await page.goto('/')
+
     await expect(page.getByRole('heading', { level: 1 })).toBeVisible()
-    await expect(page.getByRole('img', { name: 'OXII', exact: true })).toBeVisible()
+    await expect(page.getByRole('img', { name: 'OXII', exact: true }).first()).toBeVisible()
     await expect(primaryNav(page)).toBeVisible()
+
+    for (const index of [0, 1, 2]) {
+      await expect
+        .poll(() =>
+          page
+            .locator('[data-reveal]')
+            .nth(index)
+            .evaluate((node) => getComputedStyle(node).opacity),
+        )
+        .toBe('1')
+    }
+
     await page.getByRole('link', { name: 'Explore OXII' }).click()
     await expect(page).toHaveURL(/#product$/)
   } finally {

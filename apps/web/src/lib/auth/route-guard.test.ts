@@ -1,6 +1,13 @@
 import { afterEach, describe, expect, it, vi } from 'vitest'
 
-import { isProtectedPath, requireAuth, safeNextPath } from './route-guard'
+import {
+  PROTECTED_PATHS,
+  isProtectedPath,
+  loginRedirectPath,
+  requireAuth,
+  resolveRouteGuard,
+  safeNextPath,
+} from './route-guard'
 
 describe('route guard', () => {
   afterEach(() => vi.unstubAllGlobals())
@@ -19,6 +26,8 @@ describe('route guard', () => {
     expect(isProtectedPath('/dashboard')).toBe(true)
     expect(isProtectedPath('/jobs/abc')).toBe(true)
     expect(isProtectedPath('/settings')).toBe(true)
+    expect(isProtectedPath('/account')).toBe(true)
+    expect(isProtectedPath('/account/security')).toBe(true)
     expect(isProtectedPath('/jobsaway')).toBe(false)
     expect(isProtectedPath('/login')).toBe(false)
     expect(isProtectedPath('/')).toBe(false)
@@ -31,5 +40,46 @@ describe('route guard', () => {
     expect(safeNextPath('/api/jobs')).toBe('/dashboard')
     expect(safeNextPath('/bff/auth/session')).toBe('/dashboard')
     expect(safeNextPath(null)).toBe('/dashboard')
+  })
+
+  it('builds a login redirect that keeps the original destination', () => {
+    expect(loginRedirectPath('/account/security')).toBe('/login?next=%2Faccount%2Fsecurity')
+    expect(loginRedirectPath('/api/jobs')).toBe('/login?next=%2Fdashboard')
+  })
+
+  it('redirects an unauthenticated visitor away from a protected route', () => {
+    expect(resolveRouteGuard({ pathname: '/account/security', hasSession: false })).toEqual({
+      action: 'redirect',
+      destination: '/login?next=%2Faccount%2Fsecurity',
+    })
+    expect(resolveRouteGuard({ pathname: '/dashboard', hasSession: false })).toEqual({
+      action: 'redirect',
+      destination: '/login?next=%2Fdashboard',
+    })
+  })
+
+  it('allows a protected route once the session is selected', () => {
+    expect(resolveRouteGuard({ pathname: '/account/security', hasSession: true })).toEqual({
+      action: 'allow',
+    })
+  })
+
+  it('allows public routes with or without a session', () => {
+    expect(resolveRouteGuard({ pathname: '/', hasSession: false })).toEqual({ action: 'allow' })
+    expect(resolveRouteGuard({ pathname: '/login', hasSession: false })).toEqual({
+      action: 'allow',
+    })
+    expect(resolveRouteGuard({ pathname: '/login', hasSession: true })).toEqual({ action: 'allow' })
+  })
+
+  it('exposes every protected root for the proxy matcher', () => {
+    expect([...PROTECTED_PATHS].sort()).toEqual([
+      '/account',
+      '/copilot',
+      '/dashboard',
+      '/jobs',
+      '/orchestrator',
+      '/settings',
+    ])
   })
 })

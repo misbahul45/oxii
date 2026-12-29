@@ -19,3 +19,7 @@ export const ACTIVE_JOB_STATUSES = [
   'awaiting_approval',
   'retrying',
 ] as const
+export const PASSWORD_MIN_CHARS = 12
+export const PASSWORD_MAX_CHARS = 128
+export const AUTH_TOKEN_MIN_CHARS = 16
+export const AUTH_TOKEN_MAX_CHARS = 256

@@ -106,9 +106,9 @@
     "phase": 1,
     "owner_role": "Backend Engineer",
     "specification_status": "DRAFT",
-    "implementation_status": "NOT_STARTED",
-    "database_status": "PLANNED",
-    "testing_status": "SPECIFIED",
+    "implementation_status": "IN_REVIEW",
+    "database_status": "MIGRATED",
+    "testing_status": "IMPLEMENTED",
     "dependencies": [],
     "documents": [
       "04-features/FG-02-authentication/PRODUCT-SPEC.md",
@@ -141,7 +141,12 @@
     ],
     "database_entities": [
       "users",
-      "sessions"
+      "tenants",
+      "auth_tokens",
+      "auth_email_deliveries",
+      "auth_idempotency_records",
+      "auth_sessions",
+      "auth_rate_limit_buckets"
     ],
     "api_contracts": [
       "API-AUT-001",
@@ -211,7 +216,10 @@
       "feat/fg02-task-aut-006-login"
     ],
     "blockers": [],
-    "evidence": [],
+    "evidence": [
+      "Docker API suite passed 94 tests including 49 integration tests. OpenAPI verified across 20 paths. See TEST-PLAN.md for browser and performance coverage.",
+      "Resend transport passed 17 mocked unit tests. Production DNS, live delivery and scheduled retries remain unverified. Pending commit."
+    ],
     "capabilities": [
       "CAP-AUT-001",
       "CAP-AUT-002",

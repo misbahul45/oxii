@@ -10,7 +10,7 @@ stateDiagram-v2
     pending_verification --> [*]
 ```
 
-Status ini menggambarkan alur pengguna. Nilai kolom penyimpanan mengikuti kontrak tabel.
+Status ini menggambarkan alur pengguna. Implementasi registrasi pada branch task menerapkan status `pending_verification` pada tenant dan user sekaligus; keduanya menjadi `active` pada UF-AUT-003.
 
 SM-AUT-002 · Token reset kata sandi
 
@@ -47,6 +47,8 @@ stateDiagram-v2
     expired --> [*]
 ```
 
+Implementasi menyimpan state ini di tabel `auth_sessions`. `resolve_identity` membaca baris yang masih hidup pada setiap permintaan, sehingga `revoked` dan `expired` benar-benar menolak permintaan berikutnya.
+
 SM-AUT-005 · Siklus akun
 
 ```mermaid
@@ -56,3 +58,5 @@ stateDiagram-v2
     active --> active: masih pemilik tunggal workspace aktif
     deactivated --> [*]
 ```
+
+Implementasi menolak transisi dengan 409 `ACCOUNT_OWNERSHIP_CONFLICT` bila pemilik aktif tinggal satu, lalu mencabut semua sesi dan token terbuka dengan retensi 30 hari pada audit.

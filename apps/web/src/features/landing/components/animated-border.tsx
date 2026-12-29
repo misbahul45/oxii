@@ -27,11 +27,7 @@ export function AnimatedBorder({
         aria-hidden="true"
         width="100%"
         height="100%"
-        className="
-          pointer-events-none
-          absolute inset-0 z-20
-          size-full overflow-visible
-        "
+        className="pointer-events-none absolute inset-0 z-20 size-full overflow-visible"
       >
         <defs>
           <linearGradient id={gradientId} x1="0%" y1="0%" x2="100%" y2="100%">

@@ -1048,5 +1048,45 @@
     "id": "DB-SQL-146",
     "status": "REUSE_EXISTING",
     "revision": "LangGraph"
+  },
+  {
+    "name": "auth_tokens",
+    "owner": "IDENTITY AND WORKSPACE",
+    "feature": "FG-02",
+    "id": "DB-SQL-147",
+    "status": "CREATE_NOW",
+    "revision": "b7f1c4d92e30"
+  },
+  {
+    "name": "auth_email_deliveries",
+    "owner": "IDENTITY AND WORKSPACE",
+    "feature": "FG-02",
+    "id": "DB-SQL-148",
+    "status": "CREATE_NOW",
+    "revision": "b7f1c4d92e30"
+  },
+  {
+    "name": "auth_idempotency_records",
+    "owner": "IDENTITY AND WORKSPACE",
+    "feature": "FG-02",
+    "id": "DB-SQL-149",
+    "status": "CREATE_NOW",
+    "revision": "b7f1c4d92e30"
+  },
+  {
+    "name": "auth_sessions",
+    "owner": "IDENTITY AND WORKSPACE",
+    "feature": "FG-02",
+    "id": "DB-SQL-150",
+    "status": "CREATE_NOW",
+    "revision": "b7f1c4d92e30"
+  },
+  {
+    "name": "auth_rate_limit_buckets",
+    "owner": "IDENTITY AND WORKSPACE",
+    "feature": "FG-02",
+    "id": "DB-SQL-151",
+    "status": "CREATE_NOW",
+    "revision": "b7f1c4d92e30"
   }
 ]

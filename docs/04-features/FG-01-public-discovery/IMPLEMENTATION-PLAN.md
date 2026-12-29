@@ -81,7 +81,7 @@ Rute [`/`](../../../apps/web/src/app/(public)/page.tsx) menyajikan ringkasan pro
 
 [Pengendali animasi](../../../apps/web/src/features/landing/components/landing-motion.tsx) mengukur dua posisi tetap untuk satu logo yang bergerak. ScrollTrigger memberi satu progres untuk kedua arah. Prototipe GSAP Flip dan overlay mencapai geometri yang setara pada lebar 390 dan 1440 piksel. Implementasi memilih overlay karena kedua posisi dapat diukur ulang tanpa memindahkan elemen logo di DOM. Navigasi tersedia langsung saat pengguna memilih reduced motion atau mematikan JavaScript.
 
-Bukti frontend tercatat di [uji geometri](../../../apps/web/src/features/landing/lib/logo-geometry.test.ts), [uji demo](../../../apps/web/src/features/landing/components/workflow-showcase.test.tsx), dan [E2E landing](../../../apps/web/e2e/landing.spec.ts). Pengujian Docker mencakup scroll bolak-balik, resize, reload, menu keyboard, reduced motion, serta akses tanpa JavaScript. Delapan E2E lulus di Chromium. Pemeriksaan navigasi dan scroll juga lulus di Firefox dan WebKit. `bun run check` lulus. `bun run check:ci` berhenti karena format `globals.css` yang sudah ada saat pekerjaan dimulai.
+Bukti frontend tercatat di [uji demo](../../../apps/web/src/features/landing/components/workflow-showcase.test.tsx) dan [E2E landing](../../../apps/web/e2e/landing.spec.ts), yang memeriksa hero publik, tautan CTA, gulir ke seksi, kemunculan seksi, permukaan header mengambang, menu keyboard, reduced motion, serta akses tanpa JavaScript. Suite E2E Docker berisi 19 tes dan semuanya lulus di Chromium: 8 authentication, 2 development, 7 landing, 2 typography.
 
 ### TASK-PUB-002 — membuka panduan penggunaan dan informasi privasi
 

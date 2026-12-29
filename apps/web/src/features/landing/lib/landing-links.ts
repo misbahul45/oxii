@@ -23,7 +23,7 @@ export const landingLinks = [
 
 export const landingRoutes = {
   login: '/login',
-  register: '/login',
+  register: '/authentication',
   workspace: '/dashboard',
   settings: '/settings',
 } as const

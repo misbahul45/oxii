@@ -13,15 +13,14 @@ test('loads display, interface, and technical fonts and preserves landing layout
   page,
 }) => {
   await page.goto('/')
-  await expect(page.locator('[data-cinematic]')).toBeAttached()
+  await expect(page.locator('[data-oxii-header]')).toBeAttached()
 
   const roles = [
-    ['#hero-title', /space.?grotesk/i, '700'],
-    ['#product-title', /space.?grotesk/i, '600'],
-    ['[data-hero-copy] > p', /geist(?![\s_-]*mono)/i, '400'],
-    ['[data-hero-copy] [data-slot=button]', /geist(?![\s_-]*mono)/i, '500'],
-    ['nav[aria-label=Primary] a[href="#product"]', /geist(?![\s_-]*mono)/i, '500'],
-    ['.landing-workspace time', /geist[\s_-]*mono/i, '400'],
+    ['main h1', /space.?grotesk/i, '600'],
+    ['#product h2', /space.?grotesk/i, '600'],
+    ['[data-oxii-hero] p', /geist(?![\\s_-]*mono)/i, '400'],
+    ['[data-oxii-hero] [data-slot=button]', /geist(?![\\s_-]*mono)/i, '600'],
+    ['nav[aria-label="Main navigation"] a[href="#product"]', /geist(?![\\s_-]*mono)/i, '500'],
   ] as const
 
   for (const [selector, family, weight] of roles) {
@@ -39,9 +38,20 @@ test('loads display, interface, and technical fonts and preserves landing layout
     expect(loaded).toBe(true)
   }
 
+  const technicalFamily = await page.evaluate(() => {
+    const probe = document.createElement('span')
+    probe.className = 'font-mono'
+    probe.textContent = '0'
+    document.body.append(probe)
+    const family = getComputedStyle(probe).fontFamily
+    probe.remove()
+    return family
+  })
+  expect(technicalFamily).toMatch(/geist[\s_-]*mono/i)
+
   for (const viewport of viewports) {
     await page.setViewportSize(viewport)
-    const hero = page.locator('#hero-title')
+    const hero = page.getByRole('heading', { level: 1 })
     await expect(hero).toBeVisible()
     await expect.poll(() => hero.evaluate((node) => node.scrollWidth - node.clientWidth)).toBe(0)
     expect(
@@ -56,12 +66,12 @@ test('renders sign-in heading with Space Grotesk and interface controls with Gei
   page,
 }) => {
   await page.goto('/login')
-  await expect(page.getByRole('heading', { name: 'Sign in to OXII', level: 1 })).toHaveCSS(
+  await expect(page.getByRole('heading', { name: 'Masuk ke OXII', level: 1 })).toHaveCSS(
     'font-family',
     /space.?grotesk/i,
   )
   await expect(page.getByLabel('Email')).toHaveCSS('font-family', /geist(?![\s_-]*mono)/i)
-  await expect(page.getByRole('button', { name: 'Sign in' })).toHaveCSS(
+  await expect(page.getByRole('button', { name: 'Masuk', exact: true })).toHaveCSS(
     'font-family',
     /geist(?![\s_-]*mono)/i,
   )

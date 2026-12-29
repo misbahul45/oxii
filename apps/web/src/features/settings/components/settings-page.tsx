@@ -3,11 +3,13 @@
 import { requireAuth } from '@/lib/auth/route-guard'
 import { useEffect } from 'react'
 import { useRouter } from 'next/navigation'
+import Link from 'next/link'
 import { Card, CardContent, CardHeader } from '@/components/ui/card'
 import { api } from '@oxii/api-client'
 import { useQuery } from '@tanstack/react-query'
 import { Loader2 } from 'lucide-react'
 import { Badge } from '@/components/ui/badge'
+import { UploadCard } from '@/features/uploads/components/upload-card'
 
 export default function SettingsPage() {
   const router = useRouter()
@@ -94,6 +96,25 @@ export default function SettingsPage() {
             </div>
           </CardContent>
         </Card>
+        <Card>
+          <CardHeader>
+            <h2 className="text-lg font-semibold">Akun</h2>
+          </CardHeader>
+          <CardContent>
+            <Link
+              href="/account/security"
+              className="inline-flex min-h-11 items-center gap-2 rounded-lg font-medium text-primary underline-offset-4 hover:underline"
+            >
+              Keamanan akun
+              <span className="text-sm font-normal text-muted-foreground">
+                Sesi aktif dan penonaktifan akun
+              </span>
+            </Link>
+          </CardContent>
+        </Card>
+        <div className="mt-4">
+          <UploadCard />
+        </div>
       </div>
     </main>
   )

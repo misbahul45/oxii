@@ -16,15 +16,7 @@ export function LandingPage({ hasSession }: LandingPageProps) {
     <LandingMotion>
       <a
         href="#main-content"
-        className="
-          fixed top-3 left-3 z-[100]
-          -translate-y-40 rounded-xl
-          bg-primary px-5 py-3
-          text-sm font-semibold
-          text-primary-foreground
-          transition-transform
-          focus:translate-y-0
-        "
+        className="fixed top-3 left-3 z-[100] -translate-y-40 rounded-xl bg-primary px-5 py-3 text-sm font-semibold text-primary-foreground transition-transform focus:translate-y-0"
       >
         Skip to content
       </a>

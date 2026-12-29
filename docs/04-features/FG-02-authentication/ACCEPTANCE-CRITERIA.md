@@ -43,4 +43,12 @@ BDD membuktikan jalur diterima, validasi, otorisasi, dan retry. Spesifikasi teta
 
 - Kredensial benar untuk user dan tenant aktif menghasilkan token sesi yang diikat ke identitas dan tenant tersebut; web memvalidasi respons dan menetapkan cookie sesi.
 - Login berhasil mencatat audit `auth.login`. Kredensial salah atau user/tenant tidak aktif menerima respons generik, tidak memperoleh token, dan tidak mengetahui apakah akun terdaftar.
-- Endpoint dan halaman sudah ada pada baseline. Kriteria ini menjadi test plan terdaftar; belum ada bukti uji khusus yang dijalankan untuk alur baru.
+- Endpoint dan halaman sudah ada pada baseline. Kriteria ini menjadi test plan terdaftar; bukti khusus alur baru tercatat pada [TEST-PLAN.md](TEST-PLAN.md).
+
+## Status bukti pada branch task
+
+Perubahan implementasi belum di-commit, sehingga tidak ada kriteria di atas yang dinyatakan terpenuhi permanen.
+
+- Seluruh 49 tes integrasi API lulus di Docker. Verifikasi OpenAPI dan klien hasil generasi lulus untuk 20 path.
+- Sebanyak 17 tes unit transport Resend memakai simulasi HTTP. Belum ada email yang dikirim ke penerima nyata.
+- [Rencana pengujian dan catatan review](TEST-PLAN.md) membedakan bukti browser, integrasi, dan prasyarat produksi.

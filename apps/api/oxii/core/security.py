@@ -34,6 +34,7 @@ class Identity:
     email: str
     role: str
     source: str = "service"
+    session_id: uuid.UUID | None = None
 
 
 def hash_password(password: str) -> str:
@@ -55,6 +56,7 @@ def create_session_token(
     role: str,
     secret: str,
     ttl_seconds: int,
+    session_id: uuid.UUID,
 ) -> str:
     now = datetime.now(UTC)
     payload: dict[str, Any] = {
@@ -66,7 +68,7 @@ def create_session_token(
         "aud": SESSION_AUDIENCE,
         "iat": int(now.timestamp()),
         "exp": int((now + timedelta(seconds=ttl_seconds)).timestamp()),
-        "jti": str(uuid.uuid4()),
+        "jti": str(session_id),
     }
     return jwt.encode(payload, secret, algorithm=JWT_ALGORITHM)
 
@@ -81,7 +83,7 @@ def decode_session_token(token: str, secret: str) -> Identity:
             algorithms=[JWT_ALGORITHM],
             audience=SESSION_AUDIENCE,
             issuer=SESSION_ISSUER,
-            options={"require": ["sub", "tid", "exp", "iat"]},
+            options={"require": ["sub", "tid", "exp", "iat", "jti"]},
         )
     except InvalidTokenError as exc:
         raise UnauthorizedError("Invalid or expired session") from exc
@@ -92,6 +94,7 @@ def decode_session_token(token: str, secret: str) -> Identity:
             email=str(payload.get("email", "")),
             role=str(payload.get("role", "member")),
             source="session",
+            session_id=uuid.UUID(str(payload["jti"])),
         )
     except (ValueError, KeyError) as exc:
         raise UnauthorizedError("Malformed session token") from exc

@@ -332,7 +332,7 @@
     "feature": "FG-02",
     "start": "active",
     "end": "revoked",
-    "table": "sessions",
+    "table": "auth_sessions",
     "api": "API-AUT-004"
   },
   {

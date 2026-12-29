@@ -75,8 +75,20 @@ class Settings(BaseSettings):
     internal_api_secret: SecretStr = SecretStr("")
     session_secret: SecretStr = SecretStr("")
     session_ttl_seconds: int = 60 * 60 * 8
+    auth_verification_ttl_seconds: int = 60 * 60 * 24
+    auth_reset_ttl_seconds: int = 60 * 60
+    auth_idempotency_ttl_seconds: int = 60 * 60 * 24
+    auth_registration_rate_limit_per_hour: int = 10
+    auth_reset_rate_limit_per_hour: int = 5
+    auth_delivery_max_attempts: int = 5
+    auth_delivery_claim_seconds: int = 120
+    auth_deactivation_retention_days: int = 30
     demo_email: str = "demo@oxii.local"
     demo_password_hash: SecretStr = SecretStr("")
+
+    resend_api_key: SecretStr = SecretStr("")
+    resend_from_email: str = ""
+    resend_dev_recipient: str = "delivered@resend.dev"
 
     llm_provider: LLMProvider = LLMProvider.MOCK
     llm_model: str = "mock-oxii-reasoner-v1"
@@ -130,11 +142,61 @@ class Settings(BaseSettings):
             raise ValueError("DEMO_EMAIL must be a valid email address")
         return email
 
+    @field_validator("resend_dev_recipient")
+    @classmethod
+    def _validate_resend_dev_recipient(cls, value: str) -> str:
+        email = value.strip().lower()
+        if "@" not in email or not email.endswith("@resend.dev") or len(email) > 320:
+            raise ValueError("RESEND_DEV_RECIPIENT must be a single @resend.dev mailbox")
+        return email
+
     @field_validator("session_ttl_seconds")
     @classmethod
     def _validate_session_ttl(cls, value: int) -> int:
         if not 60 <= value <= 60 * 60 * 24 * 7:
             raise ValueError("SESSION_TTL_SECONDS must be between 60 and 604800")
+        return value
+
+    @field_validator("auth_verification_ttl_seconds", "auth_reset_ttl_seconds")
+    @classmethod
+    def _validate_auth_token_ttl(cls, value: int) -> int:
+        if not 60 <= value <= 60 * 60 * 24 * 7:
+            raise ValueError("Authentication token lifetimes must be between 60 and 604800 seconds")
+        return value
+
+    @field_validator("auth_idempotency_ttl_seconds")
+    @classmethod
+    def _validate_auth_idempotency_ttl(cls, value: int) -> int:
+        if not 60 <= value <= 60 * 60 * 24 * 30:
+            raise ValueError("AUTH_IDEMPOTENCY_TTL_SECONDS must be between 60 and 2592000")
+        return value
+
+    @field_validator("auth_registration_rate_limit_per_hour", "auth_reset_rate_limit_per_hour")
+    @classmethod
+    def _validate_auth_rate_limit(cls, value: int) -> int:
+        if not 1 <= value <= 1000:
+            raise ValueError("Authentication rate limits must be between 1 and 1000 per hour")
+        return value
+
+    @field_validator("auth_delivery_max_attempts")
+    @classmethod
+    def _validate_auth_delivery_attempts(cls, value: int) -> int:
+        if not 1 <= value <= 10:
+            raise ValueError("AUTH_DELIVERY_MAX_ATTEMPTS must be between 1 and 10")
+        return value
+
+    @field_validator("auth_delivery_claim_seconds")
+    @classmethod
+    def _validate_auth_claim_window(cls, value: int) -> int:
+        if not 30 <= value <= 3600:
+            raise ValueError("AUTH_DELIVERY_CLAIM_SECONDS must be between 30 and 3600")
+        return value
+
+    @field_validator("auth_deactivation_retention_days")
+    @classmethod
+    def _validate_auth_retention(cls, value: int) -> int:
+        if not 1 <= value <= 3650:
+            raise ValueError("AUTH_DEACTIVATION_RETENTION_DAYS must be between 1 and 3650")
         return value
 
     @model_validator(mode="after")

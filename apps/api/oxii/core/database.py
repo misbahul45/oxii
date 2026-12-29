@@ -57,10 +57,11 @@ def import_models() -> None:
     """Import model modules so SQLAlchemy metadata is complete."""
     from oxii.modules.accounts import models as accounts
     from oxii.modules.audit import models as audit
+    from oxii.modules.auth import models as auth
     from oxii.modules.foundation import models as foundation
     from oxii.modules.jobs import models as jobs
 
-    _ = accounts, audit, foundation, jobs
+    _ = accounts, audit, auth, foundation, jobs
 
 
 async def session_scope(

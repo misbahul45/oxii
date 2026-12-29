@@ -53,7 +53,10 @@ services:
   api:
     <<: *development
     user: vscode
-    command: uv run --locked uvicorn main:app --host 0.0.0.0 --port 8000 --reload
+    env_file:
+      - path: ${OXII_RESEND_ENV_FILE:-.env.resend}
+        required: false
+    command: uv run --locked uvicorn main:app --host 0.0.0.0 --port 8000 --reload --reload-exclude tests --reload-exclude .venv
     working_dir: /workspace/apps/api
     ports:
       - "127.0.0.1:8000:8000"

@@ -54,8 +54,7 @@ const scenarios: Scenario[] = [
       },
       Execute: {
         title: 'Analyze business activity',
-        detail:
-          'The simulated workflow reviews sample sales, inventory, and unfinished tasks.',
+        detail: 'The simulated workflow reviews sample sales, inventory, and unfinished tasks.',
       },
       Inspect: {
         title: 'Your weekly review is ready',
@@ -94,8 +93,7 @@ const scenarios: Scenario[] = [
       },
       Execute: {
         title: 'Organize outstanding work',
-        detail:
-          'The simulated workflow groups tasks by status and identifies unresolved items.',
+        detail: 'The simulated workflow groups tasks by status and identifies unresolved items.',
       },
       Inspect: {
         title: 'Your handoff is ready',
@@ -116,46 +114,20 @@ function ScenarioRun({ scenario }: { scenario: Scenario }) {
     <div className="p-4 sm:p-8 lg:p-10">
       <ol
         aria-label="Workflow stages"
-        className="
-          flex flex-col items-stretch
-          justify-center gap-3
-          sm:flex-row sm:items-center
-          sm:gap-4
-        "
+        className="flex flex-col items-stretch justify-center gap-3 sm:flex-row sm:items-center sm:gap-4"
       >
         {stages.map(({ label, icon: Icon }, index) => (
-          <li
-            key={label}
-            className="
-              flex min-w-0 flex-col
-              items-center gap-3
-              sm:flex-row sm:gap-4
-            "
-          >
+          <li key={label} className="flex min-w-0 flex-col items-center gap-3 sm:flex-row sm:gap-4">
             <Button
               type="button"
               variant="outline"
               aria-pressed={active === label}
               onClick={() => setActive(label)}
               className={cn(
-                `
-                  h-12 w-full rounded-xl
-                  px-5 shadow-none
-                  transition-all duration-300
-                  sm:w-auto
-                `,
+                `h-12 w-full rounded-xl px-5 shadow-none transition-all duration-300 sm:w-auto`,
                 active === label
-                  ? `
-                    border-primary bg-primary
-                    text-primary-foreground
-                    hover:bg-primary-hover
-                    hover:text-primary-foreground
-                  `
-                  : `
-                    border-border bg-background
-                    text-muted-foreground
-                    hover:text-foreground
-                  `,
+                  ? `border-primary bg-primary text-primary-foreground hover:bg-primary-hover hover:text-primary-foreground`
+                  : `border-border bg-background text-muted-foreground hover:text-foreground`,
               )}
             >
               <Icon className="size-4" />
@@ -166,10 +138,7 @@ function ScenarioRun({ scenario }: { scenario: Scenario }) {
               <ArrowRight
                 aria-hidden="true"
                 className={cn(
-                  `
-                    size-4 shrink-0 rotate-90
-                    transition-colors sm:rotate-0
-                  `,
+                  `size-4 shrink-0 rotate-90 transition-colors sm:rotate-0`,
                   index < activeIndex ? 'text-primary' : 'text-muted-foreground/50',
                 )}
               />
@@ -180,20 +149,10 @@ function ScenarioRun({ scenario }: { scenario: Scenario }) {
 
       <div
         aria-hidden="true"
-        className="
-          mx-auto mt-8 h-1
-          max-w-xl overflow-hidden
-          rounded-full bg-border
-        "
+        className="mx-auto mt-8 h-1 max-w-xl overflow-hidden rounded-full bg-border"
       >
         <div
-          className="
-            h-full rounded-full
-            bg-linear-to-r
-            from-brand-amber to-brand-orange
-            transition-[width]
-            duration-500 ease-out
-          "
+          className="h-full rounded-full bg-linear-to-r from-brand-amber to-brand-orange transition-[width] duration-500 ease-out"
           style={{
             width: `${((activeIndex + 1) / stages.length) * 100}%`,
           }}
@@ -202,58 +161,25 @@ function ScenarioRun({ scenario }: { scenario: Scenario }) {
 
       <div
         aria-live="polite"
-        className="
-          mt-8 min-h-52 rounded-2xl
-          border border-border
-          bg-background p-5 sm:p-8
-        "
+        className="mt-8 min-h-52 rounded-2xl border border-border bg-background p-5 sm:p-8"
       >
-        <div
-          className="
-            flex flex-wrap items-center
-            justify-between gap-3
-          "
-        >
+        <div className="flex flex-wrap items-center justify-between gap-3">
           <span className="font-mono text-xs text-muted-foreground">{scenario.job}</span>
 
           {active === 'Inspect' && (
-            <span
-              className="
-                flex items-center gap-1.5
-                text-xs font-medium text-success
-              "
-            >
+            <span className="flex items-center gap-1.5 text-xs font-medium text-success">
               <CircleCheck className="size-4" />
               Ready to review
             </span>
           )}
         </div>
 
-        <div
-          key={active}
-          className="
-            mt-5 animate-in
-            fade-in slide-in-from-bottom-2
-            duration-300
-          "
-        >
-          <h3
-            className="
-              font-heading text-2xl
-              font-semibold tracking-tight
-              sm:text-3xl
-            "
-          >
+        <div key={active} className="mt-5 animate-in duration-300 fade-in slide-in-from-bottom-2">
+          <h3 className="font-heading text-2xl font-semibold tracking-tight sm:text-3xl">
             {current.title}
           </h3>
 
-          <p
-            className="
-              mt-3 max-w-xl
-              text-base leading-7
-              text-muted-foreground
-            "
-          >
+          <p className="mt-3 max-w-xl text-base leading-7 text-muted-foreground">
             {current.detail}
           </p>
         </div>
@@ -264,21 +190,8 @@ function ScenarioRun({ scenario }: { scenario: Scenario }) {
 
 export function WorkflowShowcase() {
   return (
-    <AnimatedBorder
-      className="
-        min-w-0 overflow-hidden bg-card
-        shadow-[0_24px_80px_rgba(0,0,0,0.05)]
-        dark:shadow-[0_24px_80px_rgba(0,0,0,0.2)]
-      "
-    >
-      <div
-        className="
-          flex flex-wrap items-center
-          justify-between gap-3
-          border-b border-border
-          px-5 py-4 sm:px-8
-        "
-      >
+    <AnimatedBorder className="min-w-0 overflow-hidden bg-card shadow-[0_24px_80px_rgba(0,0,0,0.05)] dark:shadow-[0_24px_80px_rgba(0,0,0,0.2)]">
+      <div className="flex flex-wrap items-center justify-between gap-3 border-b border-border px-5 py-4 sm:px-8">
         <div className="flex items-center gap-3">
           <div aria-hidden="true" className="flex gap-1.5">
             <span className="size-2.5 rounded-full bg-brand-orange" />
@@ -299,22 +212,10 @@ export function WorkflowShowcase() {
           <TabsList
             aria-label="Example scenarios"
             variant="line"
-            className="
-              grid h-auto w-full
-              grid-cols-1 gap-2
-              sm:grid-cols-3
-            "
+            className="grid h-auto w-full grid-cols-1 gap-2 sm:grid-cols-3"
           >
             {scenarios.map(({ id, label }) => (
-              <TabsTrigger
-                key={id}
-                value={id}
-                className="
-                  h-11 min-w-0
-                  px-2 text-sm
-                  font-medium
-                "
-              >
+              <TabsTrigger key={id} value={id} className="h-11 min-w-0 px-2 text-sm font-medium">
                 {label}
               </TabsTrigger>
             ))}

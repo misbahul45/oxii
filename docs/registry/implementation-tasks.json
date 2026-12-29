@@ -35,7 +35,11 @@
       "K6-AUT-001"
     ],
     "plan": "04-features/FG-02-authentication/IMPLEMENTATION-PLAN.md",
-    "evidence": [],
+    "evidence": [
+      "Docker registration validation and landing CTA tests passed. See FG-02 TEST-PLAN.md for the scope of browser simulations.",
+      "Resend transport passed 17 mocked unit tests. Delivery regression suite passed 15 integration tests including post-response dispatch. No live emails.",
+      "OpenAPI client verified across 20 paths. Changes pending commit and PM review."
+    ],
     "dependencies": [],
     "sprint": "P1-02",
     "evidence_expected": [
@@ -1006,7 +1010,9 @@
       "K6-AUT-002"
     ],
     "plan": "04-features/FG-02-authentication/IMPLEMENTATION-PLAN.md",
-    "evidence": [],
+    "evidence": [
+      "Docker checks on the shared TASK-AUT-001 working tree cover generic reset requests, password replacement and session invalidation. See FG-02 TEST-PLAN.md. Separate story review pending."
+    ],
     "dependencies": [],
     "sprint": "P1-02",
     "evidence_expected": [
@@ -1954,7 +1960,9 @@
       "K6-AUT-003"
     ],
     "plan": "04-features/FG-02-authentication/IMPLEMENTATION-PLAN.md",
-    "evidence": [],
+    "evidence": [
+      "Docker checks on the shared TASK-AUT-001 working tree cover single-use activation of tenant and owner, rejection of expired tokens. See FG-02 TEST-PLAN.md. Separate story review pending."
+    ],
     "dependencies": [],
     "sprint": "P1-03",
     "evidence_expected": [
@@ -1977,7 +1985,9 @@
       "K6-AUT-004"
     ],
     "plan": "04-features/FG-02-authentication/IMPLEMENTATION-PLAN.md",
-    "evidence": [],
+    "evidence": [
+      "Docker checks on the shared TASK-AUT-001 working tree cover revocation blocking protected requests and tenant-scoped session listing. See FG-02 TEST-PLAN.md. Separate story review pending."
+    ],
     "dependencies": [],
     "sprint": "P1-04",
     "evidence_expected": [
@@ -2000,7 +2010,9 @@
       "K6-AUT-005"
     ],
     "plan": "04-features/FG-02-authentication/IMPLEMENTATION-PLAN.md",
-    "evidence": [],
+    "evidence": [
+      "Docker checks on the shared TASK-AUT-001 working tree cover sole-owner rejection, disabled login and recorded retention. See FG-02 TEST-PLAN.md. Separate story review pending."
+    ],
     "dependencies": [],
     "sprint": "P1-05",
     "evidence_expected": [
@@ -2151,7 +2163,9 @@
       "K6-AUT-006"
     ],
     "plan": "04-features/FG-02-authentication/IMPLEMENTATION-PLAN.md",
-    "evidence": [],
+    "evidence": [
+      "Docker checks on the shared TASK-AUT-001 working tree cover login for the demo user and rejection of pending accounts. See FG-02 TEST-PLAN.md. Separate story review pending."
+    ],
     "dependencies": [],
     "sprint": "P1-06",
     "evidence_expected": [

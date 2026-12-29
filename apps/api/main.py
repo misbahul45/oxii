@@ -9,6 +9,9 @@ from fastapi import FastAPI
 
 from oxii.api.agents_router import router as agents_router
 from oxii.api.auth_router import router as auth_router
+from oxii.api.auth_sessions_router import router as auth_sessions_router
+from oxii.api.authentication_router import internal_router as internal_authentication_router
+from oxii.api.authentication_router import router as authentication_router
 from oxii.api.jobs_router import internal_router as internal_jobs_router
 from oxii.api.jobs_router import router as jobs_router
 from oxii.api.middleware import RequestContextMiddleware
@@ -74,6 +77,13 @@ def create_app() -> FastAPI:
     app.include_router(agents_router, prefix="/api/v1/agents", tags=["agents"])
     app.include_router(system_router, prefix="/api/v1/system", tags=["system"])
     app.include_router(auth_router, prefix="/api/v1/auth", tags=["auth"])
+    app.include_router(auth_sessions_router, prefix="/api/v1/auth", tags=["auth"])
+    app.include_router(
+        authentication_router, prefix="/api/v1/authentication", tags=["authentication"]
+    )
+    app.include_router(
+        internal_authentication_router, prefix="/internal/auth", include_in_schema=False
+    )
 
     # Root health checks (no prefix)
     health = app.get("/health")(lambda: {"status": "ok"})

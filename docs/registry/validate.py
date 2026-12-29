@@ -211,8 +211,65 @@ for key, feature in features.items():
 for flow in registries["user-flows"]:
     if flow["id"] not in pages_by_flow:
         raise ValueError(f"{flow['id']} has no page")
+
+
+def markdown_links(text):
+    for opening in re.finditer(r"\]\(", text):
+        position = opening.end()
+        start = position
+        depth = 1
+        while position < len(text):
+            character = text[position]
+            if character == "(":
+                depth += 1
+            elif character == ")":
+                depth -= 1
+                if depth == 0:
+                    break
+            position += 1
+        if depth != 0:
+            continue
+        target = text[start:position].strip()
+        if target.startswith("<") and target.endswith(">"):
+            target = target[1:-1]
+        if target:
+            yield target.split()[0]
+
+
+def heading_anchors(text):
+    anchors = set()
+    seen = {}
+    for line in text.splitlines():
+        match = re.match(r"^#{1,6}\s+(.*)$", line)
+        if not match:
+            continue
+        title = re.sub(r"`", "", match.group(1))
+        title = re.sub(r"\[([^\]]*)\]\([^)]*\)", r"\1", title)
+        slug = re.sub(r"[^\w\- ]", "", title.strip().lower()).replace(" ", "-")
+        index = seen.get(slug, 0)
+        seen[slug] = index + 1
+        anchors.add(slug if index == 0 else f"{slug}-{index}")
+    return anchors
+
+
+def assert_anchor(path, file_path, link):
+    if file_path.suffix != ".md":
+        return
+    anchor = link.partition("#")[2]
+    if anchor and anchor not in heading_anchors(file_path.read_text()):
+        raise ValueError(f"{path}: missing anchor {link}")
+
+
 for path in root.rglob("*.md"):
-    for link in re.findall(r"\]\(([^)#\s]+)", path.read_text()):
-        if "://" not in link and not (path.parent / link).exists():
+    for link in markdown_links(path.read_text()):
+        if "://" in link:
+            continue
+        target = link.partition("#")[0]
+        if not target:
+            assert_anchor(path, path, link)
+            continue
+        resolved = path.parent / target
+        if not resolved.exists():
             raise FileNotFoundError(f"{path}: {link}")
-print(f"{len(features)} features, {len(records)} records, links and dependency graph OK")
+        assert_anchor(path, resolved, link)
+print(f"{len(features)} features, {len(records)} records, links, anchors and dependency graph OK")

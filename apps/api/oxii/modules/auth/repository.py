@@ -1,11 +1,37 @@
 from __future__ import annotations
 
 import uuid
+from datetime import datetime, timedelta
 
-from sqlalchemy import select
+from sqlalchemy import func, select, text
 from sqlalchemy.ext.asyncio import AsyncSession
 
 from oxii.modules.accounts.models import Tenant, User
+from oxii.modules.auth.models import (
+    AuthEmailDelivery,
+    AuthIdempotencyRecord,
+    AuthRateLimitBucket,
+    AuthSession,
+    AuthToken,
+)
+
+_RATE_LIMIT_UPSERT = text(
+    """
+    INSERT INTO auth_rate_limit_buckets (bucket, window_started_at, hits, expires_at)
+    VALUES (:bucket, :now, 1, :expires_at)
+    ON CONFLICT (bucket) DO UPDATE SET
+        hits = CASE
+            WHEN auth_rate_limit_buckets.window_started_at <= :window_start
+            THEN 1 ELSE auth_rate_limit_buckets.hits + 1 END,
+        window_started_at = CASE
+            WHEN auth_rate_limit_buckets.window_started_at <= :window_start
+            THEN :now ELSE auth_rate_limit_buckets.window_started_at END,
+        expires_at = CASE
+            WHEN auth_rate_limit_buckets.window_started_at <= :window_start
+            THEN :expires_at ELSE auth_rate_limit_buckets.expires_at END
+    RETURNING hits
+    """
+)
 
 
 async def get_user_by_email(session: AsyncSession, email: str) -> User | None:
@@ -36,3 +62,282 @@ async def get_tenant_by_id(session: AsyncSession, tenant_id: uuid.UUID) -> Tenan
 async def get_tenant_by_slug(session: AsyncSession, slug: str) -> Tenant | None:
     result = await session.execute(select(Tenant).where(Tenant.slug == slug))
     return result.scalar_one_or_none()
+
+
+async def lock_user(session: AsyncSession, user_id: uuid.UUID) -> User | None:
+    result = await session.execute(select(User).where(User.id == user_id).with_for_update())
+    return result.scalar_one_or_none()
+
+
+async def count_active_owners(session: AsyncSession, tenant_id: uuid.UUID) -> int:
+    total = await session.scalar(
+        select(func.count())
+        .select_from(User)
+        .where(User.tenant_id == tenant_id, User.role == "owner", User.status == "active")
+    )
+    return int(total or 0)
+
+
+async def create_session(
+    session: AsyncSession,
+    *,
+    session_id: uuid.UUID,
+    tenant_id: uuid.UUID,
+    user_id: uuid.UUID,
+    expires_at: datetime,
+) -> AuthSession:
+    entry = AuthSession(
+        id=session_id,
+        tenant_id=tenant_id,
+        user_id=user_id,
+        expires_at=expires_at,
+    )
+    session.add(entry)
+    await session.flush()
+    return entry
+
+
+async def get_live_session(session: AsyncSession, session_id: uuid.UUID) -> AuthSession | None:
+    result = await session.execute(
+        select(AuthSession).where(
+            AuthSession.id == session_id,
+            AuthSession.revoked_at.is_(None),
+            AuthSession.expires_at > func.now(),
+        )
+    )
+    return result.scalar_one_or_none()
+
+
+async def get_session_record(
+    session: AsyncSession, session_id: uuid.UUID, *, for_update: bool = False
+) -> AuthSession | None:
+    stmt = select(AuthSession).where(AuthSession.id == session_id)
+    if for_update:
+        stmt = stmt.with_for_update()
+    result = await session.execute(stmt)
+    return result.scalar_one_or_none()
+
+
+async def revoke_session(
+    session: AsyncSession,
+    *,
+    session_id: uuid.UUID,
+    reason: str,
+    revoked_at: datetime,
+) -> bool:
+    record = (
+        await session.execute(
+            select(AuthSession).where(AuthSession.id == session_id).with_for_update()
+        )
+    ).scalar_one_or_none()
+    if record is None or record.revoked_at is not None:
+        return False
+    record.revoked_at = revoked_at
+    record.revoked_reason = reason
+    await session.flush()
+    return True
+
+
+async def revoke_user_sessions(
+    session: AsyncSession,
+    *,
+    user_id: uuid.UUID,
+    reason: str,
+    revoked_at: datetime,
+) -> int:
+    records = (
+        (
+            await session.execute(
+                select(AuthSession)
+                .where(AuthSession.user_id == user_id, AuthSession.revoked_at.is_(None))
+                .with_for_update()
+            )
+        )
+        .scalars()
+        .all()
+    )
+    for record in records:
+        record.revoked_at = revoked_at
+        record.revoked_reason = reason
+    if records:
+        await session.flush()
+    return len(records)
+
+
+async def create_auth_token(
+    session: AsyncSession,
+    *,
+    token_id: uuid.UUID,
+    tenant_id: uuid.UUID,
+    user_id: uuid.UUID,
+    purpose: str,
+    token_hash: str,
+    expires_at: datetime,
+) -> AuthToken:
+    entry = AuthToken(
+        id=token_id,
+        tenant_id=tenant_id,
+        user_id=user_id,
+        purpose=purpose,
+        token_hash=token_hash,
+        expires_at=expires_at,
+    )
+    session.add(entry)
+    await session.flush()
+    return entry
+
+
+async def get_token_by_hash(
+    session: AsyncSession, *, token_hash: str, purpose: str, for_update: bool = False
+) -> AuthToken | None:
+    stmt = select(AuthToken).where(AuthToken.token_hash == token_hash, AuthToken.purpose == purpose)
+    if for_update:
+        stmt = stmt.with_for_update()
+    result = await session.execute(stmt)
+    return result.scalar_one_or_none()
+
+
+async def revoke_open_tokens(
+    session: AsyncSession,
+    *,
+    user_id: uuid.UUID,
+    purpose: str,
+    revoked_at: datetime,
+    keep_token_id: uuid.UUID | None = None,
+) -> int:
+    conditions = [
+        AuthToken.user_id == user_id,
+        AuthToken.purpose == purpose,
+        AuthToken.consumed_at.is_(None),
+        AuthToken.revoked_at.is_(None),
+    ]
+    if keep_token_id is not None:
+        conditions.append(AuthToken.id != keep_token_id)
+    tokens = (
+        (await session.execute(select(AuthToken).where(*conditions).with_for_update()))
+        .scalars()
+        .all()
+    )
+    for token in tokens:
+        token.revoked_at = revoked_at
+    if tokens:
+        await session.flush()
+    return len(tokens)
+
+
+async def create_delivery(
+    session: AsyncSession,
+    *,
+    delivery_id: uuid.UUID,
+    tenant_id: uuid.UUID,
+    user_id: uuid.UUID,
+    token_id: uuid.UUID,
+    purpose: str,
+    recipient: str,
+    next_attempt_at: datetime,
+) -> AuthEmailDelivery:
+    entry = AuthEmailDelivery(
+        id=delivery_id,
+        tenant_id=tenant_id,
+        user_id=user_id,
+        token_id=token_id,
+        purpose=purpose,
+        recipient=recipient,
+        next_attempt_at=next_attempt_at,
+    )
+    session.add(entry)
+    await session.flush()
+    return entry
+
+
+async def get_delivery_for_update(
+    session: AsyncSession, delivery_id: uuid.UUID
+) -> AuthEmailDelivery | None:
+    result = await session.execute(
+        select(AuthEmailDelivery).where(AuthEmailDelivery.id == delivery_id).with_for_update()
+    )
+    return result.scalar_one_or_none()
+
+
+async def list_due_deliveries(session: AsyncSession, *, limit: int) -> list[AuthEmailDelivery]:
+    result = await session.execute(
+        select(AuthEmailDelivery)
+        .where(
+            AuthEmailDelivery.status == "pending",
+            AuthEmailDelivery.next_attempt_at <= func.now(),
+        )
+        .order_by(AuthEmailDelivery.next_attempt_at)
+        .limit(limit)
+    )
+    return list(result.scalars().all())
+
+
+async def get_idempotency_record(session: AsyncSession, key: str) -> AuthIdempotencyRecord | None:
+    result = await session.execute(
+        select(AuthIdempotencyRecord).where(AuthIdempotencyRecord.idempotency_key == key)
+    )
+    return result.scalar_one_or_none()
+
+
+async def create_idempotency_record(
+    session: AsyncSession,
+    *,
+    key: str,
+    operation: str,
+    request_hash: str,
+    outcome: str,
+    user_id: uuid.UUID | None,
+    tenant_id: uuid.UUID | None,
+    expires_at: datetime,
+) -> AuthIdempotencyRecord:
+    entry = AuthIdempotencyRecord(
+        idempotency_key=key,
+        operation=operation,
+        request_hash=request_hash,
+        outcome=outcome,
+        user_id=user_id,
+        tenant_id=tenant_id,
+        expires_at=expires_at,
+    )
+    session.add(entry)
+    await session.flush()
+    return entry
+
+
+async def consume_rate_limit_bucket(
+    session: AsyncSession,
+    *,
+    bucket: str,
+    window_seconds: int,
+    now: datetime,
+) -> int:
+    """Increment the fixed-window counter for ``bucket`` and return the new count."""
+    result = await session.execute(
+        _RATE_LIMIT_UPSERT,
+        {
+            "bucket": bucket,
+            "now": now,
+            "window_start": now - timedelta(seconds=window_seconds),
+            "expires_at": now + timedelta(seconds=window_seconds),
+        },
+    )
+    return int(result.scalar_one())
+
+
+async def prune_expired_records(session: AsyncSession, *, limit: int) -> dict[str, int]:
+    removed: dict[str, int] = {}
+    for name, bucket_model, column in (
+        ("auth_rate_limit_buckets", AuthRateLimitBucket, AuthRateLimitBucket.expires_at),
+        ("auth_idempotency_records", AuthIdempotencyRecord, AuthIdempotencyRecord.expires_at),
+        ("auth_tokens", AuthToken, AuthToken.expires_at),
+    ):
+        targets = (
+            (await session.execute(select(bucket_model).where(column <= func.now()).limit(limit)))
+            .scalars()
+            .all()
+        )
+        for target in targets:
+            await session.delete(target)
+        removed[name] = len(targets)
+    await session.flush()
+    return removed

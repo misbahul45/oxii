@@ -11,6 +11,30 @@ import type {
   AxiosResponse
 } from 'axios';
 
+export interface AccountDeactivateData {
+  retention_days: number;
+  status: 'deactivated';
+}
+
+export interface AccountDeactivateResponse {
+  data: AccountDeactivateData;
+  request_id: string;
+}
+
+export const EmailVerifyDataValue = {
+  status: 'active',
+} as const;
+export type EmailVerifyData = typeof EmailVerifyDataValue;
+
+export interface EmailVerifyRequest {
+  token: string;
+}
+
+export interface EmailVerifyResponse {
+  data: EmailVerifyData;
+  request_id: string;
+}
+
 export type ValidationErrorCtx = { [key: string]: unknown };
 
 export interface ValidationError {
@@ -156,6 +180,7 @@ export interface PublicUser {
 }
 
 export interface LoginData {
+  session_id: string;
   token: string;
   user: PublicUser;
 }
@@ -180,6 +205,96 @@ export interface LoginResponse {
 
 export interface MeResponse {
   data: PublicUser;
+  request_id: string;
+}
+
+export const PasswordResetConfirmDataValue = {
+  status: 'password_reset',
+} as const;
+export type PasswordResetConfirmData = typeof PasswordResetConfirmDataValue;
+
+export interface PasswordResetConfirmRequest {
+  /**
+     * @minLength 12
+     * @maxLength 128
+     */
+  password: string;
+  token: string;
+}
+
+export interface PasswordResetConfirmResponse {
+  data: PasswordResetConfirmData;
+  request_id: string;
+}
+
+export const PasswordResetDataValue = {
+  status: 'reset_requested',
+} as const;
+export type PasswordResetData = typeof PasswordResetDataValue;
+
+export interface PasswordResetRequest {
+  /**
+     * @minLength 3
+     * @maxLength 320
+     */
+  email: string;
+}
+
+export interface PasswordResetResponse {
+  data: PasswordResetData;
+  request_id: string;
+}
+
+export const RegistrationDataValue = {
+  status: 'pending_verification',
+} as const;
+export type RegistrationData = typeof RegistrationDataValue;
+
+export interface RegistrationRequest {
+  /**
+     * @minLength 3
+     * @maxLength 320
+     */
+  email: string;
+  /**
+     * @minLength 12
+     * @maxLength 128
+     */
+  password: string;
+}
+
+export interface RegistrationResponse {
+  data: RegistrationData;
+  request_id: string;
+}
+
+export interface SessionSummary {
+  created_at: string;
+  current: boolean;
+  expires_at: string;
+  id: string;
+}
+
+export interface SessionListData {
+  sessions: SessionSummary[];
+}
+
+export interface SessionListResponse {
+  data: SessionListData;
+  request_id: string;
+}
+
+export interface SessionRevokeData {
+  revoked: true;
+  session_id: string;
+}
+
+export interface SessionRevokeRequest {
+  session_id: string;
+}
+
+export interface SessionRevokeResponse {
+  data: SessionRevokeData;
   request_id: string;
 }
 
@@ -250,6 +365,54 @@ export const getRunAgentApiV1AgentsRunPostUrl = () => {
 }
 
 /**
+ * @summary Deactivate the caller's account
+ */
+export const deactivateAccountApiV1AuthAccountDeactivatePost = (
+     options?: AxiosRequestConfig
+ ): Promise<AxiosResponse<AccountDeactivateResponse>> => {
+    return axios.post(
+      `/api/v1/auth/account/deactivate`,
+      undefined,options
+    );
+  }
+export const getDeactivateAccountApiV1AuthAccountDeactivatePostUrl = () => {
+
+  return axios.create({
+    baseURL: '',
+    params: null,
+  }).getUri({
+    url: `/api/v1/auth/account/deactivate`,
+    baseURL: '',
+
+
+  });
+}
+
+/**
+ * @summary Verify an email address with a single-use token
+ */
+export const verifyEmailApiV1AuthEmailVerifyPost = (
+    emailVerifyRequest: EmailVerifyRequest, options?: AxiosRequestConfig
+ ): Promise<AxiosResponse<EmailVerifyResponse>> => {
+    return axios.post(
+      `/api/v1/auth/email/verify`,
+      emailVerifyRequest,options
+    );
+  }
+export const getVerifyEmailApiV1AuthEmailVerifyPostUrl = () => {
+
+  return axios.create({
+    baseURL: '',
+    params: null,
+  }).getUri({
+    url: `/api/v1/auth/email/verify`,
+    baseURL: '',
+
+
+  });
+}
+
+/**
  * Login with email and password.
  *
  * Returns a session token and user information.
@@ -277,11 +440,8 @@ export const getLoginApiV1AuthLoginPostUrl = () => {
 }
 
 /**
- * Logout and invalidate the current session.
- *
- * In a production system, this would blacklist the token.
- * For the starter, it simply returns a success response.
- * @summary Logout and invalidate session
+ * Revoke the caller's current session and record the action.
+ * @summary Logout and invalidate the current session
  */
 export const logoutApiV1AuthLogoutPost = (
      options?: AxiosRequestConfig
@@ -324,6 +484,126 @@ export const getGetCurrentUserApiV1AuthMeGetUrl = () => {
     params: null,
   }).getUri({
     url: `/api/v1/auth/me`,
+    baseURL: '',
+
+
+  });
+}
+
+/**
+ * @summary Request a password reset link
+ */
+export const requestPasswordResetApiV1AuthPasswordResetPost = (
+    passwordResetRequest: PasswordResetRequest, options?: AxiosRequestConfig
+ ): Promise<AxiosResponse<PasswordResetResponse>> => {
+    return axios.post(
+      `/api/v1/auth/password/reset`,
+      passwordResetRequest,options
+    );
+  }
+export const getRequestPasswordResetApiV1AuthPasswordResetPostUrl = () => {
+
+  return axios.create({
+    baseURL: '',
+    params: null,
+  }).getUri({
+    url: `/api/v1/auth/password/reset`,
+    baseURL: '',
+
+
+  });
+}
+
+/**
+ * @summary Complete a password reset with a single-use token
+ */
+export const confirmPasswordResetApiV1AuthPasswordResetConfirmPost = (
+    passwordResetConfirmRequest: PasswordResetConfirmRequest, options?: AxiosRequestConfig
+ ): Promise<AxiosResponse<PasswordResetConfirmResponse>> => {
+    return axios.post(
+      `/api/v1/auth/password/reset/confirm`,
+      passwordResetConfirmRequest,options
+    );
+  }
+export const getConfirmPasswordResetApiV1AuthPasswordResetConfirmPostUrl = () => {
+
+  return axios.create({
+    baseURL: '',
+    params: null,
+  }).getUri({
+    url: `/api/v1/auth/password/reset/confirm`,
+    baseURL: '',
+
+
+  });
+}
+
+/**
+ * List the caller's sessions that are unexpired and not revoked.
+ * @summary List the caller's active sessions
+ */
+export const listSessionsApiV1AuthSessionsGet = (
+     options?: AxiosRequestConfig
+ ): Promise<AxiosResponse<SessionListResponse>> => {
+    return axios.get(
+      `/api/v1/auth/sessions`,options
+    );
+  }
+export const getListSessionsApiV1AuthSessionsGetUrl = () => {
+
+  return axios.create({
+    baseURL: '',
+    params: null,
+  }).getUri({
+    url: `/api/v1/auth/sessions`,
+    baseURL: '',
+
+
+  });
+}
+
+/**
+ * @summary Revoke one of the caller's sessions
+ */
+export const revokeSessionApiV1AuthSessionsRevokePost = (
+    sessionRevokeRequest: SessionRevokeRequest, options?: AxiosRequestConfig
+ ): Promise<AxiosResponse<SessionRevokeResponse>> => {
+    return axios.post(
+      `/api/v1/auth/sessions/revoke`,
+      sessionRevokeRequest,options
+    );
+  }
+export const getRevokeSessionApiV1AuthSessionsRevokePostUrl = () => {
+
+  return axios.create({
+    baseURL: '',
+    params: null,
+  }).getUri({
+    url: `/api/v1/auth/sessions/revoke`,
+    baseURL: '',
+
+
+  });
+}
+
+/**
+ * @summary Register an email address and password
+ */
+export const requestAuthenticationApiV1AuthenticationRequestsPost = (
+    registrationRequest: RegistrationRequest, options?: AxiosRequestConfig
+ ): Promise<AxiosResponse<RegistrationResponse>> => {
+    return axios.post(
+      `/api/v1/authentication/requests`,
+      registrationRequest,options
+    );
+  }
+export const getRequestAuthenticationApiV1AuthenticationRequestsPostUrl = () => {
+
+  return axios.create({
+    baseURL: '',
+    params: null,
+  }).getUri({
+    url: `/api/v1/authentication/requests`,
     baseURL: '',
 
 
@@ -551,9 +831,16 @@ export const getReadyCheckReadyGetUrl = () => {
 
 export type ListAgentsApiV1AgentsGetResult = AxiosResponse<ListAgentsApiV1AgentsGet200>
 export type RunAgentApiV1AgentsRunPostResult = AxiosResponse<RunAgentApiV1AgentsRunPost200>
+export type DeactivateAccountApiV1AuthAccountDeactivatePostResult = AxiosResponse<AccountDeactivateResponse>
+export type VerifyEmailApiV1AuthEmailVerifyPostResult = AxiosResponse<EmailVerifyResponse>
 export type LoginApiV1AuthLoginPostResult = AxiosResponse<LoginResponse>
 export type LogoutApiV1AuthLogoutPostResult = AxiosResponse<LogoutApiV1AuthLogoutPost200>
 export type GetCurrentUserApiV1AuthMeGetResult = AxiosResponse<MeResponse>
+export type RequestPasswordResetApiV1AuthPasswordResetPostResult = AxiosResponse<PasswordResetResponse>
+export type ConfirmPasswordResetApiV1AuthPasswordResetConfirmPostResult = AxiosResponse<PasswordResetConfirmResponse>
+export type ListSessionsApiV1AuthSessionsGetResult = AxiosResponse<SessionListResponse>
+export type RevokeSessionApiV1AuthSessionsRevokePostResult = AxiosResponse<SessionRevokeResponse>
+export type RequestAuthenticationApiV1AuthenticationRequestsPostResult = AxiosResponse<RegistrationResponse>
 export type ListJobsApiV1JobsGetResult = AxiosResponse<JobListResponse>
 export type SubmitJobApiV1JobsPostResult = AxiosResponse<JobAcceptedResponse>
 export type GetSummaryApiV1JobsSummaryGetResult = AxiosResponse<JobSummaryResponse>

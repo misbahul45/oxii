@@ -17,6 +17,9 @@ class ErrorCode(StrEnum):
     PAYLOAD_TOO_LARGE = "PAYLOAD_TOO_LARGE"
     AUTH_NOT_CONFIGURED = "AUTH_NOT_CONFIGURED"
     INVALID_CREDENTIALS = "INVALID_CREDENTIALS"
+    INVALID_AUTH_TOKEN = "INVALID_AUTH_TOKEN"  # noqa: S105
+    SESSION_UNAVAILABLE = "SESSION_UNAVAILABLE"
+    ACCOUNT_OWNERSHIP_CONFLICT = "ACCOUNT_OWNERSHIP_CONFLICT"
     INVALID_SIGNATURE = "INVALID_SIGNATURE"
     EXECUTION_CONFLICT = "EXECUTION_CONFLICT"
     DISPATCH_FAILED = "DISPATCH_FAILED"
@@ -57,12 +60,8 @@ class JobNotFoundError(NotFoundError):
 
 
 class RateLimitedError(AppError):
-    def __init__(self) -> None:
-        super().__init__(
-            ErrorCode.RATE_LIMITED,
-            "Too many job submissions. Try again shortly.",
-            429,
-        )
+    def __init__(self, message: str = "Too many job submissions. Try again shortly.") -> None:
+        super().__init__(ErrorCode.RATE_LIMITED, message, 429)
 
 
 class PayloadTooLargeError(AppError):
@@ -77,3 +76,33 @@ class PayloadTooLargeError(AppError):
 class ConfigError(AppError):
     def __init__(self, message: str) -> None:
         super().__init__(ErrorCode.CONFIGURATION_ERROR, message, 503)
+
+
+class InvalidAuthTokenError(AppError):
+    def __init__(self) -> None:
+        super().__init__(
+            ErrorCode.INVALID_AUTH_TOKEN,
+            "This link is invalid, expired or already used",
+            400,
+        )
+
+
+class SessionUnavailableError(AppError):
+    def __init__(self) -> None:
+        super().__init__(
+            ErrorCode.SESSION_UNAVAILABLE,
+            "This session is already revoked or expired",
+            409,
+        )
+
+
+class AccountOwnershipConflictError(AppError):
+    def __init__(self, message: str = "Transfer workspace ownership before deactivating") -> None:
+        super().__init__(ErrorCode.ACCOUNT_OWNERSHIP_CONFLICT, message, 409)
+
+
+class IdempotencyConflictError(AppError):
+    def __init__(
+        self, message: str = "Idempotency-Key was already used with different content"
+    ) -> None:
+        super().__init__(ErrorCode.IDEMPOTENCY_CONFLICT, message, 409)

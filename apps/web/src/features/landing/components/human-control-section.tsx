@@ -41,34 +41,15 @@ export function HumanControlSection() {
       aria-labelledby="control-title"
       className={cn(landingStyles.container, landingStyles.section)}
     >
-      <div
-        className="
-          grid min-w-0 items-center
-          gap-12 lg:grid-cols-2
-          lg:gap-20
-        "
-      >
+      <div className="grid min-w-0 items-center gap-12 lg:grid-cols-2 lg:gap-20">
         <div data-reveal="" className="min-w-0">
           <h2 id="control-title" className={landingStyles.sectionHeading}>
             AI recommends.
             <br />
-            <span
-              className="
-                text-orange-700
-                dark:text-brand-amber
-              "
-            >
-              You decide.
-            </span>
+            <span className="text-orange-700 dark:text-brand-amber">You decide.</span>
           </h2>
 
-          <p
-            className="
-              mt-6 max-w-lg text-base
-              leading-7 text-muted-foreground
-              sm:text-lg sm:leading-8
-            "
-          >
+          <p className="mt-6 max-w-lg text-base leading-7 text-muted-foreground sm:text-lg sm:leading-8">
             Review proposed actions, understand their estimated impact, and decide what your
             business should do next.
           </p>
@@ -80,13 +61,7 @@ export function HumanControlSection() {
               'Keep a record of business decisions.',
             ].map((item) => (
               <div key={item} className="flex items-start gap-3">
-                <CircleCheck
-                  className="
-                    mt-1 size-5 shrink-0
-                    text-orange-700
-                    dark:text-brand-amber
-                  "
-                />
+                <CircleCheck className="mt-1 size-5 shrink-0 text-orange-700 dark:text-brand-amber" />
 
                 <p className="text-base leading-7">{item}</p>
               </div>
@@ -96,22 +71,12 @@ export function HumanControlSection() {
 
         <div data-reveal="" className="min-w-0">
           <AnimatedBorder
-            className="
-              overflow-hidden
-              bg-[#FFF4E4]
-              dark:bg-[#2B2118]
-            "
+            className="overflow-hidden bg-[#FFF4E4] dark:bg-[#2B2118]"
             contentClassName="p-4 sm:p-9"
           >
             <div className={landingStyles.previewCard}>
               <div className="flex items-start gap-3">
-                <div
-                  className="
-                    grid size-11 shrink-0
-                    place-items-center rounded-2xl
-                    bg-primary/15
-                  "
-                >
+                <div className="grid size-11 shrink-0 place-items-center rounded-2xl bg-primary/15">
                   <Sparkles className="size-5 text-primary" />
                 </div>
 
@@ -126,12 +91,7 @@ export function HumanControlSection() {
                 {proposal.map(({ label, value }) => (
                   <div
                     key={label}
-                    className="
-                      flex flex-wrap items-center
-                      justify-between gap-2
-                      border-b border-border
-                      pb-4 text-sm
-                    "
+                    className="flex flex-wrap items-center justify-between gap-2 border-b border-border pb-4 text-sm"
                   >
                     <span className="text-muted-foreground">{label}</span>
 
@@ -140,26 +100,14 @@ export function HumanControlSection() {
                 ))}
               </div>
 
-              <p
-                className="
-                  mt-5 rounded-xl
-                  bg-muted/60 p-4
-                  text-sm leading-6
-                  text-muted-foreground
-                "
-              >
+              <p className="mt-5 rounded-xl bg-muted/60 p-4 text-sm leading-6 text-muted-foreground">
                 Current inventory is below the minimum of 15 units. The suggested purchase would
                 bring stock to 20 units.
               </p>
 
               <div aria-live="polite" className="mt-6">
                 {decision === 'pending' ? (
-                  <div
-                    className="
-                      grid grid-cols-1
-                      gap-3 sm:grid-cols-2
-                    "
-                  >
+                  <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
                     <Button
                       type="button"
                       variant="outline"
@@ -172,12 +120,7 @@ export function HumanControlSection() {
 
                     <Button
                       type="button"
-                      className="
-                        h-11 rounded-xl
-                        bg-primary
-                        text-primary-foreground
-                        hover:bg-primary-hover
-                      "
+                      className="h-11 rounded-xl bg-primary text-primary-foreground hover:bg-primary-hover"
                       onClick={() => setDecision('approved')}
                     >
                       <Check className="size-4" />
@@ -185,20 +128,10 @@ export function HumanControlSection() {
                     </Button>
                   </div>
                 ) : (
-                  <div
-                    className="
-                      animate-in space-y-4
-                      fade-in slide-in-from-bottom-2
-                      duration-300
-                    "
-                  >
+                  <div className="animate-in space-y-4 duration-300 fade-in slide-in-from-bottom-2">
                     <div
                       className={cn(
-                        `
-                          flex items-center gap-2
-                          rounded-xl p-4 text-sm
-                          font-medium
-                        `,
+                        `flex items-center gap-2 rounded-xl p-4 text-sm font-medium`,
                         decision === 'approved'
                           ? 'bg-success/10 text-success'
                           : 'bg-destructive/10 text-destructive',
@@ -224,13 +157,7 @@ export function HumanControlSection() {
                 )}
               </div>
 
-              <p
-                className="
-                  mt-5 text-center
-                  text-xs leading-5
-                  text-muted-foreground
-                "
-              >
+              <p className="mt-5 text-center text-xs leading-5 text-muted-foreground">
                 Sample data only. No purchase will be created.
               </p>
             </div>

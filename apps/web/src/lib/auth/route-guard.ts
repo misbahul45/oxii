@@ -1,4 +1,13 @@
-const PROTECTED_PATHS = ['/dashboard', '/copilot', '/orchestrator', '/jobs', '/settings']
+export const PROTECTED_PATHS = [
+  '/account',
+  '/copilot',
+  '/dashboard',
+  '/jobs',
+  '/orchestrator',
+  '/settings',
+] as const
+
+export type RouteDecision = { action: 'allow' } | { action: 'redirect'; destination: string }
 
 export async function requireAuth(): Promise<void> {
   const response = await fetch('/bff/auth/session', {
@@ -19,4 +28,13 @@ export function safeNextPath(next?: string | null): string {
   }
   if (/^\/(?:api|bff)(?:[/?#]|$)/.test(destination)) return '/dashboard'
   return destination
+}
+
+export function loginRedirectPath(pathname: string): string {
+  return `/login?next=${encodeURIComponent(safeNextPath(pathname))}`
+}
+
+export function resolveRouteGuard(input: { pathname: string; hasSession: boolean }): RouteDecision {
+  if (input.hasSession || !isProtectedPath(input.pathname)) return { action: 'allow' }
+  return { action: 'redirect', destination: loginRedirectPath(input.pathname) }
 }
