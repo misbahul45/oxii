@@ -9,7 +9,10 @@ const uploadResultSchema = z
     key: z.string().min(1),
     name: z.string().min(1),
     size: z.number().int().nonnegative(),
-    url: z.url({ protocol: /^https$/ }),
+    url: z.union([
+      z.url({ protocol: /^https$/ }),
+      z.string().regex(/^\/bff\/uploads\?ticket=[A-Za-z0-9_-]+$/),
+    ]),
   })
   .strict()
 

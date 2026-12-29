@@ -1,5 +1,6 @@
 import 'server-only'
 import { UTApi } from 'uploadthing/server'
+import { encryptedUpload } from './encrypted-storage'
 import { RouteError } from '@/lib/api/route-error'
 import { MAX_UPLOAD_BYTES, MAX_UPLOAD_LABEL } from './components/upload-policy'
 
@@ -48,6 +49,7 @@ export async function storeUpload(file: File, tenant: string, user: string) {
   if (!token) throw new RouteError(503, 'UPLOAD_UNAVAILABLE', 'Layanan unggah belum tersedia.')
   try {
     const api = new UTApi({ token, logLevel: 'None' })
+    if (process.env.UPLOAD_ENCRYPTION_KEY) return await encryptedUpload(api, file, tenant, user)
     const result = await api.uploadFiles(
       Object.assign(file, { customId: [tenant, user, crypto.randomUUID()].join(':') }),
       { acl: 'private', contentDisposition: 'attachment', signal: AbortSignal.timeout(30000) },

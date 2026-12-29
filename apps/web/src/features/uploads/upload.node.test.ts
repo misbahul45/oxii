@@ -1,5 +1,5 @@
 import { afterEach, beforeEach, expect, it, vi } from 'vitest'
-import { POST } from '@/app/bff/uploads/route'
+import { GET, POST } from '@/app/bff/uploads/route'
 
 const { session, me, upload, sign } = vi.hoisted(() => ({
   session: vi.fn(),
@@ -26,6 +26,7 @@ function send(size = 3, source = origin, count = 1) {
   )
 }
 beforeEach(() => {
+  vi.stubEnv('UPLOAD_ENCRYPTION_KEY', '')
   vi.stubEnv('UPLOADTHING_TOKEN', 'test-only')
   session.mockResolvedValue({ sub: 'user', tenant_id: 'tenant', token: 'backend' })
   me.mockResolvedValue({
@@ -35,8 +36,40 @@ beforeEach(() => {
   sign.mockResolvedValue({ ufsUrl: 'https://example.ufs.sh/f/key?signature=test' })
 })
 afterEach(() => {
+  vi.unstubAllGlobals()
+  vi.useRealTimers()
   vi.unstubAllEnvs()
   vi.clearAllMocks()
+})
+it('protects encrypted storage from disclosure, tampering, account switching and expiry', async () => {
+  vi.stubEnv('UPLOAD_ENCRYPTION_KEY', 'a'.repeat(64))
+  upload.mockResolvedValueOnce({ data: { key: 'key', ufsUrl: 'https://example.ufs.sh/f/key' } })
+  const result = await send(64)
+  expect(result.status).toBe(201)
+  const { data } = await result.json()
+  expect(data.url).toMatch(/^\/bff\/uploads\?ticket=/)
+  const stored = upload.mock.calls[0]?.[0]
+  if (!(stored instanceof File)) throw new Error('Expected a stored attachment')
+  expect(stored.name).not.toContain('report')
+  const bytes = new Uint8Array(await stored.arrayBuffer())
+  expect(Buffer.from(bytes).includes(Buffer.alloc(64))).toBe(false)
+  const download = () => GET(new Request(origin + data.url))
+  const fetchMock = vi.fn(async () => new Response(bytes.slice()))
+  vi.stubGlobal('fetch', fetchMock)
+  session.mockResolvedValueOnce({ sub: 'other', tenant_id: 'tenant', token: 'second' })
+  me.mockResolvedValueOnce({
+    data: { id: 'other', tenant_id: 'tenant', email: 'b@example.com', role: 'owner' },
+  })
+  expect((await download()).status).toBe(403)
+  expect(fetchMock).not.toHaveBeenCalled()
+  const response = await download()
+  expect(response.status).toBe(200)
+  expect(new Uint8Array(await response.arrayBuffer())).toEqual(new Uint8Array(64))
+  bytes[0] = (bytes[0] ?? 0) ^ 1
+  expect((await download()).status).toBe(502)
+  vi.useFakeTimers()
+  vi.advanceTimersByTime(601000)
+  expect((await download()).status).toBe(403)
 })
 it('requires same origin and an active matching tenant', async () => {
   expect((await send(1, 'https://other.example')).status).toBe(403)
