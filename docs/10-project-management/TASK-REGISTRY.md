@@ -1,5 +1,5 @@
 # Registri task
 
-Task, peran pemilik, dan tautan cerita bersumber dari [implementation registry](../registry/implementation-tasks.json). Penugasan nama orang dilakukan oleh Project Manager setelah kapasitas dan konflik dependensi diperiksa; label peran bukan penunjukan individu.
+ID tugas, nama branch, peran teknis, dan tautan cerita bersumber dari [registri implementasi](../registry/implementation-tasks.json). PIC dan gelombang kerja mengikuti [alokasi 87 tugas](MASTER-TASK-ALLOCATION.md).
 
 [Daftar bagian](README.md)

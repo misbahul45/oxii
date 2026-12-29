@@ -92,6 +92,23 @@ export interface AskReturns {
   workspace_slug: string;
 }
 
+export interface BodyUploadKnowledgeApiV1KnowledgeUploadsPost {
+  document_id: string;
+  file: Blob | File;
+  /**
+     * @minLength 1
+     * @maxLength 150
+     */
+  subject: string;
+  /** @minimum 1 */
+  version: number;
+  /**
+     * @minLength 1
+     * @maxLength 100
+     */
+  workspace_slug: string;
+}
+
 export interface BranchCreateRequest {
   code: string;
   name: string;
@@ -761,6 +778,30 @@ export type ListJobsApiV1JobsGetParams = {
    */
   page_size?: number;
   status?: JobStatus | null;
+};
+
+export type ListDocumentsApiV1KnowledgeDocumentsGetParams = {
+  workspace_slug: string;
+  /** @maxLength 200 */
+  q?: string;
+  /**
+   * @minimum 1
+   * @maximum 50
+   */
+  limit?: number;
+  /** @minimum 0 */
+  offset?: number;
+};
+
+export type DocumentVersionsApiV1KnowledgeDocumentsDocumentIdVersionsGetParams = {
+  workspace_slug: string;
+  /**
+   * @minimum 1
+   * @maximum 50
+   */
+  limit?: number;
+  /** @minimum 0 */
+  offset?: number;
 };
 
 export type OpenSourceApiV1KnowledgeVersionsVersionIdGetParams = {
@@ -1496,6 +1537,31 @@ export const getLinkApiV1KnowledgeGraphRequestsPostUrl = () => {
 }
 
 /**
+ * @summary List Documents
+ */
+export const listDocumentsApiV1KnowledgeDocumentsGet = (
+    params: ListDocumentsApiV1KnowledgeDocumentsGetParams, options?: AxiosRequestConfig
+ ): Promise<AxiosResponse<Response>> => {
+    return axios.get(
+      `/api/v1/knowledge/documents`,{
+    ...options,
+        params: {...params, ...options?.params},}
+    );
+  }
+export const getListDocumentsApiV1KnowledgeDocumentsGetUrl = (params: ListDocumentsApiV1KnowledgeDocumentsGetParams,) => {
+
+  return axios.create({
+    baseURL: '',
+    params: null,
+  }).getUri({
+    url: `/api/v1/knowledge/documents`,
+    baseURL: '',
+    params,
+
+  });
+}
+
+/**
  * @summary Archive
  */
 export const archiveApiV1KnowledgeDocumentsDocumentIdArchivePost = (
@@ -1521,6 +1587,33 @@ export const getArchiveApiV1KnowledgeDocumentsDocumentIdArchivePostUrl = (docume
 }
 
 /**
+ * @summary Document Versions
+ */
+export const documentVersionsApiV1KnowledgeDocumentsDocumentIdVersionsGet = (
+    documentId: string,
+    params: DocumentVersionsApiV1KnowledgeDocumentsDocumentIdVersionsGetParams, options?: AxiosRequestConfig
+ ): Promise<AxiosResponse<Response>> => {
+    return axios.get(
+      `/api/v1/knowledge/documents/${documentId}/versions`,{
+    ...options,
+        params: {...params, ...options?.params},}
+    );
+  }
+export const getDocumentVersionsApiV1KnowledgeDocumentsDocumentIdVersionsGetUrl = (documentId: string,
+    params: DocumentVersionsApiV1KnowledgeDocumentsDocumentIdVersionsGetParams,) => {
+
+  return axios.create({
+    baseURL: '',
+    params: null,
+  }).getUri({
+    url: `/api/v1/knowledge/documents/${documentId}/versions`,
+    baseURL: '',
+    params,
+
+  });
+}
+
+/**
  * @summary Publish
  */
 export const publishApiV1KnowledgeRequestsPost = (
@@ -1538,6 +1631,36 @@ export const getPublishApiV1KnowledgeRequestsPostUrl = () => {
     params: null,
   }).getUri({
     url: `/api/v1/knowledge/requests`,
+    baseURL: '',
+
+
+  });
+}
+
+/**
+ * @summary Upload Knowledge
+ */
+export const uploadKnowledgeApiV1KnowledgeUploadsPost = (
+    bodyUploadKnowledgeApiV1KnowledgeUploadsPost: BodyUploadKnowledgeApiV1KnowledgeUploadsPost, options?: AxiosRequestConfig
+ ): Promise<AxiosResponse<Response>> => {const formData = new FormData();
+formData.append(`document_id`, bodyUploadKnowledgeApiV1KnowledgeUploadsPost.document_id);
+formData.append(`file`, bodyUploadKnowledgeApiV1KnowledgeUploadsPost.file);
+formData.append(`subject`, bodyUploadKnowledgeApiV1KnowledgeUploadsPost.subject);
+formData.append(`version`, bodyUploadKnowledgeApiV1KnowledgeUploadsPost.version.toString())
+formData.append(`workspace_slug`, bodyUploadKnowledgeApiV1KnowledgeUploadsPost.workspace_slug);
+
+    return axios.post(
+      `/api/v1/knowledge/uploads`,
+      formData,options
+    );
+  }
+export const getUploadKnowledgeApiV1KnowledgeUploadsPostUrl = () => {
+
+  return axios.create({
+    baseURL: '',
+    params: null,
+  }).getUri({
+    url: `/api/v1/knowledge/uploads`,
     baseURL: '',
 
 
@@ -2163,8 +2286,11 @@ export type GetJobApiV1JobsJobIdGetResult = AxiosResponse<JobDetailResponse>
 export type GetJobEventsApiV1JobsJobIdEventsGetResult = AxiosResponse<JobEventsResponse>
 export type ResolveApiV1KnowledgeGraphEntitiesResolvePostResult = AxiosResponse<Response>
 export type LinkApiV1KnowledgeGraphRequestsPostResult = AxiosResponse<Response>
+export type ListDocumentsApiV1KnowledgeDocumentsGetResult = AxiosResponse<Response>
 export type ArchiveApiV1KnowledgeDocumentsDocumentIdArchivePostResult = AxiosResponse<Response>
+export type DocumentVersionsApiV1KnowledgeDocumentsDocumentIdVersionsGetResult = AxiosResponse<Response>
 export type PublishApiV1KnowledgeRequestsPostResult = AxiosResponse<Response>
+export type UploadKnowledgeApiV1KnowledgeUploadsPostResult = AxiosResponse<Response>
 export type OpenSourceApiV1KnowledgeVersionsVersionIdGetResult = AxiosResponse<Response>
 export type ReviewHypothesisApiV1LearningHypothesesHypothesisIdReviewPostResult = AxiosResponse<Response>
 export type DraftHypothesisApiV1LearningRequestsPostResult = AxiosResponse<Response>

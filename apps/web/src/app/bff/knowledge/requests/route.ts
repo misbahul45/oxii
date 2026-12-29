@@ -1,0 +1,29 @@
+import { backendFetch } from '@/lib/api/backend'
+import { errorResponse, jsonResponse } from '@/lib/api/http'
+import { handleIdempotentMutation } from '@/lib/api/idempotent-mutation'
+import { getSession } from '@/lib/auth/session'
+import { knowledgePublishBodySchema } from '@/features/knowledge/schemas/knowledge.schema'
+
+export async function POST(request: Request): Promise<Response> {
+  return handleIdempotentMutation({
+    request,
+    schema: knowledgePublishBodySchema,
+    execute: async ({ body, idempotencyKey, requestId }) => {
+      const session = await getSession()
+      if (!session) {
+        return errorResponse(401, 'UNAUTHENTICATED', 'Authentication required', requestId)
+      }
+      const result = await backendFetch<unknown>('/api/v1/knowledge/requests', {
+        method: 'POST',
+        body,
+        backendToken: session.token,
+        headers: { 'Idempotency-Key': idempotencyKey },
+      })
+      return jsonResponse(
+        { data: result.data, request_id: result.requestId ?? requestId },
+        result.status,
+        requestId,
+      )
+    },
+  })
+}

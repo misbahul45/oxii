@@ -756,6 +756,7 @@ The content is organized as follows:
   DEFINITION-OF-DONE.md
   DEFINITION-OF-READY.md
   EPIC-REGISTRY.md
+  MASTER-TASK-ALLOCATION.md
   PR-WORKFLOW.md
   PRODUCT-BACKLOG.md
   PROGRESS.md
@@ -3061,7 +3062,7 @@ Verifikasi OpenAPI dan [klien hasil generasi](../../../packages/api-client/src/g
 <file path="04-features/FG-02-authentication/DATA-MODEL.md">
 # FG-02 · DATA-MODEL
 
-Semua perubahan skema di bawah berasal dari migrasi `b7f1c4d92e30` ([apps/api/migrations/versions/b7f1c4d92e30_auth_lifecycle.py](../../../apps/api/migrations/versions/b7f1c4d92e30_auth_lifecycle.py)) di atas `2a91d8c60f4e`. Migrasi dan model berikut berada di working tree branch task dan belum di-commit.
+Semua perubahan skema di bawah berasal dari migrasi `b7f1c4d92e30` ([apps/api/migrations/versions/b7f1c4d92e30_auth_lifecycle.py](../../../apps/api/migrations/versions/b7f1c4d92e30_auth_lifecycle.py)) di atas `2a91d8c60f4e`. Migrasi dan model ini sudah ada pada `master`.
 
 ## Tabel yang berubah
 
@@ -3995,6 +3996,8 @@ Rute dan event berstatus usulan sampai schema/OpenAPI disepakati. Request/correl
 <file path="04-features/FG-04-workspace/DATA-MODEL.md">
 # FG-04 · DATA-MODEL
 
+Migrasi `c236ed9b7a01` menambahkan `workspace_records` untuk operasi lokal. Kunci gabungan `tenant_id, kind, id` memisahkan objek dan bukti idempotensi per tenant. Kolom JSONB `payload` menyimpan data sesuai jenis operasi. Layanan memeriksa sesi dan peran, lalu menulis rekaman dan audit dalam satu transaksi. RLS memakai `app.tenant_id` pada transaksi tersebut. Penyimpanan lokal ini belum menetapkan kontrak produksi atau masa retensi.
+
 Sumber logis `tenants`. Periksa status fisiknya di [cakupan tabel](../../06-database/TABLE-COVERAGE.md) sebelum menulis migrasi. Periksa versi tenants dan izin dalam batas operasi yang sama. Catat hasil dan bukti audit sebelum mengirim sinyal. Kegagalan membatalkan seluruh perubahan.
 </file>
 
@@ -4188,22 +4191,28 @@ Status ini menggambarkan alur pengguna. Nilai kolom penyimpanan mengikuti kontra
 - **Keamanan**: aktor tanpa izin/tenant salah tidak mendapat data atau efek samping.
 - **Performa**: tentukan baseline dan volume realistis sebelum ambang p95; angka target belum dibuktikan.
 
-Sumber skenario: [core.feature](bdd/core.feature). Hasil runtime belum tersedia.
+Sumber skenario: [core.feature](bdd/core.feature). Verifikasi lokal Docker pada 29 Desember 2026 dijalankan pada branch `feat/fg04-task-wsp-001-workspace`.
 
 ## Kasus terdaftar
 
 | ID | Jenis | Story | Flow | Status |
 |---|---|---|---|---|
-| UT-WSP-001 | UT | US-WSP-001 | UF-WSP-001 | planned |
-| IT-WSP-001 | IT | US-WSP-001 | UF-WSP-001 | planned |
-| E2E-WSP-001 | E2E | US-WSP-001 | UF-WSP-001 | planned |
+| UT-WSP-001 | UT | US-WSP-001 | UF-WSP-001 | passed (Docker unit) |
+| IT-WSP-001 | IT | US-WSP-001 | UF-WSP-001 | passed (Docker integration, PostgreSQL disposable schema) |
+| E2E-WSP-001 | E2E | US-WSP-001 | UF-WSP-001 | passed (Docker Playwright, BFF routes simulated) |
 | K6-WSP-001 | K6 | US-WSP-001 | UF-WSP-001 | planned |
-| UT-WSP-002 | UT | US-WSP-002 | UF-WSP-002 | planned |
-| IT-WSP-002 | IT | US-WSP-002 | UF-WSP-002 | planned |
-| E2E-WSP-002 | E2E | US-WSP-002 | UF-WSP-002 | planned |
+| UT-WSP-002 | UT | US-WSP-002 | UF-WSP-002 | passed (Docker unit) |
+| IT-WSP-002 | IT | US-WSP-002 | UF-WSP-002 | passed (Docker integration, PostgreSQL disposable schema) |
+| E2E-WSP-002 | E2E | US-WSP-002 | UF-WSP-002 | passed (Docker Playwright, BFF routes simulated) |
 | K6-WSP-002 | K6 | US-WSP-002 | UF-WSP-002 | planned |
 
-Semua baris adalah rancangan uji. Bukti runtime belum tersedia. Ambang performa ditetapkan setelah baseline terukur.
+## Bukti verifikasi Docker (2026-12-29)
+
+- `ruff check`, `ruff format --check` (112 berkas), `mypy --strict` (92 berkas): passed.
+- `bun run generate:api -- --verify`: passed (`29 paths`, sinkron dengan Orval v8.56.0).
+- `bun run check:ci`: exit 0 (format, lint 0 error / 2 warning Next pre-existing, typecheck, build, web unit 29 berkas / 168 tes, API unit 78 passed, API integration 66 passed, smoke passed).
+- `docker compose -f compose.yaml -f compose.dev.yaml --profile testing run --rm e2e`: exit 0 (`26 passed` termasuk `e2e/workspace.spec.ts`).
+- Batas yang belum dijalankan: k6 workload, role DB runtime non-owner produksi, RLS pada `workspace_settings` (ditunda untuk menjaga invarians 16 tabel foundation pada `test_foundation.py`), serta E2E workspace tanpa stub BFF.
 </file>
 
 <file path="04-features/FG-04-workspace/USER-FLOWS.md">
@@ -4844,7 +4853,7 @@ Status ini menggambarkan alur pengguna. Nilai kolom penyimpanan mengikuti kontra
 - **Keamanan**: aktor tanpa izin/tenant salah tidak mendapat data atau efek samping.
 - **Performa**: tentukan baseline dan volume realistis sebelum ambang p95; angka target belum dibuktikan.
 
-Sumber skenario: [core.feature](bdd/core.feature). [Uji lokal](../../11-engineering-loop/context/CURRENT-EXECUTION-STATE.md) mencakup delapan kasus kutipan dan dua kasus atribusi. COP-001 membandingkan isi lengkap dengan versi aktif yang diberikan. COP-002 menolak seluruh jawaban jika satu fakta berbeda topik. Konfirmasi kedua keputusan bersama tim C. Bukti pencarian dan pembacaan ulang dari penyedia belum tersedia.
+[Skenario BDD](bdd/core.feature) dan [bukti lokal](../../11-engineering-loop/context/CURRENT-EXECUTION-STATE.md) mencakup pengujian sumber aktif, pencabutan, pengulangan dan konflik bukti. `test_evidence_flow.py` memeriksa layanan serta HTTP. Playwright membuka dua topik dan menolak workspace tanpa akses. k6 menjalankan kedua POST. Tinjau kutipan teks lengkap dan pencarian topik persis bersama tim C. Penyedia model eksternal belum diuji. Tabel berikut mengikuti status resmi registri.
 
 ## Kasus terdaftar
 
@@ -16756,6 +16765,7 @@ DB-SQL-001 · IDENTITY AND WORKSPACE · FG-02 · 8d0821d0ce43. PK `id`. Batasi p
 | tenant_id | UUID | tidak | — |
 | email | VARCHAR(320) | tidak | — |
 | password_hash | VARCHAR(512) | tidak | — |
+| email_verified_at | TIMESTAMP WITH TIME ZONE | ya | — |
 | role | VARCHAR(64) | tidak | — |
 | status | VARCHAR(32) | tidak | — |
 | created_at | TIMESTAMP | tidak | now() |
@@ -16892,6 +16902,7 @@ DB-SQL-044 · CUSTOMERS AND SALES · FG-10 · c617a30bf821. PK `id`. Batasi pemb
 | customer_id | UUID | tidak | — |
 | reference | VARCHAR(200) | tidak | — |
 | status | VARCHAR(200) | tidak | — |
+| fulfilled_at | TIMESTAMP WITH TIME ZONE | ya | — |
 | created_at | TIMESTAMP | tidak | now() |
 
 - FK (tenant_id,customer_id) → customers (tenant_id,id)
@@ -17249,6 +17260,118 @@ DB-SQL-146 · LangGraph · FG-23 · LangGraph. PK `thread_id,checkpoint_ns,check
 - INDEX checkpoint_writes_thread_id_idx (thread_id)
 
 
+## auth_tokens
+
+DB-SQL-147 · IDENTITY AND WORKSPACE · FG-02 · b7f1c4d92e30. PK `id`.
+
+| Kolom | Tipe | NULL | Default SQL |
+|---|---|---|---|
+| id | UUID | tidak | — |
+| tenant_id | UUID | tidak | — |
+| user_id | UUID | tidak | — |
+| purpose | VARCHAR(32) | tidak | — |
+| token_hash | VARCHAR(64) | tidak | — |
+| expires_at | TIMESTAMP WITH TIME ZONE | tidak | — |
+| consumed_at | TIMESTAMP WITH TIME ZONE | ya | — |
+| revoked_at | TIMESTAMP WITH TIME ZONE | ya | — |
+| created_at | TIMESTAMP WITH TIME ZONE | tidak | now() |
+
+- FK (tenant_id) → tenants (id)
+- FK (user_id) → users (id)
+- INDEX ix_auth_tokens_expires_at (expires_at)
+- INDEX ix_auth_tokens_user_id_purpose (user_id,purpose)
+- UNIQUE uq_auth_tokens_token_hash (token_hash)
+
+## auth_email_deliveries
+
+DB-SQL-148 · IDENTITY AND WORKSPACE · FG-02 · b7f1c4d92e30. PK `id`.
+
+| Kolom | Tipe | NULL | Default SQL |
+|---|---|---|---|
+| id | UUID | tidak | — |
+| tenant_id | UUID | tidak | — |
+| user_id | UUID | tidak | — |
+| token_id | UUID | tidak | — |
+| purpose | VARCHAR(32) | tidak | — |
+| recipient | VARCHAR(320) | tidak | — |
+| status | VARCHAR(16) | tidak | — |
+| attempts | INTEGER | tidak | — |
+| next_attempt_at | TIMESTAMP WITH TIME ZONE | tidak | — |
+| last_error | VARCHAR(64) | ya | — |
+| created_at | TIMESTAMP WITH TIME ZONE | tidak | now() |
+| updated_at | TIMESTAMP WITH TIME ZONE | tidak | now() |
+
+- FK (tenant_id) → tenants (id)
+- FK (token_id) → auth_tokens (id)
+- FK (user_id) → users (id)
+- INDEX ix_auth_email_deliveries_status_next_attempt_at (status,next_attempt_at)
+
+## auth_idempotency_records
+
+DB-SQL-149 · IDENTITY AND WORKSPACE · FG-02 · b7f1c4d92e30. PK `id`.
+
+| Kolom | Tipe | NULL | Default SQL |
+|---|---|---|---|
+| id | UUID | tidak | — |
+| idempotency_key | VARCHAR(200) | tidak | — |
+| operation | VARCHAR(32) | tidak | — |
+| request_hash | VARCHAR(64) | tidak | — |
+| outcome | VARCHAR(64) | tidak | — |
+| user_id | UUID | ya | — |
+| tenant_id | UUID | ya | — |
+| created_at | TIMESTAMP WITH TIME ZONE | tidak | now() |
+| expires_at | TIMESTAMP WITH TIME ZONE | tidak | — |
+
+- FK (tenant_id) → tenants (id)
+- FK (user_id) → users (id)
+- INDEX ix_auth_idempotency_records_expires_at (expires_at)
+- UNIQUE uq_auth_idempotency_records_idempotency_key (idempotency_key)
+
+## auth_sessions
+
+DB-SQL-150 · IDENTITY AND WORKSPACE · FG-02 · b7f1c4d92e30. PK `id`.
+
+| Kolom | Tipe | NULL | Default SQL |
+|---|---|---|---|
+| id | UUID | tidak | — |
+| tenant_id | UUID | tidak | — |
+| user_id | UUID | tidak | — |
+| created_at | TIMESTAMP WITH TIME ZONE | tidak | now() |
+| expires_at | TIMESTAMP WITH TIME ZONE | tidak | — |
+| revoked_at | TIMESTAMP WITH TIME ZONE | ya | — |
+| revoked_reason | VARCHAR(64) | ya | — |
+
+- FK (tenant_id) → tenants (id)
+- FK (user_id) → users (id)
+- INDEX ix_auth_sessions_expires_at (expires_at)
+- INDEX ix_auth_sessions_user_id (user_id)
+
+## auth_rate_limit_buckets
+
+DB-SQL-151 · IDENTITY AND WORKSPACE · FG-02 · b7f1c4d92e30. PK `bucket`.
+
+| Kolom | Tipe | NULL | Default SQL |
+|---|---|---|---|
+| bucket | VARCHAR(128) | tidak | — |
+| window_started_at | TIMESTAMP WITH TIME ZONE | tidak | — |
+| hits | INTEGER | tidak | — |
+| expires_at | TIMESTAMP WITH TIME ZONE | tidak | — |
+
+- INDEX ix_auth_rate_limit_buckets_expires_at (expires_at)
+
+## workspace_records
+
+DB-SQL-152 · IDENTITY AND WORKSPACE · FG-04 · c236ed9b7a01. PK `tenant_id, kind, id`.
+
+| Kolom | Tipe | NULL | Default SQL |
+|---|---|---|---|
+| tenant_id | UUID | tidak | — |
+| kind | VARCHAR(64) | tidak | — |
+| id | UUID | tidak | — |
+| payload | JSONB | tidak | — |
+
+- FK (tenant_id) → tenants (id)
+
 [Indeks](../INDEX.md)
 </file>
 
@@ -17259,7 +17382,7 @@ PostgreSQL adalah sumber fakta tahan lama. Redis hanya cache dan koordinasi. Ske
 
 ## Fondasi yang aktif
 
-Revisi `8d0821d0ce43` menyediakan pengguna, tenant, audit, pekerjaan dan checkpoint. Revisi `c617a30bf821` menambahkan profil usaha, cabang, katalog, pelanggan, pesanan, persediaan, pembayaran, pemasok, pembelian dan transaksi keuangan. Revisi `2a91d8c60f4e` mengaktifkan RLS pada 16 tabel baru saja. Semua revisi bersifat aditif; revisi yang sudah diterapkan tidak diedit.
+Revisi `8d0821d0ce43` menyediakan pengguna, tenant, audit, pekerjaan dan checkpoint. Revisi `c617a30bf821` menambahkan profil usaha, cabang, katalog, pelanggan, pesanan, persediaan, pembayaran, pemasok, pembelian dan transaksi keuangan. Revisi `2a91d8c60f4e` mengaktifkan RLS pada 16 tabel operasional. Dua [migrasi berikutnya](MIGRATIONS.md) menambahkan siklus autentikasi, waktu pemenuhan pesanan dan rekaman workspace dengan RLS. Semua revisi bersifat aditif; revisi yang sudah diterapkan tidak diedit.
 
 `financial_transactions` menjadi catatan transaksi keuangan tunggal untuk versi fondasi. `jobs` tetap menjadi unit eksekusi. Tabel checkpoint LangGraph tetap dimiliki integrasi checkpoint. Tidak ada tabel alternatif untuk buku besar, alur kerja, atau penghapusan privasi.
 
@@ -17281,14 +17404,14 @@ Tabel `DESIGN_ONLY` dijabarkan dalam [rancangan relasional](DESIGN-ONLY-RELATION
 
 Jalankan bun run test:integration dalam API Docker. tests/test_foundation.py memeriksa upgrade, batas tenant, SKU ganda, saldo, presisi dan downgrade terisolasi.
 
-Tes DB berada di `apps/api/tests/test_foundation.py` dan ditandai `integration`. Suite foundation berisi 8 tes dan menjadi bagian dari 12 integration test yang lulus pada run Docker terbaru. Jalankan dalam container API dengan variabel `DATABASE_DIRECT_URL` yang menunjuk PostgreSQL development. Tes menolak host di luar `postgres`, `localhost`, atau `127.0.0.1`, serta nama database/pengguna yang bukan `oxii`.
+Tes DB berada di `apps/api/tests/test_foundation.py` dan ditandai `integration`. Lihat [hasil pengujian](DATABASE-VERIFICATION.md) untuk cakupan terbaru. Jalankan dalam container API dengan variabel `DATABASE_DIRECT_URL` yang menunjuk PostgreSQL development. Tes menolak host di luar `postgres`, `localhost`, atau `127.0.0.1`, serta nama database/pengguna yang bukan `oxii`.
 
 Kasus mencakup:
 
 - Migrasi ke head dan siklus downgrade/upgrade di schema acak yang terisolasi.
 - Keselarasan nama tabel, kolom dan nullability antara metadata SQLAlchemy dan schema hasil migrasi.
 - Tenant-scoped uniqueness, FK tenant gabungan, status dan batas numerik.
-- Inventaris metadata RLS dan kebijakan pada semua 16 tabel baru. Perilaku baca/insert/update/delete, larangan pemindahan tenant, konteks kosong, serta rollback dan reuse koneksi diuji pada tabel representatif `products` dengan role tes `NOBYPASSRLS` non-owner; ini belum menjadi uji perilaku per tabel.
+- Inventaris metadata RLS dan kebijakan pada 16 tabel operasional dan `workspace_records`. Uji juga menolak penulisan lintas tenant pada `workspace_records`. Perilaku baca/insert/update/delete, larangan pemindahan tenant, konteks kosong, serta rollback dan reuse koneksi diuji pada tabel representatif `products` dengan role tes `NOBYPASSRLS` non-owner; ini belum menjadi uji perilaku per tabel.
 - Dua transaksi PostgreSQL bersamaan yang mencoba mencadangkan unit terakhir.
 
 Kasus berikut **belum tercakup sebagai perilaku database** karena objeknya masih `DESIGN_ONLY`: klaim dan replay `idempotency_keys`, commit atomik event domain ke `outbox_events` beserta deduplikasi consumer, dan pengikatan keputusan approval ke versi usulan/policy yang disetujui. Tambahkan pengujian constraint serta konkurensi untuk masing-masing saat migrasi terkait dibuat. Tes fondasi yang ada tidak membuktikan jaminan tersebut.
@@ -17301,22 +17424,22 @@ Tes berjalan lewat Docker sesuai protokol repositori. Jangan mengganti dengan SQ
 </file>
 
 <file path="06-database/DATABASE-VERIFICATION.md">
-# DATABASE-VERIFICATION
+# Verifikasi database
 
-## Hasil fondasi database
+## Pemeriksaan lokal pada 29 Desember 2026
 
-| Pemeriksaan | Hasil | Bukti |
-|---|---|---|
-| `bun run db:migrate` dalam service API | Lulus | Alembic meng-upgrade `c617a30bf821 → 2a91d8c60f4e` |
-| Tes fondasi DB di container | Lulus, 8 kasus | `uv run --locked pytest -m integration tests/test_foundation.py` |
-| RLS schema lokal | Lulus | Query PostgreSQL menghasilkan head `2a91d8c60f4e`, 16 policy `tenant_isolation`, 16 tabel `relrowsecurity=true` |
-| Ruff untuk berkas migrasi dan tes DB | Lulus | `uv run --locked ruff check migrations/env.py tests/test_foundation.py` |
-| Integration suite | Lulus, 12 kasus | Run Docker terakhir; 8 di antaranya adalah tes foundation |
-| Metadata dan indeks lokal | Lulus terbatas | `compare_metadata` menghasilkan 0 selisih; `public` memiliki 75 index termasuk PK, 47 di luar PK |
+PostgreSQL Docker memiliki satu head Alembic `c236ed9b7a01`. Pengujian memakai database lokal `oxii`. Tidak ada downgrade terhadap skema aplikasi.
 
-Tes migrasi memakai schema disposable. RLS diuji dengan role sementara non-owner tanpa `BYPASSRLS`; role koneksi `oxii` adalah superuser sehingga hasil tersebut tidak membuktikan profil runtime. Tidak ada tabel runtime lama yang diberi RLS.
+| Pemeriksaan | Hasil |
+|---|---|
+| `pytest -m integration tests/test_foundation.py` | 8/8 lulus. Siklus migrasi mencapai head, turun ke `8d0821d0ce43` lalu kembali ke head di skema sementara. Data tenant dasar tetap ada. |
+| Metadata SQLAlchemy | 29 tabel model cocok dengan hasil migrasi untuk nama kolom, nullability dan PK. Tes juga memeriksa keberadaan FK, batas unik dan indeks model. |
+| Inventaris PostgreSQL | 34 tabel publik terdiri atas 29 tabel model, empat tabel checkpoint LangGraph dan `alembic_version`. Nama dan aturan NULL 226 kolom cocok dengan [kamus data](DATA-DICTIONARY.md). |
+| Perbandingan Alembic | Perbandingan seluruh skema terhadap ORM mengusulkan penghapusan empat tabel checkpoint dan tiga indeks yang dikelola LangGraph. Jangan menerapkan usulan tersebut. Tidak ada selisih lain yang terdeteksi. |
+| RLS | 17 tabel dan 17 kebijakan `tenant_isolation`. Role sementara non-owner `NOBYPASSRLS` menolak akses lintas tenant termasuk penulisan ke `workspace_records`. |
+| Konkurensi | Dua koneksi mencoba mencadangkan unit stok terakhir. Tes lulus. |
 
-Pemeriksaan penuh lint/typecheck/unit/integration/smoke dari sesi terpadu dicatat pada laporan rekayasa utama. Tes produksi, deploy dan perubahan konfigurasi role produksi tidak dijalankan.
+Role lokal `oxii` memiliki superuser dan BYPASSRLS. Bukti kebijakan tidak mencakup kredensial produksi. [Tinjauan fondasi](../15-handoff/FOUNDATION-REVIEW.md) mencatat penanggung jawab dan keputusan yang masih diperlukan.
 
 [Daftar bagian](README.md)
 </file>
@@ -17559,8 +17682,14 @@ erDiagram
 <file path="06-database/EXISTING-SCHEMA.md">
 # EXISTING-SCHEMA
 
-Riwayat Alembic tunggal adalah `4a7fb5bcba8f` → `8d0821d0ce43` → `c617a30bf821` → `2a91d8c60f4e`. Alembic mencatat versi sendiri dan LangGraph mengelola checkpoint terpisah.
+Riwayat [migrasi](MIGRATIONS.md) memiliki satu head di `c236ed9b7a01`. Alembic mencatat versi sendiri dan LangGraph mengelola checkpoint terpisah.
 
+- [auth_tokens](DATA-DICTIONARY.md#auth_tokens)
+- [auth_email_deliveries](DATA-DICTIONARY.md#auth_email_deliveries)
+- [auth_idempotency_records](DATA-DICTIONARY.md#auth_idempotency_records)
+- [auth_sessions](DATA-DICTIONARY.md#auth_sessions)
+- [auth_rate_limit_buckets](DATA-DICTIONARY.md#auth_rate_limit_buckets)
+- [workspace_records](DATA-DICTIONARY.md#workspace_records)
 - [users](DATA-DICTIONARY.md#users)
 - [tenants](DATA-DICTIONARY.md#tenants)
 - [audit_logs](DATA-DICTIONARY.md#audit_logs)
@@ -17628,9 +17757,11 @@ Empat query baca dieksekusi dalam koneksi PostgreSQL development dengan transaks
 <file path="06-database/MIGRATIONS.md">
 # Migrasi
 
-4a7fb5bcba8f → 8d0821d0ce43 → c617a30bf821. Setup Compose memakai postgres. Downgrade menghapus tabel baru sehingga hanya boleh diuji di skema sementara. Untuk data nyata gunakan perbaikan maju dan cadangan teruji.
+Graf Alembic memiliki satu head. Urutan revisi berlaku untuk PostgreSQL lokal.
 
-Alembic adalah satu-satunya sistem migrasi. Graf saat ini linear: `4a7fb5bcba8f` → `8d0821d0ce43` → `c617a30bf821` → `2a91d8c60f4e`. Jangan mengedit revision yang pernah diterapkan; koreksi dibuat sebagai revision baru. Hindari downgrade pada database bersama. Uji upgrade dan downgrade hanya terhadap schema disposable yang dibuat oleh tes.
+`4a7fb5bcba8f` → `8d0821d0ce43` → `c617a30bf821` → `2a91d8c60f4e` → `b7f1c4d92e30` → `c236ed9b7a01`
+
+Revisi `b7f1c4d92e30` menambah lima tabel autentikasi dan `users.email_verified_at`. Revisi `c236ed9b7a01` menambah `workspace_records` dengan RLS dan `orders.fulfilled_at`. Kedua kolom waktu boleh kosong. Jangan mengubah revisi yang pernah diterapkan. Uji downgrade hanya di skema sementara karena operasi tersebut menghapus data. Gunakan perbaikan maju dan cadangan teruji untuk data nyata.
 
 Saat Alembic CLI dipanggil, `DATABASE_DIRECT_URL` menggantikan URL fallback di `alembic.ini` bila variabel tersedia. Pemanggilan programmatic mempertahankan URL atau koneksi yang telah dipasok pemanggil. URL migrasi memakai driver psycopg sinkron.
 
@@ -17728,7 +17859,13 @@ DESIGN_ONLY menunggu kontrak alur dan retensi. `financial_transactions` menjadi 
 | Entitas | Domain | Fitur | Keputusan |
 |---|---|---|---|
 | users | IDENTITY AND WORKSPACE | FG-02 | REUSE_EXISTING |
+| auth_tokens | IDENTITY AND WORKSPACE | FG-02 | CREATE_NOW |
+| auth_email_deliveries | IDENTITY AND WORKSPACE | FG-02 | CREATE_NOW |
+| auth_idempotency_records | IDENTITY AND WORKSPACE | FG-02 | CREATE_NOW |
+| auth_sessions | IDENTITY AND WORKSPACE | FG-02 | CREATE_NOW |
+| auth_rate_limit_buckets | IDENTITY AND WORKSPACE | FG-02 | CREATE_NOW |
 | tenants | IDENTITY AND WORKSPACE | FG-04 | REUSE_EXISTING |
+| workspace_records | IDENTITY AND WORKSPACE | FG-04 | CREATE_NOW |
 | business_profiles | IDENTITY AND WORKSPACE | FG-04 | CREATE_NOW |
 | branches | IDENTITY AND WORKSPACE | FG-04 | CREATE_NOW |
 | memberships | TEAM | FG-33 | DESIGN_ONLY |
@@ -17886,6 +18023,8 @@ RLS aktif pada tabel operasional fondasi yang baru. Tabel runtime lama tetap tid
 
 Revisi `2a91d8c60f4e` mengaktifkan Row-Level Security dan membuat satu kebijakan `tenant_isolation` untuk masing-masing tabel berikut: `business_profiles`, `branches`, `customers`, `products`, `product_prices`, `stock_balances`, `orders`, `order_items`, `stock_reservations`, `stock_moves`, `payments`, `suppliers`, `purchase_orders`, `purchase_order_items`, `financial_accounts`, dan `financial_transactions`.
 
+Revisi `c236ed9b7a01` menerapkan kebijakan yang sama pada `workspace_records`. Tabel `auth_*` tetap di luar cakupan RLS.
+
 Kebijakan memakai kondisi yang sama untuk `USING` dan `WITH CHECK`:
 
 ```sql
@@ -17905,7 +18044,7 @@ Nilai kosong atau belum disetel menjadi `NULL`, sehingga pembacaan tidak mengemb
 
 ## Kontrak integrasi yang masih diperlukan
 
-Sebelum kode aplikasi membaca 16 tabel baru, lapisan sesi perlu mengatur konteks tenant lokal setelah otorisasi identitas, dalam transaksi yang sama, lalu membersihkannya otomatis saat commit atau rollback. Jangan memakai `SET` sesi biasa pada koneksi pool. Jalur worker perlu tenant eksplisit dari job yang sudah diverifikasi. Dukungan admin atau support memerlukan grant eksplisit dan jejak audit; jangan menambahkan bypass generik.
+Jalur workspace lokal memakai `open_context` untuk memasang konteks tenant dari sesi pada transaksi yang sama. Database Engineer dan Technical Lead perlu memverifikasi setiap jalur lain memakai role terbatas sebelum akses produksi. Jangan memakai `SET` sesi biasa pada koneksi pool. Jalur worker perlu tenant eksplisit dari job yang sudah diverifikasi. Dukungan admin atau support memerlukan grant eksplisit dan jejak audit; jangan menambahkan bypass generik.
 
 Uji disposable mencakup baca, insert, update, perubahan `tenant_id`, delete, konteks kosong, metadata kebijakan, serta penggunaan ulang koneksi setelah rollback. Uji tidak mengklaim verifikasi role produksi.
 
@@ -19022,7 +19161,7 @@ Run API yang lebih awal saat `migrations/env.py` sedang diedit gagal dengan 9 pa
 <file path="09-implementation/phases/0.md">
 # 0 · Fondasi dan tinjauan
 
-Fase ini mengunci batas produk, spesifikasi, relasi registry, pondasi tenant dan bukti database. Pekerjaan produk tidak dimulai sebelum Project Manager menerima foundation. Registry saat ini menandai spesifikasi bisnis DRAFT dan implementation NOT_STARTED; dokumentasi atau skema tidak mengubah status implementasi.
+[Bukti teknis terbaru](../../15-handoff/FOUNDATION-REVIEW.md) siap ditinjau oleh Project Manager. Penerimaan Fase 0 belum diberikan. Status implementasi tetap mengikuti [registri fitur](../../registry/features.json).
 
 ## Gerbang keluar
 
@@ -19030,7 +19169,7 @@ Fase ini mengunci batas produk, spesifikasi, relasi registry, pondasi tenant dan
 - Semua 39 feature, 87 story, 87 task, BDD dan dependency terhubung pada registry; validator sukses di Docker.
 - Tidak ada fitur bisnis ditandai READY/IN_PROGRESS/VERIFIED hanya karena dokumentasinya ada.
 
-Rincian setiap cerita, acceptance, test references, status, dan branch target ada di [backlog story-task](../../10-project-management/STORY-TASK-PLAN.md) serta [registry implementasi](../../registry/implementation-tasks.json). Branch target hanya metadata rencana; branch belum dibuat.
+Rincian setiap cerita, acceptance, test references, status, dan branch target ada di [backlog story-task](../../10-project-management/STORY-TASK-PLAN.md) serta [registry implementasi](../../registry/implementation-tasks.json). Nama cabang pada registri adalah rencana dan tidak menunjukkan keberadaan cabang lokal.
 
 [Gerbang fase](../PHASE-EXIT-CRITERIA.md) · [Daftar fase](../IMPLEMENTATION-ROADMAP.md)
 </file>
@@ -19610,21 +19749,23 @@ Satu orang dapat memegang lebih dari satu peran. Tabel ini membagi tanggung jawa
 <file path="10-project-management/BLOCKERS.md">
 # BLOCKERS
 
-## Alokasi PM dan sistem AI pada 29 Desember 2026
+## Dependensi tugas PM dan sistem AI
 
-Pada `master` di `0bcec8d`, semua cerita di bawah masih `NOT_STARTED`. Masing-masing menunggu bukti penyedia pada [dependensi wajib](../registry/dependencies.json). Alokasi menentukan siapa yang mengerjakan bagian konsumen. PM masih perlu menerima fase, kapasitas dan pemulihan, serta Technical Lead perlu meninjau kontrak bersama penyedia. Periksa ulang [Definition of Ready](DEFINITION-OF-READY.md) per cerita sebelum integrasi. [Cabang lokal dan bukti parsial](../11-engineering-loop/context/CURRENT-EXECUTION-STATE.md) belum mengubah status resmi.
+Bukti lokal mencakup pengujian HTTP 14 tugas AI. Gunakan [papan proyek](PROJECT-BOARD.md) untuk status baseline dan [alokasi tugas](MASTER-TASK-ALLOCATION.md) untuk PIC penyedia. Penyedia dan Technical Lead meninjau bukti yang diperlukan sebelum integrasi.
 
 | Cerita yang tertahan | Penyedia dan bukti yang membuka pemeriksaan ulang |
 |---|---|
-| TASK-COP-001, TASK-COP-002 | Tim C, FG-26. Publikasikan revisi panduan retur, buktikan kutipan dapat dibuka oleh tenant yang berhak dan versi yang dicabut tidak dikembalikan. Lihat [contoh uji](../04-features/FG-06-copilot/TEST-PLAN.md). |
-| TASK-KGR-001, TASK-KGR-002 | Tim C, FG-26. Tunjukkan identitas versi dan digest yang stabil serta pemeriksaan akses sumber. Tim B menyediakan contoh produk aktif, ambigu dan diarsipkan untuk pengujian. |
-| TASK-MEM-001, TASK-MEM-002 | Tim C, FG-26. Buktikan sumber preferensi dapat diperiksa dan pencabutan terdeteksi saat konteks dibaca ulang. |
-| TASK-SIG-001, TASK-SIG-002 | Tim B, FG-17. Sediakan omzet harian terversi, periode dan satuan yang sebanding, termasuk kasus periode pembanding kosong. |
-| TASK-ACT-001, TASK-ACT-002 | Tim A, FG-04. Buktikan pemilihan workspace menurut slug, peran manajer dan penolakan membership tidak aktif atau lintas tenant. |
-| TASK-EXE-001, TASK-EXE-002 | Tim A, FG-22. Tunjukkan keputusan yang mengikat aktor, tenant, versi usulan dan kebijakan, beserta waktu kedaluwarsa. FG-22 menunggu FG-21 dan FG-34. |
-| TASK-LRN-001, TASK-LRN-002 | Tim B, FG-24. Tunjukkan evaluasi selesai yang terhubung ke usulan, metrik, waktu observasi dan versi sumber setelah FG-23. |
+| TASK-KNO-001, TASK-KNO-002 | D3 menyediakan FG-04. Buktikan sesi aktif dan batas tenant, termasuk setelah pergantian workspace. |
+| TASK-COP-001, TASK-COP-002 | PM menyediakan FG-26. Buktikan kutipan revisi retur dapat dibuka oleh tenant yang berhak dan versi yang dicabut tidak dikembalikan. Lihat [rencana uji](../04-features/FG-06-copilot/TEST-PLAN.md). |
+| TASK-KGR-001, TASK-KGR-002 | PM menyediakan FG-26. Tunjukkan identitas versi, digest stabil, dan pemeriksaan akses sumber. D2 menyediakan fixture produk aktif, ambigu, dan diarsipkan. |
+| TASK-MEM-001, TASK-MEM-002 | PM menyediakan FG-26. Buktikan sumber preferensi dapat diperiksa dan pencabutan terdeteksi saat konteks dibaca ulang. |
+| TASK-SIG-001, TASK-SIG-002 | D2 menyediakan FG-17. Buktikan omzet harian terversi, periode dan satuan yang sebanding, serta kasus periode pembanding kosong. |
+| TASK-ACT-001, TASK-ACT-002 | D3 menyediakan FG-04. Buktikan pemilihan berdasarkan slug, otorisasi manajer, dan penolakan keanggotaan yang dicabut atau lintas tenant. |
+| TASK-EXE-001, TASK-EXE-002 | D1 menyediakan FG-22. Buktikan persetujuan mengikat aktor, tenant, versi usulan, kebijakan, dan waktu kedaluwarsa. FG-22 memerlukan FG-21 dari PM dan FG-34 dari D1. |
+| TASK-LRN-001, TASK-LRN-002 | D1 menyediakan FG-24. Buktikan evaluasi terhubung ke eksekusi FG-23, metrik FG-17, waktu observasi, dan versi sumber. |
+| TASK-PER-001, TASK-PER-002 | PM menyediakan FG-28. Buktikan konteks preferensi terkonfirmasi dapat dibaca dan preferensi yang dicabut berhenti memengaruhi personalisasi. |
 
-Untuk MVP, dahulukan penerimaan identitas FG-02, lalu pemilihan workspace FG-04 dan publikasi FG-26. Sebelum integrasi TASK-COP-001, sepakati cara membaca ulang versi dan izin saat jawaban dikirim. [Kontrak FG-26](../04-features/FG-26-knowledge/CONTRACTS.md) baru mengusulkan publikasi dan pengarsipan. Belum ada bukti antarmuka baca yang memenuhi kebutuhan tersebut. Tidak perlu menunggu semua endpoint FG-26.
+Dahulukan penerimaan FG-02, FG-04, lalu FG-26 untuk membuka rantai knowledge dan Copilot. Tinjau kembali endpoint baca versi dan pengecekan izin dari implementasi lokal terhadap [kontrak FG-26](../04-features/FG-26-knowledge/CONTRACTS.md) sebelum menyambungkan runtime konsumen.
 
 ## Risiko fondasi
 
@@ -19674,6 +19815,186 @@ Feature group dan hubungan ke cerita didefinisikan di [feature registry](../regi
 [Daftar bagian](README.md)
 </file>
 
+<file path="10-project-management/MASTER-TASK-ALLOCATION.md">
+# Alokasi 87 tugas OXII
+
+PM merangkap AI Engineer dan integrator. D1, D2, dan D3 adalah Developer 1, Developer 2, dan Developer 3. Setiap tugas memiliki satu PIC. Kolom `owner` di registri tetap mencatat peran teknis.
+
+**Gelombang 1–11** adalah urutan alokasi tim. Fase 0 dan fase produk resmi mengikuti [roadmap implementasi](../09-implementation/IMPLEMENTATION-ROADMAP.md). Ambil tugas berikutnya saat prasyaratnya siap. Anggota tim tidak perlu menunggu satu gelombang selesai.
+
+ID lengkap dan nama branch mengikuti [registri tugas](../registry/implementation-tasks.json). Gunakan nama branch persis seperti yang terdaftar, termasuk akhiran yang tampak terpotong. Ringkasan pekerjaan di tabel mengarahkan pembaca ke acceptance criteria tugas.
+
+- **H** mensyaratkan kesiapan fitur penyedia sesuai [registri dependensi](../registry/dependencies.json).
+- **C** mensyaratkan kontrak yang disepakati dan bukti integrasi penyedia sebelum penyambungan runtime. Persiapan kontrak, fixture, dan uji dapat berjalan bersamaan.
+- **—** berarti tanpa dependensi fitur bisnis. [Definition of Ready](DEFINITION-OF-READY.md) tetap berlaku.
+
+## Tabel tugas
+
+| No. | Gelombang | PIC | Fitur | Task ID | Pekerjaan | Nama branch | Dependensi |
+|---:|---:|---|---|---|---|---|---|
+| 1 | 1 | D1 | FG-02 | `TASK-AUT-001` | Registrasi email dan password | `feat/fg02-task-aut-001-authentication` | — |
+| 2 | 1 | D1 | FG-02 | `TASK-AUT-002` | Reset password | `feat/fg02-task-aut-002-request-a-password-reset` | — |
+| 3 | 1 | D1 | FG-02 | `TASK-AUT-003` | Verifikasi email | `feat/fg02-task-aut-003-email-verification` | — |
+| 4 | 1 | D1 | FG-02 | `TASK-AUT-004` | Pencabutan sesi | `feat/fg02-task-aut-004-session-revocation` | — |
+| 5 | 1 | D1 | FG-02 | `TASK-AUT-005` | Penonaktifan akun | `feat/fg02-task-aut-005-account-deactivation` | — |
+| 6 | 1 | D1 | FG-02 | `TASK-AUT-006` | Login email dan password | `feat/fg02-task-aut-006-login` | — |
+| 7 | 1 | D2 | FG-01 | `TASK-PUB-001` | Landing publik dan pengenalan produk | `feat/fg01-task-pub-001-public-discovery` | — |
+| 8 | 1 | D2 | FG-01 | `TASK-PUB-002` | Panduan dan privasi publik | `feat/fg01-task-pub-002-view-public-help-and-privacy` | — |
+| 9 | 2 | D3 | FG-04 | `TASK-WSP-001` | Pilih workspace berdasarkan slug | `feat/fg04-task-wsp-001-workspace` | H FG-02 |
+| 10 | 2 | D3 | FG-04 | `TASK-WSP-002` | Ganti workspace aktif | `feat/fg04-task-wsp-002-switch-active-workspace` | H FG-02 |
+| 11 | 3 | PM | FG-26 | `TASK-KNO-001` | Publikasi pengetahuan dan sumber RAG | `feat/fg26-task-kno-001-knowledge` | H FG-04 |
+| 12 | 3 | PM | FG-26 | `TASK-KNO-002` | Arsipkan versi pengetahuan lama | `feat/fg26-task-kno-002-archive-an-obsolete-knowledge-ve` | H FG-04 |
+| 13 | 3 | D1 | FG-33 | `TASK-TEM-001` | Undangan tim dan peran | `feat/fg33-task-tem-001-team` | H FG-04 |
+| 14 | 3 | D1 | FG-33 | `TASK-TEM-002` | Hapus anggota dan cabut akses | `feat/fg33-task-tem-002-remove-a-member-and-revoke-acces` | H FG-04 |
+| 15 | 3 | D2 | FG-13 | `TASK-PRD-001` | Registrasi produk dan SKU | `feat/fg13-task-prd-001-catalog` | H FG-04 |
+| 16 | 3 | D2 | FG-13 | `TASK-PRD-002` | Arsipkan produk dan pertahankan riwayat | `feat/fg13-task-prd-002-archive-product-without-deleting` | H FG-04 |
+| 17 | 3 | D3 | FG-12 | `TASK-CUS-001` | Registrasi pelanggan | `feat/fg12-task-cus-001-customers` | H FG-04 |
+| 18 | 3 | D3 | FG-12 | `TASK-CUS-002` | Perbarui kontak pelanggan dengan persetujuan | `feat/fg12-task-cus-002-update-customer-contact-with-con` | H FG-04 |
+| 19 | 4 | PM | FG-06 | `TASK-COP-001` | Copilot untuk kebijakan retur | `feat/fg06-task-cop-001-copilot` | H FG-26 |
+| 20 | 4 | PM | FG-06 | `TASK-COP-002` | Jawaban bisnis berdasarkan bukti | `feat/fg06-task-cop-002-answer-a-business-question-with` | H FG-26 |
+| 21 | 4 | D1 | FG-34 | `TASK-POL-001` | Ambang persetujuan otomatisasi | `feat/fg34-task-pol-001-automation-policy` | H FG-33 |
+| 22 | 4 | D1 | FG-34 | `TASK-POL-002` | Aktivasi revisi kebijakan | `feat/fg34-task-pol-002-activate-a-new-policy-revision` | H FG-33 |
+| 23 | 4 | D2 | FG-14 | `TASK-INV-001` | Reservasi stok | `feat/fg14-task-inv-001-inventory` | H FG-13 |
+| 24 | 4 | D2 | FG-14 | `TASK-INV-002` | Lepas reservasi stok | `feat/fg14-task-inv-002-release-an-unused-stock-reservat` | H FG-13 |
+| 25 | 4 | D2 | FG-14 | `TASK-INV-003` | Transfer stok antarlokasi | `feat/fg14-task-inv-003-stock-transfer` | H FG-13 |
+| 26 | 4 | D2 | FG-14 | `TASK-INV-004` | Rekonsiliasi stok | `feat/fg14-task-inv-004-stock-reconciliation` | H FG-13 |
+| 27 | 4 | D3 | FG-16 | `TASK-FIN-001` | Catat pengeluaran | `feat/fg16-task-fin-001-finance` | H FG-04 |
+| 28 | 4 | D3 | FG-16 | `TASK-FIN-002` | Catat pemasukan | `feat/fg16-task-fin-002-record-business-income` | H FG-04 |
+| 29 | 5 | PM | FG-21 | `TASK-ACT-001` | Usulan tindakan agen | `feat/fg21-task-act-001-action-center` | H FG-04 |
+| 30 | 5 | PM | FG-21 | `TASK-ACT-002` | Batalkan usulan yang belum disetujui | `feat/fg21-task-act-002-cancel-an-unapproved-action-prop` | H FG-04 |
+| 31 | 5 | D1 | FG-36 | `TASK-SEC-001` | Cabut persetujuan pemrosesan opsional | `feat/fg36-task-sec-001-settings-security` | H FG-04 |
+| 32 | 5 | D1 | FG-36 | `TASK-SEC-002` | Cabut persetujuan pemrosesan AI | `feat/fg36-task-sec-002-revoke-optional-ai-processing-co` | H FG-04 |
+| 33 | 5 | D2 | FG-11 | `TASK-INB-001` | Tautkan percakapan pelanggan | `feat/fg11-task-inb-001-inbox` | H FG-12 |
+| 34 | 5 | D2 | FG-11 | `TASK-INB-002` | Tugaskan lead ke staf | `feat/fg11-task-inb-002-assign-a-lead-to-an-active-staff` | H FG-12 |
+| 35 | 5 | D3 | FG-10 | `TASK-SAL-001` | Konfirmasi pesanan | `feat/fg10-task-sal-001-sales` | H FG-12, FG-13 · C FG-14 |
+| 36 | 5 | D3 | FG-10 | `TASK-SAL-002` | Pembatalan pesanan | `feat/fg10-task-sal-002-cancel-an-order-before-fulfillme` | H FG-12, FG-13 · C FG-14 |
+| 37 | 5 | D3 | FG-10 | `TASK-SAL-003` | Pembayaran pesanan | `feat/fg10-task-sal-003-order-payment` | H FG-12, FG-13 · C FG-14 |
+| 38 | 5 | D3 | FG-10 | `TASK-SAL-004` | Retur dan pengembalian dana | `feat/fg10-task-sal-004-return-refund` | H FG-12, FG-13 · C FG-14 |
+| 39 | 5 | D3 | FG-10 | `TASK-SAL-005` | Pemenuhan dan pengiriman pesanan | `feat/fg10-task-sal-005-order-fulfillment` | H FG-12, FG-13 · C FG-14 |
+| 40 | 6 | PM | FG-28 | `TASK-MEM-001` | Memori agen berdasarkan bukti | `feat/fg28-task-mem-001-memory` | H FG-26 |
+| 41 | 6 | PM | FG-28 | `TASK-MEM-002` | Cabut memori preferensi terkonfirmasi | `feat/fg28-task-mem-002-revoke-a-confirmed-preference-me` | H FG-26 |
+| 42 | 6 | D1 | FG-22 | `TASK-APR-001` | Persetujuan oleh manusia | `feat/fg22-task-apr-001-approval` | H FG-21, FG-34 |
+| 43 | 6 | D1 | FG-22 | `TASK-APR-002` | Minta revisi usulan tindakan | `feat/fg22-task-apr-002-request-revision-of-an-unsuitabl` | H FG-21, FG-34 |
+| 44 | 6 | D2 | FG-17 | `TASK-ANA-001` | Analitik omzet harian | `feat/fg17-task-ana-001-analytics` | C FG-10, FG-16 |
+| 45 | 6 | D2 | FG-17 | `TASK-ANA-002` | Bandingkan periode setara | `feat/fg17-task-ana-002-compare-equivalent-periods` | C FG-10, FG-16 |
+| 46 | 6 | D3 | FG-38 | `TASK-SUP-001` | Tiket dukungan dan kode insiden | `feat/fg38-task-sup-001-support` | H FG-36 |
+| 47 | 6 | D3 | FG-38 | `TASK-SUP-002` | Samarkan informasi sensitif | `feat/fg38-task-sup-002-redact-secrets-from-a-support-ti` | H FG-36 |
+| 48 | 7 | PM | FG-23 | `TASK-EXE-001` | Eksekusi tindakan agen yang disetujui | `feat/fg23-task-exe-001-execution` | H FG-22 |
+| 49 | 7 | PM | FG-23 | `TASK-EXE-002` | Ulangi langkah workflow secara aman | `feat/fg23-task-exe-002-retry-a-failed-workflow-step-saf` | H FG-22 |
+| 50 | 7 | D1 | FG-31 | `TASK-INT-001` | Integrasi katalog eksternal | `feat/fg31-task-int-001-integrations` | H FG-36 |
+| 51 | 7 | D1 | FG-31 | `TASK-INT-002` | Putuskan koneksi penyedia eksternal | `feat/fg31-task-int-002-disconnect-an-external-provider` | H FG-36 |
+| 52 | 7 | D2 | FG-18 | `TASK-TWN-001` | Snapshot Business Digital Twin | `feat/fg18-task-twn-001-digital-twin` | H FG-17 |
+| 53 | 7 | D2 | FG-18 | `TASK-TWN-002` | Perbandingan snapshot deterministik | `feat/fg18-task-twn-002-compare-deterministic-business-s` | H FG-17 |
+| 54 | 7 | D3 | FG-39 | `TASK-ADM-001` | Tinjau akses dukungan terbatas | `feat/fg39-task-adm-001-administration` | H FG-38 |
+| 55 | 7 | D3 | FG-39 | `TASK-ADM-002` | Cabut akses dukungan sementara | `feat/fg39-task-adm-002-revoke-temporary-support-access` | H FG-38 |
+| 56 | 8 | PM | FG-20 | `TASK-SIG-001` | Deteksi penurunan omzet | `feat/fg20-task-sig-001-proactive-intelligence` | H FG-17 |
+| 57 | 8 | PM | FG-20 | `TASK-SIG-002` | Konfirmasi sinyal bisnis | `feat/fg20-task-sig-002-acknowledge-a-reviewed-business` | H FG-17 |
+| 58 | 8 | D1 | FG-24 | `TASK-OUT-001` | Evaluasi hasil tindakan | `feat/fg24-task-out-001-outcome` | H FG-23 · C FG-17 |
+| 59 | 8 | D1 | FG-24 | `TASK-OUT-002` | Beri umpan balik atas hasil terukur | `feat/fg24-task-out-002-record-feedback-on-measured-outc` | H FG-23 · C FG-17 |
+| 60 | 8 | D2 | FG-07 | `TASK-STR-001` | Target strategi dan tenggat | `feat/fg07-task-str-001-strategy` | H FG-18 |
+| 61 | 8 | D2 | FG-07 | `TASK-STR-002` | Progres KPI strategi | `feat/fg07-task-str-002-review-strategy-progress-against` | H FG-18 |
+| 62 | 8 | D3 | FG-05 | `TASK-CMD-001` | Periode Business Command Center | `feat/fg05-task-cmd-001-command-center` | H FG-17 |
+| 63 | 8 | D3 | FG-05 | `TASK-CMD-002` | Simpan preferensi periode dashboard | `feat/fg05-task-cmd-002-save-a-preferred-summary-period` | H FG-17 |
+| 64 | 9 | PM | FG-30 | `TASK-LRN-001` | Hipotesis pembelajaran berkelanjutan | `feat/fg30-task-lrn-001-learning` | H FG-24 |
+| 65 | 9 | PM | FG-30 | `TASK-LRN-002` | Tinjau hipotesis perbaikan | `feat/fg30-task-lrn-002-review-an-improvement-hypothesis` | H FG-24 |
+| 66 | 9 | D1 | FG-19 | `TASK-SIM-001` | Simulasi harga | `feat/fg19-task-sim-001-sandbox` | H FG-18 |
+| 67 | 9 | D1 | FG-19 | `TASK-SIM-002` | Bandingkan skenario | `feat/fg19-task-sim-002-compare-multiple-price-scenarios` | H FG-18 |
+| 68 | 9 | D2 | FG-09 | `TASK-CAM-001` | Kampanye pemasaran dan anggaran | `feat/fg09-task-cam-001-marketing` | H FG-07 |
+| 69 | 9 | D2 | FG-09 | `TASK-CAM-002` | Persetujuan kampanye | `feat/fg09-task-cam-002-approve-campaign-before-scheduli` | H FG-07 |
+| 70 | 9 | D3 | FG-25 | `TASK-MED-001` | Unggah bukti transaksi multimodal | `feat/fg25-task-med-001-multimodal` | H FG-04 |
+| 71 | 9 | D3 | FG-25 | `TASK-MED-002` | Koreksi hasil ekstraksi bukti transaksi | `feat/fg25-task-med-002-correct-extracted-receipt-data-b` | H FG-04 |
+| 72 | 10 | PM | FG-27 | `TASK-KGR-001` | Tautkan produk di Knowledge Graph | `feat/fg27-task-kgr-001-knowledge-graph` | H FG-26 |
+| 73 | 10 | PM | FG-27 | `TASK-KGR-002` | Selesaikan ambiguitas entitas | `feat/fg27-task-kgr-002-resolve-an-ambiguous-product-ent` | H FG-26 |
+| 74 | 10 | D1 | FG-32 | `TASK-SYN-001` | Validasi impor SKU | `feat/fg32-task-syn-001-import-sync` | H FG-13 |
+| 75 | 10 | D1 | FG-32 | `TASK-SYN-002` | Konfirmasi impor parsial | `feat/fg32-task-syn-002-confirm-partial-import-after-pre` | H FG-13 |
+| 76 | 10 | D2 | FG-15 | `TASK-PUR-001` | Pesanan pembelian dari pemasok | `feat/fg15-task-pur-001-procurement` | H FG-13 |
+| 77 | 10 | D2 | FG-15 | `TASK-PUR-002` | Penerimaan barang parsial | `feat/fg15-task-pur-002-record-partial-goods-receipt` | H FG-13 |
+| 78 | 10 | D3 | FG-08 | `TASK-MKT-001` | Observasi harga kompetitor | `feat/fg08-task-mkt-001-market-intelligence` | H FG-04 |
+| 79 | 10 | D3 | FG-08 | `TASK-MKT-002` | Bandingkan harga kompetitor | `feat/fg08-task-mkt-002-compare-competitor-price-observa` | H FG-04 |
+| 80 | 11 | PM | FG-29 | `TASK-PER-001` | Personalisasi dashboard adaptif | `feat/fg29-task-per-001-personalization` | H FG-28 |
+| 81 | 11 | PM | FG-29 | `TASK-PER-002` | Reset personalisasi | `feat/fg29-task-per-002-reset-personalization-to-default` | H FG-28 |
+| 82 | 11 | D1 | FG-35 | `TASK-NTF-001` | Status baca notifikasi | `feat/fg35-task-ntf-001-notifications` | H FG-04 |
+| 83 | 11 | D1 | FG-35 | `TASK-NTF-002` | Preferensi notifikasi | `feat/fg35-task-ntf-002-change-notification-preferences` | H FG-04 |
+| 84 | 11 | D2 | FG-37 | `TASK-BIL-001` | Kuota penggunaan langganan | `feat/fg37-task-bil-001-billing` | H FG-04 |
+| 85 | 11 | D2 | FG-37 | `TASK-BIL-002` | Penanganan batas kuota | `feat/fg37-task-bil-002-handle-a-reached-plan-quota` | H FG-04 |
+| 86 | 11 | D3 | FG-03 | `TASK-ONB-001` | Onboarding bisnis lewat percakapan | `feat/fg03-task-onb-001-onboarding` | H FG-04 |
+| 87 | 11 | D3 | FG-03 | `TASK-ONB-002` | Lengkapi profil bisnis secara manual | `feat/fg03-task-onb-002-complete-business-profile-manual` | H FG-04 |
+
+## Beban kerja
+
+| Gelombang | PM | D1 | D2 | D3 | Total | Kumulatif |
+|---:|---:|---:|---:|---:|---:|---:|
+| 1 | 0 | 6 | 2 | 0 | 8 | 8/87 |
+| 2 | 0 | 0 | 0 | 2 | 2 | 10/87 |
+| 3 | 2 | 2 | 2 | 2 | 8 | 18/87 |
+| 4 | 2 | 2 | 4 | 2 | 10 | 28/87 |
+| 5 | 2 | 2 | 2 | 5 | 11 | 39/87 |
+| 6 | 2 | 2 | 2 | 2 | 8 | 47/87 |
+| 7 | 2 | 2 | 2 | 2 | 8 | 55/87 |
+| 8 | 2 | 2 | 2 | 2 | 8 | 63/87 |
+| 9 | 2 | 2 | 2 | 2 | 8 | 71/87 |
+| 10 | 2 | 2 | 2 | 2 | 8 | 79/87 |
+| 11 | 2 | 2 | 2 | 2 | 8 | 87/87 |
+| **Total** | **18** | **24** | **22** | **23** | **87** | **87/87** |
+
+| PIC | Tugas | Bagian dari 87 tugas | Story point |
+|---|---:|---:|---:|
+| PM | 18 | 20,7% | 72 |
+| D1 | 24 | 27,6% | 92 |
+| D2 | 22 | 25,3% | 86 |
+| D3 | 23 | 26,4% | 89 |
+| **Total** | **87** | **100%** | **339** |
+
+Story point berasal dari [registri cerita](../registry/user-stories.json). Seluruh penyedia H dan C berada di gelombang lebih awal dari konsumennya. Kesiapan tetap dinilai per tugas berdasarkan bukti penyedia.
+
+## Instruksi per PIC
+
+| PIC | Prioritas awal | Serah terima |
+|---|---|---|
+| PM | Tinjau bukti Fase 0 dan pekerjaan AI yang sudah ada. Setelah FG-04 siap, tinjau KNO-001 dan KNO-002. Siapkan PER-001 dan PER-002 sesudah FG-28 diterima. | Koordinasikan kontrak sumber, approval, eksekusi, metrik, dan outcome. Tunjuk reviewer independen untuk pekerjaan sendiri. Catat keputusan penerimaan per tugas. |
+| D1 | Tinjau enam tugas AUT dari kode di `master`. Lengkapi bukti masing-masing. Mulai Team setelah FG-04 siap. | Serahkan bukti identitas dan sesi ke D3. Serahkan kontrak role, policy, dan approval ke PM. Tinjau kembali potongan lokal POL-001, APR-001, dan OUT-001. |
+| D2 | Tinjau landing PUB-001 di `master`. Siapkan PUB-002 untuk bantuan dan privasi publik. Lanjutkan Catalog setelah FG-04 siap. | Serahkan identitas produk dan kontrak reservasi ke D3. Gunakan ledger penjualan dan keuangan dari D3 untuk melanjutkan ANA-001 dan ANA-002. Serahkan bukti metrik ke PM dan D1. |
+| D3 | Tinjau WSP-001 dan WSP-002 dari kode di `master`. Cocokkan bukti lifecycle dengan FG-02 dan koordinasikan migrasi lokal melalui PM. | Serahkan bukti workspace dan sesi tenant ke seluruh tim. Serahkan kontrak ledger penjualan dan keuangan ke D2 setelah keduanya siap. |
+
+Lihat [papan proyek](PROJECT-BOARD.md) untuk membedakan kode di baseline, bukti lokal, dan status resmi.
+
+## Aturan pengerjaan
+
+1. Cocokkan tugas dengan PIC, [Definition of Ready](DEFINITION-OF-READY.md), kontrak, dan bukti yang sudah ada.
+2. Untuk tugas siap yang masih memerlukan perubahan, gunakan satu branch sesuai registri dari baseline `master` terbaru. Gunakan satu PR ke `master` untuk setiap tugas.
+3. Tinjau kode yang sudah tersedia. Lengkapi selisih terhadap acceptance criteria pada branch tugas. Catat bukti per tugas jika satu commit lama mencakup beberapa tugas.
+4. Hubungkan konsumen setelah bukti H dan C yang dibutuhkan tersedia. Catat tugas penyedia, PIC, dan bukti yang dibutuhkan apabila tertahan.
+5. Ikuti [alur PR](PR-WORKFLOW.md). Pemilik repositori menangani commit dan push. PM mengoordinasikan penerimaan serta merge sesuai aturan repositori.
+
+| Area | Penanggung jawab |
+|---|---|
+| Frontend, backend, dan kontrak modul | PIC tugas |
+| Router global dan klien API hasil generator | PM |
+| Urutan dan head Alembic | PM bersama Database Engineer |
+| Navigasi global dan Docker Compose | PM |
+| Registri, keputusan acceptance, dan merge ke `master` | PM |
+
+Sampaikan kebutuhan perubahan berkas bersama ke PM beserta task ID, jalur berkas, kontrak, dan bukti uji. PM menjadwalkan perubahan pada berkas yang sama secara berurutan.
+
+## Checklist per tugas
+
+Gunakan satu salinan checklist pada setiap PR. Isi alasan untuk bagian yang tidak berlaku. [Definition of Done](DEFINITION-OF-DONE.md) tetap menjadi syarat penerimaan.
+
+- [ ] Frontend memenuhi acceptance criteria.
+- [ ] Backend memenuhi acceptance criteria.
+- [ ] Skema dan migrasi database teruji bila diperlukan.
+- [ ] Kontrak API dan validasi sesuai spesifikasi.
+- [ ] Otorisasi dan isolasi tenant teruji.
+- [ ] Unit test lulus.
+- [ ] Integration test lulus.
+- [ ] E2E sesuai alur yang digunakan lulus.
+- [ ] Dokumentasi dan bukti siap ditinjau.
+- [ ] Pemilik repositori mendorong branch dan PR tersedia.
+- [ ] PM menerima hasil review dan menggabungkan PR ke `master`.
+
+[Daftar bagian](README.md)
+</file>
+
 <file path="10-project-management/PR-WORKFLOW.md">
 # PR-WORKFLOW
 
@@ -19695,17 +20016,40 @@ Urutan prioritas mengikuti gerbang fase dan dependency graph pada [rencana imple
 <file path="10-project-management/PROGRESS.md">
 # PROGRESS
 
-Fase 0 masih dalam tinjauan. Spesifikasi masih DRAFT dan implementasi produk belum ditugaskan. Stack Docker yang dibangun ulang lulus `doctor`, `infra:up`, migrasi database, verifikasi kontrak OpenAPI, `bun run check`, `bun run check:ci`, dan E2E. Unit seluruh workspace serta cakupan API lulus. E2E lulus 2/2 dengan URL default dan tanpa restart setelah production build. Lihat [laporan verifikasi](../15-handoff/VERIFICATION-REPORT.md). Status cerita tetap mengikuti registry.
+Pemeriksaan teknis Fase 0 lulus di Docker pada 29 Desember 2026. [Tinjauan fondasi](../15-handoff/FOUNDATION-REVIEW.md) memuat bukti, batas pengujian dan pemilik risiko. Keputusan Project Manager masih terbuka. Status fitur dan cerita mengikuti registri.
 
 [Daftar bagian](README.md)
 </file>
 
 <file path="10-project-management/PROJECT-BOARD.md">
-# PROJECT-BOARD
+# Papan proyek
 
-Pada 29 Desember 2026, alokasi PM dan sistem AI sudah ditinjau untuk kesiapan teknis. [Register blocker](BLOCKERS.md) mencatat bukti yang dibutuhkan dari A, B dan C. [Matriks eksekusi](../11-engineering-loop/context/CURRENT-EXECUTION-STATE.md) mencatat aturan internal untuk 14 cerita dan empat tugas pendukung. Semua cerita masih menunggu integrasi. FG-02 berstatus `IN_REVIEW` di [registry fitur](../registry/features.json).
+Snapshot penugasan memakai `master` di `c398eeb`. Seluruh 87 tugas sudah mendapat PIC. Fase 0 memiliki bukti teknis dan masih menunggu keputusan PM. Lihat [alokasi tugas](MASTER-TASK-ALLOCATION.md) dan [tinjauan fondasi](../15-handoff/FOUNDATION-REVIEW.md).
 
-Fase 0 masih dalam tinjauan. Baca [status cerita](../registry/user-stories.json), [cabang dan bukti tugas](../registry/implementation-tasks.json) serta [hasil verifikasi](../15-handoff/VERIFICATION-REPORT.md) sebelum menetapkan pekerjaan.
+## Status resmi dan bukti lokal
+
+Registri fitur mencatat FG-02 dan FG-04 sebagai `IN_REVIEW` serta 37 fitur lain sebagai `NOT_STARTED`. Registri cerita masih mencatat 87 cerita sebagai `NOT_STARTED`. Tabel ini mengarahkan tinjauan per PIC berdasarkan kode di baseline dan bukti uji yang tersedia. Lihat [registri fitur](../registry/features.json) dan [registri cerita](../registry/user-stories.json).
+
+| PIC | Alokasi | Kode atau bukti lokal untuk ditinjau | Tugas lainnya |
+|---|---:|---|---:|
+| PM | 18 | 16 tugas. KNO-001/002 dan 14 tugas dari COP, ACT, MEM, EXE, SIG, LRN, dan KGR memiliki implementasi API lokal. Uji browser terdahulu mencakup kedua alur Copilot. | 2 |
+| D1 | 24 | 9 tugas. AUT-001–006 memiliki kode autentikasi dan hasil uji terdahulu. POL-001, APR-001, dan OUT-001 memiliki potongan backend lokal yang dipakai alur PM. | 15 |
+| D2 | 22 | 2 tugas. PUB-001 memiliki landing dan uji navigasi. ANA-001 memiliki perhitungan omzet lokal, sedangkan kontrak ledger FG-10 dan FG-16 masih perlu bukti penyedia. | 20 |
+| D3 | 23 | 2 tugas. WSP-001 dan WSP-002 masuk commit `c398eeb` dengan migrasi, router, UI, dan tes. Bukti browser terdahulu menyimulasikan rute BFF. | 21 |
+| **Total** | **87** | **29 tugas dengan kode atau bukti lokal yang terpetakan.** | **58** |
+
+Kolom tugas lainnya mencakup pekerjaan yang belum dipetakan ke bukti implementasi dalam snapshot ini. Gunakan tabel alokasi untuk melihat PIC per ID.
+
+## Prioritas tinjauan
+
+| PIC | Tugas yang perlu ditinjau atau disiapkan | Bukti atau celah |
+|---|---|---|
+| PM | Tinjau KNO-001/002 dan 14 tugas AI dari baseline. Masukkan PER-001/002 setelah FG-28 siap. | Copilot memakai penyedia model simulasi. Alur AI lain memiliki bukti API lokal. Tinjau kesiapan sumber, izin setelah pergantian workspace, dan approval sebelum integrasi. Lihat [matriks eksekusi lokal](../11-engineering-loop/context/CURRENT-EXECUTION-STATE.md). |
+| D1 | Tinjau AUT-001–006, lalu bagi bukti per tugas. Lanjutkan TEM-001/002 setelah FG-04 siap. | Pengiriman email langsung belum dibuktikan. Sejumlah tindakan keamanan memakai BFF simulasi di browser dan diuji pada integrasi API. Lihat [rencana uji autentikasi](../04-features/FG-02-authentication/TEST-PLAN.md). |
+| D2 | Tinjau PUB-001 dan siapkan PUB-002 untuk bantuan serta privasi. Lanjutkan katalog setelah FG-04 siap. | Landing menyediakan tautan pendaftaran. Route publik `/help` yang ditentukan UF-PUB-002 belum ditemukan di baseline. Lihat [alur penemuan produk](../04-features/FG-01-public-discovery/USER-FLOWS.md). |
+| D3 | Validasi WSP-001/002 sesudah FG-02 memenuhi kesiapan pembuktian. Siapkan handoff workspace untuk konsumen. | Head kode `c8e4a1f39b12` dan revisi PostgreSQL Docker `c236ed9b7a01` terukur pada snapshot ini. Koordinasikan migrasi lokal dengan PM sebelum mengulang uji runtime. Lihat [rencana uji workspace](../04-features/FG-04-workspace/TEST-PLAN.md). |
+
+Catat keputusan per tugas dan dependensi yang masih terbuka. Tinjauan kode dan bukti lokal mengikuti [Definition of Ready](DEFINITION-OF-READY.md), [Definition of Done](DEFINITION-OF-DONE.md), dan [register blocker](BLOCKERS.md).
 
 [Daftar bagian](README.md)
 </file>
@@ -19776,6 +20120,7 @@ Dokumen ini menetapkan tata kelola dan rencana kerja. Registri implementasi dan 
 - [Rencana Agile](AGILE-PLAN.md)
 - [Tata kelola proyek](PROJECT-GOVERNANCE.md)
 - [Papan proyek](PROJECT-BOARD.md)
+- [Alokasi 87 tugas PM, D1, D2, dan D3](MASTER-TASK-ALLOCATION.md)
 - [Product backlog](PRODUCT-BACKLOG.md)
 - [Registri epic](EPIC-REGISTRY.md)
 - [Registri cerita](STORY-REGISTRY.md)
@@ -19967,7 +20312,7 @@ Tabel ini adalah peta navigasi rencana. ID, nilai, acceptance, blocker, test, da
 <file path="10-project-management/TASK-REGISTRY.md">
 # Registri task
 
-Task, peran pemilik, dan tautan cerita bersumber dari [implementation registry](../registry/implementation-tasks.json). Penugasan nama orang dilakukan oleh Project Manager setelah kapasitas dan konflik dependensi diperiksa; label peran bukan penunjukan individu.
+ID tugas, nama branch, peran teknis, dan tautan cerita bersumber dari [registri implementasi](../registry/implementation-tasks.json). PIC dan gelombang kerja mengikuti [alokasi 87 tugas](MASTER-TASK-ALLOCATION.md).
 
 [Daftar bagian](README.md)
 </file>
@@ -19975,7 +20320,7 @@ Task, peran pemilik, dan tautan cerita bersumber dari [implementation registry](
 <file path="10-project-management/TEAM-OWNERSHIP.md">
 # TEAM-OWNERSHIP
 
-Belum ada nama anggota yang ditetapkan. Peran teknis pada [implementation registry](../registry/implementation-tasks.json) adalah kebutuhan kompetensi, bukan alokasi orang atau kapasitas aktual. Satu orang dapat memegang beberapa peran setelah Project Manager meninjau kapasitas dan konflik review.
+Gunakan [alokasi 87 tugas](MASTER-TASK-ALLOCATION.md) untuk penugasan PM, D1, D2, dan D3. Peran teknis pada [registri implementasi](../registry/implementation-tasks.json) tetap menjadi kebutuhan kompetensi dan tinjauan. PM merangkap AI Engineer dan integrator.
 
 | Workstream | Accountable | Pelaksana utama | Reviewer / pasangan | Batas tanggung jawab |
 |---|---|---|---|---|
@@ -19987,7 +20332,7 @@ Belum ada nama anggota yang ditetapkan. Peran teknis pada [implementation regist
 | Platform/connectivity | Technical Lead | Backend Engineer + DevOps Engineer | Security Reviewer, QA | Consent, credential, import/sync, billing, support, callback, audit |
 | Quality dan release | PM | QA Engineer | semua domain owner, Security Reviewer, DevOps Engineer | Test plan, evidence, regression, reliability dan residual risk |
 
-PM menunjuk satu Feature Owner per cerita pada sprint planning. Database Engineer mengoordinasikan satu Alembic head. Reviewer tidak boleh menjadi satu-satunya pemilik bukti untuk acceptance yang ia tulis.
+PIC tabel mengoordinasikan satu cerita dengan Feature Owner peran terkait saat sprint planning. PM menjaga satu Alembic head bersama Database Engineer. Untuk tugas yang ditulis PM, tunjuk reviewer independen.
 
 [Daftar bagian](README.md)
 </file>
@@ -20070,6 +20415,96 @@ Mulai dari `docs/README.md`, `docs/INDEX.md`, `docs/11-engineering-loop/CURRENT-
 
 <file path="11-engineering-loop/context/CURRENT-EXECUTION-STATE.md">
 # Status eksekusi
+
+## PM-0bcec8d · revisi 3 · pengujian lokal 29 Desember 2026
+
+**Terukur.** Dari 14 cerita yang sebelumnya memiliki aturan domain saja, 14 kini dapat diuji lewat HTTP dan PostgreSQL dalam salinan gabungan. Sebelumnya tidak ada alur PM lengkap lewat HTTP pada basis ini. Tujuh tugas pendukung menyediakan bagian yang dibutuhkan. Tidak ada alur API lokal yang masih tertahan. Seluruh 14 dapat ditinjau secara teknis bersama dependensinya. Belum ada penerimaan akhir PM. Dua alur Copilot memiliki bukti browser. Dua belas alur lainnya masih parsial pada tingkat produk dan belum memiliki bukti UI. Status resmi registri tetap mengikuti proses penerimaan.
+
+### Matriks tinjauan
+
+Setiap berkas integrasi berada di `apps/api/tests/integration/` dalam gabungan. Uji k6 memakai ID yang sama dengan sufiks tugas. Tinjauan domain dan gabungan sudah berjalan. Kolom terakhir memuat keputusan yang masih terbuka setelah perbaikan.
+
+| Tugas | Hasil | Cabang dan worktree | Perilaku | Bukti | Sisa tinjauan |
+|---|---|---|---|---|---|
+| TASK-ACT-001 | API lokal lulus | `feat/fg21-task-act-001-action-center` · `/home/misbahul45/code/oxii-act-001` | Usulan harga tanpa efek langsung | `test_price_execution.py`, k6 ACT-001 | Tim A mengesahkan peran manajer |
+| TASK-ACT-002 | API lokal lulus | `feat/fg21-task-act-002-cancel-an-unapproved-action-prop` · `/home/misbahul45/code/oxii-act-002` | Pembatalan sebelum persetujuan | `test_price_execution.py`, k6 ACT-002 | Tim A mengesahkan peran manajer |
+| TASK-COP-001 | API lokal lulus | `feat/fg06-task-cop-001-copilot` · `/home/misbahul45/code/oxii-cop-001` | Jawaban retur dan kutipan versi aktif | `test_evidence_flow.py`, k6 COP-001, Playwright | Tim C meninjau kutipan lengkap dan pencarian topik persis |
+| TASK-COP-002 | API lokal lulus | `feat/fg06-task-cop-002-answer-a-business-question-with` · `/home/misbahul45/code/oxii-cop-002` | Jawaban sesuai topik dan penolakan bukti konflik | `test_evidence_flow.py`, k6 COP-002, Playwright | Tim C meninjau kutipan lengkap dan pencarian topik persis |
+| TASK-EXE-001 | API lokal lulus | `feat/fg23-task-exe-001-execution` · `/home/misbahul45/code/oxii-exe-001` | Harga berubah satu kali setelah disetujui | `test_price_execution.py`, k6 EXE-001 | Tinjau pemulihan saat gangguan nyata dan kebijakan persetujuan |
+| TASK-EXE-002 | API lokal lulus | `feat/fg23-task-exe-002-retry-a-failed-workflow-step-saf` · `/home/misbahul45/code/oxii-exe-002` | Ulangi hanya verifikasi harga yang gagal | `test_price_execution.py`, k6 EXE-002 | Tinjau pemulihan saat gangguan nyata dan kebijakan persetujuan |
+| TASK-KGR-001 | API lokal lulus | `feat/fg27-task-kgr-001-knowledge-graph` · `/home/misbahul45/code/oxii-kgr-001` | Tautkan produk ke revisi aktif | `test_product_evidence.py`, k6 KGR-001 | Tim B dan C meninjau arsip produk dan izin editor |
+| TASK-KGR-002 | API lokal lulus | `feat/fg27-task-kgr-002-resolve-an-ambiguous-product-ent` · `/home/misbahul45/code/oxii-kgr-002` | Pilih SKU dari kandidat yang dapat diakses | `test_product_evidence.py`, k6 KGR-002 | Tim B dan C meninjau arsip produk dan izin editor |
+| TASK-LRN-001 | API lokal lulus | `feat/fg30-task-lrn-001-learning` · `/home/misbahul45/code/oxii-lrn-001` | Hipotesis berdasarkan evaluasi selesai | `test_learning_flow.py`, k6 LRN-001 | Tim B memvalidasi periode observasi dan hak tinjau analis yang sama |
+| TASK-LRN-002 | API lokal lulus | `feat/fg30-task-lrn-002-review-an-improvement-hypothesis` · `/home/misbahul45/code/oxii-lrn-002` | Tinjau tanpa mengaktifkan kebijakan | `test_learning_flow.py`, k6 LRN-002 | Tim B memvalidasi periode observasi dan hak tinjau analis yang sama |
+| TASK-MEM-001 | API lokal lulus | `feat/fg28-task-mem-001-memory` · `/home/misbahul45/code/oxii-mem-001` | Konfirmasi preferensi dengan sumber | `test_product_evidence.py`, k6 MEM-001 | Tim C meninjau penggunaan konteks yang telah dicabut |
+| TASK-MEM-002 | API lokal lulus | `feat/fg28-task-mem-002-revoke-a-confirmed-preference-me` · `/home/misbahul45/code/oxii-mem-002` | Cabut preferensi dan saring saat dibaca | `test_product_evidence.py`, k6 MEM-002 | Tim C meninjau penggunaan konteks yang telah dicabut |
+| TASK-SIG-001 | API lokal lulus | `feat/fg20-task-sig-001-proactive-intelligence` · `/home/misbahul45/code/oxii-sig-001` | Penurunan omzet dua periode | `test_signal_flow.py`, k6 SIG-001 | Tim B memvalidasi sumber pesanan IDR dan zona bisnis |
+| TASK-SIG-002 | API lokal lulus | `feat/fg20-task-sig-002-acknowledge-a-reviewed-business` · `/home/misbahul45/code/oxii-sig-002` | Pengakuan dengan versi bukti terkini | `test_signal_flow.py`, k6 SIG-002 | Tim B memvalidasi sumber pesanan IDR dan zona bisnis |
+
+### Lingkungan dan batas implementasi
+
+Semua perubahan dari 21 worktree sudah disatukan di direktori kerja `master` pada `/home/misbahul45/code/oxii`. Berkas belum di-commit. Nama cabang dan jalur worktree di tabel adalah catatan asal. Salinan sementara dan 25 cabang lokal yang seluruh commit-nya sudah ada di master telah dihapus. Proyek Docker lokal `oxiipm14local` memakai `compose.yaml`, `compose.dev.yaml` dan `.git/pm14/isolate.yaml` di checkout ini. Volume PostgreSQL tetap sama.
+
+- [Copilot lokal](http://localhost:3000/copilot) memakai workspace `oxii-lab`. Akun berformat `<peran>@oxii-lab.local` untuk owner, manager, approver, operator, analyst, editor dan member. Seeder `python -m oxii.scripts.seed_workspace` membaca sandi dari stdin di container API, hanya untuk basis data Docker pengembangan. Pengulangan tidak mengganti akun yang ada.
+- [OpenAPI lokal](http://127.0.0.1:8104/docs) memuat 43 jalur keseluruhan. Sebanyak 21 POST dan dua GET tambahan hanya aktif pada development dan test. Sesi aktif menentukan tenant. POST memakai `Idempotency-Key` per aktor dan tenant, kunci sama dengan isi berbeda menghasilkan 409. Penolakan akses menghasilkan 403. Transaksi mengunci tenant dan menyimpan hasil serta audit. GET memeriksa kembali sumber aktif atau memori yang belum dicabut.
+- WSP menangani slug, sesi dan zona waktu. KNO menerbitkan serta mengarsipkan revisi. ANA menjumlahkan baris pesanan terpenuhi menurut hari lokal, mengecualikan pembatalan dan memeriksa bukti harian lintas periode. POL dan APR memeriksa versi dan batas nominal, dengan pemilik sebagai pemberi persetujuan pada atau di atas ambang. Pengusul tidak dapat menyetujui sendiri. OUT mengaitkan eksekusi, metrik dan target.
+- Model lokal memakai penyedia simulasi. Copilot mencari topik persis, memeriksa digest dan mengutip teks lengkap. Uji tidak membuktikan jawaban model eksternal. Pengulangan EXE-002 memakai kondisi gagal yang disiapkan. Pengukuran OUT menggunakan eksekusi historis yang disiapkan. Belum ada pemulihan pekerja eksternal atau aktivasi kebijakan otomatis.
+- Figma MCP menolak akses ke berkas dua kali. Node 127-20575 belum dapat diperiksa. Formulir EvidenceForm memakai komponen yang ada. Tidak ada tangkapan layar atau klaim kesesuaian visual.
+
+### Pemeriksaan Docker
+
+Validator registri lulus untuk 39 fitur dan 2.391 entri, termasuk tautan, anchor dan graf dependensi. Pemeriksaan `git diff --check` dan indeks bersih lulus di master serta 21 worktree. Isi berkas aplikasi, paket dan k6 yang diubah cocok dengan salinan gabungan.
+
+- `bun run format:check`, `bun run check` melalui `bun run check:ci`, lint, pemeriksaan tipe dan build lulus. Dua peringatan navigasi Next.js masih muncul. Vitest semula membaca spesifikasi Playwright. Direktori acceptance kini dijalankan melalui Playwright secara terpisah.
+- Unit API 180 dan web 161 lulus. Integrasi 64 lulus termasuk pengujian basis data, sesi, konflik kunci dan dua permintaan bersamaan untuk satu efek harga. Smoke login, penyelesaian job dan event lulus. Pembuatan OpenAPI dan `bun run generate:api -- --verify` lulus.
+- Playwright standar 24/24 lulus. Satu skenario tambahan dengan `--config=acceptance` dan sandi lokal melalui `OXII_LAB_PASSWORD` lulus. Skenario membuka sumber retur dan format, mengubah workspace tanpa izin dan memastikan jawaban lama hilang. Lebar halaman diuji pada 360, 768 dan 1280 piksel.
+- k6 0.54.0 memakai satu pengguna virtual dan satu iterasi per workspace baru. Tiga putaran masing-masing lulus 19/19 pemeriksaan, 25 permintaan termasuk enam login, nol kegagalan. p95 operasi selain login adalah 122,13 ms, 209,40 ms dan 201,04 ms. Sebagian pengujian lain berjalan bersamaan. Angka ini hanya hasil smoke lokal.
+- Untuk mengulang k6 dari direktori utama, gunakan perintah berikut. Setiap putaran menambah satu tenant uji dan tidak menghapus data.
+
+```bash
+set -eo pipefail
+cd tests/k6
+export LAB_PASSWORD="$(openssl rand -hex 14)"
+LAB_FIXTURE=$(docker exec -i -e LAB_PASSWORD -w /workspace/apps/api oxiipm14local-api-1 .venv/bin/python - < workspace_fixture.py | tail -1)
+export LAB_FIXTURE
+docker run --rm -i --network oxiipm14local_default -e LAB_PASSWORD -e LAB_FIXTURE grafana/k6:0.54.0 run --quiet - < workspace.js
+```
+
+### Tinjauan dan urutan integrasi
+
+Setelah kuota OpenCode habis dengan kode 2067, Vibe `mistral-large-4-0` menangani delapan tugas awal yang tercatat di revisi 2. Tiga penugasan implementasi lanjutan mencakup KGR/MEM, ANA/SIG dan ACT/APR/EXE. Dua peninjau terpisah memeriksa penyimpanan, hak akses, metrik, persetujuan dan pemulihan. Koordinator menggabungkan salinan untuk uji, memperbaiki pemeriksaan ambang, menyatukan perhitungan omzet, memeriksa versi per hari dan menguji ulang. Peran editor untuk KGR dan pemilik untuk Copilot tetap dibatasi. Satu analis dapat meninjau hipotesis sendiri tanpa mengubah kebijakan. Keputusan peran ini masih perlu dikonfirmasi.
+
+Urutan tinjauan yang disarankan adalah FG-02, WSP, KNO lalu COP/KGR/MEM, ANA lalu SIG, ACT dan POL lalu APR, EXE, OUT dan LRN. Periksa migrasi `c236ed9b7a01` setelah `b7f1c4d92e30` untuk kolom nullable `orders.fulfilled_at` dan tabel JSONB `workspace_records` dengan RLS. Tinjau router dan hasil generator sesudah semua modul tersedia. Ulangi CI, browser dan k6 pada calon integrasi sebelum PM menerima perubahan. Untuk pemulihan, nonaktifkan rute terlebih dahulu dan amankan data sebelum downgrade yang menghapus tabel dan kolom. Role RLS produksi belum diuji.
+
+### Inventaris worktree
+
+Tanda `+` berarti berkas baru dan `M` berarti perubahan. Tidak ada berkas Git dihapus. Lima dokumen koordinasi diperbarui di master. Berkas milik pengguna `docs/repomix-output.xml` dibiarkan utuh. Tidak ada staging, commit, push, merge, rebase atau deployment.
+
+- **ACT-001** `+ apps/api/oxii/modules/actions/__init__.py`, `+ apps/api/oxii/modules/actions/price_proposal.py`, `+ apps/api/oxii/modules/actions/propose.py`, `+ apps/api/tests/unit/test_action_commands.py`, `+ apps/api/tests/unit/test_price_proposal.py`
+- **ACT-002** `+ apps/api/oxii/modules/actions/__init__.py`, `+ apps/api/oxii/modules/actions/cancel.py`, `+ apps/api/oxii/modules/actions/cancellation.py`, `+ apps/api/tests/unit/test_cancel_command.py`, `+ apps/api/tests/unit/test_cancellation.py`
+- **ANA-001** `feat/fg17-task-ana-001-analytics` · `/home/misbahul45/code/oxii-ana-001` · `+ apps/api/oxii/modules/analytics/__init__.py`, `+ apps/api/oxii/modules/analytics/metrics.py`, `+ apps/api/oxii/modules/analytics/revenue.py`, `+ apps/api/tests/unit/test_metrics.py`, `+ apps/api/tests/unit/test_revenue.py`
+- **APR-001** `feat/fg22-task-apr-001-approval` · `/home/misbahul45/code/oxii-apr-001` · `+ apps/api/oxii/modules/actions/approve.py`
+- **COP-001** `M apps/web/src/features/copilot/components/copilot-page.tsx`, `M apps/web/vitest.config.mts`, `+ apps/api/oxii/modules/copilot/__init__.py`, `+ apps/api/oxii/modules/copilot/citations.py`, `+ apps/api/oxii/modules/copilot/returns.py`, `+ apps/api/tests/integration/test_evidence_flow.py`, `+ apps/api/tests/unit/test_citations.py`, `+ apps/web/acceptance/copilot.spec.ts`, `+ apps/web/src/app/bff/copilot/route.ts`, `+ apps/web/src/features/copilot/components/evidence-form.test.tsx`, `+ apps/web/src/features/copilot/components/evidence-form.tsx`
+- **COP-002** `+ apps/api/oxii/modules/copilot/answer.py`, `+ apps/api/oxii/modules/copilot/attribution.py`, `+ apps/api/tests/unit/test_attribution.py`
+- **EXE-001** `+ apps/api/oxii/modules/execution/__init__.py`, `+ apps/api/oxii/modules/execution/approval_gate.py`, `+ apps/api/oxii/modules/execution/execute.py`, `+ apps/api/tests/integration/test_execution_race.py`, `+ apps/api/tests/integration/test_price_execution.py`, `+ apps/api/tests/unit/test_approval_gate.py`, `+ apps/api/tests/unit/test_execute_command.py`
+- **EXE-002** `+ apps/api/oxii/modules/execution/__init__.py`, `+ apps/api/oxii/modules/execution/resume.py`, `+ apps/api/oxii/modules/execution/retry.py`, `+ apps/api/tests/unit/test_resume.py`, `+ apps/api/tests/unit/test_retry_command.py`
+- **KGR-001** `+ apps/api/oxii/modules/knowledge_graph/__init__.py`, `+ apps/api/oxii/modules/knowledge_graph/link.py`, `+ apps/api/oxii/modules/knowledge_graph/product_link.py`, `+ apps/api/tests/integration/test_product_evidence.py`, `+ apps/api/tests/unit/test_link.py`, `+ apps/api/tests/unit/test_product_link.py`
+- **KGR-002** `+ apps/api/oxii/modules/knowledge_graph/disambiguation.py`, `+ apps/api/oxii/modules/knowledge_graph/resolve.py`, `+ apps/api/tests/unit/test_disambiguation.py`, `+ apps/api/tests/unit/test_resolve.py`
+- **KNO-001** `feat/fg26-task-kno-001-knowledge` · `/home/misbahul45/code/oxii-kno-001` · `+ apps/api/oxii/modules/knowledge/publication.py`, `+ apps/api/oxii/modules/knowledge/publish.py`, `+ apps/api/tests/unit/test_publication.py`
+- **KNO-002** `feat/fg26-task-kno-002-archive-an-obsolete-knowledge-ve` · `/home/misbahul45/code/oxii-kno-002` · `+ apps/api/oxii/modules/knowledge/archive.py`, `+ apps/api/oxii/modules/knowledge/withdraw.py`, `+ apps/api/tests/unit/test_archive.py`
+- **LRN-001** `+ apps/api/oxii/modules/learning/__init__.py`, `+ apps/api/oxii/modules/learning/draft.py`, `+ apps/api/oxii/modules/learning/hypothesis.py`, `+ apps/api/tests/integration/test_learning_flow.py`, `+ apps/api/tests/unit/test_hypothesis.py`
+- **LRN-002** `+ apps/api/oxii/modules/learning/review.py`, `+ apps/api/oxii/modules/learning/verdict.py`, `+ apps/api/tests/unit/test_review.py`
+- **MEM-001** `+ apps/api/oxii/modules/memory/confirm.py`, `+ apps/api/oxii/modules/memory/confirmation.py`, `+ apps/api/tests/unit/test_confirm.py`, `+ apps/api/tests/unit/test_confirmation.py`
+- **MEM-002** `+ apps/api/oxii/modules/memory/revocation.py`, `+ apps/api/oxii/modules/memory/revoke.py`, `+ apps/api/tests/unit/test_revocation.py`, `+ apps/api/tests/unit/test_revoke.py`
+- **OUT-001** `feat/fg24-task-out-001-outcome` · `/home/misbahul45/code/oxii-out-001` · `+ apps/api/oxii/modules/learning/evaluate.py`
+- **POL-001** `feat/fg34-task-pol-001-automation-policy` · `/home/misbahul45/code/oxii-pol-001` · `+ apps/api/oxii/modules/actions/policy.py`
+- **SIG-001** `+ apps/api/oxii/modules/signals/__init__.py`, `+ apps/api/oxii/modules/signals/decline.py`, `+ apps/api/oxii/modules/signals/review.py`, `+ apps/api/tests/integration/test_signal_flow.py`, `+ apps/api/tests/unit/test_decline.py`, `+ apps/api/tests/unit/test_signal_review.py`
+- **SIG-002** `+ apps/api/oxii/modules/signals/acknowledge.py`, `+ apps/api/oxii/modules/signals/acknowledgement.py`, `+ apps/api/tests/unit/test_acknowledge_command.py`, `+ apps/api/tests/unit/test_acknowledgement.py`
+- **WSP-001** `feat/fg04-task-wsp-001-workspace` · `/home/misbahul45/code/oxii-wsp-001` · `M apps/api/main.py`, `M apps/api/oxii/core/database.py`, `M apps/api/oxii/modules/foundation/models.py`, `M apps/api/tests/test_foundation.py`, `M packages/api-client/src/generated/oxii.ts`, `M packages/contracts/openapi.json`, `+ apps/api/migrations/versions/c236ed9b7a01_workspace_records.py`, `+ apps/api/oxii/api/workspace_router.py`, `+ apps/api/oxii/modules/workspace/__init__.py`, `+ apps/api/oxii/modules/workspace/models.py`, `+ apps/api/oxii/modules/workspace/operations.py`, `+ apps/api/oxii/modules/workspace/repository.py`, `+ apps/api/oxii/scripts/seed_workspace.py`, `+ apps/api/tests/integration/test_operations.py`, `+ apps/api/tests/integration/test_workspace.py`, `+ apps/api/tests/integration/test_workspace_http.py`, `+ apps/api/tests/integration/test_workspace_seed.py`, `+ apps/api/tests/integration/workspace_case.py`, `+ apps/api/tests/unit/test_local_workspace_routes.py`, `+ tests/k6/workspace.js`, `+ tests/k6/workspace_fixture.py`
+
+## Riwayat sebelum aktivasi lokal
+
+Bagian berikut mencatat kondisi lama. Hasil dan batas revisi 3 di atas menggantikan status lokal sebelumnya.
 
 ## PM-0bcec8d · revisi 2 · 29 Desember 2026
 
@@ -20250,63 +20685,25 @@ Simpan ringkasan keputusan dan status lintas sesi di `context/`. Buat snapshot b
 <file path="11-engineering-loop/CURRENT-STATE.md">
 # Status saat ini
 
-**Tahap:** `SPECIFICATION_AND_DATABASE_FOUNDATION`, menunggu tinjauan Project Manager. Implementasi aplikasi bisnis belum dibuka. Database foundation boleh berkembang lewat tugas DB yang eksplisit.
-
-## Kemampuan yang ada
-
-Repo sudah memiliki aplikasi web Next.js, API FastAPI, autentikasi dan workspace dasar, job serta dispatch QStash/local test, model audit, checkpoint LangGraph, PostgreSQL, Redis, dan pipeline Docker. Fondasi skema baru menambah model operasional untuk profil usaha, cabang, katalog, pelanggan, order, stok, pembayaran, procurement, serta transaksi keuangan. Tabel itu belum dipakai oleh layanan bisnis.
-
-Dokumentasi produk, katalog fitur, alur, aturan, arsitektur, database, tes, rencana, registry dan handoff tersedia di `docs/`. Registry JSON menjadi sumber jumlah dan hubungan. Jangan salin hitungan yang sedang berubah ke dokumen naratif.
+**Fase 0 menunggu keputusan Project Manager.** [Tinjauan fondasi](../15-handoff/FOUNDATION-REVIEW.md) mencatat hasil teknis, pemilik risiko dan keputusan yang diperlukan. [Registri fitur](../registry/features.json) tetap menjadi sumber status resmi.
 
 ## Database
 
-- Head Alembic lokal pada `master`: `2a91d8c60f4e`.
-- Branch `feat/fg02-task-aut-001-authentication` menambah migrasi `b7f1c4d92e30` yang belum di-commit; migrasi itu membuat `auth_tokens`, `auth_email_deliveries`, `auth_idempotency_records`, `auth_sessions`, `auth_rate_limit_buckets`, dan kolom `users.email_verified_at`.
-- `c617a30bf821` adalah fondasi operasional dan tetap immutable.
-- `2a91d8c60f4e` mengaktifkan RLS pada 16 tabel operasional baru.
-- RLS tidak aktif pada tabel autentikasi, audit, jobs, dispatch, events atau checkpoint yang sudah ada. Tabel `auth_*` baru dari migrasi `b7f1c4d92e30` juga tidak mengaktifkan RLS.
-- Tes DB memeriksa migrasi, integritas metadata, isolasi role terbatas, reuse koneksi setelah rollback dan kompetisi dua koneksi untuk satu unit stok.
-- Role lokal `oxii` adalah superuser/BYPASSRLS. Tes policy tidak membuktikan konfigurasi role runtime.
+Head Alembic pada baseline `c398eeb` adalah `c8e4a1f39b12`. PostgreSQL Docker terukur pada revisi `c236ed9b7a01`. [Hasil verifikasi database Fase 0](../06-database/DATABASE-VERIFICATION.md) mencatat pemeriksaan fondasi pada revisi yang sudah diterapkan.
 
-## FG-02 TASK-AUT-001 pada branch task
-
-Branch `feat/fg02-task-aut-001-authentication` memuat [FG-02](../04-features/FG-02-authentication/README.md) yang belum di-commit. [Verifikasi Docker](../04-features/FG-02-authentication/TEST-PLAN.md) pada 29 Desember 2026 lulus untuk `check:ci` dan `test:coverage`. OpenAPI sinkron pada 20 path. E2E Docker lulus 23/23 termasuk dua tes keamanan akun dengan login demo dan simulasi mutasi. [Smoke k6](../08-testing/performance/FG-02.md) lulus pada API tanpa reload. Pengiriman Resend langsung dan DNS produksi belum diverifikasi.
+Tenant berasal dari sesi terverifikasi. Operasi workspace memakai konteks transaksi. Role aplikasi lokal dapat melewati RLS. Verifikasi role terbatas pada jalur runtime produksi masih terbuka.
 
 ## Status aplikasi dan penugasan
 
-Semua kelompok fitur produk tetap belum diimplementasikan sebagai fitur bisnis pada sesi ini. API dan UI lama tetap bagian dari repo dasar. Tugas aktif berikutnya perlu memilih satu task dari `docs/registry/implementation-tasks.json`, membaca dependensi dan kriteria penerimaan, lalu membuat branch terpisah saat DoR terpenuhi.
-
-Drift OpenAPI `GET /ready` yang tercatat pada verifikasi sebelumnya sudah diperbaiki. `bun run generate:api -- --verify`, `bun run check`, dan `bun run check:ci` lulus pada stack Docker yang dibangun ulang. E2E lulus 2/2 dengan URL default dan tanpa restart setelah production build.
+FG-02 dan FG-04 berstatus `IN_REVIEW` di registri fitur. Implementasi FG-04 untuk `TASK-WSP-001` dan `TASK-WSP-002` ada di commit `c398eeb`. [Papan proyek](../10-project-management/PROJECT-BOARD.md) mencatat alokasi, kode lokal, bukti uji, dan pekerjaan per PIC.
 
 ## Verifikasi terbaru
 
-**Lulus:** migrasi CLI via container menerapkan head; tes `test_foundation.py` 8/8; role terbatas menemukan 16 policy dan 16 tabel dengan RLS; Ruff pada migrasi dan tes DB bersih. Hasil EXPLAIN lokal memakai query baca dan ID sintetis. Output memilih indeks yang diharapkan, tetapi data kosong tidak membuktikan performa beban.
-
-**Lulus pada pemeriksaan terpadu terbaru:** Docker lint, typecheck, build, 47 tes web, 5 tes API unit, 12 tes integration (termasuk 8 tes foundation), dan smoke. E2E lulus 2/2 dua kali setelah web service di-restart dengan `E2E_BASE_URL=http://localhost:3000`.
-
-**Lulus pada pemeriksaan terbaru:** `doctor`, `infra:up`, `db:migrate`, verifikasi sinkronisasi OpenAPI, `bun run check`, dan `bun run check:ci` lulus setelah stack development dibangun ulang. Pemeriksaan format menemukan 81 berkas API dan 62 berkas web yang sudah diformat sesuai Prettier. Lint melaporkan nol error dan dua peringatan navigasi Next. Typecheck, build, unit seluruh workspace, 12 tes integration, smoke, dan E2E lulus. E2E lulus 2/2 dengan URL default dan tanpa restart setelah production build. Suite unit mencakup 47 tes web, 5 tes API, 6 tes contracts, dan 1 tes adapter client. Cakupan API lulus pada 50%.
-
-**Tidak dijalankan:** produksi, deploy, role produksi, backup restore, benchmark representatif, dan semua fitur aplikasi bisnis.
-
-## Git dan alat
-
-Branch `master` bergerak ke HEAD `4395e50` selama pemeriksaan Docker. Jangan menyimpulkan siapa yang membuat perubahan tersebut. Perubahan `.gitignore` user untuk `.e2e-next` tetap dipertahankan.
-
-Arahan penulisan dokumentasi memilih Luna `gpt-6-luna`, bukan OpenCode. Tidak ada perubahan konfigurasi provider.
-
-## Keputusan terakhir
-
-1. `tenants` adalah batas usaha; tidak ada tabel workspace kedua.
-2. `financial_transactions` adalah satu catatan transaksi keuangan pada fondasi ini.
-3. `jobs` dan checkpoint tetap pemilik state eksekusi yang ada.
-4. RLS baru hanya menyentuh tabel foundation. Koneksi yang memakai tabel itu kelak harus menyetel tenant lokal di transaksi.
-5. Alembic CLI menggunakan `DATABASE_DIRECT_URL` bila disediakan. Pemanggilan programmatic tetap menghormati URL atau koneksi dari caller.
+[Laporan pengujian](../15-handoff/VERIFICATION-REPORT.md) mencatat pemeriksaan Docker, OpenAPI dan pengujian negatif registri. Hasil lama berada di bagian riwayat.
 
 ## Langkah berikut
 
-1. Project Manager meninjau foundation dan bukti verifikasi.
-2. Sebelum cerita aplikasi dimulai, sepakati retensi data, role runtime non-owner, dan integrasi tenant context untuk tabel RLS.
-3. Pilih task fitur mandiri dengan dependensi dan acceptance criteria yang lengkap.
+PM meninjau [gerbang Fase 0](../09-implementation/phases/0.md). Gunakan [Definition of Ready](../10-project-management/DEFINITION-OF-READY.md) sebelum membuka tugas fase berikutnya.
 </file>
 
 <file path="11-engineering-loop/DECISION-LOG.md">
@@ -20981,7 +21378,7 @@ ADR mencatat keputusan, alternatif, konsekuensi, dan status. `PROPOSED` berarti 
 
 Review [kamus data](../06-database/DATA-DICTIONARY.md), [cakupan](../06-database/TABLE-COVERAGE.md), [rancangan DESIGN_ONLY](../06-database/DESIGN-ONLY-RELATIONS.md), dan [isolasi tenant](../06-database/TENANCY-RLS.md).
 
-Head lokal `2a91d8c60f4e`. Revision `c617a30bf821` sudah diterapkan; jangan ubah. RLS aktif pada 16 tabel operasional baru. Tabel runtime lama tidak berubah. Sebelum aplikasi membaca tabel itu, pastikan role runtime non-owner tanpa `BYPASSRLS` dan sesi menetapkan tenant GUC secara lokal dalam transaksi sesudah autentikasi.
+Head lokal `c236ed9b7a01` mencakup 17 tabel dengan RLS. Revisi yang sudah diterapkan tetap immutable. Operasi workspace menetapkan tenant secara lokal dalam transaksi. Sebelum produksi, buktikan role runtime non-owner tanpa superuser atau `BYPASSRLS` pada semua jalur terkait. Lihat [hasil database](../06-database/DATABASE-VERIFICATION.md).
 
 Foundation test menggunakan schema disposable. Jangan downgrade database aplikasi. Lihat [bukti](VERIFICATION-REPORT.md) untuk hasil aktual.
 
@@ -21116,33 +21513,30 @@ Setiap cerita yang dipilih mendapat branch dan PR sendiri. QA melaporkan penolak
 <file path="15-handoff/FOUNDATION-REVIEW.md">
 # Tinjauan fondasi
 
-**Status: menunggu tinjauan.** Branch `master` tidak berpindah. Perubahan `.gitignore` user untuk `.e2e-next` tetap ada. Tidak ada staging, commit, push, merge atau deployment.
+**Menunggu keputusan Project Manager.** Pemeriksaan teknis Fase 0 lulus pada basis `master` di `4783137` dengan perubahan dokumentasi dan validator lokal. Keputusan menerima fondasi terpisah dari izin rilis produksi dan penerimaan fitur.
 
-## Cakupan terukur
+## Bukti untuk gerbang Fase 0
 
-| Bidang | Hasil |
-|---|---|
-| Produk | 39 feature group, 729 capability, 15 guardrail, serta 5 state capability tercatat. Total registry adalah 2.386 entri. Gunakan JSON canonical untuk angka. |
-| Persyaratan | Registry mencatat 87 requirement, story, flow, business rule, page, API contract, event, task, dan branch. Acceptance criteria belum membuktikan fitur aplikasi. |
-| Rencana | Planning belum menjadi assignment implementasi. Status fitur aplikasi harus dibaca dari registry terkini. |
-| BDD | Registry mencatat 259 skenario Gherkin. Skenario belum dijalankan terhadap fitur yang belum dibangun. |
-| Pengujian | Ada 87 referensi per kategori unit, integration, E2E, dan k6 dalam 348 test reference; 25 workload k6 lintas sistem; 15 AI evaluation case. Benchmark dan evaluasi model belum dijalankan. |
-| Data | Dari 146 disposition tabel: 12 reuse existing, 16 created, 114 `DESIGN_ONLY`, dan 4 ditolak sebagai duplikat. |
-| Verifikasi | Migrasi, metadata PK/unique/FK/index, constraint, RLS disposable dan konkurensi dua koneksi diverifikasi. Role runtime produksi belum diverifikasi. |
+| Kriteria | Hasil lokal | Bukti |
+|---|---|---|
+| Keterkaitan spesifikasi, pemilik, dependensi, kontrak dan rencana uji | Lulus | Validator memeriksa 39 fitur, 87 cerita, 87 tugas, 259 skenario BDD dan 348 referensi tes dalam 2.392 entri. Lima kasus negatif ditolak. |
+| Kesesuaian skema dan metadata | Lulus | [Pemeriksaan PostgreSQL](../06-database/DATABASE-VERIFICATION.md) mencakup 34 tabel, 226 kolom dan satu head. |
+| Reversibilitas dan isolasi | Lulus di skema uji | Delapan tes fondasi mencakup downgrade lalu upgrade, metadata, pembatasan tenant, penggunaan ulang koneksi dan kompetisi stok. |
+| Kompatibilitas API | Lulus | GET `/ready` mengembalikan 200 dan tercantum di OpenAPI. Pemeriksaan sinkronisasi klien lulus. |
+| Status produk | Dipertahankan | FG-02 masih `IN_REVIEW`. Sebanyak 38 fitur lain masih `NOT_STARTED` di registri. Bukti lokal tidak otomatis mengubah status. |
 
-## Pelaksanaan
+## Keputusan dan pemilik
 
-Satu agen data berhenti karena kuota. Gelombang dokumentasi registry, planning, dan handoff memakai Luna `gpt-6-luna` sesuai arahan. Hasil dianggap valid setelah diperiksa pada artefak dan command; model bukan bukti. Konfigurasi penyedia tidak berubah.
+| Hal | Pemilik | Keputusan atau syarat berikutnya |
+|---|---|---|
+| Drift OpenAPI | Technical Lead | Tutup temuan lokal untuk `/ready`. Pertahankan pemeriksaan sinkronisasi pada CI. |
+| Role dan konteks tenant | Database Engineer dan Technical Lead | Batasi hasil RLS pada skema uji. Sebelum produksi, buktikan role non-owner tanpa superuser atau BYPASSRLS dan uji konteks transaksi pada setiap jalur pengguna serta worker. |
+| Retensi | Product Owner dan Security | Tentukan masa simpan data pribadi, hasil operasi workspace, audit, dokumen dan memori sebelum memakai data nyata. |
+| Aturan transaksi | Product Owner dan Feature Owner | Validasi saldo per lokasi, nominal IDR, pembayaran parsial, retur dan pengembalian dana sebelum menerima cerita terkait. |
+| Pemulihan | DevOps dan Database Engineer | Buktikan pemulihan cadangan di lingkungan terisolasi sebelum rilis. Siklus migrasi hanya menguji struktur. |
+| Penerimaan baseline | Project Manager | Terima fondasi dengan risiko tercatat atau minta revisi spesifik. Keputusan belum diberikan. |
 
-Foundational Thinking menetapkan tenant key dan nilai uang sebelum perubahan schema. Separate Before Serializing Shared State memisahkan schema tes disposable dari database aplikasi. Boundary Discipline membuat konteks tenant ditetapkan pada transaksi setelah otorisasi. Prove It Works mensyaratkan hasil PostgreSQL, bukan kompilasi saja.
-
-## Keputusan tinjauan
-
-[Laporan verifikasi](VERIFICATION-REPORT.md) menunjukkan status setiap gate. OpenAPI sync, quality gate, dan E2E lulus setelah stack Docker dibangun ulang. Tinjau retensi, tenant context runtime, role non-owner dan batas stok per lokasi. [Sprint pertama](FIRST-SPRINT.md) tetap draft sampai manager memberi keputusan.
-
-Kontrak HTTP dan event tetap usulan. Tabel DESIGN_ONLY belum dimigrasikan. RLS policy dan uji konkurensi sudah ada untuk foundation, tetapi role produksi, konteks aplikasi, backup restore dan beban representatif belum diverifikasi. Jangan menandai hasil ini siap rilis.
-
-Perubahan berada pada docs, AGENTS.md, metadata database, model foundation, Alembic dan pengujian basis data. Jumlah tambahan untuk fitur frontend, komponen UI, endpoint bisnis, layanan bisnis, logika bisnis, alur AI dan integrasi eksternal masing-masing nol.
+[Gerbang fase](../09-implementation/phases/0.md) · [Laporan verifikasi](VERIFICATION-REPORT.md) · [Risiko tersisa](REMAINING-RISKS.md)
 </file>
 
 <file path="15-handoff/IMPLEMENTATION-HANDOFF.md">
@@ -21150,13 +21544,13 @@ Perubahan berada pada docs, AGENTS.md, metadata database, model foundation, Alem
 
 ## Status
 
-Fase spesifikasi dan fondasi database menunggu tinjauan. Lihat [pemeriksaan terbaru](../11-engineering-loop/context/CURRENT-EXECUTION-STATE.md) untuk revisi kode dan batas verifikasi. [Alokasi PM](../10-project-management/BLOCKERS.md) menunggu bukti penyedia. Prioritas pertama setelah syarat terpenuhi adalah TASK-COP-001 pada `feat/fg06-task-cop-001-copilot`.
+[Revisi 3](../11-engineering-loop/context/CURRENT-EXECUTION-STATE.md) memuat inventaris asal 21 worktree, urutan migrasi dan hasil uji lokal. Direktori kerja `master` lokal menjalankan 14 alur PM melalui HTTP. Halaman Copilot pengembangan menambahkan formulir sumber aktif melalui `/bff/copilot`. Kontrak ini belum disetujui untuk produksi. Bagian berikut menjelaskan basis sebelum perubahan.
 
 Pada `0bcec8d`, halaman `/copilot` merender `CopilotPage`. Fungsi `handleSubmit` di komponen itu memanggil `bffRequest` langsung untuk mengirim `POST /bff/jobs` dan menyimpan `job_id`. Alur ini belum membuktikan jawaban bersumber. Tim C menangani publikasi serta tampilan. PM menangani pencarian dan jawaban. Tinjau [contoh uji lintas tenant](../04-features/FG-06-copilot/TEST-PLAN.md) bersama sebelum menetapkan format kutipan, penolakan, sumber kosong dan retry.
 
 ## Urutan tinjauan lokal
 
-Mulai dari WSP-001 setelah FG-02 diterima. Tinjau KNO-001 dan KNO-002 bersama tim C sebelum COP, KGR dan MEM. Tinjau ANA-001 dengan tim B sebelum SIG. Untuk ACT, periksa peran workspace terlebih dahulu. Tinjau EXE sesudah FG-21, FG-34 dan FG-22, lalu LRN sesudah FG-24. Dalam setiap pasangan, tinjau 001 sebelum 002. Jalankan kembali pemeriksaan gabungan dan uji alur tiap penyedia sebelum penggabungan oleh PM. Pertahankan worktree sampai pemilik menyimpan perubahan.
+Mulai dari WSP-001 setelah FG-02 diterima. Tinjau KNO-001 dan KNO-002 bersama tim C sebelum COP, KGR dan MEM. Tinjau ANA-001 dengan tim B sebelum SIG. Untuk ACT, periksa peran workspace terlebih dahulu. Tinjau EXE sesudah FG-21, FG-34 dan FG-22, lalu LRN sesudah FG-24. Dalam setiap pasangan, tinjau 001 sebelum 002. Jalankan kembali pemeriksaan gabungan dan uji alur tiap penyedia sebelum penggabungan oleh PM. Gunakan direktori utama `oxii` untuk seluruh perubahan lokal.
 
 ## Sebelum implementasi fitur
 
@@ -21177,7 +21571,7 @@ Verifikasi OpenAPI `GET /ready`, quality gate, dan E2E lulus pada stack Docker y
 
 ## Keputusan review yang dibutuhkan
 
-Project Manager menilai apakah dokumentasi dan database foundation siap menjadi baseline berikutnya. Laporan verifikasi mencatat migrasi DB, doctor, infra:up, OpenAPI sync, quality gate, unit workspace, cakupan API, dan E2E lulus pada stack Docker yang dibangun ulang. Hasil belum disetujui Project Manager.
+Project Manager menilai [bukti Fase 0 dan pemilik risiko](FOUNDATION-REVIEW.md). Pemeriksaan teknis lokal sudah lulus. Persetujuan baseline dan izin produksi adalah dua keputusan terpisah.
 
 Tinjau role runtime RLS, jalur tenant context, retensi PII, asumsi saldo/lokasi, dan backlog task sebelum menyetujui story produk. Pertimbangkan artifact E2E awal yang memuat URL dengan credential; nilainya sengaja tidak disalin ke docs.
 
@@ -21221,7 +21615,7 @@ Mulai dengan [tinjauan foundation](FOUNDATION-REVIEW.md) dan [laporan verifikasi
 ## Risiko
 
 - Role aplikasi lokal adalah superuser/BYPASSRLS. Role produksi dan pemisahan table owner belum diperiksa.
-- Runtime belum menetapkan `app.tenant_id` transaction-local. Tabel RLS baru belum boleh dipakai lewat query aplikasi sampai jalur ini ditambah dan diuji.
+- `open_context` pada workspace mengatur `app.tenant_id` untuk transaksi lokal. Jalur aplikasi dan worker lain masih memerlukan bukti dengan role terbatas.
 - GUC tenant bisa diubah oleh koneksi bercredential; RLS bukan autentikasi. Middleware harus mengatur tenant sesudah verifikasi izin.
 - Saldo aktif belum mencakup lokasi/gudang. Transfer perlu desain tabel serta aturan ledger sebelum implementasi.
 - Data retention untuk customer, conversation, import, document, audit, dan memory masih perlu disetujui.
@@ -21249,6 +21643,17 @@ Drift OpenAPI `GET /ready` sudah tidak menjadi risiko aktif. Verifikasi kontrak,
 
 <file path="15-handoff/VERIFICATION-REPORT.md">
 # Hasil verifikasi
+
+## Fase 0 pada 29 Desember 2026
+
+Basis `master` di `4783137` dengan pembaruan registri lokal. [Tinjauan fondasi](FOUNDATION-REVIEW.md) memisahkan status teknis dan keputusan PM.
+
+- Di container API dari `/workspace`, `apps/api/.venv/bin/python docs/registry/validate.py` lulus. Pemeriksaan meliputi hubungan fitur, cerita, tugas, kasus uji, kontrak, dokumen, pemilik tugas dan cakupan tabel.
+- Pada salinan sementara, validator menolak pemilik tugas kosong, tes terhubung ke tugas yang salah, daftar tes cerita yang tidak cocok, cerita hilang dari indeks dan nama tabel yang tidak sesuai. Registri asli tetap utuh.
+- `bun run check:ci` lulus termasuk lint, typecheck, build, OpenAPI, 180 unit API, 161 unit web, 64 integrasi dan smoke login, penyelesaian job serta event. Sebagian hasil memakai cache Turbo. [Delapan tes fondasi](../06-database/DATABASE-VERIFICATION.md) juga dijalankan terpisah.
+- GET `/ready` menghasilkan HTTP 200 di API lokal. Pengujian browser dan k6 tidak diulang untuk perubahan dokumentasi dan validator ini. Hasil sebelumnya ada di [catatan eksekusi](../11-engineering-loop/context/CURRENT-EXECUTION-STATE.md). Produksi, pemulihan cadangan dan role produksi belum diuji.
+
+## Riwayat sebelum pemeriksaan Fase 0 terbaru
 
 Semua test dan quality gate yang disebut di bawah berjalan di stack Docker development. Hasil lokal tidak menyatakan kesiapan produksi.
 
@@ -37828,6 +38233,14 @@ Tooling, not instructions alone, enforces critical rules:
     "id": "DB-SQL-151",
     "status": "CREATE_NOW",
     "revision": "b7f1c4d92e30"
+  },
+  {
+    "name": "workspace_records",
+    "owner": "IDENTITY AND WORKSPACE",
+    "feature": "FG-04",
+    "id": "DB-SQL-152",
+    "status": "CREATE_NOW",
+    "revision": "c236ed9b7a01"
   }
 ]
 </file>
@@ -39978,9 +40391,9 @@ Tooling, not instructions alone, enforces critical rules:
     "phase": 1,
     "owner_role": "Backend Engineer",
     "specification_status": "DRAFT",
-    "implementation_status": "NOT_STARTED",
-    "database_status": "PLANNED",
-    "testing_status": "SPECIFIED",
+    "implementation_status": "IN_REVIEW",
+    "database_status": "MIGRATED",
+    "testing_status": "IMPLEMENTED",
     "dependencies": [
       "FG-02"
     ],
@@ -40006,7 +40419,8 @@ Tooling, not instructions alone, enforces critical rules:
       "BR-WSP-002"
     ],
     "database_entities": [
-      "tenants"
+      "tenants",
+      "workspace_records"
     ],
     "api_contracts": [
       "API-WSP-001",
@@ -40041,7 +40455,10 @@ Tooling, not instructions alone, enforces critical rules:
     "blockers": [
       "FG-02"
     ],
-    "evidence": [],
+    "evidence": [
+      "Migration c8e4a1f39b12 applied cleanly on top of c236ed9b7a01 with downgrade verified. See FG-04 TEST-PLAN.md.",
+      "Re-verified against origin/master a54c04f. Pending owner commit and PM review."
+    ],
     "capabilities": [
       "CAP-WSP-001",
       "CAP-WSP-002",
@@ -43885,7 +44302,9 @@ Tooling, not instructions alone, enforces critical rules:
       "K6-WSP-001"
     ],
     "plan": "04-features/FG-04-workspace/IMPLEMENTATION-PLAN.md",
-    "evidence": [],
+    "evidence": [
+      "Docker check:ci passed (API unit 78, integration 66 including BDD-WSP-001..004 and NOBYPASSRLS RLS proof, web unit 168, smoke passed, OpenAPI 29 paths). Docker E2E passed 26/26 (workspace mutations simulated). Pending commit and PM review."
+    ],
     "dependencies": [
       "FG-02"
     ],
@@ -44858,7 +45277,9 @@ Tooling, not instructions alone, enforces critical rules:
       "K6-WSP-002"
     ],
     "plan": "04-features/FG-04-workspace/IMPLEMENTATION-PLAN.md",
-    "evidence": [],
+    "evidence": [
+      "Docker check:ci and E2E passed on shared branch feat/fg04-task-wsp-001-workspace covering BDD-WSP-005..006 session rotation, stale JWT 401 rejection, and /workspaces/switch UI. Separate story review pending."
+    ],
     "dependencies": [
       "FG-02"
     ],
@@ -53583,6 +54004,44 @@ for row in records.values():
 tables = {t["name"]: t["owner"] for t in registries["database-tables"]}
 if not all(tables.values()):
     raise ValueError("Missing database owner")
+coverage = {
+    tuple(cell.strip() for cell in line.strip("|").split("|"))
+    for line in (root / "06-database/TABLE-COVERAGE.md").read_text().splitlines()
+    if line.startswith("|")
+}
+dictionary = set((root / "06-database/DATA-DICTIONARY.md").read_text().splitlines())
+for table in registries["database-tables"]:
+    row = tuple(table[field] for field in ("name", "owner", "feature", "status"))
+    if row not in coverage:
+        raise ValueError(f"{table['id']} missing or inconsistent table coverage")
+    physical = table["status"] in {"CREATE_NOW", "REUSE_EXISTING"}
+    if physical and "## " + table["name"] not in dictionary:
+        raise ValueError(f"{table['id']} missing from data dictionary")
+
+for registry, field in (
+    ("user-stories", "stories"),
+    ("implementation-tasks", "tasks"),
+    ("test-cases", "test_cases"),
+):
+    indexed = [ref for feature in features.values() for ref in feature[field]]
+    if sorted(indexed) != sorted(row["id"] for row in registries[registry]):
+        raise ValueError(f"Incomplete or duplicate {registry} index")
+story_tasks = {story["task"] for story in registries["user-stories"]}
+tests_by_task = {}
+for case in registries["test-cases"]:
+    tests_by_task.setdefault(case["task"], set()).add(case["id"])
+for task in registries["implementation-tasks"]:
+    if task["id"] not in story_tasks:
+        raise ValueError(f"{task['id']} has no story")
+    if not task.get("owner", "").strip():
+        raise ValueError(f"{task['id']} missing owner")
+    assigned = tests_by_task.get(task["id"])
+    if not assigned or assigned != set(task["tests"]):
+        raise ValueError(f"{task['id']} inconsistent test assignments")
+for story in registries["user-stories"]:
+    if not story.get("owner", "").strip() or set(story["tests"]) != tests_by_task.get(story["task"]):
+        raise ValueError(f"{story['id']} missing owner or inconsistent task tests")
+
 pages_by_flow = {}
 for page in registries["pages"]:
     flow = records.get(page.get("flow"))

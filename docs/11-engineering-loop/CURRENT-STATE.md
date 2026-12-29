@@ -4,13 +4,13 @@
 
 ## Database
 
-PostgreSQL lokal berada pada head `c236ed9b7a01`. Revisi autentikasi `b7f1c4d92e30` dan tabel workspace sudah ada di master. [Hasil verifikasi database](../06-database/DATABASE-VERIFICATION.md) membedakan tabel ORM dari objek milik LangGraph dan Alembic.
+Head Alembic pada baseline `c398eeb` adalah `c8e4a1f39b12`. PostgreSQL Docker terukur pada revisi `c236ed9b7a01`. [Hasil verifikasi database Fase 0](../06-database/DATABASE-VERIFICATION.md) mencatat pemeriksaan fondasi pada revisi yang sudah diterapkan.
 
 Tenant berasal dari sesi terverifikasi. Operasi workspace memakai konteks transaksi. Role aplikasi lokal dapat melewati RLS. Verifikasi role terbatas pada jalur runtime produksi masih terbuka.
 
 ## Status aplikasi dan penugasan
 
-FG-02 berstatus `IN_REVIEW`. FG-04 (`TASK-WSP-001`, `TASK-WSP-002`) berada di working tree `master` di atas `a54c04f` dengan migrasi `c8e4a1f39b12` (`down_revision = c236ed9b7a01`), belum di-commit. [Catatan pengujian lokal](context/CURRENT-EXECUTION-STATE.md) mencakup alur HTTP PM dan UI Copilot. Catatan tersebut tidak memberikan persetujuan produksi atau mengubah status cerita.
+FG-02 dan FG-04 berstatus `IN_REVIEW` di registri fitur. Implementasi FG-04 untuk `TASK-WSP-001` dan `TASK-WSP-002` ada di commit `c398eeb`. [Papan proyek](../10-project-management/PROJECT-BOARD.md) mencatat alokasi, kode lokal, bukti uji, dan pekerjaan per PIC.
 
 ## Verifikasi terbaru
 
