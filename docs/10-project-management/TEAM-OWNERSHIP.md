@@ -1,6 +1,6 @@
 # TEAM-OWNERSHIP
 
-Belum ada nama anggota yang ditetapkan. Peran teknis pada [implementation registry](../registry/implementation-tasks.json) adalah kebutuhan kompetensi, bukan alokasi orang atau kapasitas aktual. Satu orang dapat memegang beberapa peran setelah Project Manager meninjau kapasitas dan konflik review.
+Gunakan [alokasi 87 tugas](MASTER-TASK-ALLOCATION.md) untuk penugasan PM, D1, D2, dan D3. Peran teknis pada [registri implementasi](../registry/implementation-tasks.json) tetap menjadi kebutuhan kompetensi dan tinjauan. PM merangkap AI Engineer dan integrator.
 
 | Workstream | Accountable | Pelaksana utama | Reviewer / pasangan | Batas tanggung jawab |
 |---|---|---|---|---|
@@ -12,6 +12,6 @@ Belum ada nama anggota yang ditetapkan. Peran teknis pada [implementation regist
 | Platform/connectivity | Technical Lead | Backend Engineer + DevOps Engineer | Security Reviewer, QA | Consent, credential, import/sync, billing, support, callback, audit |
 | Quality dan release | PM | QA Engineer | semua domain owner, Security Reviewer, DevOps Engineer | Test plan, evidence, regression, reliability dan residual risk |
 
-PM menunjuk satu Feature Owner per cerita pada sprint planning. Database Engineer mengoordinasikan satu Alembic head. Reviewer tidak boleh menjadi satu-satunya pemilik bukti untuk acceptance yang ia tulis.
+PIC tabel mengoordinasikan satu cerita dengan Feature Owner peran terkait saat sprint planning. PM menjaga satu Alembic head bersama Database Engineer. Untuk tugas yang ditulis PM, tunjuk reviewer independen.
 
 [Daftar bagian](README.md)

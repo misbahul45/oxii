@@ -25,6 +25,8 @@ describe('route guard', () => {
   it('identifies protected routes', () => {
     expect(isProtectedPath('/dashboard')).toBe(true)
     expect(isProtectedPath('/jobs/abc')).toBe(true)
+    expect(isProtectedPath('/knowledge')).toBe(true)
+    expect(isProtectedPath('/knowledge/documents/123/archive')).toBe(true)
     expect(isProtectedPath('/settings')).toBe(true)
     expect(isProtectedPath('/account')).toBe(true)
     expect(isProtectedPath('/account/security')).toBe(true)
@@ -89,6 +91,7 @@ describe('route guard', () => {
       '/copilot',
       '/dashboard',
       '/jobs',
+      '/knowledge',
       '/orchestrator',
       '/settings',
       '/workspace',

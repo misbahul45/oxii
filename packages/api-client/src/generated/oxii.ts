@@ -92,6 +92,23 @@ export interface AskReturns {
   workspace_slug: string;
 }
 
+export interface BodyUploadKnowledgeApiV1KnowledgeUploadsPost {
+  document_id: string;
+  file: Blob | File;
+  /**
+     * @minLength 1
+     * @maxLength 150
+     */
+  subject: string;
+  /** @minimum 1 */
+  version: number;
+  /**
+     * @minLength 1
+     * @maxLength 100
+     */
+  workspace_slug: string;
+}
+
 export interface BranchCreateRequest {
   code: string;
   name: string;
@@ -503,6 +520,16 @@ export interface RegistrationResponse {
   request_id: string;
 }
 
+export interface ResetPreferencesInput {
+  /** @minimum 1 */
+  expected_version: number;
+  /**
+     * @minLength 1
+     * @maxLength 100
+     */
+  workspace_slug: string;
+}
+
 export interface Resolve {
   candidate_ids: string[];
   selected_id: string;
@@ -559,6 +586,17 @@ export interface ReviewSignal {
 export interface RevokeInput {
   correction: string;
   expected_version: number;
+  /**
+     * @minLength 1
+     * @maxLength 100
+     */
+  workspace_slug: string;
+}
+
+export interface SavePreferences {
+  /** @minItems 1 */
+  card_order: string[];
+  density: string;
   /**
      * @minLength 1
      * @maxLength 100
@@ -763,11 +801,39 @@ export type ListJobsApiV1JobsGetParams = {
   status?: JobStatus | null;
 };
 
+export type ListDocumentsApiV1KnowledgeDocumentsGetParams = {
+  workspace_slug: string;
+  /** @maxLength 200 */
+  q?: string;
+  /**
+   * @minimum 1
+   * @maximum 50
+   */
+  limit?: number;
+  /** @minimum 0 */
+  offset?: number;
+};
+
+export type DocumentVersionsApiV1KnowledgeDocumentsDocumentIdVersionsGetParams = {
+  workspace_slug: string;
+  /**
+   * @minimum 1
+   * @maximum 50
+   */
+  limit?: number;
+  /** @minimum 0 */
+  offset?: number;
+};
+
 export type OpenSourceApiV1KnowledgeVersionsVersionIdGetParams = {
   workspace_slug: string;
 };
 
 export type ListPreferencesApiV1MemoryGetParams = {
+  workspace_slug: string;
+};
+
+export type GetPersonalizationApiV1PersonalizationGetParams = {
   workspace_slug: string;
 };
 
@@ -1496,6 +1562,31 @@ export const getLinkApiV1KnowledgeGraphRequestsPostUrl = () => {
 }
 
 /**
+ * @summary List Documents
+ */
+export const listDocumentsApiV1KnowledgeDocumentsGet = (
+    params: ListDocumentsApiV1KnowledgeDocumentsGetParams, options?: AxiosRequestConfig
+ ): Promise<AxiosResponse<Response>> => {
+    return axios.get(
+      `/api/v1/knowledge/documents`,{
+    ...options,
+        params: {...params, ...options?.params},}
+    );
+  }
+export const getListDocumentsApiV1KnowledgeDocumentsGetUrl = (params: ListDocumentsApiV1KnowledgeDocumentsGetParams,) => {
+
+  return axios.create({
+    baseURL: '',
+    params: null,
+  }).getUri({
+    url: `/api/v1/knowledge/documents`,
+    baseURL: '',
+    params,
+
+  });
+}
+
+/**
  * @summary Archive
  */
 export const archiveApiV1KnowledgeDocumentsDocumentIdArchivePost = (
@@ -1521,6 +1612,33 @@ export const getArchiveApiV1KnowledgeDocumentsDocumentIdArchivePostUrl = (docume
 }
 
 /**
+ * @summary Document Versions
+ */
+export const documentVersionsApiV1KnowledgeDocumentsDocumentIdVersionsGet = (
+    documentId: string,
+    params: DocumentVersionsApiV1KnowledgeDocumentsDocumentIdVersionsGetParams, options?: AxiosRequestConfig
+ ): Promise<AxiosResponse<Response>> => {
+    return axios.get(
+      `/api/v1/knowledge/documents/${documentId}/versions`,{
+    ...options,
+        params: {...params, ...options?.params},}
+    );
+  }
+export const getDocumentVersionsApiV1KnowledgeDocumentsDocumentIdVersionsGetUrl = (documentId: string,
+    params: DocumentVersionsApiV1KnowledgeDocumentsDocumentIdVersionsGetParams,) => {
+
+  return axios.create({
+    baseURL: '',
+    params: null,
+  }).getUri({
+    url: `/api/v1/knowledge/documents/${documentId}/versions`,
+    baseURL: '',
+    params,
+
+  });
+}
+
+/**
  * @summary Publish
  */
 export const publishApiV1KnowledgeRequestsPost = (
@@ -1538,6 +1656,36 @@ export const getPublishApiV1KnowledgeRequestsPostUrl = () => {
     params: null,
   }).getUri({
     url: `/api/v1/knowledge/requests`,
+    baseURL: '',
+
+
+  });
+}
+
+/**
+ * @summary Upload Knowledge
+ */
+export const uploadKnowledgeApiV1KnowledgeUploadsPost = (
+    bodyUploadKnowledgeApiV1KnowledgeUploadsPost: BodyUploadKnowledgeApiV1KnowledgeUploadsPost, options?: AxiosRequestConfig
+ ): Promise<AxiosResponse<Response>> => {const formData = new FormData();
+formData.append(`document_id`, bodyUploadKnowledgeApiV1KnowledgeUploadsPost.document_id);
+formData.append(`file`, bodyUploadKnowledgeApiV1KnowledgeUploadsPost.file);
+formData.append(`subject`, bodyUploadKnowledgeApiV1KnowledgeUploadsPost.subject);
+formData.append(`version`, bodyUploadKnowledgeApiV1KnowledgeUploadsPost.version.toString())
+formData.append(`workspace_slug`, bodyUploadKnowledgeApiV1KnowledgeUploadsPost.workspace_slug);
+
+    return axios.post(
+      `/api/v1/knowledge/uploads`,
+      formData,options
+    );
+  }
+export const getUploadKnowledgeApiV1KnowledgeUploadsPostUrl = () => {
+
+  return axios.create({
+    baseURL: '',
+    params: null,
+  }).getUri({
+    url: `/api/v1/knowledge/uploads`,
     baseURL: '',
 
 
@@ -1712,6 +1860,79 @@ export const getEvaluateApiV1OutcomeRequestsPostUrl = () => {
     params: null,
   }).getUri({
     url: `/api/v1/outcome/requests`,
+    baseURL: '',
+
+
+  });
+}
+
+/**
+ * @summary Get Personalization
+ */
+export const getPersonalizationApiV1PersonalizationGet = (
+    params: GetPersonalizationApiV1PersonalizationGetParams, options?: AxiosRequestConfig
+ ): Promise<AxiosResponse<Response>> => {
+    return axios.get(
+      `/api/v1/personalization`,{
+    ...options,
+        params: {...params, ...options?.params},}
+    );
+  }
+export const getGetPersonalizationApiV1PersonalizationGetUrl = (params: GetPersonalizationApiV1PersonalizationGetParams,) => {
+
+  return axios.create({
+    baseURL: '',
+    params: null,
+  }).getUri({
+    url: `/api/v1/personalization`,
+    baseURL: '',
+    params,
+
+  });
+}
+
+/**
+ * @summary Save Personalization
+ */
+export const savePersonalizationApiV1PersonalizationRequestsPost = (
+    savePreferences: SavePreferences, options?: AxiosRequestConfig
+ ): Promise<AxiosResponse<Response>> => {
+    return axios.post(
+      `/api/v1/personalization/requests`,
+      savePreferences,options
+    );
+  }
+export const getSavePersonalizationApiV1PersonalizationRequestsPostUrl = () => {
+
+  return axios.create({
+    baseURL: '',
+    params: null,
+  }).getUri({
+    url: `/api/v1/personalization/requests`,
+    baseURL: '',
+
+
+  });
+}
+
+/**
+ * @summary Reset Personalization
+ */
+export const resetPersonalizationApiV1PersonalizationResetPost = (
+    resetPreferencesInput: ResetPreferencesInput, options?: AxiosRequestConfig
+ ): Promise<AxiosResponse<Response>> => {
+    return axios.post(
+      `/api/v1/personalization/reset`,
+      resetPreferencesInput,options
+    );
+  }
+export const getResetPersonalizationApiV1PersonalizationResetPostUrl = () => {
+
+  return axios.create({
+    baseURL: '',
+    params: null,
+  }).getUri({
+    url: `/api/v1/personalization/reset`,
     baseURL: '',
 
 
@@ -2163,8 +2384,11 @@ export type GetJobApiV1JobsJobIdGetResult = AxiosResponse<JobDetailResponse>
 export type GetJobEventsApiV1JobsJobIdEventsGetResult = AxiosResponse<JobEventsResponse>
 export type ResolveApiV1KnowledgeGraphEntitiesResolvePostResult = AxiosResponse<Response>
 export type LinkApiV1KnowledgeGraphRequestsPostResult = AxiosResponse<Response>
+export type ListDocumentsApiV1KnowledgeDocumentsGetResult = AxiosResponse<Response>
 export type ArchiveApiV1KnowledgeDocumentsDocumentIdArchivePostResult = AxiosResponse<Response>
+export type DocumentVersionsApiV1KnowledgeDocumentsDocumentIdVersionsGetResult = AxiosResponse<Response>
 export type PublishApiV1KnowledgeRequestsPostResult = AxiosResponse<Response>
+export type UploadKnowledgeApiV1KnowledgeUploadsPostResult = AxiosResponse<Response>
 export type OpenSourceApiV1KnowledgeVersionsVersionIdGetResult = AxiosResponse<Response>
 export type ReviewHypothesisApiV1LearningHypothesesHypothesisIdReviewPostResult = AxiosResponse<Response>
 export type DraftHypothesisApiV1LearningRequestsPostResult = AxiosResponse<Response>
@@ -2172,6 +2396,9 @@ export type ListPreferencesApiV1MemoryGetResult = AxiosResponse<Response>
 export type ConfirmApiV1MemoryRequestsPostResult = AxiosResponse<Response>
 export type RevokeApiV1MemoryMemoryIdRevokePostResult = AxiosResponse<Response>
 export type EvaluateApiV1OutcomeRequestsPostResult = AxiosResponse<Response>
+export type GetPersonalizationApiV1PersonalizationGetResult = AxiosResponse<Response>
+export type SavePersonalizationApiV1PersonalizationRequestsPostResult = AxiosResponse<Response>
+export type ResetPersonalizationApiV1PersonalizationResetPostResult = AxiosResponse<Response>
 export type ReviewSignalApiV1ProactiveIntelligenceRequestsPostResult = AxiosResponse<Response>
 export type ReadyCheckApiV1SystemReadyGetResult = AxiosResponse<unknown>
 export type SystemStatusApiV1SystemStatusGetResult = AxiosResponse<unknown>

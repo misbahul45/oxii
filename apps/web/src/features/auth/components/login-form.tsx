@@ -1,8 +1,9 @@
 'use client'
 
 import { zodResolver } from '@hookform/resolvers/zod'
-import { AlertCircle, Loader2 } from 'lucide-react'
+import { AlertCircle, Eye, EyeOff, Loader2 } from 'lucide-react'
 import Link from 'next/link'
+import { useState } from 'react'
 import { useForm } from 'react-hook-form'
 
 import { Alert, AlertDescription } from '@/components/ui/alert'
@@ -17,6 +18,8 @@ import { loginFormSchema, type LoginFormValues } from '../schemas/auth.schema'
 
 export function LoginForm({ nextPath }: { nextPath: string }) {
   const login = useLogin(nextPath)
+  const [showPassword, setShowPassword] = useState(false)
+
   const {
     register,
     handleSubmit,
@@ -76,16 +79,35 @@ export function LoginForm({ nextPath }: { nextPath: string }) {
             Lupa sandi?
           </Link>
         </div>
-        <Input
-          id="password"
-          type="password"
-          autoComplete="current-password"
-          className={authStyles.field}
-          aria-invalid={errors.password ? 'true' : 'false'}
-          aria-describedby={errors.password ? 'password-error' : undefined}
-          disabled={pending}
-          {...register('password')}
-        />
+
+        <div className="relative">
+          <Input
+            id="password"
+            type={showPassword ? 'text' : 'password'}
+            autoComplete="current-password"
+            placeholder="Masukkan sandi Anda"
+            className={cn(authStyles.field, 'pr-10')}
+            aria-invalid={errors.password ? 'true' : 'false'}
+            aria-describedby={errors.password ? 'password-error' : undefined}
+            disabled={pending}
+            {...register('password')}
+          />
+          <button
+            type="button"
+            onClick={() => setShowPassword((current) => !current)}
+            className="absolute inset-y-0 right-3 flex items-center text-muted-foreground transition-colors hover:text-foreground"
+            aria-label={showPassword ? 'Sembunyikan sandi' : 'Tampilkan sandi'}
+            aria-pressed={showPassword}
+            disabled={pending}
+          >
+            {showPassword ? (
+              <EyeOff className="size-4" aria-hidden="true" />
+            ) : (
+              <Eye className="size-4" aria-hidden="true" />
+            )}
+          </button>
+        </div>
+
         {errors.password ? (
           <p id="password-error" role="alert" className={authStyles.fieldError}>
             {errors.password.message}

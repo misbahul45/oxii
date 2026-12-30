@@ -1,5 +1,15 @@
 # Status eksekusi
 
+## TASK-KNO-001 · checkpoint lokal 30 Desember 2026
+
+**Sedang dikerjakan** pada branch `feat/fg26-task-kno-001-knowledge` dari `c398eeb`. Perubahan belum di-commit atau di-push. Berkas dokumentasi alokasi dan papan proyek yang sudah berubah sebelum tugas ini tetap menjadi pekerjaan pemiliknya.
+
+Parser di `apps/api/oxii/modules/knowledge/ingest.py` mendeteksi tipe dari isi, membatasi berkas pada 5 MiB, dan menghasilkan segmen dengan urutan, heading, halaman, serta digest. API lokal menambah unggah terbit, daftar dan pencarian revisi aktif, serta riwayat metadata berpaginasi. Penyimpanan melalui transaksi workspace mempertahankan tenant, role, audit, dan idempotensi. Migrasi Alembic `d17e59a1f4b8` membuat indeks pencarian revisi. Rute hanya dipasang pada mode development dan test; kontrak publik tetap dalam tinjauan.
+
+**Terukur di Docker lokal:** uji parser 15/15; uji HTTP TASK-KNO-001 lulus untuk penerbitan, pencarian, riwayat, unggah, retry, 403 dan 413; seluruh suite unit dan integrasi API lulus; Ruff, mypy, dan verifikasi OpenAPI lulus. Revisi Alembic saat ini `d17e59a1f4b8` dan indeks pencarian tampak di PostgreSQL. Smoke k6 3 iterasi dengan satu pengguna virtual menghasilkan 12/12 pemeriksaan dan 0/13 permintaan gagal; p95 unggah 229,24 ms dan pencarian 156,23 ms hanya baseline kecil.
+
+**Masih terbuka:** UI `/knowledge` sedang diselesaikan dan belum diuji E2E; pemeriksaan Figma MCP ditolak oleh layanan untuk berkas yang diberikan; belum ada persetujuan kontrak produksi atau penerimaan PM. Dependensi FG-04 berstatus `IN_REVIEW` walau uji integrasi workspace lokal lulus. Setelah UI stabil, jalankan pemeriksaan frontend, E2E browser, dan sinkronkan status pada rencana uji serta papan proyek. Jangan memulai TASK-KNO-002 sebelum checkpoint ini ditutup.
+
 ## PM-0bcec8d · revisi 3 · pengujian lokal 29 Desember 2026
 
 **Terukur.** Dari 14 cerita yang sebelumnya memiliki aturan domain saja, 14 kini dapat diuji lewat HTTP dan PostgreSQL dalam salinan gabungan. Sebelumnya tidak ada alur PM lengkap lewat HTTP pada basis ini. Tujuh tugas pendukung menyediakan bagian yang dibutuhkan. Tidak ada alur API lokal yang masih tertahan. Seluruh 14 dapat ditinjau secara teknis bersama dependensinya. Belum ada penerimaan akhir PM. Dua alur Copilot memiliki bukti browser. Dua belas alur lainnya masih parsial pada tingkat produk dan belum memiliki bukti UI. Status resmi registri tetap mengikuti proses penerimaan.

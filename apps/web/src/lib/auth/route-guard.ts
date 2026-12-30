@@ -3,6 +3,7 @@ export const PROTECTED_PATHS = [
   '/copilot',
   '/dashboard',
   '/jobs',
+  '/knowledge',
   '/orchestrator',
   '/settings',
   '/workspace',

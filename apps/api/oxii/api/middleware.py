@@ -39,9 +39,16 @@ class RequestContextMiddleware:
     runs and again while streaming chunks for requests that omit the header.
     """
 
-    def __init__(self, app: ASGIApp, *, max_body_bytes: int) -> None:
+    def __init__(
+        self,
+        app: ASGIApp,
+        *,
+        max_body_bytes: int,
+        body_limits: dict[tuple[str, str], int] | None = None,
+    ) -> None:
         self._app = app
         self._max_body_bytes = max_body_bytes
+        self._body_limits = body_limits or {}
         self._logger = get_logger("oxii.request")
 
     async def __call__(self, scope: Scope, receive: Receive, send: Send) -> None:
@@ -58,6 +65,7 @@ class RequestContextMiddleware:
 
         method = str(scope.get("method", "GET"))
         path = str(scope.get("path", "/"))
+        body_limit = self._body_limits.get((method, path), self._max_body_bytes)
         started = time.perf_counter()
         status_code: int | None = None
 
@@ -78,7 +86,7 @@ class RequestContextMiddleware:
                     content_length = int(content_length_raw.decode("ascii"))
                 except ValueError:
                     content_length = 0
-                if content_length > self._max_body_bytes:
+                if content_length > body_limit:
                     await self._send_too_large(send_wrapper, request_id)
                     self._log(method, path, 413, started, request_id)
                     return
@@ -90,7 +98,7 @@ class RequestContextMiddleware:
                 message = await receive()
                 if message["type"] == "http.request":
                     received_bytes += len(message.get("body", b""))
-                    if received_bytes > self._max_body_bytes:
+                    if received_bytes > body_limit:
                         raise PayloadTooLargeError()
                 return message
 

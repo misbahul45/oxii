@@ -10,6 +10,22 @@
 4. Tulis uji untuk setiap aturan deterministik sebelum implementasi. Jaga modul per fitur, kode bersih, shadcn/ui, isolasi tenant, otorisasi alat AI dan persetujuan tindakan kritis. Setiap perubahan skema wajib memakai Alembic. Bahas perubahan kontrak publik sebelum penerapan.
 5. Jalankan pemeriksaan Docker, sinkronkan dokumentasi dan rantai bukti, catat hasil serta risiko, lalu siapkan PR untuk ditinjau. Hanya Project Manager yang boleh menggabungkan PR. Dilarang menggabungkan PR sendiri.
 
+## Pemicu penugasan PM, D1, D2, dan D3
+
+Gunakan [alokasi tugas](docs/10-project-management/MASTER-TASK-ALLOCATION.md) untuk PIC dan gelombang kerja. Baca [papan proyek](docs/10-project-management/PROJECT-BOARD.md) untuk bukti yang sudah ada dan [registri tugas](docs/registry/implementation-tasks.json) untuk ID serta nama branch.
+
+| Pemicu dalam permintaan | Jalur kerja |
+|---|---|
+| `PM`, `Project Manager`, atau `AI Engineer` | Kerjakan tugas PIC PM atau koordinasi lintas tim. Tinjau bukti, kontrak, perubahan global, dan kesiapan penyedia. |
+| `D1`, `Developer 1`, atau `orang 1` | Ambil tugas D1. Mulai triase dari bukti FG-02 di master. |
+| `D2`, `Developer 2`, atau `orang 2` | Ambil tugas D2. Mulai triase dari landing dan bantuan publik FG-01. |
+| `D3`, `Developer 3`, atau `orang 3` | Ambil tugas D3. Mulai triase dari pemilihan dan pergantian workspace FG-04. |
+| `TASK-…` | Cari PIC dan branch tugas yang persis sama. Jika PIC yang diminta berbeda dari alokasi, laporkan selisihnya ke PM sebelum mengubah kode tugas. |
+
+Gunakan pemicu saat pengguna menetapkan peran atau memberi instruksi kerja, misalnya `Lanjutkan pekerjaan orang 2` atau `D3 tinjau TASK-WSP-002`. Untuk permintaan pengerjaan tanpa ID tugas, pilih satu tugas PIC yang siap sesuai prioritas, bukti penyedia, dan Definition of Ready. Jika hasilnya tertahan, catat ID penyedia, PIC, dan bukti yang dibutuhkan. Untuk FG-02, FG-04, dan tugas AI yang sudah memiliki kode, tinjau baseline terlebih dahulu dan lengkapi selisih terhadap acceptance criteria.
+
+Gunakan satu branch dan satu PR per tugas. PM mengoordinasikan perubahan router global, Alembic head, klien API hasil generator, navigasi global, Docker Compose, registri, dan keputusan acceptance. Pemicu PIC mengikuti tahap pengerjaan saat ini serta aturan Git dalam bagian Autonomy.
+
 OXII (Orchestrated eXecution & Iterative Intelligence) is a polyglot monorepo. Write less code, of higher quality, proven to work.
 
 | Part | Stack |

@@ -77,6 +77,8 @@ ROUTES = {
     "Resolve": "knowledge-graph/entities/resolve",
     "Confirm": "memory/requests",
     "Revoke": "memory/{memory_id}/revoke",
+    "SavePreferences": "personalization/requests",
+    "ResetPreferences": "personalization/reset",
     "ConfigureWorkspace": "workspace/settings",
 }
 

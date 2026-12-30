@@ -81,7 +81,18 @@ export async function backendFetch<T>(
   const headers = new Headers({ Accept: 'application/json' })
   if (options.backendToken) headers.set('Authorization', `Bearer ${options.backendToken}`)
   if (config.internalApiSecret) headers.set('x-internal-api-secret', config.internalApiSecret)
-  if (options.body !== undefined) headers.set('Content-Type', 'application/json')
+  const { body } = options
+  let payload: BodyInit | undefined
+  if (body instanceof FormData) {
+    const encoded = new Response(body)
+    const contentType = encoded.headers.get('content-type')
+    if (!contentType) throw new Error('Missing multipart boundary')
+    headers.set('Content-Type', contentType)
+    payload = await encoded.arrayBuffer()
+  } else if (body !== undefined) {
+    headers.set('Content-Type', 'application/json')
+    payload = JSON.stringify(body)
+  }
   for (const [key, value] of Object.entries(options.headers ?? {})) {
     headers.set(key, value)
   }
@@ -91,7 +102,7 @@ export async function backendFetch<T>(
     response = await fetch(`${config.apiUrl}${path}`, {
       method,
       headers,
-      body: options.body === undefined ? undefined : JSON.stringify(options.body),
+      body: payload,
       signal: timeoutSignal(options.timeoutMs ?? config.timeoutMs),
       cache: 'no-store',
     })

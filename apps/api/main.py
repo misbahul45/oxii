@@ -21,6 +21,7 @@ from oxii.api.workspaces_router import workspace_router as fg04_workspace_router
 from oxii.api.workspaces_router import workspaces_router
 from oxii.core.config import AppEnv, get_settings
 from oxii.core.logging import configure_logging, get_logger
+from oxii.modules.knowledge.ingest import MAX_INGEST_BYTES
 
 logger = get_logger("oxii.main")
 
@@ -65,6 +66,9 @@ def create_app() -> FastAPI:
     app.add_middleware(
         RequestContextMiddleware,
         max_body_bytes=settings.max_request_body_bytes,
+        body_limits={("POST", "/api/v1/knowledge/uploads"): MAX_INGEST_BYTES + 65536}
+        if settings.app_env in {AppEnv.DEVELOPMENT, AppEnv.TEST}
+        else {},
     )
 
     # Register exception handlers

@@ -1,7 +1,7 @@
 from typing import Annotated
 from uuid import UUID
 
-from fastapi import APIRouter, Depends, Header, Request
+from fastapi import APIRouter, Depends, File, Form, Header, Query, Request, UploadFile
 from pydantic import BaseModel
 from sqlalchemy.ext.asyncio import AsyncSession, async_sessionmaker
 
@@ -19,7 +19,15 @@ from oxii.modules.copilot.answer import Answer
 from oxii.modules.copilot.returns import AskReturns
 from oxii.modules.execution.execute import Execute
 from oxii.modules.execution.retry import Retry, RetryInput
+from oxii.modules.knowledge.ingest import (
+    MAX_INGEST_BYTES,
+    SUPPORTED_MIME,
+    IngestError,
+    parse_document,
+)
+from oxii.modules.knowledge.library import list_active_documents, list_document_versions
 from oxii.modules.knowledge.publish import Publish, read_source
+from oxii.modules.knowledge.upload import UploadPublish
 from oxii.modules.knowledge.withdraw import Archive, ArchiveInput
 from oxii.modules.knowledge_graph.link import Link
 from oxii.modules.knowledge_graph.resolve import Resolve
@@ -28,6 +36,12 @@ from oxii.modules.learning.evaluate import Evaluate
 from oxii.modules.learning.verdict import ReviewHypothesis, ReviewHypothesisInput
 from oxii.modules.memory.confirm import Confirm, active_preferences
 from oxii.modules.memory.revoke import Revoke, RevokeInput
+from oxii.modules.personalization.save import (
+    ResetPreferences,
+    ResetPreferencesInput,
+    SavePreferences,
+    current_preferences,
+)
 from oxii.modules.signals.acknowledge import Acknowledge, AcknowledgeInput
 from oxii.modules.signals.review import ReviewSignal
 from oxii.modules.workspace.operations import (
@@ -94,6 +108,95 @@ async def open_source(
     except ValueError as exc:
         raise AppError(ErrorCode.EXECUTION_CONFLICT, "Source no longer available", 409) from exc
     return Response(data=result, request_id=get_request_id(request.scope))
+
+
+@router.get("/knowledge/documents")
+async def list_documents(
+    workspace_slug: str,
+    request: Request,
+    actor: Annotated[Identity, Depends(get_identity)],
+    factory: Annotated[async_sessionmaker[AsyncSession], Depends(get_session_factory)],
+    q: str = Query(default="", max_length=200),
+    limit: int = Query(default=50, ge=1, le=50),
+    offset: int = Query(default=0, ge=0),
+) -> Response:
+    try:
+        async with factory.begin() as db:
+            ctx = await open_context(db, actor, workspace_slug)
+            result = await list_active_documents(ctx, query=q, limit=limit, offset=offset)
+    except ValueError as exc:
+        raise AppError(ErrorCode.EXECUTION_CONFLICT, "Source no longer available", 409) from exc
+    return Response(data=result, request_id=get_request_id(request.scope))
+
+
+@router.get("/knowledge/documents/{document_id}/versions")
+async def document_versions(
+    document_id: UUID,
+    workspace_slug: str,
+    request: Request,
+    actor: Annotated[Identity, Depends(get_identity)],
+    factory: Annotated[async_sessionmaker[AsyncSession], Depends(get_session_factory)],
+    limit: int = Query(default=50, ge=1, le=50),
+    offset: int = Query(default=0, ge=0),
+) -> Response:
+    async with factory.begin() as db:
+        ctx = await open_context(db, actor, workspace_slug)
+        result = await list_document_versions(ctx, document_id, limit=limit, offset=offset)
+    return Response(data=result, request_id=get_request_id(request.scope))
+
+
+@router.post("/knowledge/uploads")
+async def upload_knowledge(
+    workspace_slug: Annotated[str, Form(min_length=1, max_length=100)],
+    document_id: Annotated[UUID, Form()],
+    subject: Annotated[str, Form(min_length=1, max_length=150)],
+    version: Annotated[int, Form(ge=1)],
+    file: Annotated[UploadFile, File()],
+    op: OperationDep,
+) -> Response:
+    name = (file.filename or "").replace("\\", "/").rsplit("/", 1)[-1].strip()
+    if not name or len(name) > 255:
+        raise AppError(ErrorCode.VALIDATION_ERROR, "A valid source filename is required", 422)
+    data = await file.read(MAX_INGEST_BYTES + 1)
+    await file.close()
+    if len(data) > MAX_INGEST_BYTES:
+        raise AppError(ErrorCode.PAYLOAD_TOO_LARGE, "Knowledge document is too large", 413)
+    try:
+        parsed = parse_document(
+            data,
+            source=str(document_id),
+            version=str(version),
+            declared_mime=file.content_type,
+        )
+    except IngestError as exc:
+        raise AppError(ErrorCode.VALIDATION_ERROR, str(exc), 422) from exc
+    declared = file.content_type
+    compatible = (
+        not declared
+        or declared == "application/octet-stream"
+        or declared == parsed.mime
+        or (declared == "text/plain" and parsed.mime in SUPPORTED_MIME)
+        or {declared, parsed.mime} <= {"text/plain", "text/markdown"}
+        or {declared, parsed.mime} <= {"text/xml", "application/xml"}
+    )
+    if not compatible:
+        raise AppError(ErrorCode.VALIDATION_ERROR, "File content type does not match data", 422)
+    content = "\n\n".join(chunk.text for chunk in parsed.chunks)
+    if len(content) > MAX_INGEST_BYTES:
+        raise AppError(ErrorCode.PAYLOAD_TOO_LARGE, "Extracted document is too large", 413)
+    command = UploadPublish(
+        workspace_slug=workspace_slug,
+        document_id=document_id,
+        subject=subject,
+        version=version,
+        content=content,
+        source_name=name,
+        source_mime=parsed.mime,
+        declared_mime=declared,
+        source_digest=parsed.digest,
+        chunks=parsed.chunks,
+    )
+    return await op.run(command)
 
 
 @router.post("/knowledge/requests")
@@ -214,6 +317,30 @@ async def confirm(body: Confirm, op: OperationDep) -> Response:
 @router.post("/memory/{memory_id}/revoke")
 async def revoke(memory_id: UUID, body: RevokeInput, op: OperationDep) -> Response:
     return await op.run(Revoke.model_validate({**body.model_dump(), "memory_id": memory_id}))
+
+
+@router.get("/personalization")
+async def get_personalization(
+    workspace_slug: str,
+    request: Request,
+    actor: Annotated[Identity, Depends(get_identity)],
+    factory: Annotated[async_sessionmaker[AsyncSession], Depends(get_session_factory)],
+) -> Response:
+    async with factory.begin() as db:
+        ctx = await open_context(db, actor, workspace_slug)
+        record = await current_preferences(ctx)
+    result = {**record, "workspace_slug": workspace_slug}
+    return Response(data=result, request_id=get_request_id(request.scope))
+
+
+@router.post("/personalization/requests")
+async def save_personalization(body: SavePreferences, op: OperationDep) -> Response:
+    return await op.run(body)
+
+
+@router.post("/personalization/reset")
+async def reset_personalization(body: ResetPreferencesInput, op: OperationDep) -> Response:
+    return await op.run(ResetPreferences.model_validate(body.model_dump()))
 
 
 @router.post("/workspace/settings")

@@ -25,6 +25,7 @@ export const config = {
     '/copilot/:path*',
     '/dashboard/:path*',
     '/jobs/:path*',
+    '/knowledge/:path*',
     '/orchestrator/:path*',
     '/settings/:path*',
     '/workspace/:path*',

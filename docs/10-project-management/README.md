@@ -5,6 +5,7 @@ Dokumen ini menetapkan tata kelola dan rencana kerja. Registri implementasi dan 
 - [Rencana Agile](AGILE-PLAN.md)
 - [Tata kelola proyek](PROJECT-GOVERNANCE.md)
 - [Papan proyek](PROJECT-BOARD.md)
+- [Alokasi 87 tugas PM, D1, D2, dan D3](MASTER-TASK-ALLOCATION.md)
 - [Product backlog](PRODUCT-BACKLOG.md)
 - [Registri epic](EPIC-REGISTRY.md)
 - [Registri cerita](STORY-REGISTRY.md)
