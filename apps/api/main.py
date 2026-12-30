@@ -17,6 +17,7 @@ from oxii.api.jobs_router import router as jobs_router
 from oxii.api.middleware import RequestContextMiddleware
 from oxii.api.system_router import ready_check
 from oxii.api.system_router import router as system_router
+from oxii.api.team_router import router as team_router
 from oxii.api.workspaces_router import workspace_router as fg04_workspace_router
 from oxii.api.workspaces_router import workspaces_router
 from oxii.core.config import AppEnv, get_settings
@@ -96,6 +97,7 @@ def create_app() -> FastAPI:
     )
     app.include_router(fg04_workspace_router, prefix="/api/v1/workspace", tags=["workspace"])
     app.include_router(workspaces_router, prefix="/api/v1/workspaces", tags=["workspaces"])
+    app.include_router(team_router, prefix="/api/v1/team", tags=["team"])
 
     # Root health checks (no prefix)
     health = app.get("/health")(lambda: {"status": "ok"})

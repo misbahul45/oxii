@@ -6,6 +6,7 @@ export const PROTECTED_PATHS = [
   '/knowledge',
   '/orchestrator',
   '/settings',
+  '/team',
   '/workspace',
   '/workspaces',
 ] as const

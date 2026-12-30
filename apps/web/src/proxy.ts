@@ -28,6 +28,7 @@ export const config = {
     '/knowledge/:path*',
     '/orchestrator/:path*',
     '/settings/:path*',
+    '/team/:path*',
     '/workspace/:path*',
     '/workspaces/:path*',
   ],

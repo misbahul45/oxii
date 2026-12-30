@@ -56,6 +56,18 @@ describe('proxy', () => {
     )
   })
 
+  it('redirects unauthenticated team routes to login', async () => {
+    const teamResponse = await proxy(request('/team'))
+    expect(teamResponse.status).toBe(307)
+    expect(teamResponse.headers.get('location')).toBe('http://localhost:3000/login?next=%2Fteam')
+
+    const removeResponse = await proxy(request('/team/members/remove'))
+    expect(removeResponse.status).toBe(307)
+    expect(removeResponse.headers.get('location')).toBe(
+      'http://localhost:3000/login?next=%2Fteam%2Fmembers%2Fremove',
+    )
+  })
+
   it('drops a session cookie that fails verification', async () => {
     const response = await proxy(request('/account/security', `${SESSION_COOKIE_NAME}=tampered`))
 

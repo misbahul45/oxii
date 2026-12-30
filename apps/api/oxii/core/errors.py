@@ -22,6 +22,10 @@ class ErrorCode(StrEnum):
     ACCOUNT_OWNERSHIP_CONFLICT = "ACCOUNT_OWNERSHIP_CONFLICT"
     VERSION_CONFLICT = "VERSION_CONFLICT"
     WORKSPACE_UNAVAILABLE = "WORKSPACE_UNAVAILABLE"
+    MEMBER_ALREADY_EXISTS = "MEMBER_ALREADY_EXISTS"
+    INVITATION_CONFLICT = "INVITATION_CONFLICT"
+    INVITATION_UNAVAILABLE = "INVITATION_UNAVAILABLE"
+    ACTIVE_WORK_UNASSIGNED = "ACTIVE_WORK_UNASSIGNED"
     INVALID_SIGNATURE = "INVALID_SIGNATURE"
     EXECUTION_CONFLICT = "EXECUTION_CONFLICT"
     DISPATCH_FAILED = "DISPATCH_FAILED"
@@ -124,3 +128,30 @@ class WorkspaceUnavailableError(AppError):
         status_code: int = 403,
     ) -> None:
         super().__init__(ErrorCode.WORKSPACE_UNAVAILABLE, message, status_code)
+
+
+class MemberAlreadyExistsError(AppError):
+    def __init__(self, message: str = "Recipient is already an active member") -> None:
+        super().__init__(ErrorCode.MEMBER_ALREADY_EXISTS, message, 409)
+
+
+class InvitationConflictError(AppError):
+    def __init__(self, message: str = "A pending invitation already exists for this email") -> None:
+        super().__init__(ErrorCode.INVITATION_CONFLICT, message, 409)
+
+
+class InvitationUnavailableError(AppError):
+    def __init__(
+        self,
+        message: str = "Invitation is invalid, expired, or no longer available",
+        status_code: int = 404,
+    ) -> None:
+        super().__init__(ErrorCode.INVITATION_UNAVAILABLE, message, status_code)
+
+
+class ActiveWorkUnassignedError(AppError):
+    def __init__(
+        self,
+        message: str = "Reassign active jobs before removing this member",
+    ) -> None:
+        super().__init__(ErrorCode.ACTIVE_WORK_UNASSIGNED, message, 409)
