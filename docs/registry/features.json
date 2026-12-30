@@ -3516,9 +3516,9 @@
     "phase": 1,
     "owner_role": "Backend Engineer",
     "specification_status": "DRAFT",
-    "implementation_status": "NOT_STARTED",
-    "database_status": "PLANNED",
-    "testing_status": "SPECIFIED",
+    "implementation_status": "IN_REVIEW",
+    "database_status": "MIGRATED",
+    "testing_status": "IMPLEMENTED",
     "dependencies": [
       "FG-04"
     ],
@@ -3579,7 +3579,11 @@
     "blockers": [
       "FG-04"
     ],
-    "evidence": [],
+    "evidence": [
+      "ATAM + Weighted Pugh Matrix winner S3 (8.46/10.00, +/-0.10 weight stability True); fast-forwarded onto origin/master dd697fd (zero agent commits, zero merge into master); single Alembic head d9a3e7f12c40 (down_revision = d17e59a1f4b8, non-RLS preserving foundation baseline); OpenAPI 68 paths (182841 bytes) in sync.",
+      "Strict Dev 1 scope: TeamNav (8 links incl. Knowledge) + team/layout.tsx match root / LandingHeader (72px desktop / 64px mobile, <= 1px alignment, overflow-y-auto scrollbar-gutter stable); TabsList fixed (group-data-horizontal/tabs:h-auto, symmetrical 2x2 mobile grid, after:hidden, zero scrollbars); MobileMemberCard + MobileInvitationCard parity; local WCAG 2.2 AA overrides (alerts, badges, enabled destructive CTAs, mobile drawer active link); jobs:write reassignment guard, team:manage_permissions server-side lock, list_members accepts team:manage_members, explicit permissionsQuery.error alert; all 5 global files reverted.",
+      "Docker verification on dd697fd passed (scoped FG-33 ESLint 0 errors/0 warnings, mypy 158 files, tsc clean, API unit 313 / test_team_contract 83, API integration 114 / test_team_lifecycle 31, Web unit 46 files / 283 / team-ui 18, visual_qa.mjs anomalies: [], hardened team.spec.ts + team-live.spec.ts 5/5 in 20.0s across 1440/1024/640/390px); hostile Live Chrome QA passed (0 P0/P1). Pre-existing origin/master personalization-page.tsx ESLint error and 6 getByLabel('Sandi') E2E specs untouched outside Dev 1 scope."
+    ],
     "capabilities": [
       "CAP-TEM-001",
       "CAP-TEM-002",

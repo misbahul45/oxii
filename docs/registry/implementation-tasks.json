@@ -814,7 +814,11 @@
       "K6-TEM-001"
     ],
     "plan": "04-features/FG-33-team/IMPLEMENTATION-PLAN.md",
-    "evidence": [],
+    "evidence": [
+      "Fast-forwarded onto origin/master dd697fd with single Alembic head d9a3e7f12c40 (down_revision = d17e59a1f4b8) and OpenAPI 68 paths (182841 bytes) in sync; TeamInviteRequest excludes owner and rejects client permissions (extra='forbid'); team:manage_permissions locked server-side (schema 422, service 403, rbac ignored for non-owners); HMAC-SHA256 blinded tokens with dev/test-only exposure and /team/invitations#token= hash stripping + capturedHash clear on success; overdue auto-expiry; admin blocked from inviting/promoting/revoking admin; atomic ON CONFLICT permission override upsert.",
+      "Strict Dev 1 UI/UX: English copy (Pending replaces Tertunda), multi-invite in-memory token tray with dismiss/Clear all/auto-prune on revoke, TeamNav (8 links incl. Knowledge) + team/layout.tsx matching root / LandingHeader (72px/64px, <= 1px alignment), TabsList zero-scrollbar fix + 2x2 mobile grid, MobileMemberCard + MobileInvitationCard parity, explicit permissionsQuery.error alert, local WCAG 2.2 AA contrast (alerts, badges, enabled destructive CTAs, mobile drawer active link), field-scoped aria-invalid; all 5 global files reverted.",
+      "Docker checks passed on dd697fd (scoped ESLint 0/0, mypy 158, tsc clean, test_team_contract 83, test_team_lifecycle 31, team-ui 18, visual_qa anomalies: [], hardened team.spec.ts + team-live.spec.ts 5/5 in 20.0s); hostile Live Chrome QA passed (0 P0/P1). Pending owner commit and PM review."
+    ],
     "dependencies": [
       "FG-04"
     ],
@@ -1789,7 +1793,11 @@
       "K6-TEM-002"
     ],
     "plan": "04-features/FG-33-team/IMPLEMENTATION-PLAN.md",
-    "evidence": [],
+    "evidence": [
+      "Implemented on shared branch feat/fg33-task-tem-001-team (base origin/master dd697fd) with single Alembic head d9a3e7f12c40 (down_revision = d17e59a1f4b8) and OpenAPI 68 paths (182841 bytes) in sync; canonical lock order (tenants -> users sorted -> workspace_memberships sorted -> active jobs -> auth_sessions); list_members accepts team:view_activity or team:manage_members; atomic job reassignment requires jobs:write on assignee (server 409 + client filter), tenant-scoped session revocation, sole-owner guard, pre-permission replay, 403 existence-oracle defense, and proactive MemberRemovePage guards with /workspace ownership-transfer link.",
+      "Strict Dev 1 UI/UX: English Suspense fallback, reserved alert slot below card, neutral inert disabled Remove member button, enabled destructive AA contrast overrides, aria-pressed member rows, local WCAG 2.2 AA destructive alert/badge contrast, TeamNav matching root / LandingHeader, and all 5 global files reverted.",
+      "Docker checks passed on dd697fd (scoped ESLint 0/0, mypy 158, tsc clean, test_team_contract 83, test_team_lifecycle 31, team-ui 18, visual_qa anomalies: [], hardened team.spec.ts + team-live.spec.ts 5/5 in 20.0s); hostile Live Chrome QA passed (0 P0/P1). Pending owner commit and PM review."
+    ],
     "dependencies": [
       "FG-04"
     ],

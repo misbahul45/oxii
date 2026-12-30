@@ -28,6 +28,9 @@ describe('route guard', () => {
     expect(isProtectedPath('/knowledge')).toBe(true)
     expect(isProtectedPath('/knowledge/documents/123/archive')).toBe(true)
     expect(isProtectedPath('/settings')).toBe(true)
+    expect(isProtectedPath('/team')).toBe(true)
+    expect(isProtectedPath('/team/invitations')).toBe(true)
+    expect(isProtectedPath('/team/members/remove')).toBe(true)
     expect(isProtectedPath('/account')).toBe(true)
     expect(isProtectedPath('/account/security')).toBe(true)
     expect(isProtectedPath('/workspace')).toBe(true)
@@ -69,6 +72,10 @@ describe('route guard', () => {
       action: 'redirect',
       destination: '/login?next=%2Fworkspaces%2Fswitch',
     })
+    expect(resolveRouteGuard({ pathname: '/team', hasSession: false })).toEqual({
+      action: 'redirect',
+      destination: '/login?next=%2Fteam',
+    })
   })
 
   it('allows a protected route once the session is selected', () => {
@@ -94,6 +101,7 @@ describe('route guard', () => {
       '/knowledge',
       '/orchestrator',
       '/settings',
+      '/team',
       '/workspace',
       '/workspaces',
     ])

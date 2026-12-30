@@ -649,6 +649,239 @@ export interface SetPolicy {
   workspace_slug: string;
 }
 
+export type TeamActivityItemDetails = { [key: string]: unknown } | null;
+
+export interface TeamActivityItem {
+  action: string;
+  actor_user_id?: string | null;
+  created_at: string;
+  details?: TeamActivityItemDetails;
+  id: string;
+  resource_id?: string | null;
+  resource_type: string;
+}
+
+export interface TeamActivityListData {
+  items: TeamActivityItem[];
+  limit: number;
+  offset: number;
+  total: number;
+}
+
+export interface TeamActivityListResponse {
+  data: TeamActivityListData;
+  request_id: string;
+}
+
+export type TeamInvitationDecisionDataStatus = typeof TeamInvitationDecisionDataStatus[keyof typeof TeamInvitationDecisionDataStatus];
+
+
+export const TeamInvitationDecisionDataStatus = {
+  accepted: 'accepted',
+  rejected: 'rejected',
+  revoked: 'revoked',
+} as const;
+
+export interface TeamInvitationSummary {
+  accepted_at?: string | null;
+  created_at: string;
+  email: string;
+  expires_at: string;
+  id: string;
+  invited_by_user_id: string;
+  permissions: string[];
+  revoked_at?: string | null;
+  role: string;
+  status: string;
+  tenant_id: string;
+  version: number;
+}
+
+export interface TeamInvitationDecisionData {
+  event_type: string;
+  invitation: TeamInvitationSummary;
+  membership_id?: string | null;
+  status: TeamInvitationDecisionDataStatus;
+}
+
+export interface TeamInvitationDecisionResponse {
+  data: TeamInvitationDecisionData;
+  request_id: string;
+}
+
+export interface TeamInvitationListData {
+  items: TeamInvitationSummary[];
+  limit: number;
+  offset: number;
+  total: number;
+}
+
+export interface TeamInvitationListResponse {
+  data: TeamInvitationListData;
+  request_id: string;
+}
+
+export interface TeamInvitationRevokeRequest {
+  /** @minimum 1 */
+  expected_version: number;
+  reason?: string | null;
+}
+
+export interface TeamInvitationTokenRequest {
+  token: string;
+}
+
+export interface TeamInviteData {
+  event_type: 'team.invited.v1';
+  invitation: TeamInvitationSummary;
+  invite_token?: string | null;
+  status: 'invited';
+}
+
+export type TeamInviteRequestRole = typeof TeamInviteRequestRole[keyof typeof TeamInviteRequestRole];
+
+
+export const TeamInviteRequestRole = {
+  admin: 'admin',
+  manager: 'manager',
+  staff: 'staff',
+  approver: 'approver',
+  viewer: 'viewer',
+} as const;
+
+export interface TeamInviteRequest {
+  email: string;
+  /**
+     * @minimum 1
+     * @maximum 336
+     */
+  expires_in_hours?: number;
+  reason?: string | null;
+  role: TeamInviteRequestRole;
+}
+
+export interface TeamInviteResponse {
+  data: TeamInviteData;
+  request_id: string;
+}
+
+export interface TeamMemberSummary {
+  active_jobs_count: number;
+  created_at: string;
+  effective_permissions: string[];
+  email: string;
+  member_id: string;
+  role: string;
+  status: string;
+  user_id: string;
+}
+
+export interface TeamMemberListData {
+  items: TeamMemberSummary[];
+  limit: number;
+  offset: number;
+  total: number;
+}
+
+export interface TeamMemberListResponse {
+  data: TeamMemberListData;
+  request_id: string;
+}
+
+export interface TeamMemberRemoveData {
+  event_type: 'team.member_removed.v1';
+  member_id: string;
+  reassigned_jobs_count: number;
+  revoked_sessions_count: number;
+  status: 'revoked';
+  user_id: string;
+  version: number;
+}
+
+export interface TeamMemberRemoveRequest {
+  /** @minimum 1 */
+  expected_version: number;
+  reason?: string | null;
+  reassign_to_user_id?: string | null;
+}
+
+export interface TeamMemberRemoveResponse {
+  data: TeamMemberRemoveData;
+  request_id: string;
+}
+
+export interface TeamPermissionOverrideSummary {
+  granted: boolean;
+  permission: string;
+  role: string;
+  updated_at: string;
+  version: number;
+}
+
+export type TeamPermissionUpdateRequestRole = typeof TeamPermissionUpdateRequestRole[keyof typeof TeamPermissionUpdateRequestRole];
+
+
+export const TeamPermissionUpdateRequestRole = {
+  admin: 'admin',
+  manager: 'manager',
+  staff: 'staff',
+  approver: 'approver',
+  viewer: 'viewer',
+} as const;
+
+export interface TeamPermissionUpdateRequest {
+  granted: boolean;
+  permission: string;
+  role: TeamPermissionUpdateRequestRole;
+}
+
+export type TeamPermissionsDataDefaults = {[key: string]: string[]};
+
+export type TeamPermissionsDataEffective = {[key: string]: string[]};
+
+export interface TeamPermissionsData {
+  defaults: TeamPermissionsDataDefaults;
+  effective: TeamPermissionsDataEffective;
+  overrides: TeamPermissionOverrideSummary[];
+}
+
+export interface TeamPermissionsResponse {
+  data: TeamPermissionsData;
+  request_id: string;
+}
+
+export interface TeamRoleUpdateData {
+  effective_permissions: string[];
+  event_type: 'team.role_updated.v1';
+  member_id: string;
+  role: string;
+  user_id: string;
+  version: number;
+}
+
+export type TeamRoleUpdateRequestRole = typeof TeamRoleUpdateRequestRole[keyof typeof TeamRoleUpdateRequestRole];
+
+
+export const TeamRoleUpdateRequestRole = {
+  admin: 'admin',
+  manager: 'manager',
+  staff: 'staff',
+  approver: 'approver',
+  viewer: 'viewer',
+} as const;
+
+export interface TeamRoleUpdateRequest {
+  /** @minimum 1 */
+  expected_version: number;
+  reason?: string | null;
+  role: TeamRoleUpdateRequestRole;
+}
+
+export interface TeamRoleUpdateResponse {
+  data: TeamRoleUpdateData;
+  request_id: string;
+}
+
 export interface WorkspaceArchiveData {
   revoked_sessions: number;
   status: 'archived';
@@ -835,6 +1068,48 @@ export type ListPreferencesApiV1MemoryGetParams = {
 
 export type GetPersonalizationApiV1PersonalizationGetParams = {
   workspace_slug: string;
+};
+
+export type ListActivityApiV1TeamActivityGetParams = {
+  /**
+   * @minimum 1
+   * @maximum 100
+   */
+  limit?: number;
+  /** @minimum 0 */
+  offset?: number;
+};
+
+export type ListInvitationsApiV1TeamInvitationsGetParams = {
+  status?: ListInvitationsApiV1TeamInvitationsGetStatus;
+  /**
+   * @minimum 1
+   * @maximum 100
+   */
+  limit?: number;
+  /** @minimum 0 */
+  offset?: number;
+};
+
+export type ListInvitationsApiV1TeamInvitationsGetStatus = typeof ListInvitationsApiV1TeamInvitationsGetStatus[keyof typeof ListInvitationsApiV1TeamInvitationsGetStatus] | null;
+
+
+export const ListInvitationsApiV1TeamInvitationsGetStatus = {
+  pending: 'pending',
+  accepted: 'accepted',
+  rejected: 'rejected',
+  revoked: 'revoked',
+  expired: 'expired',
+} as const;
+
+export type ListMembersApiV1TeamMembersGetParams = {
+  /**
+   * @minimum 1
+   * @maximum 100
+   */
+  limit?: number;
+  /** @minimum 0 */
+  offset?: number;
 };
 
 export type ListWorkspacesApiV1WorkspacesGetParams = {
@@ -2016,6 +2291,275 @@ export const getSystemStatusApiV1SystemStatusGetUrl = () => {
 }
 
 /**
+ * @summary List team governance audit activity
+ */
+export const listActivityApiV1TeamActivityGet = (
+    params?: ListActivityApiV1TeamActivityGetParams, options?: AxiosRequestConfig
+ ): Promise<AxiosResponse<TeamActivityListResponse>> => {
+    return axios.get(
+      `/api/v1/team/activity`,{
+    ...options,
+        params: {...params, ...options?.params},}
+    );
+  }
+export const getListActivityApiV1TeamActivityGetUrl = (params?: ListActivityApiV1TeamActivityGetParams,) => {
+
+  return axios.create({
+    baseURL: '',
+    params: null,
+  }).getUri({
+    url: `/api/v1/team/activity`,
+    baseURL: '',
+    params,
+
+  });
+}
+
+/**
+ * @summary List invitations for the active workspace
+ */
+export const listInvitationsApiV1TeamInvitationsGet = (
+    params?: ListInvitationsApiV1TeamInvitationsGetParams, options?: AxiosRequestConfig
+ ): Promise<AxiosResponse<TeamInvitationListResponse>> => {
+    return axios.get(
+      `/api/v1/team/invitations`,{
+    ...options,
+        params: {...params, ...options?.params},}
+    );
+  }
+export const getListInvitationsApiV1TeamInvitationsGetUrl = (params?: ListInvitationsApiV1TeamInvitationsGetParams,) => {
+
+  return axios.create({
+    baseURL: '',
+    params: null,
+  }).getUri({
+    url: `/api/v1/team/invitations`,
+    baseURL: '',
+    params,
+
+  });
+}
+
+/**
+ * @summary Accept a team invitation using its token
+ */
+export const acceptInvitationApiV1TeamInvitationsAcceptPost = (
+    teamInvitationTokenRequest: TeamInvitationTokenRequest, options?: AxiosRequestConfig
+ ): Promise<AxiosResponse<TeamInvitationDecisionResponse>> => {
+    return axios.post(
+      `/api/v1/team/invitations/accept`,
+      teamInvitationTokenRequest,options
+    );
+  }
+export const getAcceptInvitationApiV1TeamInvitationsAcceptPostUrl = () => {
+
+  return axios.create({
+    baseURL: '',
+    params: null,
+  }).getUri({
+    url: `/api/v1/team/invitations/accept`,
+    baseURL: '',
+
+
+  });
+}
+
+/**
+ * @summary Reject a team invitation using its token
+ */
+export const rejectInvitationApiV1TeamInvitationsRejectPost = (
+    teamInvitationTokenRequest: TeamInvitationTokenRequest, options?: AxiosRequestConfig
+ ): Promise<AxiosResponse<TeamInvitationDecisionResponse>> => {
+    return axios.post(
+      `/api/v1/team/invitations/reject`,
+      teamInvitationTokenRequest,options
+    );
+  }
+export const getRejectInvitationApiV1TeamInvitationsRejectPostUrl = () => {
+
+  return axios.create({
+    baseURL: '',
+    params: null,
+  }).getUri({
+    url: `/api/v1/team/invitations/reject`,
+    baseURL: '',
+
+
+  });
+}
+
+/**
+ * @summary Revoke a pending team invitation
+ */
+export const revokeInvitationApiV1TeamInvitationsInvitationIdRevokePost = (
+    invitationId: string,
+    teamInvitationRevokeRequest: TeamInvitationRevokeRequest, options?: AxiosRequestConfig
+ ): Promise<AxiosResponse<TeamInvitationDecisionResponse>> => {
+    return axios.post(
+      `/api/v1/team/invitations/${invitationId}/revoke`,
+      teamInvitationRevokeRequest,options
+    );
+  }
+export const getRevokeInvitationApiV1TeamInvitationsInvitationIdRevokePostUrl = (invitationId: string,) => {
+
+  return axios.create({
+    baseURL: '',
+    params: null,
+  }).getUri({
+    url: `/api/v1/team/invitations/${invitationId}/revoke`,
+    baseURL: '',
+
+
+  });
+}
+
+/**
+ * @summary List workspace team members with effective permissions and active job counts
+ */
+export const listMembersApiV1TeamMembersGet = (
+    params?: ListMembersApiV1TeamMembersGetParams, options?: AxiosRequestConfig
+ ): Promise<AxiosResponse<TeamMemberListResponse>> => {
+    return axios.get(
+      `/api/v1/team/members`,{
+    ...options,
+        params: {...params, ...options?.params},}
+    );
+  }
+export const getListMembersApiV1TeamMembersGetUrl = (params?: ListMembersApiV1TeamMembersGetParams,) => {
+
+  return axios.create({
+    baseURL: '',
+    params: null,
+  }).getUri({
+    url: `/api/v1/team/members`,
+    baseURL: '',
+    params,
+
+  });
+}
+
+/**
+ * @summary Remove a workspace member with atomic active job reassignment
+ */
+export const removeMemberApiV1TeamMembersMemberIdRemovePost = (
+    memberId: string,
+    teamMemberRemoveRequest: TeamMemberRemoveRequest, options?: AxiosRequestConfig
+ ): Promise<AxiosResponse<TeamMemberRemoveResponse>> => {
+    return axios.post(
+      `/api/v1/team/members/${memberId}/remove`,
+      teamMemberRemoveRequest,options
+    );
+  }
+export const getRemoveMemberApiV1TeamMembersMemberIdRemovePostUrl = (memberId: string,) => {
+
+  return axios.create({
+    baseURL: '',
+    params: null,
+  }).getUri({
+    url: `/api/v1/team/members/${memberId}/remove`,
+    baseURL: '',
+
+
+  });
+}
+
+/**
+ * @summary Update a workspace member role
+ */
+export const updateMemberRoleApiV1TeamMembersMemberIdRolePatch = (
+    memberId: string,
+    teamRoleUpdateRequest: TeamRoleUpdateRequest, options?: AxiosRequestConfig
+ ): Promise<AxiosResponse<TeamRoleUpdateResponse>> => {
+    return axios.patch(
+      `/api/v1/team/members/${memberId}/role`,
+      teamRoleUpdateRequest,options
+    );
+  }
+export const getUpdateMemberRoleApiV1TeamMembersMemberIdRolePatchUrl = (memberId: string,) => {
+
+  return axios.create({
+    baseURL: '',
+    params: null,
+  }).getUri({
+    url: `/api/v1/team/members/${memberId}/role`,
+    baseURL: '',
+
+
+  });
+}
+
+/**
+ * @summary Get built-in role permissions, tenant overrides, and effective matrix
+ */
+export const getPermissionsApiV1TeamPermissionsGet = (
+     options?: AxiosRequestConfig
+ ): Promise<AxiosResponse<TeamPermissionsResponse>> => {
+    return axios.get(
+      `/api/v1/team/permissions`,options
+    );
+  }
+export const getGetPermissionsApiV1TeamPermissionsGetUrl = () => {
+
+  return axios.create({
+    baseURL: '',
+    params: null,
+  }).getUri({
+    url: `/api/v1/team/permissions`,
+    baseURL: '',
+
+
+  });
+}
+
+/**
+ * @summary Upsert a tenant role permission override
+ */
+export const updatePermissionApiV1TeamPermissionsPatch = (
+    teamPermissionUpdateRequest: TeamPermissionUpdateRequest, options?: AxiosRequestConfig
+ ): Promise<AxiosResponse<TeamPermissionsResponse>> => {
+    return axios.patch(
+      `/api/v1/team/permissions`,
+      teamPermissionUpdateRequest,options
+    );
+  }
+export const getUpdatePermissionApiV1TeamPermissionsPatchUrl = () => {
+
+  return axios.create({
+    baseURL: '',
+    params: null,
+  }).getUri({
+    url: `/api/v1/team/permissions`,
+    baseURL: '',
+
+
+  });
+}
+
+/**
+ * @summary Invite a new team member
+ */
+export const inviteMemberApiV1TeamRequestsPost = (
+    teamInviteRequest: TeamInviteRequest, options?: AxiosRequestConfig
+ ): Promise<AxiosResponse<TeamInviteResponse>> => {
+    return axios.post(
+      `/api/v1/team/requests`,
+      teamInviteRequest,options
+    );
+  }
+export const getInviteMemberApiV1TeamRequestsPostUrl = () => {
+
+  return axios.create({
+    baseURL: '',
+    params: null,
+  }).getUri({
+    url: `/api/v1/team/requests`,
+    baseURL: '',
+
+
+  });
+}
+
+/**
  * @summary Select an active workspace by slug
  */
 export const selectWorkspaceApiV1WorkspaceRequestsPost = (
@@ -2402,6 +2946,17 @@ export type ResetPersonalizationApiV1PersonalizationResetPostResult = AxiosRespo
 export type ReviewSignalApiV1ProactiveIntelligenceRequestsPostResult = AxiosResponse<Response>
 export type ReadyCheckApiV1SystemReadyGetResult = AxiosResponse<unknown>
 export type SystemStatusApiV1SystemStatusGetResult = AxiosResponse<unknown>
+export type ListActivityApiV1TeamActivityGetResult = AxiosResponse<TeamActivityListResponse>
+export type ListInvitationsApiV1TeamInvitationsGetResult = AxiosResponse<TeamInvitationListResponse>
+export type AcceptInvitationApiV1TeamInvitationsAcceptPostResult = AxiosResponse<TeamInvitationDecisionResponse>
+export type RejectInvitationApiV1TeamInvitationsRejectPostResult = AxiosResponse<TeamInvitationDecisionResponse>
+export type RevokeInvitationApiV1TeamInvitationsInvitationIdRevokePostResult = AxiosResponse<TeamInvitationDecisionResponse>
+export type ListMembersApiV1TeamMembersGetResult = AxiosResponse<TeamMemberListResponse>
+export type RemoveMemberApiV1TeamMembersMemberIdRemovePostResult = AxiosResponse<TeamMemberRemoveResponse>
+export type UpdateMemberRoleApiV1TeamMembersMemberIdRolePatchResult = AxiosResponse<TeamRoleUpdateResponse>
+export type GetPermissionsApiV1TeamPermissionsGetResult = AxiosResponse<TeamPermissionsResponse>
+export type UpdatePermissionApiV1TeamPermissionsPatchResult = AxiosResponse<TeamPermissionsResponse>
+export type InviteMemberApiV1TeamRequestsPostResult = AxiosResponse<TeamInviteResponse>
 export type SelectWorkspaceApiV1WorkspaceRequestsPostResult = AxiosResponse<WorkspaceSessionResponse>
 export type ConfigureWorkspaceApiV1WorkspaceSettingsPostResult = AxiosResponse<Response>
 export type ListWorkspacesApiV1WorkspacesGetResult = AxiosResponse<WorkspaceListResponse>
