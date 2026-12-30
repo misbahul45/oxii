@@ -173,6 +173,135 @@ export interface Confirm {
   workspace_slug: string;
 }
 
+export type ConsentEnforcementDataDecision = typeof ConsentEnforcementDataDecision[keyof typeof ConsentEnforcementDataDecision];
+
+
+export const ConsentEnforcementDataDecision = {
+  granted: 'granted',
+  revoked: 'revoked',
+} as const;
+
+export interface ConsentEnforcementData {
+  allowed: boolean;
+  decision: ConsentEnforcementDataDecision;
+  policy_version: string;
+  purpose: string;
+  tenant_id: string;
+  version: number;
+  withdrawn_at: string | null;
+}
+
+export interface ConsentEnforcementResponse {
+  data: ConsentEnforcementData;
+  request_id: string;
+}
+
+export type ConsentHistoryItemDataDecision = typeof ConsentHistoryItemDataDecision[keyof typeof ConsentHistoryItemDataDecision];
+
+
+export const ConsentHistoryItemDataDecision = {
+  granted: 'granted',
+  revoked: 'revoked',
+} as const;
+
+export interface ConsentHistoryItemData {
+  consent_id: string;
+  correlation_id: string;
+  decided_at: string;
+  decision: ConsentHistoryItemDataDecision;
+  event_name: string;
+  policy_version: string;
+  purpose: string;
+  purpose_label: string;
+  reason: string | null;
+  tenant_id: string;
+  user_id: string;
+  version: number;
+  withdrawn_at: string | null;
+}
+
+export type ConsentItemDataCategory = typeof ConsentItemDataCategory[keyof typeof ConsentItemDataCategory];
+
+
+export const ConsentItemDataCategory = {
+  optional_processing: 'optional_processing',
+  optional_ai: 'optional_ai',
+} as const;
+
+export type ConsentItemDataDecision = typeof ConsentItemDataDecision[keyof typeof ConsentItemDataDecision];
+
+
+export const ConsentItemDataDecision = {
+  granted: 'granted',
+  revoked: 'revoked',
+} as const;
+
+export interface ConsentItemData {
+  category: ConsentItemDataCategory;
+  consent_id: string | null;
+  consequence: string;
+  decided_at: string | null;
+  decision: ConsentItemDataDecision;
+  description: string;
+  label: string;
+  policy_version: string;
+  purpose: string;
+  tenant_id: string;
+  version: number;
+  withdrawn_at: string | null;
+}
+
+export type ConsentMutationDataDecision = typeof ConsentMutationDataDecision[keyof typeof ConsentMutationDataDecision];
+
+
+export const ConsentMutationDataDecision = {
+  granted: 'granted',
+  revoked: 'revoked',
+} as const;
+
+export interface ConsentMutationData {
+  consent_id: string;
+  correlation_id: string;
+  decided_at: string;
+  decision: ConsentMutationDataDecision;
+  event_name: string;
+  policy_version: string;
+  purpose: string;
+  replayed?: boolean;
+  tenant_id: string;
+  version: number;
+  withdrawn_at: string | null;
+}
+
+export interface ConsentMutationResponse {
+  data: ConsentMutationData;
+  request_id: string;
+}
+
+export interface ConsentOverviewData {
+  actor_role: string;
+  can_manage_consent: boolean;
+  history: ConsentHistoryItemData[];
+  items: ConsentItemData[];
+  policy_version: string;
+  tenant_id: string;
+}
+
+export interface ConsentOverviewResponse {
+  data: ConsentOverviewData;
+  request_id: string;
+}
+
+export interface ConsentRequestLookupData {
+  found: boolean;
+  record: ConsentHistoryItemData | null;
+}
+
+export interface ConsentRequestLookupResponse {
+  data: ConsentRequestLookupData;
+  request_id: string;
+}
+
 export interface Data { [key: string]: unknown }
 
 export interface DraftHypothesis {
@@ -224,6 +353,17 @@ export interface Execute {
      * @maxLength 100
      */
   workspace_slug: string;
+}
+
+export interface GrantConsentRequest {
+  /** @minimum 1 */
+  expected_version: number;
+  /**
+     * @minLength 1
+     * @maxLength 32
+     */
+  policy_version?: string;
+  reason?: string | null;
 }
 
 export type ValidationErrorCtx = { [key: string]: unknown };
@@ -581,6 +721,38 @@ export interface ReviewSignal {
      * @maxLength 100
      */
   workspace_slug: string;
+}
+
+export interface RevokeAiConsentRequest {
+  /** @minimum 1 */
+  expected_version: number;
+  /**
+     * @minLength 1
+     * @maxLength 32
+     */
+  policy_version?: string;
+  /**
+     * @minLength 1
+     * @maxLength 64
+     */
+  purpose?: string;
+  reason?: string | null;
+}
+
+export interface RevokeConsentRequest {
+  /** @minimum 1 */
+  expected_version: number;
+  /**
+     * @minLength 1
+     * @maxLength 32
+     */
+  policy_version?: string;
+  /**
+     * @minLength 1
+     * @maxLength 64
+     */
+  purpose: string;
+  reason?: string | null;
 }
 
 export interface RevokeInput {
@@ -1068,6 +1240,14 @@ export type ListPreferencesApiV1MemoryGetParams = {
 
 export type GetPersonalizationApiV1PersonalizationGetParams = {
   workspace_slug: string;
+};
+
+export type ListConsentsApiV1SettingsSecurityConsentsGetParams = {
+  /**
+   * @minimum 1
+   * @maximum 100
+   */
+  limit?: number;
 };
 
 export type ListActivityApiV1TeamActivityGetParams = {
@@ -2239,6 +2419,150 @@ export const getReviewSignalApiV1ProactiveIntelligenceRequestsPostUrl = () => {
 }
 
 /**
+ * @summary List current consent states and append-only decision history
+ */
+export const listConsentsApiV1SettingsSecurityConsentsGet = (
+    params?: ListConsentsApiV1SettingsSecurityConsentsGetParams, options?: AxiosRequestConfig
+ ): Promise<AxiosResponse<ConsentOverviewResponse>> => {
+    return axios.get(
+      `/api/v1/settings-security/consents`,{
+    ...options,
+        params: {...params, ...options?.params},}
+    );
+  }
+export const getListConsentsApiV1SettingsSecurityConsentsGetUrl = (params?: ListConsentsApiV1SettingsSecurityConsentsGetParams,) => {
+
+  return axios.create({
+    baseURL: '',
+    params: null,
+  }).getUri({
+    url: `/api/v1/settings-security/consents`,
+    baseURL: '',
+    params,
+
+  });
+}
+
+/**
+ * @summary Check whether optional processing is currently allowed for a purpose
+ */
+export const checkConsentEnforcementApiV1SettingsSecurityConsentsPurposeEnforcementGet = (
+    purpose: string, options?: AxiosRequestConfig
+ ): Promise<AxiosResponse<ConsentEnforcementResponse>> => {
+    return axios.get(
+      `/api/v1/settings-security/consents/${purpose}/enforcement`,options
+    );
+  }
+export const getCheckConsentEnforcementApiV1SettingsSecurityConsentsPurposeEnforcementGetUrl = (purpose: string,) => {
+
+  return axios.create({
+    baseURL: '',
+    params: null,
+  }).getUri({
+    url: `/api/v1/settings-security/consents/${purpose}/enforcement`,
+    baseURL: '',
+
+
+  });
+}
+
+/**
+ * @summary Grant a previously revoked optional consent
+ */
+export const grantConsentApiV1SettingsSecurityConsentsPurposeGrantPost = (
+    purpose: string,
+    grantConsentRequest: GrantConsentRequest, options?: AxiosRequestConfig
+ ): Promise<AxiosResponse<ConsentMutationResponse>> => {
+    return axios.post(
+      `/api/v1/settings-security/consents/${purpose}/grant`,
+      grantConsentRequest,options
+    );
+  }
+export const getGrantConsentApiV1SettingsSecurityConsentsPurposeGrantPostUrl = (purpose: string,) => {
+
+  return axios.create({
+    baseURL: '',
+    params: null,
+  }).getUri({
+    url: `/api/v1/settings-security/consents/${purpose}/grant`,
+    baseURL: '',
+
+
+  });
+}
+
+/**
+ * @summary Revoke an optional processing consent
+ */
+export const revokeOptionalConsentApiV1SettingsSecurityRequestsPost = (
+    revokeConsentRequest: RevokeConsentRequest, options?: AxiosRequestConfig
+ ): Promise<AxiosResponse<ConsentMutationResponse>> => {
+    return axios.post(
+      `/api/v1/settings-security/requests`,
+      revokeConsentRequest,options
+    );
+  }
+export const getRevokeOptionalConsentApiV1SettingsSecurityRequestsPostUrl = () => {
+
+  return axios.create({
+    baseURL: '',
+    params: null,
+  }).getUri({
+    url: `/api/v1/settings-security/requests`,
+    baseURL: '',
+
+
+  });
+}
+
+/**
+ * @summary Look up a consent revocation record by request ID
+ */
+export const lookupConsentRequestApiV1SettingsSecurityRequestsRequestIdGet = (
+    requestId: string, options?: AxiosRequestConfig
+ ): Promise<AxiosResponse<ConsentRequestLookupResponse>> => {
+    return axios.get(
+      `/api/v1/settings-security/requests/${requestId}`,options
+    );
+  }
+export const getLookupConsentRequestApiV1SettingsSecurityRequestsRequestIdGetUrl = (requestId: string,) => {
+
+  return axios.create({
+    baseURL: '',
+    params: null,
+  }).getUri({
+    url: `/api/v1/settings-security/requests/${requestId}`,
+    baseURL: '',
+
+
+  });
+}
+
+/**
+ * @summary Revoke an optional AI processing consent
+ */
+export const revokeAiConsentApiV1SettingsConsentRevokePost = (
+    revokeAiConsentRequest: RevokeAiConsentRequest, options?: AxiosRequestConfig
+ ): Promise<AxiosResponse<ConsentMutationResponse>> => {
+    return axios.post(
+      `/api/v1/settings/consent/revoke`,
+      revokeAiConsentRequest,options
+    );
+  }
+export const getRevokeAiConsentApiV1SettingsConsentRevokePostUrl = () => {
+
+  return axios.create({
+    baseURL: '',
+    params: null,
+  }).getUri({
+    url: `/api/v1/settings/consent/revoke`,
+    baseURL: '',
+
+
+  });
+}
+
+/**
  * Check if required infrastructure is ready.
  *
  * Verifies PostgreSQL and Redis connectivity.
@@ -2944,6 +3268,12 @@ export type GetPersonalizationApiV1PersonalizationGetResult = AxiosResponse<Resp
 export type SavePersonalizationApiV1PersonalizationRequestsPostResult = AxiosResponse<Response>
 export type ResetPersonalizationApiV1PersonalizationResetPostResult = AxiosResponse<Response>
 export type ReviewSignalApiV1ProactiveIntelligenceRequestsPostResult = AxiosResponse<Response>
+export type ListConsentsApiV1SettingsSecurityConsentsGetResult = AxiosResponse<ConsentOverviewResponse>
+export type CheckConsentEnforcementApiV1SettingsSecurityConsentsPurposeEnforcementGetResult = AxiosResponse<ConsentEnforcementResponse>
+export type GrantConsentApiV1SettingsSecurityConsentsPurposeGrantPostResult = AxiosResponse<ConsentMutationResponse>
+export type RevokeOptionalConsentApiV1SettingsSecurityRequestsPostResult = AxiosResponse<ConsentMutationResponse>
+export type LookupConsentRequestApiV1SettingsSecurityRequestsRequestIdGetResult = AxiosResponse<ConsentRequestLookupResponse>
+export type RevokeAiConsentApiV1SettingsConsentRevokePostResult = AxiosResponse<ConsentMutationResponse>
 export type ReadyCheckApiV1SystemReadyGetResult = AxiosResponse<unknown>
 export type SystemStatusApiV1SystemStatusGetResult = AxiosResponse<unknown>
 export type ListActivityApiV1TeamActivityGetResult = AxiosResponse<TeamActivityListResponse>

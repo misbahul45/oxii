@@ -4,17 +4,19 @@ import { requireAuth } from '@/lib/auth/route-guard'
 import { useEffect } from 'react'
 import { useRouter } from 'next/navigation'
 import Link from 'next/link'
-import { Card, CardContent, CardHeader } from '@/components/ui/card'
-import { api } from '@oxii/api-client'
+import { ArrowRight, Loader2, ShieldCheck } from 'lucide-react'
 import { useQuery } from '@tanstack/react-query'
-import { Loader2 } from 'lucide-react'
+import { api } from '@oxii/api-client'
+
 import { Badge } from '@/components/ui/badge'
+import { Button } from '@/components/ui/button'
+import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card'
+import { SettingsHeader } from '@/features/settings-security/components/settings-header'
 import { UploadCard } from '@/features/uploads/components/upload-card'
 
 export default function SettingsPage() {
   const router = useRouter()
 
-  // Check authentication on client mount
   useEffect(() => {
     requireAuth().catch(() => router.replace('/login'))
   }, [router])
@@ -30,65 +32,70 @@ export default function SettingsPage() {
 
   if (isLoading) {
     return (
-      <main className="flex flex-1 flex-col items-center justify-center py-12">
-        <Loader2 className="size-6 animate-spin" aria-hidden="true" />
-        <p>Loading settings...</p>
-      </main>
+      <div className="flex min-h-screen flex-col bg-background">
+        <SettingsHeader />
+        <main className="flex flex-1 flex-col items-center justify-center py-12">
+          <Loader2 className="size-6 animate-spin" aria-hidden="true" />
+          <p className="mt-2 text-sm text-muted-foreground">Loading settings...</p>
+        </main>
+      </div>
     )
   }
 
   if (error || !config) {
     return (
-      <main className="rounded-md border border-red-200 bg-red-50 p-6">
-        <p className="text-red-600">
-          {error instanceof Error ? error.message : 'Failed to load settings'}
-        </p>
-      </main>
+      <div className="flex min-h-screen flex-col bg-background">
+        <SettingsHeader />
+        <main className="mx-auto w-full max-w-3xl p-6">
+          <div className="rounded-xl border border-red-700/30 bg-red-50 p-6 dark:border-red-500/40 dark:bg-red-950/50">
+            <p className="text-red-700 dark:text-red-300">
+              {error instanceof Error ? error.message : 'Failed to load settings'}
+            </p>
+          </div>
+        </main>
+      </div>
     )
   }
 
   return (
-    <main className="flex-1 p-6">
-      <div className="mx-auto max-w-3xl">
+    <div className="flex min-h-screen flex-col bg-background">
+      <SettingsHeader />
+      <main className="mx-auto flex w-full max-w-3xl flex-1 flex-col gap-5 px-4 py-8 sm:px-6">
         <Card>
           <CardHeader>
             <h1 className="type-page-heading">Settings</h1>
           </CardHeader>
           <CardContent>
             <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
-              {/* Environment */}
               <div>
                 <p className="text-sm text-muted-foreground">Environment</p>
                 <p className="font-medium">{config.environment}</p>
               </div>
-
-              {/* Version */}
               <div>
                 <p className="text-sm text-muted-foreground">Version</p>
                 <p className="font-medium">{config.app_version}</p>
               </div>
-
-              {/* AI Provider */}
               <div>
                 <p className="text-sm text-muted-foreground">AI Provider</p>
                 <p className="font-medium">{config.ai.provider}</p>
               </div>
-
-              {/* AI Model */}
               <div>
                 <p className="text-sm text-muted-foreground">AI Model</p>
                 <p className="font-medium">{config.ai.model}</p>
               </div>
-
-              {/* Redis Status */}
               <div>
                 <p className="text-sm text-muted-foreground">Redis Status</p>
-                <Badge variant={config.checks.redis.status === 'ok' ? 'default' : 'destructive'}>
+                <Badge
+                  variant={config.checks.redis.status === 'ok' ? 'default' : 'destructive'}
+                  className={
+                    config.checks.redis.status === 'ok'
+                      ? undefined
+                      : 'border-red-700/30 bg-red-50 text-red-700 dark:border-red-500/40 dark:bg-red-950/60 dark:text-red-300'
+                  }
+                >
                   {config.checks.redis.status}
                 </Badge>
               </div>
-
-              {/* Dispatch Provider */}
               <div>
                 <p className="text-sm text-muted-foreground">Dispatch Provider</p>
                 <p className="font-medium">{config.dispatch.provider}</p>
@@ -96,6 +103,31 @@ export default function SettingsPage() {
             </div>
           </CardContent>
         </Card>
+
+        <Card>
+          <CardHeader>
+            <div className="flex items-center gap-2">
+              <ShieldCheck className="size-5 text-primary" aria-hidden="true" />
+              <CardTitle className="text-lg">Privacy & Consent Governance</CardTitle>
+            </div>
+            <CardDescription>
+              Manage optional processing consents, revoke optional AI processing, and inspect
+              append-only revocation records.
+            </CardDescription>
+          </CardHeader>
+          <CardContent className="flex flex-wrap gap-3">
+            <Button asChild size="sm" className="h-9 rounded-xl px-4">
+              <Link href="/settings/privacy">
+                Manage privacy consents
+                <ArrowRight className="ml-1.5 size-4" aria-hidden="true" />
+              </Link>
+            </Button>
+            <Button asChild variant="outline" size="sm" className="h-9 rounded-xl px-4">
+              <Link href="/settings/consent/revoke">Revoke AI consent</Link>
+            </Button>
+          </CardContent>
+        </Card>
+
         <Card>
           <CardHeader>
             <h2 className="text-lg font-semibold">Akun</h2>
@@ -112,10 +144,11 @@ export default function SettingsPage() {
             </Link>
           </CardContent>
         </Card>
-        <div className="mt-4">
+
+        <div>
           <UploadCard />
         </div>
-      </div>
-    </main>
+      </main>
+    </div>
   )
 }
