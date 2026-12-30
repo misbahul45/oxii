@@ -15,6 +15,10 @@ from oxii.api.authentication_router import router as authentication_router
 from oxii.api.jobs_router import internal_router as internal_jobs_router
 from oxii.api.jobs_router import router as jobs_router
 from oxii.api.middleware import RequestContextMiddleware
+from oxii.api.settings_security_router import (
+    settings_consent_router,
+    settings_security_router,
+)
 from oxii.api.system_router import ready_check
 from oxii.api.system_router import router as system_router
 from oxii.api.workspaces_router import workspace_router as fg04_workspace_router
@@ -96,6 +100,12 @@ def create_app() -> FastAPI:
     )
     app.include_router(fg04_workspace_router, prefix="/api/v1/workspace", tags=["workspace"])
     app.include_router(workspaces_router, prefix="/api/v1/workspaces", tags=["workspaces"])
+    app.include_router(
+        settings_security_router, prefix="/api/v1/settings-security", tags=["settings-security"]
+    )
+    app.include_router(
+        settings_consent_router, prefix="/api/v1/settings/consent", tags=["settings-security"]
+    )
 
     # Root health checks (no prefix)
     health = app.get("/health")(lambda: {"status": "ok"})
