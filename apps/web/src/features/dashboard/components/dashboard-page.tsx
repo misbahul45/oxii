@@ -1,6 +1,10 @@
 'use client'
 
 import Image from 'next/image'
+import Link from 'next/link'
+import { Button } from '@/components/ui/button'
+import { useCurrentWorkspace } from '@/features/workspace/hooks/use-workspace'
+import { canAccessKnowledge } from '@/features/knowledge/access'
 import { useDashboardJobs, useDashboardSummary } from '@/features/dashboard/hooks/use-dashboard'
 import { requireAuth } from '@/lib/auth/route-guard'
 import { useEffect } from 'react'
@@ -10,6 +14,7 @@ import oxiiLogo from '../../../../public/logo.png'
 
 export default function DashboardPage() {
   const router = useRouter()
+  const { data: workspace } = useCurrentWorkspace()
 
   // Check authentication on client mount
   useEffect(() => {
@@ -44,6 +49,11 @@ export default function DashboardPage() {
           <CardHeader className="gap-3">
             <Image src={oxiiLogo} alt="OXII" sizes="112px" className="h-auto w-28" />
             <h1 className="type-page-heading">Dashboard</h1>
+            {canAccessKnowledge(workspace) && (
+              <Button asChild variant="outline" className="w-fit">
+                <Link href="/knowledge">Pengetahuan</Link>
+              </Button>
+            )}
           </CardHeader>
           <CardContent>
             <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">

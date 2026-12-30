@@ -1,15 +1,21 @@
 import { bffRequest } from '@/lib/api/bff-client'
 
 import {
+  knowledgeArchiveBodySchema,
+  knowledgeArchiveResultSchema,
   knowledgeDocumentListDataSchema,
   knowledgePublishBodySchema,
   knowledgePublishResultSchema,
   knowledgeSourceSchema,
   knowledgeVersionIdSchema,
+  knowledgeVersionListDataSchema,
+  type KnowledgeArchiveBody,
+  type KnowledgeArchiveResult,
   type KnowledgeDocumentListData,
   type KnowledgePublishBody,
   type KnowledgePublishResult,
   type KnowledgeSource,
+  type KnowledgeVersionListData,
 } from '../schemas/knowledge.schema'
 
 export async function listKnowledgeDocuments(params: {
@@ -41,6 +47,39 @@ export async function publishKnowledgeRevision(
     redirectOnUnauthorized: true,
   })
   return knowledgePublishResultSchema.parse(data)
+}
+
+export async function listKnowledgeVersions(
+  documentId: string,
+  workspaceSlug: string,
+): Promise<KnowledgeVersionListData> {
+  const validId = knowledgeVersionIdSchema.parse(documentId)
+  const search = new URLSearchParams({ workspace_slug: workspaceSlug })
+  const data = await bffRequest<unknown>(
+    `/bff/knowledge/documents/${encodeURIComponent(validId)}/versions?${search.toString()}`,
+    {
+      method: 'GET',
+      redirectOnUnauthorized: true,
+    },
+  )
+  return knowledgeVersionListDataSchema.parse(data)
+}
+
+export async function archiveKnowledgeVersion(
+  body: KnowledgeArchiveBody,
+  idempotencyKey: string,
+): Promise<KnowledgeArchiveResult> {
+  const payload = knowledgeArchiveBodySchema.parse(body)
+  const data = await bffRequest<unknown>(
+    `/bff/knowledge/documents/${encodeURIComponent(payload.document_id)}/archive`,
+    {
+      method: 'POST',
+      body: payload,
+      headers: { 'Idempotency-Key': idempotencyKey },
+      redirectOnUnauthorized: true,
+    },
+  )
+  return knowledgeArchiveResultSchema.parse(data)
 }
 
 export async function getKnowledgeSource(

@@ -1,15 +1,17 @@
+from collections.abc import AsyncIterator
 from uuid import uuid4
 
 import pytest
+from fastapi import FastAPI
 from httpx import ASGITransport, AsyncClient
-from sqlalchemy import select
-from sqlalchemy.ext.asyncio import AsyncSession, async_sessionmaker
+from sqlalchemy import event, insert, select, update
+from sqlalchemy.ext.asyncio import AsyncConnection, AsyncEngine, AsyncSession, async_sessionmaker
 
 from main import create_app
 from oxii.core.config import get_settings
 from oxii.core.database import create_engine
 from oxii.core.dependencies import get_session_factory
-from oxii.core.security import create_session_token
+from oxii.core.security import Identity, create_session_token
 from oxii.modules.workspace.models import WorkspaceRecord
 from tests.integration.workspace_case import Shop
 
@@ -259,3 +261,167 @@ async def test_http_requires_live_session_bound_to_workspace_and_rechecks_replay
             await transaction.rollback()
     finally:
         await engine.dispose()
+
+
+async def _publish_via_http(
+    client: AsyncClient, slug: str, subject: str, content: str
+) -> None:
+    response = await client.post(
+        "/api/v1/knowledge/requests",
+        json={
+            "workspace_slug": slug,
+            "subject": subject,
+            "content": content,
+            "document_id": str(uuid4()),
+            "version": 1,
+        },
+    )
+    assert response.status_code == 200, response.text
+
+
+LibrarySetup = tuple[FastAPI, AsyncEngine, AsyncConnection, str, str, Identity]
+
+
+@pytest.fixture
+async def library_http() -> AsyncIterator[LibrarySetup]:
+    app = create_app()
+    settings = get_settings()
+    engine = create_engine(settings)
+    try:
+        async with engine.connect() as connection, connection.begin() as transaction:
+            factory = async_sessionmaker(
+                connection, expire_on_commit=False, join_transaction_mode="create_savepoint"
+            )
+            app.dependency_overrides[get_session_factory] = lambda: factory
+            async with AsyncSession(connection, join_transaction_mode="create_savepoint") as db:
+                shop = Shop(db)
+                actor = await shop.actor("owner")
+                slug = shop.tenant.slug
+                await db.commit()
+            token = create_session_token(
+                user_id=actor.user_id,
+                tenant_id=actor.tenant_id,
+                email=actor.email,
+                role=actor.role,
+                session_id=actor.session_id,
+                secret=settings.session_secret_value,
+                ttl_seconds=300,
+            )
+            yield app, engine, connection, slug, token, actor
+            await transaction.rollback()
+    finally:
+        await engine.dispose()
+
+
+async def test_http_subject_search_treats_percent_and_underscore_literally(
+    library_http: LibrarySetup,
+) -> None:
+    app, _, _, slug, token, _ = library_http
+    async with AsyncClient(
+        transport=ASGITransport(app=app), base_url="http://test"
+    ) as client:
+        client.headers["Authorization"] = f"Bearer {token}"
+        documents = {
+            "a_b": "kata unik satu",
+            "axb": "kata unik dua",
+            "100%": "kata unik tiga",
+            "100x": "kata unik empat",
+        }
+        for subject, content in documents.items():
+            client.headers["Idempotency-Key"] = str(uuid4())
+            await _publish_via_http(client, slug, subject, content)
+        expectations = {"a_b": {"a_b"}, "100%": {"100%"}, "%": {"100%"}}
+        for query, expected in expectations.items():
+            listed = await client.get(
+                "/api/v1/knowledge/documents",
+                params={"workspace_slug": slug, "q": query},
+            )
+            assert listed.status_code == 200
+            subjects = {item["subject"] for item in listed.json()["data"]["items"]}
+            assert subjects == expected, f"query {query!r} matched {subjects}"
+
+
+async def test_http_library_listing_query_count_and_integrity_checks(
+    library_http: LibrarySetup,
+) -> None:
+    app, engine, connection, slug, token, actor = library_http
+    statements = {"count": 0}
+
+    def count_statement(*args: object) -> None:
+        statements["count"] += 1
+
+    event.listen(engine.sync_engine, "before_cursor_execute", count_statement)
+    try:
+        async with AsyncClient(
+            transport=ASGITransport(app=app), base_url="http://test"
+        ) as client:
+            client.headers["Authorization"] = f"Bearer {token}"
+            for subject in ("alpha", "beta"):
+                client.headers["Idempotency-Key"] = str(uuid4())
+                await _publish_via_http(client, slug, subject, f"isi {subject} unik")
+            statements["count"] = 0
+            first = await client.get(
+                "/api/v1/knowledge/documents", params={"workspace_slug": slug}
+            )
+            assert first.status_code == 200
+            assert len(first.json()["data"]["items"]) == 2
+            baseline = statements["count"]
+            for subject in ("gamma", "delta", "epsilon", "zeta"):
+                client.headers["Idempotency-Key"] = str(uuid4())
+                await _publish_via_http(client, slug, subject, f"isi {subject} unik")
+            statements["count"] = 0
+            second = await client.get(
+                "/api/v1/knowledge/documents", params={"workspace_slug": slug}
+            )
+            assert second.status_code == 200
+            assert len(second.json()["data"]["items"]) == 6
+            assert statements["count"] == baseline, "listing query count grew with documents"
+            document = (
+                await connection.execute(
+                    select(WorkspaceRecord.id, WorkspaceRecord.payload).where(
+                        WorkspaceRecord.tenant_id == actor.tenant_id,
+                        WorkspaceRecord.kind == "document",
+                        WorkspaceRecord.payload["subject"].astext == "alpha",
+                    )
+                )
+            ).one()
+            revision_id = document.payload["version_id"]
+            forged = {
+                "tenant_id": actor.tenant_id,
+                "kind": "document",
+                "id": uuid4(),
+                "payload": {**document.payload, "latest_id": revision_id},
+            }
+            await connection.execute(insert(WorkspaceRecord).values(**forged))
+            forged_listing = await client.get(
+                "/api/v1/knowledge/documents", params={"workspace_slug": slug}
+            )
+            assert forged_listing.status_code == 200
+            items = forged_listing.json()["data"]["items"]
+            assert len(items) == 6, f"listing returned {len(items)} items"
+            assert [item["subject"] for item in items].count("alpha") == 1
+            revision = (
+                await connection.execute(
+                    select(WorkspaceRecord.id, WorkspaceRecord.payload).where(
+                        WorkspaceRecord.tenant_id == actor.tenant_id,
+                        WorkspaceRecord.kind == "revision",
+                        WorkspaceRecord.payload["subject"].astext == "beta",
+                    )
+                )
+            ).one()
+            tampered = {**revision.payload, "digest": "00"}
+            await connection.execute(
+                update(WorkspaceRecord)
+                .where(
+                    WorkspaceRecord.tenant_id == actor.tenant_id,
+                    WorkspaceRecord.kind == "revision",
+                    WorkspaceRecord.id == revision.id,
+                )
+                .values(payload=tampered)
+            )
+            poisoned = await client.get(
+                "/api/v1/knowledge/documents", params={"workspace_slug": slug}
+            )
+            assert poisoned.status_code == 409
+    finally:
+        event.remove(engine.sync_engine, "before_cursor_execute", count_statement)

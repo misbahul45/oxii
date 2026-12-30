@@ -65,7 +65,39 @@ export const knowledgePublishResultSchema = z.object({
   version: z.number().int().min(1),
 })
 
+export const knowledgeVersionItemSchema = z.object({
+  version_id: z.uuid(),
+  version: z.number().int().min(1),
+  active: z.boolean(),
+  source_name: z.string().nullable(),
+  source_mime: z.string().nullable(),
+  published_at: z.string().min(1),
+  digest: z.string().regex(/^[0-9a-f]{64}$/, 'Digest harus berupa hash SHA-256 hex'),
+  archived_at: z.string().nullable(),
+})
+
+export const knowledgeVersionListDataSchema = z.object({
+  items: z.array(knowledgeVersionItemSchema),
+})
+
+export const knowledgeArchiveBodySchema = z
+  .object({
+    workspace_slug: knowledgeWorkspaceSlugSchema,
+    document_id: z.uuid(),
+    version_id: z.uuid(),
+  })
+  .strict()
+
+export const knowledgeArchiveResultSchema = z.object({
+  document_id: z.uuid(),
+  version_id: z.uuid(),
+  archived: z.literal(true),
+})
+
 export const knowledgeSourceSchema = z.object({
+  source_name: z.string().optional(),
+  source_mime: z.string().optional(),
+  chunk_count: z.number().int().positive().optional(),
   document_id: z.uuid(),
   version_id: z.uuid(),
   subject: z.string().min(1),
@@ -82,3 +114,7 @@ export type KnowledgeDocumentListData = z.infer<typeof knowledgeDocumentListData
 export type KnowledgePublishBody = z.infer<typeof knowledgePublishBodySchema>
 export type KnowledgePublishResult = z.infer<typeof knowledgePublishResultSchema>
 export type KnowledgeSource = z.infer<typeof knowledgeSourceSchema>
+export type KnowledgeVersionItem = z.infer<typeof knowledgeVersionItemSchema>
+export type KnowledgeVersionListData = z.infer<typeof knowledgeVersionListDataSchema>
+export type KnowledgeArchiveBody = z.infer<typeof knowledgeArchiveBodySchema>
+export type KnowledgeArchiveResult = z.infer<typeof knowledgeArchiveResultSchema>

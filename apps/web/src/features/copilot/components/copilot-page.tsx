@@ -12,8 +12,6 @@ import { EvidenceForm } from './evidence-form'
 
 export default function CopilotPage() {
   const router = useRouter()
-
-  // Check authentication on client mount
   useEffect(() => {
     requireAuth().catch(() => router.replace('/login'))
   }, [router])

@@ -42,11 +42,15 @@ import { formatDateTime, shortId } from '@/lib/format'
 import { useCurrentWorkspace } from '@/features/workspace/hooks/use-workspace'
 
 import {
+  useArchiveKnowledgeVersion,
   useKnowledgeDocuments,
   useKnowledgeSource,
+  useKnowledgeVersions,
   usePublishKnowledgeRevision,
 } from '../hooks/use-knowledge'
 import { knowledgePublishBodySchema, type KnowledgeDocumentItem } from '../schemas/knowledge.schema'
+import { canAccessKnowledge } from '../access'
+import { KnowledgeUpload } from './knowledge-upload'
 
 const PAGE_SIZE = 20
 
@@ -99,11 +103,148 @@ function DocumentSourceDialog({
           />
         ) : source ? (
           <ScrollArea className="max-h-[50vh] rounded-md border bg-muted/40 p-4">
+            {source.source_name && (
+              <p className="mb-3 text-sm break-all text-muted-foreground">
+                {source.source_name} · {source.source_mime} · {source.chunk_count} segmen
+              </p>
+            )}
             <pre className="text-sm leading-relaxed break-words whitespace-pre-wrap">
               {source.content}
             </pre>
           </ScrollArea>
         ) : null}
+      </DialogContent>
+    </Dialog>
+  )
+}
+
+function DocumentHistoryDialog({
+  documentId,
+  workspaceSlug,
+  onClose,
+}: {
+  documentId: string | null
+  workspaceSlug: string | undefined
+  onClose: () => void
+}) {
+  const versionsQuery = useKnowledgeVersions(documentId, workspaceSlug)
+  const archiveMutation = useArchiveKnowledgeVersion()
+  const [pendingArchiveId, setPendingArchiveId] = useState<string | null>(null)
+  const [archiveError, setArchiveError] = useState<string | null>(null)
+  const items = versionsQuery.data?.items ?? []
+
+  function confirmArchive(versionId: string) {
+    if (!documentId || !workspaceSlug) return
+    setArchiveError(null)
+    archiveMutation.mutate(
+      {
+        body: { workspace_slug: workspaceSlug, document_id: documentId, version_id: versionId },
+        idempotencyKey: crypto.randomUUID(),
+      },
+      {
+        onSuccess: () => setPendingArchiveId(null),
+        onError: (error) =>
+          setArchiveError(errorMessage(error, 'Versi tidak dapat diarsipkan. Coba lagi.')),
+      },
+    )
+  }
+
+  return (
+    <Dialog
+      open={Boolean(documentId)}
+      onOpenChange={(open) => {
+        if (!open) {
+          setPendingArchiveId(null)
+          onClose()
+        }
+      }}
+    >
+      <DialogContent className="max-w-2xl">
+        <DialogHeader>
+          <DialogTitle>Riwayat versi</DialogTitle>
+          <DialogDescription>
+            Versi aktif dipakai untuk pencarian dan sitasi baru. Versi terarsip tetap dapat diaudit
+            tetapi tidak dipakai lagi.
+          </DialogDescription>
+        </DialogHeader>
+        {archiveError ? (
+          <Alert variant="destructive">
+            <AlertTitle>Gagal mengarsipkan</AlertTitle>
+            <AlertDescription>{archiveError}</AlertDescription>
+          </Alert>
+        ) : null}
+        {versionsQuery.isLoading ? (
+          <div className="flex items-center gap-2 py-8 text-sm text-muted-foreground">
+            <Loader2 className="size-4 animate-spin" aria-hidden="true" />
+            Memuat riwayat versi…
+          </div>
+        ) : versionsQuery.error ? (
+          <ErrorState
+            title="Riwayat tidak dapat dimuat"
+            description={errorMessage(versionsQuery.error, 'Coba muat ulang riwayat versi.')}
+            onRetry={() => versionsQuery.refetch()}
+          />
+        ) : items.length === 0 ? (
+          <p className="py-6 text-sm text-muted-foreground">Belum ada versi untuk dokumen ini.</p>
+        ) : (
+          <div className="flex flex-col gap-2">
+            {[...items]
+              .sort((a, b) => b.version - a.version)
+              .map((item) => (
+                <div
+                  key={item.version_id}
+                  className="flex flex-wrap items-center justify-between gap-2 rounded-md border p-3"
+                >
+                  <div className="flex flex-col gap-1">
+                    <div className="flex items-center gap-2">
+                      <span className="font-medium">v{item.version}</span>
+                      {item.archived_at ? (
+                        <Badge variant="outline">Diarsipkan</Badge>
+                      ) : item.active ? (
+                        <Badge variant="secondary">Aktif</Badge>
+                      ) : (
+                        <Badge variant="outline">Terbit</Badge>
+                      )}
+                    </div>
+                    <span className="text-xs text-muted-foreground">
+                      {item.source_name ? `${item.source_name} · ` : ''}
+                      {formatDateTime(item.published_at)} · digest {shortId(item.digest, 12)}…
+                    </span>
+                  </div>
+                  {item.archived_at ? null : pendingArchiveId === item.version_id ? (
+                    <div className="flex gap-2">
+                      <Button
+                        type="button"
+                        size="sm"
+                        variant="destructive"
+                        disabled={archiveMutation.isPending}
+                        onClick={() => confirmArchive(item.version_id)}
+                      >
+                        Ya, arsipkan
+                      </Button>
+                      <Button
+                        type="button"
+                        size="sm"
+                        variant="outline"
+                        onClick={() => setPendingArchiveId(null)}
+                      >
+                        Batal
+                      </Button>
+                    </div>
+                  ) : (
+                    <Button
+                      type="button"
+                      size="sm"
+                      variant="outline"
+                      onClick={() => setPendingArchiveId(item.version_id)}
+                    >
+                      Arsipkan
+                    </Button>
+                  )}
+                </div>
+              ))}
+          </div>
+        )}
       </DialogContent>
     </Dialog>
   )
@@ -137,33 +278,41 @@ function PublishRevisionCard({
   revisionRequest: { item: KnowledgeDocumentItem; nonce: number } | null
 }) {
   const publishMutation = usePublishKnowledgeRevision()
+  const attempt = useRef<{ draft: DraftState; documentId: string; key: string } | null>(null)
   const [formError, setFormError] = useState<string | null>(null)
   const prefillQuery = useKnowledgeSource(revisionRequest?.item.version_id ?? null, workspaceSlug)
 
   useEffect(() => {
     if (!revisionRequest) return
-    setDraft((current) => ({
+    setDraft({
       subject: revisionRequest.item.subject,
       documentId: revisionRequest.item.document_id,
       version: String(revisionRequest.item.version + 1),
-      content: current.content,
+      content: '',
       prefillVersionId: revisionRequest.item.version_id,
-    }))
+    })
   }, [revisionRequest, setDraft])
 
   useEffect(() => {
     const source = prefillQuery.data
     if (source && draft.prefillVersionId === source.version_id && !draft.content) {
-      setDraft((current) => ({ ...current, content: source.content }))
+      setDraft((current) => ({ ...current, content: source.content, prefillVersionId: null }))
     }
   }, [prefillQuery.data, draft.prefillVersionId, draft.content, setDraft])
 
   function handleSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault()
     setFormError(null)
+    if (attempt.current?.draft !== draft) {
+      attempt.current = {
+        draft,
+        documentId: draft.documentId.trim() || crypto.randomUUID(),
+        key: crypto.randomUUID(),
+      }
+    }
     const parsed = knowledgePublishBodySchema.safeParse({
       workspace_slug: workspaceSlug,
-      document_id: draft.documentId.trim() || crypto.randomUUID(),
+      document_id: attempt.current.documentId,
       subject: draft.subject,
       version: Number(draft.version),
       content: draft.content,
@@ -173,12 +322,14 @@ function PublishRevisionCard({
       return
     }
     publishMutation.mutate(
-      { body: parsed.data, idempotencyKey: crypto.randomUUID() },
+      { body: parsed.data, idempotencyKey: attempt.current.key },
       {
         onSuccess: (result) => {
+          attempt.current = null
           setFormError(null)
           setDraft((current) => ({
             ...current,
+            documentId: result.document_id,
             version: String(result.version + 1),
             content: '',
             prefillVersionId: null,
@@ -255,7 +406,11 @@ function PublishRevisionCard({
               id="knowledge-content"
               value={draft.content}
               onChange={(event) =>
-                setDraft((current) => ({ ...current, content: event.target.value }))
+                setDraft((current) => ({
+                  ...current,
+                  content: event.target.value,
+                  prefillVersionId: null,
+                }))
               }
               placeholder="Tulis isi revisi panduan di sini…"
               rows={8}
@@ -275,12 +430,26 @@ function PublishRevisionCard({
 
 export function KnowledgePage() {
   const workspaceQuery = useCurrentWorkspace()
-  const workspaceSlug = workspaceQuery.data?.workspace_slug
+  const allowed = !workspaceQuery.error && canAccessKnowledge(workspaceQuery.data)
+  const slug = allowed ? workspaceQuery.data?.workspace_slug : undefined
+  return <KnowledgeLibrary key={slug} workspaceQuery={workspaceQuery} readWorkspaceSlug={slug} />
+}
+
+function KnowledgeLibrary({
+  workspaceQuery,
+  readWorkspaceSlug,
+}: {
+  workspaceQuery: ReturnType<typeof useCurrentWorkspace>
+  readWorkspaceSlug: string | undefined
+}) {
+  const activeWorkspaceSlug = workspaceQuery.data?.workspace_slug
+  const membershipRole = workspaceQuery.data?.membership_role
   const [searchInput, setSearchInput] = useState('')
   const [query, setQuery] = useState('')
   const [offset, setOffset] = useState(0)
-  const [selectedVersionId, setSelectedVersionId] = useState<string | null>(null)
-  const [draft, setDraftState] = useState<DraftState>(EMPTY_DRAFT)
+  const [selectedVersionId, setSourceSelection] = useState<string | null>(null)
+  const [historyDocumentId, setHistorySelection] = useState<string | null>(null)
+  const [draft, setDraft] = useState<DraftState>(EMPTY_DRAFT)
   const [revisionRequest, setRevisionRequest] = useState<{
     item: KnowledgeDocumentItem
     nonce: number
@@ -295,7 +464,7 @@ export function KnowledgePage() {
     return () => clearTimeout(timer)
   }, [searchInput])
 
-  const documentsQuery = useKnowledgeDocuments(workspaceSlug, {
+  const documentsQuery = useKnowledgeDocuments(readWorkspaceSlug, {
     query,
     limit: PAGE_SIZE,
     offset,
@@ -316,7 +485,7 @@ export function KnowledgePage() {
     )
   }
 
-  if (workspaceQuery.error || !workspaceSlug) {
+  if (workspaceQuery.error || !activeWorkspaceSlug) {
     return (
       <main className="flex-1 p-6">
         <div className="mx-auto max-w-3xl">
@@ -334,11 +503,30 @@ export function KnowledgePage() {
     )
   }
 
+  if (!readWorkspaceSlug) {
+    return (
+      <main className="flex-1 p-6">
+        <div className="mx-auto max-w-3xl">
+          <ErrorState
+            title="Peran ruang kerja tidak diizinkan"
+            description={
+              membershipRole
+                ? `Peran ${membershipRole} tidak dapat membaca atau menerbitkan dokumen pengetahuan. Hanya pemilik dan editor yang diizinkan.`
+                : 'Peran ruang kerja tidak terbaca dari sesi aktif. Hanya pemilik dan editor yang diizinkan.'
+            }
+            retryHref="/workspaces/switch"
+            retryLabel="Ganti ruang kerja"
+          />
+        </div>
+      </main>
+    )
+  }
+
   return (
     <main className="flex flex-1 flex-col gap-6 p-6">
       <PageHeader
         title="Pengetahuan"
-        description={`Dokumen terbit untuk ruang kerja ${workspaceQuery.data?.name ?? workspaceSlug}. Pencarian mengutip versi yang diterbitkan.`}
+        description={`Dokumen terbit untuk ruang kerja ${workspaceQuery.data?.name ?? activeWorkspaceSlug}. Pencarian mengutip versi yang diterbitkan.`}
       />
 
       <Card>
@@ -419,7 +607,7 @@ export function KnowledgePage() {
                     <TableRow
                       key={item.version_id}
                       className="cursor-pointer"
-                      onClick={() => setSelectedVersionId(item.version_id)}
+                      onClick={() => setSourceSelection(item.version_id)}
                     >
                       <TableCell>
                         <div className="font-medium">{item.subject}</div>
@@ -440,11 +628,22 @@ export function KnowledgePage() {
                             size="sm"
                             onClick={(event) => {
                               event.stopPropagation()
-                              setSelectedVersionId(item.version_id)
+                              setSourceSelection(item.version_id)
                             }}
                           >
                             <FileText aria-hidden="true" />
                             Sumber
+                          </Button>
+                          <Button
+                            type="button"
+                            variant="outline"
+                            size="sm"
+                            onClick={(event) => {
+                              event.stopPropagation()
+                              setHistorySelection(item.document_id)
+                            }}
+                          >
+                            Riwayat
                           </Button>
                           <Button
                             type="button"
@@ -489,17 +688,25 @@ export function KnowledgePage() {
         </CardContent>
       </Card>
 
+      <KnowledgeUpload workspaceSlug={activeWorkspaceSlug} />
+
       <PublishRevisionCard
-        workspaceSlug={workspaceSlug}
+        workspaceSlug={activeWorkspaceSlug}
         draft={draft}
-        setDraft={setDraftState}
+        setDraft={setDraft}
         revisionRequest={revisionRequest}
       />
 
       <DocumentSourceDialog
         versionId={selectedVersionId}
-        workspaceSlug={workspaceSlug}
-        onClose={() => setSelectedVersionId(null)}
+        workspaceSlug={readWorkspaceSlug}
+        onClose={() => setSourceSelection(null)}
+      />
+
+      <DocumentHistoryDialog
+        documentId={historyDocumentId}
+        workspaceSlug={readWorkspaceSlug}
+        onClose={() => setHistorySelection(null)}
       />
     </main>
   )

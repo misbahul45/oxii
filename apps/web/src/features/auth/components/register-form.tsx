@@ -1,7 +1,7 @@
 'use client'
 
 import { zodResolver } from '@hookform/resolvers/zod'
-import { AlertCircle, Loader2, MailCheck } from 'lucide-react'
+import { AlertCircle, Eye, EyeOff, Loader2, MailCheck } from 'lucide-react'
 import { useState } from 'react'
 import { useForm } from 'react-hook-form'
 
@@ -20,6 +20,9 @@ export function RegisterForm() {
   const registration = useRegister()
   const keys = useIdempotencyKeys()
   const [pendingEmail, setPendingEmail] = useState<string | null>(null)
+  const [showPassword, setShowPassword] = useState(false)
+  const [showConfirmPassword, setShowConfirmPassword] = useState(false)
+
   const {
     register,
     handleSubmit,
@@ -107,16 +110,33 @@ export function RegisterForm() {
 
       <div className="space-y-2">
         <Label htmlFor="register-password">Sandi</Label>
-        <Input
-          id="register-password"
-          type="password"
-          autoComplete="new-password"
-          className={authStyles.field}
-          aria-invalid={errors.password ? 'true' : 'false'}
-          aria-describedby="register-password-help"
-          disabled={pending}
-          {...register('password')}
-        />
+        <div className="relative">
+          <Input
+            id="register-password"
+            type={showPassword ? 'text' : 'password'}
+            autoComplete="new-password"
+            placeholder="Buat sandi yang kuat"
+            className={cn(authStyles.field, 'pr-10')}
+            aria-invalid={errors.password ? 'true' : 'false'}
+            aria-describedby="register-password-help"
+            disabled={pending}
+            {...register('password')}
+          />
+          <button
+            type="button"
+            onClick={() => setShowPassword((current) => !current)}
+            className="absolute inset-y-0 right-3 flex items-center text-muted-foreground transition-colors hover:text-foreground"
+            aria-label={showPassword ? 'Sembunyikan sandi' : 'Tampilkan sandi'}
+            aria-pressed={showPassword}
+            disabled={pending}
+          >
+            {showPassword ? (
+              <EyeOff className="size-4" aria-hidden="true" />
+            ) : (
+              <Eye className="size-4" aria-hidden="true" />
+            )}
+          </button>
+        </div>
         {errors.password ? (
           <p role="alert" className={authStyles.fieldError}>
             {errors.password.message}
@@ -129,16 +149,33 @@ export function RegisterForm() {
 
       <div className="space-y-2">
         <Label htmlFor="register-password-confirmation">Ulangi sandi</Label>
-        <Input
-          id="register-password-confirmation"
-          type="password"
-          autoComplete="new-password"
-          className={authStyles.field}
-          aria-invalid={errors.confirmPassword ? 'true' : 'false'}
-          aria-describedby={errors.confirmPassword ? 'register-confirm-error' : undefined}
-          disabled={pending}
-          {...register('confirmPassword')}
-        />
+        <div className="relative">
+          <Input
+            id="register-password-confirmation"
+            type={showConfirmPassword ? 'text' : 'password'}
+            autoComplete="new-password"
+            placeholder="Masukkan kembali sandi Anda"
+            className={cn(authStyles.field, 'pr-10')}
+            aria-invalid={errors.confirmPassword ? 'true' : 'false'}
+            aria-describedby={errors.confirmPassword ? 'register-confirm-error' : undefined}
+            disabled={pending}
+            {...register('confirmPassword')}
+          />
+          <button
+            type="button"
+            onClick={() => setShowConfirmPassword((current) => !current)}
+            className="absolute inset-y-0 right-3 flex items-center text-muted-foreground transition-colors hover:text-foreground"
+            aria-label={showConfirmPassword ? 'Sembunyikan sandi' : 'Tampilkan sandi'}
+            aria-pressed={showConfirmPassword}
+            disabled={pending}
+          >
+            {showConfirmPassword ? (
+              <EyeOff className="size-4" aria-hidden="true" />
+            ) : (
+              <Eye className="size-4" aria-hidden="true" />
+            )}
+          </button>
+        </div>
         {errors.confirmPassword ? (
           <p id="register-confirm-error" role="alert" className={authStyles.fieldError}>
             {errors.confirmPassword.message}

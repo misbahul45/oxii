@@ -11595,6 +11595,19 @@ Usulan API-KNO-001 · `POST /api/v1/knowledge/requests`. Masukan untuk menerbitk
 | API-KNO-002 | `POST /api/v1/knowledge/documents/{document_id}/archive` | EVT-KNO-002 | knowledge.version_archived.v1 | PROPOSED |
 
 Rute dan event berstatus usulan sampai schema/OpenAPI disepakati. Request/correlation ID berbeda dari `Idempotency-Key`.
+
+## Kandidat kontrak lokal TASK-KNO-001
+
+Rute berikut aktif hanya saat API berjalan dalam mode `development` atau `test`. Kontrak publik untuk produksi tetap menunggu tinjauan PM.
+
+| Rute | Masukan | Hasil |
+|---|---|---|
+| `GET /api/v1/knowledge/documents` | `workspace_slug`, `q` opsional, `limit` 1 sampai 50, `offset` mulai 0 | `data.items` berisi ID dokumen, ID versi aktif, topik, nomor versi, waktu terbit, digest, dan cuplikan 240 karakter. Pencarian memeriksa topik dan teks revisi aktif. |
+| `GET /api/v1/knowledge/documents/{document_id}/versions` | `workspace_slug`, `limit` 1 sampai 50, `offset` mulai 0 | Daftar metadata versi dalam tenant. Teks revisi lama tidak dikirim lewat daftar ini. |
+| `POST /api/v1/knowledge/uploads` | `multipart/form-data` dengan `workspace_slug`, `document_id`, `subject`, `version`, `file`, dan header `Idempotency-Key` | `data.status=published`, ID versi, jumlah segmen, dan SHA-256 berkas sumber. Batas berkas 5 MiB. MIME dideteksi dari isi. |
+| `GET /api/v1/knowledge/versions/{version_id}` | `workspace_slug` | Revisi aktif beserta teks, digest, dan metadata sumber bila berkas diunggah. Revisi lama atau arsip ditolak. |
+
+Unggahan menerima teks biasa, Markdown, CSV, JSON, HTML, dan XML yang aman. PDF, dokumen Office, gambar, dan berkas biner ditolak dengan `422`. Permintaan di atas batas ukuran ditolak dengan `413`. Sesi atau workspace yang tidak sah ditolak dengan `401` atau `403`. Konflik revisi dan penggunaan ulang key dengan isi berbeda menghasilkan `409`.
 </file>
 
 <file path="04-features/FG-26-knowledge/DATA-MODEL.md">
@@ -11612,7 +11625,7 @@ FG-04
 
 Dependensi di atas memblokir alur utama sampai kontrak dan bukti upstream tersedia. Bila hanya perlu receipt, snapshot atau referensi stabil, gunakan kontrak terbatas pada [CONTRACTS.md](CONTRACTS.md), bukan seluruh modul penyedia.
 
-TASK `TASK-KNO-001` memakai branch rencana `feat/fg26-task-kno-001-knowledge` yang belum dibuat. Bukti kosong berarti belum ada verifikasi runtime.
+TASK `TASK-KNO-001` sedang dikerjakan pada branch lokal `feat/fg26-task-kno-001-knowledge`. Uji integrasi workspace FG-04 dan alur knowledge lokal lulus di Docker. FG-04 masih `IN_REVIEW`, sehingga kesiapan hard gate dan penerimaan PM belum diputuskan. Lihat [catatan eksekusi](../../11-engineering-loop/context/CURRENT-EXECUTION-STATE.md) untuk bukti dan batasnya.
 </file>
 
 <file path="04-features/FG-26-knowledge/IMPLEMENTATION-PLAN.md">
@@ -11793,22 +11806,28 @@ Status ini menggambarkan alur pengguna. Nilai kolom penyimpanan mengikuti kontra
 - **Keamanan**: aktor tanpa izin/tenant salah tidak mendapat data atau efek samping.
 - **Performa**: tentukan baseline dan volume realistis sebelum ambang p95; angka target belum dibuktikan.
 
-Sumber skenario: [core.feature](bdd/core.feature). Hasil runtime belum tersedia.
+Sumber skenario: [core.feature](bdd/core.feature). Pemeriksaan lokal TASK-KNO-001 di bawah belum merupakan penerimaan kontrak produksi.
 
 ## Kasus terdaftar
 
 | ID | Jenis | Story | Flow | Status |
 |---|---|---|---|---|
-| UT-KNO-001 | UT | US-KNO-001 | UF-KNO-001 | planned |
-| IT-KNO-001 | IT | US-KNO-001 | UF-KNO-001 | planned |
-| E2E-KNO-001 | E2E | US-KNO-001 | UF-KNO-001 | planned |
-| K6-KNO-001 | K6 | US-KNO-001 | UF-KNO-001 | planned |
+| UT-KNO-001 | UT | US-KNO-001 | UF-KNO-001 | bukti lokal parsial |
+| IT-KNO-001 | IT | US-KNO-001 | UF-KNO-001 | lulus lokal |
+| E2E-KNO-001 | E2E | US-KNO-001 | UF-KNO-001 | lulus lokal |
+| K6-KNO-001 | K6 | US-KNO-001 | UF-KNO-001 | smoke lokal |
 | UT-KNO-002 | UT | US-KNO-002 | UF-KNO-002 | planned |
 | IT-KNO-002 | IT | US-KNO-002 | UF-KNO-002 | planned |
 | E2E-KNO-002 | E2E | US-KNO-002 | UF-KNO-002 | planned |
 | K6-KNO-002 | K6 | US-KNO-002 | UF-KNO-002 | planned |
 
-Semua baris adalah rancangan uji. Bukti runtime belum tersedia. Ambang performa ditetapkan setelah baseline terukur.
+Pada 30 Desember 2026, tiga skenario Playwright di `apps/web/acceptance/knowledge.spec.ts` lulus di Docker. Editor masuk dari dashboard, menerbitkan revisi teks, membuka sumber dan memeriksa riwayat v1 serta v2. Uji unggahan memeriksa pratinjau lokal, satu POST setelah konfirmasi dan isi sumber setelah pencarian. Akun admin tidak melihat formulir dan tidak mengirim permintaan pustaka.
+
+Lima uji integrasi di `test_workspace_http.py` dan `test_evidence_flow.py` lulus. Jumlah kueri daftar sama untuk dua dan enam dokumen. Pencarian memperlakukan % dan _ pada subjek sebagai karakter literal. Uji integritas menolak digest yang berubah. Pemeriksaan kontrak OpenAPI dan klien hasil generator lulus.
+
+Pada `tests/k6/knowledge.js`, satu pengguna virtual menjalankan tiga iterasi. Seluruh 12 pemeriksaan lulus dan tidak ada kegagalan dari 13 permintaan. p95 publikasi 247,29 ms dan p95 pencarian 97,63 ms. Tiga iterasi belum cukup untuk menetapkan SLA. Verifikasi Figma dan kontrak produksi masih menunggu tinjauan.
+
+Baris TASK-KNO-002 masih rancangan uji. Status resmi cerita dan kontrak produksi tetap mengikuti tinjauan PM.
 </file>
 
 <file path="04-features/FG-26-knowledge/USER-FLOWS.md">
@@ -20415,6 +20434,16 @@ Mulai dari `docs/README.md`, `docs/INDEX.md`, `docs/11-engineering-loop/CURRENT-
 
 <file path="11-engineering-loop/context/CURRENT-EXECUTION-STATE.md">
 # Status eksekusi
+
+## TASK-KNO-001 · checkpoint lokal 30 Desember 2026
+
+**Sedang dikerjakan** pada branch `feat/fg26-task-kno-001-knowledge` dari `c398eeb`. Perubahan belum di-commit atau di-push. Berkas dokumentasi alokasi dan papan proyek yang sudah berubah sebelum tugas ini tetap menjadi pekerjaan pemiliknya.
+
+Parser di `apps/api/oxii/modules/knowledge/ingest.py` mendeteksi tipe dari isi, membatasi berkas pada 5 MiB, dan menghasilkan segmen dengan urutan, heading, halaman, serta digest. API lokal menambah unggah terbit, daftar dan pencarian revisi aktif, serta riwayat metadata berpaginasi. Penyimpanan melalui transaksi workspace mempertahankan tenant, role, audit, dan idempotensi. Migrasi Alembic `d17e59a1f4b8` membuat indeks pencarian revisi. Rute hanya dipasang pada mode development dan test; kontrak publik tetap dalam tinjauan.
+
+**Terukur di Docker lokal:** uji parser 15/15; uji HTTP TASK-KNO-001 lulus untuk penerbitan, pencarian, riwayat, unggah, retry, 403 dan 413; seluruh suite unit dan integrasi API lulus; Ruff, mypy, dan verifikasi OpenAPI lulus. Revisi Alembic saat ini `d17e59a1f4b8` dan indeks pencarian tampak di PostgreSQL. Smoke k6 3 iterasi dengan satu pengguna virtual menghasilkan 12/12 pemeriksaan dan 0/13 permintaan gagal; p95 unggah 229,24 ms dan pencarian 156,23 ms hanya baseline kecil.
+
+**Masih terbuka:** UI `/knowledge` sedang diselesaikan dan belum diuji E2E; pemeriksaan Figma MCP ditolak oleh layanan untuk berkas yang diberikan; belum ada persetujuan kontrak produksi atau penerimaan PM. Dependensi FG-04 berstatus `IN_REVIEW` walau uji integrasi workspace lokal lulus. Setelah UI stabil, jalankan pemeriksaan frontend, E2E browser, dan sinkronkan status pada rencana uji serta papan proyek. Jangan memulai TASK-KNO-002 sebelum checkpoint ini ditutup.
 
 ## PM-0bcec8d · revisi 3 · pengujian lokal 29 Desember 2026
 

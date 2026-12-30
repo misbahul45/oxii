@@ -520,6 +520,16 @@ export interface RegistrationResponse {
   request_id: string;
 }
 
+export interface ResetPreferencesInput {
+  /** @minimum 1 */
+  expected_version: number;
+  /**
+     * @minLength 1
+     * @maxLength 100
+     */
+  workspace_slug: string;
+}
+
 export interface Resolve {
   candidate_ids: string[];
   selected_id: string;
@@ -576,6 +586,17 @@ export interface ReviewSignal {
 export interface RevokeInput {
   correction: string;
   expected_version: number;
+  /**
+     * @minLength 1
+     * @maxLength 100
+     */
+  workspace_slug: string;
+}
+
+export interface SavePreferences {
+  /** @minItems 1 */
+  card_order: string[];
+  density: string;
   /**
      * @minLength 1
      * @maxLength 100
@@ -809,6 +830,10 @@ export type OpenSourceApiV1KnowledgeVersionsVersionIdGetParams = {
 };
 
 export type ListPreferencesApiV1MemoryGetParams = {
+  workspace_slug: string;
+};
+
+export type GetPersonalizationApiV1PersonalizationGetParams = {
   workspace_slug: string;
 };
 
@@ -1842,6 +1867,79 @@ export const getEvaluateApiV1OutcomeRequestsPostUrl = () => {
 }
 
 /**
+ * @summary Get Personalization
+ */
+export const getPersonalizationApiV1PersonalizationGet = (
+    params: GetPersonalizationApiV1PersonalizationGetParams, options?: AxiosRequestConfig
+ ): Promise<AxiosResponse<Response>> => {
+    return axios.get(
+      `/api/v1/personalization`,{
+    ...options,
+        params: {...params, ...options?.params},}
+    );
+  }
+export const getGetPersonalizationApiV1PersonalizationGetUrl = (params: GetPersonalizationApiV1PersonalizationGetParams,) => {
+
+  return axios.create({
+    baseURL: '',
+    params: null,
+  }).getUri({
+    url: `/api/v1/personalization`,
+    baseURL: '',
+    params,
+
+  });
+}
+
+/**
+ * @summary Save Personalization
+ */
+export const savePersonalizationApiV1PersonalizationRequestsPost = (
+    savePreferences: SavePreferences, options?: AxiosRequestConfig
+ ): Promise<AxiosResponse<Response>> => {
+    return axios.post(
+      `/api/v1/personalization/requests`,
+      savePreferences,options
+    );
+  }
+export const getSavePersonalizationApiV1PersonalizationRequestsPostUrl = () => {
+
+  return axios.create({
+    baseURL: '',
+    params: null,
+  }).getUri({
+    url: `/api/v1/personalization/requests`,
+    baseURL: '',
+
+
+  });
+}
+
+/**
+ * @summary Reset Personalization
+ */
+export const resetPersonalizationApiV1PersonalizationResetPost = (
+    resetPreferencesInput: ResetPreferencesInput, options?: AxiosRequestConfig
+ ): Promise<AxiosResponse<Response>> => {
+    return axios.post(
+      `/api/v1/personalization/reset`,
+      resetPreferencesInput,options
+    );
+  }
+export const getResetPersonalizationApiV1PersonalizationResetPostUrl = () => {
+
+  return axios.create({
+    baseURL: '',
+    params: null,
+  }).getUri({
+    url: `/api/v1/personalization/reset`,
+    baseURL: '',
+
+
+  });
+}
+
+/**
  * @summary Review Signal
  */
 export const reviewSignalApiV1ProactiveIntelligenceRequestsPost = (
@@ -2298,6 +2396,9 @@ export type ListPreferencesApiV1MemoryGetResult = AxiosResponse<Response>
 export type ConfirmApiV1MemoryRequestsPostResult = AxiosResponse<Response>
 export type RevokeApiV1MemoryMemoryIdRevokePostResult = AxiosResponse<Response>
 export type EvaluateApiV1OutcomeRequestsPostResult = AxiosResponse<Response>
+export type GetPersonalizationApiV1PersonalizationGetResult = AxiosResponse<Response>
+export type SavePersonalizationApiV1PersonalizationRequestsPostResult = AxiosResponse<Response>
+export type ResetPersonalizationApiV1PersonalizationResetPostResult = AxiosResponse<Response>
 export type ReviewSignalApiV1ProactiveIntelligenceRequestsPostResult = AxiosResponse<Response>
 export type ReadyCheckApiV1SystemReadyGetResult = AxiosResponse<unknown>
 export type SystemStatusApiV1SystemStatusGetResult = AxiosResponse<unknown>

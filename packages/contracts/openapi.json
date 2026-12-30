@@ -1493,6 +1493,28 @@
         "title": "RegistrationResponse",
         "type": "object"
       },
+      "ResetPreferencesInput": {
+        "additionalProperties": false,
+        "properties": {
+          "expected_version": {
+            "minimum": 1,
+            "title": "Expected Version",
+            "type": "integer"
+          },
+          "workspace_slug": {
+            "maxLength": 100,
+            "minLength": 1,
+            "title": "Workspace Slug",
+            "type": "string"
+          }
+        },
+        "required": [
+          "workspace_slug",
+          "expected_version"
+        ],
+        "title": "ResetPreferencesInput",
+        "type": "object"
+      },
       "Resolve": {
         "additionalProperties": false,
         "properties": {
@@ -1652,6 +1674,36 @@
           "correction"
         ],
         "title": "RevokeInput",
+        "type": "object"
+      },
+      "SavePreferences": {
+        "additionalProperties": false,
+        "properties": {
+          "card_order": {
+            "items": {
+              "type": "string"
+            },
+            "minItems": 1,
+            "title": "Card Order",
+            "type": "array"
+          },
+          "density": {
+            "title": "Density",
+            "type": "string"
+          },
+          "workspace_slug": {
+            "maxLength": 100,
+            "minLength": 1,
+            "title": "Workspace Slug",
+            "type": "string"
+          }
+        },
+        "required": [
+          "workspace_slug",
+          "card_order",
+          "density"
+        ],
+        "title": "SavePreferences",
         "type": "object"
       },
       "SessionListData": {
@@ -4659,6 +4711,179 @@
           }
         },
         "summary": "Evaluate",
+        "tags": [
+          "workspace"
+        ]
+      }
+    },
+    "/api/v1/personalization": {
+      "get": {
+        "operationId": "get_personalization_api_v1_personalization_get",
+        "parameters": [
+          {
+            "in": "query",
+            "name": "workspace_slug",
+            "required": true,
+            "schema": {
+              "title": "Workspace Slug",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Response"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "401": {
+            "description": "Sign in with a live session"
+          },
+          "403": {
+            "description": "Workspace or object access denied"
+          },
+          "409": {
+            "description": "Stale evidence, invalid transition or idempotency conflict"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Get Personalization",
+        "tags": [
+          "workspace"
+        ]
+      }
+    },
+    "/api/v1/personalization/requests": {
+      "post": {
+        "operationId": "save_personalization_api_v1_personalization_requests_post",
+        "parameters": [
+          {
+            "in": "header",
+            "name": "Idempotency-Key",
+            "required": true,
+            "schema": {
+              "title": "Idempotency-Key",
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/SavePreferences"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Response"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "401": {
+            "description": "Sign in with a live session"
+          },
+          "403": {
+            "description": "Workspace or object access denied"
+          },
+          "409": {
+            "description": "Stale evidence, invalid transition or idempotency conflict"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Save Personalization",
+        "tags": [
+          "workspace"
+        ]
+      }
+    },
+    "/api/v1/personalization/reset": {
+      "post": {
+        "operationId": "reset_personalization_api_v1_personalization_reset_post",
+        "parameters": [
+          {
+            "in": "header",
+            "name": "Idempotency-Key",
+            "required": true,
+            "schema": {
+              "title": "Idempotency-Key",
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ResetPreferencesInput"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Response"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "401": {
+            "description": "Sign in with a live session"
+          },
+          "403": {
+            "description": "Workspace or object access denied"
+          },
+          "409": {
+            "description": "Stale evidence, invalid transition or idempotency conflict"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Reset Personalization",
         "tags": [
           "workspace"
         ]

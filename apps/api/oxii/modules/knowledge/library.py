@@ -1,10 +1,10 @@
+from hashlib import sha256
 from uuid import UUID
 
 from sqlalchemy import Integer, String, and_, cast, func, literal_column, or_, select
 from sqlalchemy.orm import aliased
 from sqlalchemy.sql import ColumnElement
 
-from oxii.modules.knowledge.publish import active_source
 from oxii.modules.workspace.models import WorkspaceRecord
 from oxii.modules.workspace.operations import Context, Data
 
@@ -23,6 +23,7 @@ async def list_active_documents(
                 document.tenant_id == revision.tenant_id,
                 document.kind == "document",
                 document.payload["version_id"].astext == cast(revision.id, String),
+                document.id.cast(String) == revision.payload["document_id"].astext,
             ),
         )
         .where(
@@ -39,7 +40,7 @@ async def list_active_documents(
         language: ColumnElement[str] = literal_column("'simple'::regconfig", type_=String())
         statement = statement.where(
             or_(
-                func.lower(document.payload["subject"].astext).contains(needle),
+                func.lower(document.payload["subject"].astext).contains(needle, autoescape=True),
                 func.to_tsvector(language, revision.payload["content"].astext).op("@@")(
                     func.plainto_tsquery(language, needle)
                 ),
@@ -48,16 +49,17 @@ async def list_active_documents(
     rows = (await ctx.db.scalars(statement)).all()
     items = []
     for row in rows:
-        source = await active_source(ctx, UUID(row["version_id"]))
+        if sha256(row["content"].encode()).hexdigest() != row["digest"]:
+            raise ValueError("Document integrity check failed")
         items.append(
             {
-                "document_id": source["document_id"],
-                "version_id": source["version_id"],
-                "subject": source["subject"],
-                "version": source["version"],
-                "published_at": source["published_at"],
-                "digest": source["digest"],
-                "excerpt": source["content"][:240],
+                "document_id": row["document_id"],
+                "version_id": row["version_id"],
+                "subject": row["subject"],
+                "version": row["version"],
+                "published_at": row["published_at"],
+                "digest": row["digest"],
+                "excerpt": row["content"][:240],
             }
         )
     return {"items": items, "limit": limit, "offset": offset}

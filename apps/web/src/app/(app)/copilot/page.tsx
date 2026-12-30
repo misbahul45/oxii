@@ -3,7 +3,7 @@
 import { requireAuth } from '@/lib/auth/route-guard'
 import { useEffect } from 'react'
 import { useRouter } from 'next/navigation'
-import CopilotPage from '@/features/copilot/components/copilot-page'
+import { CopilotAnswer } from '@/features/copilot/components/copilot-answer'
 
 export default function CopilotRoute() {
   const router = useRouter()
@@ -12,5 +12,5 @@ export default function CopilotRoute() {
     requireAuth().catch(() => router.replace('/login'))
   }, [router])
 
-  return <CopilotPage />
+  return <CopilotAnswer />
 }

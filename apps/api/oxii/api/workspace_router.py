@@ -36,6 +36,12 @@ from oxii.modules.learning.evaluate import Evaluate
 from oxii.modules.learning.verdict import ReviewHypothesis, ReviewHypothesisInput
 from oxii.modules.memory.confirm import Confirm, active_preferences
 from oxii.modules.memory.revoke import Revoke, RevokeInput
+from oxii.modules.personalization.save import (
+    ResetPreferences,
+    ResetPreferencesInput,
+    SavePreferences,
+    current_preferences,
+)
 from oxii.modules.signals.acknowledge import Acknowledge, AcknowledgeInput
 from oxii.modules.signals.review import ReviewSignal
 from oxii.modules.workspace.operations import (
@@ -311,6 +317,30 @@ async def confirm(body: Confirm, op: OperationDep) -> Response:
 @router.post("/memory/{memory_id}/revoke")
 async def revoke(memory_id: UUID, body: RevokeInput, op: OperationDep) -> Response:
     return await op.run(Revoke.model_validate({**body.model_dump(), "memory_id": memory_id}))
+
+
+@router.get("/personalization")
+async def get_personalization(
+    workspace_slug: str,
+    request: Request,
+    actor: Annotated[Identity, Depends(get_identity)],
+    factory: Annotated[async_sessionmaker[AsyncSession], Depends(get_session_factory)],
+) -> Response:
+    async with factory.begin() as db:
+        ctx = await open_context(db, actor, workspace_slug)
+        record = await current_preferences(ctx)
+    result = {**record, "workspace_slug": workspace_slug}
+    return Response(data=result, request_id=get_request_id(request.scope))
+
+
+@router.post("/personalization/requests")
+async def save_personalization(body: SavePreferences, op: OperationDep) -> Response:
+    return await op.run(body)
+
+
+@router.post("/personalization/reset")
+async def reset_personalization(body: ResetPreferencesInput, op: OperationDep) -> Response:
+    return await op.run(ResetPreferences.model_validate(body.model_dump()))
 
 
 @router.post("/workspace/settings")

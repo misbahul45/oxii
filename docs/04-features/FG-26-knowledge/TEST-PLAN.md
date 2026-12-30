@@ -14,13 +14,17 @@ Sumber skenario: [core.feature](bdd/core.feature). Pemeriksaan lokal TASK-KNO-00
 |---|---|---|---|---|
 | UT-KNO-001 | UT | US-KNO-001 | UF-KNO-001 | bukti lokal parsial |
 | IT-KNO-001 | IT | US-KNO-001 | UF-KNO-001 | lulus lokal |
-| E2E-KNO-001 | E2E | US-KNO-001 | UF-KNO-001 | planned |
+| E2E-KNO-001 | E2E | US-KNO-001 | UF-KNO-001 | lulus lokal |
 | K6-KNO-001 | K6 | US-KNO-001 | UF-KNO-001 | smoke lokal |
 | UT-KNO-002 | UT | US-KNO-002 | UF-KNO-002 | planned |
 | IT-KNO-002 | IT | US-KNO-002 | UF-KNO-002 | planned |
 | E2E-KNO-002 | E2E | US-KNO-002 | UF-KNO-002 | planned |
 | K6-KNO-002 | K6 | US-KNO-002 | UF-KNO-002 | planned |
 
-Pada Docker pengembangan, `tests/unit/test_knowledge_ingest.py` lulus 15 kasus. `tests/integration/test_workspace_http.py` lulus, termasuk sesi, role, tenant, penerbitan, pencarian versi aktif, riwayat berpaginasi, unggahan, kutipan Copilot dari berkas terunggah, retry, dan batas ukuran. Suite API `tests/unit tests/integration` lulus sebelum penambahan pemeriksaan kutipan terakhir; uji HTTP terdampak lulus setelahnya. Alembic lokal berada pada `d17e59a1f4b8`; indeks pencarian revisi ada di PostgreSQL. `bun run generate:api -- --verify`, Ruff, dan mypy lulus. `tests/k6/knowledge.js` lulus 3 iterasi dengan satu pengguna virtual, 12/12 pemeriksaan, dan 0/13 permintaan gagal. p95 teramati 229,24 ms untuk unggah terbit dan 156,23 ms untuk pencarian; sampel ini terlalu kecil untuk menetapkan SLA. E2E UI TASK-KNO-001 belum dijalankan. Ambang performa ditetapkan setelah uji beban representatif.
+Pada 30 Desember 2026, tiga skenario Playwright di `apps/web/acceptance/knowledge.spec.ts` lulus di Docker. Editor masuk dari dashboard, menerbitkan revisi teks, membuka sumber dan memeriksa riwayat v1 serta v2. Uji unggahan memeriksa pratinjau lokal, satu POST setelah konfirmasi dan isi sumber setelah pencarian. Akun admin tidak melihat formulir dan tidak mengirim permintaan pustaka.
+
+Lima uji integrasi di `test_workspace_http.py` dan `test_evidence_flow.py` lulus. Jumlah kueri daftar sama untuk dua dan enam dokumen. Pencarian memperlakukan % dan _ pada subjek sebagai karakter literal. Uji integritas menolak digest yang berubah. Pemeriksaan kontrak OpenAPI dan klien hasil generator lulus.
+
+Pada `tests/k6/knowledge.js`, satu pengguna virtual menjalankan tiga iterasi. Seluruh 12 pemeriksaan lulus dan tidak ada kegagalan dari 13 permintaan. p95 publikasi 247,29 ms dan p95 pencarian 97,63 ms. Tiga iterasi belum cukup untuk menetapkan SLA. Verifikasi Figma dan kontrak produksi masih menunggu tinjauan.
 
 Baris TASK-KNO-002 masih rancangan uji. Status resmi cerita dan kontrak produksi tetap mengikuti tinjauan PM.
