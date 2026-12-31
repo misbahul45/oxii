@@ -29,6 +29,32 @@ Sumber skenario: [core.feature](bdd/core.feature). Verifikasi lokal Docker pada 
 | E2E-WSP-002 | E2E | US-WSP-002 | UF-WSP-002 | passed (Docker Playwright, BFF routes simulated) |
 | K6-WSP-002 | K6 | US-WSP-002 | UF-WSP-002 | planned |
 
+## Verifikasi ADR-008 dua peran (`feat/fg04-task-biz-001-business`, 2026-12-31)
+
+| ID | Jenis | Story | Flow | Status |
+|---|---|---|---|---|
+| UT-BIZ-001 | UT | US-BIZ-001 | UF-BIZ-001 | passed (Docker pytest) |
+| IT-BIZ-001 | IT | US-BIZ-001 | UF-BIZ-001 | passed (Docker PostgreSQL, 20w race + cross-user race + `user.tenant_id` sync) |
+| E2E-BIZ-001 | E2E | US-BIZ-001 | UF-BIZ-001 | passed (Docker Playwright `e2e/workspace.spec.ts`) |
+| UT-PRF-001 | UT | US-PRF-001 | UF-PRF-001 | passed (Docker Vitest + pytest) |
+| IT-PRF-001 | IT | US-PRF-001 | UF-PRF-001 | passed (Docker PostgreSQL, timezone sync + 410 retired routes + `no-store`) |
+| E2E-PRF-001 | E2E | US-PRF-001 | UF-PRF-001 | passed (Docker Playwright `e2e/workspace.spec.ts`, 24-state DOM scan) |
+| UT-ISO-001 | UT | US-ISO-001 | UF-ISO-001 | passed (Docker Vitest + pytest) |
+| IT-ISO-001 | IT | US-ISO-001 | UF-ISO-001 | passed (Docker PostgreSQL, 17-table `NOBYPASSRLS` + `WITH CHECK` + Alembic round-trip + quarantine) |
+| E2E-ISO-001 | E2E | US-ISO-001 | UF-ISO-001 | passed (Docker Playwright `e2e/workspace.spec.ts`) |
+
+### Hasil eksekusi Docker (2026-12-31)
+
+- Strategi `S2` (tabel aditif `business_ownerships` dan `business_ownership_conflicts`, migrasi linear `f6a8d3e21b40` di atas `e4b7c2d91f30`): `enabled_rls == 17` terjaga dan `downgrade`/`upgrade` simetris lulus.
+- Backend `ruff check`, `ruff format --check`, dan `mypy --strict`: lulus (`0` error).
+- Backend `pytest tests/test_foundation.py tests/unit/test_business_contract.py tests/integration/test_business_two_role.py`: **`81/81` passed**.
+- Kontrak OpenAPI: `78/78` path cocok persis dengan `packages/contracts/openapi.json`.
+- Frontend `eslint`: `0` error / `0` warning. `vitest run src/features/workspace/business-two-role.test.tsx`: **`24/24` passed**.
+- Frontend `tsc --noEmit`: `0` error pada FG-04 (hanya error pra-ada `origin/master` `c737181` pada `src/features/copilot/components/approval-cards.test.tsx:56`).
+- Docker Playwright (`oxii-e2e:local`, `e2e/workspace.spec.ts`): **`4/4` passed (`21.0s`)**, `0` anomali DOM pada matriks `1440/1024/640/390px` terang dan gelap.
+- Tinjauan 4 stakeholder independen: **4/4 `VERDICT: APPROVE`** (PO APPROVE, Security R3 APPROVE, Tech Lead APPROVE, UI/UX Director APPROVE `8.89/10`).
+- Batas belum dijalankan: Live Google Chrome QA manual (blocked, `DevToolsActivePort` tidak tersedia setelah restart); k6 workload belum dijalankan; `e2e/development.spec.ts` gagal login pra-ada karena fixture `owner@pm-evidence.local`.
+
 ## Bukti verifikasi Docker (2026-12-29)
 
 - `ruff check`, `ruff format --check` (112 berkas), `mypy --strict` (92 berkas): passed.
