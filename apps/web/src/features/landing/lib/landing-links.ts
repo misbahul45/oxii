@@ -28,10 +28,20 @@ export const landingRoutes = {
   settings: '/settings',
 } as const
 
-export function getLandingAction(hasSession: boolean) {
-  return {
-    href: hasSession ? landingRoutes.workspace : landingRoutes.register,
+export type LandingAction = {
+  href: typeof landingRoutes.workspace | typeof landingRoutes.register
+  label: string
+  shortLabel: string
+} | null
 
-    label: hasSession ? 'Open workspace' : 'Get started',
+export function getLandingAction(hasSession: boolean, enabled = 'true'): LandingAction {
+  if (hasSession) {
+    return { href: landingRoutes.workspace, label: 'Open workspace', shortLabel: 'Workspace' }
   }
+  if (enabled !== 'true') {
+    const reason = enabled === 'false' ? 'disabled' : 'invalid'
+    console.warn(`OXII_LANDING_REGISTRATION_ENABLED: ${reason}`)
+    return null
+  }
+  return { href: landingRoutes.register, label: 'Get started', shortLabel: 'Get started' }
 }

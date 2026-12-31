@@ -23,6 +23,21 @@ async function sectionTop(page: Page, id: string) {
   return box.y
 }
 
+test('anonymous retries keep private data and session cookies out of the landing response', async ({
+  request,
+}) => {
+  const headers = { 'Idempotency-Key': crypto.randomUUID() }
+  for (let attempt = 0; attempt < 2; attempt++) {
+    const response = await request.get('/', { headers, maxRedirects: 0 })
+    expect(response.status()).toBe(200)
+    expect(response.headers()['set-cookie'] ?? '').not.toContain('oxii_session=')
+    const html = await response.text()
+    expect(html).toContain('href="/authentication"')
+    expect(html).not.toMatch(/account_id|owner_user_id|business_id|tenant_id|oxii_session/)
+    expect(html).not.toMatch(/href="\/(dashboard|settings)\b/)
+  }
+})
+
 test('menampilkan hero publik, merek, dan tautan yang benar', async ({ page }) => {
   await openLanding(page)
 
