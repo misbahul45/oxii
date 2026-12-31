@@ -115,9 +115,9 @@ test('a demo user signs in and completes a job', async ({ page }) => {
     .toBe(0)
 })
 
-async function signInLab(page: Page, role = 'owner') {
+async function signInLab(page: Page) {
   await page.goto('/login')
-  await page.getByLabel('Email').fill(`${role}@pm-evidence.local`)
+  await page.getByLabel('Email').fill('owner@pm-evidence.local')
   await page.getByLabel('Sandi', { exact: true }).fill(credential('OXII_DEMO_PASSWORD'))
   await page.getByRole('button', { name: 'Masuk', exact: true }).click()
   await expect(page).toHaveURL(/\/dashboard/, { timeout: 20000 })
@@ -291,7 +291,7 @@ test('saves personalization and restores defaults after reload', async ({ page }
 })
 
 test('proposes and cancels a price change without executing it', async ({ page }) => {
-  await signInLab(page, 'manager')
+  await signInLab(page)
   await page.goto('/action-center')
   await page.getByLabel('ID produk').fill(labProducts[0])
   await page.getByLabel('Versi harga saat ini').fill('1')
@@ -306,8 +306,6 @@ test('proposes and cancels a price change without executing it', async ({ page }
 
 test('resolves a product from two candidates with a published source', async ({ page }) => {
   const { versionId } = await publishEvidence(page)
-  await page.context().clearCookies()
-  await signInLab(page, 'editor')
   await page.goto('/knowledge-graph')
   await page.getByLabel('ID versi sumber').fill(versionId)
   await page.getByLabel('ID kandidat produk').fill(labProducts.join(', '))

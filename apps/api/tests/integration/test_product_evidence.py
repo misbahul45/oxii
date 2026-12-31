@@ -13,6 +13,7 @@ from oxii.modules.knowledge_graph.resolve import Resolve
 from oxii.modules.memory.confirm import Confirm, active_preferences, presentation_hints
 from oxii.modules.memory.revoke import Revoke
 from oxii.modules.workspace.operations import open_context
+from oxii.modules.workspaces.business_repository import BusinessOwnershipRepository
 from tests.integration.workspace_case import shop_factory as shop_factory
 
 pytestmark = pytest.mark.integration
@@ -42,6 +43,28 @@ async def test_graph_and_memory_follow_product_and_source_access(shop_factory) -
             link = await shop.run("editor", Link, product_id=a.id, version_id=v, key=key)
             assert link["document_id"] == str(doc)
             args = {"candidate_ids": [a.id, b.id], "version_id": v}
+            with pytest.raises(ForbiddenError):
+                await shop.run("viewer", Resolve, selected_id=b.id, **args)
+            owner_key = str(uuid4())
+            await BusinessOwnershipRepository().create_ownership(
+                db, tenant_id=shop.tenant.id, owner_user_id=(await shop.actor("owner")).user_id
+            )
+            resolved = await shop.run("owner", Resolve, selected_id=a.id, key=owner_key, **args)
+            assert resolved["product_id"] == str(a.id)
+            assert resolved == await shop.run(
+                "owner", Resolve, selected_id=a.id, key=owner_key, **args
+            )
+            async with db.begin_nested() as transaction:
+                await BusinessOwnershipRepository().record_conflict(
+                    db,
+                    user_id=(await shop.actor("owner")).user_id,
+                    conflict_type="ambiguous_ownership",
+                    candidate_tenant_ids=[str(shop.tenant.id)],
+                    details={},
+                )
+                with pytest.raises(ForbiddenError):
+                    await shop.run("owner", Resolve, selected_id=a.id, key=owner_key, **args)
+                await transaction.rollback()
             with pytest.raises(ValueError):
                 await shop.run("editor", Resolve, selected_id=foreign.id, **args)
             picked = await shop.run("editor", Resolve, selected_id=b.id, **args)

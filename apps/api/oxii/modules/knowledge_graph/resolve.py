@@ -6,10 +6,11 @@ from uuid import UUID, uuid4
 
 from oxii.modules.knowledge.publish import active_source
 from oxii.modules.knowledge_graph.disambiguation import Candidate, confirm_product
-from oxii.modules.workspace.operations import Command, Context
+from oxii.modules.workspace.operations import BusinessCommand, Context
 
 
-class Resolve(Command):
+class Resolve(BusinessCommand):
+    legacy_role = "editor"
     version_id: UUID
     candidate_ids: list[UUID]
     selected_id: UUID
@@ -21,7 +22,7 @@ class Resolve(Command):
             raise ValueError("Product no longer available")
 
     async def apply(self, ctx: Context) -> dict[str, Any]:
-        ctx.require("editor")
+        ctx.require("editor", "owner")
         tenant_id = ctx.actor.tenant_id
         candidates: list[Candidate] = []
         for product_id in self.candidate_ids:

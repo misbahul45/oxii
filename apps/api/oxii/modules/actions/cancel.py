@@ -3,7 +3,7 @@ from typing import Any
 from uuid import UUID
 
 from oxii.modules.actions.cancellation import ProposalState, cancel
-from oxii.modules.workspace.operations import Command, Context, WorkspaceInput
+from oxii.modules.workspace.operations import BusinessCommand, Context, WorkspaceInput
 
 
 def _parse(value: str | None) -> datetime | None:
@@ -15,11 +15,12 @@ class CancelInput(WorkspaceInput):
     reason: str
 
 
-class Cancel(CancelInput, Command):
+class Cancel(CancelInput, BusinessCommand):
+    legacy_role = "manager"
     action_id: UUID
 
     async def apply(self, ctx: Context) -> dict[str, Any]:
-        ctx.require("manager")
+        ctx.require("manager", "owner")
         record = await ctx.get("action_proposal", self.action_id)
         item = ProposalState(
             tenant_id=UUID(str(record["tenant_id"])),
