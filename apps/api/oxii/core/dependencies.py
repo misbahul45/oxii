@@ -7,7 +7,7 @@ from sqlalchemy.ext.asyncio import AsyncSession, async_sessionmaker
 
 from oxii.core.config import get_settings
 from oxii.core.database import create_engine, create_session_factory
-from oxii.core.errors import UnauthorizedError
+from oxii.core.errors import ForbiddenError, UnauthorizedError
 from oxii.core.security import Identity, decode_session_token
 from oxii.modules.auth.service import AuthService
 
@@ -28,7 +28,13 @@ async def get_identity(
         raise UnauthorizedError()
     settings = get_settings()
     identity = decode_session_token(token, settings.session_secret_value)
-    return await AuthService(
+    resolved = await AuthService(
         settings=settings,
         session_factory=session_factory,
     ).resolve_identity(identity)
+    if resolved.role == "ADMIN":
+        path = request.url.path
+        allowed = ("/api/v1/auth/", "/api/v1/admin/", "/api/v1/plans/")
+        if path != "/api/v1/plans" and not path.startswith(allowed):
+            raise ForbiddenError("Platform accounts cannot access customer resources")
+    return resolved

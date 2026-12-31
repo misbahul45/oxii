@@ -1,5 +1,6 @@
 from __future__ import annotations
 
+import asyncio
 import os
 from collections.abc import Iterator
 from dataclasses import dataclass
@@ -19,6 +20,7 @@ from main import create_app
 from oxii.core.config import get_settings
 from oxii.core.dependencies import get_session_factory
 from oxii.core.security import create_session_token
+from oxii.modules.auth.provisioning import provision_local_account
 
 pytestmark = pytest.mark.integration
 
@@ -29,6 +31,7 @@ SCHEMA_PREFIX = "test_sessions_"
 class SessionsEnv:
     client: TestClient
     engine: sa.Engine
+    factory: async_sessionmaker[AsyncSession]
 
     def execute(self, sql: str, **params: Any) -> None:
         with self.engine.begin() as connection:
@@ -64,7 +67,7 @@ def sessions_env() -> Iterator[SessionsEnv]:
     app.dependency_overrides[get_session_factory] = lambda: session_factory
     try:
         with TestClient(app, raise_server_exceptions=False) as client:
-            yield SessionsEnv(client=client, engine=probe)
+            yield SessionsEnv(client=client, engine=probe, factory=session_factory)
     finally:
         probe.dispose()
         with admin.begin() as connection:
@@ -231,3 +234,95 @@ def test_revoking_an_unlisted_session_removes_it_from_the_list(sessions_env: Ses
 
     assert revoked_response.status_code == 200, revoked_response.text
     assert _listed_ids(listed.json()) == [str(current)]
+
+
+def test_platform_sessions_are_isolated_and_revocable(sessions_env: SessionsEnv) -> None:
+    env = sessions_env
+    credentials = {"email": "platform@example.test", "password": uuid4().hex}
+    customer = {"email": "customer@example.test", "password": uuid4().hex}
+
+    async def seed() -> tuple[UUID, UUID]:
+        async with env.factory.begin() as session:
+            admin = await provision_local_account(session, role="ADMIN", **credentials)
+            user = await provision_local_account(session, role="USER", **customer)
+            return admin.id, user.id
+
+    admin_id, user_id = asyncio.run(seed())
+    assert asyncio.run(seed()) == (admin_id, user_id)
+    with env.engine.connect() as connection:
+        assert connection.scalar(sa.text("SELECT count(*) FROM tenants")) == 2
+        assert connection.scalar(sa.text("SELECT count(*) FROM business_ownerships")) == 1
+        assert (
+            connection.scalar(sa.text("SELECT owner_user_id FROM business_ownerships")) == user_id
+        )
+        assert connection.scalar(sa.text("SELECT count(*) FROM workspace_memberships")) == 1
+        assert connection.scalar(sa.text("SELECT user_id FROM workspace_memberships")) == user_id
+
+    def login(body: dict[str, str]) -> dict[str, Any]:
+        response = env.client.post("/api/v1/auth/login", json=body)
+        assert response.status_code == 200
+        return dict(response.json()["data"])
+
+    first = login(credentials)
+    second = login(credentials)
+    user = login(customer)
+    assert user["user"]["role"] == "USER"
+    assert first["user"]["tenant_id"] != user["user"]["tenant_id"]
+    headers = {"Authorization": f"Bearer {first['token']}", "Idempotency-Key": uuid4().hex}
+    me = env.client.get("/api/v1/auth/me", headers=headers)
+    assert me.json()["data"]["role"] == "ADMIN"
+    assert me.json()["data"]["id"] == str(admin_id)
+    user_headers = {"Authorization": f"Bearer {user['token']}"}
+    assert env.client.get("/api/v1/business", headers=user_headers).status_code == 200
+    for path in ("business", "workspaces/current", "jobs"):
+        assert env.client.get(f"/api/v1/{path}", headers=headers).status_code == 403
+    assert env.client.post("/api/v1/business", headers=headers, json={}).status_code == 403
+    for grant, expected in ((user, 403), (second, 200)):
+        response = env.client.post(
+            "/api/v1/auth/sessions/revoke",
+            headers={**headers, "Idempotency-Key": uuid4().hex},
+            json={"session_id": grant["session_id"]},
+        )
+        assert response.status_code == expected
+    revoked = {"Authorization": f"Bearer {second['token']}"}
+    assert env.client.get("/api/v1/auth/me", headers=revoked).status_code == 401
+    assert env.client.post("/api/v1/auth/logout", headers=headers).status_code == 200
+    assert env.client.get("/api/v1/auth/me", headers=headers).status_code == 401
+    active = login(credentials)
+    env.execute(
+        "UPDATE workspace_memberships SET user_id = :admin WHERE user_id = :customer",
+        admin=admin_id,
+        customer=user_id,
+    )
+    contaminated = {"Authorization": f"Bearer {active['token']}"}
+    assert env.client.get("/api/v1/auth/me", headers=contaminated).status_code == 401
+    with pytest.raises(ValueError):
+        asyncio.run(seed())
+
+
+def test_membership_cannot_grant_platform_access_or_mask_a_stale_role(
+    sessions_env: SessionsEnv,
+) -> None:
+    env = sessions_env
+    credentials = {"email": "customer@example.test", "password": uuid4().hex}
+
+    async def seed() -> UUID:
+        async with env.factory.begin() as session:
+            user = await provision_local_account(session, role="USER", **credentials)
+            return user.id
+
+    user_id = asyncio.run(seed())
+    login = env.client.post("/api/v1/auth/login", json=credentials).json()["data"]
+    headers = {"Authorization": f"Bearer {login['token']}"}
+    env.execute("UPDATE workspace_memberships SET role = 'ADMIN' WHERE user_id = :id", id=user_id)
+    assert env.client.post("/api/v1/auth/login", json=credentials).status_code == 401
+    env.execute("UPDATE workspace_memberships SET role = 'USER' WHERE user_id = :id", id=user_id)
+    assert env.client.get("/api/v1/auth/me", headers=headers).status_code == 200
+    env.execute("UPDATE users SET role = 'owner' WHERE id = :id", id=user_id)
+    assert env.client.get("/api/v1/auth/me", headers=headers).status_code == 401
+    env.execute("UPDATE users SET role = 'ADMIN' WHERE id = :id", id=user_id)
+    assert env.client.post("/api/v1/auth/login", json=credentials).status_code == 401
+    env.execute("UPDATE users SET role = 'USER' WHERE id = :id", id=user_id)
+    env.execute("DELETE FROM workspace_memberships WHERE user_id = :id", id=user_id)
+    assert env.client.get("/api/v1/auth/me", headers=headers).status_code == 401
+    assert env.client.post("/api/v1/auth/login", json=credentials).status_code == 401

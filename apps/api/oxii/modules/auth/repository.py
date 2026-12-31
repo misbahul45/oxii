@@ -14,7 +14,28 @@ from oxii.modules.auth.models import (
     AuthSession,
     AuthToken,
 )
-from oxii.modules.workspaces.models import WorkspaceMembership
+from oxii.modules.workspaces.models import BusinessOwnership, WorkspaceMembership
+
+PLATFORM_SLUG = "oxii-platform-internal"
+
+
+async def platform_is_isolated(session: AsyncSession, tenant_id: uuid.UUID) -> bool:
+    admins = select(User.id).where(User.tenant_id == tenant_id)
+    conflict = await session.scalar(
+        select(
+            exists().where(User.tenant_id == tenant_id, User.role != "ADMIN")
+            | exists().where(
+                (WorkspaceMembership.tenant_id == tenant_id)
+                | WorkspaceMembership.user_id.in_(admins)
+            )
+            | exists().where(
+                (BusinessOwnership.tenant_id == tenant_id)
+                | BusinessOwnership.owner_user_id.in_(admins)
+            )
+        )
+    )
+    return conflict is False
+
 
 _RATE_LIMIT_UPSERT = text(
     """
