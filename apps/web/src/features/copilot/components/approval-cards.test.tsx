@@ -1,6 +1,6 @@
 import { cleanup, render, screen } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
-import { afterEach, expect, test, vi } from 'vitest'
+import { afterEach, assert, expect, test, vi } from 'vitest'
 import { ApprovalCards } from './approval-cards'
 import type { Run } from '../run'
 
@@ -53,5 +53,7 @@ test('requires explicit confirmation for the displayed proposal and does not exe
   await user.click(screen.getByText('Ya, setujui harga ini'))
   expect((await screen.findByRole('status')).textContent).toContain('Persetujuan tercatat')
   expect(fetch).toHaveBeenCalledTimes(1)
-  expect(JSON.parse(fetch.mock.calls[0][1].body)).toEqual({ run_id: id, approve_action: action_id })
+  const [request] = fetch.mock.calls
+  assert.isDefined(request)
+  expect(JSON.parse(request[1].body)).toEqual({ run_id: id, approve_action: action_id })
 })
