@@ -826,6 +826,122 @@ export interface PasswordResetResponse {
   request_id: string;
 }
 
+export type PlanBillingInterval = typeof PlanBillingInterval[keyof typeof PlanBillingInterval];
+
+
+export const PlanBillingInterval = {
+  MONTHLY: 'MONTHLY',
+  YEARLY: 'YEARLY',
+} as const;
+
+export type PlanStatus = typeof PlanStatus[keyof typeof PlanStatus];
+
+
+export const PlanStatus = {
+  ACTIVE: 'ACTIVE',
+  ARCHIVED: 'ARCHIVED',
+} as const;
+
+export type PlanEntitlementResetPolicy = typeof PlanEntitlementResetPolicy[keyof typeof PlanEntitlementResetPolicy];
+
+
+export const PlanEntitlementResetPolicy = {
+  NEVER: 'NEVER',
+  BILLING_PERIOD: 'BILLING_PERIOD',
+  MONTHLY: 'MONTHLY',
+  YEARLY: 'YEARLY',
+} as const;
+
+export interface PlanEntitlement {
+  enabled: boolean;
+  /**
+     * @maxLength 80
+     * @pattern ^\S+$
+     */
+  feature_code: string;
+  metric_code: string | null;
+  quota_limit: string | null;
+  reset_policy: PlanEntitlementResetPolicy;
+}
+
+export interface PlanPrice {
+  /** @pattern ^(0|[1-9][0-9]{0,11})$ */
+  amount: string;
+  currency: 'IDR';
+}
+
+export interface Plan {
+  billing_interval: PlanBillingInterval;
+  /**
+     * @maxLength 80
+     * @pattern ^\S+$
+     */
+  code: string;
+  description: string;
+  effective_at: string;
+  entitlements: PlanEntitlement[];
+  name: string;
+  plan_id: string;
+  price: PlanPrice;
+  status: PlanStatus;
+  /** @minimum 0 */
+  trial_duration_days: number;
+}
+
+export interface PlanRevision {
+  actor_account_id: string | null;
+  plan: Plan;
+  reason: string;
+  recorded_at: string;
+  version: number;
+}
+
+export interface PlanEntry {
+  current: PlanRevision;
+  scheduled: PlanRevision | null;
+}
+
+export interface PlanCatalog {
+  items: PlanEntry[];
+}
+
+export interface PlanChange {
+  confirm: boolean;
+  effective_at: string | null;
+  entitlement_changes?: PlanEntitlement[] | null;
+  /**
+     * @minimum 1
+     * @maximum 2147483646
+     */
+  expected_version: number;
+  plan_id: string;
+  price?: PlanPrice | null;
+  /**
+     * @maxLength 180
+     * @pattern \S
+     */
+  reason: string;
+}
+
+export interface PlanHistory {
+  items: PlanRevision[];
+}
+
+export interface PlanResponsePlanCatalog {
+  data: PlanCatalog;
+  request_id: string;
+}
+
+export interface PlanResponsePlanHistory {
+  data: PlanHistory;
+  request_id: string;
+}
+
+export interface PlanResponsePlanRevision {
+  data: PlanRevision;
+  request_id: string;
+}
+
 export interface Propose {
   amount: number;
   expected_version: number;
@@ -1462,6 +1578,10 @@ export type ListPreferencesApiV1MemoryGetParams = {
 
 export type GetPersonalizationApiV1PersonalizationGetParams = {
   workspace_slug: string;
+};
+
+export type PlanVersionsApiV1PlansPlanIdVersionsGetParams = {
+  before_version?: number | null;
 };
 
 export type ListConsentsApiV1SettingsSecurityConsentsGetParams = {
@@ -2782,6 +2902,80 @@ export const getResetPersonalizationApiV1PersonalizationResetPostUrl = () => {
 }
 
 /**
+ * @summary List Plans
+ */
+export const listPlansApiV1PlansGet = (
+     options?: AxiosRequestConfig
+ ): Promise<AxiosResponse<PlanResponsePlanCatalog>> => {
+    return axios.get(
+      `/api/v1/plans`,options
+    );
+  }
+export const getListPlansApiV1PlansGetUrl = () => {
+
+  return axios.create({
+    baseURL: '',
+    params: null,
+  }).getUri({
+    url: `/api/v1/plans`,
+    baseURL: '',
+
+
+  });
+}
+
+/**
+ * @summary Change Plan
+ */
+export const changePlanApiV1PlansPost = (
+    planChange: PlanChange, options?: AxiosRequestConfig
+ ): Promise<AxiosResponse<PlanResponsePlanRevision>> => {
+    return axios.post(
+      `/api/v1/plans`,
+      planChange,options
+    );
+  }
+export const getChangePlanApiV1PlansPostUrl = () => {
+
+  return axios.create({
+    baseURL: '',
+    params: null,
+  }).getUri({
+    url: `/api/v1/plans`,
+    baseURL: '',
+
+
+  });
+}
+
+/**
+ * @summary Plan Versions
+ */
+export const planVersionsApiV1PlansPlanIdVersionsGet = (
+    planId: string,
+    params?: PlanVersionsApiV1PlansPlanIdVersionsGetParams, options?: AxiosRequestConfig
+ ): Promise<AxiosResponse<PlanResponsePlanHistory>> => {
+    return axios.get(
+      `/api/v1/plans/${planId}/versions`,{
+    ...options,
+        params: {...params, ...options?.params},}
+    );
+  }
+export const getPlanVersionsApiV1PlansPlanIdVersionsGetUrl = (planId: string,
+    params?: PlanVersionsApiV1PlansPlanIdVersionsGetParams,) => {
+
+  return axios.create({
+    baseURL: '',
+    params: null,
+  }).getUri({
+    url: `/api/v1/plans/${planId}/versions`,
+    baseURL: '',
+    params,
+
+  });
+}
+
+/**
  * @summary Review Signal
  */
 export const reviewSignalApiV1ProactiveIntelligenceRequestsPost = (
@@ -3708,6 +3902,9 @@ export type EvaluateApiV1OutcomeRequestsPostResult = AxiosResponse<Response>
 export type GetPersonalizationApiV1PersonalizationGetResult = AxiosResponse<Response>
 export type SavePersonalizationApiV1PersonalizationRequestsPostResult = AxiosResponse<Response>
 export type ResetPersonalizationApiV1PersonalizationResetPostResult = AxiosResponse<Response>
+export type ListPlansApiV1PlansGetResult = AxiosResponse<PlanResponsePlanCatalog>
+export type ChangePlanApiV1PlansPostResult = AxiosResponse<PlanResponsePlanRevision>
+export type PlanVersionsApiV1PlansPlanIdVersionsGetResult = AxiosResponse<PlanResponsePlanHistory>
 export type ReviewSignalApiV1ProactiveIntelligenceRequestsPostResult = AxiosResponse<Response>
 export type GetProfileApiV1ProfileGetResult = AxiosResponse<BusinessProfileResponse>
 export type SaveProfileApiV1ProfilePostResult = AxiosResponse<BusinessProfileResponse>

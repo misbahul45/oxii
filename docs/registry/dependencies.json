@@ -1135,7 +1135,7 @@
         "fallback": "Tolak akses tanpa konteks sah.",
         "parallelism": "Gunakan fixture terisolasi hanya dalam uji.",
         "blocking_status": "BLOCKS_CONSUMER_CORE",
-        "provider_current_status": "NOT_STARTED"
+        "provider_current_status": "IN_REVIEW"
       }
     ]
   },

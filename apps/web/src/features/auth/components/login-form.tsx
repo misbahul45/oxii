@@ -10,6 +10,7 @@ import { Alert, AlertDescription } from '@/components/ui/alert'
 import { Button } from '@/components/ui/button'
 import { Input } from '@/components/ui/input'
 import { Label } from '@/components/ui/label'
+import { useHydrated } from '@/hooks/use-hydrated'
 import { cn } from '@/lib/utils'
 
 import { useLogin } from '../hooks/use-auth'
@@ -18,6 +19,7 @@ import { loginFormSchema, type LoginFormValues } from '../schemas/auth.schema'
 
 export function LoginForm({ nextPath }: { nextPath: string }) {
   const login = useLogin(nextPath)
+  const hydrated = useHydrated()
   const [showPassword, setShowPassword] = useState(false)
 
   const {
@@ -34,6 +36,7 @@ export function LoginForm({ nextPath }: { nextPath: string }) {
 
   return (
     <form
+      method="post"
       noValidate
       onSubmit={handleSubmit((values) => login.mutate(values))}
       className="space-y-5"
@@ -59,7 +62,7 @@ export function LoginForm({ nextPath }: { nextPath: string }) {
           className={authStyles.field}
           aria-invalid={errors.email ? 'true' : 'false'}
           aria-describedby={errors.email ? 'email-error' : undefined}
-          disabled={pending}
+          disabled={!hydrated || pending}
           {...register('email')}
         />
         {errors.email ? (
@@ -89,7 +92,7 @@ export function LoginForm({ nextPath }: { nextPath: string }) {
             className={cn(authStyles.field, 'pr-10')}
             aria-invalid={errors.password ? 'true' : 'false'}
             aria-describedby={errors.password ? 'password-error' : undefined}
-            disabled={pending}
+            disabled={!hydrated || pending}
             {...register('password')}
           />
           <button
@@ -115,7 +118,7 @@ export function LoginForm({ nextPath }: { nextPath: string }) {
         ) : null}
       </div>
 
-      <Button type="submit" className={authStyles.action} disabled={pending}>
+      <Button type="submit" className={authStyles.action} disabled={!hydrated || pending}>
         {pending ? <Loader2 className="animate-spin" aria-hidden="true" /> : null}
         {pending ? 'Memeriksa…' : 'Masuk'}
       </Button>

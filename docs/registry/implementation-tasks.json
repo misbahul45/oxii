@@ -4820,10 +4820,10 @@
       "E2E-PLN-001"
     ],
     "plan": "04-features/FG-37-billing/IMPLEMENTATION-PLAN.md",
-    "evidence": [],
+    "evidence": ["04-features/FG-37-billing/TEST-PLAN.md#task-pln-001"],
     "sprint": "SaaS",
     "previous_pic": null,
-    "implementation_state": "PLANNED",
+    "implementation_state": "IN_PROGRESS",
     "priority": "P0",
     "dependencies": [
       "FG-04"
@@ -4844,9 +4844,7 @@
     "suggested_model": "mistral-5-0-flash",
     "reasoning_effort": "high",
     "acceptance": "Versi harga lama tetap dapat diaudit dan paket tidak mengubah peran",
-    "blockers": [
-      "FG-04"
-    ]
+    "blockers": []
   },
   {
     "id": "TASK-SUB-001",

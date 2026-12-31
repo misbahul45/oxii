@@ -17,6 +17,7 @@ from oxii.api.chat_router import router as chat_router
 from oxii.api.jobs_router import internal_router as internal_jobs_router
 from oxii.api.jobs_router import router as jobs_router
 from oxii.api.middleware import RequestContextMiddleware
+from oxii.api.plans_router import router as plans_router
 from oxii.api.settings_security_router import (
     settings_consent_router,
     settings_security_router,
@@ -106,6 +107,7 @@ def create_app() -> FastAPI:
         app.include_router(workspace_router, prefix="/api/v1")
     app.include_router(chat_router, prefix="/api/v1")
     app.include_router(business_router, prefix="/api/v1")
+    app.include_router(plans_router, prefix="/api/v1")
     app.include_router(jobs_router, prefix="/api/v1/jobs", tags=["jobs"])
     app.include_router(internal_jobs_router, prefix="/internal/jobs")
     app.include_router(internal_jobs_router, prefix="/api/internal/jobs", include_in_schema=False)

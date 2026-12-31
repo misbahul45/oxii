@@ -23,9 +23,22 @@ Sumber skenario: [core.feature](bdd/core.feature). Hasil runtime belum tersedia.
 | E2E-BIL-002 | E2E | US-BIL-002 | UF-BIL-002 | planned |
 | K6-BIL-002 | K6 | US-BIL-002 | UF-BIL-002 | planned |
 
-Semua baris adalah rancangan uji. Bukti runtime belum tersedia. Ambang performa ditetapkan setelah baseline terukur.
+Bukti runtime tersedia untuk Plans. Skenario lainnya masih berupa rancangan. Ambang performa menunggu pengukuran awal.
 
 - UT-PLN-001, IT-PLN-001, E2E-PLN-001 · Versi harga lama tetap dapat diaudit dan paket tidak mengubah peran
+
+### TASK-PLN-001
+
+Pengujian Docker pada gabungan lokal branch IDN-001, SES-001 dan PLN-001 dari `c82b469`. Hak ADMIN berasal dari akun internal tanpa bisnis. Registrasi publik menghasilkan USER. Bukti ini belum menjadi penerimaan PM.
+
+- `apps/api/tests/unit/test_billing_plans.py` dan `apps/api/tests/integration/test_billing_plans.py` lulus 21 kasus. Dua ADMIN menulis versi yang sama dan mendapat `200` serta `409`. Pengujian juga mencakup pengulangan tepat saat jadwal berlaku, penolakan perubahan dan penghapusan riwayat, downgrade dan upgrade di skema sementara, serta pencabutan sesi saat menunggu kunci.
+- `apps/web/src/features/billing/plans.test.tsx` lulus 7 kasus. Uji pengulangan memeriksa kunci dan isi yang dikirim kembali.
+- Setelah migrasi `b7c31a9d524e`, jalankan `uv run --locked python -m oxii.modules.billing.seed` dari `apps/api` hanya pada database development/test lokal. Gunakan `provision_local_account` dari `oxii.modules.auth.provisioning` untuk ADMIN di database yang sama. Empat harga dan kuota merupakan data uji.
+- Jalankan `bun run test:e2e e2e/plans.spec.ts` dari `apps/web` pada stack lokal terisolasi dengan `E2E_BASE_URL=http://localhost:3000`, `OXII_ADMIN_EMAIL`, `OXII_ADMIN_PASSWORD`, `OXII_USER_EMAIL` dan `OXII_USER_PASSWORD` sementara. Keempat skenario Chromium lulus. Pengunjung harus login, formulir tanpa JavaScript tidak mengirim sandi di URL, USER ditolak, ADMIN dapat mengubah harga Professional dan hak AI. Riwayat dan hak diperiksa setelah muat ulang, termasuk tema gelap pada lebar 375 piksel. Jangan jalankan pada data pelanggan.
+- `bun run check` dan `bun run smoke` lulus. Smoke memakai USER sintetis dari provisioning lokal. Integrasi penuh menghasilkan 158 lulus, 12 gagal di `test_workspace_lifecycle.py` dan satu gagal di `test_team_lifecycle.py` pada sesi multi-tenant. `check:ci` berhenti pada format berkas di luar perubahan Plans.
+- Untuk pemulihan, hentikan akses tulis dan kembalikan versi aplikasi lebih dulu. Downgrade ke `f6a8d3e21b40` menghapus tabel riwayat. Lakukan hanya setelah pencadangan dan persetujuan eksplisit.
+
+### Rencana uji berikutnya
 
 - UT-SUB-001, IT-SUB-001, E2E-SUB-001 · Periode aktif tidak bertumpuk dan perubahan paket berlaku pada waktu efektif
 
