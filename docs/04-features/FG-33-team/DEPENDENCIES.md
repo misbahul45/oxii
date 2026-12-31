@@ -1,5 +1,9 @@
 # FG-33 · Dependensi
 
+Pensiun. Simpan audit lama. Tutup undangan, keanggotaan dan pengalihan peran.
+
+## Arsip sebelum migrasi dan referensi ID
+
 ## Hard gate
 
 FG-04

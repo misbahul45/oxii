@@ -1,8 +1,13 @@
 # FG-15 · Spesifikasi produk
 
+USER mengelola satu bisnis. Server menetapkan business_id dari sesi aktif. Tolak akses lintas bisnis sebelum membaca atau menulis.
+
+- TASK-PUR-001 · D2 · total mengikuti kuantitas dikali harga tanpa menambah stok
+- TASK-PUR-002 · D2 · jumlah diterima dan sisa pesanan pembelian tercatat terpisah
+
 ## Masalah dan hasil
 
-pembeli perlu mencatat pesanan pembelian ke pemasok. Hasil yang harus diamati adalah **total mengikuti kuantitas dikali harga tanpa menambah stok**. Fitur bekerja pada tenant aktif dan menyatakan bila data tidak cukup atau berubah.
+USER perlu mencatat pesanan pembelian ke pemasok. Hasil yang harus diamati adalah **total mengikuti kuantitas dikali harga tanpa menambah stok**. Fitur bekerja pada tenant aktif dan menyatakan bila data tidak cukup atau berubah.
 
 ## Alur dan batas
 

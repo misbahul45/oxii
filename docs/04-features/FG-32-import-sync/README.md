@@ -1,5 +1,7 @@
 # FG-32 · IMPORT, SYNCHRONIZATION AND RECONCILIATION
 
+USER mengelola satu bisnis. Server menetapkan business_id dari sesi aktif. Tolak akses lintas bisnis sebelum membaca atau menulis.
+
 Sebagai operator, saya ingin memeriksa baris impor SKU, agar pratinjau memisahkan konflik sebelum penerapan.
 
 **Fase:** 7 · **Prioritas:** P0 · **Status:** spesifikasi draft

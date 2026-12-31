@@ -39,15 +39,24 @@ release_scopes = {
 }
 external_providers = {"Accounting providers", "Email", "Payment providers", "POS providers", "Shopee", "Social media", "Spreadsheet platforms", "TikTok Shop", "Tokopedia ecosystem", "WhatsApp Business"}
 capability_ids = {row["id"] for row in capabilities}
+for row in records.values():
+    retired = row.get("lifecycle") == "RETIRED"
+    if row.get("feature", row["id"]) == "FG-33" and not retired:
+        raise ValueError(f"{row['id']} missing retirement")
+    for field in ("priority", "scope", "release", "specification_status"):
+        if field in row and (row[field] == "RETIRED") != retired:
+            raise ValueError(f"{row['id']} inconsistent {field}")
+    if retired and any(row.get(field) for field in ("hard", "contracts", "hard_dependencies", "contract_dependencies", "requires_tasks")):
+        raise ValueError(f"{row['id']} has active dependencies")
 for capability in capabilities:
     feature = features.get(capability.get("feature"))
     if feature is None:
         raise ValueError(f"{capability['id']} has unknown feature")
     if capability.get("kind") not in capability_kinds:
         raise ValueError(f"{capability['id']} has invalid kind")
-    if capability.get("scope") not in capability_scopes or capability.get("release") not in releases:
+    if capability.get("lifecycle") != "RETIRED" and (capability.get("scope") not in capability_scopes or capability.get("release") not in releases):
         raise ValueError(f"{capability['id']} has invalid scope or release")
-    if capability["scope"] not in release_scopes[capability["release"]]:
+    if capability.get("lifecycle") != "RETIRED" and capability["scope"] not in release_scopes[capability["release"]]:
         raise ValueError(f"{capability['id']} release and scope do not match")
     if capability["name"] in external_providers and capability["scope"] != "EXTERNAL_DEPENDENCY":
         raise ValueError(f"{capability['id']} provider is not marked as an external dependency")
@@ -129,6 +138,14 @@ for story in registries["user-stories"]:
     if not story.get("owner", "").strip() or set(story["tests"]) != tests_by_task.get(story["task"]):
         raise ValueError(f"{story['id']} missing owner or inconsistent task tests")
 
+for registry, file in (("user-stories", "JOBS-TO-BE-DONE"), ("requirements", "PRODUCT-REQUIREMENTS")):
+    product = (root / "01-product" / (file + ".md")).read_text()
+    for item in registries[registry]:
+        if product.count("**" + item["id"] + "**") != 1:
+            raise ValueError(f"{file} missing or duplicated {item['id']}")
+        if item.get("lifecycle") == "RETIRED" and f"- **{item['id']}**" in product.split("## Arsip")[0]:
+            raise ValueError(f"{item['id']} published as active in {file}")
+
 pages_by_flow = {}
 for page in registries["pages"]:
     flow = records.get(page.get("flow"))
@@ -141,9 +158,11 @@ for page in registries["pages"]:
     pages_by_flow[page["flow"]] = page
 graph = TopologicalSorter()
 for key, feature in features.items():
+    if any(features.get(ref, {}).get("lifecycle") == "RETIRED" for ref in feature["dependencies"]):
+        raise ValueError(f"{key} retired prerequisite")
     graph.add(key, *feature["dependencies"])
     for field, allowed in statuses.items():
-        if feature[field] not in allowed.split():
+        if feature[field] not in allowed.split() and not (field == "specification_status" and feature.get("lifecycle") == "RETIRED" and feature[field] == "RETIRED"):
             raise ValueError(f"{key} {field}")
     for field in ("dependencies", "user_flows", "business_rules", "bdd_scenarios", "test_cases", "tasks", "api_contracts"):
         if not feature[field] and field != "dependencies":
@@ -203,7 +222,8 @@ for key, feature in features.items():
         if not re.search(expected, then_steps, re.IGNORECASE):
             raise ValueError(f"{scenario} expectation does not match a Then step")
         scenario_tags = re.findall(r"@[A-Za-z0-9_-]+", scenario_source.split("Scenario:", 1)[0])
-        if "@R1" not in scenario_tags or "@" + feature["priority"] not in scenario_tags:
+        required_tags = {"@RETIRED", "@archive"} if feature.get("lifecycle") == "RETIRED" else {"@R1", "@" + feature["priority"]}
+        if not required_tags.issubset(scenario_tags):
             raise ValueError(f"{scenario} is missing release or priority tags")
     for flow in feature["user_flows"]:
         page = pages_by_flow.get(flow)
@@ -242,7 +262,7 @@ for key, feature in features.items():
     if set(row["hard"]) != set(feature["dependencies"]):
         raise ValueError(f"{key} hard dependency mismatch")
     for contract in row.get("contracts", []):
-        if contract["feature"] not in features or not contract.get("contract") or not contract.get("required_fields"):
+        if contract["feature"] not in features or features[contract["feature"]].get("lifecycle") == "RETIRED" or not contract.get("contract") or not contract.get("required_fields"):
             raise ValueError(f"{key} malformed contract dependency")
         if contract["feature"] in row["hard"]:
             raise ValueError(f"{key} contract-only dependency is also hard")
@@ -310,4 +330,37 @@ for path in root.rglob("*.md"):
         if not resolved.exists():
             raise FileNotFoundError(f"{path}: {link}")
         assert_anchor(path, resolved, link)
+allocation = (root / "10-project-management/MASTER-TASK-ALLOCATION.md").read_text()
+active = {
+    task["id"]: task for task in registries["implementation-tasks"]
+    if task["implementation_state"] != "RETIRED"
+}
+queue = TopologicalSorter()
+for task_id, task in active.items():
+    pic = task["pic"]
+    if pic not in {"PM", "D1", "D2", "D3"} or f"| {pic} | {task['feature']} | {task_id} |" not in allocation:
+        raise ValueError(f"{task_id} inconsistent PIC")
+    if task["implementation_state"] in {"VERIFIED", "COMPLETED"} and not task["evidence"]:
+        raise ValueError(f"{task_id} missing evidence")
+    for ref in task["hard_dependencies"] + task["contract_dependencies"]:
+        if ref not in features or features[ref].get("lifecycle") == "RETIRED":
+            raise ValueError(f"{task_id} unavailable provider {ref}")
+    if pic == "PM":
+        queue.add(task_id, *task["requires_tasks"])
+        for ref in task["requires_tasks"]:
+            if ref not in active or active[ref]["pic"] != "PM" or active[ref]["queue_order"] >= task["queue_order"]:
+                raise ValueError(f"{task_id} invalid PM prerequisite {ref}")
+ordered = sorted(queue.static_order(), key=lambda key: active[key]["queue_order"])
+if [active[key]["queue_order"] for key in ordered] != list(range(1, len(ordered) + 1)):
+    raise ValueError("Invalid PM queue")
+for row in registries["user-flows"] + registries["user-stories"]:
+    if row.get("lifecycle") == "RETIRED":
+        continue
+    roles = {"pengunjung"} if row["feature"] == "FG-01" else {"USER", "ADMIN"}
+    if row["actor"] not in roles or row["feature"] == "FG-33" or row.get("route", "").startswith(("/workspace", "/team")):
+        raise ValueError(f"{row['id']} invalid actor or retired flow")
+for row in registries["tools"] + registries["agents"]:
+    if row["entitlement"] != "ai.run" or row["context_source"] != "server":
+        raise ValueError(f"{row['id']} invalid AI authorization")
 print(f"{len(features)} features, {len(records)} records, links, anchors and dependency graph OK")
+print(f"{len(active)} active tasks, {len(ordered)} PM tasks", *ordered)

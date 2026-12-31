@@ -1,5 +1,7 @@
 # FG-35 · NOTIFICATIONS
 
+USER mengelola satu bisnis. Server menetapkan business_id dari sesi aktif. Tolak akses lintas bisnis sebelum membaca atau menulis.
+
 Sebagai anggota, saya ingin menandai pemberitahuan sebagai dibaca, agar jumlah belum dibaca berkurang sekali.
 
 **Fase:** 7 · **Prioritas:** P0 · **Status:** spesifikasi draft

@@ -1,8 +1,13 @@
 # FG-20 · Spesifikasi produk
 
+USER mengelola satu bisnis. Server menetapkan business_id dari sesi aktif. Tolak akses lintas bisnis sebelum membaca atau menulis.
+
+- TASK-SIG-001 · PM · peringatan menunjukkan nilai awal dan selisih
+- TASK-SIG-002 · PM · status, alasan, aktor, dan waktu tinjau tercatat
+
 ## Masalah dan hasil
 
-pemilik perlu meninjau sinyal penurunan omzet. Hasil yang harus diamati adalah **peringatan menunjukkan nilai awal dan selisih**. Fitur bekerja pada tenant aktif dan menyatakan bila data tidak cukup atau berubah.
+USER perlu meninjau sinyal penurunan omzet. Hasil yang harus diamati adalah **peringatan menunjukkan nilai awal dan selisih**. Fitur bekerja pada tenant aktif dan menyatakan bila data tidak cukup atau berubah.
 
 ## Alur dan batas
 

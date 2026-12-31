@@ -1,8 +1,13 @@
 # FG-16 · Spesifikasi produk
 
+USER mengelola satu bisnis. Server menetapkan business_id dari sesi aktif. Tolak akses lintas bisnis sebelum membaca atau menulis.
+
+- TASK-FIN-001 · D2 · saldo akun berkurang tepat Rp25000
+- TASK-FIN-002 · D2 · akun, nilai, mata uang, tanggal efektif, dan kategori tercatat di ledger
+
 ## Masalah dan hasil
 
-bendahara perlu membukukan pengeluaran Rp25000. Hasil yang harus diamati adalah **saldo akun berkurang tepat Rp25000**. Fitur bekerja pada tenant aktif dan menyatakan bila data tidak cukup atau berubah.
+USER perlu membukukan pengeluaran Rp25000. Hasil yang harus diamati adalah **saldo akun berkurang tepat Rp25000**. Fitur bekerja pada tenant aktif dan menyatakan bila data tidak cukup atau berubah.
 
 ## Alur dan batas
 

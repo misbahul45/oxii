@@ -1,5 +1,9 @@
 # FG-33 · STATE-MACHINES
 
+Pensiun. Simpan audit lama. Tutup undangan, keanggotaan dan pengalihan peran.
+
+## Arsip sebelum migrasi dan referensi ID
+
 SM-TEM-001 · Siklus interaksi team
 
 ```mermaid

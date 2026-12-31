@@ -1,5 +1,7 @@
 # FG-11 · LEADS AND UNIFIED INBOX
 
+USER mengelola satu bisnis. Server menetapkan business_id dari sesi aktif. Tolak akses lintas bisnis sebelum membaca atau menulis.
+
 Sebagai staf penjualan, saya ingin menautkan percakapan ke pelanggan, agar riwayat tampil pada satu pelanggan yang dipilih.
 
 **Fase:** 2 · **Prioritas:** P0 · **Status:** spesifikasi draft

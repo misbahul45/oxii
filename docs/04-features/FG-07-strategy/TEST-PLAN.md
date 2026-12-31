@@ -1,5 +1,7 @@
 # FG-07 · Rencana pengujian
 
+USER mengelola satu bisnis. Server menetapkan business_id dari sesi aktif. Tolak akses lintas bisnis sebelum membaca atau menulis.
+
 - **Unit**: validasi menentukan target margin dan tenggat, aturan BR-STR-001, konflik versi, dan idempotency key.
 - **Integrasi**: constraint persistence, isolasi tenant, transaksi atomik, dan dependensi FG-18.
 - **E2E**: jalankan [UF-STR-001](USER-FLOWS.md) sebagai pemilik; pastikan rencana mencatat selisih dari margin awal terlihat setelah pembacaan ulang.

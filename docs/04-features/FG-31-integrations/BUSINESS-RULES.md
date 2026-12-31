@@ -1,5 +1,7 @@
 # FG-31 · Aturan bisnis
 
+USER mengelola satu bisnis. Server menetapkan business_id dari sesi aktif. Tolak akses lintas bisnis sebelum membaca atau menulis.
+
 ## BR-INT-001
 
 Jika penyedia meminta izin tulis, hentikan proses pada `pending`. Jangan terbitkan `integrations.connected.v1`.

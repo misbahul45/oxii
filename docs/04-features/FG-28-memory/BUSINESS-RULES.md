@@ -1,5 +1,7 @@
 # FG-28 · Aturan bisnis
 
+USER mengelola satu bisnis. Server menetapkan business_id dari sesi aktif. Tolak akses lintas bisnis sebelum membaca atau menulis.
+
 ## BR-MEM-001
 
 Jika bukti tidak lagi tersedia, hentikan proses pada `candidate`. Jangan terbitkan `memory.confirmed.v1`.

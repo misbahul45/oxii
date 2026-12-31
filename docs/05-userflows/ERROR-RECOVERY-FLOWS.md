@@ -1,6 +1,8 @@
 # Pemulihan per alur
 
-Daftar ini memuat 87 kondisi error dan langkah pemulihan yang direncanakan. [Registry alur](../registry/user-flows.json) menjadi sumber canonical. Respons yang diusulkan belum membuktikan perilaku aplikasi.
+Tabel di bawah adalah baseline historis untuk 87 kondisi error. [Registry alur](../registry/user-flows.json) tetap menjadi sumber canonical. Gunakan [state dan pemulihan dua peran](TWO-ROLE-USER-FLOWS.md) sebagai acuan target.
+
+Pemulihan untuk `UF-WSP-001`, `UF-WSP-002`, `UF-TEM-001`, `UF-TEM-002`, dan `UF-INB-002` tidak lagi berlaku karena flow terkait retired. Respons lain tetap merupakan usulan sampai dibuktikan oleh aplikasi.
 
 | id | feature | error | recovery |
 |---|---|---|---|

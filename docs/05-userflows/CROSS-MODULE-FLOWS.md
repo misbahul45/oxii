@@ -2,6 +2,8 @@
 
 Alur berikut menjelaskan tanggung jawab dan batas persetujuan. Flow ID WF mengelompokkan journey lintas feature; setiap langkah feature tetap memakai UF/BR/API/EVT pada registry feature.
 
+Tabel ini adalah baseline historis. Gunakan [alur lintas modul dua peran](TWO-ROLE-USER-FLOWS.md) sebagai acuan aktif. Dokumen target mensuperses workspace, membership, multi-person approval, dan pembagian actor lama yang bertentangan. `WF-001` dan `WF-012` berstatus retired pada target.
+
 ### WF-001 — Aktivasi usaha
 
 **Aktor:** pemilik. **Hasil:** workspace aktif dengan profil usaha yang telah dikonfirmasi.

@@ -1,8 +1,13 @@
 # FG-27 · Spesifikasi produk
 
+USER mengelola satu bisnis. Server menetapkan business_id dari sesi aktif. Tolak akses lintas bisnis sebelum membaca atau menulis.
+
+- TASK-KGR-001 · PM · relasi menyertakan bukti yang dapat dibuka
+- TASK-KGR-002 · PM · tautan graph dibuat setelah identitas dan bukti dipastikan
+
 ## Masalah dan hasil
 
-editor perlu menautkan produk ke sumber pengetahuan. Hasil yang harus diamati adalah **relasi menyertakan bukti yang dapat dibuka**. Fitur bekerja pada tenant aktif dan menyatakan bila data tidak cukup atau berubah.
+USER perlu menautkan produk ke sumber pengetahuan. Hasil yang harus diamati adalah **relasi menyertakan bukti yang dapat dibuka**. Fitur bekerja pada tenant aktif dan menyatakan bila data tidak cukup atau berubah.
 
 ## Alur dan batas
 

@@ -1,8 +1,13 @@
 # FG-31 · Kriteria penerimaan
 
+USER mengelola satu bisnis. Server menetapkan business_id dari sesi aktif. Tolak akses lintas bisnis sebelum membaca atau menulis.
+
+- TASK-INT-001 · D3 · koneksi mencatat cakupan dan waktu persetujuan
+- TASK-INT-002 · D3 · rujukan kredensial dicabut dan sinkronisasi berikutnya berhenti
+
 ## Alur utama
 
-- **REQ-INT-001** · pemilik dapat mengizinkan koneksi baca katalog; sistem menghasilkan **koneksi mencatat cakupan dan waktu persetujuan** dalam tenant dan versi data yang dipilih.
+- **REQ-INT-001** · USER dapat mengizinkan koneksi baca katalog; sistem menghasilkan **koneksi mencatat cakupan dan waktu persetujuan** dalam bisnis sendiri pada versi yang diperiksa.
 - Sistem membaca ulang sumber otoritatif sebelum menampilkan hasil sebagai berhasil.
 
 ## Batas dan pemulihan
@@ -17,6 +22,6 @@ BDD membuktikan jalur diterima, validasi, otorisasi, dan retry. Spesifikasi teta
 
 ## REQ-INT-002 · memutus koneksi penyedia eksternal
 
-- pemilik dapat memutus koneksi penyedia eksternal; hasil baca ulang adalah **rujukan kredensial dicabut dan sinkronisasi berikutnya berhenti**.
+- USER dapat memutus koneksi penyedia eksternal; hasil baca ulang adalah **rujukan kredensial dicabut dan sinkronisasi berikutnya berhenti**.
 - Jika sinkronisasi aktif belum berhenti dengan aman, state sebelumnya tetap utuh dan alasan penolakan dapat ditindaklanjuti.
 - Retry memakai `Idempotency-Key`; request/correlation ID tetap membedakan percobaan.

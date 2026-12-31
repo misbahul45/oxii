@@ -87,7 +87,7 @@ export function ExecutionPage() {
     return (
       <main className="flex flex-1 flex-col items-center justify-center py-12">
         <Loader2 className="size-6 animate-spin text-primary" aria-hidden="true" />
-        <p role="status">Memuat ruang kerja…</p>
+        <p role="status">Memuat bisnis…</p>
       </main>
     )
   }
@@ -97,13 +97,13 @@ export function ExecutionPage() {
       <main className="flex-1 p-6">
         <div className="mx-auto max-w-3xl">
           <ErrorState
-            title="Ruang kerja aktif tidak tersedia"
+            title="Bisnis belum dapat dimuat"
             description={errorMessage(
               workspaceQuery.error,
-              'Pilih ruang kerja aktif terlebih dahulu sebelum menjalankan eksekusi.',
+              'Muat ulang data bisnis dari sesi Anda.',
             )}
-            retryHref="/workspaces/switch"
-            retryLabel="Ganti ruang kerja"
+            onRetry={() => workspaceQuery.refetch()}
+            retryLabel="Coba lagi"
           />
         </div>
       </main>
@@ -114,7 +114,7 @@ export function ExecutionPage() {
     <main className="flex flex-1 flex-col gap-6 p-6">
       <PageHeader
         title="Eksekusi"
-        description={`Eksekusi aksi yang sudah disetujui untuk ruang kerja ${workspaceQuery.data?.name ?? workspaceSlug}. Persetujuan, versi kebijakan, dan harga terbaru selalu divalidasi ulang.`}
+        description={`Eksekusi aksi yang sudah disetujui untuk bisnis ${workspaceQuery.data?.name ?? workspaceSlug}. Persetujuan, versi kebijakan, dan harga terbaru selalu divalidasi ulang.`}
       />
 
       <Card>
@@ -160,8 +160,8 @@ export function ExecutionPage() {
               <Badge variant="secondary">{retried?.status ?? execution.status}</Badge>
             </CardTitle>
             <CardDescription>
-              Keputusan {execution.decision_id} · versi kebijakan {execution.policy_version} ·
-              harga {execution.result.from_amount} menjadi {execution.result.to_amount} (
+              Keputusan {execution.decision_id} · versi kebijakan {execution.policy_version} · harga{' '}
+              {execution.result.from_amount} menjadi {execution.result.to_amount} (
               {execution.result.reason}).
             </CardDescription>
           </CardHeader>

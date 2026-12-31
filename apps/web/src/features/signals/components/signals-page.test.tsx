@@ -35,7 +35,12 @@ beforeEach(() => {
     data: undefined,
     error: null,
   })
-  useAckMock.mockReturnValue({ mutate: ackMutateMock, isPending: false, data: undefined, error: null })
+  useAckMock.mockReturnValue({
+    mutate: ackMutateMock,
+    isPending: false,
+    data: undefined,
+    error: null,
+  })
 })
 
 afterEach(() => {
@@ -44,6 +49,15 @@ afterEach(() => {
 })
 
 describe('SignalsPage', () => {
+  it('retries the current business without offering a switch', async () => {
+    const refetch = vi.fn()
+    useCurrentWorkspaceMock.mockReturnValue({ data: undefined, error: null, refetch })
+    render(<SignalsPage />)
+    expect(screen.queryByRole('link')).toBeNull()
+    await userEvent.click(screen.getByRole('button', { name: 'Coba lagi' }))
+    expect(refetch).toHaveBeenCalledOnce()
+  })
+
   it('reviews a revenue decline signal for comparable periods', async () => {
     const user = userEvent.setup()
     render(<SignalsPage />)

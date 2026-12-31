@@ -1,8 +1,13 @@
 # FG-21 · Spesifikasi produk
 
+USER mengelola satu bisnis. Server menetapkan business_id dari sesi aktif. Tolak akses lintas bisnis sebelum membaca atau menulis.
+
+- TASK-ACT-001 · PM · usulan berversi menunggu keputusan tanpa efek eksternal
+- TASK-ACT-002 · PM · usulan dibatalkan dan tidak dapat masuk antrean eksekusi
+
 ## Masalah dan hasil
 
-manajer perlu mengajukan perubahan harga beserta alasan. Hasil yang harus diamati adalah **usulan berversi menunggu keputusan tanpa efek eksternal**. Fitur bekerja pada tenant aktif dan menyatakan bila data tidak cukup atau berubah.
+USER perlu mengajukan perubahan harga beserta alasan. Hasil yang harus diamati adalah **usulan berversi menunggu keputusan tanpa efek eksternal**. Fitur bekerja pada tenant aktif dan menyatakan bila data tidak cukup atau berubah.
 
 ## Alur dan batas
 

@@ -1,6 +1,8 @@
 # Registri event
 
-Indeks ini memuat 87 event berversi yang diusulkan. [Registry machine-readable](../registry/events.json) menjadi sumber canonical. Nama event tidak menyatakan bahwa event telah diterbitkan saat runtime.
+Tabel di bawah adalah baseline historis untuk 87 event berversi. [Registry machine-readable](../registry/events.json) tetap menjadi sumber canonical. Gunakan [skema event dan penyedia dua peran](TWO-ROLE-PROVIDER-SCHEMAS.md) sebagai acuan target.
+
+`EVT-WSP-001`, `EVT-WSP-002`, `EVT-TEM-001`, `EVT-TEM-002`, dan `EVT-INB-002` berstatus retired untuk consumer baru. Riwayat event lama tetap dapat diaudit. Nama event tidak menyatakan bahwa event telah diterbitkan saat runtime.
 
 | id | feature | event |
 |---|---|---|

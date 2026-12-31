@@ -1,5 +1,10 @@
 # FG-34 · Rencana implementasi
 
+USER mengelola satu bisnis. Server menetapkan business_id dari sesi aktif. Tolak akses lintas bisnis sebelum membaca atau menulis.
+
+- TASK-POL-001 · D1 · versi kebijakan baru berlaku untuk usulan berikutnya
+- TASK-POL-002 · D1 · evaluasi baru memakai revisi aktif dan keputusan lama tetap dapat diaudit
+
 ## Metadata fitur
 
 - AUTOMATION POLICY; domain POL; fase P05; P0; cakupan CORE.
@@ -8,7 +13,7 @@
 
 ## Tujuan, pengguna, masalah, dan nilai bisnis
 
-Tujuan: menetapkan batas persetujuan pengeluaran. Aktor sasaran: pemilik. Nilai bisnis dan kriteria penerimaan terperinci dicatat pada setiap story di bawah.
+Tujuan: menetapkan batas persetujuan pengeluaran. Aktor sasaran: USER. Nilai bisnis dan kriteria penerimaan terperinci dicatat pada setiap story di bawah.
 
 ## Cakupan inti, lanjutan, dan tingkat lanjut
 
@@ -38,7 +43,7 @@ Tujuan: menetapkan batas persetujuan pengeluaran. Aktor sasaran: pemilik. Nilai 
 
 ## Database, transaksi, API, dan event
 
-- Dependensi hard: FG-33; khusus kontrak: tidak ada.
+- Dependensi hard: FG-04; khusus kontrak: tidak ada.
 - Entitas policy_versions; API API-POL-001, API-POL-002; event EVT-POL-001, EVT-POL-002.
 - Baca DATA-MODEL untuk key, FK, constraint, index, retensi dan pola akses. Perubahan schema hanya melalui Alembic; efek/audit/outbox terkait tetap konsisten dalam transaksi.
 
@@ -64,12 +69,12 @@ Acceptance setiap task di bawah menunjukkan hasil teramati dan batas kegagalanny
 
 **Metadata.** US-POL-001; P0; 5 poin relatif; Backend Engineer; NOT_STARTED; usulan sprint P5-34; target branch feat/fg34-task-pol-001-automation-policy.
 **Tujuan/nilai bisnis.** menetapkan batas persetujuan pengeluaran; versi kebijakan baru berlaku untuk usulan berikutnya.
-**Dependensi.** FG-33; contract-only edges tidak ada.
+**Dependensi.** FG-04; contract-only edges tidak ada.
 **Spesifikasi terkait.** 04-features/FG-34-automation-policy/README.md; flow UF-POL-001; BDD BDD-POL-001, BDD-POL-002, BDD-POL-003, BDD-POL-004; rules BR-POL-001, BR-POL-002.
 **File existing untuk diperiksa.** apps/api/main.py, apps/api/oxii/core/database.py, apps/api/oxii/api/auth_router.py, apps/api/oxii/modules/auth/service.py, apps/api/oxii/modules/auth/repository.py, apps/api/oxii/modules/foundation/models.py, apps/api/oxii/modules/jobs/policies.py, apps/api/oxii/modules/agents/registry.py, apps/api/oxii/modules/approvals/__init__.py, apps/api/oxii/modules/knowledge/__init__.py, apps/api/oxii/modules/orchestration/graph.py, apps/web/src/app/layout.tsx, apps/web/src/app/(auth)/login/page.tsx, apps/web/src/features/auth/api/auth.api.ts, apps/web/src/features/dashboard/components/dashboard-page.tsx, apps/web/src/features/copilot/components/copilot-page.tsx, apps/web/src/features/jobs/hooks/use-jobs.ts, apps/web/src/lib/api/backend.ts, apps/web/src/proxy.ts, apps/api/tests/unit/test_api.py, apps/api/tests/test_foundation.py.
 **Kandidat file mendatang.** Gunakan kembali apps/api/oxii/modules/approvals/ bila sesuai dengan kepemilikan domain; kandidat file baru hanya ditambahkan setelah pendaftaran route aktual diperiksa. Reuse existing auth module and login route for FG-02, dashboard for FG-05, copilot for FG-06, jobs/orchestration for execution paths. Kandidat web feature apps/web/src/features/automation-policy/ dan route di apps/web/src/app/; verifikasi sebelum membuatnya dan jangan menduplikasi module yang sudah ada.
 **Persyaratan database.** policy_versions; exact fields/constraints from DATA-MODEL; tenant scoped; schema change via Alembic only.
-**Kriteria penerimaan.** US-POL-001 diterima bila pemilik dapat menetapkan batas persetujuan pengeluaran dan sistem membuktikan versi kebijakan baru berlaku untuk usulan berikutnya. Jika nilai ambang negatif, tidak ada efek parsial. Aktor/tenant tanpa izin ditolak; retry dengan ID sama tidak menggandakan efek.
+**Kriteria penerimaan.** US-POL-001 diterima bila USER dapat menetapkan batas persetujuan pengeluaran dan sistem membuktikan versi kebijakan baru berlaku untuk usulan berikutnya. Jika nilai ambang negatif, tidak ada efek parsial. Aktor/tenant tanpa izin ditolak; retry dengan ID sama tidak menggandakan efek.
 **Unit/integration/E2E/performance tests.** UT UT-POL-001; IT IT-POL-001; E2E E2E-POL-001; K6 K6-POL-001.
 **Urutan implementasi.** Gunakan checklist bersama di bawah; bekukan contract dan failure behavior; tambahkan failing behavior test; ubah layer pemilik sekecil mungkin; verifikasi sukses/penolakan/retry/tenant; sinkronkan consumer.
 **Perintah verifikasi.** Jalankan command yang relevan dalam Docker. E2E memakai service e2e pada testing profile. Perintah terpisah dicantumkan pada rujukan di bawah.
@@ -79,12 +84,12 @@ Acceptance setiap task di bawah menunjukkan hasil teramati dan batas kegagalanny
 
 **Metadata.** US-POL-002; P0; 3 poin relatif; Backend Engineer; NOT_STARTED; usulan sprint P5-02; target branch feat/fg34-task-pol-002-activate-a-new-policy-revision.
 **Tujuan/nilai bisnis.** mengaktifkan revisi kebijakan baru; evaluasi baru memakai revisi aktif dan keputusan lama tetap dapat diaudit.
-**Dependensi.** FG-33; contract-only edges tidak ada.
+**Dependensi.** FG-04; contract-only edges tidak ada.
 **Spesifikasi terkait.** 04-features/FG-34-automation-policy/USER-FLOWS.md; flow UF-POL-002; BDD BDD-POL-005, BDD-POL-006; rules BR-POL-001, BR-POL-002.
 **File existing untuk diperiksa.** apps/api/main.py, apps/api/oxii/core/database.py, apps/api/oxii/api/auth_router.py, apps/api/oxii/modules/auth/service.py, apps/api/oxii/modules/auth/repository.py, apps/api/oxii/modules/foundation/models.py, apps/api/oxii/modules/jobs/policies.py, apps/api/oxii/modules/agents/registry.py, apps/api/oxii/modules/approvals/__init__.py, apps/api/oxii/modules/knowledge/__init__.py, apps/api/oxii/modules/orchestration/graph.py, apps/web/src/app/layout.tsx, apps/web/src/app/(auth)/login/page.tsx, apps/web/src/features/auth/api/auth.api.ts, apps/web/src/features/dashboard/components/dashboard-page.tsx, apps/web/src/features/copilot/components/copilot-page.tsx, apps/web/src/features/jobs/hooks/use-jobs.ts, apps/web/src/lib/api/backend.ts, apps/web/src/proxy.ts, apps/api/tests/unit/test_api.py, apps/api/tests/test_foundation.py.
 **Kandidat file mendatang.** Gunakan kembali apps/api/oxii/modules/approvals/ bila sesuai dengan kepemilikan domain; kandidat file baru hanya ditambahkan setelah pendaftaran route aktual diperiksa. Reuse existing auth module and login route for FG-02, dashboard for FG-05, copilot for FG-06, jobs/orchestration for execution paths. Kandidat web feature apps/web/src/features/automation-policy/ dan route di apps/web/src/app/; verifikasi sebelum membuatnya dan jangan menduplikasi module yang sudah ada.
 **Persyaratan database.** policy_versions; exact fields/constraints from DATA-MODEL; tenant scoped; schema change via Alembic only.
-**Kriteria penerimaan.** UF-POL-002 terpenuhi bila pemilik dapat mengaktifkan revisi kebijakan baru dan hasilnya evaluasi baru memakai revisi aktif dan keputusan lama tetap dapat diaudit. Jika revisi tidak valid atau penyetuju tidak berwenang, kondisi sebelumnya tetap utuh; retry tidak menggandakan efek.
+**Kriteria penerimaan.** UF-POL-002 terpenuhi bila USER dapat mengaktifkan revisi kebijakan baru dan hasilnya evaluasi baru memakai revisi aktif dan keputusan lama tetap dapat diaudit. Jika revisi tidak valid atau penyetuju tidak berwenang, kondisi sebelumnya tetap utuh; retry tidak menggandakan efek.
 **Unit/integration/E2E/performance tests.** UT UT-POL-002; IT IT-POL-002; E2E E2E-POL-002; K6 K6-POL-002.
 **Urutan implementasi.** Gunakan checklist bersama di bawah; bekukan contract dan failure behavior; tambahkan failing behavior test; ubah layer pemilik sekecil mungkin; verifikasi sukses/penolakan/retry/tenant; sinkronkan consumer.
 **Perintah verifikasi.** Jalankan command yang relevan dalam Docker. E2E memakai service e2e pada testing profile. Perintah terpisah dicantumkan pada rujukan di bawah.

@@ -107,6 +107,7 @@ class ReviewSignal(Command):
             "baseline_value": baseline.value,
             "current_value": current.value,
             "change": decline.change,
+            "decline_bps": -decline.change * 10000 // baseline.value,
             "timezone": timezone,
             "currency": CURRENCY,
         }
@@ -132,5 +133,9 @@ class ReviewSignal(Command):
 
     async def apply(self, ctx: Context) -> dict[str, Any]:
         record = await self.calculate(ctx)
-        await ctx.put("alerts", UUID(record["alert_id"]), record)
+        alert_id = UUID(record["alert_id"])
+        evidence_id = uuid5(alert_id, str(record["evidence_version"]))
+        if record["status"] == "reviewed":
+            await ctx.put("signal_evidence", evidence_id, dict(record))
+        await ctx.put("alerts", alert_id, record)
         return record

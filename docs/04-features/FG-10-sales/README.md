@@ -1,5 +1,7 @@
 # FG-10 · SALES AND ORDER MANAGEMENT
 
+USER mengelola satu bisnis. Server menetapkan business_id dari sesi aktif. Tolak akses lintas bisnis sebelum membaca atau menulis.
+
 Sebagai kasir, saya ingin mengonfirmasi dua unit produk dalam pesanan, agar pesanan menyimpan harga saat konfirmasi dan reservasi dua unit.
 
 **Fase:** 2 · **Prioritas:** P0 · **Status:** spesifikasi draft

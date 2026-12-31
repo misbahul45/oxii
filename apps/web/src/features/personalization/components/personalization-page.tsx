@@ -1,7 +1,7 @@
 'use client'
 
 import { ArrowDown, ArrowUp, Loader2 } from 'lucide-react'
-import { useEffect, useState } from 'react'
+import { useState } from 'react'
 
 import { ErrorState } from '@/components/shared/error-state'
 import { PageHeader } from '@/components/shared/page-header'
@@ -18,7 +18,7 @@ import {
   useSavePreferences,
 } from '../hooks/use-personalization'
 import {
-  PERSONALIZATION_CARDS,
+  type PersonalizationPreferences,
   personalizationSaveBodySchema,
   type PersonalizationCard,
 } from '../schemas/personalization.schema'
@@ -41,20 +41,73 @@ export function PersonalizationPage() {
   const workspaceQuery = useCurrentWorkspace()
   const workspaceSlug = workspaceQuery.data?.workspace_slug
   const preferencesQuery = usePreferences(workspaceSlug)
+  if (workspaceQuery.isLoading || preferencesQuery.isLoading) {
+    return (
+      <main className="flex flex-1 flex-col items-center justify-center py-12">
+        <Loader2 className="size-6 animate-spin text-primary" aria-hidden="true" />
+        <p role="status">Memuat preferensi…</p>
+      </main>
+    )
+  }
+
+  if (workspaceQuery.error || !workspaceSlug) {
+    return (
+      <main className="flex-1 p-6">
+        <div className="mx-auto max-w-3xl">
+          <ErrorState
+            title="Bisnis belum dapat dimuat"
+            description={errorMessage(
+              workspaceQuery.error,
+              'Muat ulang data bisnis dari sesi Anda.',
+            )}
+            onRetry={() => workspaceQuery.refetch()}
+            retryLabel="Coba lagi"
+          />
+        </div>
+      </main>
+    )
+  }
+
+  if (preferencesQuery.error || !preferencesQuery.data) {
+    return (
+      <main className="flex-1 p-6">
+        <div className="mx-auto max-w-3xl">
+          <ErrorState
+            title="Preferensi tidak dapat dimuat"
+            description={errorMessage(preferencesQuery.error, 'Coba muat ulang preferensi.')}
+            onRetry={() => preferencesQuery.refetch()}
+          />
+        </div>
+      </main>
+    )
+  }
+
+  const preferences = preferencesQuery.data
+  return (
+    <PreferencesForm
+      key={JSON.stringify([workspaceSlug, preferences.user_id, preferences.version])}
+      workspaceSlug={workspaceSlug}
+      businessName={workspaceQuery.data?.name ?? workspaceSlug}
+      preferences={preferences}
+    />
+  )
+}
+
+function PreferencesForm({
+  workspaceSlug,
+  businessName,
+  preferences,
+}: {
+  workspaceSlug: string
+  businessName: string
+  preferences: PersonalizationPreferences
+}) {
   const saveMutation = useSavePreferences()
   const resetMutation = useResetPreferences()
-  const [order, setOrder] = useState<PersonalizationCard[]>([...PERSONALIZATION_CARDS])
-  const [density, setDensity] = useState<'comfortable' | 'compact'>('comfortable')
+  const [order, setOrder] = useState<PersonalizationCard[]>(preferences.card_order)
+  const [density, setDensity] = useState(preferences.density)
   const [formError, setFormError] = useState<string | null>(null)
   const [confirmingReset, setConfirmingReset] = useState(false)
-  const preferences = preferencesQuery.data
-
-  useEffect(() => {
-    if (preferences) {
-      setOrder(preferences.card_order)
-      setDensity(preferences.density)
-    }
-  }, [preferences])
 
   function move(index: number, delta: number) {
     setOrder((current) => {
@@ -68,7 +121,6 @@ export function PersonalizationPage() {
   }
 
   function handleSave() {
-    if (!workspaceSlug) return
     setFormError(null)
     const parsed = personalizationSaveBodySchema.safeParse({
       workspace_slug: workspaceSlug,
@@ -89,59 +141,17 @@ export function PersonalizationPage() {
   }
 
   function handleReset() {
-    if (!workspaceSlug || !preferences) return
     resetMutation.mutate({
       body: { workspace_slug: workspaceSlug, expected_version: preferences.version },
       idempotencyKey: crypto.randomUUID(),
     })
   }
 
-  if (workspaceQuery.isLoading || preferencesQuery.isLoading) {
-    return (
-      <main className="flex flex-1 flex-col items-center justify-center py-12">
-        <Loader2 className="size-6 animate-spin text-primary" aria-hidden="true" />
-        <p role="status">Memuat preferensi…</p>
-      </main>
-    )
-  }
-
-  if (workspaceQuery.error || !workspaceSlug) {
-    return (
-      <main className="flex-1 p-6">
-        <div className="mx-auto max-w-3xl">
-          <ErrorState
-            title="Ruang kerja aktif tidak tersedia"
-            description={errorMessage(
-              workspaceQuery.error,
-              'Pilih ruang kerja aktif terlebih dahulu sebelum membuka personalisasi.',
-            )}
-            retryHref="/workspaces/switch"
-            retryLabel="Ganti ruang kerja"
-          />
-        </div>
-      </main>
-    )
-  }
-
-  if (preferencesQuery.error) {
-    return (
-      <main className="flex-1 p-6">
-        <div className="mx-auto max-w-3xl">
-          <ErrorState
-            title="Preferensi tidak dapat dimuat"
-            description={errorMessage(preferencesQuery.error, 'Coba muat ulang preferensi.')}
-            onRetry={() => preferencesQuery.refetch()}
-          />
-        </div>
-      </main>
-    )
-  }
-
   return (
     <main className="flex flex-1 flex-col gap-6 p-6">
       <PageHeader
         title="Personalisasi"
-        description={`Urutan kartu dan kepadatan tampilan untuk ${workspaceQuery.data?.name ?? workspaceSlug}. Preferensi hanya berlaku bagi pengguna ini dan tidak mengubah data usaha.`}
+        description={`Urutan kartu dan kepadatan tampilan untuk ${businessName}. Preferensi hanya berlaku bagi pengguna ini dan tidak mengubah data usaha.`}
       />
 
       <Card>
@@ -199,20 +209,14 @@ export function PersonalizationPage() {
               id="personalization-density"
               className="rounded-md border bg-background px-3 py-2 text-sm"
               value={density}
-              onChange={(event) =>
-                setDensity(event.target.value as 'comfortable' | 'compact')
-              }
+              onChange={(event) => setDensity(event.target.value as 'comfortable' | 'compact')}
             >
               <option value="comfortable">Nyaman</option>
               <option value="compact">Ringkas</option>
             </select>
           </div>
           <div className="flex flex-wrap gap-2">
-            <Button
-              type="button"
-              disabled={saveMutation.isPending}
-              onClick={handleSave}
-            >
+            <Button type="button" disabled={saveMutation.isPending} onClick={handleSave}>
               {saveMutation.isPending ? 'Menyimpan…' : 'Simpan preferensi'}
             </Button>
             {confirmingReset ? (

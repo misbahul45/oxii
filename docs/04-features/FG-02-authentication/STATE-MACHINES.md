@@ -1,5 +1,7 @@
 # FG-02 · STATE-MACHINES
 
+Pendaftaran publik selalu USER. ADMIN diprovisikan secara internal.
+
 SM-AUT-001 · Siklus interaksi authentication
 
 ```mermaid
@@ -60,3 +62,7 @@ stateDiagram-v2
 ```
 
 Implementasi menolak transisi dengan 409 `ACCOUNT_OWNERSHIP_CONFLICT` bila pemilik aktif tinggal satu, lalu mencabut semua sesi dan token terbuka dengan retensi 30 hari pada audit.
+
+- SM-IDN-001 · requested → verified jika ADMIN hanya melalui provisioning internal, anggota lama tanpa kepemilikan dikarantina. Jika gagal, tolak tanpa efek.
+
+- SM-SES-001 · requested → verified jika Token lama ditolak dan seed berulang tidak membuat bisnis tambahan. Jika gagal, tolak tanpa efek.

@@ -244,7 +244,9 @@
       "E2E-WSP-001",
       "K6-WSP-001"
     ],
-    "flow": "UF-WSP-001"
+    "flow": "UF-WSP-001",
+    "lifecycle": "RETIRED",
+    "reason": "Satu USER mengelola satu bisnis tanpa pemilihan, undangan atau penugasan staf."
   },
   {
     "id": "BDD-WSP-002",
@@ -257,7 +259,9 @@
       "E2E-WSP-001",
       "K6-WSP-001"
     ],
-    "flow": "UF-WSP-001"
+    "flow": "UF-WSP-001",
+    "lifecycle": "RETIRED",
+    "reason": "Satu USER mengelola satu bisnis tanpa pemilihan, undangan atau penugasan staf."
   },
   {
     "id": "BDD-WSP-003",
@@ -270,7 +274,9 @@
       "E2E-WSP-001",
       "K6-WSP-001"
     ],
-    "flow": "UF-WSP-001"
+    "flow": "UF-WSP-001",
+    "lifecycle": "RETIRED",
+    "reason": "Satu USER mengelola satu bisnis tanpa pemilihan, undangan atau penugasan staf."
   },
   {
     "id": "BDD-WSP-004",
@@ -283,7 +289,9 @@
       "E2E-WSP-001",
       "K6-WSP-001"
     ],
-    "flow": "UF-WSP-001"
+    "flow": "UF-WSP-001",
+    "lifecycle": "RETIRED",
+    "reason": "Satu USER mengelola satu bisnis tanpa pemilihan, undangan atau penugasan staf."
   },
   {
     "id": "BDD-CMD-001",
@@ -621,7 +629,9 @@
       "E2E-INB-001",
       "K6-INB-001"
     ],
-    "flow": "UF-INB-001"
+    "flow": "UF-INB-001",
+    "lifecycle": "RETIRED",
+    "reason": "Satu USER mengelola satu bisnis tanpa pemilihan, undangan atau penugasan staf."
   },
   {
     "id": "BDD-INB-003",
@@ -1173,7 +1183,7 @@
     "id": "BDD-APR-001",
     "feature": "FG-22",
     "file": "04-features/FG-22-approval/bdd/core.feature",
-    "expected": "keputusan terikat pada versi dan identitas penyetuju",
+    "expected": "sistem memvalidasi identitas USER, kepemilikan bisnis, status akun, kebijakan, dan payload",
     "tests": [
       "UT-APR-001",
       "IT-APR-001",
@@ -1186,7 +1196,7 @@
     "id": "BDD-APR-002",
     "feature": "FG-22",
     "file": "04-features/FG-22-approval/bdd/core.feature",
-    "expected": "kondisi sebelumnya tetap utuh dan penolakan dapat ditindaklanjuti",
+    "expected": "sistem menolak konfirmasi tanpa efek samping atau kebocoran data",
     "tests": [
       "UT-APR-001",
       "IT-APR-001",
@@ -1199,7 +1209,7 @@
     "id": "BDD-APR-003",
     "feature": "FG-22",
     "file": "04-features/FG-22-approval/bdd/core.feature",
-    "expected": "sistem menolak operasi tanpa efek samping atau kebocoran data",
+    "expected": "sistem menolak konfirmasi karena ADMIN bukan USER pemilik bisnis",
     "tests": [
       "UT-APR-001",
       "IT-APR-001",
@@ -1212,7 +1222,7 @@
     "id": "BDD-APR-004",
     "feature": "FG-22",
     "file": "04-features/FG-22-approval/bdd/core.feature",
-    "expected": "hasil sebelumnya dikembalikan tanpa efek kedua",
+    "expected": "sistem menolak eksekusi dan meminta konfirmasi baru",
     "tests": [
       "UT-APR-001",
       "IT-APR-001",
@@ -1752,7 +1762,9 @@
       "E2E-TEM-001",
       "K6-TEM-001"
     ],
-    "flow": "UF-TEM-001"
+    "flow": "UF-TEM-001",
+    "lifecycle": "RETIRED",
+    "reason": "Satu USER mengelola satu bisnis tanpa pemilihan, undangan atau penugasan staf."
   },
   {
     "id": "BDD-TEM-002",
@@ -1765,7 +1777,9 @@
       "E2E-TEM-001",
       "K6-TEM-001"
     ],
-    "flow": "UF-TEM-001"
+    "flow": "UF-TEM-001",
+    "lifecycle": "RETIRED",
+    "reason": "Satu USER mengelola satu bisnis tanpa pemilihan, undangan atau penugasan staf."
   },
   {
     "id": "BDD-TEM-003",
@@ -1778,7 +1792,9 @@
       "E2E-TEM-001",
       "K6-TEM-001"
     ],
-    "flow": "UF-TEM-001"
+    "flow": "UF-TEM-001",
+    "lifecycle": "RETIRED",
+    "reason": "Satu USER mengelola satu bisnis tanpa pemilihan, undangan atau penugasan staf."
   },
   {
     "id": "BDD-TEM-004",
@@ -1791,7 +1807,9 @@
       "E2E-TEM-001",
       "K6-TEM-001"
     ],
-    "flow": "UF-TEM-001"
+    "flow": "UF-TEM-001",
+    "lifecycle": "RETIRED",
+    "reason": "Satu USER mengelola satu bisnis tanpa pemilihan, undangan atau penugasan staf."
   },
   {
     "id": "BDD-POL-001",
@@ -2194,7 +2212,9 @@
       "E2E-WSP-002",
       "K6-WSP-002"
     ],
-    "flow": "UF-WSP-002"
+    "flow": "UF-WSP-002",
+    "lifecycle": "RETIRED",
+    "reason": "Satu USER mengelola satu bisnis tanpa pemilihan, undangan atau penugasan staf."
   },
   {
     "id": "BDD-WSP-006",
@@ -2207,7 +2227,9 @@
       "E2E-WSP-002",
       "K6-WSP-002"
     ],
-    "flow": "UF-WSP-002"
+    "flow": "UF-WSP-002",
+    "lifecycle": "RETIRED",
+    "reason": "Satu USER mengelola satu bisnis tanpa pemilihan, undangan atau penugasan staf."
   },
   {
     "id": "BDD-CMD-005",
@@ -2376,7 +2398,9 @@
       "E2E-INB-002",
       "K6-INB-002"
     ],
-    "flow": "UF-INB-002"
+    "flow": "UF-INB-002",
+    "lifecycle": "RETIRED",
+    "reason": "Satu USER mengelola satu bisnis tanpa pemilihan, undangan atau penugasan staf."
   },
   {
     "id": "BDD-INB-006",
@@ -2389,7 +2413,9 @@
       "E2E-INB-002",
       "K6-INB-002"
     ],
-    "flow": "UF-INB-002"
+    "flow": "UF-INB-002",
+    "lifecycle": "RETIRED",
+    "reason": "Satu USER mengelola satu bisnis tanpa pemilihan, undangan atau penugasan staf."
   },
   {
     "id": "BDD-CUS-005",
@@ -2948,7 +2974,9 @@
       "E2E-TEM-002",
       "K6-TEM-002"
     ],
-    "flow": "UF-TEM-002"
+    "flow": "UF-TEM-002",
+    "lifecycle": "RETIRED",
+    "reason": "Satu USER mengelola satu bisnis tanpa pemilihan, undangan atau penugasan staf."
   },
   {
     "id": "BDD-TEM-006",
@@ -2961,7 +2989,9 @@
       "E2E-TEM-002",
       "K6-TEM-002"
     ],
-    "flow": "UF-TEM-002"
+    "flow": "UF-TEM-002",
+    "lifecycle": "RETIRED",
+    "reason": "Satu USER mengelola satu bisnis tanpa pemilihan, undangan atau penugasan staf."
   },
   {
     "id": "BDD-POL-005",
@@ -3365,5 +3395,225 @@
       "K6-AUT-006"
     ],
     "flow": "UF-AUT-006"
+  },
+  {
+    "id": "BDD-IDN-001",
+    "feature": "FG-02",
+    "file": "04-features/FG-02-authentication/bdd/identity.feature",
+    "expected": "ADMIN hanya melalui provisioning internal, anggota lama tanpa kepemilikan dikarantina",
+    "tests": [
+      "UT-IDN-001",
+      "IT-IDN-001",
+      "E2E-IDN-001"
+    ],
+    "flow": "UF-IDN-001"
+  },
+  {
+    "id": "BDD-SES-001",
+    "feature": "FG-02",
+    "file": "04-features/FG-02-authentication/bdd/sessions.feature",
+    "expected": "Token lama ditolak dan seed berulang tidak membuat bisnis tambahan",
+    "tests": [
+      "UT-SES-001",
+      "IT-SES-001",
+      "E2E-SES-001"
+    ],
+    "flow": "UF-SES-001"
+  },
+  {
+    "id": "BDD-BIZ-001",
+    "feature": "FG-04",
+    "file": "04-features/FG-04-workspace/bdd/business.feature",
+    "expected": "Dua registrasi serentak menghasilkan satu bisnis, akses silang ditolak",
+    "tests": [
+      "UT-BIZ-001",
+      "IT-BIZ-001",
+      "E2E-BIZ-001"
+    ],
+    "flow": "UF-BIZ-001"
+  },
+  {
+    "id": "BDD-PRF-001",
+    "feature": "FG-04",
+    "file": "04-features/FG-04-workspace/bdd/profile.feature",
+    "expected": "Profil tersimpan tanpa pemilih slug, undangan dan rute ganti bisnis ditutup",
+    "tests": [
+      "UT-PRF-001",
+      "IT-PRF-001",
+      "E2E-PRF-001"
+    ],
+    "flow": "UF-PRF-001"
+  },
+  {
+    "id": "BDD-ISO-001",
+    "feature": "FG-04",
+    "file": "04-features/FG-04-workspace/bdd/isolation.feature",
+    "expected": "Konflik multi-bisnis masuk karantina, transaksi lama utuh dan RLS menolak akun kedua",
+    "tests": [
+      "UT-ISO-001",
+      "IT-ISO-001",
+      "E2E-ISO-001"
+    ],
+    "flow": "UF-ISO-001"
+  },
+  {
+    "id": "BDD-PLN-001",
+    "feature": "FG-37",
+    "file": "04-features/FG-37-billing/bdd/plans.feature",
+    "expected": "Versi harga lama tetap dapat diaudit dan paket tidak mengubah peran",
+    "tests": [
+      "UT-PLN-001",
+      "IT-PLN-001",
+      "E2E-PLN-001"
+    ],
+    "flow": "UF-PLN-001"
+  },
+  {
+    "id": "BDD-SUB-001",
+    "feature": "FG-37",
+    "file": "04-features/FG-37-billing/bdd/subscriptions.feature",
+    "expected": "Periode aktif tidak bertumpuk dan perubahan paket berlaku pada waktu efektif",
+    "tests": [
+      "UT-SUB-001",
+      "IT-SUB-001",
+      "E2E-SUB-001"
+    ],
+    "flow": "UF-SUB-001"
+  },
+  {
+    "id": "BDD-PAY-001",
+    "feature": "FG-37",
+    "file": "04-features/FG-37-billing/bdd/payments.feature",
+    "expected": "Callback sah ganda atau terlambat tidak menggandakan pembayaran",
+    "tests": [
+      "UT-PAY-001",
+      "IT-PAY-001",
+      "E2E-PAY-001"
+    ],
+    "flow": "UF-PAY-001"
+  },
+  {
+    "id": "BDD-MTR-001",
+    "feature": "FG-37",
+    "file": "04-features/FG-37-billing/bdd/usage.feature",
+    "expected": "Permintaan serentak tidak melampaui batas dan retry dihitung sekali",
+    "tests": [
+      "UT-MTR-001",
+      "IT-MTR-001",
+      "E2E-MTR-001"
+    ],
+    "flow": "UF-MTR-001"
+  },
+  {
+    "id": "BDD-ACC-001",
+    "feature": "FG-39",
+    "file": "04-features/FG-39-administration/bdd/accounts.feature",
+    "expected": "Suspensi mencabut sesi dan pemulihan tercatat tanpa akses isi bisnis",
+    "tests": [
+      "UT-ACC-001",
+      "IT-ACC-001",
+      "E2E-ACC-001"
+    ],
+    "flow": "UF-ACC-001"
+  },
+  {
+    "id": "BDD-ADJ-001",
+    "feature": "FG-39",
+    "file": "04-features/FG-39-administration/bdd/adjustments.feature",
+    "expected": "Perubahan menyimpan alasan, nilai sebelum dan sesudah serta pelaku",
+    "tests": [
+      "UT-ADJ-001",
+      "IT-ADJ-001",
+      "E2E-ADJ-001"
+    ],
+    "flow": "UF-ADJ-001"
+  },
+  {
+    "id": "BDD-TKT-001",
+    "feature": "FG-38",
+    "file": "04-features/FG-38-support/bdd/tickets.feature",
+    "expected": "Hanya pembuka tiket dapat membaca balasan dan lampiran telah disaring",
+    "tests": [
+      "UT-TKT-001",
+      "IT-TKT-001",
+      "E2E-TKT-001"
+    ],
+    "flow": "UF-TKT-001"
+  },
+  {
+    "id": "BDD-CTX-001",
+    "feature": "FG-06",
+    "file": "04-features/FG-06-copilot/bdd/ai-context.feature",
+    "expected": "Tolak ADMIN, akun nonaktif, bisnis asing, hak AI kosong dan kuota habis sebelum memanggil model",
+    "tests": [
+      "UT-CTX-001",
+      "IT-CTX-001",
+      "E2E-CTX-001"
+    ],
+    "flow": "UF-CTX-001"
+  },
+  {
+    "id": "BDD-EVL-001",
+    "feature": "FG-06",
+    "file": "04-features/FG-06-copilot/bdd/ai-evaluation.feature",
+    "expected": "Uji isolasi dua akun, batas iterasi, abstensi tanpa sumber dan pencegahan eksekusi mandiri",
+    "tests": [
+      "UT-EVL-001",
+      "IT-EVL-001",
+      "E2E-EVL-001"
+    ],
+    "flow": "UF-EVL-001"
+  },
+  {
+    "id": "BDD-APR-008",
+    "feature": "FG-22",
+    "file": "04-features/FG-22-approval/bdd/core.feature",
+    "expected": "konfirmasi lama dinyatakan tidak berlaku",
+    "tests": [
+      "UT-APR-001",
+      "IT-APR-001",
+      "E2E-APR-001",
+      "K6-APR-001"
+    ],
+    "flow": "UF-APR-001"
+  },
+  {
+    "id": "BDD-APR-009",
+    "feature": "FG-22",
+    "file": "04-features/FG-22-approval/bdd/core.feature",
+    "expected": "sistem menolak eksekusi tanpa efek eksternal",
+    "tests": [
+      "UT-APR-001",
+      "IT-APR-001",
+      "E2E-APR-001",
+      "K6-APR-001"
+    ],
+    "flow": "UF-APR-001"
+  },
+  {
+    "id": "BDD-APR-010",
+    "feature": "FG-22",
+    "file": "04-features/FG-22-approval/bdd/core.feature",
+    "expected": "hasil sebelumnya dikembalikan tanpa efek kedua",
+    "tests": [
+      "UT-APR-001",
+      "IT-APR-001",
+      "E2E-APR-001",
+      "K6-APR-001"
+    ],
+    "flow": "UF-APR-001"
+  },
+  {
+    "id": "BDD-APR-011",
+    "feature": "FG-22",
+    "file": "04-features/FG-22-approval/bdd/core.feature",
+    "expected": "sistem menolak eksekusi sebelum efek eksternal",
+    "tests": [
+      "UT-APR-001",
+      "IT-APR-001",
+      "E2E-APR-001",
+      "K6-APR-001"
+    ],
+    "flow": "UF-APR-001"
   }
 ]

@@ -1,5 +1,7 @@
 # FG-03 · Aturan bisnis
 
+USER mengelola satu bisnis. Server menetapkan business_id dari sesi aktif. Tolak akses lintas bisnis sebelum membaca atau menulis.
+
 ## BR-ONB-001
 
 Jika target omzet negatif, hentikan proses pada `draft`. Jangan terbitkan `onboarding.confirmed.v1`.

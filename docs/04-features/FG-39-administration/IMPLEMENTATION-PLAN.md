@@ -1,5 +1,12 @@
 # FG-39 · Rencana implementasi
 
+ADMIN mengelola platform dengan audit. Isi bisnis memerlukan akses dukungan terbatas.
+
+- TASK-ADM-001 · D3 · jejak audit memuat alasan dan masa berlaku akses
+- TASK-ADM-002 · D3 · akses berakhir dan setiap penggunaan dapat diaudit
+- TASK-ACC-001 · D3 · Suspensi mencabut sesi dan pemulihan tercatat tanpa akses isi bisnis
+- TASK-ADJ-001 · D3 · Perubahan menyimpan alasan, nilai sebelum dan sesudah serta pelaku
+
 ## Metadata fitur
 
 - PLATFORM ADMINISTRATION; domain ADM; fase P08; P0; cakupan CORE.
@@ -8,7 +15,7 @@
 
 ## Tujuan, pengguna, masalah, dan nilai bisnis
 
-Tujuan: meninjau permintaan akses dukungan terbatas. Aktor sasaran: administrator. Nilai bisnis dan kriteria penerimaan terperinci dicatat pada setiap story di bawah.
+Tujuan: meninjau permintaan akses dukungan terbatas. Aktor sasaran: ADMIN. Nilai bisnis dan kriteria penerimaan terperinci dicatat pada setiap story di bawah.
 
 ## Cakupan inti, lanjutan, dan tingkat lanjut
 
@@ -69,7 +76,7 @@ Acceptance setiap task di bawah menunjukkan hasil teramati dan batas kegagalanny
 **File existing untuk diperiksa.** apps/api/main.py, apps/api/oxii/core/database.py, apps/api/oxii/api/auth_router.py, apps/api/oxii/modules/auth/service.py, apps/api/oxii/modules/auth/repository.py, apps/api/oxii/modules/foundation/models.py, apps/api/oxii/modules/jobs/policies.py, apps/api/oxii/modules/agents/registry.py, apps/api/oxii/modules/approvals/__init__.py, apps/api/oxii/modules/knowledge/__init__.py, apps/api/oxii/modules/orchestration/graph.py, apps/web/src/app/layout.tsx, apps/web/src/app/(auth)/login/page.tsx, apps/web/src/features/auth/api/auth.api.ts, apps/web/src/features/dashboard/components/dashboard-page.tsx, apps/web/src/features/copilot/components/copilot-page.tsx, apps/web/src/features/jobs/hooks/use-jobs.ts, apps/web/src/lib/api/backend.ts, apps/web/src/proxy.ts, apps/api/tests/unit/test_api.py, apps/api/tests/test_foundation.py.
 **Kandidat file mendatang.** Gunakan kembali apps/api/oxii/modules/administration/ bila sesuai dengan kepemilikan domain; kandidat file baru hanya ditambahkan setelah pendaftaran route aktual diperiksa. Reuse existing auth module and login route for FG-02, dashboard for FG-05, copilot for FG-06, jobs/orchestration for execution paths. Kandidat web feature apps/web/src/features/administration/ dan route di apps/web/src/app/; verifikasi sebelum membuatnya dan jangan menduplikasi module yang sudah ada.
 **Persyaratan database.** administrative_actions; exact fields/constraints from DATA-MODEL; tenant scoped; schema change via Alembic only.
-**Kriteria penerimaan.** US-ADM-001 diterima bila administrator dapat meninjau permintaan akses dukungan terbatas dan sistem membuktikan jejak audit memuat alasan dan masa berlaku akses. Jika persetujuan pemilik tidak ada, tidak ada efek parsial. Aktor/tenant tanpa izin ditolak; retry dengan ID sama tidak menggandakan efek.
+**Kriteria penerimaan.** US-ADM-001 diterima bila ADMIN dapat meninjau permintaan akses dukungan terbatas dan sistem membuktikan jejak audit memuat alasan dan masa berlaku akses. Jika persetujuan pemilik tidak ada, tidak ada efek parsial. Aktor/tenant tanpa izin ditolak; retry dengan ID sama tidak menggandakan efek.
 **Unit/integration/E2E/performance tests.** UT UT-ADM-001; IT IT-ADM-001; E2E E2E-ADM-001; K6 K6-ADM-001.
 **Urutan implementasi.** Gunakan checklist bersama di bawah; bekukan contract dan failure behavior; tambahkan failing behavior test; ubah layer pemilik sekecil mungkin; verifikasi sukses/penolakan/retry/tenant; sinkronkan consumer.
 **Perintah verifikasi.** Jalankan command yang relevan dalam Docker. E2E memakai service e2e pada testing profile. Perintah terpisah dicantumkan pada rujukan di bawah.
@@ -84,7 +91,7 @@ Acceptance setiap task di bawah menunjukkan hasil teramati dan batas kegagalanny
 **File existing untuk diperiksa.** apps/api/main.py, apps/api/oxii/core/database.py, apps/api/oxii/api/auth_router.py, apps/api/oxii/modules/auth/service.py, apps/api/oxii/modules/auth/repository.py, apps/api/oxii/modules/foundation/models.py, apps/api/oxii/modules/jobs/policies.py, apps/api/oxii/modules/agents/registry.py, apps/api/oxii/modules/approvals/__init__.py, apps/api/oxii/modules/knowledge/__init__.py, apps/api/oxii/modules/orchestration/graph.py, apps/web/src/app/layout.tsx, apps/web/src/app/(auth)/login/page.tsx, apps/web/src/features/auth/api/auth.api.ts, apps/web/src/features/dashboard/components/dashboard-page.tsx, apps/web/src/features/copilot/components/copilot-page.tsx, apps/web/src/features/jobs/hooks/use-jobs.ts, apps/web/src/lib/api/backend.ts, apps/web/src/proxy.ts, apps/api/tests/unit/test_api.py, apps/api/tests/test_foundation.py.
 **Kandidat file mendatang.** Gunakan kembali apps/api/oxii/modules/administration/ bila sesuai dengan kepemilikan domain; kandidat file baru hanya ditambahkan setelah pendaftaran route aktual diperiksa. Reuse existing auth module and login route for FG-02, dashboard for FG-05, copilot for FG-06, jobs/orchestration for execution paths. Kandidat web feature apps/web/src/features/administration/ dan route di apps/web/src/app/; verifikasi sebelum membuatnya dan jangan menduplikasi module yang sudah ada.
 **Persyaratan database.** administrative_actions; exact fields/constraints from DATA-MODEL; tenant scoped; schema change via Alembic only.
-**Kriteria penerimaan.** UF-ADM-002 terpenuhi bila administrator dapat mencabut akses dukungan sementara dan hasilnya akses berakhir dan setiap penggunaan dapat diaudit. Jika grant tidak cocok dengan permintaan atau sesi operator masih aktif, kondisi sebelumnya tetap utuh; retry tidak menggandakan efek.
+**Kriteria penerimaan.** UF-ADM-002 terpenuhi bila ADMIN dapat mencabut akses dukungan sementara dan hasilnya akses berakhir dan setiap penggunaan dapat diaudit. Jika grant tidak cocok dengan permintaan atau sesi operator masih aktif, kondisi sebelumnya tetap utuh; retry tidak menggandakan efek.
 **Unit/integration/E2E/performance tests.** UT UT-ADM-002; IT IT-ADM-002; E2E E2E-ADM-002; K6 K6-ADM-002.
 **Urutan implementasi.** Gunakan checklist bersama di bawah; bekukan contract dan failure behavior; tambahkan failing behavior test; ubah layer pemilik sekecil mungkin; verifikasi sukses/penolakan/retry/tenant; sinkronkan consumer.
 **Perintah verifikasi.** Jalankan command yang relevan dalam Docker. E2E memakai service e2e pada testing profile. Perintah terpisah dicantumkan pada rujukan di bawah.
@@ -118,3 +125,7 @@ Saat gagal, hentikan traffic pada jalur terdampak dan pulihkan revision aplikasi
 ## Batas scope
 
 Rencana saja; jangan membuat module, route, branch, migration, atau test mendatang.
+
+- TASK-ACC-001 · D3 · Navigasi ADMIN dan pengelolaan akun · `feat/fg39-task-acc-001-accounts`
+
+- TASK-ADJ-001 · D3 · Koreksi langganan dan audit administratif · `feat/fg39-task-adj-001-adjustments`

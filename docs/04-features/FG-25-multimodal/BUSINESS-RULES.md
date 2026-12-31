@@ -1,5 +1,7 @@
 # FG-25 · Aturan bisnis
 
+USER mengelola satu bisnis. Server menetapkan business_id dari sesi aktif. Tolak akses lintas bisnis sebelum membaca atau menulis.
+
 ## BR-MED-001
 
 Jika isi berkas berbeda dari tipe deklarasi, hentikan proses pada `received`. Jangan terbitkan `multimodal.previewed.v1`.

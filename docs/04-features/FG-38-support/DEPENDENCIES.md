@@ -1,5 +1,7 @@
 # FG-38 · Dependensi
 
+USER membuka tiket sendiri. ADMIN membalas melalui akses terbatas.
+
 ## Hard gate
 
 FG-36

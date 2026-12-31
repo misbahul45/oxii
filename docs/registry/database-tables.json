@@ -36,35 +36,40 @@
     "owner": "TEAM",
     "feature": "FG-33",
     "id": "DB-SQL-005",
-    "status": "DESIGN_ONLY"
+    "status": "DESIGN_ONLY",
+    "lifecycle": "RETIRED"
   },
   {
     "name": "roles",
     "owner": "TEAM",
     "feature": "FG-33",
     "id": "DB-SQL-006",
-    "status": "DESIGN_ONLY"
+    "status": "DESIGN_ONLY",
+    "lifecycle": "RETIRED"
   },
   {
     "name": "permissions",
     "owner": "TEAM",
     "feature": "FG-33",
     "id": "DB-SQL-007",
-    "status": "DESIGN_ONLY"
+    "status": "DESIGN_ONLY",
+    "lifecycle": "RETIRED"
   },
   {
     "name": "role_permissions",
     "owner": "TEAM",
     "feature": "FG-33",
     "id": "DB-SQL-008",
-    "status": "DESIGN_ONLY"
+    "status": "DESIGN_ONLY",
+    "lifecycle": "RETIRED"
   },
   {
     "name": "invitations",
     "owner": "TEAM",
     "feature": "FG-33",
     "id": "DB-SQL-009",
-    "status": "DESIGN_ONLY"
+    "status": "DESIGN_ONLY",
+    "lifecycle": "RETIRED"
   },
   {
     "name": "sessions",
@@ -1096,5 +1101,47 @@
     "id": "DB-SQL-152",
     "status": "CREATE_NOW",
     "revision": "c236ed9b7a01"
+  },
+  {
+    "name": "subscription_history",
+    "owner": "PLATFORM AND RESOURCES",
+    "feature": "FG-37",
+    "id": "DB-SQL-153",
+    "status": "DESIGN_ONLY"
+  },
+  {
+    "name": "billing_invoices",
+    "owner": "PLATFORM AND RESOURCES",
+    "feature": "FG-37",
+    "id": "DB-SQL-154",
+    "status": "DESIGN_ONLY"
+  },
+  {
+    "name": "billing_payments",
+    "owner": "PLATFORM AND RESOURCES",
+    "feature": "FG-37",
+    "id": "DB-SQL-155",
+    "status": "DESIGN_ONLY"
+  },
+  {
+    "name": "billing_webhook_events",
+    "owner": "PLATFORM AND RESOURCES",
+    "feature": "FG-37",
+    "id": "DB-SQL-156",
+    "status": "DESIGN_ONLY"
+  },
+  {
+    "name": "usage_counters",
+    "owner": "PLATFORM AND RESOURCES",
+    "feature": "FG-37",
+    "id": "DB-SQL-157",
+    "status": "DESIGN_ONLY"
+  },
+  {
+    "name": "support_messages",
+    "owner": "SUPPORT",
+    "feature": "FG-38",
+    "id": "DB-SQL-158",
+    "status": "DESIGN_ONLY"
   }
 ]

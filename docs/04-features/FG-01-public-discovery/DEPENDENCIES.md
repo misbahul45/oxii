@@ -1,5 +1,7 @@
 # FG-01 · Dependensi
 
+Pengunjung melihat harga per bisnis. Pendaftaran selalu menghasilkan USER.
+
 ## Hard gate
 
 Tidak ada prasyarat fitur bisnis.

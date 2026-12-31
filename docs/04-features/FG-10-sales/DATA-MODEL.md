@@ -1,5 +1,7 @@
 # FG-10 · DATA-MODEL
 
+USER mengelola satu bisnis. Server menetapkan business_id dari sesi aktif. Tolak akses lintas bisnis sebelum membaca atau menulis.
+
 ## Entitas foundation yang tersedia
 
 | Entitas | Pemilik | Status pada foundation | Penggunaan |

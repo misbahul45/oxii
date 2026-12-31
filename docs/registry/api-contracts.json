@@ -12,7 +12,8 @@
       "BDD-PUB-004",
       "BDD-PUB-005",
       "BDD-PUB-006"
-    ]
+    ],
+    "authority": "public_or_session"
   },
   {
     "id": "API-AUT-001",
@@ -33,7 +34,8 @@
       "BDD-AUT-010",
       "BDD-AUT-011",
       "BDD-AUT-012"
-    ]
+    ],
+    "authority": "public_or_session"
   },
   {
     "id": "API-ONB-001",
@@ -48,14 +50,15 @@
       "BDD-ONB-004",
       "BDD-ONB-005",
       "BDD-ONB-006"
-    ]
+    ],
+    "authority": "session.business_id"
   },
   {
     "id": "API-WSP-001",
     "feature": "FG-04",
     "api": "POST /api/v1/workspace/requests",
     "event": "EVT-WSP-001",
-    "status": "PROPOSED",
+    "status": "RETIRED",
     "bdd": [
       "BDD-WSP-001",
       "BDD-WSP-002",
@@ -63,7 +66,10 @@
       "BDD-WSP-004",
       "BDD-WSP-005",
       "BDD-WSP-006"
-    ]
+    ],
+    "lifecycle": "RETIRED",
+    "reason": "Satu USER mengelola satu bisnis tanpa pemilihan, undangan atau penugasan staf.",
+    "historical_status": "PROPOSED"
   },
   {
     "id": "API-CMD-001",
@@ -78,7 +84,8 @@
       "BDD-CMD-004",
       "BDD-CMD-005",
       "BDD-CMD-006"
-    ]
+    ],
+    "authority": "session.business_id"
   },
   {
     "id": "API-COP-001",
@@ -93,7 +100,8 @@
       "BDD-COP-004",
       "BDD-COP-005",
       "BDD-COP-006"
-    ]
+    ],
+    "authority": "session.business_id"
   },
   {
     "id": "API-STR-001",
@@ -108,7 +116,8 @@
       "BDD-STR-004",
       "BDD-STR-005",
       "BDD-STR-006"
-    ]
+    ],
+    "authority": "session.business_id"
   },
   {
     "id": "API-MKT-001",
@@ -123,7 +132,8 @@
       "BDD-MKT-004",
       "BDD-MKT-005",
       "BDD-MKT-006"
-    ]
+    ],
+    "authority": "session.business_id"
   },
   {
     "id": "API-CAM-001",
@@ -138,7 +148,8 @@
       "BDD-CAM-004",
       "BDD-CAM-005",
       "BDD-CAM-006"
-    ]
+    ],
+    "authority": "session.business_id"
   },
   {
     "id": "API-SAL-001",
@@ -160,7 +171,8 @@
       "BDD-SAL-011",
       "BDD-SAL-012",
       "BDD-SAL-013"
-    ]
+    ],
+    "authority": "session.business_id"
   },
   {
     "id": "API-INB-001",
@@ -175,7 +187,8 @@
       "BDD-INB-004",
       "BDD-INB-005",
       "BDD-INB-006"
-    ]
+    ],
+    "authority": "session.business_id"
   },
   {
     "id": "API-CUS-001",
@@ -190,7 +203,8 @@
       "BDD-CUS-004",
       "BDD-CUS-005",
       "BDD-CUS-006"
-    ]
+    ],
+    "authority": "session.business_id"
   },
   {
     "id": "API-PRD-001",
@@ -205,7 +219,8 @@
       "BDD-PRD-004",
       "BDD-PRD-005",
       "BDD-PRD-006"
-    ]
+    ],
+    "authority": "session.business_id"
   },
   {
     "id": "API-INV-001",
@@ -225,7 +240,8 @@
       "BDD-INV-009",
       "BDD-INV-010",
       "BDD-INV-011"
-    ]
+    ],
+    "authority": "session.business_id"
   },
   {
     "id": "API-PUR-001",
@@ -240,7 +256,8 @@
       "BDD-PUR-004",
       "BDD-PUR-005",
       "BDD-PUR-006"
-    ]
+    ],
+    "authority": "session.business_id"
   },
   {
     "id": "API-FIN-001",
@@ -256,7 +273,8 @@
       "BDD-FIN-004",
       "BDD-FIN-006",
       "BDD-FIN-007"
-    ]
+    ],
+    "authority": "session.business_id"
   },
   {
     "id": "API-ANA-001",
@@ -271,7 +289,8 @@
       "BDD-ANA-004",
       "BDD-ANA-005",
       "BDD-ANA-006"
-    ]
+    ],
+    "authority": "session.business_id"
   },
   {
     "id": "API-TWN-001",
@@ -286,7 +305,8 @@
       "BDD-TWN-004",
       "BDD-TWN-005",
       "BDD-TWN-006"
-    ]
+    ],
+    "authority": "session.business_id"
   },
   {
     "id": "API-SIM-001",
@@ -301,7 +321,8 @@
       "BDD-SIM-004",
       "BDD-SIM-005",
       "BDD-SIM-006"
-    ]
+    ],
+    "authority": "session.business_id"
   },
   {
     "id": "API-SIG-001",
@@ -316,7 +337,8 @@
       "BDD-SIG-004",
       "BDD-SIG-005",
       "BDD-SIG-006"
-    ]
+    ],
+    "authority": "session.business_id"
   },
   {
     "id": "API-ACT-001",
@@ -331,7 +353,8 @@
       "BDD-ACT-004",
       "BDD-ACT-005",
       "BDD-ACT-006"
-    ]
+    ],
+    "authority": "session.business_id"
   },
   {
     "id": "API-APR-001",
@@ -347,7 +370,8 @@
       "BDD-APR-004",
       "BDD-APR-006",
       "BDD-APR-007"
-    ]
+    ],
+    "authority": "session.business_id"
   },
   {
     "id": "API-EXE-001",
@@ -363,7 +387,8 @@
       "BDD-EXE-004",
       "BDD-EXE-006",
       "BDD-EXE-007"
-    ]
+    ],
+    "authority": "session.business_id"
   },
   {
     "id": "API-OUT-001",
@@ -378,7 +403,8 @@
       "BDD-OUT-004",
       "BDD-OUT-005",
       "BDD-OUT-006"
-    ]
+    ],
+    "authority": "session.business_id"
   },
   {
     "id": "API-MED-001",
@@ -393,7 +419,8 @@
       "BDD-MED-004",
       "BDD-MED-005",
       "BDD-MED-006"
-    ]
+    ],
+    "authority": "session.business_id"
   },
   {
     "id": "API-KNO-001",
@@ -408,7 +435,8 @@
       "BDD-KNO-004",
       "BDD-KNO-005",
       "BDD-KNO-006"
-    ]
+    ],
+    "authority": "session.business_id"
   },
   {
     "id": "API-KGR-001",
@@ -423,7 +451,8 @@
       "BDD-KGR-004",
       "BDD-KGR-005",
       "BDD-KGR-006"
-    ]
+    ],
+    "authority": "session.business_id"
   },
   {
     "id": "API-MEM-001",
@@ -438,7 +467,8 @@
       "BDD-MEM-004",
       "BDD-MEM-005",
       "BDD-MEM-006"
-    ]
+    ],
+    "authority": "session.business_id"
   },
   {
     "id": "API-PER-001",
@@ -453,7 +483,8 @@
       "BDD-PER-004",
       "BDD-PER-005",
       "BDD-PER-006"
-    ]
+    ],
+    "authority": "session.business_id"
   },
   {
     "id": "API-LRN-001",
@@ -468,7 +499,8 @@
       "BDD-LRN-004",
       "BDD-LRN-005",
       "BDD-LRN-006"
-    ]
+    ],
+    "authority": "session.business_id"
   },
   {
     "id": "API-INT-001",
@@ -483,7 +515,8 @@
       "BDD-INT-004",
       "BDD-INT-005",
       "BDD-INT-006"
-    ]
+    ],
+    "authority": "session.business_id"
   },
   {
     "id": "API-SYN-001",
@@ -499,14 +532,15 @@
       "BDD-SYN-004",
       "BDD-SYN-006",
       "BDD-SYN-007"
-    ]
+    ],
+    "authority": "session.business_id"
   },
   {
     "id": "API-TEM-001",
     "feature": "FG-33",
     "api": "POST /api/v1/team/requests",
     "event": "EVT-TEM-001",
-    "status": "PROPOSED",
+    "status": "RETIRED",
     "bdd": [
       "BDD-TEM-001",
       "BDD-TEM-002",
@@ -514,7 +548,10 @@
       "BDD-TEM-004",
       "BDD-TEM-005",
       "BDD-TEM-006"
-    ]
+    ],
+    "lifecycle": "RETIRED",
+    "reason": "Satu USER mengelola satu bisnis tanpa pemilihan, undangan atau penugasan staf.",
+    "historical_status": "PROPOSED"
   },
   {
     "id": "API-POL-001",
@@ -529,7 +566,8 @@
       "BDD-POL-004",
       "BDD-POL-005",
       "BDD-POL-006"
-    ]
+    ],
+    "authority": "session.business_id"
   },
   {
     "id": "API-NTF-001",
@@ -544,7 +582,8 @@
       "BDD-NTF-004",
       "BDD-NTF-005",
       "BDD-NTF-006"
-    ]
+    ],
+    "authority": "session.business_id"
   },
   {
     "id": "API-SEC-001",
@@ -559,7 +598,8 @@
       "BDD-SEC-004",
       "BDD-SEC-005",
       "BDD-SEC-006"
-    ]
+    ],
+    "authority": "session.business_id"
   },
   {
     "id": "API-BIL-001",
@@ -574,7 +614,8 @@
       "BDD-BIL-004",
       "BDD-BIL-005",
       "BDD-BIL-006"
-    ]
+    ],
+    "authority": "session.business_id"
   },
   {
     "id": "API-SUP-001",
@@ -589,7 +630,8 @@
       "BDD-SUP-004",
       "BDD-SUP-005",
       "BDD-SUP-006"
-    ]
+    ],
+    "authority": "session.business_id"
   },
   {
     "id": "API-ADM-001",
@@ -604,7 +646,8 @@
       "BDD-ADM-004",
       "BDD-ADM-005",
       "BDD-ADM-006"
-    ]
+    ],
+    "authority": "platform"
   },
   {
     "id": "API-PUB-002",
@@ -615,7 +658,8 @@
     "bdd": [
       "BDD-PUB-005",
       "BDD-PUB-006"
-    ]
+    ],
+    "authority": "public_or_session"
   },
   {
     "id": "API-AUT-002",
@@ -626,7 +670,8 @@
     "bdd": [
       "BDD-AUT-005",
       "BDD-AUT-006"
-    ]
+    ],
+    "authority": "public_or_session"
   },
   {
     "id": "API-ONB-002",
@@ -637,18 +682,22 @@
     "bdd": [
       "BDD-ONB-005",
       "BDD-ONB-006"
-    ]
+    ],
+    "authority": "session.business_id"
   },
   {
     "id": "API-WSP-002",
     "feature": "FG-04",
     "api": "POST /api/v1/workspaces/{workspace_id}/switch",
     "event": "EVT-WSP-002",
-    "status": "PROPOSED",
+    "status": "RETIRED",
     "bdd": [
       "BDD-WSP-005",
       "BDD-WSP-006"
-    ]
+    ],
+    "lifecycle": "RETIRED",
+    "reason": "Satu USER mengelola satu bisnis tanpa pemilihan, undangan atau penugasan staf.",
+    "historical_status": "PROPOSED"
   },
   {
     "id": "API-CMD-002",
@@ -659,7 +708,8 @@
     "bdd": [
       "BDD-CMD-005",
       "BDD-CMD-006"
-    ]
+    ],
+    "authority": "session.business_id"
   },
   {
     "id": "API-COP-002",
@@ -670,7 +720,8 @@
     "bdd": [
       "BDD-COP-005",
       "BDD-COP-006"
-    ]
+    ],
+    "authority": "session.business_id"
   },
   {
     "id": "API-STR-002",
@@ -681,7 +732,8 @@
     "bdd": [
       "BDD-STR-005",
       "BDD-STR-006"
-    ]
+    ],
+    "authority": "session.business_id"
   },
   {
     "id": "API-MKT-002",
@@ -692,7 +744,8 @@
     "bdd": [
       "BDD-MKT-005",
       "BDD-MKT-006"
-    ]
+    ],
+    "authority": "session.business_id"
   },
   {
     "id": "API-CAM-002",
@@ -703,7 +756,8 @@
     "bdd": [
       "BDD-CAM-005",
       "BDD-CAM-006"
-    ]
+    ],
+    "authority": "session.business_id"
   },
   {
     "id": "API-SAL-002",
@@ -714,18 +768,22 @@
     "bdd": [
       "BDD-SAL-006",
       "BDD-SAL-007"
-    ]
+    ],
+    "authority": "session.business_id"
   },
   {
     "id": "API-INB-002",
     "feature": "FG-11",
     "api": "POST /api/v1/leads/{lead_id}/assignment",
     "event": "EVT-INB-002",
-    "status": "PROPOSED",
+    "status": "RETIRED",
     "bdd": [
       "BDD-INB-005",
       "BDD-INB-006"
-    ]
+    ],
+    "lifecycle": "RETIRED",
+    "reason": "Satu USER mengelola satu bisnis tanpa pemilihan, undangan atau penugasan staf.",
+    "historical_status": "PROPOSED"
   },
   {
     "id": "API-CUS-002",
@@ -736,7 +794,8 @@
     "bdd": [
       "BDD-CUS-005",
       "BDD-CUS-006"
-    ]
+    ],
+    "authority": "session.business_id"
   },
   {
     "id": "API-PRD-002",
@@ -747,7 +806,8 @@
     "bdd": [
       "BDD-PRD-005",
       "BDD-PRD-006"
-    ]
+    ],
+    "authority": "session.business_id"
   },
   {
     "id": "API-INV-002",
@@ -758,7 +818,8 @@
     "bdd": [
       "BDD-INV-006",
       "BDD-INV-007"
-    ]
+    ],
+    "authority": "session.business_id"
   },
   {
     "id": "API-PUR-002",
@@ -769,7 +830,8 @@
     "bdd": [
       "BDD-PUR-005",
       "BDD-PUR-006"
-    ]
+    ],
+    "authority": "session.business_id"
   },
   {
     "id": "API-FIN-002",
@@ -780,7 +842,8 @@
     "bdd": [
       "BDD-FIN-006",
       "BDD-FIN-007"
-    ]
+    ],
+    "authority": "session.business_id"
   },
   {
     "id": "API-ANA-002",
@@ -791,7 +854,8 @@
     "bdd": [
       "BDD-ANA-005",
       "BDD-ANA-006"
-    ]
+    ],
+    "authority": "session.business_id"
   },
   {
     "id": "API-TWN-002",
@@ -802,7 +866,8 @@
     "bdd": [
       "BDD-TWN-005",
       "BDD-TWN-006"
-    ]
+    ],
+    "authority": "session.business_id"
   },
   {
     "id": "API-SIM-002",
@@ -813,7 +878,8 @@
     "bdd": [
       "BDD-SIM-005",
       "BDD-SIM-006"
-    ]
+    ],
+    "authority": "session.business_id"
   },
   {
     "id": "API-SIG-002",
@@ -824,7 +890,8 @@
     "bdd": [
       "BDD-SIG-005",
       "BDD-SIG-006"
-    ]
+    ],
+    "authority": "session.business_id"
   },
   {
     "id": "API-ACT-002",
@@ -835,7 +902,8 @@
     "bdd": [
       "BDD-ACT-005",
       "BDD-ACT-006"
-    ]
+    ],
+    "authority": "session.business_id"
   },
   {
     "id": "API-APR-002",
@@ -846,7 +914,8 @@
     "bdd": [
       "BDD-APR-006",
       "BDD-APR-007"
-    ]
+    ],
+    "authority": "session.business_id"
   },
   {
     "id": "API-EXE-002",
@@ -857,7 +926,8 @@
     "bdd": [
       "BDD-EXE-006",
       "BDD-EXE-007"
-    ]
+    ],
+    "authority": "session.business_id"
   },
   {
     "id": "API-OUT-002",
@@ -868,7 +938,8 @@
     "bdd": [
       "BDD-OUT-005",
       "BDD-OUT-006"
-    ]
+    ],
+    "authority": "session.business_id"
   },
   {
     "id": "API-MED-002",
@@ -879,7 +950,8 @@
     "bdd": [
       "BDD-MED-005",
       "BDD-MED-006"
-    ]
+    ],
+    "authority": "session.business_id"
   },
   {
     "id": "API-KNO-002",
@@ -890,7 +962,8 @@
     "bdd": [
       "BDD-KNO-005",
       "BDD-KNO-006"
-    ]
+    ],
+    "authority": "session.business_id"
   },
   {
     "id": "API-KGR-002",
@@ -901,7 +974,8 @@
     "bdd": [
       "BDD-KGR-005",
       "BDD-KGR-006"
-    ]
+    ],
+    "authority": "session.business_id"
   },
   {
     "id": "API-MEM-002",
@@ -912,7 +986,8 @@
     "bdd": [
       "BDD-MEM-005",
       "BDD-MEM-006"
-    ]
+    ],
+    "authority": "session.business_id"
   },
   {
     "id": "API-PER-002",
@@ -923,7 +998,8 @@
     "bdd": [
       "BDD-PER-005",
       "BDD-PER-006"
-    ]
+    ],
+    "authority": "session.business_id"
   },
   {
     "id": "API-LRN-002",
@@ -934,7 +1010,8 @@
     "bdd": [
       "BDD-LRN-005",
       "BDD-LRN-006"
-    ]
+    ],
+    "authority": "session.business_id"
   },
   {
     "id": "API-INT-002",
@@ -945,7 +1022,8 @@
     "bdd": [
       "BDD-INT-005",
       "BDD-INT-006"
-    ]
+    ],
+    "authority": "session.business_id"
   },
   {
     "id": "API-SYN-002",
@@ -956,18 +1034,22 @@
     "bdd": [
       "BDD-SYN-006",
       "BDD-SYN-007"
-    ]
+    ],
+    "authority": "session.business_id"
   },
   {
     "id": "API-TEM-002",
     "feature": "FG-33",
     "api": "POST /api/v1/team/members/{member_id}/remove",
     "event": "EVT-TEM-002",
-    "status": "PROPOSED",
+    "status": "RETIRED",
     "bdd": [
       "BDD-TEM-005",
       "BDD-TEM-006"
-    ]
+    ],
+    "lifecycle": "RETIRED",
+    "reason": "Satu USER mengelola satu bisnis tanpa pemilihan, undangan atau penugasan staf.",
+    "historical_status": "PROPOSED"
   },
   {
     "id": "API-POL-002",
@@ -978,7 +1060,8 @@
     "bdd": [
       "BDD-POL-005",
       "BDD-POL-006"
-    ]
+    ],
+    "authority": "session.business_id"
   },
   {
     "id": "API-NTF-002",
@@ -989,7 +1072,8 @@
     "bdd": [
       "BDD-NTF-005",
       "BDD-NTF-006"
-    ]
+    ],
+    "authority": "session.business_id"
   },
   {
     "id": "API-SEC-002",
@@ -1000,7 +1084,8 @@
     "bdd": [
       "BDD-SEC-005",
       "BDD-SEC-006"
-    ]
+    ],
+    "authority": "session.business_id"
   },
   {
     "id": "API-BIL-002",
@@ -1011,7 +1096,8 @@
     "bdd": [
       "BDD-BIL-005",
       "BDD-BIL-006"
-    ]
+    ],
+    "authority": "session.business_id"
   },
   {
     "id": "API-SUP-002",
@@ -1022,7 +1108,8 @@
     "bdd": [
       "BDD-SUP-005",
       "BDD-SUP-006"
-    ]
+    ],
+    "authority": "session.business_id"
   },
   {
     "id": "API-ADM-002",
@@ -1033,7 +1120,8 @@
     "bdd": [
       "BDD-ADM-005",
       "BDD-ADM-006"
-    ]
+    ],
+    "authority": "platform"
   },
   {
     "id": "API-AUT-003",
@@ -1044,7 +1132,8 @@
     "bdd": [
       "BDD-AUT-007",
       "BDD-AUT-008"
-    ]
+    ],
+    "authority": "public_or_session"
   },
   {
     "id": "API-AUT-004",
@@ -1055,7 +1144,8 @@
     "bdd": [
       "BDD-AUT-009",
       "BDD-AUT-010"
-    ]
+    ],
+    "authority": "public_or_session"
   },
   {
     "id": "API-AUT-005",
@@ -1066,7 +1156,8 @@
     "bdd": [
       "BDD-AUT-011",
       "BDD-AUT-012"
-    ]
+    ],
+    "authority": "public_or_session"
   },
   {
     "id": "API-SAL-003",
@@ -1077,7 +1168,8 @@
     "bdd": [
       "BDD-SAL-008",
       "BDD-SAL-009"
-    ]
+    ],
+    "authority": "session.business_id"
   },
   {
     "id": "API-SAL-004",
@@ -1088,7 +1180,8 @@
     "bdd": [
       "BDD-SAL-010",
       "BDD-SAL-011"
-    ]
+    ],
+    "authority": "session.business_id"
   },
   {
     "id": "API-SAL-005",
@@ -1099,7 +1192,8 @@
     "bdd": [
       "BDD-SAL-012",
       "BDD-SAL-013"
-    ]
+    ],
+    "authority": "session.business_id"
   },
   {
     "id": "API-INV-003",
@@ -1110,7 +1204,8 @@
     "bdd": [
       "BDD-INV-008",
       "BDD-INV-009"
-    ]
+    ],
+    "authority": "session.business_id"
   },
   {
     "id": "API-INV-004",
@@ -1121,7 +1216,8 @@
     "bdd": [
       "BDD-INV-010",
       "BDD-INV-011"
-    ]
+    ],
+    "authority": "session.business_id"
   },
   {
     "id": "API-AUT-006",
@@ -1133,6 +1229,147 @@
       "BDD-AUT-013",
       "BDD-AUT-014",
       "BDD-AUT-015"
+    ],
+    "authority": "public_or_session"
+  },
+  {
+    "id": "API-IDN-001",
+    "feature": "FG-02",
+    "api": "POST /api/v1/identity",
+    "event": "EVT-IDN-001",
+    "status": "PROPOSED",
+    "bdd": [
+      "BDD-IDN-001"
+    ]
+  },
+  {
+    "id": "API-SES-001",
+    "feature": "FG-02",
+    "api": "POST /api/v1/sessions",
+    "event": "EVT-SES-001",
+    "status": "PROPOSED",
+    "bdd": [
+      "BDD-SES-001"
+    ]
+  },
+  {
+    "id": "API-BIZ-001",
+    "feature": "FG-04",
+    "api": "POST /api/v1/business",
+    "event": "EVT-BIZ-001",
+    "status": "PROPOSED",
+    "bdd": [
+      "BDD-BIZ-001"
+    ]
+  },
+  {
+    "id": "API-PRF-001",
+    "feature": "FG-04",
+    "api": "POST /api/v1/profile",
+    "event": "EVT-PRF-001",
+    "status": "PROPOSED",
+    "bdd": [
+      "BDD-PRF-001"
+    ]
+  },
+  {
+    "id": "API-ISO-001",
+    "feature": "FG-04",
+    "api": "POST /api/v1/isolation",
+    "event": "EVT-ISO-001",
+    "status": "PROPOSED",
+    "bdd": [
+      "BDD-ISO-001"
+    ]
+  },
+  {
+    "id": "API-PLN-001",
+    "feature": "FG-37",
+    "api": "POST /api/v1/plans",
+    "event": "EVT-PLN-001",
+    "status": "PROPOSED",
+    "bdd": [
+      "BDD-PLN-001"
+    ]
+  },
+  {
+    "id": "API-SUB-001",
+    "feature": "FG-37",
+    "api": "POST /api/v1/subscriptions",
+    "event": "EVT-SUB-001",
+    "status": "PROPOSED",
+    "bdd": [
+      "BDD-SUB-001"
+    ]
+  },
+  {
+    "id": "API-PAY-001",
+    "feature": "FG-37",
+    "api": "POST /api/v1/payments",
+    "event": "EVT-PAY-001",
+    "status": "PROPOSED",
+    "bdd": [
+      "BDD-PAY-001"
+    ]
+  },
+  {
+    "id": "API-MTR-001",
+    "feature": "FG-37",
+    "api": "POST /api/v1/usage",
+    "event": "EVT-MTR-001",
+    "status": "PROPOSED",
+    "bdd": [
+      "BDD-MTR-001"
+    ]
+  },
+  {
+    "id": "API-ACC-001",
+    "feature": "FG-39",
+    "api": "POST /api/v1/accounts",
+    "event": "EVT-ACC-001",
+    "status": "PROPOSED",
+    "bdd": [
+      "BDD-ACC-001"
+    ]
+  },
+  {
+    "id": "API-ADJ-001",
+    "feature": "FG-39",
+    "api": "POST /api/v1/adjustments",
+    "event": "EVT-ADJ-001",
+    "status": "PROPOSED",
+    "bdd": [
+      "BDD-ADJ-001"
+    ]
+  },
+  {
+    "id": "API-TKT-001",
+    "feature": "FG-38",
+    "api": "POST /api/v1/tickets",
+    "event": "EVT-TKT-001",
+    "status": "PROPOSED",
+    "bdd": [
+      "BDD-TKT-001"
+    ]
+  },
+  {
+    "id": "API-CTX-001",
+    "feature": "FG-06",
+    "api": "POST /api/v1/ai-context",
+    "event": "EVT-CTX-001",
+    "status": "PROPOSED",
+    "bdd": [
+      "BDD-CTX-001"
+    ]
+  },
+  {
+    "id": "API-EVL-001",
+    "feature": "FG-06",
+    "api": "POST /api/v1/ai-evaluation",
+    "event": "EVT-EVL-001",
+    "status": "PROPOSED",
+    "bdd": [
+      "BDD-EVL-001"
     ]
   }
 ]

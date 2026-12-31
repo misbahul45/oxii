@@ -1,13 +1,13 @@
 # Registri API
 
-Indeks ini memuat 87 kontrak API usulan. [Registry machine-readable](../registry/api-contracts.json) menjadi sumber canonical. Path merupakan usulan dan tidak membuktikan endpoint tersedia di OpenAPI atau runtime.
+Tabel di bawah adalah baseline historis untuk 87 kontrak API usulan. [Registry machine-readable](../registry/api-contracts.json) tetap menjadi sumber canonical. Gunakan [skema penyedia dua peran](TWO-ROLE-PROVIDER-SCHEMAS.md) sebagai acuan target. Path dalam tabel tidak membuktikan endpoint tersedia atau masih diizinkan.
 
 | id | feature | api | event | status |
 |---|---|---|---|---|
 | API-PUB-001 | FG-01 | GET / | EVT-PUB-001 | PROPOSED |
 | API-AUT-001 | FG-02 | POST /api/v1/authentication/requests | EVT-AUT-001 | PROPOSED |
 | API-ONB-001 | FG-03 | POST /api/v1/onboarding/requests | EVT-ONB-001 | PROPOSED |
-| API-WSP-001 | FG-04 | POST /api/v1/workspace/requests | EVT-WSP-001 | PROPOSED |
+| API-WSP-001 | FG-04 | POST /api/v1/workspace/requests | EVT-WSP-001 | RETIRED |
 | API-CMD-001 | FG-05 | POST /api/v1/command-center/requests | EVT-CMD-001 | PROPOSED |
 | API-COP-001 | FG-06 | POST /api/v1/copilot/requests | EVT-COP-001 | PROPOSED |
 | API-STR-001 | FG-07 | POST /api/v1/strategy/requests | EVT-STR-001 | PROPOSED |
@@ -36,7 +36,7 @@ Indeks ini memuat 87 kontrak API usulan. [Registry machine-readable](../registry
 | API-LRN-001 | FG-30 | POST /api/v1/learning/requests | EVT-LRN-001 | PROPOSED |
 | API-INT-001 | FG-31 | POST /api/v1/integrations/requests | EVT-INT-001 | PROPOSED |
 | API-SYN-001 | FG-32 | POST /api/v1/import-sync/requests | EVT-SYN-001 | PROPOSED |
-| API-TEM-001 | FG-33 | POST /api/v1/team/requests | EVT-TEM-001 | PROPOSED |
+| API-TEM-001 | FG-33 | POST /api/v1/team/requests | EVT-TEM-001 | RETIRED |
 | API-POL-001 | FG-34 | POST /api/v1/automation-policy/requests | EVT-POL-001 | PROPOSED |
 | API-NTF-001 | FG-35 | POST /api/v1/notifications/requests | EVT-NTF-001 | PROPOSED |
 | API-SEC-001 | FG-36 | POST /api/v1/settings-security/requests | EVT-SEC-001 | PROPOSED |
@@ -46,14 +46,14 @@ Indeks ini memuat 87 kontrak API usulan. [Registry machine-readable](../registry
 | API-PUB-002 | FG-01 | GET /api/v1/help | EVT-PUB-002 | PROPOSED |
 | API-AUT-002 | FG-02 | POST /api/v1/auth/password/reset | EVT-AUT-002 | PROPOSED |
 | API-ONB-002 | FG-03 | POST /api/v1/onboarding/profile | EVT-ONB-002 | PROPOSED |
-| API-WSP-002 | FG-04 | POST /api/v1/workspaces/{workspace_id}/switch | EVT-WSP-002 | PROPOSED |
+| API-WSP-002 | FG-04 | POST /api/v1/workspaces/{workspace_id}/switch | EVT-WSP-002 | RETIRED |
 | API-CMD-002 | FG-05 | POST /api/v1/command-center/period | EVT-CMD-002 | PROPOSED |
 | API-COP-002 | FG-06 | POST /api/v1/copilot/answers | EVT-COP-002 | PROPOSED |
 | API-STR-002 | FG-07 | POST /api/v1/strategy/reviews | EVT-STR-002 | PROPOSED |
 | API-MKT-002 | FG-08 | POST /api/v1/market/compare | EVT-MKT-002 | PROPOSED |
 | API-CAM-002 | FG-09 | POST /api/v1/campaigns/{campaign_id}/approval | EVT-CAM-002 | PROPOSED |
 | API-SAL-002 | FG-10 | POST /api/v1/orders/{order_id}/cancel | EVT-SAL-002 | PROPOSED |
-| API-INB-002 | FG-11 | POST /api/v1/leads/{lead_id}/assignment | EVT-INB-002 | PROPOSED |
+| API-INB-002 | FG-11 | POST /api/v1/leads/{lead_id}/assignment | EVT-INB-002 | RETIRED |
 | API-CUS-002 | FG-12 | POST /api/v1/customers/{customer_id}/contact | EVT-CUS-002 | PROPOSED |
 | API-PRD-002 | FG-13 | POST /api/v1/products/{product_id}/archive | EVT-PRD-002 | PROPOSED |
 | API-INV-002 | FG-14 | POST /api/v1/stock-reservations/{reservation_id}/release | EVT-INV-002 | PROPOSED |
@@ -75,7 +75,7 @@ Indeks ini memuat 87 kontrak API usulan. [Registry machine-readable](../registry
 | API-LRN-002 | FG-30 | POST /api/v1/learning/hypotheses/{hypothesis_id}/review | EVT-LRN-002 | PROPOSED |
 | API-INT-002 | FG-31 | POST /api/v1/integrations/{integration_id}/disconnect | EVT-INT-002 | PROPOSED |
 | API-SYN-002 | FG-32 | POST /api/v1/imports/{import_id}/confirm | EVT-SYN-002 | PROPOSED |
-| API-TEM-002 | FG-33 | POST /api/v1/team/members/{member_id}/remove | EVT-TEM-002 | PROPOSED |
+| API-TEM-002 | FG-33 | POST /api/v1/team/members/{member_id}/remove | EVT-TEM-002 | RETIRED |
 | API-POL-002 | FG-34 | POST /api/v1/automation/policies/{policy_id}/activate | EVT-POL-002 | PROPOSED |
 | API-NTF-002 | FG-35 | POST /api/v1/notifications/preferences | EVT-NTF-002 | PROPOSED |
 | API-SEC-002 | FG-36 | POST /api/v1/settings/consent/revoke | EVT-SEC-002 | PROPOSED |

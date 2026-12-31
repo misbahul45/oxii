@@ -1,5 +1,9 @@
 # FG-33 · Rencana implementasi
 
+Pensiun. Simpan audit lama. Tutup undangan, keanggotaan dan pengalihan peran.
+
+## Arsip sebelum migrasi dan referensi ID
+
 ## Metadata fitur
 
 - TEAM COLLABORATION AND GOVERNANCE; domain TEM; fase P01; P0; cakupan CORE.

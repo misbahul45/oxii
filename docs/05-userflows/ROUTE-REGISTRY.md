@@ -1,6 +1,8 @@
 # Registri rute
 
-Indeks ini memuat 87 rute usulan. [Registry halaman machine-readable](../registry/pages.json) menjadi sumber canonical. Pastikan ketersediaan rute pada aplikasi sebelum implementasi atau pemakaian.
+Tabel di bawah adalah baseline historis untuk 87 rute usulan. [Registry halaman machine-readable](../registry/pages.json) tetap menjadi sumber canonical. Gunakan [navigasi dua peran](TWO-ROLE-USER-FLOWS.md) sebagai acuan target.
+
+`PG-WSP-001`, `PG-WSP-002`, `PG-TEM-001`, `PG-TEM-002`, dan `PG-INB-002` berstatus retired pada target. Jangan membuka rute tersebut untuk perilaku baru. Pastikan ketersediaan dan otorisasi rute lain pada aplikasi sebelum implementasi atau pemakaian.
 
 | id | feature | route | flow |
 |---|---|---|---|

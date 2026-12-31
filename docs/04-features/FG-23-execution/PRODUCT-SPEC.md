@@ -1,8 +1,13 @@
 # FG-23 · Spesifikasi produk
 
+USER mengelola satu bisnis. Server menetapkan business_id dari sesi aktif. Tolak akses lintas bisnis sebelum membaca atau menulis.
+
+- TASK-EXE-001 · PM · satu pekerjaan memiliki bukti hasil untuk versi tersebut
+- TASK-EXE-002 · PM · langkah gagal dilanjutkan tanpa mengulang langkah yang sudah selesai
+
 ## Masalah dan hasil
 
-operator perlu menjalankan usulan yang disetujui. Hasil yang harus diamati adalah **satu pekerjaan memiliki bukti hasil untuk versi tersebut**. Fitur bekerja pada tenant aktif dan menyatakan bila data tidak cukup atau berubah.
+USER perlu menjalankan usulan yang disetujui. Hasil yang harus diamati adalah **satu pekerjaan memiliki bukti hasil untuk versi tersebut**. Fitur bekerja pada tenant aktif dan menyatakan bila data tidak cukup atau berubah.
 
 ## Alur dan batas
 

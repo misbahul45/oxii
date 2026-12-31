@@ -1,5 +1,7 @@
 # FG-05 · ADAPTIVE BUSINESS COMMAND CENTER
 
+USER mengelola satu bisnis. Server menetapkan business_id dari sesi aktif. Tolak akses lintas bisnis sebelum membaca atau menulis.
+
 Sebagai pemilik, saya ingin memilih periode ringkasan penjualan, agar kartu omzet menyertakan periode dan sumber.
 
 **Fase:** 3 · **Prioritas:** P0 · **Status:** spesifikasi draft

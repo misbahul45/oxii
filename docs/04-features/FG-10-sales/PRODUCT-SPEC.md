@@ -1,8 +1,16 @@
 # FG-10 · Spesifikasi produk
 
+USER mengelola satu bisnis. Server menetapkan business_id dari sesi aktif. Tolak akses lintas bisnis sebelum membaca atau menulis.
+
+- TASK-SAL-001 · D2 · pesanan menyimpan harga saat konfirmasi dan reservasi dua unit
+- TASK-SAL-002 · D2 · pesanan dibatalkan dan reservasi stok dilepas satu kali
+- TASK-SAL-003 · D2 · pembayaran, mata uang, waktu, dan status terhubung ke pesanan yang benar
+- TASK-SAL-004 · D2 · retur merujuk barang yang dipenuhi dan refund tidak melebihi pembayaran tertangkap
+- TASK-SAL-005 · D2 · status pemenuhan dan bukti pengiriman terhubung ke pesanan dan tenant yang sama
+
 ## Masalah dan hasil
 
-kasir perlu mengonfirmasi dua unit produk dalam pesanan. Hasil yang harus diamati adalah **pesanan menyimpan harga saat konfirmasi dan reservasi dua unit**. Fitur bekerja pada tenant aktif dan menyatakan bila data tidak cukup atau berubah.
+USER perlu mengonfirmasi dua unit produk dalam pesanan. Hasil yang harus diamati adalah **pesanan menyimpan harga saat konfirmasi dan reservasi dua unit**. Fitur bekerja pada tenant aktif dan menyatakan bila data tidak cukup atau berubah.
 
 ## Alur dan batas
 

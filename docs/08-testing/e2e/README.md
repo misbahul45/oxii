@@ -1,31 +1,21 @@
 # Rencana browser E2E
 
-Gunakan browser/container baru, akun sintetis, dan stack Docker. Setiap skenario menyebut actor, tujuan, precondition, fixture, feature, service, navigasi, UI state, efek API/DB/event/audit, jalur gagal, recovery, cleanup, serta lokasi automation.
+[Regresi dan E2E dua peran](../TWO-ROLE-REGRESSION-AND-E2E.md) adalah acuan kanonik untuk skenario target, fixture, dan bukti.
+
+Gunakan browser/container baru, akun sintetis, payment sandbox, dan stack Docker. Setiap skenario memeriksa actor, precondition, navigasi, UI state, efek API/database/event/audit, jalur gagal, recovery, dan cleanup.
 
 | ID | Alur | Pemeriksaan khusus |
 |---|---|---|
-| E2E-001 | registrasi hingga dashboard pertama | verifikasi email dan tenant terbentuk satu kali |
-| E2E-002 | produk hingga penjualan selesai | harga snapshot dan stok konsisten |
-| E2E-003 | stok rendah hingga pengadaan selesai | receipt baru menambah stok |
-| E2E-004 | lead menjadi pelanggan | percakapan tertaut ke customer pilihan |
-| E2E-005 | kampanye hingga evaluasi | draft tidak mengirim pesan sebelum approval |
-| E2E-006 | ingest dokumen hingga jawaban bersitasi | versi aktif dan kutipan dibuka |
-| E2E-007 | snapshot hingga perbandingan scenario | data live tidak berubah |
-| E2E-008 | penolakan approval dan revisi | approval versi lama tidak berlaku |
-| E2E-009 | cegah eksekusi ganda | satu idempotency key memberi satu efek |
-| E2E-010 | isolasi dua tenant | response, UI, dan asset tidak bocor |
-| E2E-011 | recovery integrasi gagal | status unknown direkonsiliasi sebelum retry |
-| E2E-012 | emergency stop automation | job queued berhenti sesuai policy |
-| E2E-013 | enforcement izin tim | operator tidak dapat approve/akses yang dilarang |
-| E2E-014 | feedback outcome | window, bukti, dan hasil tersimpan |
-| E2E-015 | permintaan lifecycle privasi | identitas dan cakupan diverifikasi; audit tersimpan |
-| E2E-016 | cancel order dan release stok | pelepasan reservasi hanya satu kali |
-| E2E-017 | pembayaran parsial dan pemenuhan | status saldo/pesanan mengikuti kontrak |
-| E2E-018 | rekonsiliasi import duplikat | konflik terlihat sebelum apply |
-| E2E-019 | interupsi sesi dan recovery | refresh tidak menggandakan pengiriman |
-| E2E-020 | koreksi finance dan audit | pembalikan menyimpan referensi dan alasan |
+| E2E-TWO-ROLE-001 | Registrasi hingga operasi dan AI | Satu USER, satu bisnis, tidak ada workspace atau role picker, hasil tindakan dan usage konsisten |
+| E2E-TWO-ROLE-002 | ADMIN platform | User, plan, subscription, usage, support, suspension, restore, dan audit tanpa data privat |
+| E2E-TWO-ROLE-003 | Subscription lifecycle | Sandbox payment, quota, upgrade, dan callback duplikat tanpa efek ganda |
+| E2E-TWO-ROLE-004 | Isolasi dua USER | UI, API, AI, job, subscription, dan storage tidak bocor lintas bisnis |
+| E2E-TWO-ROLE-005 | Migrasi legacy | Data valid utuh, staff tidak dipromosikan, konflik dilaporkan, session lama tidak memulihkan akses |
+| E2E-TWO-ROLE-006 | Routing dan navigasi | USER menuju bisnis sendiri dan ADMIN menuju `/admin` tanpa UI tim atau workspace |
+| E2E-TWO-ROLE-007 | UI state dan aksesibilitas | Loading, empty, error, success, validation, disabled, retry, mobile, desktop, dan keyboard |
+| E2E-TWO-ROLE-008 | Recovery | Session, timeout, expiry, quota, dan subscription recovery tanpa retry buta |
 
-Semua skenario 20 di atas adalah rencana. E2E aktual 2/2 yang dilaporkan pada sesi ini tidak mewakili seluruh cakupan tersebut.
+Semua skenario di atas adalah rencana. E2E aktual 2/2 pada baseline lama tidak mewakili cakupan target. Jangan menandai skenario lulus sebelum automation dan inspeksi browser benar-benar berjalan.
 
 [Matriks cakupan](../TEST-COVERAGE-MATRIX.md)
 

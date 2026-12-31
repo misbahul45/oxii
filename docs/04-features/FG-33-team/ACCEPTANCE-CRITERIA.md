@@ -1,5 +1,9 @@
 # FG-33 · Kriteria penerimaan
 
+Pensiun. Simpan audit lama. Tutup undangan, keanggotaan dan pengalihan peran.
+
+## Arsip sebelum migrasi dan referensi ID
+
 ## Alur utama
 
 - **REQ-TEM-001** · pemilik dapat mengundang anggota dengan peran terbatas; sistem menghasilkan **undangan berlaku sekali dan memiliki tenggat** dalam tenant dan versi data yang dipilih.

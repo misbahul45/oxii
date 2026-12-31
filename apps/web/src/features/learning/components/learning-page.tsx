@@ -71,7 +71,7 @@ export function LearningPage() {
     return (
       <main className="flex flex-1 flex-col items-center justify-center py-12">
         <Loader2 className="size-6 animate-spin text-primary" aria-hidden="true" />
-        <p role="status">Memuat ruang kerja…</p>
+        <p role="status">Memuat bisnis…</p>
       </main>
     )
   }
@@ -81,13 +81,13 @@ export function LearningPage() {
       <main className="flex-1 p-6">
         <div className="mx-auto max-w-3xl">
           <ErrorState
-            title="Ruang kerja aktif tidak tersedia"
+            title="Bisnis belum dapat dimuat"
             description={errorMessage(
               workspaceQuery.error,
-              'Pilih ruang kerja aktif terlebih dahulu sebelum membuka pembelajaran.',
+              'Muat ulang data bisnis dari sesi Anda.',
             )}
-            retryHref="/workspaces/switch"
-            retryLabel="Ganti ruang kerja"
+            onRetry={() => workspaceQuery.refetch()}
+            retryLabel="Coba lagi"
           />
         </div>
       </main>
@@ -98,15 +98,15 @@ export function LearningPage() {
     <main className="flex flex-1 flex-col gap-6 p-6">
       <PageHeader
         title="Pembelajaran"
-        description={`Hipotesis perbaikan dari hasil evaluasi terverifikasi untuk ruang kerja ${workspaceQuery.data?.name ?? workspaceSlug}. Tinjauan tidak mengubah perilaku produksi secara otomatis.`}
+        description={`Hipotesis perbaikan dari hasil evaluasi terverifikasi untuk bisnis ${workspaceQuery.data?.name ?? workspaceSlug}. Tinjauan tidak mengubah perilaku produksi secara otomatis.`}
       />
 
       <Card>
         <CardHeader>
           <CardTitle>Buat hipotesis perbaikan</CardTitle>
           <CardDescription>
-            Hipotesis harus tertaut ke hasil evaluasi yang selesai dengan versi sumber yang
-            masih berlaku.
+            Hipotesis harus tertaut ke hasil evaluasi yang selesai dengan versi sumber yang masih
+            berlaku.
           </CardDescription>
         </CardHeader>
         <CardContent>
@@ -170,8 +170,8 @@ export function LearningPage() {
             <CardDescription>
               Tertaut ke hasil evaluasi {hypothesis.outcome_id} versi sumber{' '}
               {hypothesis.source_version} dengan versi kebijakan {hypothesis.policy_version}.
-              Kebijakan produksi yang aktif tidak berubah oleh pembuatan atau tinjauan
-              hipotesis ini.
+              Kebijakan produksi yang aktif tidak berubah oleh pembuatan atau tinjauan hipotesis
+              ini.
             </CardDescription>
           </CardHeader>
           <CardContent className="flex flex-col gap-3">

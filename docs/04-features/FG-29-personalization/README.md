@@ -1,5 +1,7 @@
 # FG-29 · PERSONALIZATION AND ADAPTIVE UX
 
+USER mengelola satu bisnis. Server menetapkan business_id dari sesi aktif. Tolak akses lintas bisnis sebelum membaca atau menulis.
+
 Sebagai anggota, saya ingin memilih urutan kartu ringkasan, agar urutan tersimpan hanya untuk akun sendiri.
 
 **Fase:** 8 · **Prioritas:** P0 · **Status:** spesifikasi draft

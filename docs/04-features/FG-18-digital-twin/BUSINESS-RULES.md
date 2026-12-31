@@ -1,5 +1,7 @@
 # FG-18 · Aturan bisnis
 
+USER mengelola satu bisnis. Server menetapkan business_id dari sesi aktif. Tolak akses lintas bisnis sebelum membaca atau menulis.
+
 ## BR-TWN-001
 
 Jika metrik berasal dari periode berbeda, hentikan proses pada `collecting`. Jangan terbitkan `digital_twin.frozen.v1`.

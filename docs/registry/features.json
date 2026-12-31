@@ -93,7 +93,8 @@
     ],
     "state_machines": [
       "SM-PUB-001"
-    ]
+    ],
+    "target_policy": "Pengunjung melihat harga per bisnis. Pendaftaran selalu menghasilkan USER."
   },
   {
     "id": "FG-02",
@@ -129,7 +130,9 @@
       "UF-AUT-003",
       "UF-AUT-004",
       "UF-AUT-005",
-      "UF-AUT-006"
+      "UF-AUT-006",
+      "UF-IDN-001",
+      "UF-SES-001"
     ],
     "business_rules": [
       "BR-AUT-001",
@@ -137,7 +140,9 @@
       "BR-AUT-003",
       "BR-AUT-004",
       "BR-AUT-005",
-      "BR-AUT-006"
+      "BR-AUT-006",
+      "BR-IDN-001",
+      "BR-SES-001"
     ],
     "database_entities": [
       "users",
@@ -154,7 +159,9 @@
       "API-AUT-003",
       "API-AUT-004",
       "API-AUT-005",
-      "API-AUT-006"
+      "API-AUT-006",
+      "API-IDN-001",
+      "API-SES-001"
     ],
     "bdd_scenarios": [
       "BDD-AUT-001",
@@ -171,7 +178,9 @@
       "BDD-AUT-012",
       "BDD-AUT-013",
       "BDD-AUT-014",
-      "BDD-AUT-015"
+      "BDD-AUT-015",
+      "BDD-IDN-001",
+      "BDD-SES-001"
     ],
     "test_cases": [
       "UT-AUT-001",
@@ -197,7 +206,13 @@
       "UT-AUT-006",
       "IT-AUT-006",
       "E2E-AUT-006",
-      "K6-AUT-006"
+      "K6-AUT-006",
+      "UT-IDN-001",
+      "IT-IDN-001",
+      "E2E-IDN-001",
+      "UT-SES-001",
+      "IT-SES-001",
+      "E2E-SES-001"
     ],
     "tasks": [
       "TASK-AUT-001",
@@ -205,7 +220,9 @@
       "TASK-AUT-003",
       "TASK-AUT-004",
       "TASK-AUT-005",
-      "TASK-AUT-006"
+      "TASK-AUT-006",
+      "TASK-IDN-001",
+      "TASK-SES-001"
     ],
     "future_branches": [
       "feat/fg02-task-aut-001-authentication",
@@ -213,7 +230,9 @@
       "feat/fg02-task-aut-003-email-verification",
       "feat/fg02-task-aut-004-session-revocation",
       "feat/fg02-task-aut-005-account-deactivation",
-      "feat/fg02-task-aut-006-login"
+      "feat/fg02-task-aut-006-login",
+      "feat/fg02-task-idn-001-identity",
+      "feat/fg02-task-ses-001-sessions"
     ],
     "blockers": [],
     "evidence": [
@@ -243,7 +262,9 @@
       "CAP-AUT-020",
       "CAP-AUT-021",
       "CAP-AUT-022",
-      "CAP-AUT-023"
+      "CAP-AUT-023",
+      "CAP-IDN-001",
+      "CAP-SES-001"
     ],
     "stories": [
       "US-AUT-001",
@@ -251,15 +272,20 @@
       "US-AUT-003",
       "US-AUT-004",
       "US-AUT-005",
-      "US-AUT-006"
+      "US-AUT-006",
+      "US-IDN-001",
+      "US-SES-001"
     ],
     "state_machines": [
       "SM-AUT-001",
       "SM-AUT-002",
       "SM-AUT-003",
       "SM-AUT-004",
-      "SM-AUT-005"
-    ]
+      "SM-AUT-005",
+      "SM-IDN-001",
+      "SM-SES-001"
+    ],
+    "target_policy": "Pendaftaran publik selalu USER. ADMIN diprovisikan secara internal."
   },
   {
     "id": "FG-03",
@@ -371,20 +397,21 @@
     ],
     "state_machines": [
       "SM-ONB-001"
-    ]
+    ],
+    "target_policy": "USER mengelola satu bisnis. Server menetapkan business_id dari sesi aktif. Tolak akses lintas bisnis sebelum membaca atau menulis."
   },
   {
     "id": "FG-04",
-    "name": "WORKSPACE AND ORGANIZATION",
+    "name": "BUSINESS PROFILE AND CONTEXT",
     "slug": "workspace",
     "domain": "WSP",
-    "description": "memilih ruang kerja berdasarkan slug",
+    "description": "Bisnis Saya dan resolusi bisnis otomatis",
     "priority": "P0",
     "release_scope": "CORE",
     "phase": 1,
     "owner_role": "Backend Engineer",
     "specification_status": "DRAFT",
-    "implementation_status": "IN_REVIEW",
+    "implementation_status": "IN_PROGRESS",
     "database_status": "MIGRATED",
     "testing_status": "IMPLEMENTED",
     "dependencies": [
@@ -405,11 +432,17 @@
     ],
     "user_flows": [
       "UF-WSP-001",
-      "UF-WSP-002"
+      "UF-WSP-002",
+      "UF-BIZ-001",
+      "UF-PRF-001",
+      "UF-ISO-001"
     ],
     "business_rules": [
       "BR-WSP-001",
-      "BR-WSP-002"
+      "BR-WSP-002",
+      "BR-BIZ-001",
+      "BR-PRF-001",
+      "BR-ISO-001"
     ],
     "database_entities": [
       "tenants",
@@ -417,7 +450,10 @@
     ],
     "api_contracts": [
       "API-WSP-001",
-      "API-WSP-002"
+      "API-WSP-002",
+      "API-BIZ-001",
+      "API-PRF-001",
+      "API-ISO-001"
     ],
     "bdd_scenarios": [
       "BDD-WSP-001",
@@ -425,7 +461,10 @@
       "BDD-WSP-003",
       "BDD-WSP-004",
       "BDD-WSP-005",
-      "BDD-WSP-006"
+      "BDD-WSP-006",
+      "BDD-BIZ-001",
+      "BDD-PRF-001",
+      "BDD-ISO-001"
     ],
     "test_cases": [
       "UT-WSP-001",
@@ -435,15 +474,30 @@
       "UT-WSP-002",
       "IT-WSP-002",
       "E2E-WSP-002",
-      "K6-WSP-002"
+      "K6-WSP-002",
+      "UT-BIZ-001",
+      "IT-BIZ-001",
+      "E2E-BIZ-001",
+      "UT-PRF-001",
+      "IT-PRF-001",
+      "E2E-PRF-001",
+      "UT-ISO-001",
+      "IT-ISO-001",
+      "E2E-ISO-001"
     ],
     "tasks": [
       "TASK-WSP-001",
-      "TASK-WSP-002"
+      "TASK-WSP-002",
+      "TASK-BIZ-001",
+      "TASK-PRF-001",
+      "TASK-ISO-001"
     ],
     "future_branches": [
       "feat/fg04-task-wsp-001-workspace",
-      "feat/fg04-task-wsp-002-switch-active-workspace"
+      "feat/fg04-task-wsp-002-switch-active-workspace",
+      "feat/fg04-task-biz-001-business",
+      "feat/fg04-task-prf-001-profile",
+      "feat/fg04-task-iso-001-isolation"
     ],
     "blockers": [
       "FG-02"
@@ -469,15 +523,25 @@
       "CAP-WSP-014",
       "CAP-WSP-015",
       "CAP-WSP-016",
-      "CAP-WSP-017"
+      "CAP-WSP-017",
+      "CAP-BIZ-001",
+      "CAP-PRF-001",
+      "CAP-ISO-001"
     ],
     "stories": [
       "US-WSP-001",
-      "US-WSP-002"
+      "US-WSP-002",
+      "US-BIZ-001",
+      "US-PRF-001",
+      "US-ISO-001"
     ],
     "state_machines": [
-      "SM-WSP-001"
-    ]
+      "SM-WSP-001",
+      "SM-BIZ-001",
+      "SM-PRF-001",
+      "SM-ISO-001"
+    ],
+    "target_policy": "Bisnis Saya. D1 menentukan bisnis dari sesi. WSP-001 dan WSP-002 hanya arsip."
   },
   {
     "id": "FG-05",
@@ -583,7 +647,8 @@
     ],
     "state_machines": [
       "SM-CMD-001"
-    ]
+    ],
+    "target_policy": "USER mengelola satu bisnis. Server menetapkan business_id dari sesi aktif. Tolak akses lintas bisnis sebelum membaca atau menulis."
   },
   {
     "id": "FG-06",
@@ -596,9 +661,9 @@
     "phase": 5,
     "owner_role": "AI Engineer",
     "specification_status": "DRAFT",
-    "implementation_status": "NOT_STARTED",
+    "implementation_status": "IN_PROGRESS",
     "database_status": "PLANNED",
-    "testing_status": "SPECIFIED",
+    "testing_status": "IMPLEMENTED",
     "dependencies": [
       "FG-26"
     ],
@@ -617,18 +682,24 @@
     ],
     "user_flows": [
       "UF-COP-001",
-      "UF-COP-002"
+      "UF-COP-002",
+      "UF-CTX-001",
+      "UF-EVL-001"
     ],
     "business_rules": [
       "BR-COP-001",
-      "BR-COP-002"
+      "BR-COP-002",
+      "BR-CTX-001",
+      "BR-EVL-001"
     ],
     "database_entities": [
       "conversation_threads"
     ],
     "api_contracts": [
       "API-COP-001",
-      "API-COP-002"
+      "API-COP-002",
+      "API-CTX-001",
+      "API-EVL-001"
     ],
     "bdd_scenarios": [
       "BDD-COP-001",
@@ -636,7 +707,9 @@
       "BDD-COP-003",
       "BDD-COP-004",
       "BDD-COP-005",
-      "BDD-COP-006"
+      "BDD-COP-006",
+      "BDD-CTX-001",
+      "BDD-EVL-001"
     ],
     "test_cases": [
       "UT-COP-001",
@@ -646,15 +719,25 @@
       "UT-COP-002",
       "IT-COP-002",
       "E2E-COP-002",
-      "K6-COP-002"
+      "K6-COP-002",
+      "UT-CTX-001",
+      "IT-CTX-001",
+      "E2E-CTX-001",
+      "UT-EVL-001",
+      "IT-EVL-001",
+      "E2E-EVL-001"
     ],
     "tasks": [
       "TASK-COP-001",
-      "TASK-COP-002"
+      "TASK-COP-002",
+      "TASK-CTX-001",
+      "TASK-EVL-001"
     ],
     "future_branches": [
       "feat/fg06-task-cop-001-copilot",
-      "feat/fg06-task-cop-002-answer-a-business-question-with"
+      "feat/fg06-task-cop-002-answer-a-business-question-with",
+      "feat/fg06-task-ctx-001-ai-context",
+      "feat/fg06-task-evl-001-ai-evaluation"
     ],
     "blockers": [
       "FG-26"
@@ -686,15 +769,22 @@
       "CAP-COP-023",
       "CAP-COP-024",
       "CAP-COP-025",
-      "CAP-COP-026"
+      "CAP-COP-026",
+      "CAP-CTX-001",
+      "CAP-EVL-001"
     ],
     "stories": [
       "US-COP-001",
-      "US-COP-002"
+      "US-COP-002",
+      "US-CTX-001",
+      "US-EVL-001"
     ],
     "state_machines": [
-      "SM-COP-001"
-    ]
+      "SM-COP-001",
+      "SM-CTX-001",
+      "SM-EVL-001"
+    ],
+    "target_policy": "USER mengelola satu bisnis. Server menetapkan business_id dari sesi aktif. Tolak akses lintas bisnis sebelum membaca atau menulis."
   },
   {
     "id": "FG-07",
@@ -797,7 +887,8 @@
     ],
     "state_machines": [
       "SM-STR-001"
-    ]
+    ],
+    "target_policy": "USER mengelola satu bisnis. Server menetapkan business_id dari sesi aktif. Tolak akses lintas bisnis sebelum membaca atau menulis."
   },
   {
     "id": "FG-08",
@@ -897,7 +988,8 @@
     ],
     "state_machines": [
       "SM-MKT-001"
-    ]
+    ],
+    "target_policy": "USER mengelola satu bisnis. Server menetapkan business_id dari sesi aktif. Tolak akses lintas bisnis sebelum membaca atau menulis."
   },
   {
     "id": "FG-09",
@@ -1004,7 +1096,8 @@
     ],
     "state_machines": [
       "SM-CAM-001"
-    ]
+    ],
+    "target_policy": "USER mengelola satu bisnis. Server menetapkan business_id dari sesi aktif. Tolak akses lintas bisnis sebelum membaca atau menulis."
   },
   {
     "id": "FG-10",
@@ -1173,7 +1266,8 @@
       "SM-SAL-003",
       "SM-SAL-004",
       "SM-SAL-005"
-    ]
+    ],
+    "target_policy": "USER mengelola satu bisnis. Server menetapkan business_id dari sesi aktif. Tolak akses lintas bisnis sebelum membaca atau menulis."
   },
   {
     "id": "FG-11",
@@ -1277,7 +1371,8 @@
     ],
     "state_machines": [
       "SM-INB-001"
-    ]
+    ],
+    "target_policy": "USER mengelola satu bisnis. Server menetapkan business_id dari sesi aktif. Tolak akses lintas bisnis sebelum membaca atau menulis."
   },
   {
     "id": "FG-12",
@@ -1381,7 +1476,8 @@
     ],
     "state_machines": [
       "SM-CUS-001"
-    ]
+    ],
+    "target_policy": "USER mengelola satu bisnis. Server menetapkan business_id dari sesi aktif. Tolak akses lintas bisnis sebelum membaca atau menulis."
   },
   {
     "id": "FG-13",
@@ -1488,7 +1584,8 @@
     ],
     "state_machines": [
       "SM-PRD-001"
-    ]
+    ],
+    "target_policy": "USER mengelola satu bisnis. Server menetapkan business_id dari sesi aktif. Tolak akses lintas bisnis sebelum membaca atau menulis."
   },
   {
     "id": "FG-14",
@@ -1629,7 +1726,8 @@
       "SM-INV-002",
       "SM-INV-003",
       "SM-INV-004"
-    ]
+    ],
+    "target_policy": "USER mengelola satu bisnis. Server menetapkan business_id dari sesi aktif. Tolak akses lintas bisnis sebelum membaca atau menulis."
   },
   {
     "id": "FG-15",
@@ -1733,7 +1831,8 @@
     ],
     "state_machines": [
       "SM-PUR-001"
-    ]
+    ],
+    "target_policy": "USER mengelola satu bisnis. Server menetapkan business_id dari sesi aktif. Tolak akses lintas bisnis sebelum membaca atau menulis."
   },
   {
     "id": "FG-16",
@@ -1848,7 +1947,8 @@
     ],
     "state_machines": [
       "SM-FIN-001"
-    ]
+    ],
+    "target_policy": "USER mengelola satu bisnis. Server menetapkan business_id dari sesi aktif. Tolak akses lintas bisnis sebelum membaca atau menulis."
   },
   {
     "id": "FG-17",
@@ -1953,7 +2053,8 @@
     ],
     "state_machines": [
       "SM-ANA-001"
-    ]
+    ],
+    "target_policy": "USER mengelola satu bisnis. Server menetapkan business_id dari sesi aktif. Tolak akses lintas bisnis sebelum membaca atau menulis."
   },
   {
     "id": "FG-18",
@@ -2051,7 +2152,8 @@
     ],
     "state_machines": [
       "SM-TWN-001"
-    ]
+    ],
+    "target_policy": "USER mengelola satu bisnis. Server menetapkan business_id dari sesi aktif. Tolak akses lintas bisnis sebelum membaca atau menulis."
   },
   {
     "id": "FG-19",
@@ -2155,7 +2257,8 @@
     ],
     "state_machines": [
       "SM-SIM-001"
-    ]
+    ],
+    "target_policy": "USER mengelola satu bisnis. Server menetapkan business_id dari sesi aktif. Tolak akses lintas bisnis sebelum membaca atau menulis."
   },
   {
     "id": "FG-20",
@@ -2168,9 +2271,9 @@
     "phase": 5,
     "owner_role": "AI Engineer",
     "specification_status": "DRAFT",
-    "implementation_status": "NOT_STARTED",
+    "implementation_status": "IN_PROGRESS",
     "database_status": "PLANNED",
-    "testing_status": "SPECIFIED",
+    "testing_status": "IMPLEMENTED",
     "dependencies": [
       "FG-17"
     ],
@@ -2257,7 +2360,8 @@
     ],
     "state_machines": [
       "SM-SIG-001"
-    ]
+    ],
+    "target_policy": "USER mengelola satu bisnis. Server menetapkan business_id dari sesi aktif. Tolak akses lintas bisnis sebelum membaca atau menulis."
   },
   {
     "id": "FG-21",
@@ -2270,9 +2374,9 @@
     "phase": 5,
     "owner_role": "Backend Engineer",
     "specification_status": "DRAFT",
-    "implementation_status": "NOT_STARTED",
+    "implementation_status": "IN_PROGRESS",
     "database_status": "PLANNED",
-    "testing_status": "SPECIFIED",
+    "testing_status": "IMPLEMENTED",
     "dependencies": [
       "FG-04"
     ],
@@ -2365,7 +2469,8 @@
     ],
     "state_machines": [
       "SM-ACT-001"
-    ]
+    ],
+    "target_policy": "USER mengelola satu bisnis. Server menetapkan business_id dari sesi aktif. Tolak akses lintas bisnis sebelum membaca atau menulis."
   },
   {
     "id": "FG-22",
@@ -2420,7 +2525,11 @@
       "BDD-APR-004",
       "BDD-APR-005",
       "BDD-APR-006",
-      "BDD-APR-007"
+      "BDD-APR-007",
+      "BDD-APR-008",
+      "BDD-APR-009",
+      "BDD-APR-010",
+      "BDD-APR-011"
     ],
     "test_cases": [
       "UT-APR-001",
@@ -2476,7 +2585,8 @@
     ],
     "state_machines": [
       "SM-APR-001"
-    ]
+    ],
+    "target_policy": "USER mengonfirmasi payload sendiri. Risiko tinggi memerlukan autentikasi ulang. Otorisasi independen eksternal tetap wajib."
   },
   {
     "id": "FG-23",
@@ -2489,9 +2599,9 @@
     "phase": 5,
     "owner_role": "Backend Engineer",
     "specification_status": "DRAFT",
-    "implementation_status": "NOT_STARTED",
+    "implementation_status": "IN_PROGRESS",
     "database_status": "PLANNED",
-    "testing_status": "SPECIFIED",
+    "testing_status": "IMPLEMENTED",
     "dependencies": [
       "FG-22"
     ],
@@ -2579,7 +2689,8 @@
     ],
     "state_machines": [
       "SM-EXE-001"
-    ]
+    ],
+    "target_policy": "USER mengelola satu bisnis. Server menetapkan business_id dari sesi aktif. Tolak akses lintas bisnis sebelum membaca atau menulis."
   },
   {
     "id": "FG-24",
@@ -2677,7 +2788,8 @@
     ],
     "state_machines": [
       "SM-OUT-001"
-    ]
+    ],
+    "target_policy": "USER mengelola satu bisnis. Server menetapkan business_id dari sesi aktif. Tolak akses lintas bisnis sebelum membaca atau menulis."
   },
   {
     "id": "FG-25",
@@ -2780,7 +2892,8 @@
     ],
     "state_machines": [
       "SM-MED-001"
-    ]
+    ],
+    "target_policy": "USER mengelola satu bisnis. Server menetapkan business_id dari sesi aktif. Tolak akses lintas bisnis sebelum membaca atau menulis."
   },
   {
     "id": "FG-26",
@@ -2793,9 +2906,9 @@
     "phase": 4,
     "owner_role": "AI Engineer",
     "specification_status": "DRAFT",
-    "implementation_status": "NOT_STARTED",
+    "implementation_status": "IN_PROGRESS",
     "database_status": "PLANNED",
-    "testing_status": "SPECIFIED",
+    "testing_status": "IMPLEMENTED",
     "dependencies": [
       "FG-04"
     ],
@@ -2885,7 +2998,8 @@
     ],
     "state_machines": [
       "SM-KNO-001"
-    ]
+    ],
+    "target_policy": "USER mengelola satu bisnis. Server menetapkan business_id dari sesi aktif. Tolak akses lintas bisnis sebelum membaca atau menulis."
   },
   {
     "id": "FG-27",
@@ -2898,9 +3012,9 @@
     "phase": 4,
     "owner_role": "AI Engineer",
     "specification_status": "DRAFT",
-    "implementation_status": "NOT_STARTED",
+    "implementation_status": "IN_PROGRESS",
     "database_status": "PLANNED",
-    "testing_status": "SPECIFIED",
+    "testing_status": "IMPLEMENTED",
     "dependencies": [
       "FG-26"
     ],
@@ -2980,7 +3094,8 @@
     ],
     "state_machines": [
       "SM-KGR-001"
-    ]
+    ],
+    "target_policy": "USER mengelola satu bisnis. Server menetapkan business_id dari sesi aktif. Tolak akses lintas bisnis sebelum membaca atau menulis."
   },
   {
     "id": "FG-28",
@@ -2993,9 +3108,9 @@
     "phase": 4,
     "owner_role": "AI Engineer",
     "specification_status": "DRAFT",
-    "implementation_status": "NOT_STARTED",
+    "implementation_status": "IN_PROGRESS",
     "database_status": "PLANNED",
-    "testing_status": "SPECIFIED",
+    "testing_status": "IMPLEMENTED",
     "dependencies": [
       "FG-26"
     ],
@@ -3086,7 +3201,8 @@
     ],
     "state_machines": [
       "SM-MEM-001"
-    ]
+    ],
+    "target_policy": "USER mengelola satu bisnis. Server menetapkan business_id dari sesi aktif. Tolak akses lintas bisnis sebelum membaca atau menulis."
   },
   {
     "id": "FG-29",
@@ -3099,9 +3215,9 @@
     "phase": 8,
     "owner_role": "Backend Engineer",
     "specification_status": "DRAFT",
-    "implementation_status": "NOT_STARTED",
+    "implementation_status": "IN_PROGRESS",
     "database_status": "PLANNED",
-    "testing_status": "SPECIFIED",
+    "testing_status": "IMPLEMENTED",
     "dependencies": [
       "FG-28"
     ],
@@ -3186,7 +3302,8 @@
     ],
     "state_machines": [
       "SM-PER-001"
-    ]
+    ],
+    "target_policy": "USER mengelola satu bisnis. Server menetapkan business_id dari sesi aktif. Tolak akses lintas bisnis sebelum membaca atau menulis."
   },
   {
     "id": "FG-30",
@@ -3199,9 +3316,9 @@
     "phase": 8,
     "owner_role": "AI Engineer",
     "specification_status": "DRAFT",
-    "implementation_status": "NOT_STARTED",
+    "implementation_status": "IN_PROGRESS",
     "database_status": "PLANNED",
-    "testing_status": "SPECIFIED",
+    "testing_status": "IMPLEMENTED",
     "dependencies": [
       "FG-24"
     ],
@@ -3287,7 +3404,8 @@
     ],
     "state_machines": [
       "SM-LRN-001"
-    ]
+    ],
+    "target_policy": "USER mengelola satu bisnis. Server menetapkan business_id dari sesi aktif. Tolak akses lintas bisnis sebelum membaca atau menulis."
   },
   {
     "id": "FG-31",
@@ -3393,7 +3511,8 @@
     ],
     "state_machines": [
       "SM-INT-001"
-    ]
+    ],
+    "target_policy": "USER mengelola satu bisnis. Server menetapkan business_id dari sesi aktif. Tolak akses lintas bisnis sebelum membaca atau menulis."
   },
   {
     "id": "FG-32",
@@ -3503,7 +3622,8 @@
     ],
     "state_machines": [
       "SM-SYN-001"
-    ]
+    ],
+    "target_policy": "USER mengelola satu bisnis. Server menetapkan business_id dari sesi aktif. Tolak akses lintas bisnis sebelum membaca atau menulis."
   },
   {
     "id": "FG-33",
@@ -3511,17 +3631,15 @@
     "slug": "team",
     "domain": "TEM",
     "description": "mengundang anggota dengan peran terbatas",
-    "priority": "P0",
+    "priority": "RETIRED",
     "release_scope": "CORE",
     "phase": 1,
     "owner_role": "Backend Engineer",
-    "specification_status": "DRAFT",
-    "implementation_status": "IN_REVIEW",
+    "specification_status": "RETIRED",
+    "implementation_status": "DEFERRED",
     "database_status": "MIGRATED",
     "testing_status": "IMPLEMENTED",
-    "dependencies": [
-      "FG-04"
-    ],
+    "dependencies": [],
     "documents": [
       "04-features/FG-33-team/PRODUCT-SPEC.md",
       "04-features/FG-33-team/USER-FLOWS.md",
@@ -3576,9 +3694,7 @@
       "feat/fg33-task-tem-001-team",
       "feat/fg33-task-tem-002-remove-a-member-and-revoke-acces"
     ],
-    "blockers": [
-      "FG-04"
-    ],
+    "blockers": [],
     "evidence": [
       "ATAM + Weighted Pugh Matrix winner S3 (8.46/10.00, +/-0.10 weight stability True); fast-forwarded onto origin/master dd697fd (zero agent commits, zero merge into master); single Alembic head d9a3e7f12c40 (down_revision = d17e59a1f4b8, non-RLS preserving foundation baseline); OpenAPI 68 paths (182841 bytes) in sync.",
       "Strict Dev 1 scope: TeamNav (8 links incl. Knowledge) + team/layout.tsx match root / LandingHeader (72px desktop / 64px mobile, <= 1px alignment, overflow-y-auto scrollbar-gutter stable); TabsList fixed (group-data-horizontal/tabs:h-auto, symmetrical 2x2 mobile grid, after:hidden, zero scrollbars); MobileMemberCard + MobileInvitationCard parity; local WCAG 2.2 AA overrides (alerts, badges, enabled destructive CTAs, mobile drawer active link); jobs:write reassignment guard, team:manage_permissions server-side lock, list_members accepts team:manage_members, explicit permissionsQuery.error alert; all 5 global files reverted.",
@@ -3604,6 +3720,13 @@
     ],
     "state_machines": [
       "SM-TEM-001"
+    ],
+    "lifecycle": "RETIRED",
+    "target_policy": "Pensiun. Simpan audit lama. Tutup undangan, keanggotaan dan pengalihan peran.",
+    "historical_priority": "P0",
+    "historical_specification_status": "DRAFT",
+    "historical_blockers": [
+      "FG-04"
     ]
   },
   {
@@ -3621,7 +3744,7 @@
     "database_status": "PLANNED",
     "testing_status": "SPECIFIED",
     "dependencies": [
-      "FG-33"
+      "FG-04"
     ],
     "documents": [
       "04-features/FG-34-automation-policy/PRODUCT-SPEC.md",
@@ -3703,7 +3826,8 @@
     ],
     "state_machines": [
       "SM-POL-001"
-    ]
+    ],
+    "target_policy": "USER mengelola satu bisnis. Server menetapkan business_id dari sesi aktif. Tolak akses lintas bisnis sebelum membaca atau menulis."
   },
   {
     "id": "FG-35",
@@ -3802,7 +3926,8 @@
     ],
     "state_machines": [
       "SM-NTF-001"
-    ]
+    ],
+    "target_policy": "USER mengelola satu bisnis. Server menetapkan business_id dari sesi aktif. Tolak akses lintas bisnis sebelum membaca atau menulis."
   },
   {
     "id": "FG-36",
@@ -3910,7 +4035,8 @@
     ],
     "state_machines": [
       "SM-SEC-001"
-    ]
+    ],
+    "target_policy": "USER mengelola satu bisnis. Server menetapkan business_id dari sesi aktif. Tolak akses lintas bisnis sebelum membaca atau menulis."
   },
   {
     "id": "FG-37",
@@ -3944,18 +4070,30 @@
     ],
     "user_flows": [
       "UF-BIL-001",
-      "UF-BIL-002"
+      "UF-BIL-002",
+      "UF-PLN-001",
+      "UF-SUB-001",
+      "UF-PAY-001",
+      "UF-MTR-001"
     ],
     "business_rules": [
       "BR-BIL-001",
-      "BR-BIL-002"
+      "BR-BIL-002",
+      "BR-PLN-001",
+      "BR-SUB-001",
+      "BR-PAY-001",
+      "BR-MTR-001"
     ],
     "database_entities": [
       "usage_records"
     ],
     "api_contracts": [
       "API-BIL-001",
-      "API-BIL-002"
+      "API-BIL-002",
+      "API-PLN-001",
+      "API-SUB-001",
+      "API-PAY-001",
+      "API-MTR-001"
     ],
     "bdd_scenarios": [
       "BDD-BIL-001",
@@ -3963,7 +4101,11 @@
       "BDD-BIL-003",
       "BDD-BIL-004",
       "BDD-BIL-005",
-      "BDD-BIL-006"
+      "BDD-BIL-006",
+      "BDD-PLN-001",
+      "BDD-SUB-001",
+      "BDD-PAY-001",
+      "BDD-MTR-001"
     ],
     "test_cases": [
       "UT-BIL-001",
@@ -3973,15 +4115,35 @@
       "UT-BIL-002",
       "IT-BIL-002",
       "E2E-BIL-002",
-      "K6-BIL-002"
+      "K6-BIL-002",
+      "UT-PLN-001",
+      "IT-PLN-001",
+      "E2E-PLN-001",
+      "UT-SUB-001",
+      "IT-SUB-001",
+      "E2E-SUB-001",
+      "UT-PAY-001",
+      "IT-PAY-001",
+      "E2E-PAY-001",
+      "UT-MTR-001",
+      "IT-MTR-001",
+      "E2E-MTR-001"
     ],
     "tasks": [
       "TASK-BIL-001",
-      "TASK-BIL-002"
+      "TASK-BIL-002",
+      "TASK-PLN-001",
+      "TASK-SUB-001",
+      "TASK-PAY-001",
+      "TASK-MTR-001"
     ],
     "future_branches": [
       "feat/fg37-task-bil-001-billing",
-      "feat/fg37-task-bil-002-handle-a-reached-plan-quota"
+      "feat/fg37-task-bil-002-handle-a-reached-plan-quota",
+      "feat/fg37-task-pln-001-plans",
+      "feat/fg37-task-sub-001-subscriptions",
+      "feat/fg37-task-pay-001-payments",
+      "feat/fg37-task-mtr-001-usage"
     ],
     "blockers": [
       "FG-04"
@@ -4004,15 +4166,28 @@
       "CAP-BIL-014",
       "CAP-BIL-015",
       "CAP-BIL-016",
-      "CAP-BIL-017"
+      "CAP-BIL-017",
+      "CAP-PLN-001",
+      "CAP-SUB-001",
+      "CAP-PAY-001",
+      "CAP-MTR-001"
     ],
     "stories": [
       "US-BIL-001",
-      "US-BIL-002"
+      "US-BIL-002",
+      "US-PLN-001",
+      "US-SUB-001",
+      "US-PAY-001",
+      "US-MTR-001"
     ],
     "state_machines": [
-      "SM-BIL-001"
-    ]
+      "SM-BIL-001",
+      "SM-PLN-001",
+      "SM-SUB-001",
+      "SM-PAY-001",
+      "SM-MTR-001"
+    ],
+    "target_policy": "USER mengelola satu bisnis. Server menetapkan business_id dari sesi aktif. Tolak akses lintas bisnis sebelum membaca atau menulis."
   },
   {
     "id": "FG-38",
@@ -4046,18 +4221,21 @@
     ],
     "user_flows": [
       "UF-SUP-001",
-      "UF-SUP-002"
+      "UF-SUP-002",
+      "UF-TKT-001"
     ],
     "business_rules": [
       "BR-SUP-001",
-      "BR-SUP-002"
+      "BR-SUP-002",
+      "BR-TKT-001"
     ],
     "database_entities": [
       "support_requests"
     ],
     "api_contracts": [
       "API-SUP-001",
-      "API-SUP-002"
+      "API-SUP-002",
+      "API-TKT-001"
     ],
     "bdd_scenarios": [
       "BDD-SUP-001",
@@ -4065,7 +4243,8 @@
       "BDD-SUP-003",
       "BDD-SUP-004",
       "BDD-SUP-005",
-      "BDD-SUP-006"
+      "BDD-SUP-006",
+      "BDD-TKT-001"
     ],
     "test_cases": [
       "UT-SUP-001",
@@ -4075,15 +4254,20 @@
       "UT-SUP-002",
       "IT-SUP-002",
       "E2E-SUP-002",
-      "K6-SUP-002"
+      "K6-SUP-002",
+      "UT-TKT-001",
+      "IT-TKT-001",
+      "E2E-TKT-001"
     ],
     "tasks": [
       "TASK-SUP-001",
-      "TASK-SUP-002"
+      "TASK-SUP-002",
+      "TASK-TKT-001"
     ],
     "future_branches": [
       "feat/fg38-task-sup-001-support",
-      "feat/fg38-task-sup-002-redact-secrets-from-a-support-ti"
+      "feat/fg38-task-sup-002-redact-secrets-from-a-support-ti",
+      "feat/fg38-task-tkt-001-tickets"
     ],
     "blockers": [
       "FG-36"
@@ -4100,15 +4284,19 @@
       "CAP-SUP-008",
       "CAP-SUP-009",
       "CAP-SUP-010",
-      "CAP-SUP-011"
+      "CAP-SUP-011",
+      "CAP-TKT-001"
     ],
     "stories": [
       "US-SUP-001",
-      "US-SUP-002"
+      "US-SUP-002",
+      "US-TKT-001"
     ],
     "state_machines": [
-      "SM-SUP-001"
-    ]
+      "SM-SUP-001",
+      "SM-TKT-001"
+    ],
+    "target_policy": "USER membuka tiket sendiri. ADMIN membalas melalui akses terbatas."
   },
   {
     "id": "FG-39",
@@ -4142,18 +4330,24 @@
     ],
     "user_flows": [
       "UF-ADM-001",
-      "UF-ADM-002"
+      "UF-ADM-002",
+      "UF-ACC-001",
+      "UF-ADJ-001"
     ],
     "business_rules": [
       "BR-ADM-001",
-      "BR-ADM-002"
+      "BR-ADM-002",
+      "BR-ACC-001",
+      "BR-ADJ-001"
     ],
     "database_entities": [
       "administrative_actions"
     ],
     "api_contracts": [
       "API-ADM-001",
-      "API-ADM-002"
+      "API-ADM-002",
+      "API-ACC-001",
+      "API-ADJ-001"
     ],
     "bdd_scenarios": [
       "BDD-ADM-001",
@@ -4161,7 +4355,9 @@
       "BDD-ADM-003",
       "BDD-ADM-004",
       "BDD-ADM-005",
-      "BDD-ADM-006"
+      "BDD-ADM-006",
+      "BDD-ACC-001",
+      "BDD-ADJ-001"
     ],
     "test_cases": [
       "UT-ADM-001",
@@ -4171,15 +4367,25 @@
       "UT-ADM-002",
       "IT-ADM-002",
       "E2E-ADM-002",
-      "K6-ADM-002"
+      "K6-ADM-002",
+      "UT-ACC-001",
+      "IT-ACC-001",
+      "E2E-ACC-001",
+      "UT-ADJ-001",
+      "IT-ADJ-001",
+      "E2E-ADJ-001"
     ],
     "tasks": [
       "TASK-ADM-001",
-      "TASK-ADM-002"
+      "TASK-ADM-002",
+      "TASK-ACC-001",
+      "TASK-ADJ-001"
     ],
     "future_branches": [
       "feat/fg39-task-adm-001-administration",
-      "feat/fg39-task-adm-002-revoke-temporary-support-access"
+      "feat/fg39-task-adm-002-revoke-temporary-support-access",
+      "feat/fg39-task-acc-001-accounts",
+      "feat/fg39-task-adj-001-adjustments"
     ],
     "blockers": [
       "FG-38"
@@ -4196,14 +4402,21 @@
       "CAP-ADM-008",
       "CAP-ADM-009",
       "CAP-ADM-010",
-      "CAP-ADM-011"
+      "CAP-ADM-011",
+      "CAP-ACC-001",
+      "CAP-ADJ-001"
     ],
     "stories": [
       "US-ADM-001",
-      "US-ADM-002"
+      "US-ADM-002",
+      "US-ACC-001",
+      "US-ADJ-001"
     ],
     "state_machines": [
-      "SM-ADM-001"
-    ]
+      "SM-ADM-001",
+      "SM-ACC-001",
+      "SM-ADJ-001"
+    ],
+    "target_policy": "ADMIN mengelola platform dengan audit. Isi bisnis memerlukan akses dukungan terbatas."
   }
 ]

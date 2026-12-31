@@ -1,5 +1,7 @@
 # FG-15 · Rencana pengujian
 
+USER mengelola satu bisnis. Server menetapkan business_id dari sesi aktif. Tolak akses lintas bisnis sebelum membaca atau menulis.
+
 - **Unit**: validasi mencatat pesanan pembelian ke pemasok, aturan BR-PUR-001, konflik versi, dan idempotency key.
 - **Integrasi**: constraint persistence, isolasi tenant, transaksi atomik, dan dependensi FG-13.
 - **E2E**: jalankan [UF-PUR-001](USER-FLOWS.md) sebagai pembeli; pastikan total mengikuti kuantitas dikali harga tanpa menambah stok terlihat setelah pembacaan ulang.

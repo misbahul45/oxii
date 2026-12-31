@@ -83,7 +83,7 @@ export function SignalsPage() {
     return (
       <main className="flex flex-1 flex-col items-center justify-center py-12">
         <Loader2 className="size-6 animate-spin text-primary" aria-hidden="true" />
-        <p role="status">Memuat ruang kerja…</p>
+        <p role="status">Memuat bisnis…</p>
       </main>
     )
   }
@@ -93,13 +93,13 @@ export function SignalsPage() {
       <main className="flex-1 p-6">
         <div className="mx-auto max-w-3xl">
           <ErrorState
-            title="Ruang kerja aktif tidak tersedia"
+            title="Bisnis belum dapat dimuat"
             description={errorMessage(
               workspaceQuery.error,
-              'Pilih ruang kerja aktif terlebih dahulu sebelum meninjau sinyal.',
+              'Muat ulang data bisnis dari sesi Anda.',
             )}
-            retryHref="/workspaces/switch"
-            retryLabel="Ganti ruang kerja"
+            onRetry={() => workspaceQuery.refetch()}
+            retryLabel="Coba lagi"
           />
         </div>
       </main>
@@ -110,15 +110,15 @@ export function SignalsPage() {
     <main className="flex flex-1 flex-col gap-6 p-6">
       <PageHeader
         title="Kecerdasan Proaktif"
-        description={`Sinyal penurunan pendapatan untuk ruang kerja ${workspaceQuery.data?.name ?? workspaceSlug}. Angka dihitung deterministik dari pesanan terpenuhi.`}
+        description={`Sinyal penurunan pendapatan untuk bisnis ${workspaceQuery.data?.name ?? workspaceSlug}. Angka dihitung deterministik dari pesanan terpenuhi.`}
       />
 
       <Card>
         <CardHeader>
           <CardTitle>Tinjau sinyal pendapatan</CardTitle>
           <CardDescription>
-            Bandingkan dua periode dengan panjang yang sama. Data yang tidak sebanding
-            menghasilkan status bukti tidak cukup, bukan angka karangan.
+            Bandingkan dua periode dengan panjang yang sama. Data yang tidak sebanding menghasilkan
+            status bukti tidak cukup, bukan angka karangan.
           </CardDescription>
         </CardHeader>
         <CardContent>
@@ -255,7 +255,12 @@ export function SignalsPage() {
                   >
                     Ya, akui
                   </Button>
-                  <Button type="button" size="sm" variant="outline" onClick={() => setConfirmingAck(false)}>
+                  <Button
+                    type="button"
+                    size="sm"
+                    variant="outline"
+                    onClick={() => setConfirmingAck(false)}
+                  >
                     Batal
                   </Button>
                 </div>

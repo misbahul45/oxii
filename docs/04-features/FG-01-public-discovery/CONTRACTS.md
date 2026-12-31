@@ -1,5 +1,7 @@
 # FG-01 · CONTRACTS
 
+Pengunjung melihat harga per bisnis. Pendaftaran selalu menghasilkan USER.
+
 Usulan API-PUB-001 · `GET /`. Masukan untuk membuka ringkasan produk mengikuti [alur](USER-FLOWS.md). Kembalikan status `published` dan request ID. Konflik versi menghasilkan 409, akses ditolak 403. EVT-PUB-001 · `public_discovery.published.v1` membawa ID korelasi dan versi tanpa isi sensitif.
 
 ## Kontrak yang direncanakan

@@ -3,9 +3,15 @@
     "id": "ADR-001",
     "decision": "Gunakan tenant sebagai batas kepemilikan data dan policy.",
     "status": "PROPOSED",
-    "context": "Data operasional, AI context, jobs, dan cache harus mengikuti membership tenant.",
-    "alternatives": ["entity workspace tambahan", "database per tenant"],
-    "consequences": ["query dan foreign key harus tenant-scoped", "context tanpa tenant gagal tertutup"],
+    "context": "Tenant adalah batas fisik bisnis tunggal yang ditentukan server dari USER aktif.",
+    "alternatives": [
+      "entity workspace tambahan",
+      "database per tenant"
+    ],
+    "consequences": [
+      "query dan foreign key harus tenant-scoped",
+      "context tanpa tenant gagal tertutup"
+    ],
     "owner": "Product Manager dan Domain Owner",
     "revisit_when": "kebutuhan branch/workspace berbeda dari satu tenant per usaha"
   },
@@ -14,8 +20,14 @@
     "decision": "Gunakan PostgreSQL sebagai sumber data operasional tahan lama.",
     "status": "PROPOSED",
     "context": "Order, stok, finance, approval, dan audit memerlukan transaksi dan constraints.",
-    "alternatives": ["Redis sebagai sumber data", "database terpisah untuk setiap domain"],
-    "consequences": ["migrasi dan constraint masuk jalur correctness", "Redis hanya cache atau coordination"],
+    "alternatives": [
+      "Redis sebagai sumber data",
+      "database terpisah untuk setiap domain"
+    ],
+    "consequences": [
+      "migrasi dan constraint masuk jalur correctness",
+      "Redis hanya cache atau coordination"
+    ],
     "owner": "Database Architect",
     "revisit_when": "ukuran/query evidence menunjukkan kebutuhan penyimpanan spesialis"
   },
@@ -24,8 +36,14 @@
     "decision": "Susun backend per feature dengan router, service, repository, dan owner model.",
     "status": "PROPOSED",
     "context": "Aturan domain dan tenant scope harus memiliki satu pemilik.",
-    "alternatives": ["global service/repository", "akses tabel langsung lintas modul"],
-    "consequences": ["batas typed/event diperlukan antar modul", "test domain dan query dapat dipisahkan"],
+    "alternatives": [
+      "global service/repository",
+      "akses tabel langsung lintas modul"
+    ],
+    "consequences": [
+      "batas typed/event diperlukan antar modul",
+      "test domain dan query dapat dipisahkan"
+    ],
     "owner": "Software Architect",
     "revisit_when": "batas domain berubah berdasar workflow nyata"
   },
@@ -34,8 +52,14 @@
     "decision": "Gunakan AI untuk pekerjaan bahasa; service dan manusia mengendalikan aksi.",
     "status": "PROPOSED",
     "context": "Output LLM tidak dapat memberi izin atau menjamin integritas transaksi.",
-    "alternatives": ["autonomous tool execution", "AI-only policy decision"],
-    "consequences": ["tool allow-list dan proposal versioned", "approval dan revalidation sebelum aksi"],
+    "alternatives": [
+      "autonomous tool execution",
+      "AI-only policy decision"
+    ],
+    "consequences": [
+      "tool allow-list dan proposal versioned",
+      "approval dan revalidation sebelum aksi"
+    ],
     "owner": "AI Architect dan Security Owner",
     "revisit_when": "risiko task berubah dan evaluasi memberi evidence baru"
   },
@@ -44,8 +68,15 @@
     "decision": "Pakai QStash untuk produksi dan signed local_test receiver untuk development.",
     "status": "PROPOSED",
     "context": "Vercel tidak menjalankan worker permanen dan host QStash binary tidak terbukti aman.",
-    "alternatives": ["persistent worker pada fungsi web", "host binary development"],
-    "consequences": ["receiver verifikasi signature", "local_test hanya dev/test", "job state tetap durable"],
+    "alternatives": [
+      "persistent worker pada fungsi web",
+      "host binary development"
+    ],
+    "consequences": [
+      "receiver verifikasi signature",
+      "local_test hanya dev/test",
+      "job state tetap durable"
+    ],
     "owner": "Platform Owner",
     "revisit_when": "model deployment/job provider berubah"
   },
@@ -54,8 +85,14 @@
     "decision": "Tulis event outbox bersama transaksi domain.",
     "status": "PROPOSED",
     "context": "Commit dan publish terpisah dapat kehilangan atau menggandakan event.",
-    "alternatives": ["publish langsung dalam request", "poll state tanpa event"],
-    "consequences": ["dispatcher dan consumer idempoten", "retensi dan retry outbox perlu dipantau"],
+    "alternatives": [
+      "publish langsung dalam request",
+      "poll state tanpa event"
+    ],
+    "consequences": [
+      "dispatcher dan consumer idempoten",
+      "retensi dan retry outbox perlu dipantau"
+    ],
     "owner": "Backend Architect",
     "revisit_when": "delivery scale memerlukan broker atau pola lain"
   },
@@ -64,9 +101,31 @@
     "decision": "Pertahankan kompatibilitas HTTP selama web dan API dirilis terpisah.",
     "status": "PROPOSED",
     "context": "Caller dan server dapat hidup pada versi berbeda saat rollout.",
-    "alternatives": ["breaking deploy serentak", "mengedit generated client manual"],
-    "consequences": ["OpenAPI menjadi sumber kontrak", "hapus field setelah caller lama dimigrasikan"],
+    "alternatives": [
+      "breaking deploy serentak",
+      "mengedit generated client manual"
+    ],
+    "consequences": [
+      "OpenAPI menjadi sumber kontrak",
+      "hapus field setelah caller lama dimigrasikan"
+    ],
     "owner": "API Contract Owner",
     "revisit_when": "deployment keduanya menjadi atomic atau major version baru dibutuhkan"
+  },
+  {
+    "id": "ADR-008",
+    "decision": "Dua peran ADMIN dan USER, satu bisnis per USER setelah provisioning.",
+    "status": "ACCEPTED",
+    "context": "Keputusan produk untuk mengganti pemilihan workspace dan keanggotaan.",
+    "alternatives": [
+      "Keanggotaan pada banyak bisnis"
+    ],
+    "consequences": [
+      "Pertahankan isolasi tenant dan RLS",
+      "Karantina kepemilikan ambigu",
+      "Verifikasi hak paket sebelum eksekusi AI"
+    ],
+    "owner": "PM",
+    "revisit_when": "Model kepemilikan bisnis berubah"
   }
 ]

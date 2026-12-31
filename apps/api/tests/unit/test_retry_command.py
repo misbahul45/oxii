@@ -125,3 +125,13 @@ async def test_retry_rejects_ambiguous_lease_or_unauthorized_actor() -> None:
         )
     with pytest.raises(ForbiddenError):
         await Retry(workspace_slug="shop", execution_id=uuid4()).apply(FakeContext(ok))
+
+
+async def test_permanent_or_uncertain_verification_is_not_retried() -> None:
+    for failure in ("permanent", "unknown_effect"):
+        failed = step_row(FAILED_ID, "failed")
+        failed["failure_class"] = failure
+        with pytest.raises(ValueError, match="retryable"):
+            await Retry(workspace_slug="shop", execution_id=EXECUTION_ID).apply(
+                FakeContext(default_store([failed]))
+            )

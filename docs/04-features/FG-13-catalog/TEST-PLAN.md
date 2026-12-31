@@ -1,5 +1,7 @@
 # FG-13 · Rencana pengujian
 
+USER mengelola satu bisnis. Server menetapkan business_id dari sesi aktif. Tolak akses lintas bisnis sebelum membaca atau menulis.
+
 - **Unit**: validasi mendaftarkan SKU dan nama produk, aturan BR-PRD-001, konflik versi, dan idempotency key.
 - **Integrasi**: constraint persistence, isolasi tenant, transaksi atomik, dan dependensi FG-04.
 - **E2E**: jalankan [UF-PRD-001](USER-FLOWS.md) sebagai pengelola katalog; pastikan produk muncul tepat sekali saat dicari lewat SKU terlihat setelah pembacaan ulang.

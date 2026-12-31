@@ -1,5 +1,7 @@
 # FG-34 · Aturan bisnis
 
+USER mengelola satu bisnis. Server menetapkan business_id dari sesi aktif. Tolak akses lintas bisnis sebelum membaca atau menulis.
+
 ## BR-POL-001
 
 Jika nilai ambang negatif, hentikan proses pada `draft`. Jangan terbitkan `automation_policy.active.v1`.

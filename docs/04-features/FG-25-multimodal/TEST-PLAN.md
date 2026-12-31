@@ -1,5 +1,7 @@
 # FG-25 · Rencana pengujian
 
+USER mengelola satu bisnis. Server menetapkan business_id dari sesi aktif. Tolak akses lintas bisnis sebelum membaca atau menulis.
+
 - **Unit**: validasi mengunggah foto nota, aturan BR-MED-001, konflik versi, dan idempotency key.
 - **Integrasi**: constraint persistence, isolasi tenant, transaksi atomik, dan dependensi FG-04.
 - **E2E**: jalankan [UF-MED-001](USER-FLOWS.md) sebagai operator; pastikan pratinjau menunggu konfirmasi tanpa pembukuan terlihat setelah pembacaan ulang.

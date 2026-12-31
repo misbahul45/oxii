@@ -1,5 +1,10 @@
 # FG-08 · Rencana implementasi
 
+USER mengelola satu bisnis. Server menetapkan business_id dari sesi aktif. Tolak akses lintas bisnis sebelum membaca atau menulis.
+
+- TASK-MKT-001 · D2 · observasi menampilkan tanggal dan asal harga
+- TASK-MKT-002 · D2 · perbandingan menunjukkan produk, harga, sumber, dan waktu observasi
+
 ## Metadata fitur
 
 - MARKET INTELLIGENCE; domain MKT; fase P06; P0; cakupan CORE.
@@ -8,7 +13,7 @@
 
 ## Tujuan, pengguna, masalah, dan nilai bisnis
 
-Tujuan: mencatat harga pesaing beserta sumber. Aktor sasaran: analis. Nilai bisnis dan kriteria penerimaan terperinci dicatat pada setiap story di bawah.
+Tujuan: mencatat harga pesaing beserta sumber. Aktor sasaran: USER. Nilai bisnis dan kriteria penerimaan terperinci dicatat pada setiap story di bawah.
 
 ## Cakupan inti, lanjutan, dan tingkat lanjut
 
@@ -69,7 +74,7 @@ Acceptance setiap task di bawah menunjukkan hasil teramati dan batas kegagalanny
 **File existing untuk diperiksa.** apps/api/main.py, apps/api/oxii/core/database.py, apps/api/oxii/api/auth_router.py, apps/api/oxii/modules/auth/service.py, apps/api/oxii/modules/auth/repository.py, apps/api/oxii/modules/foundation/models.py, apps/api/oxii/modules/jobs/policies.py, apps/api/oxii/modules/agents/registry.py, apps/api/oxii/modules/approvals/__init__.py, apps/api/oxii/modules/knowledge/__init__.py, apps/api/oxii/modules/orchestration/graph.py, apps/web/src/app/layout.tsx, apps/web/src/app/(auth)/login/page.tsx, apps/web/src/features/auth/api/auth.api.ts, apps/web/src/features/dashboard/components/dashboard-page.tsx, apps/web/src/features/copilot/components/copilot-page.tsx, apps/web/src/features/jobs/hooks/use-jobs.ts, apps/web/src/lib/api/backend.ts, apps/web/src/proxy.ts, apps/api/tests/unit/test_api.py, apps/api/tests/test_foundation.py.
 **Kandidat file mendatang.** Gunakan kembali apps/api/oxii/modules/market_intelligence/ bila sesuai dengan kepemilikan domain; kandidat file baru hanya ditambahkan setelah pendaftaran route aktual diperiksa. Reuse existing auth module and login route for FG-02, dashboard for FG-05, copilot for FG-06, jobs/orchestration for execution paths. Kandidat web feature apps/web/src/features/market-intelligence/ dan route di apps/web/src/app/; verifikasi sebelum membuatnya dan jangan menduplikasi module yang sudah ada.
 **Persyaratan database.** market_observations; exact fields/constraints from DATA-MODEL; tenant scoped; schema change via Alembic only.
-**Kriteria penerimaan.** US-MKT-001 diterima bila analis dapat mencatat harga pesaing beserta sumber dan sistem membuktikan observasi menampilkan tanggal dan asal harga. Jika sumber tidak diberikan, tidak ada efek parsial. Aktor/tenant tanpa izin ditolak; retry dengan ID sama tidak menggandakan efek.
+**Kriteria penerimaan.** US-MKT-001 diterima bila USER dapat mencatat harga pesaing beserta sumber dan sistem membuktikan observasi menampilkan tanggal dan asal harga. Jika sumber tidak diberikan, tidak ada efek parsial. Aktor/tenant tanpa izin ditolak; retry dengan ID sama tidak menggandakan efek.
 **Unit/integration/E2E/performance tests.** UT UT-MKT-001; IT IT-MKT-001; E2E E2E-MKT-001; K6 K6-MKT-001.
 **Urutan implementasi.** Gunakan checklist bersama di bawah; bekukan contract dan failure behavior; tambahkan failing behavior test; ubah layer pemilik sekecil mungkin; verifikasi sukses/penolakan/retry/tenant; sinkronkan consumer.
 **Perintah verifikasi.** Jalankan command yang relevan dalam Docker. E2E memakai service e2e pada testing profile. Perintah terpisah dicantumkan pada rujukan di bawah.
@@ -84,7 +89,7 @@ Acceptance setiap task di bawah menunjukkan hasil teramati dan batas kegagalanny
 **File existing untuk diperiksa.** apps/api/main.py, apps/api/oxii/core/database.py, apps/api/oxii/api/auth_router.py, apps/api/oxii/modules/auth/service.py, apps/api/oxii/modules/auth/repository.py, apps/api/oxii/modules/foundation/models.py, apps/api/oxii/modules/jobs/policies.py, apps/api/oxii/modules/agents/registry.py, apps/api/oxii/modules/approvals/__init__.py, apps/api/oxii/modules/knowledge/__init__.py, apps/api/oxii/modules/orchestration/graph.py, apps/web/src/app/layout.tsx, apps/web/src/app/(auth)/login/page.tsx, apps/web/src/features/auth/api/auth.api.ts, apps/web/src/features/dashboard/components/dashboard-page.tsx, apps/web/src/features/copilot/components/copilot-page.tsx, apps/web/src/features/jobs/hooks/use-jobs.ts, apps/web/src/lib/api/backend.ts, apps/web/src/proxy.ts, apps/api/tests/unit/test_api.py, apps/api/tests/test_foundation.py.
 **Kandidat file mendatang.** Gunakan kembali apps/api/oxii/modules/market_intelligence/ bila sesuai dengan kepemilikan domain; kandidat file baru hanya ditambahkan setelah pendaftaran route aktual diperiksa. Reuse existing auth module and login route for FG-02, dashboard for FG-05, copilot for FG-06, jobs/orchestration for execution paths. Kandidat web feature apps/web/src/features/market-intelligence/ dan route di apps/web/src/app/; verifikasi sebelum membuatnya dan jangan menduplikasi module yang sudah ada.
 **Persyaratan database.** market_observations; exact fields/constraints from DATA-MODEL; tenant scoped; schema change via Alembic only.
-**Kriteria penerimaan.** UF-MKT-002 terpenuhi bila analis dapat membandingkan observasi harga pesaing dan hasilnya perbandingan menunjukkan produk, harga, sumber, dan waktu observasi. Jika produk pembanding atau sumber tidak dapat diverifikasi, kondisi sebelumnya tetap utuh; retry tidak menggandakan efek.
+**Kriteria penerimaan.** UF-MKT-002 terpenuhi bila USER dapat membandingkan observasi harga pesaing dan hasilnya perbandingan menunjukkan produk, harga, sumber, dan waktu observasi. Jika produk pembanding atau sumber tidak dapat diverifikasi, kondisi sebelumnya tetap utuh; retry tidak menggandakan efek.
 **Unit/integration/E2E/performance tests.** UT UT-MKT-002; IT IT-MKT-002; E2E E2E-MKT-002; K6 K6-MKT-002.
 **Urutan implementasi.** Gunakan checklist bersama di bawah; bekukan contract dan failure behavior; tambahkan failing behavior test; ubah layer pemilik sekecil mungkin; verifikasi sukses/penolakan/retry/tenant; sinkronkan consumer.
 **Perintah verifikasi.** Jalankan command yang relevan dalam Docker. E2E memakai service e2e pada testing profile. Perintah terpisah dicantumkan pada rujukan di bawah.

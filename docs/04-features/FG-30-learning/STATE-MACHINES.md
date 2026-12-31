@@ -1,5 +1,7 @@
 # FG-30 · STATE-MACHINES
 
+USER mengelola satu bisnis. Server menetapkan business_id dari sesi aktif. Tolak akses lintas bisnis sebelum membaca atau menulis.
+
 SM-LRN-001 · Siklus interaksi learning
 
 ```mermaid

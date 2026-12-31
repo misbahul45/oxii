@@ -1,5 +1,7 @@
 # FG-26 · Rencana pengujian
 
+USER mengelola satu bisnis. Server menetapkan business_id dari sesi aktif. Tolak akses lintas bisnis sebelum membaca atau menulis.
+
 - **Unit**: validasi menerbitkan revisi panduan retur, aturan BR-KNO-001, konflik versi, dan idempotency key.
 - **Integrasi**: constraint persistence, isolasi tenant, transaksi atomik, dan dependensi FG-04.
 - **E2E**: jalankan [UF-KNO-001](USER-FLOWS.md) sebagai editor; pastikan pencarian mengutip versi yang diterbitkan terlihat setelah pembacaan ulang.

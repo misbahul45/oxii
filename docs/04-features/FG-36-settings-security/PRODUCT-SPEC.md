@@ -1,8 +1,13 @@
 # FG-36 · Spesifikasi produk
 
+USER mengelola satu bisnis. Server menetapkan business_id dari sesi aktif. Tolak akses lintas bisnis sebelum membaca atau menulis.
+
+- TASK-SEC-001 · D1 · riwayat mencatat pencabutan dan tujuan pemrosesan
+- TASK-SEC-002 · D1 · pemrosesan opsional berikutnya berhenti dan status persetujuan terbaru tercatat
+
 ## Masalah dan hasil
 
-pemilik perlu mencabut izin pemrosesan opsional. Hasil yang harus diamati adalah **riwayat mencatat pencabutan dan tujuan pemrosesan**. Fitur bekerja pada tenant aktif dan menyatakan bila data tidak cukup atau berubah.
+USER perlu mencabut izin pemrosesan opsional. Hasil yang harus diamati adalah **riwayat mencatat pencabutan dan tujuan pemrosesan**. Fitur bekerja pada tenant aktif dan menyatakan bila data tidak cukup atau berubah.
 
 ## Alur dan batas
 

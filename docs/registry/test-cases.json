@@ -75,25 +75,33 @@
     "id": "UT-WSP-001",
     "feature": "FG-04",
     "task": "TASK-WSP-001",
-    "plan": "04-features/FG-04-workspace/TEST-PLAN.md"
+    "plan": "04-features/FG-04-workspace/TEST-PLAN.md",
+    "lifecycle": "RETIRED",
+    "reason": "Satu USER mengelola satu bisnis tanpa pemilihan, undangan atau penugasan staf."
   },
   {
     "id": "IT-WSP-001",
     "feature": "FG-04",
     "task": "TASK-WSP-001",
-    "plan": "04-features/FG-04-workspace/TEST-PLAN.md"
+    "plan": "04-features/FG-04-workspace/TEST-PLAN.md",
+    "lifecycle": "RETIRED",
+    "reason": "Satu USER mengelola satu bisnis tanpa pemilihan, undangan atau penugasan staf."
   },
   {
     "id": "E2E-WSP-001",
     "feature": "FG-04",
     "task": "TASK-WSP-001",
-    "plan": "04-features/FG-04-workspace/TEST-PLAN.md"
+    "plan": "04-features/FG-04-workspace/TEST-PLAN.md",
+    "lifecycle": "RETIRED",
+    "reason": "Satu USER mengelola satu bisnis tanpa pemilihan, undangan atau penugasan staf."
   },
   {
     "id": "K6-WSP-001",
     "feature": "FG-04",
     "task": "TASK-WSP-001",
-    "plan": "04-features/FG-04-workspace/TEST-PLAN.md"
+    "plan": "04-features/FG-04-workspace/TEST-PLAN.md",
+    "lifecycle": "RETIRED",
+    "reason": "Satu USER mengelola satu bisnis tanpa pemilihan, undangan atau penugasan staf."
   },
   {
     "id": "UT-CMD-001",
@@ -771,25 +779,33 @@
     "id": "UT-TEM-001",
     "feature": "FG-33",
     "task": "TASK-TEM-001",
-    "plan": "04-features/FG-33-team/TEST-PLAN.md"
+    "plan": "04-features/FG-33-team/TEST-PLAN.md",
+    "lifecycle": "RETIRED",
+    "reason": "Satu USER mengelola satu bisnis tanpa pemilihan, undangan atau penugasan staf."
   },
   {
     "id": "IT-TEM-001",
     "feature": "FG-33",
     "task": "TASK-TEM-001",
-    "plan": "04-features/FG-33-team/TEST-PLAN.md"
+    "plan": "04-features/FG-33-team/TEST-PLAN.md",
+    "lifecycle": "RETIRED",
+    "reason": "Satu USER mengelola satu bisnis tanpa pemilihan, undangan atau penugasan staf."
   },
   {
     "id": "E2E-TEM-001",
     "feature": "FG-33",
     "task": "TASK-TEM-001",
-    "plan": "04-features/FG-33-team/TEST-PLAN.md"
+    "plan": "04-features/FG-33-team/TEST-PLAN.md",
+    "lifecycle": "RETIRED",
+    "reason": "Satu USER mengelola satu bisnis tanpa pemilihan, undangan atau penugasan staf."
   },
   {
     "id": "K6-TEM-001",
     "feature": "FG-33",
     "task": "TASK-TEM-001",
-    "plan": "04-features/FG-33-team/TEST-PLAN.md"
+    "plan": "04-features/FG-33-team/TEST-PLAN.md",
+    "lifecycle": "RETIRED",
+    "reason": "Satu USER mengelola satu bisnis tanpa pemilihan, undangan atau penugasan staf."
   },
   {
     "id": "UT-POL-001",
@@ -1011,25 +1027,33 @@
     "id": "UT-WSP-002",
     "feature": "FG-04",
     "task": "TASK-WSP-002",
-    "plan": "04-features/FG-04-workspace/TEST-PLAN.md"
+    "plan": "04-features/FG-04-workspace/TEST-PLAN.md",
+    "lifecycle": "RETIRED",
+    "reason": "Satu USER mengelola satu bisnis tanpa pemilihan, undangan atau penugasan staf."
   },
   {
     "id": "IT-WSP-002",
     "feature": "FG-04",
     "task": "TASK-WSP-002",
-    "plan": "04-features/FG-04-workspace/TEST-PLAN.md"
+    "plan": "04-features/FG-04-workspace/TEST-PLAN.md",
+    "lifecycle": "RETIRED",
+    "reason": "Satu USER mengelola satu bisnis tanpa pemilihan, undangan atau penugasan staf."
   },
   {
     "id": "E2E-WSP-002",
     "feature": "FG-04",
     "task": "TASK-WSP-002",
-    "plan": "04-features/FG-04-workspace/TEST-PLAN.md"
+    "plan": "04-features/FG-04-workspace/TEST-PLAN.md",
+    "lifecycle": "RETIRED",
+    "reason": "Satu USER mengelola satu bisnis tanpa pemilihan, undangan atau penugasan staf."
   },
   {
     "id": "K6-WSP-002",
     "feature": "FG-04",
     "task": "TASK-WSP-002",
-    "plan": "04-features/FG-04-workspace/TEST-PLAN.md"
+    "plan": "04-features/FG-04-workspace/TEST-PLAN.md",
+    "lifecycle": "RETIRED",
+    "reason": "Satu USER mengelola satu bisnis tanpa pemilihan, undangan atau penugasan staf."
   },
   {
     "id": "UT-CMD-002",
@@ -1179,25 +1203,33 @@
     "id": "UT-INB-002",
     "feature": "FG-11",
     "task": "TASK-INB-002",
-    "plan": "04-features/FG-11-inbox/TEST-PLAN.md"
+    "plan": "04-features/FG-11-inbox/TEST-PLAN.md",
+    "lifecycle": "RETIRED",
+    "reason": "Satu USER mengelola satu bisnis tanpa pemilihan, undangan atau penugasan staf."
   },
   {
     "id": "IT-INB-002",
     "feature": "FG-11",
     "task": "TASK-INB-002",
-    "plan": "04-features/FG-11-inbox/TEST-PLAN.md"
+    "plan": "04-features/FG-11-inbox/TEST-PLAN.md",
+    "lifecycle": "RETIRED",
+    "reason": "Satu USER mengelola satu bisnis tanpa pemilihan, undangan atau penugasan staf."
   },
   {
     "id": "E2E-INB-002",
     "feature": "FG-11",
     "task": "TASK-INB-002",
-    "plan": "04-features/FG-11-inbox/TEST-PLAN.md"
+    "plan": "04-features/FG-11-inbox/TEST-PLAN.md",
+    "lifecycle": "RETIRED",
+    "reason": "Satu USER mengelola satu bisnis tanpa pemilihan, undangan atau penugasan staf."
   },
   {
     "id": "K6-INB-002",
     "feature": "FG-11",
     "task": "TASK-INB-002",
-    "plan": "04-features/FG-11-inbox/TEST-PLAN.md"
+    "plan": "04-features/FG-11-inbox/TEST-PLAN.md",
+    "lifecycle": "RETIRED",
+    "reason": "Satu USER mengelola satu bisnis tanpa pemilihan, undangan atau penugasan staf."
   },
   {
     "id": "UT-CUS-002",
@@ -1707,25 +1739,33 @@
     "id": "UT-TEM-002",
     "feature": "FG-33",
     "task": "TASK-TEM-002",
-    "plan": "04-features/FG-33-team/TEST-PLAN.md"
+    "plan": "04-features/FG-33-team/TEST-PLAN.md",
+    "lifecycle": "RETIRED",
+    "reason": "Satu USER mengelola satu bisnis tanpa pemilihan, undangan atau penugasan staf."
   },
   {
     "id": "IT-TEM-002",
     "feature": "FG-33",
     "task": "TASK-TEM-002",
-    "plan": "04-features/FG-33-team/TEST-PLAN.md"
+    "plan": "04-features/FG-33-team/TEST-PLAN.md",
+    "lifecycle": "RETIRED",
+    "reason": "Satu USER mengelola satu bisnis tanpa pemilihan, undangan atau penugasan staf."
   },
   {
     "id": "E2E-TEM-002",
     "feature": "FG-33",
     "task": "TASK-TEM-002",
-    "plan": "04-features/FG-33-team/TEST-PLAN.md"
+    "plan": "04-features/FG-33-team/TEST-PLAN.md",
+    "lifecycle": "RETIRED",
+    "reason": "Satu USER mengelola satu bisnis tanpa pemilihan, undangan atau penugasan staf."
   },
   {
     "id": "K6-TEM-002",
     "feature": "FG-33",
     "task": "TASK-TEM-002",
-    "plan": "04-features/FG-33-team/TEST-PLAN.md"
+    "plan": "04-features/FG-33-team/TEST-PLAN.md",
+    "lifecycle": "RETIRED",
+    "reason": "Satu USER mengelola satu bisnis tanpa pemilihan, undangan atau penugasan staf."
   },
   {
     "id": "UT-POL-002",
@@ -2086,5 +2126,257 @@
     "feature": "FG-02",
     "task": "TASK-AUT-006",
     "plan": "04-features/FG-02-authentication/TEST-PLAN.md"
+  },
+  {
+    "id": "UT-IDN-001",
+    "feature": "FG-02",
+    "task": "TASK-IDN-001",
+    "plan": "04-features/FG-02-authentication/TEST-PLAN.md"
+  },
+  {
+    "id": "IT-IDN-001",
+    "feature": "FG-02",
+    "task": "TASK-IDN-001",
+    "plan": "04-features/FG-02-authentication/TEST-PLAN.md"
+  },
+  {
+    "id": "E2E-IDN-001",
+    "feature": "FG-02",
+    "task": "TASK-IDN-001",
+    "plan": "04-features/FG-02-authentication/TEST-PLAN.md"
+  },
+  {
+    "id": "UT-SES-001",
+    "feature": "FG-02",
+    "task": "TASK-SES-001",
+    "plan": "04-features/FG-02-authentication/TEST-PLAN.md"
+  },
+  {
+    "id": "IT-SES-001",
+    "feature": "FG-02",
+    "task": "TASK-SES-001",
+    "plan": "04-features/FG-02-authentication/TEST-PLAN.md"
+  },
+  {
+    "id": "E2E-SES-001",
+    "feature": "FG-02",
+    "task": "TASK-SES-001",
+    "plan": "04-features/FG-02-authentication/TEST-PLAN.md"
+  },
+  {
+    "id": "UT-BIZ-001",
+    "feature": "FG-04",
+    "task": "TASK-BIZ-001",
+    "plan": "04-features/FG-04-workspace/TEST-PLAN.md"
+  },
+  {
+    "id": "IT-BIZ-001",
+    "feature": "FG-04",
+    "task": "TASK-BIZ-001",
+    "plan": "04-features/FG-04-workspace/TEST-PLAN.md"
+  },
+  {
+    "id": "E2E-BIZ-001",
+    "feature": "FG-04",
+    "task": "TASK-BIZ-001",
+    "plan": "04-features/FG-04-workspace/TEST-PLAN.md"
+  },
+  {
+    "id": "UT-PRF-001",
+    "feature": "FG-04",
+    "task": "TASK-PRF-001",
+    "plan": "04-features/FG-04-workspace/TEST-PLAN.md"
+  },
+  {
+    "id": "IT-PRF-001",
+    "feature": "FG-04",
+    "task": "TASK-PRF-001",
+    "plan": "04-features/FG-04-workspace/TEST-PLAN.md"
+  },
+  {
+    "id": "E2E-PRF-001",
+    "feature": "FG-04",
+    "task": "TASK-PRF-001",
+    "plan": "04-features/FG-04-workspace/TEST-PLAN.md"
+  },
+  {
+    "id": "UT-ISO-001",
+    "feature": "FG-04",
+    "task": "TASK-ISO-001",
+    "plan": "04-features/FG-04-workspace/TEST-PLAN.md"
+  },
+  {
+    "id": "IT-ISO-001",
+    "feature": "FG-04",
+    "task": "TASK-ISO-001",
+    "plan": "04-features/FG-04-workspace/TEST-PLAN.md"
+  },
+  {
+    "id": "E2E-ISO-001",
+    "feature": "FG-04",
+    "task": "TASK-ISO-001",
+    "plan": "04-features/FG-04-workspace/TEST-PLAN.md"
+  },
+  {
+    "id": "UT-PLN-001",
+    "feature": "FG-37",
+    "task": "TASK-PLN-001",
+    "plan": "04-features/FG-37-billing/TEST-PLAN.md"
+  },
+  {
+    "id": "IT-PLN-001",
+    "feature": "FG-37",
+    "task": "TASK-PLN-001",
+    "plan": "04-features/FG-37-billing/TEST-PLAN.md"
+  },
+  {
+    "id": "E2E-PLN-001",
+    "feature": "FG-37",
+    "task": "TASK-PLN-001",
+    "plan": "04-features/FG-37-billing/TEST-PLAN.md"
+  },
+  {
+    "id": "UT-SUB-001",
+    "feature": "FG-37",
+    "task": "TASK-SUB-001",
+    "plan": "04-features/FG-37-billing/TEST-PLAN.md"
+  },
+  {
+    "id": "IT-SUB-001",
+    "feature": "FG-37",
+    "task": "TASK-SUB-001",
+    "plan": "04-features/FG-37-billing/TEST-PLAN.md"
+  },
+  {
+    "id": "E2E-SUB-001",
+    "feature": "FG-37",
+    "task": "TASK-SUB-001",
+    "plan": "04-features/FG-37-billing/TEST-PLAN.md"
+  },
+  {
+    "id": "UT-PAY-001",
+    "feature": "FG-37",
+    "task": "TASK-PAY-001",
+    "plan": "04-features/FG-37-billing/TEST-PLAN.md"
+  },
+  {
+    "id": "IT-PAY-001",
+    "feature": "FG-37",
+    "task": "TASK-PAY-001",
+    "plan": "04-features/FG-37-billing/TEST-PLAN.md"
+  },
+  {
+    "id": "E2E-PAY-001",
+    "feature": "FG-37",
+    "task": "TASK-PAY-001",
+    "plan": "04-features/FG-37-billing/TEST-PLAN.md"
+  },
+  {
+    "id": "UT-MTR-001",
+    "feature": "FG-37",
+    "task": "TASK-MTR-001",
+    "plan": "04-features/FG-37-billing/TEST-PLAN.md"
+  },
+  {
+    "id": "IT-MTR-001",
+    "feature": "FG-37",
+    "task": "TASK-MTR-001",
+    "plan": "04-features/FG-37-billing/TEST-PLAN.md"
+  },
+  {
+    "id": "E2E-MTR-001",
+    "feature": "FG-37",
+    "task": "TASK-MTR-001",
+    "plan": "04-features/FG-37-billing/TEST-PLAN.md"
+  },
+  {
+    "id": "UT-ACC-001",
+    "feature": "FG-39",
+    "task": "TASK-ACC-001",
+    "plan": "04-features/FG-39-administration/TEST-PLAN.md"
+  },
+  {
+    "id": "IT-ACC-001",
+    "feature": "FG-39",
+    "task": "TASK-ACC-001",
+    "plan": "04-features/FG-39-administration/TEST-PLAN.md"
+  },
+  {
+    "id": "E2E-ACC-001",
+    "feature": "FG-39",
+    "task": "TASK-ACC-001",
+    "plan": "04-features/FG-39-administration/TEST-PLAN.md"
+  },
+  {
+    "id": "UT-ADJ-001",
+    "feature": "FG-39",
+    "task": "TASK-ADJ-001",
+    "plan": "04-features/FG-39-administration/TEST-PLAN.md"
+  },
+  {
+    "id": "IT-ADJ-001",
+    "feature": "FG-39",
+    "task": "TASK-ADJ-001",
+    "plan": "04-features/FG-39-administration/TEST-PLAN.md"
+  },
+  {
+    "id": "E2E-ADJ-001",
+    "feature": "FG-39",
+    "task": "TASK-ADJ-001",
+    "plan": "04-features/FG-39-administration/TEST-PLAN.md"
+  },
+  {
+    "id": "UT-TKT-001",
+    "feature": "FG-38",
+    "task": "TASK-TKT-001",
+    "plan": "04-features/FG-38-support/TEST-PLAN.md"
+  },
+  {
+    "id": "IT-TKT-001",
+    "feature": "FG-38",
+    "task": "TASK-TKT-001",
+    "plan": "04-features/FG-38-support/TEST-PLAN.md"
+  },
+  {
+    "id": "E2E-TKT-001",
+    "feature": "FG-38",
+    "task": "TASK-TKT-001",
+    "plan": "04-features/FG-38-support/TEST-PLAN.md"
+  },
+  {
+    "id": "UT-CTX-001",
+    "feature": "FG-06",
+    "task": "TASK-CTX-001",
+    "plan": "04-features/FG-06-copilot/TEST-PLAN.md"
+  },
+  {
+    "id": "IT-CTX-001",
+    "feature": "FG-06",
+    "task": "TASK-CTX-001",
+    "plan": "04-features/FG-06-copilot/TEST-PLAN.md"
+  },
+  {
+    "id": "E2E-CTX-001",
+    "feature": "FG-06",
+    "task": "TASK-CTX-001",
+    "plan": "04-features/FG-06-copilot/TEST-PLAN.md"
+  },
+  {
+    "id": "UT-EVL-001",
+    "feature": "FG-06",
+    "task": "TASK-EVL-001",
+    "plan": "04-features/FG-06-copilot/TEST-PLAN.md"
+  },
+  {
+    "id": "IT-EVL-001",
+    "feature": "FG-06",
+    "task": "TASK-EVL-001",
+    "plan": "04-features/FG-06-copilot/TEST-PLAN.md"
+  },
+  {
+    "id": "E2E-EVL-001",
+    "feature": "FG-06",
+    "task": "TASK-EVL-001",
+    "plan": "04-features/FG-06-copilot/TEST-PLAN.md"
   }
 ]

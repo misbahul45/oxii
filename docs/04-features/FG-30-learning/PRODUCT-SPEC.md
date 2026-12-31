@@ -1,8 +1,13 @@
 # FG-30 · Spesifikasi produk
 
+USER mengelola satu bisnis. Server menetapkan business_id dari sesi aktif. Tolak akses lintas bisnis sebelum membaca atau menulis.
+
+- TASK-LRN-001 · PM · hipotesis menautkan bukti tanpa mengubah kebijakan aktif
+- TASK-LRN-002 · PM · hipotesis mencatat bukti, peninjau, versi kebijakan, dan keputusan
+
 ## Masalah dan hasil
 
-analis perlu mencatat hipotesis dari evaluasi. Hasil yang harus diamati adalah **hipotesis menautkan bukti tanpa mengubah kebijakan aktif**. Fitur bekerja pada tenant aktif dan menyatakan bila data tidak cukup atau berubah.
+USER perlu mencatat hipotesis dari evaluasi. Hasil yang harus diamati adalah **hipotesis menautkan bukti tanpa mengubah kebijakan aktif**. Fitur bekerja pada tenant aktif dan menyatakan bila data tidak cukup atau berubah.
 
 ## Alur dan batas
 

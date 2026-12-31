@@ -1,8 +1,13 @@
 # FG-28 · Spesifikasi produk
 
+USER mengelola satu bisnis. Server menetapkan business_id dari sesi aktif. Tolak akses lintas bisnis sebelum membaca atau menulis.
+
+- TASK-MEM-001 · PM · memori dapat ditinjau dan dicabut
+- TASK-MEM-002 · PM · memori tidak dipakai pada konteks baru dan koreksi tercatat
+
 ## Masalah dan hasil
 
-pemilik perlu mengonfirmasi preferensi dengan bukti. Hasil yang harus diamati adalah **memori dapat ditinjau dan dicabut**. Fitur bekerja pada tenant aktif dan menyatakan bila data tidak cukup atau berubah.
+USER perlu mengonfirmasi preferensi dengan bukti. Hasil yang harus diamati adalah **memori dapat ditinjau dan dicabut**. Fitur bekerja pada tenant aktif dan menyatakan bila data tidak cukup atau berubah.
 
 ## Alur dan batas
 

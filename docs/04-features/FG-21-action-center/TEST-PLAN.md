@@ -1,5 +1,7 @@
 # FG-21 · Rencana pengujian
 
+USER mengelola satu bisnis. Server menetapkan business_id dari sesi aktif. Tolak akses lintas bisnis sebelum membaca atau menulis.
+
 - **Unit**: validasi mengajukan perubahan harga beserta alasan, aturan BR-ACT-001, konflik versi, dan idempotency key.
 - **Integrasi**: constraint persistence, isolasi tenant, transaksi atomik, dan dependensi FG-04.
 - **E2E**: jalankan [UF-ACT-001](USER-FLOWS.md) sebagai manajer; pastikan usulan berversi menunggu keputusan tanpa efek eksternal terlihat setelah pembacaan ulang.

@@ -1,5 +1,7 @@
 # FG-07 · Aturan bisnis
 
+USER mengelola satu bisnis. Server menetapkan business_id dari sesi aktif. Tolak akses lintas bisnis sebelum membaca atau menulis.
+
 ## BR-STR-001
 
 Jika tenggat sudah lewat, hentikan proses pada `draft`. Jangan terbitkan `strategy.planned.v1`.

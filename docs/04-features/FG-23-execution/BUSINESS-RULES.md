@@ -1,5 +1,7 @@
 # FG-23 · Aturan bisnis
 
+USER mengelola satu bisnis. Server menetapkan business_id dari sesi aktif. Tolak akses lintas bisnis sebelum membaca atau menulis.
+
 ## BR-EXE-001
 
 Jika persetujuan kedaluwarsa, hentikan proses pada `queued`. Jangan terbitkan `execution.completed.v1`.

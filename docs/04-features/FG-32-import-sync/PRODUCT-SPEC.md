@@ -1,8 +1,13 @@
 # FG-32 · Spesifikasi produk
 
+USER mengelola satu bisnis. Server menetapkan business_id dari sesi aktif. Tolak akses lintas bisnis sebelum membaca atau menulis.
+
+- TASK-SYN-001 · D3 · pratinjau memisahkan konflik sebelum penerapan
+- TASK-SYN-002 · D3 · baris valid diterapkan dan baris gagal tetap tersedia untuk diperbaiki
+
 ## Masalah dan hasil
 
-operator perlu memeriksa baris impor SKU. Hasil yang harus diamati adalah **pratinjau memisahkan konflik sebelum penerapan**. Fitur bekerja pada tenant aktif dan menyatakan bila data tidak cukup atau berubah.
+USER perlu memeriksa baris impor SKU. Hasil yang harus diamati adalah **pratinjau memisahkan konflik sebelum penerapan**. Fitur bekerja pada tenant aktif dan menyatakan bila data tidak cukup atau berubah.
 
 ## Alur dan batas
 

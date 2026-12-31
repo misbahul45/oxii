@@ -1,21 +1,37 @@
 # Data pengujian
 
-## Dataset sintetis minimum
+[Regresi dan E2E dua peran](TWO-ROLE-REGRESSION-AND-E2E.md) adalah acuan kanonik untuk fixture target.
+
+## Akun dan bisnis sintetis
 
 | Fixture | Bentuk |
 |---|---|
-| Tenant A | pemilik, operator, approver, dua produk, satu pelanggan, satu pesanan |
-| Tenant B | produk dengan SKU sama seperti Tenant A, tetapi objek dan akun berbeda |
-| Permission cases | operator tanpa approval, anggota dicabut, akun tanpa tenant aktif, approver self-approval |
-| Inventory | stok fisik 1; tidak ada reservasi untuk tes awal; dua request berebut unit |
-| Money/quantity | 0, negatif, 1, 1,001, pecahan tiga digit, batas nilai API |
-| Proposal | versi 1 disetujui; versi 2 mengubah payload; keputusan versi 1 harus basi |
-| Knowledge | versi aktif, versi revoked, sumber konflik, instruksi prompt injection, tenant silang |
-| Waktu | timestamp UTC tetap dengan business timezone berbeda; window start-inclusive/end-exclusive |
-| Job/provider | response sukses, terminal failure, transient timeout, dan timeout dengan hasil tidak pasti |
+| ADMIN demo | Satu `ADMIN` aktif tanpa bisnis dan tanpa ownership pelanggan |
+| USER A | Satu `USER` aktif dengan satu bisnis Keripik Nusantara dan development full-access subscription |
+| USER B | Satu `USER` aktif dengan satu bisnis berbeda untuk isolasi |
+| Onboarding | USER baru tanpa bisnis selesai, request bersamaan, dan retry dengan idempotency key sama |
+| Account state | `PENDING_VERIFICATION`, `ACTIVE`, `SUSPENDED`, dan `DEACTIVATED` |
+| Legacy | Pemilik bisnis lama yang valid, admin platform valid, former employee, ambiguous owner, dan multi-workspace conflict |
 
-Gunakan nama dan contact sintetis yang tidak menunjuk orang nyata. Jangan salin token, email pelanggan, atau payload produksi. Tetapkan clock dan random seed bila behavior bergantung pada waktu atau urutan.
+USER A dan USER B dapat memakai SKU yang sama. Object ID, pelanggan, transaksi, knowledge, memory, subscription, dan usage tetap berbeda. Tidak ada akun cashier, manager, staff, analyst, atau anggota tim.
 
-Setiap suite membuat tenant unik, membersihkan hanya schema/fixture miliknya, dan tidak menggunakan `db:reset`. Test migration membuat schema sementara dan melepasnya setelah selesai.
+## Domain dan boundary
+
+| Fixture | Bentuk |
+|---|---|
+| Plan | Trial, Starter, Professional, Business, aktif, archived, dan development full-access |
+| Subscription | Semua status target, periode valid, overlap, upgrade, downgrade, cancellation, dan recovery |
+| Payment sandbox | Sukses, gagal, signature palsu, duplicate, delayed, timeout, amount mismatch, dan currency mismatch |
+| Usage | AI request/token, document, OCR, storage, import, sync, integration, automation, kuota habis, dan konkurensi |
+| Confirmation | Proposal valid, expired, revised, canceled, hash berubah, reautentikasi kedaluwarsa, dan retry |
+| Inventory | Stok fisik 1 tanpa reservasi awal dan dua request berebut unit |
+| Money dan quantity | 0, negatif, 1, 1,001, pecahan tiga digit, dan batas nilai API |
+| Knowledge dan AI | Versi aktif, revoked, konflik, prompt injection, cross-business retrieval, memory, dan checkpoint |
+| Waktu | Timestamp UTC tetap, timezone bisnis berbeda, window start-inclusive/end-exclusive, dan expiry |
+| Job dan provider | Sukses, terminal failure, transient timeout, unknown outcome, lease conflict, dan retry |
+
+Gunakan nama dan kontak sintetis yang tidak menunjuk orang nyata. Jangan salin token, email pelanggan, kartu, atau payload produksi. Tetapkan clock dan random seed bila behavior bergantung pada waktu atau urutan.
+
+Setiap suite membuat bisnis unik dan membersihkan hanya schema atau fixture miliknya. Jangan menggunakan `db:reset`. Test migration membuat schema sementara dan melepasnya setelah selesai. Tidak ada charge nyata atau pengiriman eksternal.
 
 [Daftar bagian](README.md)

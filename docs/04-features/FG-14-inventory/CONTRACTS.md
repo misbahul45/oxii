@@ -1,5 +1,7 @@
 # FG-14 · CONTRACTS
 
+USER mengelola satu bisnis. Server menetapkan business_id dari sesi aktif. Tolak akses lintas bisnis sebelum membaca atau menulis.
+
 Usulan API-INV-001 · `POST /api/v1/inventory/requests`. Masukan untuk mencadangkan satu unit stok terakhir mengikuti [alur](USER-FLOWS.md). Kembalikan status `reserved` dan request ID. Konflik versi menghasilkan 409, akses ditolak 403. EVT-INV-001 · `inventory.reserved.v1` membawa ID korelasi dan versi tanpa isi sensitif.
 
 ## Kontrak yang direncanakan

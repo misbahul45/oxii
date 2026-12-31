@@ -1,5 +1,7 @@
 # FG-36 · Aturan bisnis
 
+USER mengelola satu bisnis. Server menetapkan business_id dari sesi aktif. Tolak akses lintas bisnis sebelum membaca atau menulis.
+
 ## BR-SEC-001
 
 Jika tujuan pemrosesan tidak dikenal, hentikan proses pada `granted`. Jangan terbitkan `settings_security.revoked.v1`.

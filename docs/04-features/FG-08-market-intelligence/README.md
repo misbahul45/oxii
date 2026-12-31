@@ -1,5 +1,7 @@
 # FG-08 · MARKET INTELLIGENCE
 
+USER mengelola satu bisnis. Server menetapkan business_id dari sesi aktif. Tolak akses lintas bisnis sebelum membaca atau menulis.
+
 Sebagai analis, saya ingin mencatat harga pesaing beserta sumber, agar observasi menampilkan tanggal dan asal harga.
 
 **Fase:** 6 · **Prioritas:** P0 · **Status:** spesifikasi draft

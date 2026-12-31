@@ -1,5 +1,7 @@
 # FG-21 · Aturan bisnis
 
+USER mengelola satu bisnis. Server menetapkan business_id dari sesi aktif. Tolak akses lintas bisnis sebelum membaca atau menulis.
+
 ## BR-ACT-001
 
 Jika harga usulan negatif, hentikan proses pada `draft`. Jangan terbitkan `action_center.proposed.v1`.

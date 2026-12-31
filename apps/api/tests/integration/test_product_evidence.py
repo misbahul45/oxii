@@ -10,7 +10,7 @@ from oxii.modules.foundation.models import Product
 from oxii.modules.knowledge.publish import Publish
 from oxii.modules.knowledge_graph.link import Link
 from oxii.modules.knowledge_graph.resolve import Resolve
-from oxii.modules.memory.confirm import Confirm, active_preferences
+from oxii.modules.memory.confirm import Confirm, active_preferences, presentation_hints
 from oxii.modules.memory.revoke import Revoke
 from oxii.modules.workspace.operations import open_context
 from tests.integration.workspace_case import shop_factory as shop_factory
@@ -50,11 +50,13 @@ async def test_graph_and_memory_follow_product_and_source_access(shop_factory) -
             memory = await shop.run("owner", Confirm, **confirm)
             ctx = await open_context(db, await shop.actor("owner"), shop.tenant.slug)
             assert [item["preference"] for item in await active_preferences(ctx)] == ["IDR"]
+            assert await presentation_hints(ctx) == {"currency": "IDR"}
             revoke = {"memory_id": memory["id"], "correction": "Use USD"}
             with pytest.raises(ValueError):
                 await shop.run("owner", Revoke, expected_version=2, **revoke)
             assert (await shop.run("owner", Revoke, expected_version=1, **revoke))["version"] == 2
             assert await active_preferences(ctx) == []
+            assert await presentation_hints(ctx) == {}
             with pytest.raises(ValueError):
                 await shop.run("owner", Confirm, **confirm)
             await shop.run(

@@ -17,7 +17,9 @@
   {
     "id": "EVT-WSP-001",
     "feature": "FG-04",
-    "event": "workspace.active.v1"
+    "event": "workspace.active.v1",
+    "lifecycle": "RETIRED",
+    "reason": "Satu USER mengelola satu bisnis tanpa pemilihan, undangan atau penugasan staf."
   },
   {
     "id": "EVT-CMD-001",
@@ -162,7 +164,9 @@
   {
     "id": "EVT-TEM-001",
     "feature": "FG-33",
-    "event": "team.invited.v1"
+    "event": "team.invited.v1",
+    "lifecycle": "RETIRED",
+    "reason": "Satu USER mengelola satu bisnis tanpa pemilihan, undangan atau penugasan staf."
   },
   {
     "id": "EVT-POL-001",
@@ -212,7 +216,9 @@
   {
     "id": "EVT-WSP-002",
     "feature": "FG-04",
-    "event": "workspace.switched.v1"
+    "event": "workspace.switched.v1",
+    "lifecycle": "RETIRED",
+    "reason": "Satu USER mengelola satu bisnis tanpa pemilihan, undangan atau penugasan staf."
   },
   {
     "id": "EVT-CMD-002",
@@ -247,7 +253,9 @@
   {
     "id": "EVT-INB-002",
     "feature": "FG-11",
-    "event": "inbox.lead_assigned.v1"
+    "event": "inbox.lead_assigned.v1",
+    "lifecycle": "RETIRED",
+    "reason": "Satu USER mengelola satu bisnis tanpa pemilihan, undangan atau penugasan staf."
   },
   {
     "id": "EVT-CUS-002",
@@ -357,7 +365,9 @@
   {
     "id": "EVT-TEM-002",
     "feature": "FG-33",
-    "event": "team.member_removed.v1"
+    "event": "team.member_removed.v1",
+    "lifecycle": "RETIRED",
+    "reason": "Satu USER mengelola satu bisnis tanpa pemilihan, undangan atau penugasan staf."
   },
   {
     "id": "EVT-POL-002",
@@ -434,5 +444,75 @@
     "feature": "FG-02",
     "event": "auth.login_recorded.v1",
     "status": "PROPOSED"
+  },
+  {
+    "id": "EVT-IDN-001",
+    "feature": "FG-02",
+    "event": "identity.verified.v1"
+  },
+  {
+    "id": "EVT-SES-001",
+    "feature": "FG-02",
+    "event": "sessions.verified.v1"
+  },
+  {
+    "id": "EVT-BIZ-001",
+    "feature": "FG-04",
+    "event": "business.verified.v1"
+  },
+  {
+    "id": "EVT-PRF-001",
+    "feature": "FG-04",
+    "event": "profile.verified.v1"
+  },
+  {
+    "id": "EVT-ISO-001",
+    "feature": "FG-04",
+    "event": "isolation.verified.v1"
+  },
+  {
+    "id": "EVT-PLN-001",
+    "feature": "FG-37",
+    "event": "plans.verified.v1"
+  },
+  {
+    "id": "EVT-SUB-001",
+    "feature": "FG-37",
+    "event": "subscriptions.verified.v1"
+  },
+  {
+    "id": "EVT-PAY-001",
+    "feature": "FG-37",
+    "event": "payments.verified.v1"
+  },
+  {
+    "id": "EVT-MTR-001",
+    "feature": "FG-37",
+    "event": "usage.verified.v1"
+  },
+  {
+    "id": "EVT-ACC-001",
+    "feature": "FG-39",
+    "event": "accounts.verified.v1"
+  },
+  {
+    "id": "EVT-ADJ-001",
+    "feature": "FG-39",
+    "event": "adjustments.verified.v1"
+  },
+  {
+    "id": "EVT-TKT-001",
+    "feature": "FG-38",
+    "event": "tickets.verified.v1"
+  },
+  {
+    "id": "EVT-CTX-001",
+    "feature": "FG-06",
+    "event": "ai.context.verified.v1"
+  },
+  {
+    "id": "EVT-EVL-001",
+    "feature": "FG-06",
+    "event": "ai.evaluation.verified.v1"
   }
 ]

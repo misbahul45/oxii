@@ -1,5 +1,7 @@
 # FG-29 · Rencana pengujian
 
+USER mengelola satu bisnis. Server menetapkan business_id dari sesi aktif. Tolak akses lintas bisnis sebelum membaca atau menulis.
+
 - **Unit**: validasi memilih urutan kartu ringkasan, aturan BR-PER-001, konflik versi, dan idempotency key.
 - **Integrasi**: constraint persistence, isolasi tenant, transaksi atomik, dan dependensi FG-28.
 - **E2E**: jalankan [UF-PER-001](USER-FLOWS.md) sebagai anggota; pastikan urutan tersimpan hanya untuk akun sendiri terlihat setelah pembacaan ulang.

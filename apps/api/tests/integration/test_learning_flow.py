@@ -64,6 +64,9 @@ async def test_learning_requires_completed_evidence_and_does_not_activate_policy
                 expected_version=1,
                 text="Evaluate a different price",
             )
+            assert draft["metric_id"] == str(metric)
+            assert draft["proposal_id"] == str((await ctx.get("execution", execution))["action_id"])
+            assert draft["activation"] == "inactive"
             review = {"hypothesis_id": draft["hypothesis_id"], "decision": "accept"}
             with pytest.raises(ForbiddenError):
                 await shop.run("owner", ReviewHypothesis, **review)

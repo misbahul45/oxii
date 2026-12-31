@@ -1,5 +1,7 @@
 # FG-01 · PUBLIC DISCOVERY
 
+Pengunjung melihat harga per bisnis. Pendaftaran selalu menghasilkan USER.
+
 Sebagai pengunjung, saya ingin membuka ringkasan produk, agar tautan pendaftaran tampil tanpa sesi.
 
 **Fase:** 1 · **Prioritas:** P0 · **Status:** spesifikasi draft

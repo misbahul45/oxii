@@ -1,5 +1,7 @@
 # FG-10 · STATE-MACHINES
 
+USER mengelola satu bisnis. Server menetapkan business_id dari sesi aktif. Tolak akses lintas bisnis sebelum membaca atau menulis.
+
 SM-SAL-001 · Siklus interaksi sales
 
 ```mermaid

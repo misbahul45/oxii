@@ -93,6 +93,7 @@ async def test_cancel_marks_proposal_cancelled_and_is_idempotent() -> None:
     assert result["recorded_at"] == NOW.isoformat()
     stored = ctx.store[("action_proposal", str(ACTION_ID))]
     assert stored["status"] == "cancelled"
+    assert ctx.store[("action_cancellation", str(ACTION_ID))]["reason"] == "Reviewed"
     again = await cancel_cmd(reason="Reviewed").apply(ctx)
     assert again["status"] == "cancelled"
 

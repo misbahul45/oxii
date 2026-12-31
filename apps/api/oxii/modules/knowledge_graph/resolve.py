@@ -48,6 +48,9 @@ class Resolve(Command):
             link_id,
             {
                 "id": str(link_id),
+                "resolved_by": str(ctx.actor.user_id),
+                "resolved_at": ctx.now.isoformat(),
+                "candidates": [str(key) for key in self.candidate_ids],
                 "product_id": str(selected.product_id),
                 "version_id": str(self.version_id),
                 "document_id": str(source["document_id"]),

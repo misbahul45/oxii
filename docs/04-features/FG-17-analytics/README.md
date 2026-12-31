@@ -1,5 +1,7 @@
 # FG-17 · BUSINESS INTELLIGENCE AND ANALYTICS
 
+USER mengelola satu bisnis. Server menetapkan business_id dari sesi aktif. Tolak akses lintas bisnis sebelum membaca atau menulis.
+
 Sebagai analis, saya ingin menghitung omzet pesanan terpenuhi per hari, agar hasil mengecualikan pesanan batal.
 
 **Fase:** 3 · **Prioritas:** P0 · **Status:** spesifikasi draft

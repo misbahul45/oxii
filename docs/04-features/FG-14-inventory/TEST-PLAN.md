@@ -1,5 +1,7 @@
 # FG-14 · Rencana pengujian
 
+USER mengelola satu bisnis. Server menetapkan business_id dari sesi aktif. Tolak akses lintas bisnis sebelum membaca atau menulis.
+
 - **Unit**: validasi mencadangkan satu unit stok terakhir, aturan BR-INV-001, konflik versi, dan idempotency key.
 - **Integrasi**: constraint persistence, isolasi tenant, transaksi atomik, dan dependensi FG-13.
 - **E2E**: jalankan [UF-INV-001](USER-FLOWS.md) sebagai petugas gudang; pastikan stok tersedia nol dan stok fisik tetap satu terlihat setelah pembacaan ulang.

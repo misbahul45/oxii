@@ -26,13 +26,7 @@ function errorMessage(error: unknown, fallback: string): string {
   return fallback
 }
 
-function MemoryRow({
-  item,
-  workspaceSlug,
-}: {
-  item: MemoryItem
-  workspaceSlug: string
-}) {
+function MemoryRow({ item, workspaceSlug }: { item: MemoryItem; workspaceSlug: string }) {
   const revokeMutation = useRevokePreference()
   const [confirming, setConfirming] = useState(false)
   const [correction, setCorrection] = useState('')
@@ -154,7 +148,7 @@ export function MemoryPage() {
     return (
       <main className="flex flex-1 flex-col items-center justify-center py-12">
         <Loader2 className="size-6 animate-spin text-primary" aria-hidden="true" />
-        <p role="status">Memuat ruang kerja…</p>
+        <p role="status">Memuat bisnis…</p>
       </main>
     )
   }
@@ -164,13 +158,13 @@ export function MemoryPage() {
       <main className="flex-1 p-6">
         <div className="mx-auto max-w-3xl">
           <ErrorState
-            title="Ruang kerja aktif tidak tersedia"
+            title="Bisnis belum dapat dimuat"
             description={errorMessage(
               workspaceQuery.error,
-              'Pilih ruang kerja aktif terlebih dahulu sebelum membuka memori.',
+              'Muat ulang data bisnis dari sesi Anda.',
             )}
-            retryHref="/workspaces/switch"
-            retryLabel="Ganti ruang kerja"
+            onRetry={() => workspaceQuery.refetch()}
+            retryLabel="Coba lagi"
           />
         </div>
       </main>
@@ -180,8 +174,8 @@ export function MemoryPage() {
   return (
     <main className="flex flex-1 flex-col gap-6 p-6">
       <PageHeader
-        title="Memori"
-        description={`Preferensi terkonfirmasi untuk ruang kerja ${workspaceQuery.data?.name ?? workspaceSlug}. Memori yang dicabut tidak dipakai lagi dalam konteks baru.`}
+        title="Ingatan AI Saya"
+        description={`Preferensi terkonfirmasi untuk bisnis ${workspaceQuery.data?.name ?? workspaceSlug}. Memori yang dicabut tidak dipakai lagi dalam konteks baru.`}
       />
 
       <Card>
@@ -223,8 +217,7 @@ export function MemoryPage() {
         <CardHeader>
           <CardTitle>Konfirmasi preferensi baru</CardTitle>
           <CardDescription>
-            Preferensi harus sama persis dengan isi versi pengetahuan aktif yang menjadi
-            buktinya.
+            Preferensi harus sama persis dengan isi versi pengetahuan aktif yang menjadi buktinya.
           </CardDescription>
         </CardHeader>
         <CardContent>

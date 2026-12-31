@@ -1,5 +1,7 @@
 # FG-26 · CONTRACTS
 
+USER mengelola satu bisnis. Server menetapkan business_id dari sesi aktif. Tolak akses lintas bisnis sebelum membaca atau menulis.
+
 Usulan API-KNO-001 · `POST /api/v1/knowledge/requests`. Masukan untuk menerbitkan revisi panduan retur mengikuti [alur](USER-FLOWS.md). Kembalikan status `published` dan request ID. Konflik versi menghasilkan 409, akses ditolak 403. EVT-KNO-001 · `knowledge.published.v1` membawa ID korelasi dan versi tanpa isi sensitif.
 
 ## Kontrak yang direncanakan

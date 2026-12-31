@@ -1,5 +1,7 @@
 # FG-08 · Aturan bisnis
 
+USER mengelola satu bisnis. Server menetapkan business_id dari sesi aktif. Tolak akses lintas bisnis sebelum membaca atau menulis.
+
 ## BR-MKT-001
 
 Jika sumber tidak diberikan, hentikan proses pada `draft`. Jangan terbitkan `market_intelligence.recorded.v1`.

@@ -1,5 +1,7 @@
 # FG-10 · Rencana pengujian
 
+USER mengelola satu bisnis. Server menetapkan business_id dari sesi aktif. Tolak akses lintas bisnis sebelum membaca atau menulis.
+
 - **Unit**: validasi mengonfirmasi dua unit produk dalam pesanan, aturan BR-SAL-001, konflik versi, dan idempotency key.
 - **Integrasi**: constraint persistence, isolasi tenant, transaksi atomik, dan dependensi FG-12, FG-14.
 - **E2E**: jalankan [UF-SAL-001](USER-FLOWS.md) sebagai kasir; pastikan pesanan menyimpan harga saat konfirmasi dan reservasi dua unit terlihat setelah pembacaan ulang.

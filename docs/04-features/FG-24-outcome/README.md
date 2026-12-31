@@ -1,5 +1,7 @@
 # FG-24 · OUTCOME EVALUATION
 
+USER mengelola satu bisnis. Server menetapkan business_id dari sesi aktif. Tolak akses lintas bisnis sebelum membaca atau menulis.
+
 Sebagai analis, saya ingin membandingkan hasil tindakan dengan target, agar evaluasi mencatat selisih dan jendela pengukuran.
 
 **Fase:** 5 · **Prioritas:** P0 · **Status:** spesifikasi draft

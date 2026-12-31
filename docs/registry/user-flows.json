@@ -14,7 +14,7 @@
   {
     "id": "UF-AUT-001",
     "feature": "FG-02",
-    "actor": "pemilik",
+    "actor": "USER",
     "route": "/authentication",
     "goal": "mendaftarkan email dan sandi",
     "result": "akun menunggu verifikasi email",
@@ -26,7 +26,7 @@
   {
     "id": "UF-ONB-001",
     "feature": "FG-03",
-    "actor": "pemilik",
+    "actor": "USER",
     "route": "/onboarding",
     "goal": "mengonfirmasi jenis usaha dan target omzet",
     "result": "profil menyimpan jawaban yang dikonfirmasi",
@@ -45,12 +45,14 @@
     "error": "keanggotaan dicabut",
     "recovery": "Periksa penyebab (keanggotaan dicabut), perbarui masukan dari sumber terbaru lalu ulangi dengan referensi baru bila isi berubah.",
     "rule": "BR-WSP-001",
-    "route_status": "PROPOSED"
+    "route_status": "PROPOSED",
+    "lifecycle": "RETIRED",
+    "reason": "Satu USER mengelola satu bisnis tanpa pemilihan, undangan atau penugasan staf."
   },
   {
     "id": "UF-CMD-001",
     "feature": "FG-05",
-    "actor": "pemilik",
+    "actor": "USER",
     "route": "/command-center",
     "goal": "memilih periode ringkasan penjualan",
     "result": "kartu omzet menyertakan periode dan sumber",
@@ -62,7 +64,7 @@
   {
     "id": "UF-COP-001",
     "feature": "FG-06",
-    "actor": "pemilik",
+    "actor": "USER",
     "route": "/copilot",
     "goal": "menanyakan kebijakan retur",
     "result": "jawaban mencantumkan kutipan dokumen aktif",
@@ -74,7 +76,7 @@
   {
     "id": "UF-STR-001",
     "feature": "FG-07",
-    "actor": "pemilik",
+    "actor": "USER",
     "route": "/strategy",
     "goal": "menentukan target margin dan tenggat",
     "result": "rencana mencatat selisih dari margin awal",
@@ -86,7 +88,7 @@
   {
     "id": "UF-MKT-001",
     "feature": "FG-08",
-    "actor": "analis",
+    "actor": "USER",
     "route": "/market-intelligence",
     "goal": "mencatat harga pesaing beserta sumber",
     "result": "observasi menampilkan tanggal dan asal harga",
@@ -98,7 +100,7 @@
   {
     "id": "UF-CAM-001",
     "feature": "FG-09",
-    "actor": "pemasar",
+    "actor": "USER",
     "route": "/marketing",
     "goal": "menyusun kampanye dengan batas biaya",
     "result": "draf memuat sasaran tanpa mengirim pesan",
@@ -110,7 +112,7 @@
   {
     "id": "UF-SAL-001",
     "feature": "FG-10",
-    "actor": "kasir",
+    "actor": "USER",
     "route": "/sales",
     "goal": "mengonfirmasi dua unit produk dalam pesanan",
     "result": "pesanan menyimpan harga saat konfirmasi dan reservasi dua unit",
@@ -122,7 +124,7 @@
   {
     "id": "UF-INB-001",
     "feature": "FG-11",
-    "actor": "staf penjualan",
+    "actor": "USER",
     "route": "/inbox",
     "goal": "menautkan percakapan ke pelanggan",
     "result": "riwayat tampil pada satu pelanggan yang dipilih",
@@ -134,7 +136,7 @@
   {
     "id": "UF-CUS-001",
     "feature": "FG-12",
-    "actor": "staf penjualan",
+    "actor": "USER",
     "route": "/customers",
     "goal": "mencatat nama dan kode pelanggan",
     "result": "kode dapat dicari dalam ruang kerja",
@@ -146,7 +148,7 @@
   {
     "id": "UF-PRD-001",
     "feature": "FG-13",
-    "actor": "pengelola katalog",
+    "actor": "USER",
     "route": "/catalog",
     "goal": "mendaftarkan SKU dan nama produk",
     "result": "produk muncul tepat sekali saat dicari lewat SKU",
@@ -158,7 +160,7 @@
   {
     "id": "UF-INV-001",
     "feature": "FG-14",
-    "actor": "petugas gudang",
+    "actor": "USER",
     "route": "/inventory",
     "goal": "mencadangkan satu unit stok terakhir",
     "result": "stok tersedia nol dan stok fisik tetap satu",
@@ -170,7 +172,7 @@
   {
     "id": "UF-PUR-001",
     "feature": "FG-15",
-    "actor": "pembeli",
+    "actor": "USER",
     "route": "/procurement",
     "goal": "mencatat pesanan pembelian ke pemasok",
     "result": "total mengikuti kuantitas dikali harga tanpa menambah stok",
@@ -182,7 +184,7 @@
   {
     "id": "UF-FIN-001",
     "feature": "FG-16",
-    "actor": "bendahara",
+    "actor": "USER",
     "route": "/finance",
     "goal": "membukukan pengeluaran Rp25000",
     "result": "saldo akun berkurang tepat Rp25000",
@@ -194,7 +196,7 @@
   {
     "id": "UF-ANA-001",
     "feature": "FG-17",
-    "actor": "analis",
+    "actor": "USER",
     "route": "/analytics",
     "goal": "menghitung omzet pesanan terpenuhi per hari",
     "result": "hasil mengecualikan pesanan batal",
@@ -206,7 +208,7 @@
   {
     "id": "UF-TWN-001",
     "feature": "FG-18",
-    "actor": "analis",
+    "actor": "USER",
     "route": "/digital-twin",
     "goal": "membekukan kondisi bisnis per tanggal",
     "result": "snapshot mencatat versi metrik dan waktu potong",
@@ -218,7 +220,7 @@
   {
     "id": "UF-SIM-001",
     "feature": "FG-19",
-    "actor": "pemilik",
+    "actor": "USER",
     "route": "/sandbox",
     "goal": "menguji kenaikan harga sepuluh persen",
     "result": "selisih margin tampil tanpa mengubah harga aktif",
@@ -230,7 +232,7 @@
   {
     "id": "UF-SIG-001",
     "feature": "FG-20",
-    "actor": "pemilik",
+    "actor": "USER",
     "route": "/proactive-intelligence",
     "goal": "meninjau sinyal penurunan omzet",
     "result": "peringatan menunjukkan nilai awal dan selisih",
@@ -242,7 +244,7 @@
   {
     "id": "UF-ACT-001",
     "feature": "FG-21",
-    "actor": "manajer",
+    "actor": "USER",
     "route": "/action-center",
     "goal": "mengajukan perubahan harga beserta alasan",
     "result": "usulan berversi menunggu keputusan tanpa efek eksternal",
@@ -254,10 +256,10 @@
   {
     "id": "UF-APR-001",
     "feature": "FG-22",
-    "actor": "penyetuju",
+    "actor": "USER",
     "route": "/approval",
     "goal": "menyetujui versi usulan yang ditampilkan",
-    "result": "keputusan terikat pada versi dan identitas penyetuju",
+    "result": "keputusan terikat pada versi dan identitas USER pemilik bisnis",
     "error": "versi berubah saat ditinjau",
     "recovery": "Periksa penyebab (versi berubah saat ditinjau), perbarui masukan dari sumber terbaru lalu ulangi dengan referensi baru bila isi berubah.",
     "rule": "BR-APR-001",
@@ -266,7 +268,7 @@
   {
     "id": "UF-EXE-001",
     "feature": "FG-23",
-    "actor": "operator",
+    "actor": "USER",
     "route": "/execution",
     "goal": "menjalankan usulan yang disetujui",
     "result": "satu pekerjaan memiliki bukti hasil untuk versi tersebut",
@@ -278,7 +280,7 @@
   {
     "id": "UF-OUT-001",
     "feature": "FG-24",
-    "actor": "analis",
+    "actor": "USER",
     "route": "/outcome",
     "goal": "membandingkan hasil tindakan dengan target",
     "result": "evaluasi mencatat selisih dan jendela pengukuran",
@@ -290,7 +292,7 @@
   {
     "id": "UF-MED-001",
     "feature": "FG-25",
-    "actor": "operator",
+    "actor": "USER",
     "route": "/multimodal",
     "goal": "mengunggah foto nota",
     "result": "pratinjau menunggu konfirmasi tanpa pembukuan",
@@ -302,7 +304,7 @@
   {
     "id": "UF-KNO-001",
     "feature": "FG-26",
-    "actor": "editor",
+    "actor": "USER",
     "route": "/knowledge",
     "goal": "menerbitkan revisi panduan retur",
     "result": "pencarian mengutip versi yang diterbitkan",
@@ -314,7 +316,7 @@
   {
     "id": "UF-KGR-001",
     "feature": "FG-27",
-    "actor": "editor",
+    "actor": "USER",
     "route": "/knowledge-graph",
     "goal": "menautkan produk ke sumber pengetahuan",
     "result": "relasi menyertakan bukti yang dapat dibuka",
@@ -326,7 +328,7 @@
   {
     "id": "UF-MEM-001",
     "feature": "FG-28",
-    "actor": "pemilik",
+    "actor": "USER",
     "route": "/memory",
     "goal": "mengonfirmasi preferensi dengan bukti",
     "result": "memori dapat ditinjau dan dicabut",
@@ -338,7 +340,7 @@
   {
     "id": "UF-PER-001",
     "feature": "FG-29",
-    "actor": "anggota",
+    "actor": "USER",
     "route": "/personalization",
     "goal": "memilih urutan kartu ringkasan",
     "result": "urutan tersimpan hanya untuk akun sendiri",
@@ -350,7 +352,7 @@
   {
     "id": "UF-LRN-001",
     "feature": "FG-30",
-    "actor": "analis",
+    "actor": "USER",
     "route": "/learning",
     "goal": "mencatat hipotesis dari evaluasi",
     "result": "hipotesis menautkan bukti tanpa mengubah kebijakan aktif",
@@ -362,7 +364,7 @@
   {
     "id": "UF-INT-001",
     "feature": "FG-31",
-    "actor": "pemilik",
+    "actor": "USER",
     "route": "/integrations",
     "goal": "mengizinkan koneksi baca katalog",
     "result": "koneksi mencatat cakupan dan waktu persetujuan",
@@ -374,7 +376,7 @@
   {
     "id": "UF-SYN-001",
     "feature": "FG-32",
-    "actor": "operator",
+    "actor": "USER",
     "route": "/import-sync",
     "goal": "memeriksa baris impor SKU",
     "result": "pratinjau memisahkan konflik sebelum penerapan",
@@ -393,12 +395,14 @@
     "error": "penerima sudah menjadi anggota",
     "recovery": "Periksa penyebab (penerima sudah menjadi anggota), perbarui masukan dari sumber terbaru lalu ulangi dengan referensi baru bila isi berubah.",
     "rule": "BR-TEM-001",
-    "route_status": "PROPOSED"
+    "route_status": "PROPOSED",
+    "lifecycle": "RETIRED",
+    "reason": "Satu USER mengelola satu bisnis tanpa pemilihan, undangan atau penugasan staf."
   },
   {
     "id": "UF-POL-001",
     "feature": "FG-34",
-    "actor": "pemilik",
+    "actor": "USER",
     "route": "/automation-policy",
     "goal": "menetapkan batas persetujuan pengeluaran",
     "result": "versi kebijakan baru berlaku untuk usulan berikutnya",
@@ -410,7 +414,7 @@
   {
     "id": "UF-NTF-001",
     "feature": "FG-35",
-    "actor": "anggota",
+    "actor": "USER",
     "route": "/notifications",
     "goal": "menandai pemberitahuan sebagai dibaca",
     "result": "jumlah belum dibaca berkurang sekali",
@@ -422,7 +426,7 @@
   {
     "id": "UF-SEC-001",
     "feature": "FG-36",
-    "actor": "pemilik",
+    "actor": "USER",
     "route": "/settings-security",
     "goal": "mencabut izin pemrosesan opsional",
     "result": "riwayat mencatat pencabutan dan tujuan pemrosesan",
@@ -434,7 +438,7 @@
   {
     "id": "UF-BIL-001",
     "feature": "FG-37",
-    "actor": "pemilik",
+    "actor": "USER",
     "route": "/billing",
     "goal": "memeriksa konsumsi kuota bulanan",
     "result": "sisa kuota memakai hak paket periode aktif",
@@ -446,7 +450,7 @@
   {
     "id": "UF-SUP-001",
     "feature": "FG-38",
-    "actor": "anggota",
+    "actor": "USER",
     "route": "/support",
     "goal": "membuka tiket dengan kode insiden",
     "result": "tiket memiliki nomor pelacakan tanpa akses otomatis ke data",
@@ -458,7 +462,7 @@
   {
     "id": "UF-ADM-001",
     "feature": "FG-39",
-    "actor": "administrator",
+    "actor": "ADMIN",
     "route": "/administration",
     "goal": "meninjau permintaan akses dukungan terbatas",
     "result": "jejak audit memuat alasan dan masa berlaku akses",
@@ -482,7 +486,7 @@
   {
     "id": "UF-AUT-002",
     "feature": "FG-02",
-    "actor": "pemilik",
+    "actor": "USER",
     "route": "/auth/password/reset",
     "goal": "meminta reset kata sandi",
     "result": "tautan sekali pakai dikirim ke alamat terverifikasi tanpa mengungkap apakah akun terdaftar",
@@ -494,7 +498,7 @@
   {
     "id": "UF-ONB-002",
     "feature": "FG-03",
-    "actor": "pemilik",
+    "actor": "USER",
     "route": "/onboarding/profile",
     "goal": "melengkapi profil usaha secara manual",
     "result": "nama, kategori, lokasi, dan target usaha tersimpan sebagai draf onboarding",
@@ -513,12 +517,14 @@
     "error": "slug tidak dikenal atau keanggotaan telah dicabut",
     "recovery": "Jika slug tidak dikenal atau keanggotaan telah dicabut, kondisi sebelum operasi tetap utuh. Jelaskan penyebabnya dan perbaiki sumber sebelum mencoba ulang.",
     "rule": "BR-WSP-002",
-    "route_status": "PROPOSED"
+    "route_status": "PROPOSED",
+    "lifecycle": "RETIRED",
+    "reason": "Satu USER mengelola satu bisnis tanpa pemilihan, undangan atau penugasan staf."
   },
   {
     "id": "UF-CMD-002",
     "feature": "FG-05",
-    "actor": "pemilik",
+    "actor": "USER",
     "route": "/command-center/period",
     "goal": "menyimpan periode ringkasan pilihan",
     "result": "ringkasan menampilkan periode, zona waktu, dan sumber metrik yang dipilih",
@@ -530,7 +536,7 @@
   {
     "id": "UF-COP-002",
     "feature": "FG-06",
-    "actor": "pemilik",
+    "actor": "USER",
     "route": "/copilot/answers",
     "goal": "menjawab pertanyaan usaha dengan bukti",
     "result": "jawaban menyertakan rujukan sumber berwenang dan batas kepastian",
@@ -542,7 +548,7 @@
   {
     "id": "UF-STR-002",
     "feature": "FG-07",
-    "actor": "pemilik",
+    "actor": "USER",
     "route": "/strategy/reviews",
     "goal": "meninjau kemajuan strategi terhadap KPI",
     "result": "kemajuan dihitung dari baseline, target, dan periode yang disepakati",
@@ -554,7 +560,7 @@
   {
     "id": "UF-MKT-002",
     "feature": "FG-08",
-    "actor": "analis",
+    "actor": "USER",
     "route": "/market/compare",
     "goal": "membandingkan observasi harga pesaing",
     "result": "perbandingan menunjukkan produk, harga, sumber, dan waktu observasi",
@@ -566,7 +572,7 @@
   {
     "id": "UF-CAM-002",
     "feature": "FG-09",
-    "actor": "pemasar",
+    "actor": "USER",
     "route": "/campaigns/{campaign_id}/approval",
     "goal": "menyetujui kampanye sebelum penjadwalan",
     "result": "kampanye hanya dijadwalkan setelah tinjauan dan pemeriksaan anggaran",
@@ -578,7 +584,7 @@
   {
     "id": "UF-SAL-002",
     "feature": "FG-10",
-    "actor": "kasir",
+    "actor": "USER",
     "route": "/orders/{order_id}/cancel",
     "goal": "membatalkan pesanan sebelum pemenuhan",
     "result": "pesanan dibatalkan dan reservasi stok dilepas satu kali",
@@ -597,12 +603,14 @@
     "error": "staf tidak aktif atau tidak berwenang",
     "recovery": "Jika staf tidak aktif atau tidak berwenang, kondisi sebelum operasi tetap utuh. Jelaskan penyebabnya dan perbaiki sumber sebelum mencoba ulang.",
     "rule": "BR-INB-002",
-    "route_status": "PROPOSED"
+    "route_status": "PROPOSED",
+    "lifecycle": "RETIRED",
+    "reason": "Satu USER mengelola satu bisnis tanpa pemilihan, undangan atau penugasan staf."
   },
   {
     "id": "UF-CUS-002",
     "feature": "FG-12",
-    "actor": "staf penjualan",
+    "actor": "USER",
     "route": "/customers/{customer_id}/contact",
     "goal": "memperbarui kontak pelanggan dengan persetujuan",
     "result": "kontak baru tersimpan dan perubahan sensitif diaudit",
@@ -614,7 +622,7 @@
   {
     "id": "UF-PRD-002",
     "feature": "FG-13",
-    "actor": "pengelola katalog",
+    "actor": "USER",
     "route": "/products/{product_id}/archive",
     "goal": "mengarsipkan produk tanpa menghapus riwayat",
     "result": "produk tidak tersedia untuk pesanan baru dan tetap ada di riwayat",
@@ -626,7 +634,7 @@
   {
     "id": "UF-INV-002",
     "feature": "FG-14",
-    "actor": "petugas gudang",
+    "actor": "USER",
     "route": "/stock-reservations/{reservation_id}/release",
     "goal": "melepas reservasi stok yang tidak lagi diperlukan",
     "result": "stok tersedia bertambah satu kali dan riwayat pergerakan tetap utuh",
@@ -638,7 +646,7 @@
   {
     "id": "UF-PUR-002",
     "feature": "FG-15",
-    "actor": "pembeli",
+    "actor": "USER",
     "route": "/purchase-orders/{order_id}/receipts",
     "goal": "mencatat penerimaan barang sebagian",
     "result": "jumlah diterima dan sisa pesanan pembelian tercatat terpisah",
@@ -650,7 +658,7 @@
   {
     "id": "UF-FIN-002",
     "feature": "FG-16",
-    "actor": "bendahara",
+    "actor": "USER",
     "route": "/finance/income",
     "goal": "mencatat pemasukan usaha",
     "result": "akun, nilai, mata uang, tanggal efektif, dan kategori tercatat di ledger",
@@ -662,7 +670,7 @@
   {
     "id": "UF-ANA-002",
     "feature": "FG-17",
-    "actor": "analis",
+    "actor": "USER",
     "route": "/analytics/period-comparison",
     "goal": "membandingkan periode yang setara",
     "result": "perbandingan mencantumkan periode, zona waktu, sumber, dan perubahan nilai",
@@ -674,7 +682,7 @@
   {
     "id": "UF-TWN-002",
     "feature": "FG-18",
-    "actor": "analis",
+    "actor": "USER",
     "route": "/digital-twin/snapshots/compare",
     "goal": "membandingkan snapshot usaha deterministik",
     "result": "selisih metrik memakai versi sumber dan waktu potong yang tercatat",
@@ -686,7 +694,7 @@
   {
     "id": "UF-SIM-002",
     "feature": "FG-19",
-    "actor": "pemilik",
+    "actor": "USER",
     "route": "/sandbox/scenarios/compare",
     "goal": "membandingkan beberapa skenario harga",
     "result": "proyeksi dan asumsi tampil berdampingan tanpa mengubah data operasional",
@@ -698,7 +706,7 @@
   {
     "id": "UF-SIG-002",
     "feature": "FG-20",
-    "actor": "pemilik",
+    "actor": "USER",
     "route": "/alerts/{alert_id}/acknowledge",
     "goal": "mengakui sinyal usaha yang telah ditinjau",
     "result": "status, alasan, aktor, dan waktu tinjau tercatat",
@@ -710,7 +718,7 @@
   {
     "id": "UF-ACT-002",
     "feature": "FG-21",
-    "actor": "manajer",
+    "actor": "USER",
     "route": "/actions/{action_id}/cancel",
     "goal": "membatalkan usulan tindakan yang belum disetujui",
     "result": "usulan dibatalkan dan tidak dapat masuk antrean eksekusi",
@@ -722,19 +730,19 @@
   {
     "id": "UF-APR-002",
     "feature": "FG-22",
-    "actor": "penyetuju",
+    "actor": "USER",
     "route": "/approvals/{approval_id}/revision",
     "goal": "meminta revisi atas usulan yang belum layak",
     "result": "usulan kembali ke status revisi dengan alasan dan versi sumber",
-    "error": "aktor bukan penyetuju atau usulan kedaluwarsa",
-    "recovery": "Jika aktor bukan penyetuju atau usulan kedaluwarsa, kondisi sebelum operasi tetap utuh. Jelaskan penyebabnya dan perbaiki sumber sebelum mencoba ulang.",
+    "error": "sesi USER tidak sesuai dengan bisnis usulan atau usulan kedaluwarsa",
+    "recovery": "Jika sesi USER tidak sesuai dengan bisnis usulan atau usulan kedaluwarsa, kondisi sebelum operasi tetap utuh. Jelaskan penyebabnya dan perbaiki sumber sebelum mencoba ulang.",
     "rule": "BR-APR-002",
     "route_status": "PROPOSED"
   },
   {
     "id": "UF-EXE-002",
     "feature": "FG-23",
-    "actor": "operator",
+    "actor": "USER",
     "route": "/executions/{execution_id}/retry",
     "goal": "mencoba ulang langkah alur kerja yang gagal dengan aman",
     "result": "langkah gagal dilanjutkan tanpa mengulang langkah yang sudah selesai",
@@ -746,7 +754,7 @@
   {
     "id": "UF-OUT-002",
     "feature": "FG-24",
-    "actor": "analis",
+    "actor": "USER",
     "route": "/outcomes/feedback",
     "goal": "mencatat umpan balik atas hasil terukur",
     "result": "umpan balik terhubung ke jendela ukur, hasil, dan tindakan asal",
@@ -758,7 +766,7 @@
   {
     "id": "UF-MED-002",
     "feature": "FG-25",
-    "actor": "operator",
+    "actor": "USER",
     "route": "/documents/{document_id}/corrections",
     "goal": "memperbaiki hasil ekstraksi nota sebelum konfirmasi",
     "result": "koreksi tampil pada pratinjau sebelum disimpan",
@@ -770,7 +778,7 @@
   {
     "id": "UF-KNO-002",
     "feature": "FG-26",
-    "actor": "editor",
+    "actor": "USER",
     "route": "/knowledge/documents/{document_id}/archive",
     "goal": "mengarsipkan versi pengetahuan yang usang",
     "result": "versi lama tidak dipakai pada pencarian baru dan tetap dapat diaudit",
@@ -782,7 +790,7 @@
   {
     "id": "UF-KGR-002",
     "feature": "FG-27",
-    "actor": "editor",
+    "actor": "USER",
     "route": "/knowledge-graph/entities/resolve",
     "goal": "memastikan entitas produk yang ambigu",
     "result": "tautan graph dibuat setelah identitas dan bukti dipastikan",
@@ -794,7 +802,7 @@
   {
     "id": "UF-MEM-002",
     "feature": "FG-28",
-    "actor": "pemilik",
+    "actor": "USER",
     "route": "/memory/{memory_id}/revoke",
     "goal": "mencabut memori preferensi yang telah dikonfirmasi",
     "result": "memori tidak dipakai pada konteks baru dan koreksi tercatat",
@@ -806,7 +814,7 @@
   {
     "id": "UF-PER-002",
     "feature": "FG-29",
-    "actor": "anggota",
+    "actor": "USER",
     "route": "/personalization/reset",
     "goal": "mengembalikan personalisasi ke pengaturan awal",
     "result": "urutan kartu dan kepadatan informasi kembali ke nilai awal tanpa mengubah data usaha",
@@ -818,7 +826,7 @@
   {
     "id": "UF-LRN-002",
     "feature": "FG-30",
-    "actor": "analis",
+    "actor": "USER",
     "route": "/learning/hypotheses/{hypothesis_id}/review",
     "goal": "meninjau hipotesis perbaikan sebelum diaktifkan",
     "result": "hipotesis mencatat bukti, peninjau, versi kebijakan, dan keputusan",
@@ -830,7 +838,7 @@
   {
     "id": "UF-INT-002",
     "feature": "FG-31",
-    "actor": "pemilik",
+    "actor": "USER",
     "route": "/integrations/{integration_id}/disconnect",
     "goal": "memutus koneksi penyedia eksternal",
     "result": "rujukan kredensial dicabut dan sinkronisasi berikutnya berhenti",
@@ -842,7 +850,7 @@
   {
     "id": "UF-SYN-002",
     "feature": "FG-32",
-    "actor": "operator",
+    "actor": "USER",
     "route": "/imports/{import_id}/confirm",
     "goal": "mengonfirmasi impor sebagian setelah pratinjau",
     "result": "baris valid diterapkan dan baris gagal tetap tersedia untuk diperbaiki",
@@ -861,24 +869,26 @@
     "error": "anggota pemilik tunggal atau pekerjaan penting belum dialihkan",
     "recovery": "Jika anggota pemilik tunggal atau pekerjaan penting belum dialihkan, kondisi sebelum operasi tetap utuh. Jelaskan penyebabnya dan perbaiki sumber sebelum mencoba ulang.",
     "rule": "BR-TEM-002",
-    "route_status": "PROPOSED"
+    "route_status": "PROPOSED",
+    "lifecycle": "RETIRED",
+    "reason": "Satu USER mengelola satu bisnis tanpa pemilihan, undangan atau penugasan staf."
   },
   {
     "id": "UF-POL-002",
     "feature": "FG-34",
-    "actor": "pemilik",
+    "actor": "USER",
     "route": "/automation/policies/{policy_id}/activate",
     "goal": "mengaktifkan revisi kebijakan baru",
     "result": "evaluasi baru memakai revisi aktif dan keputusan lama tetap dapat diaudit",
-    "error": "revisi tidak valid atau penyetuju tidak berwenang",
-    "recovery": "Jika revisi tidak valid atau penyetuju tidak berwenang, kondisi sebelum operasi tetap utuh. Jelaskan penyebabnya dan perbaiki sumber sebelum mencoba ulang.",
+    "error": "revisi tidak valid atau USER tidak berwenang",
+    "recovery": "Jika revisi tidak valid atau USER tidak berwenang, kondisi sebelum operasi tetap utuh. Jelaskan penyebabnya dan perbaiki sumber sebelum mencoba ulang.",
     "rule": "BR-POL-002",
     "route_status": "PROPOSED"
   },
   {
     "id": "UF-NTF-002",
     "feature": "FG-35",
-    "actor": "anggota",
+    "actor": "USER",
     "route": "/notifications/preferences",
     "goal": "mengubah preferensi pemberitahuan per kategori",
     "result": "hanya kategori terpilih yang dikirim dan preferensi tersimpan per pengguna",
@@ -890,7 +900,7 @@
   {
     "id": "UF-SEC-002",
     "feature": "FG-36",
-    "actor": "pemilik",
+    "actor": "USER",
     "route": "/settings/consent/revoke",
     "goal": "mencabut persetujuan pemrosesan AI opsional",
     "result": "pemrosesan opsional berikutnya berhenti dan status persetujuan terbaru tercatat",
@@ -902,7 +912,7 @@
   {
     "id": "UF-BIL-002",
     "feature": "FG-37",
-    "actor": "pemilik",
+    "actor": "USER",
     "route": "/billing/limits",
     "goal": "menangani kuota paket yang telah tercapai",
     "result": "aksi di atas kuota ditolak dengan informasi pemakaian dan pilihan paket",
@@ -914,7 +924,7 @@
   {
     "id": "UF-SUP-002",
     "feature": "FG-38",
-    "actor": "anggota",
+    "actor": "USER",
     "route": "/support/tickets/{ticket_id}/redactions",
     "goal": "menyunting rahasia dari tiket dukungan",
     "result": "tiket menyimpan ringkasan tersunting tanpa kredensial atau token",
@@ -926,7 +936,7 @@
   {
     "id": "UF-ADM-002",
     "feature": "FG-39",
-    "actor": "administrator",
+    "actor": "ADMIN",
     "route": "/admin/support-grants/{grant_id}/revoke",
     "goal": "mencabut akses dukungan sementara",
     "result": "akses berakhir dan setiap penggunaan dapat diaudit",
@@ -938,7 +948,7 @@
   {
     "id": "UF-AUT-003",
     "feature": "FG-02",
-    "actor": "pemilik",
+    "actor": "USER",
     "route": "/auth/email/verify",
     "goal": "memverifikasi alamat email",
     "result": "akun aktif setelah token sekali pakai yang cocok digunakan",
@@ -950,7 +960,7 @@
   {
     "id": "UF-AUT-004",
     "feature": "FG-02",
-    "actor": "pemilik",
+    "actor": "USER",
     "route": "/auth/sessions/revoke",
     "goal": "mengakhiri sesi akun",
     "result": "sesi terpilih dicabut dan permintaan terlindungi berikutnya ditolak",
@@ -962,19 +972,19 @@
   {
     "id": "UF-AUT-005",
     "feature": "FG-02",
-    "actor": "pemilik",
+    "actor": "USER",
     "route": "/auth/account/deactivate",
     "goal": "menonaktifkan akun secara aman",
     "result": "akun tidak dapat masuk dan tindakan serta masa retensi dicatat",
-    "error": "akun masih menjadi pemilik tunggal workspace aktif",
-    "recovery": "Jika akun masih menjadi pemilik tunggal workspace aktif, pertahankan data sebelumnya dan jelaskan alasan penolakan. Tampilkan sumber versi terbaru sebelum percobaan baru.",
+    "error": "konfirmasi penonaktifan kedaluwarsa",
+    "recovery": "Jika konfirmasi penonaktifan kedaluwarsa, pertahankan data sebelumnya dan jelaskan alasan penolakan. Tampilkan sumber versi terbaru sebelum percobaan baru.",
     "rule": "BR-AUT-005",
     "route_status": "PROPOSED"
   },
   {
     "id": "UF-SAL-003",
     "feature": "FG-10",
-    "actor": "kasir",
+    "actor": "USER",
     "route": "/orders/{order_id}/payments",
     "goal": "mencatat pembayaran pesanan",
     "result": "pembayaran, mata uang, waktu, dan status terhubung ke pesanan yang benar",
@@ -986,7 +996,7 @@
   {
     "id": "UF-SAL-004",
     "feature": "FG-10",
-    "actor": "kasir",
+    "actor": "USER",
     "route": "/orders/{order_id}/returns",
     "goal": "mencatat retur dan pengembalian dana",
     "result": "retur merujuk barang yang dipenuhi dan refund tidak melebihi pembayaran tertangkap",
@@ -998,7 +1008,7 @@
   {
     "id": "UF-SAL-005",
     "feature": "FG-10",
-    "actor": "kasir",
+    "actor": "USER",
     "route": "/orders/{order_id}/fulfillment",
     "goal": "mencatat pemenuhan dan pengiriman pesanan",
     "result": "status pemenuhan dan bukti pengiriman terhubung ke pesanan dan tenant yang sama",
@@ -1010,7 +1020,7 @@
   {
     "id": "UF-INV-003",
     "feature": "FG-14",
-    "actor": "petugas gudang",
+    "actor": "USER",
     "route": "/stock-transfers",
     "goal": "memindahkan stok antar lokasi",
     "result": "mutasi keluar dan masuk seimbang dalam satu transaksi dan riwayat tetap utuh",
@@ -1022,7 +1032,7 @@
   {
     "id": "UF-INV-004",
     "feature": "FG-14",
-    "actor": "petugas gudang",
+    "actor": "USER",
     "route": "/stock-reconciliations",
     "goal": "merekonsiliasi jumlah fisik dengan saldo stok",
     "result": "selisih menghasilkan adjustment terlacak tanpa menghapus riwayat pergerakan",
@@ -1034,7 +1044,7 @@
   {
     "id": "UF-AUT-006",
     "feature": "FG-02",
-    "actor": "pemilik",
+    "actor": "USER",
     "route": "/login",
     "goal": "masuk dengan email dan sandi",
     "result": "sesi web aktif untuk pengguna dan tenant yang sama dan audit login tercatat",
@@ -1042,5 +1052,173 @@
     "recovery": "Tampilkan respons kredensial generik tanpa mengungkap status akun. Periksa konfigurasi autentikasi dan status dari sumber otoritatif sebelum percobaan baru.",
     "rule": "BR-AUT-006",
     "route_status": "EXISTING"
+  },
+  {
+    "id": "UF-IDN-001",
+    "feature": "FG-02",
+    "actor": "USER",
+    "route": "/business/identity",
+    "goal": "Registrasi USER dan migrasi peran",
+    "result": "ADMIN hanya melalui provisioning internal, anggota lama tanpa kepemilikan dikarantina",
+    "error": "Konteks atau versi tidak sah",
+    "recovery": "Muat ulang data otoritatif",
+    "rule": "BR-IDN-001",
+    "route_status": "PROPOSED"
+  },
+  {
+    "id": "UF-SES-001",
+    "feature": "FG-02",
+    "actor": "USER",
+    "route": "/business/sessions",
+    "goal": "Migrasi sesi dan seed dua akun",
+    "result": "Token lama ditolak dan seed berulang tidak membuat bisnis tambahan",
+    "error": "Konteks atau versi tidak sah",
+    "recovery": "Muat ulang data otoritatif",
+    "rule": "BR-SES-001",
+    "route_status": "PROPOSED"
+  },
+  {
+    "id": "UF-BIZ-001",
+    "feature": "FG-04",
+    "actor": "USER",
+    "route": "/business/business",
+    "goal": "Provisioning dan resolusi bisnis tunggal",
+    "result": "Dua registrasi serentak menghasilkan satu bisnis, akses silang ditolak",
+    "error": "Konteks atau versi tidak sah",
+    "recovery": "Muat ulang data otoritatif",
+    "rule": "BR-BIZ-001",
+    "route_status": "PROPOSED"
+  },
+  {
+    "id": "UF-PRF-001",
+    "feature": "FG-04",
+    "actor": "USER",
+    "route": "/business/profile",
+    "goal": "Bisnis Saya dan navigasi USER",
+    "result": "Profil tersimpan tanpa pemilih slug, undangan dan rute ganti bisnis ditutup",
+    "error": "Konteks atau versi tidak sah",
+    "recovery": "Muat ulang data otoritatif",
+    "rule": "BR-PRF-001",
+    "route_status": "PROPOSED"
+  },
+  {
+    "id": "UF-ISO-001",
+    "feature": "FG-04",
+    "actor": "USER",
+    "route": "/business/isolation",
+    "goal": "Migrasi kepemilikan dan RLS",
+    "result": "Konflik multi-bisnis masuk karantina, transaksi lama utuh dan RLS menolak akun kedua",
+    "error": "Konteks atau versi tidak sah",
+    "recovery": "Muat ulang data otoritatif",
+    "rule": "BR-ISO-001",
+    "route_status": "PROPOSED"
+  },
+  {
+    "id": "UF-PLN-001",
+    "feature": "FG-37",
+    "actor": "ADMIN",
+    "route": "/admin/plans",
+    "goal": "Kelola paket dan hak fitur",
+    "result": "Versi harga lama tetap dapat diaudit dan paket tidak mengubah peran",
+    "error": "Konteks atau versi tidak sah",
+    "recovery": "Muat ulang data otoritatif",
+    "rule": "BR-PLN-001",
+    "route_status": "PROPOSED"
+  },
+  {
+    "id": "UF-SUB-001",
+    "feature": "FG-37",
+    "actor": "USER",
+    "route": "/business/subscriptions",
+    "goal": "Terapkan siklus langganan",
+    "result": "Periode aktif tidak bertumpuk dan perubahan paket berlaku pada waktu efektif",
+    "error": "Konteks atau versi tidak sah",
+    "recovery": "Muat ulang data otoritatif",
+    "rule": "BR-SUB-001",
+    "route_status": "PROPOSED"
+  },
+  {
+    "id": "UF-PAY-001",
+    "feature": "FG-37",
+    "actor": "USER",
+    "route": "/business/payments",
+    "goal": "Verifikasi checkout dan faktur",
+    "result": "Callback sah ganda atau terlambat tidak menggandakan pembayaran",
+    "error": "Konteks atau versi tidak sah",
+    "recovery": "Muat ulang data otoritatif",
+    "rule": "BR-PAY-001",
+    "route_status": "PROPOSED"
+  },
+  {
+    "id": "UF-MTR-001",
+    "feature": "FG-37",
+    "actor": "USER",
+    "route": "/business/usage",
+    "goal": "Reservasi dan pencatatan kuota",
+    "result": "Permintaan serentak tidak melampaui batas dan retry dihitung sekali",
+    "error": "Konteks atau versi tidak sah",
+    "recovery": "Muat ulang data otoritatif",
+    "rule": "BR-MTR-001",
+    "route_status": "PROPOSED"
+  },
+  {
+    "id": "UF-ACC-001",
+    "feature": "FG-39",
+    "actor": "ADMIN",
+    "route": "/admin/accounts",
+    "goal": "Navigasi ADMIN dan pengelolaan akun",
+    "result": "Suspensi mencabut sesi dan pemulihan tercatat tanpa akses isi bisnis",
+    "error": "Konteks atau versi tidak sah",
+    "recovery": "Muat ulang data otoritatif",
+    "rule": "BR-ACC-001",
+    "route_status": "PROPOSED"
+  },
+  {
+    "id": "UF-ADJ-001",
+    "feature": "FG-39",
+    "actor": "ADMIN",
+    "route": "/admin/adjustments",
+    "goal": "Koreksi langganan dan audit administratif",
+    "result": "Perubahan menyimpan alasan, nilai sebelum dan sesudah serta pelaku",
+    "error": "Konteks atau versi tidak sah",
+    "recovery": "Muat ulang data otoritatif",
+    "rule": "BR-ADJ-001",
+    "route_status": "PROPOSED"
+  },
+  {
+    "id": "UF-TKT-001",
+    "feature": "FG-38",
+    "actor": "ADMIN",
+    "route": "/admin/tickets",
+    "goal": "Balas tiket USER sebagai ADMIN",
+    "result": "Hanya pembuka tiket dapat membaca balasan dan lampiran telah disaring",
+    "error": "Konteks atau versi tidak sah",
+    "recovery": "Muat ulang data otoritatif",
+    "rule": "BR-TKT-001",
+    "route_status": "PROPOSED"
+  },
+  {
+    "id": "UF-CTX-001",
+    "feature": "FG-06",
+    "actor": "USER",
+    "route": "/business/ai-context",
+    "goal": "Validasi konteks eksekusi agen",
+    "result": "Tolak ADMIN, akun nonaktif, bisnis asing, hak AI kosong dan kuota habis sebelum memanggil model",
+    "error": "Konteks atau versi tidak sah",
+    "recovery": "Muat ulang data otoritatif",
+    "rule": "BR-CTX-001",
+    "route_status": "PROPOSED"
+  },
+  {
+    "id": "UF-EVL-001",
+    "feature": "FG-06",
+    "actor": "USER",
+    "route": "/business/ai-evaluation",
+    "goal": "Regresi orkestrasi dan evaluasi AI",
+    "result": "Uji isolasi dua akun, batas iterasi, abstensi tanpa sumber dan pencegahan eksekusi mandiri",
+    "error": "Konteks atau versi tidak sah",
+    "recovery": "Muat ulang data otoritatif",
+    "rule": "BR-EVL-001",
+    "route_status": "PROPOSED"
   }
 ]

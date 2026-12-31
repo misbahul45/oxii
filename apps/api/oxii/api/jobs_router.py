@@ -57,12 +57,16 @@ async def get_job_service(request: Request) -> JobService:
         test_dispatcher = TestDispatcher(settings=settings, runner=runner)
         dispatcher = test_dispatcher
 
+    provider = create_reasoning_provider(settings)
+    resolver_factory = getattr(request.app.state, "agent_context_factory", None)
     service = JobService(
         settings=settings,
         session_factory=create_session_factory(create_engine(settings)),
         redis=redis,
         dispatcher=dispatcher,
-        provider=create_reasoning_provider(settings),
+        provider=provider,
+        resolve_agent_context=resolver_factory(provider) if resolver_factory else None,
+        usage=getattr(request.app.state, "ai_usage_provider", None),
         checkpointer_factory=PostgresCheckpointerFactory(
             direct_database_url=settings.database_direct_url
         ),

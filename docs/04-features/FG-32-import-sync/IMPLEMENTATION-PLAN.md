@@ -1,5 +1,10 @@
 # FG-32 · Rencana implementasi
 
+USER mengelola satu bisnis. Server menetapkan business_id dari sesi aktif. Tolak akses lintas bisnis sebelum membaca atau menulis.
+
+- TASK-SYN-001 · D3 · pratinjau memisahkan konflik sebelum penerapan
+- TASK-SYN-002 · D3 · baris valid diterapkan dan baris gagal tetap tersedia untuk diperbaiki
+
 ## Metadata fitur
 
 - IMPORT, SYNCHRONIZATION AND RECONCILIATION; domain SYN; fase P07; P0; cakupan CORE.
@@ -8,7 +13,7 @@
 
 ## Tujuan, pengguna, masalah, dan nilai bisnis
 
-Tujuan: memeriksa baris impor SKU. Aktor sasaran: operator. Nilai bisnis dan kriteria penerimaan terperinci dicatat pada setiap story di bawah.
+Tujuan: memeriksa baris impor SKU. Aktor sasaran: USER. Nilai bisnis dan kriteria penerimaan terperinci dicatat pada setiap story di bawah.
 
 ## Cakupan inti, lanjutan, dan tingkat lanjut
 
@@ -69,7 +74,7 @@ Acceptance setiap task di bawah menunjukkan hasil teramati dan batas kegagalanny
 **File existing untuk diperiksa.** apps/api/main.py, apps/api/oxii/core/database.py, apps/api/oxii/api/auth_router.py, apps/api/oxii/modules/auth/service.py, apps/api/oxii/modules/auth/repository.py, apps/api/oxii/modules/foundation/models.py, apps/api/oxii/modules/jobs/policies.py, apps/api/oxii/modules/agents/registry.py, apps/api/oxii/modules/approvals/__init__.py, apps/api/oxii/modules/knowledge/__init__.py, apps/api/oxii/modules/orchestration/graph.py, apps/web/src/app/layout.tsx, apps/web/src/app/(auth)/login/page.tsx, apps/web/src/features/auth/api/auth.api.ts, apps/web/src/features/dashboard/components/dashboard-page.tsx, apps/web/src/features/copilot/components/copilot-page.tsx, apps/web/src/features/jobs/hooks/use-jobs.ts, apps/web/src/lib/api/backend.ts, apps/web/src/proxy.ts, apps/api/tests/unit/test_api.py, apps/api/tests/test_foundation.py.
 **Kandidat file mendatang.** Gunakan kembali apps/api/oxii/modules/import_sync/ bila sesuai dengan kepemilikan domain; kandidat file baru hanya ditambahkan setelah pendaftaran route aktual diperiksa. Reuse existing auth module and login route for FG-02, dashboard for FG-05, copilot for FG-06, jobs/orchestration for execution paths. Kandidat web feature apps/web/src/features/import-sync/ dan route di apps/web/src/app/; verifikasi sebelum membuatnya dan jangan menduplikasi module yang sudah ada.
 **Persyaratan database.** import_rows; exact fields/constraints from DATA-MODEL; tenant scoped; schema change via Alembic only.
-**Kriteria penerimaan.** US-SYN-001 diterima bila operator dapat memeriksa baris impor SKU dan sistem membuktikan pratinjau memisahkan konflik sebelum penerapan. Jika kolom SKU hilang, tidak ada efek parsial. Aktor/tenant tanpa izin ditolak; retry dengan ID sama tidak menggandakan efek.
+**Kriteria penerimaan.** US-SYN-001 diterima bila USER dapat memeriksa baris impor SKU dan sistem membuktikan pratinjau memisahkan konflik sebelum penerapan. Jika kolom SKU hilang, tidak ada efek parsial. Aktor/tenant tanpa izin ditolak; retry dengan ID sama tidak menggandakan efek.
 **Unit/integration/E2E/performance tests.** UT UT-SYN-001; IT IT-SYN-001; E2E E2E-SYN-001; K6 K6-SYN-001.
 **Urutan implementasi.** Gunakan checklist bersama di bawah; bekukan contract dan failure behavior; tambahkan failing behavior test; ubah layer pemilik sekecil mungkin; verifikasi sukses/penolakan/retry/tenant; sinkronkan consumer.
 **Perintah verifikasi.** Jalankan command yang relevan dalam Docker. E2E memakai service e2e pada testing profile. Perintah terpisah dicantumkan pada rujukan di bawah.
@@ -84,7 +89,7 @@ Acceptance setiap task di bawah menunjukkan hasil teramati dan batas kegagalanny
 **File existing untuk diperiksa.** apps/api/main.py, apps/api/oxii/core/database.py, apps/api/oxii/api/auth_router.py, apps/api/oxii/modules/auth/service.py, apps/api/oxii/modules/auth/repository.py, apps/api/oxii/modules/foundation/models.py, apps/api/oxii/modules/jobs/policies.py, apps/api/oxii/modules/agents/registry.py, apps/api/oxii/modules/approvals/__init__.py, apps/api/oxii/modules/knowledge/__init__.py, apps/api/oxii/modules/orchestration/graph.py, apps/web/src/app/layout.tsx, apps/web/src/app/(auth)/login/page.tsx, apps/web/src/features/auth/api/auth.api.ts, apps/web/src/features/dashboard/components/dashboard-page.tsx, apps/web/src/features/copilot/components/copilot-page.tsx, apps/web/src/features/jobs/hooks/use-jobs.ts, apps/web/src/lib/api/backend.ts, apps/web/src/proxy.ts, apps/api/tests/unit/test_api.py, apps/api/tests/test_foundation.py.
 **Kandidat file mendatang.** Gunakan kembali apps/api/oxii/modules/import_sync/ bila sesuai dengan kepemilikan domain; kandidat file baru hanya ditambahkan setelah pendaftaran route aktual diperiksa. Reuse existing auth module and login route for FG-02, dashboard for FG-05, copilot for FG-06, jobs/orchestration for execution paths. Kandidat web feature apps/web/src/features/import-sync/ dan route di apps/web/src/app/; verifikasi sebelum membuatnya dan jangan menduplikasi module yang sudah ada.
 **Persyaratan database.** import_rows; exact fields/constraints from DATA-MODEL; tenant scoped; schema change via Alembic only.
-**Kriteria penerimaan.** UF-SYN-002 terpenuhi bila operator dapat mengonfirmasi impor sebagian setelah pratinjau dan hasilnya baris valid diterapkan dan baris gagal tetap tersedia untuk diperbaiki. Jika pemetaan berubah setelah pratinjau atau ada konflik duplikat, kondisi sebelumnya tetap utuh; retry tidak menggandakan efek.
+**Kriteria penerimaan.** UF-SYN-002 terpenuhi bila USER dapat mengonfirmasi impor sebagian setelah pratinjau dan hasilnya baris valid diterapkan dan baris gagal tetap tersedia untuk diperbaiki. Jika pemetaan berubah setelah pratinjau atau ada konflik duplikat, kondisi sebelumnya tetap utuh; retry tidak menggandakan efek.
 **Unit/integration/E2E/performance tests.** UT UT-SYN-002; IT IT-SYN-002; E2E E2E-SYN-002; K6 K6-SYN-002.
 **Urutan implementasi.** Gunakan checklist bersama di bawah; bekukan contract dan failure behavior; tambahkan failing behavior test; ubah layer pemilik sekecil mungkin; verifikasi sukses/penolakan/retry/tenant; sinkronkan consumer.
 **Perintah verifikasi.** Jalankan command yang relevan dalam Docker. E2E memakai service e2e pada testing profile. Perintah terpisah dicantumkan pada rujukan di bawah.

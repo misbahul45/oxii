@@ -12,6 +12,6 @@ Business correctness punya gerbang nol toleransi: zero cross-tenant exposure, ze
 
 Validasi budget setelah tiga run baseline identik. Catat dataset, hardware/limit container, pool, cache warm/cold, dan confidence. Jangan menetapkan SLO layanan dari mesin developer.
 
-Untuk setiap workload rekam p50, p95, dan p99 beserta jumlah sampel. Saat baseline pertama, p50 dan p99 adalah hasil observasi tanpa threshold. P95 menggunakan hipotesis tabel sampai Product/Engineering Owner menyetujui target berdasar data.
+Untuk setiap workload rekam p50, p95, dan p99 beserta jumlah sampel. Saat baseline pertama, p50 dan p99 adalah hasil observasi tanpa threshold. P95 menggunakan hipotesis tabel sampai PM dan engineering lead menyetujui target berdasar data.
 
 [Metrik](METRICS.md)

@@ -1,5 +1,7 @@
 # FG-12 · CUSTOMER INTELLIGENCE AND RETENTION
 
+USER mengelola satu bisnis. Server menetapkan business_id dari sesi aktif. Tolak akses lintas bisnis sebelum membaca atau menulis.
+
 Sebagai staf penjualan, saya ingin mencatat nama dan kode pelanggan, agar kode dapat dicari dalam ruang kerja.
 
 **Fase:** 2 · **Prioritas:** P0 · **Status:** spesifikasi draft

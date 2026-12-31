@@ -1,5 +1,7 @@
 # FG-09 · Aturan bisnis
 
+USER mengelola satu bisnis. Server menetapkan business_id dari sesi aktif. Tolak akses lintas bisnis sebelum membaca atau menulis.
+
 ## BR-CAM-001
 
 Jika biaya melebihi batas, hentikan proses pada `proposed`. Jangan terbitkan `marketing.draft.v1`.

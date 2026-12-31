@@ -1,5 +1,9 @@
 # FG-33 · Rencana pengujian
 
+Pensiun. Simpan audit lama. Tutup undangan, keanggotaan dan pengalihan peran.
+
+## Arsip sebelum migrasi dan referensi ID
+
 - **Unit**: validasi mengundang anggota dengan peran terbatas, aturan BR-TEM-001, konflik versi, idempotency key, HMAC-SHA256 blinded token, penolakan field `permissions` dari klien (`extra="forbid"`), dan skema Zod/API frontend (`apps/api/tests/unit/test_team_contract.py`, `apps/web/src/features/team/team.test.ts`, `apps/web/src/features/team/components/team-ui.test.tsx`).
 - **Integrasi**: constraint PostgreSQL, partial unique index `uq_team_invitations_pending_tenant_email`, isolasi tenant, transaksi atomik, pengalihan pekerjaan aktif (`job.reassigned`), pencabutan sesi tenant-scoped, auto-expiry undangan lewat tenggat, pencegahan eskalasi `admin`, canonical tenant-first lock ordering, `ON CONFLICT DO UPDATE` override izin, dan uji balapan konkuren nyata (`apps/api/tests/integration/test_team_lifecycle.py`).
 - **E2E**: jalankan [UF-TEM-001](USER-FLOWS.md) dan [UF-TEM-002](USER-FLOWS.md) lewat dua suite: `apps/web/e2e/team.spec.ts` (stub `page.route` untuk `/bff/team/**` dan `/bff/workspaces/current` setelah login nyata) dan `apps/web/e2e/team-live.spec.ts` (tanpa stub terhadap Docker web, API, dan PostgreSQL nyata; mencakup 3 lensa: Average User, Nitpicky Techie termasuk keselarasan `TeamNav` `<= 1px`, CLS `< 0.05`, target sentuh `>= 24x24px`, dan Adversarial Hacker OWASP WSTG serta `aria-invalid` terlingkup per field).

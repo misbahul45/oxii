@@ -50,6 +50,15 @@ afterEach(() => {
 })
 
 describe('LearningPage', () => {
+  it('retries the current business without offering a switch', async () => {
+    const refetch = vi.fn()
+    useCurrentWorkspaceMock.mockReturnValue({ data: undefined, error: null, refetch })
+    render(<LearningPage />)
+    expect(screen.queryByRole('link')).toBeNull()
+    await userEvent.click(screen.getByRole('button', { name: 'Coba lagi' }))
+    expect(refetch).toHaveBeenCalledOnce()
+  })
+
   it('drafts a hypothesis from a completed outcome evaluation', async () => {
     const user = userEvent.setup()
     render(<LearningPage />)

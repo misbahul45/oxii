@@ -1,5 +1,10 @@
 # FG-15 · Rencana implementasi
 
+USER mengelola satu bisnis. Server menetapkan business_id dari sesi aktif. Tolak akses lintas bisnis sebelum membaca atau menulis.
+
+- TASK-PUR-001 · D2 · total mengikuti kuantitas dikali harga tanpa menambah stok
+- TASK-PUR-002 · D2 · jumlah diterima dan sisa pesanan pembelian tercatat terpisah
+
 ## Metadata fitur
 
 - SUPPLIER AND PROCUREMENT; domain PUR; fase P02; P0; cakupan CORE.
@@ -8,7 +13,7 @@
 
 ## Tujuan, pengguna, masalah, dan nilai bisnis
 
-Tujuan: mencatat pesanan pembelian ke pemasok. Aktor sasaran: pembeli. Nilai bisnis dan kriteria penerimaan terperinci dicatat pada setiap story di bawah.
+Tujuan: mencatat pesanan pembelian ke pemasok. Aktor sasaran: USER. Nilai bisnis dan kriteria penerimaan terperinci dicatat pada setiap story di bawah.
 
 ## Cakupan inti, lanjutan, dan tingkat lanjut
 
@@ -69,7 +74,7 @@ Acceptance setiap task di bawah menunjukkan hasil teramati dan batas kegagalanny
 **File existing untuk diperiksa.** apps/api/main.py, apps/api/oxii/core/database.py, apps/api/oxii/api/auth_router.py, apps/api/oxii/modules/auth/service.py, apps/api/oxii/modules/auth/repository.py, apps/api/oxii/modules/foundation/models.py, apps/api/oxii/modules/jobs/policies.py, apps/api/oxii/modules/agents/registry.py, apps/api/oxii/modules/approvals/__init__.py, apps/api/oxii/modules/knowledge/__init__.py, apps/api/oxii/modules/orchestration/graph.py, apps/web/src/app/layout.tsx, apps/web/src/app/(auth)/login/page.tsx, apps/web/src/features/auth/api/auth.api.ts, apps/web/src/features/dashboard/components/dashboard-page.tsx, apps/web/src/features/copilot/components/copilot-page.tsx, apps/web/src/features/jobs/hooks/use-jobs.ts, apps/web/src/lib/api/backend.ts, apps/web/src/proxy.ts, apps/api/tests/unit/test_api.py, apps/api/tests/test_foundation.py.
 **Kandidat file mendatang.** Gunakan kembali apps/api/oxii/modules/procurement/ bila sesuai dengan kepemilikan domain; kandidat file baru hanya ditambahkan setelah pendaftaran route aktual diperiksa. Reuse existing auth module and login route for FG-02, dashboard for FG-05, copilot for FG-06, jobs/orchestration for execution paths. Kandidat web feature apps/web/src/features/procurement/ dan route di apps/web/src/app/; verifikasi sebelum membuatnya dan jangan menduplikasi module yang sudah ada.
 **Persyaratan database.** purchase_orders; exact fields/constraints from DATA-MODEL; tenant scoped; schema change via Alembic only.
-**Kriteria penerimaan.** US-PUR-001 diterima bila pembeli dapat mencatat pesanan pembelian ke pemasok dan sistem membuktikan total mengikuti kuantitas dikali harga tanpa menambah stok. Jika kuantitas bernilai nol, tidak ada efek parsial. Aktor/tenant tanpa izin ditolak; retry dengan ID sama tidak menggandakan efek.
+**Kriteria penerimaan.** US-PUR-001 diterima bila USER dapat mencatat pesanan pembelian ke pemasok dan sistem membuktikan total mengikuti kuantitas dikali harga tanpa menambah stok. Jika kuantitas bernilai nol, tidak ada efek parsial. Aktor/tenant tanpa izin ditolak; retry dengan ID sama tidak menggandakan efek.
 **Unit/integration/E2E/performance tests.** UT UT-PUR-001; IT IT-PUR-001; E2E E2E-PUR-001; K6 K6-PUR-001.
 **Urutan implementasi.** Gunakan checklist bersama di bawah; bekukan contract dan failure behavior; tambahkan failing behavior test; ubah layer pemilik sekecil mungkin; verifikasi sukses/penolakan/retry/tenant; sinkronkan consumer.
 **Perintah verifikasi.** Jalankan command yang relevan dalam Docker. E2E memakai service e2e pada testing profile. Perintah terpisah dicantumkan pada rujukan di bawah.
@@ -84,7 +89,7 @@ Acceptance setiap task di bawah menunjukkan hasil teramati dan batas kegagalanny
 **File existing untuk diperiksa.** apps/api/main.py, apps/api/oxii/core/database.py, apps/api/oxii/api/auth_router.py, apps/api/oxii/modules/auth/service.py, apps/api/oxii/modules/auth/repository.py, apps/api/oxii/modules/foundation/models.py, apps/api/oxii/modules/jobs/policies.py, apps/api/oxii/modules/agents/registry.py, apps/api/oxii/modules/approvals/__init__.py, apps/api/oxii/modules/knowledge/__init__.py, apps/api/oxii/modules/orchestration/graph.py, apps/web/src/app/layout.tsx, apps/web/src/app/(auth)/login/page.tsx, apps/web/src/features/auth/api/auth.api.ts, apps/web/src/features/dashboard/components/dashboard-page.tsx, apps/web/src/features/copilot/components/copilot-page.tsx, apps/web/src/features/jobs/hooks/use-jobs.ts, apps/web/src/lib/api/backend.ts, apps/web/src/proxy.ts, apps/api/tests/unit/test_api.py, apps/api/tests/test_foundation.py.
 **Kandidat file mendatang.** Gunakan kembali apps/api/oxii/modules/procurement/ bila sesuai dengan kepemilikan domain; kandidat file baru hanya ditambahkan setelah pendaftaran route aktual diperiksa. Reuse existing auth module and login route for FG-02, dashboard for FG-05, copilot for FG-06, jobs/orchestration for execution paths. Kandidat web feature apps/web/src/features/procurement/ dan route di apps/web/src/app/; verifikasi sebelum membuatnya dan jangan menduplikasi module yang sudah ada.
 **Persyaratan database.** purchase_orders; exact fields/constraints from DATA-MODEL; tenant scoped; schema change via Alembic only.
-**Kriteria penerimaan.** UF-PUR-002 terpenuhi bila pembeli dapat mencatat penerimaan barang sebagian dan hasilnya jumlah diterima dan sisa pesanan pembelian tercatat terpisah. Jika jumlah diterima melebihi jumlah pesanan, kondisi sebelumnya tetap utuh; retry tidak menggandakan efek.
+**Kriteria penerimaan.** UF-PUR-002 terpenuhi bila USER dapat mencatat penerimaan barang sebagian dan hasilnya jumlah diterima dan sisa pesanan pembelian tercatat terpisah. Jika jumlah diterima melebihi jumlah pesanan, kondisi sebelumnya tetap utuh; retry tidak menggandakan efek.
 **Unit/integration/E2E/performance tests.** UT UT-PUR-002; IT IT-PUR-002; E2E E2E-PUR-002; K6 K6-PUR-002.
 **Urutan implementasi.** Gunakan checklist bersama di bawah; bekukan contract dan failure behavior; tambahkan failing behavior test; ubah layer pemilik sekecil mungkin; verifikasi sukses/penolakan/retry/tenant; sinkronkan consumer.
 **Perintah verifikasi.** Jalankan command yang relevan dalam Docker. E2E memakai service e2e pada testing profile. Perintah terpisah dicantumkan pada rujukan di bawah.

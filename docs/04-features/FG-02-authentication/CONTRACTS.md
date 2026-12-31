@@ -1,5 +1,7 @@
 # FG-02 · CONTRACTS
 
+Pendaftaran publik selalu USER. ADMIN diprovisikan secara internal.
+
 Registrasi mengikuti [alur pengguna](USER-FLOWS.md). API mengembalikan 202 dengan `pending_verification` untuk alamat baru maupun alamat yang sudah terdaftar. Penggunaan ulang kunci dengan isi berbeda menghasilkan 409.
 
 ## Kontrak yang direncanakan
@@ -37,3 +39,7 @@ Respons sukses memakai `{"data": {...}, "request_id": "..."}`. Error memakai env
 Tidak ada `EVT-AUT-*` yang diterbitkan. Implementasi mencatat audit `auth.registration_requested`, `auth.registration_rejected`, `auth.email_verified`, `auth.password_reset_requested`, `auth.password_reset_completed`, `auth.session_revoked`, `auth.account_deactivated`, plus baseline `auth.login` dan `auth.logout`. Event usulan menunggu keputusan schema; kontrak API lain dan event usulan menunggu schema/OpenAPI disepakati. Request/correlation ID berbeda dari `Idempotency-Key`.
 
 Verifikasi OpenAPI dan [klien hasil generasi](../../../packages/api-client/src/generated/oxii.ts) lulus untuk 20 path di Docker.
+
+- API-IDN-001 · usulan POST /api/v1/identity · EVT-IDN-001 · identity.verified.v1
+
+- API-SES-001 · usulan POST /api/v1/sessions · EVT-SES-001 · sessions.verified.v1

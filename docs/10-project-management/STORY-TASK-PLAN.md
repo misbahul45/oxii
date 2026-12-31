@@ -1,5 +1,7 @@
 # Backlog lintas fase: 87 cerita dan 87 task
 
+**Arsip sebelum [ADR-008](../03-architecture/TWO-ROLE-SAAS-ARCHITECTURE.md).** Gunakan [alokasi aktif](../10-project-management/MASTER-TASK-ALLOCATION.md) untuk PIC dan [registri dependensi](../registry/dependencies.json) untuk integrasi. Persona bisnis di bawah tidak memberikan hak akun.
+
 Tabel ini adalah peta navigasi rencana. ID, nilai, acceptance, blocker, test, dan status lengkap tetap canonical di [user-stories.json](../registry/user-stories.json); task dan branch target tetap canonical di [implementation-tasks.json](../registry/implementation-tasks.json). Setiap baris memetakan satu cerita ke satu task. Branch adalah target yang direncanakan dan belum dibuat.
 
 | Fase | Feature | Story → task | Tujuan | Nilai | Pts | Dependensi story | Owner | Branch target | Sprint proposal | Status | Tests |

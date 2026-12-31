@@ -1,8 +1,13 @@
 # FG-26 · Spesifikasi produk
 
+USER mengelola satu bisnis. Server menetapkan business_id dari sesi aktif. Tolak akses lintas bisnis sebelum membaca atau menulis.
+
+- TASK-KNO-001 · PM · pencarian mengutip versi yang diterbitkan
+- TASK-KNO-002 · PM · versi lama tidak dipakai pada pencarian baru dan tetap dapat diaudit
+
 ## Masalah dan hasil
 
-editor perlu menerbitkan revisi panduan retur. Hasil yang harus diamati adalah **pencarian mengutip versi yang diterbitkan**. Fitur bekerja pada tenant aktif dan menyatakan bila data tidak cukup atau berubah.
+USER perlu menerbitkan revisi panduan retur. Hasil yang harus diamati adalah **pencarian mengutip versi yang diterbitkan**. Fitur bekerja pada tenant aktif dan menyatakan bila data tidak cukup atau berubah.
 
 ## Alur dan batas
 

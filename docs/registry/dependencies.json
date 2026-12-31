@@ -24,20 +24,19 @@
       {
         "provider": "FG-04",
         "type": "HARD_DEPENDENCY",
-        "required_capability": "memilih ruang kerja berdasarkan slug",
+        "required_capability": "Bisnis tunggal",
         "required_data": [
-          "tenant_id",
-          "workspace_slug",
-          "membership_role",
-          "membership_status"
+          "business_id",
+          "user_id",
+          "version"
         ],
         "required_contract": [
-          "API-WSP-001"
+          "API-BIZ-001"
         ],
-        "reason": "Onboarding menyimpan profil dan sesi untuk tenant yang dipilih.",
-        "readiness": "Consumer FG-03 dapat masuk integrasi setelah provider FG-04 membuktikan alur inti “memilih ruang kerja berdasarkan slug”. Uji harus memastikan tenant_id, workspace_slug, membership_role, membership_status lengkap, tenant sama, identitas stabil, dan versi tidak mundur. Kontrak API-WSP-001 menolak scope berbeda atau field wajib kosong.",
-        "fallback": "Jika provider FG-04 belum memenuhi kondisi tersebut, tahan hanya alur inti FG-03 yang memerlukan data ini dan tunjukkan status tertunda beserta penyebabnya. Jangan memakai data sintetis atau mencatat sukses; jalur yang tidak bergantung pada edge ini tetap dapat berjalan.",
-        "parallelism": "Owner provider FG-04 menyiapkan bukti penerimaan “memilih ruang kerja berdasarkan slug”; owner consumer FG-03 dapat menyiapkan validasi field tenant_id, workspace_slug, membership_role, membership_status dan kasus tenant/versi gagal. Sepakati kontrak API-WSP-001 sebelum wiring runtime.",
+        "reason": "Server menetapkan konteks sebelum membaca data.",
+        "readiness": "Uji dua akun dan pencabutan sesi lulus.",
+        "fallback": "Tolak akses tanpa konteks sah.",
+        "parallelism": "Gunakan fixture terisolasi hanya dalam uji.",
         "blocking_status": "BLOCKS_CONSUMER_CORE",
         "provider_current_status": "NOT_STARTED"
       }
@@ -54,21 +53,19 @@
       {
         "provider": "FG-02",
         "type": "HARD_DEPENDENCY",
-        "required_capability": "mendaftarkan email dan sandi",
+        "required_capability": "Identitas sesi aktif",
         "required_data": [
-          "tenant_id",
           "user_id",
-          "verified_identity",
-          "tenant_membership",
+          "account_status",
           "session_version"
         ],
         "required_contract": [
-          "API-AUT-001"
+          "API-AUT-006"
         ],
-        "reason": "Workspace memerlukan identitas dan sesi yang telah diautentikasi.",
-        "readiness": "Consumer FG-04 dapat masuk integrasi setelah provider FG-02 membuktikan alur inti “mendaftarkan email dan sandi”. Uji harus memastikan tenant_id, user_id, verified_identity, tenant_membership, session_version lengkap, tenant sama, identitas stabil, dan versi tidak mundur. Kontrak API-AUT-001 menolak scope berbeda atau field wajib kosong.",
-        "fallback": "Jika provider FG-02 belum memenuhi kondisi tersebut, tahan hanya alur inti FG-04 yang memerlukan data ini dan tunjukkan status tertunda beserta penyebabnya. Jangan memakai data sintetis atau mencatat sukses; jalur yang tidak bergantung pada edge ini tetap dapat berjalan.",
-        "parallelism": "Owner provider FG-02 menyiapkan bukti penerimaan “mendaftarkan email dan sandi”; owner consumer FG-04 dapat menyiapkan validasi field tenant_id, user_id, verified_identity, tenant_membership, session_version dan kasus tenant/versi gagal. Sepakati kontrak API-AUT-001 sebelum wiring runtime.",
+        "reason": "Server menetapkan konteks sebelum membaca data.",
+        "readiness": "Uji dua akun dan pencabutan sesi lulus.",
+        "fallback": "Tolak akses tanpa konteks sah.",
+        "parallelism": "Gunakan fixture terisolasi hanya dalam uji.",
         "blocking_status": "BLOCKS_CONSUMER_CORE",
         "provider_current_status": "NOT_STARTED"
       }
@@ -177,20 +174,19 @@
       {
         "provider": "FG-04",
         "type": "HARD_DEPENDENCY",
-        "required_capability": "memilih ruang kerja berdasarkan slug",
+        "required_capability": "Bisnis tunggal",
         "required_data": [
-          "tenant_id",
-          "workspace_slug",
-          "membership_role",
-          "membership_status"
+          "business_id",
+          "user_id",
+          "version"
         ],
         "required_contract": [
-          "API-WSP-001"
+          "API-BIZ-001"
         ],
-        "reason": "Observasi pasar harus memiliki tenant owner dan workspace scope.",
-        "readiness": "Consumer FG-08 dapat masuk integrasi setelah provider FG-04 membuktikan alur inti “memilih ruang kerja berdasarkan slug”. Uji harus memastikan tenant_id, workspace_slug, membership_role, membership_status lengkap, tenant sama, identitas stabil, dan versi tidak mundur. Kontrak API-WSP-001 menolak scope berbeda atau field wajib kosong.",
-        "fallback": "Jika provider FG-04 belum memenuhi kondisi tersebut, tahan hanya alur inti FG-08 yang memerlukan data ini dan tunjukkan status tertunda beserta penyebabnya. Jangan memakai data sintetis atau mencatat sukses; jalur yang tidak bergantung pada edge ini tetap dapat berjalan.",
-        "parallelism": "Owner provider FG-04 menyiapkan bukti penerimaan “memilih ruang kerja berdasarkan slug”; owner consumer FG-08 dapat menyiapkan validasi field tenant_id, workspace_slug, membership_role, membership_status dan kasus tenant/versi gagal. Sepakati kontrak API-WSP-001 sebelum wiring runtime.",
+        "reason": "Server menetapkan konteks sebelum membaca data.",
+        "readiness": "Uji dua akun dan pencabutan sesi lulus.",
+        "fallback": "Tolak akses tanpa konteks sah.",
+        "parallelism": "Gunakan fixture terisolasi hanya dalam uji.",
         "blocking_status": "BLOCKS_CONSUMER_CORE",
         "provider_current_status": "NOT_STARTED"
       }
@@ -335,20 +331,19 @@
       {
         "provider": "FG-04",
         "type": "HARD_DEPENDENCY",
-        "required_capability": "memilih ruang kerja berdasarkan slug",
+        "required_capability": "Bisnis tunggal",
         "required_data": [
-          "tenant_id",
-          "workspace_slug",
-          "membership_role",
-          "membership_status"
+          "business_id",
+          "user_id",
+          "version"
         ],
         "required_contract": [
-          "API-WSP-001"
+          "API-BIZ-001"
         ],
-        "reason": "Customer record memerlukan tenant dan actor yang berotorisasi.",
-        "readiness": "Consumer FG-12 dapat masuk integrasi setelah provider FG-04 membuktikan alur inti “memilih ruang kerja berdasarkan slug”. Uji harus memastikan tenant_id, workspace_slug, membership_role, membership_status lengkap, tenant sama, identitas stabil, dan versi tidak mundur. Kontrak API-WSP-001 menolak scope berbeda atau field wajib kosong.",
-        "fallback": "Jika provider FG-04 belum memenuhi kondisi tersebut, tahan hanya alur inti FG-12 yang memerlukan data ini dan tunjukkan status tertunda beserta penyebabnya. Jangan memakai data sintetis atau mencatat sukses; jalur yang tidak bergantung pada edge ini tetap dapat berjalan.",
-        "parallelism": "Owner provider FG-04 menyiapkan bukti penerimaan “memilih ruang kerja berdasarkan slug”; owner consumer FG-12 dapat menyiapkan validasi field tenant_id, workspace_slug, membership_role, membership_status dan kasus tenant/versi gagal. Sepakati kontrak API-WSP-001 sebelum wiring runtime.",
+        "reason": "Server menetapkan konteks sebelum membaca data.",
+        "readiness": "Uji dua akun dan pencabutan sesi lulus.",
+        "fallback": "Tolak akses tanpa konteks sah.",
+        "parallelism": "Gunakan fixture terisolasi hanya dalam uji.",
         "blocking_status": "BLOCKS_CONSUMER_CORE",
         "provider_current_status": "NOT_STARTED"
       }
@@ -365,20 +360,19 @@
       {
         "provider": "FG-04",
         "type": "HARD_DEPENDENCY",
-        "required_capability": "memilih ruang kerja berdasarkan slug",
+        "required_capability": "Bisnis tunggal",
         "required_data": [
-          "tenant_id",
-          "workspace_slug",
-          "membership_role",
-          "membership_status"
+          "business_id",
+          "user_id",
+          "version"
         ],
         "required_contract": [
-          "API-WSP-001"
+          "API-BIZ-001"
         ],
-        "reason": "Produk harus dimiliki tenant yang aktif.",
-        "readiness": "Consumer FG-13 dapat masuk integrasi setelah provider FG-04 membuktikan alur inti “memilih ruang kerja berdasarkan slug”. Uji harus memastikan tenant_id, workspace_slug, membership_role, membership_status lengkap, tenant sama, identitas stabil, dan versi tidak mundur. Kontrak API-WSP-001 menolak scope berbeda atau field wajib kosong.",
-        "fallback": "Jika provider FG-04 belum memenuhi kondisi tersebut, tahan hanya alur inti FG-13 yang memerlukan data ini dan tunjukkan status tertunda beserta penyebabnya. Jangan memakai data sintetis atau mencatat sukses; jalur yang tidak bergantung pada edge ini tetap dapat berjalan.",
-        "parallelism": "Owner provider FG-04 menyiapkan bukti penerimaan “memilih ruang kerja berdasarkan slug”; owner consumer FG-13 dapat menyiapkan validasi field tenant_id, workspace_slug, membership_role, membership_status dan kasus tenant/versi gagal. Sepakati kontrak API-WSP-001 sebelum wiring runtime.",
+        "reason": "Server menetapkan konteks sebelum membaca data.",
+        "readiness": "Uji dua akun dan pencabutan sesi lulus.",
+        "fallback": "Tolak akses tanpa konteks sah.",
+        "parallelism": "Gunakan fixture terisolasi hanya dalam uji.",
         "blocking_status": "BLOCKS_CONSUMER_CORE",
         "provider_current_status": "NOT_STARTED"
       }
@@ -457,20 +451,19 @@
       {
         "provider": "FG-04",
         "type": "HARD_DEPENDENCY",
-        "required_capability": "memilih ruang kerja berdasarkan slug",
+        "required_capability": "Bisnis tunggal",
         "required_data": [
-          "tenant_id",
-          "workspace_slug",
-          "membership_role",
-          "membership_status"
+          "business_id",
+          "user_id",
+          "version"
         ],
         "required_contract": [
-          "API-WSP-001"
+          "API-BIZ-001"
         ],
-        "reason": "Transaksi keuangan harus masuk ke tenant yang berotorisasi.",
-        "readiness": "Consumer FG-16 dapat masuk integrasi setelah provider FG-04 membuktikan alur inti “memilih ruang kerja berdasarkan slug”. Uji harus memastikan tenant_id, workspace_slug, membership_role, membership_status lengkap, tenant sama, identitas stabil, dan versi tidak mundur. Kontrak API-WSP-001 menolak scope berbeda atau field wajib kosong.",
-        "fallback": "Jika provider FG-04 belum memenuhi kondisi tersebut, tahan hanya alur inti FG-16 yang memerlukan data ini dan tunjukkan status tertunda beserta penyebabnya. Jangan memakai data sintetis atau mencatat sukses; jalur yang tidak bergantung pada edge ini tetap dapat berjalan.",
-        "parallelism": "Owner provider FG-04 menyiapkan bukti penerimaan “memilih ruang kerja berdasarkan slug”; owner consumer FG-16 dapat menyiapkan validasi field tenant_id, workspace_slug, membership_role, membership_status dan kasus tenant/versi gagal. Sepakati kontrak API-WSP-001 sebelum wiring runtime.",
+        "reason": "Server menetapkan konteks sebelum membaca data.",
+        "readiness": "Uji dua akun dan pencabutan sesi lulus.",
+        "fallback": "Tolak akses tanpa konteks sah.",
+        "parallelism": "Gunakan fixture terisolasi hanya dalam uji.",
         "blocking_status": "BLOCKS_CONSUMER_CORE",
         "provider_current_status": "NOT_STARTED"
       }
@@ -627,20 +620,19 @@
       {
         "provider": "FG-04",
         "type": "HARD_DEPENDENCY",
-        "required_capability": "memilih ruang kerja berdasarkan slug",
+        "required_capability": "Bisnis tunggal",
         "required_data": [
-          "tenant_id",
-          "workspace_slug",
-          "membership_role",
-          "membership_status"
+          "business_id",
+          "user_id",
+          "version"
         ],
         "required_contract": [
-          "API-WSP-001"
+          "API-BIZ-001"
         ],
-        "reason": "Action proposal harus dimiliki tenant dan diajukan actor yang berhak.",
-        "readiness": "Consumer FG-21 dapat masuk integrasi setelah provider FG-04 membuktikan alur inti “memilih ruang kerja berdasarkan slug”. Uji harus memastikan tenant_id, workspace_slug, membership_role, membership_status lengkap, tenant sama, identitas stabil, dan versi tidak mundur. Kontrak API-WSP-001 menolak scope berbeda atau field wajib kosong.",
-        "fallback": "Jika provider FG-04 belum memenuhi kondisi tersebut, tahan hanya alur inti FG-21 yang memerlukan data ini dan tunjukkan status tertunda beserta penyebabnya. Jangan memakai data sintetis atau mencatat sukses; jalur yang tidak bergantung pada edge ini tetap dapat berjalan.",
-        "parallelism": "Owner provider FG-04 menyiapkan bukti penerimaan “memilih ruang kerja berdasarkan slug”; owner consumer FG-21 dapat menyiapkan validasi field tenant_id, workspace_slug, membership_role, membership_status dan kasus tenant/versi gagal. Sepakati kontrak API-WSP-001 sebelum wiring runtime.",
+        "reason": "Server menetapkan konteks sebelum membaca data.",
+        "readiness": "Uji dua akun dan pencabutan sesi lulus.",
+        "fallback": "Tolak akses tanpa konteks sah.",
+        "parallelism": "Gunakan fixture terisolasi hanya dalam uji.",
         "blocking_status": "BLOCKS_CONSUMER_CORE",
         "provider_current_status": "NOT_STARTED"
       }
@@ -688,7 +680,7 @@
         "required_contract": [
           "API-POL-001"
         ],
-        "reason": "Approval harus menerapkan policy threshold dan approver role.",
+        "reason": "Konfirmasi USER memerlukan ambang kebijakan dan autentikasi ulang sesuai risiko.",
         "readiness": "Consumer FG-22 dapat masuk integrasi setelah provider FG-34 membuktikan alur inti “menetapkan batas persetujuan pengeluaran”. Uji harus memastikan tenant_id, policy_version_id, approval_threshold, effective_at lengkap, tenant sama, identitas stabil, dan versi tidak mundur. Kontrak API-POL-001 menolak scope berbeda atau field wajib kosong.",
         "fallback": "Jika provider FG-34 belum memenuhi kondisi tersebut, tahan hanya alur inti FG-22 yang memerlukan data ini dan tunjukkan status tertunda beserta penyebabnya. Jangan memakai data sintetis atau mencatat sukses; jalur yang tidak bergantung pada edge ini tetap dapat berjalan.",
         "parallelism": "Owner provider FG-34 menyiapkan bukti penerimaan “menetapkan batas persetujuan pengeluaran”; owner consumer FG-22 dapat menyiapkan validasi field tenant_id, policy_version_id, approval_threshold, effective_at dan kasus tenant/versi gagal. Sepakati kontrak API-POL-001 sebelum wiring runtime.",
@@ -791,20 +783,19 @@
       {
         "provider": "FG-04",
         "type": "HARD_DEPENDENCY",
-        "required_capability": "memilih ruang kerja berdasarkan slug",
+        "required_capability": "Bisnis tunggal",
         "required_data": [
-          "tenant_id",
-          "workspace_slug",
-          "membership_role",
-          "membership_status"
+          "business_id",
+          "user_id",
+          "version"
         ],
         "required_contract": [
-          "API-WSP-001"
+          "API-BIZ-001"
         ],
-        "reason": "Media yang diunggah harus terikat tenant sebelum diproses.",
-        "readiness": "Consumer FG-25 dapat masuk integrasi setelah provider FG-04 membuktikan alur inti “memilih ruang kerja berdasarkan slug”. Uji harus memastikan tenant_id, workspace_slug, membership_role, membership_status lengkap, tenant sama, identitas stabil, dan versi tidak mundur. Kontrak API-WSP-001 menolak scope berbeda atau field wajib kosong.",
-        "fallback": "Jika provider FG-04 belum memenuhi kondisi tersebut, tahan hanya alur inti FG-25 yang memerlukan data ini dan tunjukkan status tertunda beserta penyebabnya. Jangan memakai data sintetis atau mencatat sukses; jalur yang tidak bergantung pada edge ini tetap dapat berjalan.",
-        "parallelism": "Owner provider FG-04 menyiapkan bukti penerimaan “memilih ruang kerja berdasarkan slug”; owner consumer FG-25 dapat menyiapkan validasi field tenant_id, workspace_slug, membership_role, membership_status dan kasus tenant/versi gagal. Sepakati kontrak API-WSP-001 sebelum wiring runtime.",
+        "reason": "Server menetapkan konteks sebelum membaca data.",
+        "readiness": "Uji dua akun dan pencabutan sesi lulus.",
+        "fallback": "Tolak akses tanpa konteks sah.",
+        "parallelism": "Gunakan fixture terisolasi hanya dalam uji.",
         "blocking_status": "BLOCKS_CONSUMER_CORE",
         "provider_current_status": "NOT_STARTED"
       }
@@ -821,20 +812,19 @@
       {
         "provider": "FG-04",
         "type": "HARD_DEPENDENCY",
-        "required_capability": "memilih ruang kerja berdasarkan slug",
+        "required_capability": "Bisnis tunggal",
         "required_data": [
-          "tenant_id",
-          "workspace_slug",
-          "membership_role",
-          "membership_status"
+          "business_id",
+          "user_id",
+          "version"
         ],
         "required_contract": [
-          "API-WSP-001"
+          "API-BIZ-001"
         ],
-        "reason": "Knowledge source dan document owner memerlukan tenant scope.",
-        "readiness": "Consumer FG-26 dapat masuk integrasi setelah provider FG-04 membuktikan alur inti “memilih ruang kerja berdasarkan slug”. Uji harus memastikan tenant_id, workspace_slug, membership_role, membership_status lengkap, tenant sama, identitas stabil, dan versi tidak mundur. Kontrak API-WSP-001 menolak scope berbeda atau field wajib kosong.",
-        "fallback": "Jika provider FG-04 belum memenuhi kondisi tersebut, tahan hanya alur inti FG-26 yang memerlukan data ini dan tunjukkan status tertunda beserta penyebabnya. Jangan memakai data sintetis atau mencatat sukses; jalur yang tidak bergantung pada edge ini tetap dapat berjalan.",
-        "parallelism": "Owner provider FG-04 menyiapkan bukti penerimaan “memilih ruang kerja berdasarkan slug”; owner consumer FG-26 dapat menyiapkan validasi field tenant_id, workspace_slug, membership_role, membership_status dan kasus tenant/versi gagal. Sepakati kontrak API-WSP-001 sebelum wiring runtime.",
+        "reason": "Server menetapkan konteks sebelum membaca data.",
+        "readiness": "Uji dua akun dan pencabutan sesi lulus.",
+        "fallback": "Tolak akses tanpa konteks sah.",
+        "parallelism": "Gunakan fixture terisolasi hanya dalam uji.",
         "blocking_status": "BLOCKS_CONSUMER_CORE",
         "provider_current_status": "NOT_STARTED"
       }
@@ -1028,6 +1018,14 @@
   {
     "id": "DEP-TEM-001",
     "feature": "FG-33",
+    "hard": [],
+    "contracts": [],
+    "edge_details": [],
+    "lifecycle": "RETIRED"
+  },
+  {
+    "id": "DEP-POL-001",
+    "feature": "FG-34",
     "hard": [
       "FG-04"
     ],
@@ -1036,50 +1034,19 @@
       {
         "provider": "FG-04",
         "type": "HARD_DEPENDENCY",
-        "required_capability": "memilih ruang kerja berdasarkan slug",
+        "required_capability": "Bisnis tunggal",
         "required_data": [
-          "tenant_id",
-          "workspace_slug",
-          "membership_role",
-          "membership_status"
+          "business_id",
+          "user_id",
+          "version"
         ],
         "required_contract": [
-          "API-WSP-001"
+          "API-BIZ-001"
         ],
-        "reason": "Membership dan invitation harus memiliki workspace owner.",
-        "readiness": "Consumer FG-33 dapat masuk integrasi setelah provider FG-04 membuktikan alur inti “memilih ruang kerja berdasarkan slug”. Uji harus memastikan tenant_id, workspace_slug, membership_role, membership_status lengkap, tenant sama, identitas stabil, dan versi tidak mundur. Kontrak API-WSP-001 menolak scope berbeda atau field wajib kosong.",
-        "fallback": "Jika provider FG-04 belum memenuhi kondisi tersebut, tahan hanya alur inti FG-33 yang memerlukan data ini dan tunjukkan status tertunda beserta penyebabnya. Jangan memakai data sintetis atau mencatat sukses; jalur yang tidak bergantung pada edge ini tetap dapat berjalan.",
-        "parallelism": "Owner provider FG-04 menyiapkan bukti penerimaan “memilih ruang kerja berdasarkan slug”; owner consumer FG-33 dapat menyiapkan validasi field tenant_id, workspace_slug, membership_role, membership_status dan kasus tenant/versi gagal. Sepakati kontrak API-WSP-001 sebelum wiring runtime.",
-        "blocking_status": "BLOCKS_CONSUMER_CORE",
-        "provider_current_status": "NOT_STARTED"
-      }
-    ]
-  },
-  {
-    "id": "DEP-POL-001",
-    "feature": "FG-34",
-    "hard": [
-      "FG-33"
-    ],
-    "contracts": [],
-    "edge_details": [
-      {
-        "provider": "FG-33",
-        "type": "HARD_DEPENDENCY",
-        "required_capability": "mengundang anggota dengan peran terbatas",
-        "required_data": [
-          "tenant_id",
-          "member_id",
-          "role_id",
-          "membership_status"
-        ],
-        "required_contract": [
-          "API-TEM-001"
-        ],
-        "reason": "Automation policy perlu membership role untuk menentukan authority.",
-        "readiness": "Consumer FG-34 dapat masuk integrasi setelah provider FG-33 membuktikan alur inti “mengundang anggota dengan peran terbatas”. Uji harus memastikan tenant_id, member_id, role_id, membership_status lengkap, tenant sama, identitas stabil, dan versi tidak mundur. Kontrak API-TEM-001 menolak scope berbeda atau field wajib kosong.",
-        "fallback": "Jika provider FG-33 belum memenuhi kondisi tersebut, tahan hanya alur inti FG-34 yang memerlukan data ini dan tunjukkan status tertunda beserta penyebabnya. Jangan memakai data sintetis atau mencatat sukses; jalur yang tidak bergantung pada edge ini tetap dapat berjalan.",
-        "parallelism": "Owner provider FG-33 menyiapkan bukti penerimaan “mengundang anggota dengan peran terbatas”; owner consumer FG-34 dapat menyiapkan validasi field tenant_id, member_id, role_id, membership_status dan kasus tenant/versi gagal. Sepakati kontrak API-TEM-001 sebelum wiring runtime.",
+        "reason": "Server menetapkan konteks sebelum membaca data.",
+        "readiness": "Uji dua akun dan pencabutan sesi lulus.",
+        "fallback": "Tolak akses tanpa konteks sah.",
+        "parallelism": "Gunakan fixture terisolasi hanya dalam uji.",
         "blocking_status": "BLOCKS_CONSUMER_CORE",
         "provider_current_status": "NOT_STARTED"
       }
@@ -1096,20 +1063,19 @@
       {
         "provider": "FG-04",
         "type": "HARD_DEPENDENCY",
-        "required_capability": "memilih ruang kerja berdasarkan slug",
+        "required_capability": "Bisnis tunggal",
         "required_data": [
-          "tenant_id",
-          "workspace_slug",
-          "membership_role",
-          "membership_status"
+          "business_id",
+          "user_id",
+          "version"
         ],
         "required_contract": [
-          "API-WSP-001"
+          "API-BIZ-001"
         ],
-        "reason": "Notification recipient dan status read harus tenant scoped.",
-        "readiness": "Consumer FG-35 dapat masuk integrasi setelah provider FG-04 membuktikan alur inti “memilih ruang kerja berdasarkan slug”. Uji harus memastikan tenant_id, workspace_slug, membership_role, membership_status lengkap, tenant sama, identitas stabil, dan versi tidak mundur. Kontrak API-WSP-001 menolak scope berbeda atau field wajib kosong.",
-        "fallback": "Jika provider FG-04 belum memenuhi kondisi tersebut, tahan hanya alur inti FG-35 yang memerlukan data ini dan tunjukkan status tertunda beserta penyebabnya. Jangan memakai data sintetis atau mencatat sukses; jalur yang tidak bergantung pada edge ini tetap dapat berjalan.",
-        "parallelism": "Owner provider FG-04 menyiapkan bukti penerimaan “memilih ruang kerja berdasarkan slug”; owner consumer FG-35 dapat menyiapkan validasi field tenant_id, workspace_slug, membership_role, membership_status dan kasus tenant/versi gagal. Sepakati kontrak API-WSP-001 sebelum wiring runtime.",
+        "reason": "Server menetapkan konteks sebelum membaca data.",
+        "readiness": "Uji dua akun dan pencabutan sesi lulus.",
+        "fallback": "Tolak akses tanpa konteks sah.",
+        "parallelism": "Gunakan fixture terisolasi hanya dalam uji.",
         "blocking_status": "BLOCKS_CONSUMER_CORE",
         "provider_current_status": "NOT_STARTED"
       }
@@ -1126,20 +1092,19 @@
       {
         "provider": "FG-04",
         "type": "HARD_DEPENDENCY",
-        "required_capability": "memilih ruang kerja berdasarkan slug",
+        "required_capability": "Bisnis tunggal",
         "required_data": [
-          "tenant_id",
-          "workspace_slug",
-          "membership_role",
-          "membership_status"
+          "business_id",
+          "user_id",
+          "version"
         ],
         "required_contract": [
-          "API-WSP-001"
+          "API-BIZ-001"
         ],
-        "reason": "Consent dan privacy settings membutuhkan tenant dan actor.",
-        "readiness": "Consumer FG-36 dapat masuk integrasi setelah provider FG-04 membuktikan alur inti “memilih ruang kerja berdasarkan slug”. Uji harus memastikan tenant_id, workspace_slug, membership_role, membership_status lengkap, tenant sama, identitas stabil, dan versi tidak mundur. Kontrak API-WSP-001 menolak scope berbeda atau field wajib kosong.",
-        "fallback": "Jika provider FG-04 belum memenuhi kondisi tersebut, tahan hanya alur inti FG-36 yang memerlukan data ini dan tunjukkan status tertunda beserta penyebabnya. Jangan memakai data sintetis atau mencatat sukses; jalur yang tidak bergantung pada edge ini tetap dapat berjalan.",
-        "parallelism": "Owner provider FG-04 menyiapkan bukti penerimaan “memilih ruang kerja berdasarkan slug”; owner consumer FG-36 dapat menyiapkan validasi field tenant_id, workspace_slug, membership_role, membership_status dan kasus tenant/versi gagal. Sepakati kontrak API-WSP-001 sebelum wiring runtime.",
+        "reason": "Server menetapkan konteks sebelum membaca data.",
+        "readiness": "Uji dua akun dan pencabutan sesi lulus.",
+        "fallback": "Tolak akses tanpa konteks sah.",
+        "parallelism": "Gunakan fixture terisolasi hanya dalam uji.",
         "blocking_status": "BLOCKS_CONSUMER_CORE",
         "provider_current_status": "NOT_STARTED"
       }
@@ -1156,20 +1121,19 @@
       {
         "provider": "FG-04",
         "type": "HARD_DEPENDENCY",
-        "required_capability": "memilih ruang kerja berdasarkan slug",
+        "required_capability": "Bisnis tunggal",
         "required_data": [
-          "tenant_id",
-          "workspace_slug",
-          "membership_role",
-          "membership_status"
+          "business_id",
+          "user_id",
+          "version"
         ],
         "required_contract": [
-          "API-WSP-001"
+          "API-BIZ-001"
         ],
-        "reason": "Subscription usage harus terikat workspace yang aktif.",
-        "readiness": "Consumer FG-37 dapat masuk integrasi setelah provider FG-04 membuktikan alur inti “memilih ruang kerja berdasarkan slug”. Uji harus memastikan tenant_id, workspace_slug, membership_role, membership_status lengkap, tenant sama, identitas stabil, dan versi tidak mundur. Kontrak API-WSP-001 menolak scope berbeda atau field wajib kosong.",
-        "fallback": "Jika provider FG-04 belum memenuhi kondisi tersebut, tahan hanya alur inti FG-37 yang memerlukan data ini dan tunjukkan status tertunda beserta penyebabnya. Jangan memakai data sintetis atau mencatat sukses; jalur yang tidak bergantung pada edge ini tetap dapat berjalan.",
-        "parallelism": "Owner provider FG-04 menyiapkan bukti penerimaan “memilih ruang kerja berdasarkan slug”; owner consumer FG-37 dapat menyiapkan validasi field tenant_id, workspace_slug, membership_role, membership_status dan kasus tenant/versi gagal. Sepakati kontrak API-WSP-001 sebelum wiring runtime.",
+        "reason": "Server menetapkan konteks sebelum membaca data.",
+        "readiness": "Uji dua akun dan pencabutan sesi lulus.",
+        "fallback": "Tolak akses tanpa konteks sah.",
+        "parallelism": "Gunakan fixture terisolasi hanya dalam uji.",
         "blocking_status": "BLOCKS_CONSUMER_CORE",
         "provider_current_status": "NOT_STARTED"
       }

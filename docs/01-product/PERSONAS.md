@@ -1,5 +1,7 @@
 # Persona
 
+**Arsip sebelum [ADR-008](../03-architecture/TWO-ROLE-SAAS-ARCHITECTURE.md).** Gunakan [alokasi aktif](../10-project-management/MASTER-TASK-ALLOCATION.md) untuk PIC dan [registri dependensi](../registry/dependencies.json) untuk integrasi. Persona bisnis di bawah tidak memberikan hak akun.
+
 Persona menjelaskan kebutuhan kerja. Persona tidak menentukan izin akun; peran menentukan izin pada tenant dan resource tertentu.
 
 | Kelompok | Persona | Tujuan | Kebutuhan informasi | Batas keputusan |

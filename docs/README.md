@@ -1,5 +1,13 @@
 # Dokumentasi OXII
 
+## Prioritas SaaS dua peran
+
+Ikuti [alokasi aktif](10-project-management/MASTER-TASK-ALLOCATION.md) dan [papan proyek](10-project-management/PROJECT-BOARD.md). D1 menyiapkan identitas, bisnis dan konfirmasi USER. D3 menyiapkan langganan dan ADMIN. D2 menangani operasi bisnis. PM memvalidasi konteks agen lalu mengintegrasikan fitur AI setelah kontrak tersedia. Pensiunkan pemilihan workspace dan kolaborasi tim.
+
+Lihat [arsitektur dua peran](03-architecture/TWO-ROLE-SAAS-ARCHITECTURE.md) dan [bukti pengujian PM](15-handoff/PM-SAAS-REPORT.md) untuk membedakan rancangan target dari integrasi yang sudah tersedia.
+
+## Riwayat sebelum migrasi
+
 OXII mengorkestrasi data operasional, keputusan manusia dan evaluasi hasil untuk UMKM. Dokumen ini adalah titik awal untuk developer dan reviewer.
 
 Mulai di [indeks](INDEX.md), lalu periksa [status tahap](IMPLEMENTATION-STATUS.md) dan [state eksekusi terbaru](11-engineering-loop/context/CURRENT-EXECUTION-STATE.md). Buka [peta fitur](FEATURE-MAP.md) untuk spesifikasi per kelompok, [rantai traceability](TRACEABILITY.md) untuk menemukan sumber requirement sampai bukti, dan [laporan handoff akhir](15-handoff/FINAL-REPORT.md) untuk ringkasan bukti serta batasnya.

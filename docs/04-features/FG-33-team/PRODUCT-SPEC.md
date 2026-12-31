@@ -1,5 +1,9 @@
 # FG-33 · Spesifikasi produk
 
+Pensiun. Simpan audit lama. Tutup undangan, keanggotaan dan pengalihan peran.
+
+## Arsip sebelum migrasi dan referensi ID
+
 ## Masalah dan hasil
 
 pemilik perlu mengundang anggota dengan peran terbatas. Hasil yang harus diamati adalah **undangan berlaku sekali dan memiliki tenggat**. Fitur bekerja pada tenant aktif dan menyatakan bila data tidak cukup atau berubah.

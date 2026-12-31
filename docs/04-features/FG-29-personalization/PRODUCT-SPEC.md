@@ -1,8 +1,13 @@
 # FG-29 · Spesifikasi produk
 
+USER mengelola satu bisnis. Server menetapkan business_id dari sesi aktif. Tolak akses lintas bisnis sebelum membaca atau menulis.
+
+- TASK-PER-001 · PM · urutan tersimpan hanya untuk akun sendiri
+- TASK-PER-002 · PM · urutan kartu dan kepadatan informasi kembali ke nilai awal tanpa mengubah data usaha
+
 ## Masalah dan hasil
 
-anggota perlu memilih urutan kartu ringkasan. Hasil yang harus diamati adalah **urutan tersimpan hanya untuk akun sendiri**. Fitur bekerja pada tenant aktif dan menyatakan bila data tidak cukup atau berubah.
+USER perlu memilih urutan kartu ringkasan. Hasil yang harus diamati adalah **urutan tersimpan hanya untuk akun sendiri**. Fitur bekerja pada tenant aktif dan menyatakan bila data tidak cukup atau berubah.
 
 ## Alur dan batas
 

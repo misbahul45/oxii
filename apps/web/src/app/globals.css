@@ -267,3 +267,46 @@
     }
   }
 }
+
+.oxii-navigation {
+  --sidebar: #191a1e;
+  --sidebar-foreground: #fff;
+  --sidebar-accent: #36373d;
+  --sidebar-border: #5e626c;
+}
+
+.oxii-shell:not(.dark *) {
+  --muted: #f7f8fa;
+  --muted-foreground: #5e626c;
+  --border: #e3e5e9;
+  --foreground: #191a1e;
+  --radius: 0.5rem;
+}
+
+.oxii-content > main {
+  padding: clamp(1rem, 3vw, 2.25rem) clamp(1rem, 3.1vw, 2.75rem);
+}
+
+.oxii-content > main > .max-w-4xl {
+  max-width: 76rem;
+}
+
+.oxii-content [data-slot='card'] {
+  --card-spacing: clamp(1rem, 2vw, 1.5rem);
+  border-radius: 0.5rem;
+  --tw-ring-color: var(--border);
+}
+
+.oxii-content [data-slot='tabs-list'] {
+  max-width: 100%;
+  overflow-x: auto;
+  overflow-y: hidden;
+  scrollbar-width: thin;
+}
+
+.oxii-content .type-page-heading {
+  font-family: var(--font-geist-sans), sans-serif;
+  font-size: clamp(1.5rem, 2.3vw, 2rem);
+  font-weight: 700;
+  letter-spacing: -0.04em;
+}

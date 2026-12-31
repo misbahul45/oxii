@@ -1,5 +1,13 @@
 # FG-04 · Aturan bisnis
 
+Bisnis Saya. D1 menentukan bisnis dari sesi. WSP-001 dan WSP-002 hanya arsip.
+
+- BR-BIZ-001 · Dua registrasi serentak menghasilkan satu bisnis, akses silang ditolak
+- BR-PRF-001 · Profil tersimpan tanpa pemilih slug, undangan dan rute ganti bisnis ditutup
+- BR-ISO-001 · Konflik multi-bisnis masuk karantina, transaksi lama utuh dan RLS menolak akun kedua
+
+## Arsip sebelum migrasi dan referensi ID
+
 ## BR-WSP-001
 
 Jika keanggotaan dicabut, hentikan proses pada `unselected`. Jangan terbitkan `workspace.active.v1`.

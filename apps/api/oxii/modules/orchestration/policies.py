@@ -7,15 +7,36 @@ from typing import Any
 from oxii.modules.orchestration.state import validate_reasoning_result
 
 _INTENT_KEYWORDS: tuple[tuple[str, tuple[str, ...]], ...] = (
-    ("marketing", ("marketing", "campaign", "brand", "promotion", "audience")),
-    ("sales", ("sales", "lead", "pipeline", "deal", "revenue", "closing")),
-    ("finance", ("finance", "cash", "budget", "profit", "cost", "invoice", "margin")),
-    ("operations", ("operation", "inventory", "supply", "logistics", "process", "staff")),
+    (
+        "marketing",
+        ("marketing", "campaign", "brand", "promotion", "audience", "kampanye", "promosi"),
+    ),
+    ("sales", ("sales", "lead", "pipeline", "deal", "revenue", "closing", "penjualan", "omzet")),
+    (
+        "finance",
+        ("finance", "cash", "budget", "profit", "cost", "invoice", "margin", "harga", "biaya"),
+    ),
+    (
+        "operations",
+        ("operation", "inventory", "supply", "logistics", "process", "staff", "stok", "persediaan"),
+    ),
     (
         "customer_intelligence",
-        ("customer", "churn", "feedback", "satisfaction", "retention", "segment"),
+        (
+            "customer",
+            "churn",
+            "feedback",
+            "satisfaction",
+            "retention",
+            "segment",
+            "pelanggan",
+            "retensi",
+        ),
     ),
-    ("business_strategy", ("strategy", "growth", "market", "competitor", "roadmap")),
+    (
+        "business_strategy",
+        ("strategy", "growth", "market", "competitor", "roadmap", "pasar", "pesaing"),
+    ),
 )
 
 

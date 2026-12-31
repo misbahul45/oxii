@@ -1,5 +1,7 @@
 # FG-15 · SUPPLIER AND PROCUREMENT
 
+USER mengelola satu bisnis. Server menetapkan business_id dari sesi aktif. Tolak akses lintas bisnis sebelum membaca atau menulis.
+
 Sebagai pembeli, saya ingin mencatat pesanan pembelian ke pemasok, agar total mengikuti kuantitas dikali harga tanpa menambah stok.
 
 **Fase:** 2 · **Prioritas:** P0 · **Status:** spesifikasi draft

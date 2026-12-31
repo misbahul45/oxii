@@ -1,5 +1,7 @@
 # FG-29 · Aturan bisnis
 
+USER mengelola satu bisnis. Server menetapkan business_id dari sesi aktif. Tolak akses lintas bisnis sebelum membaca atau menulis.
+
 ## BR-PER-001
 
 Jika kartu tidak diizinkan, hentikan proses pada `default`. Jangan terbitkan `personalization.customized.v1`.

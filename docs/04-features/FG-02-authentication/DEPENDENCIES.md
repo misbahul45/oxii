@@ -1,5 +1,7 @@
 # FG-02 · Dependensi
 
+Pendaftaran publik selalu USER. ADMIN diprovisikan secara internal.
+
 ## Hard gate
 
 Tidak ada prasyarat fitur bisnis.

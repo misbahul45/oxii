@@ -1,5 +1,7 @@
 # FG-02 · DATA-MODEL
 
+Pendaftaran publik selalu USER. ADMIN diprovisikan secara internal.
+
 Semua perubahan skema di bawah berasal dari migrasi `b7f1c4d92e30` ([apps/api/migrations/versions/b7f1c4d92e30_auth_lifecycle.py](../../../apps/api/migrations/versions/b7f1c4d92e30_auth_lifecycle.py)) di atas `2a91d8c60f4e`. Migrasi dan model ini sudah ada pada `master`.
 
 ## Tabel yang berubah

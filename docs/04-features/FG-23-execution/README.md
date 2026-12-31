@@ -1,5 +1,7 @@
 # FG-23 · EXECUTION WORKFLOW AND MONITORING
 
+USER mengelola satu bisnis. Server menetapkan business_id dari sesi aktif. Tolak akses lintas bisnis sebelum membaca atau menulis.
+
 Sebagai operator, saya ingin menjalankan usulan yang disetujui, agar satu pekerjaan memiliki bukti hasil untuk versi tersebut.
 
 **Fase:** 5 · **Prioritas:** P0 · **Status:** spesifikasi draft

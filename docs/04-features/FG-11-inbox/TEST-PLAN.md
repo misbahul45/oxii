@@ -1,5 +1,7 @@
 # FG-11 · Rencana pengujian
 
+USER mengelola satu bisnis. Server menetapkan business_id dari sesi aktif. Tolak akses lintas bisnis sebelum membaca atau menulis.
+
 - **Unit**: validasi menautkan percakapan ke pelanggan, aturan BR-INB-001, konflik versi, dan idempotency key.
 - **Integrasi**: constraint persistence, isolasi tenant, transaksi atomik, dan dependensi FG-12.
 - **E2E**: jalankan [UF-INB-001](USER-FLOWS.md) sebagai staf penjualan; pastikan riwayat tampil pada satu pelanggan yang dipilih terlihat setelah pembacaan ulang.

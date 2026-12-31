@@ -1,5 +1,7 @@
 # FG-10 · Aturan bisnis
 
+USER mengelola satu bisnis. Server menetapkan business_id dari sesi aktif. Tolak akses lintas bisnis sebelum membaca atau menulis.
+
 ## BR-SAL-001
 
 Jika stok hanya satu unit, hentikan proses pada `draft`. Jangan terbitkan `sales.confirmed.v1`.

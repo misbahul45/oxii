@@ -1,5 +1,7 @@
 # FG-30 · CONTINUOUS LEARNING
 
+USER mengelola satu bisnis. Server menetapkan business_id dari sesi aktif. Tolak akses lintas bisnis sebelum membaca atau menulis.
+
 Sebagai analis, saya ingin mencatat hipotesis dari evaluasi, agar hipotesis menautkan bukti tanpa mengubah kebijakan aktif.
 
 **Fase:** 8 · **Prioritas:** P0 · **Status:** spesifikasi draft

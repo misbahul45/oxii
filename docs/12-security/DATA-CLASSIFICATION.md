@@ -1,14 +1,16 @@
 # Klasifikasi data
 
-| Kelas | Contoh | Penyimpanan/pengiriman | Logging |
-|---|---|---|---|
-| Public | landing content, dokumentasi umum | boleh dikirim tanpa sesi | tidak sensitif |
-| Tenant operational | katalog, order, stok, metric, business profile | PostgreSQL tenant-scoped; provider hanya jika purpose/consent mengizinkan | ID referensi dan ringkasan; tanpa payload mentah |
-| Personal/customer | nama, kontak, conversation, account identifier | akses minimal sesuai role dan tujuan | redaksi field dan masking |
-| Confidential business | harga biaya, finance, proposal, policy | owner/role allow-list; enkripsi transport dan storage sesuai platform | tidak log nominal/payload bila tidak dibutuhkan |
-| Credential/secrets | session signing secret, API key, webhook secret | server-only secret store/environment | tidak pernah ditulis ke log atau client |
-| Derived AI data | embeddings, memory, summaries, checkpoints | tenant/purpose scoped; retensi mengikuti sumber dan consent | hanya metadata run yang disamarkan |
+| Kelas | Contoh | Penyimpanan/pengiriman | Batas akses | Logging |
+|---|---|---|---|---|
+| Public | Landing content dan dokumentasi umum | Boleh dikirim tanpa sesi | Pengunjung, `USER`, dan `ADMIN` | Tidak sensitif |
+| Platform metadata | Email akun, role, status, nama bisnis, subscription, dan usage summary | PostgreSQL platform-scoped | `ADMIN` untuk operasi platform; `USER` untuk ringkasan sendiri | ID referensi tanpa payload privat |
+| Business operational | Katalog, order, stok, metric, dan business profile | PostgreSQL business-scoped | `USER` pada bisnis sendiri; `ADMIN` hanya dengan grant yang sah | ID referensi dan ringkasan |
+| Personal/customer | Nama, kontak, dan conversation | Business-scoped dengan akses minimal | `USER` pada bisnis sendiri; bukan dashboard ADMIN biasa | Redaksi dan masking |
+| Confidential business | Harga biaya, finance, proposal, dan policy | Enkripsi transport dan storage sesuai platform | `USER` pada bisnis sendiri; bukan dashboard ADMIN biasa | Tidak log nominal/payload bila tidak perlu |
+| Derived AI data | Embeddings, memory, summaries, dan checkpoints | Business/purpose scoped dengan retensi sesuai sumber dan consent | `USER` pada bisnis sendiri; bukan dashboard ADMIN biasa | Metadata run yang disamarkan |
+| Credential/secrets | Session signing secret, API key, dan webhook secret | Server-only secret store/environment | Tidak ada akses client `USER` atau `ADMIN` | Tidak pernah ditulis ke log |
+| Support dan audit | Ticket metadata dan audit platform | Platform-scoped dengan redaksi | `USER` untuk tiket sendiri; `ADMIN` untuk scope platform | Tanpa secret atau konten privat yang tidak perlu |
 
-Klasifikasi dapat berubah mengikuti konteks. Jika output berasal dari sumber sensitif, output mewarisi batas sensitivitas sampai ada transformasi dan keputusan eksplisit.
+Dashboard ADMIN hanya menerima metadata yang diperlukan untuk operasi platform. Akses ke kelas data privat memerlukan otorisasi eksplisit, scope, expiry, revocation, dan audit. Output turunan mewarisi sensitivitas sumber sampai ada transformasi dan keputusan eksplisit.
 
 [Daftar bagian](README.md)

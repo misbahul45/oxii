@@ -37,8 +37,8 @@ function RelationshipCard({ result, title }: { result: KnowledgeGraphLinkResult;
           <Badge variant="secondary">{result.status}</Badge>
         </CardTitle>
         <CardDescription>
-          Relasi {shortId(result.id, 8)}… antara produk {shortId(result.product_id, 8)}… dan
-          dokumen {shortId(result.document_id, 8)}… dengan digest {shortId(result.digest, 12)}…
+          Relasi {shortId(result.id, 8)}… antara produk {shortId(result.product_id, 8)}… dan dokumen{' '}
+          {shortId(result.document_id, 8)}… dengan digest {shortId(result.digest, 12)}…
         </CardDescription>
       </CardHeader>
     </Card>
@@ -110,7 +110,7 @@ export function KnowledgeGraphPage() {
     return (
       <main className="flex flex-1 flex-col items-center justify-center py-12">
         <Loader2 className="size-6 animate-spin text-primary" aria-hidden="true" />
-        <p role="status">Memuat ruang kerja…</p>
+        <p role="status">Memuat bisnis…</p>
       </main>
     )
   }
@@ -120,13 +120,13 @@ export function KnowledgeGraphPage() {
       <main className="flex-1 p-6">
         <div className="mx-auto max-w-3xl">
           <ErrorState
-            title="Ruang kerja aktif tidak tersedia"
+            title="Bisnis belum dapat dimuat"
             description={errorMessage(
               workspaceQuery.error,
-              'Pilih ruang kerja aktif terlebih dahulu sebelum membuka graf pengetahuan.',
+              'Muat ulang data bisnis dari sesi Anda.',
             )}
-            retryHref="/workspaces/switch"
-            retryLabel="Ganti ruang kerja"
+            onRetry={() => workspaceQuery.refetch()}
+            retryLabel="Coba lagi"
           />
         </div>
       </main>
@@ -137,7 +137,7 @@ export function KnowledgeGraphPage() {
     <main className="flex flex-1 flex-col gap-6 p-6">
       <PageHeader
         title="Graf Pengetahuan"
-        description={`Relasi produk dan sumber pengetahuan aktif untuk ruang kerja ${workspaceQuery.data?.name ?? workspaceSlug}. Produk terarsip dan sumber tidak aktif ditolak.`}
+        description={`Relasi produk dan sumber pengetahuan aktif untuk bisnis ${workspaceQuery.data?.name ?? workspaceSlug}. Produk terarsip dan sumber tidak aktif ditolak.`}
       />
 
       <Card>
@@ -194,8 +194,8 @@ export function KnowledgeGraphPage() {
         <CardHeader>
           <CardTitle>Selesaikan entitas ambigu</CardTitle>
           <CardDescription>
-            Cantumkan minimal dua kandidat produk, lalu pilih satu secara eksplisit. Sistem
-            tidak memilih identitas yang tidak pasti secara diam-diam.
+            Cantumkan minimal dua kandidat produk, lalu pilih satu secara eksplisit. Sistem tidak
+            memilih identitas yang tidak pasti secara diam-diam.
           </CardDescription>
         </CardHeader>
         <CardContent>

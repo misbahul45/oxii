@@ -1,5 +1,7 @@
 # Peran pengguna
 
+> **Terlampaui (superseded).** Matriks 17 peran di dokumen ini adalah model otorisasi lama. Model produk aktif saat ini hanya memiliki dua peran aplikasi, `ADMIN` dan `USER`, dengan satu bisnis per USER. Lihat [model produk dua peran](TWO-ROLE-PRODUCT-MODEL.md) dan [arsitektur dua peran](../03-architecture/TWO-ROLE-SAAS-ARCHITECTURE.md). Dokumen ini dipertahankan sebagai catatan historis dan referensi migrasi.
+
 Peran memberi izin pada resource tertentu. Persona menjelaskan kebutuhan kerja dan tidak memberi akses.
 
 Kode kolom untuk matriks izin:

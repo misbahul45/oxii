@@ -1,5 +1,7 @@
 # FG-03 · CONVERSATIONAL BUSINESS ONBOARDING
 
+USER mengelola satu bisnis. Server menetapkan business_id dari sesi aktif. Tolak akses lintas bisnis sebelum membaca atau menulis.
+
 Sebagai pemilik, saya ingin mengonfirmasi jenis usaha dan target omzet, agar profil menyimpan jawaban yang dikonfirmasi.
 
 **Fase:** 1 · **Prioritas:** P0 · **Status:** spesifikasi draft

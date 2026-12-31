@@ -26,6 +26,20 @@ async def active_preferences(ctx: Context) -> list[dict[str, Any]]:
     return active
 
 
+async def presentation_hints(ctx: Context) -> dict[str, str]:
+    active = await active_preferences(ctx)
+    hints: dict[str, str] = {}
+    choices = {
+        "currency": {"IDR", "USD"},
+        "density": {"compact", "comfortable"},
+    }
+    for name, allowed in choices.items():
+        selected = {item["preference"] for item in active if item["preference"] in allowed}
+        if len(selected) == 1:
+            hints[name] = selected.pop()
+    return hints
+
+
 class Confirm(Command):
     preference: str
     version_id: UUID

@@ -1,5 +1,9 @@
 # FG-33 · Aturan bisnis
 
+Pensiun. Simpan audit lama. Tutup undangan, keanggotaan dan pengalihan peran.
+
+## Arsip sebelum migrasi dan referensi ID
+
 ## BR-TEM-001
 
 Jika penerima sudah menjadi anggota, hentikan proses pada `draft`. Jangan terbitkan `team.invited.v1`.

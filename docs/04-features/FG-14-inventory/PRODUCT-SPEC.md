@@ -1,8 +1,15 @@
 # FG-14 · Spesifikasi produk
 
+USER mengelola satu bisnis. Server menetapkan business_id dari sesi aktif. Tolak akses lintas bisnis sebelum membaca atau menulis.
+
+- TASK-INV-001 · D2 · stok tersedia nol dan stok fisik tetap satu
+- TASK-INV-002 · D2 · stok tersedia bertambah satu kali dan riwayat pergerakan tetap utuh
+- TASK-INV-003 · D2 · mutasi keluar dan masuk seimbang dalam satu transaksi dan riwayat tetap utuh
+- TASK-INV-004 · D2 · selisih menghasilkan adjustment terlacak tanpa menghapus riwayat pergerakan
+
 ## Masalah dan hasil
 
-petugas gudang perlu mencadangkan satu unit stok terakhir. Hasil yang harus diamati adalah **stok tersedia nol dan stok fisik tetap satu**. Fitur bekerja pada tenant aktif dan menyatakan bila data tidak cukup atau berubah.
+USER perlu mencadangkan satu unit stok terakhir. Hasil yang harus diamati adalah **stok tersedia nol dan stok fisik tetap satu**. Fitur bekerja pada tenant aktif dan menyatakan bila data tidak cukup atau berubah.
 
 ## Alur dan batas
 

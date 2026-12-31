@@ -1,5 +1,7 @@
 # FG-35 · Aturan bisnis
 
+USER mengelola satu bisnis. Server menetapkan business_id dari sesi aktif. Tolak akses lintas bisnis sebelum membaca atau menulis.
+
 ## BR-NTF-001
 
 Jika pemberitahuan milik akun lain, hentikan proses pada `unread`. Jangan terbitkan `notifications.read.v1`.

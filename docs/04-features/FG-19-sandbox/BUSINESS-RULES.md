@@ -1,5 +1,7 @@
 # FG-19 · Aturan bisnis
 
+USER mengelola satu bisnis. Server menetapkan business_id dari sesi aktif. Tolak akses lintas bisnis sebelum membaca atau menulis.
+
 ## BR-SIM-001
 
 Jika biaya dasar tidak diketahui, hentikan proses pada `draft`. Jangan terbitkan `sandbox.simulated.v1`.

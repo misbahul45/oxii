@@ -1,5 +1,7 @@
 # FG-27 · Rencana pengujian
 
+USER mengelola satu bisnis. Server menetapkan business_id dari sesi aktif. Tolak akses lintas bisnis sebelum membaca atau menulis.
+
 - **Unit**: validasi menautkan produk ke sumber pengetahuan, aturan BR-KGR-001, konflik versi, dan idempotency key.
 - **Integrasi**: constraint persistence, isolasi tenant, transaksi atomik, dan dependensi FG-26.
 - **E2E**: jalankan [UF-KGR-001](USER-FLOWS.md) sebagai editor; pastikan relasi menyertakan bukti yang dapat dibuka terlihat setelah pembacaan ulang.

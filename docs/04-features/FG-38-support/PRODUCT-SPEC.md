@@ -1,8 +1,14 @@
 # FG-38 · Spesifikasi produk
 
+USER membuka tiket sendiri. ADMIN membalas melalui akses terbatas.
+
+- TASK-SUP-001 · D3 · tiket memiliki nomor pelacakan tanpa akses otomatis ke data
+- TASK-SUP-002 · D3 · tiket menyimpan ringkasan tersunting tanpa kredensial atau token
+- TASK-TKT-001 · D3 · Hanya pembuka tiket dapat membaca balasan dan lampiran telah disaring
+
 ## Masalah dan hasil
 
-anggota perlu membuka tiket dengan kode insiden. Hasil yang harus diamati adalah **tiket memiliki nomor pelacakan tanpa akses otomatis ke data**. Fitur bekerja pada tenant aktif dan menyatakan bila data tidak cukup atau berubah.
+USER perlu membuka tiket dengan kode insiden. Hasil yang harus diamati adalah **tiket memiliki nomor pelacakan tanpa akses otomatis ke data**. Fitur bekerja pada tenant aktif dan menyatakan bila data tidak cukup atau berubah.
 
 ## Alur dan batas
 

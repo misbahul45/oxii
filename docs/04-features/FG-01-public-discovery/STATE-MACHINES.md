@@ -1,5 +1,7 @@
 # FG-01 · STATE-MACHINES
 
+Pengunjung melihat harga per bisnis. Pendaftaran selalu menghasilkan USER.
+
 SM-PUB-001 · Siklus interaksi public-discovery
 
 ```mermaid

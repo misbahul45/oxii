@@ -1,5 +1,7 @@
 # FG-01 · Rencana pengujian
 
+Pengunjung melihat harga per bisnis. Pendaftaran selalu menghasilkan USER.
+
 - **Unit**: validasi membuka ringkasan produk, aturan BR-PUB-001, konflik versi, dan idempotency key.
 - **Integrasi**: constraint persistence, isolasi tenant, transaksi atomik, dan dependensi Tidak ada prasyarat fitur bisnis..
 - **E2E**: jalankan [UF-PUB-001](USER-FLOWS.md) sebagai pengunjung; pastikan tautan pendaftaran tampil tanpa sesi terlihat setelah pembacaan ulang.

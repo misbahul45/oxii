@@ -1,8 +1,13 @@
 # FG-17 · Kriteria penerimaan
 
+USER mengelola satu bisnis. Server menetapkan business_id dari sesi aktif. Tolak akses lintas bisnis sebelum membaca atau menulis.
+
+- TASK-ANA-001 · D2 · hasil mengecualikan pesanan batal
+- TASK-ANA-002 · D2 · perbandingan mencantumkan periode, zona waktu, sumber, dan perubahan nilai
+
 ## Alur utama
 
-- **REQ-ANA-001** · analis dapat menghitung omzet pesanan terpenuhi per hari; sistem menghasilkan **hasil mengecualikan pesanan batal** dalam tenant dan versi data yang dipilih.
+- **REQ-ANA-001** · USER dapat menghitung omzet pesanan terpenuhi per hari; sistem menghasilkan **hasil mengecualikan pesanan batal** dalam bisnis sendiri pada versi yang diperiksa.
 - Sistem membaca ulang sumber otoritatif sebelum menampilkan hasil sebagai berhasil.
 
 ## Batas dan pemulihan
@@ -17,6 +22,6 @@ BDD membuktikan jalur diterima, validasi, otorisasi, dan retry. Spesifikasi teta
 
 ## REQ-ANA-002 · membandingkan periode yang setara
 
-- analis dapat membandingkan periode yang setara; hasil baca ulang adalah **perbandingan mencantumkan periode, zona waktu, sumber, dan perubahan nilai**.
+- USER dapat membandingkan periode yang setara; hasil baca ulang adalah **perbandingan mencantumkan periode, zona waktu, sumber, dan perubahan nilai**.
 - Jika periode atau definisi KPI tidak dapat dibandingkan, state sebelumnya tetap utuh dan alasan penolakan dapat ditindaklanjuti.
 - Retry memakai `Idempotency-Key`; request/correlation ID tetap membedakan percobaan.

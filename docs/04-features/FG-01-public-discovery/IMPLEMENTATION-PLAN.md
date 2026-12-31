@@ -1,5 +1,10 @@
 # FG-01 · Rencana implementasi
 
+Pengunjung melihat harga per bisnis. Pendaftaran selalu menghasilkan USER.
+
+- TASK-PUB-001 · D2 · tautan pendaftaran tampil tanpa sesi
+- TASK-PUB-002 · D2 · tautan panduan dan privasi tampil tanpa sesi
+
 ## Metadata fitur
 
 - PUBLIC DISCOVERY; domain PUB; fase P01; P0; cakupan CORE.

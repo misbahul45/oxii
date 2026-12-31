@@ -1,8 +1,13 @@
 # FG-18 · Spesifikasi produk
 
+USER mengelola satu bisnis. Server menetapkan business_id dari sesi aktif. Tolak akses lintas bisnis sebelum membaca atau menulis.
+
+- TASK-TWN-001 · D2 · snapshot mencatat versi metrik dan waktu potong
+- TASK-TWN-002 · D2 · selisih metrik memakai versi sumber dan waktu potong yang tercatat
+
 ## Masalah dan hasil
 
-analis perlu membekukan kondisi bisnis per tanggal. Hasil yang harus diamati adalah **snapshot mencatat versi metrik dan waktu potong**. Snapshot mengikat tenant, waktu potong, zona waktu, dan versi sumber. Data yang datang kemudian tidak mengubah artefak yang sudah dibekukan.
+USER perlu membekukan kondisi bisnis per tanggal. Hasil yang harus diamati adalah **snapshot mencatat versi metrik dan waktu potong**. Snapshot mengikat tenant, waktu potong, zona waktu, dan versi sumber. Data yang datang kemudian tidak mengubah artefak yang sudah dibekukan.
 
 ## Alur dan batas
 

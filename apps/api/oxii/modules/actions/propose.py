@@ -1,3 +1,5 @@
+import json
+from hashlib import sha256
 from typing import Any
 from uuid import UUID, uuid4
 
@@ -5,6 +7,17 @@ from pydantic import Field
 
 from oxii.modules.actions.price_proposal import ProductPrice, WorkspaceGrant, propose_price
 from oxii.modules.workspace.operations import Command, Context
+
+
+def price_payload_digest(record: dict[str, Any]) -> str:
+    keys = ("kind", "product_id", "amount", "reason", "original_amount", "original_version")
+    payload = json.dumps(
+        {key: record[key] for key in keys},
+        sort_keys=True,
+        separators=(",", ":"),
+        ensure_ascii=False,
+    )
+    return sha256(payload.encode()).hexdigest()
 
 
 class Propose(Command):
@@ -38,7 +51,7 @@ class Propose(Command):
             raise ValueError("Active policy required")
         policy_version = str(policy["version"])
         action_id = uuid4()
-        record = {
+        record: dict[str, Any] = {
             "tenant_id": str(ctx.actor.tenant_id),
             "workspace_slug": self.workspace_slug,
             "kind": "price_change",
@@ -56,6 +69,7 @@ class Propose(Command):
             "recorded_at": None,
             "created_at": ctx.now.isoformat(),
         }
+        record["payload_sha256"] = price_payload_digest(record)
         await ctx.put("action_proposal", action_id, record)
         return {
             "action_id": str(action_id),

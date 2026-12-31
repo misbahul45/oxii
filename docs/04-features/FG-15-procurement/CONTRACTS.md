@@ -1,5 +1,7 @@
 # FG-15 · CONTRACTS
 
+USER mengelola satu bisnis. Server menetapkan business_id dari sesi aktif. Tolak akses lintas bisnis sebelum membaca atau menulis.
+
 Usulan API-PUR-001 · `POST /api/v1/procurement/requests`. Masukan untuk mencatat pesanan pembelian ke pemasok mengikuti [alur](USER-FLOWS.md). Kembalikan status `ordered` dan request ID. Konflik versi menghasilkan 409, akses ditolak 403. EVT-PUR-001 · `procurement.ordered.v1` membawa ID korelasi dan versi tanpa isi sensitif.
 
 ## Kontrak yang direncanakan

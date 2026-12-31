@@ -1,5 +1,7 @@
 # FG-16 · Aturan bisnis
 
+USER mengelola satu bisnis. Server menetapkan business_id dari sesi aktif. Tolak akses lintas bisnis sebelum membaca atau menulis.
+
 ## BR-FIN-001
 
 Jika referensi transaksi telah dibukukan, hentikan proses pada `draft`. Jangan terbitkan `finance.posted.v1`.

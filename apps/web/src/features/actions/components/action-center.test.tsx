@@ -2,14 +2,19 @@ import { cleanup, render, screen } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 
-const { useCurrentWorkspaceMock, useProposeMock, useCancelMock, proposeMutateMock, cancelMutateMock } =
-  vi.hoisted(() => ({
-    useCurrentWorkspaceMock: vi.fn(),
-    useProposeMock: vi.fn(),
-    useCancelMock: vi.fn(),
-    proposeMutateMock: vi.fn(),
-    cancelMutateMock: vi.fn(),
-  }))
+const {
+  useCurrentWorkspaceMock,
+  useProposeMock,
+  useCancelMock,
+  proposeMutateMock,
+  cancelMutateMock,
+} = vi.hoisted(() => ({
+  useCurrentWorkspaceMock: vi.fn(),
+  useProposeMock: vi.fn(),
+  useCancelMock: vi.fn(),
+  proposeMutateMock: vi.fn(),
+  cancelMutateMock: vi.fn(),
+}))
 
 vi.mock('@/features/workspace/hooks/use-workspace', () => ({
   useCurrentWorkspace: useCurrentWorkspaceMock,
@@ -50,6 +55,15 @@ afterEach(() => {
 })
 
 describe('ActionCenter', () => {
+  it('retries the current business without offering a switch', async () => {
+    const refetch = vi.fn()
+    useCurrentWorkspaceMock.mockReturnValue({ data: undefined, error: null, refetch })
+    render(<ActionCenter />)
+    expect(screen.queryByRole('link')).toBeNull()
+    await userEvent.click(screen.getByRole('button', { name: 'Coba lagi' }))
+    expect(refetch).toHaveBeenCalledOnce()
+  })
+
   it('submits a price proposal without mutating the product price', async () => {
     const user = userEvent.setup()
     render(<ActionCenter />)

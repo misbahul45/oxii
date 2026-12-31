@@ -1,5 +1,7 @@
 # FG-18 · Rencana pengujian
 
+USER mengelola satu bisnis. Server menetapkan business_id dari sesi aktif. Tolak akses lintas bisnis sebelum membaca atau menulis.
+
 - **Unit**: validasi membekukan kondisi bisnis per tanggal, aturan BR-TWN-001, konflik versi, dan idempotency key.
 - **Integrasi**: constraint persistence, isolasi tenant, transaksi atomik, dan dependensi FG-17.
 - **E2E**: jalankan [UF-TWN-001](USER-FLOWS.md) sebagai analis; pastikan snapshot mencatat versi metrik dan waktu potong terlihat setelah pembacaan ulang.

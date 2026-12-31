@@ -1,5 +1,7 @@
 # FG-31 · Rencana pengujian
 
+USER mengelola satu bisnis. Server menetapkan business_id dari sesi aktif. Tolak akses lintas bisnis sebelum membaca atau menulis.
+
 - **Unit**: validasi mengizinkan koneksi baca katalog, aturan BR-INT-001, konflik versi, dan idempotency key.
 - **Integrasi**: constraint persistence, isolasi tenant, transaksi atomik, dan dependensi FG-36.
 - **E2E**: jalankan [UF-INT-001](USER-FLOWS.md) sebagai pemilik; pastikan koneksi mencatat cakupan dan waktu persetujuan terlihat setelah pembacaan ulang.

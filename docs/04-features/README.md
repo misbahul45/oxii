@@ -5,7 +5,7 @@
 | [FG-01](FG-01-public-discovery/README.md) | membuka ringkasan produk | PUB | 1 | — |
 | [FG-02](FG-02-authentication/README.md) | mendaftarkan akun dan masuk dengan email dan sandi | AUT | 1 | — |
 | [FG-03](FG-03-onboarding/README.md) | mengonfirmasi jenis usaha dan target omzet | ONB | 1 | FG-04 |
-| [FG-04](FG-04-workspace/README.md) | memilih ruang kerja berdasarkan slug | WSP | 1 | FG-02 |
+| [FG-04](FG-04-workspace/README.md) | Bisnis Saya dan resolusi bisnis otomatis | BIZ | 1 | FG-02 |
 | [FG-05](FG-05-command-center/README.md) | memilih periode ringkasan penjualan | CMD | 3 | FG-17 |
 | [FG-06](FG-06-copilot/README.md) | menanyakan kebijakan retur | COP | 5 | FG-26 |
 | [FG-07](FG-07-strategy/README.md) | menentukan target margin dan tenggat | STR | 6 | FG-18 |
@@ -34,8 +34,8 @@
 | [FG-30](FG-30-learning/README.md) | mencatat hipotesis dari evaluasi | LRN | 8 | FG-24 |
 | [FG-31](FG-31-integrations/README.md) | mengizinkan koneksi baca katalog | INT | 7 | FG-36 |
 | [FG-32](FG-32-import-sync/README.md) | memeriksa baris impor SKU | SYN | 7 | FG-13 |
-| [FG-33](FG-33-team/README.md) | mengundang anggota dengan peran terbatas | TEM | 1 | FG-04 |
-| [FG-34](FG-34-automation-policy/README.md) | menetapkan batas persetujuan pengeluaran | POL | 5 | FG-33 |
+| [FG-33](FG-33-team/README.md) | Arsip kolaborasi tim | TEM | pensiun | — |
+| [FG-34](FG-34-automation-policy/README.md) | menetapkan batas persetujuan pengeluaran | POL | 5 | FG-04 |
 | [FG-35](FG-35-notifications/README.md) | menandai pemberitahuan sebagai dibaca | NTF | 7 | FG-04 |
 | [FG-36](FG-36-settings-security/README.md) | mencabut izin pemrosesan opsional | SEC | 1 | FG-04 |
 | [FG-37](FG-37-billing/README.md) | memeriksa konsumsi kuota bulanan | BIL | 8 | FG-04 |

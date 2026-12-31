@@ -1,5 +1,7 @@
 # FG-30 · Aturan bisnis
 
+USER mengelola satu bisnis. Server menetapkan business_id dari sesi aktif. Tolak akses lintas bisnis sebelum membaca atau menulis.
+
 ## BR-LRN-001
 
 Jika evaluasi belum lengkap, hentikan proses pada `draft`. Jangan terbitkan `learning.proposed.v1`.

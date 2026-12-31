@@ -1,5 +1,7 @@
 # FG-19 · Rencana pengujian
 
+USER mengelola satu bisnis. Server menetapkan business_id dari sesi aktif. Tolak akses lintas bisnis sebelum membaca atau menulis.
+
 - **Unit**: validasi menguji kenaikan harga sepuluh persen, aturan BR-SIM-001, konflik versi, dan idempotency key.
 - **Integrasi**: constraint persistence, isolasi tenant, transaksi atomik, dan dependensi FG-18.
 - **E2E**: jalankan [UF-SIM-001](USER-FLOWS.md) sebagai pemilik; pastikan selisih margin tampil tanpa mengubah harga aktif terlihat setelah pembacaan ulang.

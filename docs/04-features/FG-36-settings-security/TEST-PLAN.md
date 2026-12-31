@@ -1,5 +1,7 @@
 # FG-36 · Rencana pengujian
 
+USER mengelola satu bisnis. Server menetapkan business_id dari sesi aktif. Tolak akses lintas bisnis sebelum membaca atau menulis.
+
 - **Unit**: validasi mencabut izin pemrosesan opsional, aturan BR-SEC-001, konflik versi, dan idempotency key.
 - **Integrasi**: constraint persistence, isolasi tenant, transaksi atomik, dan dependensi FG-04.
 - **E2E**: jalankan [UF-SEC-001](USER-FLOWS.md) sebagai pemilik; pastikan riwayat mencatat pencabutan dan tujuan pemrosesan terlihat setelah pembacaan ulang.

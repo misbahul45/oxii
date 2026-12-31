@@ -1,8 +1,13 @@
 # FG-25 · Spesifikasi produk
 
+USER mengelola satu bisnis. Server menetapkan business_id dari sesi aktif. Tolak akses lintas bisnis sebelum membaca atau menulis.
+
+- TASK-MED-001 · D3 · pratinjau menunggu konfirmasi tanpa pembukuan
+- TASK-MED-002 · D3 · koreksi tampil pada pratinjau sebelum disimpan
+
 ## Masalah dan hasil
 
-operator perlu mengunggah foto nota. Hasil yang harus diamati adalah **pratinjau menunggu konfirmasi tanpa pembukuan**. Fitur bekerja pada tenant aktif dan menyatakan bila data tidak cukup atau berubah.
+USER perlu mengunggah foto nota. Hasil yang harus diamati adalah **pratinjau menunggu konfirmasi tanpa pembukuan**. Fitur bekerja pada tenant aktif dan menyatakan bila data tidak cukup atau berubah.
 
 ## Alur dan batas
 

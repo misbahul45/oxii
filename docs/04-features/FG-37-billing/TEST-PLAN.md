@@ -1,5 +1,7 @@
 # FG-37 · Rencana pengujian
 
+USER mengelola satu bisnis. Server menetapkan business_id dari sesi aktif. Tolak akses lintas bisnis sebelum membaca atau menulis.
+
 - **Unit**: validasi memeriksa konsumsi kuota bulanan, aturan BR-BIL-001, konflik versi, dan idempotency key.
 - **Integrasi**: constraint persistence, isolasi tenant, transaksi atomik, dan dependensi FG-04.
 - **E2E**: jalankan [UF-BIL-001](USER-FLOWS.md) sebagai pemilik; pastikan sisa kuota memakai hak paket periode aktif terlihat setelah pembacaan ulang.
@@ -22,3 +24,11 @@ Sumber skenario: [core.feature](bdd/core.feature). Hasil runtime belum tersedia.
 | K6-BIL-002 | K6 | US-BIL-002 | UF-BIL-002 | planned |
 
 Semua baris adalah rancangan uji. Bukti runtime belum tersedia. Ambang performa ditetapkan setelah baseline terukur.
+
+- UT-PLN-001, IT-PLN-001, E2E-PLN-001 · Versi harga lama tetap dapat diaudit dan paket tidak mengubah peran
+
+- UT-SUB-001, IT-SUB-001, E2E-SUB-001 · Periode aktif tidak bertumpuk dan perubahan paket berlaku pada waktu efektif
+
+- UT-PAY-001, IT-PAY-001, E2E-PAY-001 · Callback sah ganda atau terlambat tidak menggandakan pembayaran
+
+- UT-MTR-001, IT-MTR-001, E2E-MTR-001 · Permintaan serentak tidak melampaui batas dan retry dihitung sekali

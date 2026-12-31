@@ -1,5 +1,7 @@
 # FG-27 · Aturan bisnis
 
+USER mengelola satu bisnis. Server menetapkan business_id dari sesi aktif. Tolak akses lintas bisnis sebelum membaca atau menulis.
+
 ## BR-KGR-001
 
 Jika simpul tujuan sudah diarsipkan, hentikan proses pada `candidate`. Jangan terbitkan `knowledge_graph.verified.v1`.

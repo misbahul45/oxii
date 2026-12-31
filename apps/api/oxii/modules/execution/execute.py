@@ -44,6 +44,11 @@ class Execute(Command):
         decision_id = require_approval(proposal, approval, now=ctx.now)
         if decision_id != bound_id:
             raise ForbiddenError("Approval identity mismatch")
+        return await self._apply_price(ctx, record, proposal, decision_id)
+
+    async def _apply_price(
+        self, ctx: Context, record: dict[str, Any], proposal: Proposal, decision_id: UUID
+    ) -> dict[str, Any]:
         product_id = UUID(str(record["product_id"]))
         price_row = await ctx.get("product_price", product_id)
         if (

@@ -1,5 +1,7 @@
 # FG-02 · Resend auth email delivery
 
+Pendaftaran publik selalu USER. ADMIN diprovisikan secara internal.
+
 Modul `apps/api/oxii/infrastructure/auth_mail.py` mengirim email verifikasi dan
 pengaturan ulang kata sandi melalui HTTPS API Resend untuk TASK-AUT-001 dan
 alur verifikasi email FG-02.

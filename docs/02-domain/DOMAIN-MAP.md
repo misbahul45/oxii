@@ -1,5 +1,7 @@
 # DOMAIN-MAP
 
+**Arsip sebelum [ADR-008](../03-architecture/TWO-ROLE-SAAS-ARCHITECTURE.md).** Gunakan [alokasi aktif](../10-project-management/MASTER-TASK-ALLOCATION.md) untuk PIC dan [registri dependensi](../registry/dependencies.json) untuk integrasi. Persona bisnis di bawah tidak memberikan hak akun.
+
 - **FG-01** · membuka ringkasan produk · fondasi
 - **FG-02** · mendaftarkan email dan sandi · fondasi
 - **FG-03** · mengonfirmasi jenis usaha dan target omzet · FG-04

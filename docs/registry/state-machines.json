@@ -29,7 +29,9 @@
     "start": "unselected",
     "end": "active",
     "table": "tenants",
-    "api": "API-WSP-001"
+    "api": "API-WSP-001",
+    "lifecycle": "RETIRED",
+    "reason": "Satu USER mengelola satu bisnis tanpa pemilihan, undangan atau penugasan staf."
   },
   {
     "id": "SM-CMD-001",
@@ -261,7 +263,9 @@
     "start": "draft",
     "end": "invited",
     "table": "invitations",
-    "api": "API-TEM-001"
+    "api": "API-TEM-001",
+    "lifecycle": "RETIRED",
+    "reason": "Satu USER mengelola satu bisnis tanpa pemilihan, undangan atau penugasan staf."
   },
   {
     "id": "SM-POL-001",
@@ -398,5 +402,135 @@
     "end": "adjusted",
     "table": "stock_balances",
     "api": "API-INV-004"
+  },
+  {
+    "id": "SM-IDN-001",
+    "feature": "FG-02",
+    "start": "requested",
+    "end": "verified",
+    "api": "API-IDN-001"
+  },
+  {
+    "id": "SM-SES-001",
+    "feature": "FG-02",
+    "start": "requested",
+    "end": "verified",
+    "api": "API-SES-001"
+  },
+  {
+    "id": "SM-BIZ-001",
+    "feature": "FG-04",
+    "start": "requested",
+    "end": "verified",
+    "api": "API-BIZ-001"
+  },
+  {
+    "id": "SM-PRF-001",
+    "feature": "FG-04",
+    "start": "requested",
+    "end": "verified",
+    "api": "API-PRF-001"
+  },
+  {
+    "id": "SM-ISO-001",
+    "feature": "FG-04",
+    "start": "requested",
+    "end": "verified",
+    "api": "API-ISO-001"
+  },
+  {
+    "id": "SM-PLN-001",
+    "feature": "FG-37",
+    "start": "requested",
+    "end": "verified",
+    "api": "API-PLN-001"
+  },
+  {
+    "id": "SM-SUB-001",
+    "feature": "FG-37",
+    "start": "TRIALING",
+    "end": "EXPIRED",
+    "api": "API-SUB-001",
+    "table": "subscriptions",
+    "transitions": {
+      "TRIALING": [
+        "PENDING_PAYMENT",
+        "EXPIRED",
+        "CANCELED"
+      ],
+      "PENDING_PAYMENT": [
+        "ACTIVE",
+        "EXPIRED",
+        "CANCELED"
+      ],
+      "ACTIVE": [
+        "PAST_DUE",
+        "CANCELED",
+        "EXPIRED"
+      ],
+      "PAST_DUE": [
+        "ACTIVE",
+        "GRACE_PERIOD",
+        "EXPIRED"
+      ],
+      "GRACE_PERIOD": [
+        "ACTIVE",
+        "EXPIRED",
+        "CANCELED"
+      ],
+      "CANCELED": [
+        "EXPIRED"
+      ],
+      "EXPIRED": []
+    }
+  },
+  {
+    "id": "SM-PAY-001",
+    "feature": "FG-37",
+    "start": "requested",
+    "end": "verified",
+    "api": "API-PAY-001"
+  },
+  {
+    "id": "SM-MTR-001",
+    "feature": "FG-37",
+    "start": "requested",
+    "end": "verified",
+    "api": "API-MTR-001"
+  },
+  {
+    "id": "SM-ACC-001",
+    "feature": "FG-39",
+    "start": "requested",
+    "end": "verified",
+    "api": "API-ACC-001"
+  },
+  {
+    "id": "SM-ADJ-001",
+    "feature": "FG-39",
+    "start": "requested",
+    "end": "verified",
+    "api": "API-ADJ-001"
+  },
+  {
+    "id": "SM-TKT-001",
+    "feature": "FG-38",
+    "start": "requested",
+    "end": "verified",
+    "api": "API-TKT-001"
+  },
+  {
+    "id": "SM-CTX-001",
+    "feature": "FG-06",
+    "start": "requested",
+    "end": "verified",
+    "api": "API-CTX-001"
+  },
+  {
+    "id": "SM-EVL-001",
+    "feature": "FG-06",
+    "start": "requested",
+    "end": "verified",
+    "api": "API-EVL-001"
   }
 ]

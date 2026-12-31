@@ -69,6 +69,15 @@ afterEach(() => {
 })
 
 describe('PersonalizationPage', () => {
+  it('refreshes business context without offering a workspace switch', async () => {
+    const refetch = vi.fn()
+    useCurrentWorkspaceMock.mockReturnValue({ data: undefined, error: null, refetch })
+    render(<PersonalizationPage />)
+    expect(screen.queryByRole('link')).toBeNull()
+    await userEvent.click(screen.getByRole('button', { name: 'Coba lagi' }))
+    expect(refetch).toHaveBeenCalledOnce()
+  })
+
   it('reorders cards with keyboard-accessible controls and saves', async () => {
     const user = userEvent.setup()
     render(<PersonalizationPage />)

@@ -1,5 +1,7 @@
 # FG-26 · KNOWLEDGE BASE AND RAG
 
+USER mengelola satu bisnis. Server menetapkan business_id dari sesi aktif. Tolak akses lintas bisnis sebelum membaca atau menulis.
+
 Sebagai editor, saya ingin menerbitkan revisi panduan retur, agar pencarian mengutip versi yang diterbitkan.
 
 **Fase:** 4 · **Prioritas:** P0 · **Status:** spesifikasi draft

@@ -1,5 +1,7 @@
 # FG-38 · Rencana pengujian
 
+USER membuka tiket sendiri. ADMIN membalas melalui akses terbatas.
+
 - **Unit**: validasi membuka tiket dengan kode insiden, aturan BR-SUP-001, konflik versi, dan idempotency key.
 - **Integrasi**: constraint persistence, isolasi tenant, transaksi atomik, dan dependensi FG-36.
 - **E2E**: jalankan [UF-SUP-001](USER-FLOWS.md) sebagai anggota; pastikan tiket memiliki nomor pelacakan tanpa akses otomatis ke data terlihat setelah pembacaan ulang.
@@ -22,3 +24,5 @@ Sumber skenario: [core.feature](bdd/core.feature). Hasil runtime belum tersedia.
 | K6-SUP-002 | K6 | US-SUP-002 | UF-SUP-002 | planned |
 
 Semua baris adalah rancangan uji. Bukti runtime belum tersedia. Ambang performa ditetapkan setelah baseline terukur.
+
+- UT-TKT-001, IT-TKT-001, E2E-TKT-001 · Hanya pembuka tiket dapat membaca balasan dan lampiran telah disaring

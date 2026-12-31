@@ -443,7 +443,6 @@ function KnowledgeLibrary({
   readWorkspaceSlug: string | undefined
 }) {
   const activeWorkspaceSlug = workspaceQuery.data?.workspace_slug
-  const membershipRole = workspaceQuery.data?.membership_role
   const [searchInput, setSearchInput] = useState('')
   const [query, setQuery] = useState('')
   const [offset, setOffset] = useState(0)
@@ -480,7 +479,7 @@ function KnowledgeLibrary({
     return (
       <main className="flex flex-1 flex-col items-center justify-center py-12">
         <Loader2 className="size-6 animate-spin text-primary" aria-hidden="true" />
-        <p role="status">Memuat ruang kerja…</p>
+        <p role="status">Memuat bisnis…</p>
       </main>
     )
   }
@@ -490,13 +489,13 @@ function KnowledgeLibrary({
       <main className="flex-1 p-6">
         <div className="mx-auto max-w-3xl">
           <ErrorState
-            title="Ruang kerja aktif tidak tersedia"
+            title="Bisnis belum dapat dimuat"
             description={errorMessage(
               workspaceQuery.error,
-              'Pilih ruang kerja aktif terlebih dahulu sebelum membuka pengetahuan.',
+              'Muat ulang data bisnis dari sesi Anda.',
             )}
-            retryHref="/workspaces/switch"
-            retryLabel="Ganti ruang kerja"
+            onRetry={() => workspaceQuery.refetch()}
+            retryLabel="Coba lagi"
           />
         </div>
       </main>
@@ -508,14 +507,10 @@ function KnowledgeLibrary({
       <main className="flex-1 p-6">
         <div className="mx-auto max-w-3xl">
           <ErrorState
-            title="Peran ruang kerja tidak diizinkan"
-            description={
-              membershipRole
-                ? `Peran ${membershipRole} tidak dapat membaca atau menerbitkan dokumen pengetahuan. Hanya pemilik dan editor yang diizinkan.`
-                : 'Peran ruang kerja tidak terbaca dari sesi aktif. Hanya pemilik dan editor yang diizinkan.'
-            }
-            retryHref="/workspaces/switch"
-            retryLabel="Ganti ruang kerja"
+            title="Akses pengetahuan tidak tersedia"
+            description="Periksa sesi Anda lalu coba muat ulang dokumen bisnis."
+            onRetry={() => workspaceQuery.refetch()}
+            retryLabel="Coba lagi"
           />
         </div>
       </main>
@@ -526,7 +521,7 @@ function KnowledgeLibrary({
     <main className="flex flex-1 flex-col gap-6 p-6">
       <PageHeader
         title="Pengetahuan"
-        description={`Dokumen terbit untuk ruang kerja ${workspaceQuery.data?.name ?? activeWorkspaceSlug}. Pencarian mengutip versi yang diterbitkan.`}
+        description={`Dokumen terbit untuk bisnis ${workspaceQuery.data?.name ?? activeWorkspaceSlug}. Pencarian mengutip versi yang diterbitkan.`}
       />
 
       <Card>

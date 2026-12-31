@@ -1,5 +1,7 @@
 # FG-39 · Dependensi
 
+ADMIN mengelola platform dengan audit. Isi bisnis memerlukan akses dukungan terbatas.
+
 ## Hard gate
 
 FG-38

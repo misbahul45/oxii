@@ -1,5 +1,7 @@
 # FG-01 · Aturan bisnis
 
+Pengunjung melihat harga per bisnis. Pendaftaran selalu menghasilkan USER.
+
 ## BR-PUB-001
 
 Jika tautan tujuan tidak tersedia, hentikan proses pada `public`. Jangan terbitkan `public_discovery.published.v1`.

@@ -1,5 +1,7 @@
 # FG-20 · PROACTIVE INTELLIGENCE
 
+USER mengelola satu bisnis. Server menetapkan business_id dari sesi aktif. Tolak akses lintas bisnis sebelum membaca atau menulis.
+
 Sebagai pemilik, saya ingin meninjau sinyal penurunan omzet, agar peringatan menunjukkan nilai awal dan selisih.
 
 **Fase:** 5 · **Prioritas:** P0 · **Status:** spesifikasi draft

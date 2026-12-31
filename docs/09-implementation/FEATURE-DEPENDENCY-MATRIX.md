@@ -1,5 +1,7 @@
 # Matriks dependency fitur
 
+**Arsip sebelum [ADR-008](../03-architecture/TWO-ROLE-SAAS-ARCHITECTURE.md).** Gunakan [alokasi aktif](../10-project-management/MASTER-TASK-ALLOCATION.md) untuk PIC dan [registri dependensi](../registry/dependencies.json) untuk integrasi. Persona bisnis di bawah tidak memberikan hak akun.
+
 Field edge yang canonical adalah provider, capability, data, contract, alasan, readiness, fallback, paralelisme, status penghambat dan status provider di [dependencies.json](../registry/dependencies.json). Tabel ini hanya indeks relasi. Hard edge memblokir alur inti consumer yang memakainya; contract edge hanya menahan wiring runtime pada pasangan tersebut.
 
 ## Hard dependency

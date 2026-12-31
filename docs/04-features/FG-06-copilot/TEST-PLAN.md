@@ -1,5 +1,7 @@
 # FG-06 · Rencana pengujian
 
+USER mengelola satu bisnis. Server menetapkan business_id dari sesi aktif. Tolak akses lintas bisnis sebelum membaca atau menulis.
+
 - **Unit**: validasi menanyakan kebijakan retur, aturan BR-COP-001, konflik versi, dan idempotency key.
 - **Integrasi**: constraint persistence, isolasi tenant, transaksi atomik, dan dependensi FG-26.
 - **E2E**: jalankan [UF-COP-001](USER-FLOWS.md) sebagai pemilik; pastikan jawaban mencantumkan kutipan dokumen aktif terlihat setelah pembacaan ulang.
@@ -35,3 +37,7 @@ Gunakan dua tenant sintetis A dan B. Keduanya memiliki dokumen berjudul sama. Ed
 | BDD-COP-004 | Ulangi permintaan dengan kunci idempotensi sama dan request ID baru. Selama akses tetap sah, hanya ada satu hasil dan satu efek. Setelah pencabutan, hasil lama tidak boleh melewati pemeriksaan izin. |
 
 UT-COP-001 memeriksa kecocokan kutipan dengan isi versi. IT-COP-001 memeriksa transaksi, perubahan akses dan retry terhadap penyedia asli. E2E-COP-001 memeriksa tampilan dan pembukaan sumber. K6-COP-001 menunggu beban serta ambang yang disepakati. Untuk UF-COP-002, uji sumber kosong dan dua sumber aktif yang bertentangan secara terpisah. Tampilkan keterbatasan bukti atau minta klarifikasi sesuai kontrak yang disepakati.
+
+- UT-CTX-001, IT-CTX-001, E2E-CTX-001 · Tolak ADMIN, akun nonaktif, bisnis asing, hak AI kosong dan kuota habis sebelum memanggil model
+
+- UT-EVL-001, IT-EVL-001, E2E-EVL-001 · Uji isolasi dua akun, batas iterasi, abstensi tanpa sumber dan pencegahan eksekusi mandiri

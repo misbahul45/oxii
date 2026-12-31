@@ -1,7 +1,9 @@
 # FG-34 · Rencana pengujian
 
+USER mengelola satu bisnis. Server menetapkan business_id dari sesi aktif. Tolak akses lintas bisnis sebelum membaca atau menulis.
+
 - **Unit**: validasi menetapkan batas persetujuan pengeluaran, aturan BR-POL-001, konflik versi, dan idempotency key.
-- **Integrasi**: constraint persistence, isolasi tenant, transaksi atomik, dan dependensi FG-33.
+- **Integrasi**: constraint persistence, isolasi tenant, transaksi atomik, dan dependensi FG-04.
 - **E2E**: jalankan [UF-POL-001](USER-FLOWS.md) sebagai pemilik; pastikan versi kebijakan baru berlaku untuk usulan berikutnya terlihat setelah pembacaan ulang.
 - **Keamanan**: aktor tanpa izin/tenant salah tidak mendapat data atau efek samping.
 - **Performa**: tentukan baseline dan volume realistis sebelum ambang p95; angka target belum dibuktikan.

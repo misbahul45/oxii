@@ -1,5 +1,7 @@
 # FG-15 · Aturan bisnis
 
+USER mengelola satu bisnis. Server menetapkan business_id dari sesi aktif. Tolak akses lintas bisnis sebelum membaca atau menulis.
+
 ## BR-PUR-001
 
 Jika kuantitas bernilai nol, hentikan proses pada `draft`. Jangan terbitkan `procurement.ordered.v1`.

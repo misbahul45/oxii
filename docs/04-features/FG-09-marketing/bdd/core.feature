@@ -3,20 +3,20 @@ Feature: menyusun kampanye dengan batas biaya
 
   @BDD-CAM-001 @UF-CAM-001 @positive @e2e @R1 @P0
   Scenario: menyusun kampanye dengan batas biaya
-    Given pemasar memiliki izin dan prasyarat yang valid
+    Given USER memiliki izin dan prasyarat yang valid
     When pemasar menyusun kampanye dengan batas biaya
     Then draf memuat sasaran tanpa mengirim pesan
 
   @BDD-CAM-002 @UF-CAM-001 @negative @boundary @R1 @P0
   Scenario: biaya melebihi batas
-    Given pemasar mencoba menyusun kampanye dengan batas biaya
+    Given USER mencoba menyusun kampanye dengan batas biaya
     And biaya melebihi batas
     When sistem memvalidasi operasi
     Then kondisi sebelumnya tetap utuh dan penolakan dapat ditindaklanjuti
 
   @BDD-CAM-003 @UF-CAM-001 @authorization @tenant @R1 @P0
   Scenario: akses tidak berwenang
-    Given pemasar tidak berwenang untuk objek atau tenant yang diminta
+    Given USER tidak berwenang untuk objek atau tenant yang diminta
     When pemasar menyusun kampanye dengan batas biaya
     Then sistem menolak operasi tanpa efek samping atau kebocoran data
 
@@ -28,13 +28,13 @@ Feature: menyusun kampanye dengan batas biaya
 
   @BDD-CAM-005 @UF-CAM-002 @positive @R1 @P0
   Scenario: menyetujui kampanye sebelum penjadwalan
-    Given pemasar memiliki izin dan prasyarat yang valid
+    Given USER memiliki izin dan prasyarat yang valid
     When pemasar menyetujui kampanye sebelum penjadwalan
     Then kampanye hanya dijadwalkan setelah tinjauan dan pemeriksaan anggaran
 
   @BDD-CAM-006 @UF-CAM-002 @negative @boundary @recovery @R1 @P0
   Scenario: anggaran terlampaui atau konten belum ditinjau
-    Given pemasar mencoba menyetujui kampanye sebelum penjadwalan
+    Given USER mencoba menyetujui kampanye sebelum penjadwalan
     And anggaran terlampaui atau konten belum ditinjau
     When sistem memvalidasi operasi
     Then kondisi sebelumnya tetap utuh dan penolakan dapat ditindaklanjuti

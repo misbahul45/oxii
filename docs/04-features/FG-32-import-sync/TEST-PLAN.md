@@ -1,5 +1,7 @@
 # FG-32 · Rencana pengujian
 
+USER mengelola satu bisnis. Server menetapkan business_id dari sesi aktif. Tolak akses lintas bisnis sebelum membaca atau menulis.
+
 - **Unit**: validasi memeriksa baris impor SKU, aturan BR-SYN-001, konflik versi, dan idempotency key.
 - **Integrasi**: constraint persistence, isolasi tenant, transaksi atomik, dan dependensi FG-13.
 - **E2E**: jalankan [UF-SYN-001](USER-FLOWS.md) sebagai operator; pastikan pratinjau memisahkan konflik sebelum penerapan terlihat setelah pembacaan ulang.

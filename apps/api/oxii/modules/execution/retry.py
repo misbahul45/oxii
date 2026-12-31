@@ -43,6 +43,8 @@ class Retry(RetryInput, Command):
         selected = next(row for row in serialized if row["status"] == "retrying")
         if record["status"] != "failed" or selected["name"] != "verify_price":
             raise ValueError("Only a failed price verification can resume safely")
+        if selected.get("failure_class", "transient") != "transient":
+            raise ValueError("Only transient verification errors are retryable")
         price = await ctx.get("product_price", UUID(record["result"]["product_id"]))
         if not price["active"] or price["amount"] != record["result"]["to_amount"]:
             raise ValueError("Price verification failed")

@@ -1,8 +1,13 @@
 # FG-05 · Spesifikasi produk
 
+USER mengelola satu bisnis. Server menetapkan business_id dari sesi aktif. Tolak akses lintas bisnis sebelum membaca atau menulis.
+
+- TASK-CMD-001 · D2 · kartu omzet menyertakan periode dan sumber
+- TASK-CMD-002 · D2 · ringkasan menampilkan periode, zona waktu, dan sumber metrik yang dipilih
+
 ## Masalah dan hasil
 
-pemilik perlu memilih periode ringkasan penjualan. Hasil yang harus diamati adalah **kartu omzet menyertakan periode dan sumber**. Fitur bekerja pada tenant aktif dan menyatakan bila data tidak cukup atau berubah.
+USER perlu memilih periode ringkasan penjualan. Hasil yang harus diamati adalah **kartu omzet menyertakan periode dan sumber**. Fitur bekerja pada tenant aktif dan menyatakan bila data tidak cukup atau berubah.
 
 ## Alur dan batas
 

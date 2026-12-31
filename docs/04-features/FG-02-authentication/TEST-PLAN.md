@@ -1,5 +1,7 @@
 # FG-02 · Rencana pengujian
 
+Pendaftaran publik selalu USER. ADMIN diprovisikan secara internal.
+
 - **Unit**: validasi mendaftarkan email dan sandi, aturan BR-AUT-001, konflik versi, dan idempotency key.
 - **Integrasi**: constraint persistence, isolasi tenant, transaksi atomik, dan dependensi tidak ada prasyarat fitur bisnis.
 - **E2E**: jalankan alur terdaftar sebagai pemilik; pastikan hasil terlihat setelah pembacaan ulang.
@@ -57,3 +59,7 @@ Setelah Prettier memformat 12 komponen landing dan `globals.css`, `bun run check
 Keenam alur berada pada branch TASK-AUT-001 yang belum di-commit. Pemilik perlu meninjau pembagian perubahan per cerita. Sesi lama tanpa identitas sesi server memerlukan login ulang.
 
 Sebelum rilis, verifikasi domain pengirim dan kunci produksi sesuai [panduan Resend](RESEND.md). Jadwalkan callback QStash bertanda tangan ke `POST /internal/auth/deliveries/retry` untuk memulihkan pengiriman tertunda. Pengiriman nyata dan penjadwalan produksi belum diuji.
+
+- UT-IDN-001, IT-IDN-001, E2E-IDN-001 · ADMIN hanya melalui provisioning internal, anggota lama tanpa kepemilikan dikarantina
+
+- UT-SES-001, IT-SES-001, E2E-SES-001 · Token lama ditolak dan seed berulang tidak membuat bisnis tambahan

@@ -51,6 +51,15 @@ afterEach(() => {
 })
 
 describe('KnowledgeGraphPage', () => {
+  it('retries the current business without offering a switch', async () => {
+    const refetch = vi.fn()
+    useCurrentWorkspaceMock.mockReturnValue({ data: undefined, error: null, refetch })
+    render(<KnowledgeGraphPage />)
+    expect(screen.queryByRole('link')).toBeNull()
+    await userEvent.click(screen.getByRole('button', { name: 'Coba lagi' }))
+    expect(refetch).toHaveBeenCalledOnce()
+  })
+
   it('links a product to an active knowledge version', async () => {
     const user = userEvent.setup()
     render(<KnowledgeGraphPage />)
@@ -74,10 +83,7 @@ describe('KnowledgeGraphPage', () => {
     const user = userEvent.setup()
     render(<KnowledgeGraphPage />)
     await user.type(screen.getByLabelText('ID versi sumber'), VERSION_ID)
-    await user.type(
-      screen.getByLabelText('ID kandidat produk'),
-      `${PRODUCT_ID}\n${PRODUCT_B}`,
-    )
+    await user.type(screen.getByLabelText('ID kandidat produk'), `${PRODUCT_ID}\n${PRODUCT_B}`)
     await user.type(screen.getByLabelText('ID produk terpilih'), PRODUCT_B)
     await user.click(screen.getByRole('button', { name: /selesaikan entitas/i }))
     expect(resolveMutateMock).toHaveBeenCalledWith(

@@ -1,8 +1,13 @@
 # FG-17 · Spesifikasi produk
 
+USER mengelola satu bisnis. Server menetapkan business_id dari sesi aktif. Tolak akses lintas bisnis sebelum membaca atau menulis.
+
+- TASK-ANA-001 · D2 · hasil mengecualikan pesanan batal
+- TASK-ANA-002 · D2 · perbandingan mencantumkan periode, zona waktu, sumber, dan perubahan nilai
+
 ## Masalah dan hasil
 
-analis perlu menghitung omzet pesanan terpenuhi per hari. Hasil yang harus diamati adalah **hasil mengecualikan pesanan batal**. Fitur bekerja pada tenant aktif dan menyatakan bila data tidak cukup atau berubah.
+USER perlu menghitung omzet pesanan terpenuhi per hari. Hasil yang harus diamati adalah **hasil mengecualikan pesanan batal**. Fitur bekerja pada tenant aktif dan menyatakan bila data tidak cukup atau berubah.
 
 ## Alur dan batas
 

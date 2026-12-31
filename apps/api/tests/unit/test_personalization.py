@@ -36,9 +36,7 @@ class FakeContext:
 @pytest.mark.asyncio
 async def test_save_preferences_persists_user_scoped_order() -> None:
     ctx = FakeContext(USER)
-    command = SavePreferences(
-        workspace_slug="toko-maju", card_order=ORDER, density="compact"
-    )
+    command = SavePreferences(workspace_slug="toko-maju", card_order=ORDER, density="compact")
     result = await command.apply(ctx)
     assert result["card_order"] == ORDER
     assert result["density"] == "compact"

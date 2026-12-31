@@ -1,5 +1,7 @@
 # FG-05 · Rencana pengujian
 
+USER mengelola satu bisnis. Server menetapkan business_id dari sesi aktif. Tolak akses lintas bisnis sebelum membaca atau menulis.
+
 - **Unit**: validasi memilih periode ringkasan penjualan, aturan BR-CMD-001, konflik versi, dan idempotency key.
 - **Integrasi**: constraint persistence, isolasi tenant, transaksi atomik, dan dependensi FG-17.
 - **E2E**: jalankan [UF-CMD-001](USER-FLOWS.md) sebagai pemilik; pastikan kartu omzet menyertakan periode dan sumber terlihat setelah pembacaan ulang.

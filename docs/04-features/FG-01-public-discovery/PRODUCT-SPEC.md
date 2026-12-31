@@ -1,5 +1,10 @@
 # FG-01 · Spesifikasi produk
 
+Pengunjung melihat harga per bisnis. Pendaftaran selalu menghasilkan USER.
+
+- TASK-PUB-001 · D2 · tautan pendaftaran tampil tanpa sesi
+- TASK-PUB-002 · D2 · tautan panduan dan privasi tampil tanpa sesi
+
 ## Masalah dan hasil
 
 pengunjung perlu membuka ringkasan produk. Hasil yang harus diamati adalah **tautan pendaftaran tampil tanpa sesi**. Halaman bekerja tanpa login atau tenant, dan tidak membaca data privat.

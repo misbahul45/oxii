@@ -1,6 +1,8 @@
 # Registri alur pengguna
 
-Indeks ini memuat 87 alur pengguna usulan. [Registry machine-readable](../registry/user-flows.json) menjadi sumber canonical. Entri flow adalah rencana, bukan bukti perilaku yang sudah diimplementasikan.
+Tabel di bawah adalah baseline historis untuk 87 alur usulan. [Registry machine-readable](../registry/user-flows.json) tetap menjadi sumber canonical dan tidak diubah oleh dokumen ini. Gunakan [alur pengguna dua peran](TWO-ROLE-USER-FLOWS.md) sebagai acuan produk aktif.
+
+Dokumen target mensuperses actor dan goal lama yang bertentangan. `UF-WSP-001`, `UF-WSP-002`, `UF-TEM-001`, `UF-TEM-002`, dan `UF-INB-002` berstatus retired pada target. ID lama dipertahankan untuk traceability. Seluruh entri tetap merupakan rencana atau riwayat, bukan bukti perilaku runtime.
 
 | id | feature | actor | route | goal | result |
 |---|---|---|---|---|---|

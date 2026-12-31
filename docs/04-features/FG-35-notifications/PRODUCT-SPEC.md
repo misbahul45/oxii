@@ -1,8 +1,13 @@
 # FG-35 · Spesifikasi produk
 
+USER mengelola satu bisnis. Server menetapkan business_id dari sesi aktif. Tolak akses lintas bisnis sebelum membaca atau menulis.
+
+- TASK-NTF-001 · D1 · jumlah belum dibaca berkurang sekali
+- TASK-NTF-002 · D1 · hanya kategori terpilih yang dikirim dan preferensi tersimpan per pengguna
+
 ## Masalah dan hasil
 
-anggota perlu menandai pemberitahuan sebagai dibaca. Hasil yang harus diamati adalah **jumlah belum dibaca berkurang sekali**. Fitur bekerja pada tenant aktif dan menyatakan bila data tidak cukup atau berubah.
+USER perlu menandai pemberitahuan sebagai dibaca. Hasil yang harus diamati adalah **jumlah belum dibaca berkurang sekali**. Fitur bekerja pada tenant aktif dan menyatakan bila data tidak cukup atau berubah.
 
 ## Alur dan batas
 

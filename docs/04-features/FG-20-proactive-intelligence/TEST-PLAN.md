@@ -1,5 +1,7 @@
 # FG-20 · Rencana pengujian
 
+USER mengelola satu bisnis. Server menetapkan business_id dari sesi aktif. Tolak akses lintas bisnis sebelum membaca atau menulis.
+
 - **Unit**: validasi meninjau sinyal penurunan omzet, aturan BR-SIG-001, konflik versi, dan idempotency key.
 - **Integrasi**: constraint persistence, isolasi tenant, transaksi atomik, dan dependensi FG-17.
 - **E2E**: jalankan [UF-SIG-001](USER-FLOWS.md) sebagai pemilik; pastikan peringatan menunjukkan nilai awal dan selisih terlihat setelah pembacaan ulang.

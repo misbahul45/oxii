@@ -1,5 +1,7 @@
 # FG-26 · Aturan bisnis
 
+USER mengelola satu bisnis. Server menetapkan business_id dari sesi aktif. Tolak akses lintas bisnis sebelum membaca atau menulis.
+
 ## BR-KNO-001
 
 Jika dokumen sumber kosong, hentikan proses pada `draft`. Jangan terbitkan `knowledge.published.v1`.

@@ -1,5 +1,7 @@
 # FG-37 · BILLING, SUBSCRIPTIONS AND RESOURCE MANAGEMENT
 
+USER mengelola satu bisnis. Server menetapkan business_id dari sesi aktif. Tolak akses lintas bisnis sebelum membaca atau menulis.
+
 Sebagai pemilik, saya ingin memeriksa konsumsi kuota bulanan, agar sisa kuota memakai hak paket periode aktif.
 
 **Fase:** 8 · **Prioritas:** P0 · **Status:** spesifikasi draft

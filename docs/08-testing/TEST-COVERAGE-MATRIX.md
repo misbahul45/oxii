@@ -13,12 +13,12 @@ IDs di bawah adalah cakupan yang direncanakan dan tercatat di feature test plan.
 | k6 | `K6-{domain}-001` | rencana; tidak ada business workload script aktif yang dijalankan |
 | AI evaluation | `AI-001` dst. | corpus spesifikasi; belum ada scorecard model produksi |
 
-Matriks feature di bawah menghubungkan setiap FG ke ID test plan. Penanggung jawab feature harus memperbarui status serta tautan evidence setelah test nyata tersedia.
+Gunakan [matriks regresi dua peran](TWO-ROLE-REGRESSION-AND-E2E.md) untuk cakupan target `ADMIN`/`USER`, satu bisnis, subscription, admin, dan PM AI. Matriks feature di bawah mempertahankan baseline historis dan menghubungkan setiap FG ke ID test plan lama. Penanggung jawab feature harus memperbarui status serta tautan evidence setelah test nyata tersedia.
 
 - [FG-01](../04-features/FG-01-public-discovery/TEST-PLAN.md) · UT-PUB-001, IT-PUB-001, E2E-PUB-001, K6-PUB-001
 - [FG-02](../04-features/FG-02-authentication/TEST-PLAN.md) · UT-AUT-001, IT-AUT-001, E2E-AUT-001, K6-AUT-001
 - [FG-03](../04-features/FG-03-onboarding/TEST-PLAN.md) · UT-ONB-001, IT-ONB-001, E2E-ONB-001, K6-ONB-001
-- [FG-04](../04-features/FG-04-workspace/TEST-PLAN.md) · UT-WSP-001, IT-WSP-001, E2E-WSP-001, K6-WSP-001
+- [FG-04](../04-features/FG-04-workspace/TEST-PLAN.md) · baseline workspace retired; cakupan target memakai REG-D1-003 sampai REG-D1-005 dan REG-DB-002
 - [FG-05](../04-features/FG-05-command-center/TEST-PLAN.md) · UT-CMD-001, IT-CMD-001, E2E-CMD-001, K6-CMD-001
 - [FG-06](../04-features/FG-06-copilot/TEST-PLAN.md) · UT-COP-001, IT-COP-001, E2E-COP-001, K6-COP-001
 - [FG-07](../04-features/FG-07-strategy/TEST-PLAN.md) · UT-STR-001, IT-STR-001, E2E-STR-001, K6-STR-001
@@ -47,7 +47,7 @@ Matriks feature di bawah menghubungkan setiap FG ke ID test plan. Penanggung jaw
 - [FG-30](../04-features/FG-30-learning/TEST-PLAN.md) · UT-LRN-001, IT-LRN-001, E2E-LRN-001, K6-LRN-001
 - [FG-31](../04-features/FG-31-integrations/TEST-PLAN.md) · UT-INT-001, IT-INT-001, E2E-INT-001, K6-INT-001
 - [FG-32](../04-features/FG-32-import-sync/TEST-PLAN.md) · UT-SYN-001, IT-SYN-001, E2E-SYN-001, K6-SYN-001
-- [FG-33](../04-features/FG-33-team/TEST-PLAN.md) · UT-TEM-001, IT-TEM-001, E2E-TEM-001, K6-TEM-001
+- [FG-33](../04-features/FG-33-team/TEST-PLAN.md) · baseline team retired; regression aktif membuktikan undangan, membership, dan role assignment tidak tersedia
 - [FG-34](../04-features/FG-34-automation-policy/TEST-PLAN.md) · UT-POL-001, IT-POL-001, E2E-POL-001, K6-POL-001
 - [FG-35](../04-features/FG-35-notifications/TEST-PLAN.md) · UT-NTF-001, IT-NTF-001, E2E-NTF-001, K6-NTF-001
 - [FG-36](../04-features/FG-36-settings-security/TEST-PLAN.md) · UT-SEC-001, IT-SEC-001, E2E-SEC-001, K6-SEC-001

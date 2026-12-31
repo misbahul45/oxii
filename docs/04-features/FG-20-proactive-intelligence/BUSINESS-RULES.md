@@ -1,5 +1,7 @@
 # FG-20 · Aturan bisnis
 
+USER mengelola satu bisnis. Server menetapkan business_id dari sesi aktif. Tolak akses lintas bisnis sebelum membaca atau menulis.
+
 ## BR-SIG-001
 
 Jika periode pembanding kosong, hentikan proses pada `detected`. Jangan terbitkan `proactive_intelligence.reviewed.v1`.

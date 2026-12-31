@@ -1,8 +1,13 @@
 # FG-31 · Spesifikasi produk
 
+USER mengelola satu bisnis. Server menetapkan business_id dari sesi aktif. Tolak akses lintas bisnis sebelum membaca atau menulis.
+
+- TASK-INT-001 · D3 · koneksi mencatat cakupan dan waktu persetujuan
+- TASK-INT-002 · D3 · rujukan kredensial dicabut dan sinkronisasi berikutnya berhenti
+
 ## Masalah dan hasil
 
-pemilik perlu mengizinkan koneksi baca katalog. Hasil yang harus diamati adalah **koneksi mencatat cakupan dan waktu persetujuan**. Fitur bekerja pada tenant aktif dan menyatakan bila data tidak cukup atau berubah.
+USER perlu mengizinkan koneksi baca katalog. Hasil yang harus diamati adalah **koneksi mencatat cakupan dan waktu persetujuan**. Fitur bekerja pada tenant aktif dan menyatakan bila data tidak cukup atau berubah.
 
 ## Alur dan batas
 

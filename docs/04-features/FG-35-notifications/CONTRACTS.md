@@ -1,5 +1,7 @@
 # FG-35 · CONTRACTS
 
+USER mengelola satu bisnis. Server menetapkan business_id dari sesi aktif. Tolak akses lintas bisnis sebelum membaca atau menulis.
+
 Usulan API-NTF-001 · `POST /api/v1/notifications/requests`. Masukan untuk menandai pemberitahuan sebagai dibaca mengikuti [alur](USER-FLOWS.md). Kembalikan status `read` dan request ID. Konflik versi menghasilkan 409, akses ditolak 403. EVT-NTF-001 · `notifications.read.v1` membawa ID korelasi dan versi tanpa isi sensitif.
 
 ## Kontrak yang direncanakan

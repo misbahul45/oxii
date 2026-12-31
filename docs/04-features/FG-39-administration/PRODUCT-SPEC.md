@@ -1,8 +1,15 @@
 # FG-39 · Spesifikasi produk
 
+ADMIN mengelola platform dengan audit. Isi bisnis memerlukan akses dukungan terbatas.
+
+- TASK-ADM-001 · D3 · jejak audit memuat alasan dan masa berlaku akses
+- TASK-ADM-002 · D3 · akses berakhir dan setiap penggunaan dapat diaudit
+- TASK-ACC-001 · D3 · Suspensi mencabut sesi dan pemulihan tercatat tanpa akses isi bisnis
+- TASK-ADJ-001 · D3 · Perubahan menyimpan alasan, nilai sebelum dan sesudah serta pelaku
+
 ## Masalah dan hasil
 
-administrator perlu meninjau permintaan akses dukungan terbatas. Hasil yang harus diamati adalah **jejak audit memuat alasan dan masa berlaku akses**. Fitur bekerja pada tenant aktif dan menyatakan bila data tidak cukup atau berubah.
+ADMIN perlu meninjau permintaan akses dukungan terbatas. Hasil yang harus diamati adalah **jejak audit memuat alasan dan masa berlaku akses**. Fitur bekerja pada tenant aktif dan menyatakan bila data tidak cukup atau berubah.
 
 ## Alur dan batas
 

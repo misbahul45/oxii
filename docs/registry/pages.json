@@ -21,7 +21,9 @@
     "id": "PG-WSP-001",
     "feature": "FG-04",
     "route": "/workspace",
-    "flow": "UF-WSP-001"
+    "flow": "UF-WSP-001",
+    "lifecycle": "RETIRED",
+    "reason": "Satu USER mengelola satu bisnis tanpa pemilihan, undangan atau penugasan staf."
   },
   {
     "id": "PG-CMD-001",
@@ -195,7 +197,9 @@
     "id": "PG-TEM-001",
     "feature": "FG-33",
     "route": "/team",
-    "flow": "UF-TEM-001"
+    "flow": "UF-TEM-001",
+    "lifecycle": "RETIRED",
+    "reason": "Satu USER mengelola satu bisnis tanpa pemilihan, undangan atau penugasan staf."
   },
   {
     "id": "PG-POL-001",
@@ -259,7 +263,9 @@
     "feature": "FG-04",
     "route": "/workspaces/{workspace_id}/switch",
     "flow": "UF-WSP-002",
-    "status": "PROPOSED"
+    "status": "PROPOSED",
+    "lifecycle": "RETIRED",
+    "reason": "Satu USER mengelola satu bisnis tanpa pemilihan, undangan atau penugasan staf."
   },
   {
     "id": "PG-CMD-002",
@@ -308,7 +314,9 @@
     "feature": "FG-11",
     "route": "/leads/{lead_id}/assignment",
     "flow": "UF-INB-002",
-    "status": "PROPOSED"
+    "status": "PROPOSED",
+    "lifecycle": "RETIRED",
+    "reason": "Satu USER mengelola satu bisnis tanpa pemilihan, undangan atau penugasan staf."
   },
   {
     "id": "PG-CUS-002",
@@ -462,7 +470,9 @@
     "feature": "FG-33",
     "route": "/team/members/{member_id}/remove",
     "flow": "UF-TEM-002",
-    "status": "PROPOSED"
+    "status": "PROPOSED",
+    "lifecycle": "RETIRED",
+    "reason": "Satu USER mengelola satu bisnis tanpa pemilihan, undangan atau penugasan staf."
   },
   {
     "id": "PG-POL-002",
@@ -568,5 +578,89 @@
     "route": "/login",
     "flow": "UF-AUT-006",
     "status": "EXISTING"
+  },
+  {
+    "id": "PG-IDN-001",
+    "feature": "FG-02",
+    "route": "/business/identity",
+    "flow": "UF-IDN-001"
+  },
+  {
+    "id": "PG-SES-001",
+    "feature": "FG-02",
+    "route": "/business/sessions",
+    "flow": "UF-SES-001"
+  },
+  {
+    "id": "PG-BIZ-001",
+    "feature": "FG-04",
+    "route": "/business/business",
+    "flow": "UF-BIZ-001"
+  },
+  {
+    "id": "PG-PRF-001",
+    "feature": "FG-04",
+    "route": "/business/profile",
+    "flow": "UF-PRF-001"
+  },
+  {
+    "id": "PG-ISO-001",
+    "feature": "FG-04",
+    "route": "/business/isolation",
+    "flow": "UF-ISO-001"
+  },
+  {
+    "id": "PG-PLN-001",
+    "feature": "FG-37",
+    "route": "/admin/plans",
+    "flow": "UF-PLN-001"
+  },
+  {
+    "id": "PG-SUB-001",
+    "feature": "FG-37",
+    "route": "/business/subscriptions",
+    "flow": "UF-SUB-001"
+  },
+  {
+    "id": "PG-PAY-001",
+    "feature": "FG-37",
+    "route": "/business/payments",
+    "flow": "UF-PAY-001"
+  },
+  {
+    "id": "PG-MTR-001",
+    "feature": "FG-37",
+    "route": "/business/usage",
+    "flow": "UF-MTR-001"
+  },
+  {
+    "id": "PG-ACC-001",
+    "feature": "FG-39",
+    "route": "/admin/accounts",
+    "flow": "UF-ACC-001"
+  },
+  {
+    "id": "PG-ADJ-001",
+    "feature": "FG-39",
+    "route": "/admin/adjustments",
+    "flow": "UF-ADJ-001"
+  },
+  {
+    "id": "PG-TKT-001",
+    "feature": "FG-38",
+    "route": "/admin/tickets",
+    "flow": "UF-TKT-001"
+  },
+  {
+    "id": "PG-CTX-001",
+    "feature": "FG-06",
+    "route": "/business/ai-context",
+    "flow": "UF-CTX-001"
+  },
+  {
+    "id": "PG-EVL-001",
+    "feature": "FG-06",
+    "route": "/business/ai-evaluation",
+    "flow": "UF-EVL-001"
   }
 ]

@@ -1,8 +1,19 @@
 # FG-02 · Spesifikasi produk
 
+Pendaftaran publik selalu USER. ADMIN diprovisikan secara internal.
+
+- TASK-AUT-001 · D1 · akun menunggu verifikasi email
+- TASK-AUT-002 · D1 · tautan sekali pakai dikirim ke alamat terverifikasi tanpa mengungkap apakah akun terdaftar
+- TASK-AUT-003 · D1 · akun aktif setelah token sekali pakai yang cocok digunakan
+- TASK-AUT-004 · D1 · sesi terpilih dicabut dan permintaan terlindungi berikutnya ditolak
+- TASK-AUT-005 · D1 · akun tidak dapat masuk dan tindakan serta masa retensi dicatat
+- TASK-AUT-006 · D1 · sesi web aktif untuk pengguna dan tenant yang sama dan audit login tercatat
+- TASK-IDN-001 · D1 · ADMIN hanya melalui provisioning internal, anggota lama tanpa kepemilikan dikarantina
+- TASK-SES-001 · D1 · Token lama ditolak dan seed berulang tidak membuat bisnis tambahan
+
 ## Masalah dan hasil
 
-pemilik perlu mendaftarkan email dan sandi. Hasil yang harus diamati adalah **akun menunggu verifikasi email**. Fitur bekerja pada tenant aktif dan menyatakan bila data tidak cukup atau berubah.
+USER perlu mendaftarkan email dan sandi. Hasil yang harus diamati adalah **akun menunggu verifikasi email**. Fitur bekerja pada tenant aktif dan menyatakan bila data tidak cukup atau berubah.
 
 ## Alur dan batas
 

@@ -1,5 +1,7 @@
 # FG-10 · CONTRACTS
 
+USER mengelola satu bisnis. Server menetapkan business_id dari sesi aktif. Tolak akses lintas bisnis sebelum membaca atau menulis.
+
 Usulan API-SAL-001 · `POST /api/v1/sales/requests`. Masukan untuk mengonfirmasi dua unit produk dalam pesanan mengikuti [alur](USER-FLOWS.md). Kembalikan status `confirmed` dan request ID. Konflik versi menghasilkan 409, akses ditolak 403. EVT-SAL-001 · `sales.confirmed.v1` membawa ID korelasi dan versi tanpa isi sensitif.
 
 ## Kontrak yang direncanakan

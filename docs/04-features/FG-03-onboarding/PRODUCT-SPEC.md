@@ -1,8 +1,13 @@
 # FG-03 · Spesifikasi produk
 
+USER mengelola satu bisnis. Server menetapkan business_id dari sesi aktif. Tolak akses lintas bisnis sebelum membaca atau menulis.
+
+- TASK-ONB-001 · D1 · profil menyimpan jawaban yang dikonfirmasi
+- TASK-ONB-002 · D1 · nama, kategori, lokasi, dan target usaha tersimpan sebagai draf onboarding
+
 ## Masalah dan hasil
 
-pemilik perlu mengonfirmasi jenis usaha dan target omzet. Hasil yang harus diamati adalah **profil menyimpan jawaban yang dikonfirmasi**. Fitur bekerja pada tenant aktif dan menyatakan bila data tidak cukup atau berubah.
+USER perlu mengonfirmasi jenis usaha dan target omzet. Hasil yang harus diamati adalah **profil menyimpan jawaban yang dikonfirmasi**. Fitur bekerja pada tenant aktif dan menyatakan bila data tidak cukup atau berubah.
 
 ## Alur dan batas
 

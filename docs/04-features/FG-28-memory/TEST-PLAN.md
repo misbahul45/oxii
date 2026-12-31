@@ -1,5 +1,7 @@
 # FG-28 · Rencana pengujian
 
+USER mengelola satu bisnis. Server menetapkan business_id dari sesi aktif. Tolak akses lintas bisnis sebelum membaca atau menulis.
+
 - **Unit**: validasi mengonfirmasi preferensi dengan bukti, aturan BR-MEM-001, konflik versi, dan idempotency key.
 - **Integrasi**: constraint persistence, isolasi tenant, transaksi atomik, dan dependensi FG-26.
 - **E2E**: jalankan [UF-MEM-001](USER-FLOWS.md) sebagai pemilik; pastikan memori dapat ditinjau dan dicabut terlihat setelah pembacaan ulang.

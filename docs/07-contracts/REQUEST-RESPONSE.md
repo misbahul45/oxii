@@ -16,7 +16,7 @@ Content-Type: application/json
 }
 ```
 
-Server membaca harga aktif dan menghitung total. Klien tidak mengirim nilai otoritatif untuk total. Tenant diambil dari actor context.
+Server membaca harga aktif dan menghitung total. Klien tidak mengirim nilai otoritatif untuk total. Konteks bisnis diambil dari akun terautentikasi dan kepemilikan yang diverifikasi server.
 
 ```json
 {
@@ -26,6 +26,8 @@ Server membaca harga aktif dan menghitung total. Klien tidak mengirim nilai otor
 ```
 
 Response mutasi menunjukkan hasil commit. Untuk job asynchronous, response menunjukkan `job_id` dan status penerimaan, bukan mengklaim task selesai.
+
+Kontrak yang membutuhkan identitas memakai `AccountContext`, `BusinessProfile`, dan `AgentExecutionContext` dari [skema penyedia dua peran](TWO-ROLE-PROVIDER-SCHEMAS.md). Role hanya `ADMIN` atau `USER`. `business_id` pada response adalah hasil resolusi server, bukan selector yang dipercaya dari request.
 
 ## Validasi
 

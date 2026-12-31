@@ -1,5 +1,9 @@
 # FG-33 · USER-FLOWS
 
+Pensiun. Simpan audit lama. Tutup undangan, keanggotaan dan pengalihan peran.
+
+## Arsip sebelum migrasi dan referensi ID
+
 UF-TEM-001 · pemilik membuka `/team` untuk mengundang anggota dengan peran terbatas. Sistem memeriksa identitas aktif dan izin team:use pada tenant terpilih. Jika diterima, undangan berlaku sekali dan memiliki tenggat.
 
 Jika batal, kembali ke draft. Jika hasil belum diketahui, cari berdasarkan request ID sebelum mengulang. Periksa penyebab (penerima sudah menjadi anggota), perbarui masukan dari sumber terbaru lalu ulangi dengan referensi baru bila isi berubah.

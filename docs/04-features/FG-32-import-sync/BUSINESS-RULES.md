@@ -1,5 +1,7 @@
 # FG-32 · Aturan bisnis
 
+USER mengelola satu bisnis. Server menetapkan business_id dari sesi aktif. Tolak akses lintas bisnis sebelum membaca atau menulis.
+
 ## BR-SYN-001
 
 Jika kolom SKU hilang, hentikan proses pada `uploaded`. Jangan terbitkan `import_sync.validated.v1`.

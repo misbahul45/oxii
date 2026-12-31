@@ -1,5 +1,7 @@
 # FG-31 · CONNECTED ECOSYSTEM AND INTEGRATION HUB
 
+USER mengelola satu bisnis. Server menetapkan business_id dari sesi aktif. Tolak akses lintas bisnis sebelum membaca atau menulis.
+
 Sebagai pemilik, saya ingin mengizinkan koneksi baca katalog, agar koneksi mencatat cakupan dan waktu persetujuan.
 
 **Fase:** 7 · **Prioritas:** P0 · **Status:** spesifikasi draft

@@ -28,13 +28,13 @@
   {
     "id": "US-AUT-001",
     "feature": "FG-02",
-    "actor": "pemilik",
+    "actor": "USER",
     "goal": "mendaftarkan email dan sandi",
     "value": "akun menunggu verifikasi email",
     "priority": "P0",
     "points": 5,
     "dependencies": [],
-    "acceptance": "US-AUT-001 diterima bila pemilik dapat mendaftarkan email dan sandi dan sistem membuktikan akun menunggu verifikasi email. Jika email sudah terdaftar, tidak ada efek parsial. Aktor/tenant tanpa izin ditolak; retry dengan ID sama tidak menggandakan efek.",
+    "acceptance": "US-AUT-001 diterima bila USER dapat mendaftarkan email dan sandi dan sistem membuktikan akun menunggu verifikasi email. Jika email sudah terdaftar, tidak ada efek parsial. Aktor/tenant tanpa izin ditolak; retry dengan ID sama tidak menggandakan efek.",
     "owner": "Backend Engineer",
     "branch": "feat/fg02-task-aut-001-authentication",
     "sprint": "P1-02",
@@ -54,7 +54,7 @@
   {
     "id": "US-ONB-001",
     "feature": "FG-03",
-    "actor": "pemilik",
+    "actor": "USER",
     "goal": "mengonfirmasi jenis usaha dan target omzet",
     "value": "profil menyimpan jawaban yang dikonfirmasi",
     "priority": "P0",
@@ -62,7 +62,7 @@
     "dependencies": [
       "FG-04"
     ],
-    "acceptance": "US-ONB-001 diterima bila pemilik dapat mengonfirmasi jenis usaha dan target omzet dan sistem membuktikan profil menyimpan jawaban yang dikonfirmasi. Jika target omzet negatif, tidak ada efek parsial. Aktor/tenant tanpa izin ditolak; retry dengan ID sama tidak menggandakan efek.",
+    "acceptance": "US-ONB-001 diterima bila USER dapat mengonfirmasi jenis usaha dan target omzet dan sistem membuktikan profil menyimpan jawaban yang dikonfirmasi. Jika target omzet negatif, tidak ada efek parsial. Aktor/tenant tanpa izin ditolak; retry dengan ID sama tidak menggandakan efek.",
     "owner": "Backend Engineer",
     "branch": "feat/fg03-task-onb-001-onboarding",
     "sprint": "P1-03",
@@ -87,16 +87,14 @@
     "actor": "pemilik",
     "goal": "memilih ruang kerja berdasarkan slug",
     "value": "hanya data ruang kerja terpilih yang tampil",
-    "priority": "P0",
+    "priority": "RETIRED",
     "points": 5,
-    "dependencies": [
-      "FG-02"
-    ],
+    "dependencies": [],
     "acceptance": "US-WSP-001 diterima bila pemilik dapat memilih ruang kerja berdasarkan slug dan sistem membuktikan hanya data ruang kerja terpilih yang tampil. Jika keanggotaan dicabut, tidak ada efek parsial. Aktor/tenant tanpa izin ditolak; retry dengan ID sama tidak menggandakan efek.",
     "owner": "Backend Engineer",
     "branch": "feat/fg04-task-wsp-001-workspace",
     "sprint": "P1-04",
-    "status": "NOT_STARTED",
+    "status": "RETIRED",
     "tests": [
       "UT-WSP-001",
       "IT-WSP-001",
@@ -104,17 +102,24 @@
       "K6-WSP-001"
     ],
     "document": "04-features/FG-04-workspace/README.md",
-    "blockers": [
-      "FG-02"
-    ],
+    "blockers": [],
     "evidence": [],
     "flow": "UF-WSP-001",
-    "task": "TASK-WSP-001"
+    "task": "TASK-WSP-001",
+    "lifecycle": "RETIRED",
+    "reason": "Satu USER mengelola satu bisnis tanpa pemilihan, undangan atau penugasan staf.",
+    "historical_priority": "P0",
+    "historical_dependencies": [
+      "FG-02"
+    ],
+    "historical_blockers": [
+      "FG-02"
+    ]
   },
   {
     "id": "US-CMD-001",
     "feature": "FG-05",
-    "actor": "pemilik",
+    "actor": "USER",
     "goal": "memilih periode ringkasan penjualan",
     "value": "kartu omzet menyertakan periode dan sumber",
     "priority": "P0",
@@ -122,7 +127,7 @@
     "dependencies": [
       "FG-17"
     ],
-    "acceptance": "US-CMD-001 diterima bila pemilik dapat memilih periode ringkasan penjualan dan sistem membuktikan kartu omzet menyertakan periode dan sumber. Jika periode terbalik, tidak ada efek parsial. Aktor/tenant tanpa izin ditolak; retry dengan ID sama tidak menggandakan efek.",
+    "acceptance": "US-CMD-001 diterima bila USER dapat memilih periode ringkasan penjualan dan sistem membuktikan kartu omzet menyertakan periode dan sumber. Jika periode terbalik, tidak ada efek parsial. Aktor/tenant tanpa izin ditolak; retry dengan ID sama tidak menggandakan efek.",
     "owner": "Backend Engineer",
     "branch": "feat/fg05-task-cmd-001-command-center",
     "sprint": "P3-05",
@@ -144,7 +149,7 @@
   {
     "id": "US-COP-001",
     "feature": "FG-06",
-    "actor": "pemilik",
+    "actor": "USER",
     "goal": "menanyakan kebijakan retur",
     "value": "jawaban mencantumkan kutipan dokumen aktif",
     "priority": "P0",
@@ -152,11 +157,11 @@
     "dependencies": [
       "FG-26"
     ],
-    "acceptance": "US-COP-001 diterima bila pemilik dapat menanyakan kebijakan retur dan sistem membuktikan jawaban mencantumkan kutipan dokumen aktif. Jika dokumen rujukan sudah dicabut, tidak ada efek parsial. Aktor/tenant tanpa izin ditolak; retry dengan ID sama tidak menggandakan efek.",
+    "acceptance": "US-COP-001 diterima bila USER dapat menanyakan kebijakan retur dan sistem membuktikan jawaban mencantumkan kutipan dokumen aktif. Jika dokumen rujukan sudah dicabut, tidak ada efek parsial. Aktor/tenant tanpa izin ditolak; retry dengan ID sama tidak menggandakan efek.",
     "owner": "AI Engineer",
     "branch": "feat/fg06-task-cop-001-copilot",
     "sprint": "P5-06",
-    "status": "NOT_STARTED",
+    "status": "IN_PROGRESS",
     "tests": [
       "UT-COP-001",
       "IT-COP-001",
@@ -165,16 +170,20 @@
     ],
     "document": "04-features/FG-06-copilot/README.md",
     "blockers": [
-      "FG-26"
+      "FG-26",
+      "FG-04",
+      "FG-37"
     ],
-    "evidence": [],
+    "evidence": [
+      "SaaS local contract tests passed. See 15-handoff/PM-SAAS-REPORT.md. Live providers pending."
+    ],
     "flow": "UF-COP-001",
     "task": "TASK-COP-001"
   },
   {
     "id": "US-STR-001",
     "feature": "FG-07",
-    "actor": "pemilik",
+    "actor": "USER",
     "goal": "menentukan target margin dan tenggat",
     "value": "rencana mencatat selisih dari margin awal",
     "priority": "P0",
@@ -182,7 +191,7 @@
     "dependencies": [
       "FG-18"
     ],
-    "acceptance": "US-STR-001 diterima bila pemilik dapat menentukan target margin dan tenggat dan sistem membuktikan rencana mencatat selisih dari margin awal. Jika tenggat sudah lewat, tidak ada efek parsial. Aktor/tenant tanpa izin ditolak; retry dengan ID sama tidak menggandakan efek.",
+    "acceptance": "US-STR-001 diterima bila USER dapat menentukan target margin dan tenggat dan sistem membuktikan rencana mencatat selisih dari margin awal. Jika tenggat sudah lewat, tidak ada efek parsial. Aktor/tenant tanpa izin ditolak; retry dengan ID sama tidak menggandakan efek.",
     "owner": "Backend Engineer",
     "branch": "feat/fg07-task-str-001-strategy",
     "sprint": "P6-07",
@@ -204,7 +213,7 @@
   {
     "id": "US-MKT-001",
     "feature": "FG-08",
-    "actor": "analis",
+    "actor": "USER",
     "goal": "mencatat harga pesaing beserta sumber",
     "value": "observasi menampilkan tanggal dan asal harga",
     "priority": "P0",
@@ -212,7 +221,7 @@
     "dependencies": [
       "FG-04"
     ],
-    "acceptance": "US-MKT-001 diterima bila analis dapat mencatat harga pesaing beserta sumber dan sistem membuktikan observasi menampilkan tanggal dan asal harga. Jika sumber tidak diberikan, tidak ada efek parsial. Aktor/tenant tanpa izin ditolak; retry dengan ID sama tidak menggandakan efek.",
+    "acceptance": "US-MKT-001 diterima bila USER dapat mencatat harga pesaing beserta sumber dan sistem membuktikan observasi menampilkan tanggal dan asal harga. Jika sumber tidak diberikan, tidak ada efek parsial. Aktor/tenant tanpa izin ditolak; retry dengan ID sama tidak menggandakan efek.",
     "owner": "Backend Engineer",
     "branch": "feat/fg08-task-mkt-001-market-intelligence",
     "sprint": "P6-08",
@@ -234,7 +243,7 @@
   {
     "id": "US-CAM-001",
     "feature": "FG-09",
-    "actor": "pemasar",
+    "actor": "USER",
     "goal": "menyusun kampanye dengan batas biaya",
     "value": "draf memuat sasaran tanpa mengirim pesan",
     "priority": "P0",
@@ -242,7 +251,7 @@
     "dependencies": [
       "FG-07"
     ],
-    "acceptance": "US-CAM-001 diterima bila pemasar dapat menyusun kampanye dengan batas biaya dan sistem membuktikan draf memuat sasaran tanpa mengirim pesan. Jika biaya melebihi batas, tidak ada efek parsial. Aktor/tenant tanpa izin ditolak; retry dengan ID sama tidak menggandakan efek.",
+    "acceptance": "US-CAM-001 diterima bila USER dapat menyusun kampanye dengan batas biaya dan sistem membuktikan draf memuat sasaran tanpa mengirim pesan. Jika biaya melebihi batas, tidak ada efek parsial. Aktor/tenant tanpa izin ditolak; retry dengan ID sama tidak menggandakan efek.",
     "owner": "Backend Engineer",
     "branch": "feat/fg09-task-cam-001-marketing",
     "sprint": "P6-09",
@@ -264,7 +273,7 @@
   {
     "id": "US-SAL-001",
     "feature": "FG-10",
-    "actor": "kasir",
+    "actor": "USER",
     "goal": "mengonfirmasi dua unit produk dalam pesanan",
     "value": "pesanan menyimpan harga saat konfirmasi dan reservasi dua unit",
     "priority": "P0",
@@ -273,7 +282,7 @@
       "FG-12",
       "FG-13"
     ],
-    "acceptance": "UF-SAL-001 terpenuhi bila kasir dapat mengonfirmasi dua unit produk dalam pesanan dan hasilnya pesanan menyimpan harga saat konfirmasi dan reservasi dua unit. Jika kuantitas diminta melebihi stok tersedia, state tetap utuh; operasi mematuhi scope dan tidak menggandakan efek.",
+    "acceptance": "UF-SAL-001 terpenuhi bila USER dapat mengonfirmasi dua unit produk dalam pesanan dan hasilnya pesanan menyimpan harga saat konfirmasi dan reservasi dua unit. Jika kuantitas diminta melebihi stok tersedia, state tetap utuh; operasi mematuhi scope dan tidak menggandakan efek.",
     "owner": "Backend Engineer",
     "branch": "feat/fg10-task-sal-001-sales",
     "sprint": "P2-10",
@@ -296,7 +305,7 @@
   {
     "id": "US-INB-001",
     "feature": "FG-11",
-    "actor": "staf penjualan",
+    "actor": "USER",
     "goal": "menautkan percakapan ke pelanggan",
     "value": "riwayat tampil pada satu pelanggan yang dipilih",
     "priority": "P0",
@@ -304,7 +313,7 @@
     "dependencies": [
       "FG-12"
     ],
-    "acceptance": "US-INB-001 diterima bila staf penjualan dapat menautkan percakapan ke pelanggan dan sistem membuktikan riwayat tampil pada satu pelanggan yang dipilih. Jika nomor cocok dengan dua pelanggan, tidak ada efek parsial. Aktor/tenant tanpa izin ditolak; retry dengan ID sama tidak menggandakan efek.",
+    "acceptance": "US-INB-001 diterima bila USER dapat menautkan percakapan ke pelanggan dan sistem membuktikan riwayat tampil pada satu pelanggan yang dipilih. Jika nomor cocok dengan dua pelanggan, tidak ada efek parsial. Aktor/tenant tanpa izin ditolak; retry dengan ID sama tidak menggandakan efek.",
     "owner": "Backend Engineer",
     "branch": "feat/fg11-task-inb-001-inbox",
     "sprint": "P2-11",
@@ -326,7 +335,7 @@
   {
     "id": "US-CUS-001",
     "feature": "FG-12",
-    "actor": "staf penjualan",
+    "actor": "USER",
     "goal": "mencatat nama dan kode pelanggan",
     "value": "kode dapat dicari dalam ruang kerja",
     "priority": "P0",
@@ -334,7 +343,7 @@
     "dependencies": [
       "FG-04"
     ],
-    "acceptance": "US-CUS-001 diterima bila staf penjualan dapat mencatat nama dan kode pelanggan dan sistem membuktikan kode dapat dicari dalam ruang kerja. Jika kode pelanggan telah dipakai, tidak ada efek parsial. Aktor/tenant tanpa izin ditolak; retry dengan ID sama tidak menggandakan efek.",
+    "acceptance": "US-CUS-001 diterima bila USER dapat mencatat nama dan kode pelanggan dan sistem membuktikan kode dapat dicari dalam ruang kerja. Jika kode pelanggan telah dipakai, tidak ada efek parsial. Aktor/tenant tanpa izin ditolak; retry dengan ID sama tidak menggandakan efek.",
     "owner": "Backend Engineer",
     "branch": "feat/fg12-task-cus-001-customers",
     "sprint": "P2-12",
@@ -356,7 +365,7 @@
   {
     "id": "US-PRD-001",
     "feature": "FG-13",
-    "actor": "pengelola katalog",
+    "actor": "USER",
     "goal": "mendaftarkan SKU dan nama produk",
     "value": "produk muncul tepat sekali saat dicari lewat SKU",
     "priority": "P0",
@@ -364,7 +373,7 @@
     "dependencies": [
       "FG-04"
     ],
-    "acceptance": "US-PRD-001 diterima bila pengelola katalog dapat mendaftarkan SKU dan nama produk dan sistem membuktikan produk muncul tepat sekali saat dicari lewat SKU. Jika SKU sudah digunakan, tidak ada efek parsial. Aktor/tenant tanpa izin ditolak; retry dengan ID sama tidak menggandakan efek.",
+    "acceptance": "US-PRD-001 diterima bila USER dapat mendaftarkan SKU dan nama produk dan sistem membuktikan produk muncul tepat sekali saat dicari lewat SKU. Jika SKU sudah digunakan, tidak ada efek parsial. Aktor/tenant tanpa izin ditolak; retry dengan ID sama tidak menggandakan efek.",
     "owner": "Backend Engineer",
     "branch": "feat/fg13-task-prd-001-catalog",
     "sprint": "P2-13",
@@ -386,7 +395,7 @@
   {
     "id": "US-INV-001",
     "feature": "FG-14",
-    "actor": "petugas gudang",
+    "actor": "USER",
     "goal": "mencadangkan satu unit stok terakhir",
     "value": "stok tersedia nol dan stok fisik tetap satu",
     "priority": "P0",
@@ -394,7 +403,7 @@
     "dependencies": [
       "FG-13"
     ],
-    "acceptance": "US-INV-001 diterima bila petugas gudang dapat mencadangkan satu unit stok terakhir dan sistem membuktikan stok tersedia nol dan stok fisik tetap satu. Jika stok telah dicadangkan pesanan lain, tidak ada efek parsial. Aktor/tenant tanpa izin ditolak; retry dengan ID sama tidak menggandakan efek.",
+    "acceptance": "US-INV-001 diterima bila USER dapat mencadangkan satu unit stok terakhir dan sistem membuktikan stok tersedia nol dan stok fisik tetap satu. Jika stok telah dicadangkan pesanan lain, tidak ada efek parsial. Aktor/tenant tanpa izin ditolak; retry dengan ID sama tidak menggandakan efek.",
     "owner": "Backend Engineer",
     "branch": "feat/fg14-task-inv-001-inventory",
     "sprint": "P2-14",
@@ -416,7 +425,7 @@
   {
     "id": "US-PUR-001",
     "feature": "FG-15",
-    "actor": "pembeli",
+    "actor": "USER",
     "goal": "mencatat pesanan pembelian ke pemasok",
     "value": "total mengikuti kuantitas dikali harga tanpa menambah stok",
     "priority": "P0",
@@ -424,7 +433,7 @@
     "dependencies": [
       "FG-13"
     ],
-    "acceptance": "US-PUR-001 diterima bila pembeli dapat mencatat pesanan pembelian ke pemasok dan sistem membuktikan total mengikuti kuantitas dikali harga tanpa menambah stok. Jika kuantitas bernilai nol, tidak ada efek parsial. Aktor/tenant tanpa izin ditolak; retry dengan ID sama tidak menggandakan efek.",
+    "acceptance": "US-PUR-001 diterima bila USER dapat mencatat pesanan pembelian ke pemasok dan sistem membuktikan total mengikuti kuantitas dikali harga tanpa menambah stok. Jika kuantitas bernilai nol, tidak ada efek parsial. Aktor/tenant tanpa izin ditolak; retry dengan ID sama tidak menggandakan efek.",
     "owner": "Backend Engineer",
     "branch": "feat/fg15-task-pur-001-procurement",
     "sprint": "P2-15",
@@ -446,7 +455,7 @@
   {
     "id": "US-FIN-001",
     "feature": "FG-16",
-    "actor": "bendahara",
+    "actor": "USER",
     "goal": "membukukan pengeluaran Rp25000",
     "value": "saldo akun berkurang tepat Rp25000",
     "priority": "P0",
@@ -454,7 +463,7 @@
     "dependencies": [
       "FG-04"
     ],
-    "acceptance": "US-FIN-001 diterima bila bendahara dapat membukukan pengeluaran Rp25000 dan sistem membuktikan saldo akun berkurang tepat Rp25000. Jika referensi transaksi telah dibukukan, tidak ada efek parsial. Aktor/tenant tanpa izin ditolak; retry dengan ID sama tidak menggandakan efek.",
+    "acceptance": "US-FIN-001 diterima bila USER dapat membukukan pengeluaran Rp25000 dan sistem membuktikan saldo akun berkurang tepat Rp25000. Jika referensi transaksi telah dibukukan, tidak ada efek parsial. Aktor/tenant tanpa izin ditolak; retry dengan ID sama tidak menggandakan efek.",
     "owner": "Backend Engineer",
     "branch": "feat/fg16-task-fin-001-finance",
     "sprint": "P2-16",
@@ -476,13 +485,13 @@
   {
     "id": "US-ANA-001",
     "feature": "FG-17",
-    "actor": "analis",
+    "actor": "USER",
     "goal": "menghitung omzet pesanan terpenuhi per hari",
     "value": "hasil mengecualikan pesanan batal",
     "priority": "P0",
     "points": 5,
     "dependencies": [],
-    "acceptance": "US-ANA-001 diterima bila analis dapat menghitung omzet pesanan terpenuhi per hari dan sistem membuktikan hasil mengecualikan pesanan batal. Jika zona waktu usaha belum ditetapkan, tidak ada efek parsial. Aktor/tenant tanpa izin ditolak; retry dengan ID sama tidak menggandakan efek.",
+    "acceptance": "US-ANA-001 diterima bila USER dapat menghitung omzet pesanan terpenuhi per hari dan sistem membuktikan hasil mengecualikan pesanan batal. Jika zona waktu usaha belum ditetapkan, tidak ada efek parsial. Aktor/tenant tanpa izin ditolak; retry dengan ID sama tidak menggandakan efek.",
     "owner": "Backend Engineer",
     "branch": "feat/fg17-task-ana-001-analytics",
     "sprint": "P3-17",
@@ -502,7 +511,7 @@
   {
     "id": "US-TWN-001",
     "feature": "FG-18",
-    "actor": "analis",
+    "actor": "USER",
     "goal": "membekukan kondisi bisnis per tanggal",
     "value": "snapshot mencatat versi metrik dan waktu potong",
     "priority": "P0",
@@ -510,7 +519,7 @@
     "dependencies": [
       "FG-17"
     ],
-    "acceptance": "US-TWN-001 diterima bila analis dapat membekukan kondisi bisnis per tanggal dan sistem membuktikan snapshot mencatat versi metrik dan waktu potong. Jika metrik berasal dari periode berbeda, tidak ada efek parsial. Aktor/tenant tanpa izin ditolak; retry dengan ID sama tidak menggandakan efek.",
+    "acceptance": "US-TWN-001 diterima bila USER dapat membekukan kondisi bisnis per tanggal dan sistem membuktikan snapshot mencatat versi metrik dan waktu potong. Jika metrik berasal dari periode berbeda, tidak ada efek parsial. Aktor/tenant tanpa izin ditolak; retry dengan ID sama tidak menggandakan efek.",
     "owner": "Backend Engineer",
     "branch": "feat/fg18-task-twn-001-digital-twin",
     "sprint": "P3-18",
@@ -532,7 +541,7 @@
   {
     "id": "US-SIM-001",
     "feature": "FG-19",
-    "actor": "pemilik",
+    "actor": "USER",
     "goal": "menguji kenaikan harga sepuluh persen",
     "value": "selisih margin tampil tanpa mengubah harga aktif",
     "priority": "P0",
@@ -540,7 +549,7 @@
     "dependencies": [
       "FG-18"
     ],
-    "acceptance": "US-SIM-001 diterima bila pemilik dapat menguji kenaikan harga sepuluh persen dan sistem membuktikan selisih margin tampil tanpa mengubah harga aktif. Jika biaya dasar tidak diketahui, tidak ada efek parsial. Aktor/tenant tanpa izin ditolak; retry dengan ID sama tidak menggandakan efek.",
+    "acceptance": "US-SIM-001 diterima bila USER dapat menguji kenaikan harga sepuluh persen dan sistem membuktikan selisih margin tampil tanpa mengubah harga aktif. Jika biaya dasar tidak diketahui, tidak ada efek parsial. Aktor/tenant tanpa izin ditolak; retry dengan ID sama tidak menggandakan efek.",
     "owner": "Backend Engineer",
     "branch": "feat/fg19-task-sim-001-sandbox",
     "sprint": "P6-19",
@@ -562,7 +571,7 @@
   {
     "id": "US-SIG-001",
     "feature": "FG-20",
-    "actor": "pemilik",
+    "actor": "USER",
     "goal": "meninjau sinyal penurunan omzet",
     "value": "peringatan menunjukkan nilai awal dan selisih",
     "priority": "P0",
@@ -570,11 +579,11 @@
     "dependencies": [
       "FG-17"
     ],
-    "acceptance": "US-SIG-001 diterima bila pemilik dapat meninjau sinyal penurunan omzet dan sistem membuktikan peringatan menunjukkan nilai awal dan selisih. Jika periode pembanding kosong, tidak ada efek parsial. Aktor/tenant tanpa izin ditolak; retry dengan ID sama tidak menggandakan efek.",
+    "acceptance": "US-SIG-001 diterima bila USER dapat meninjau sinyal penurunan omzet dan sistem membuktikan peringatan menunjukkan nilai awal dan selisih. Jika periode pembanding kosong, tidak ada efek parsial. Aktor/tenant tanpa izin ditolak; retry dengan ID sama tidak menggandakan efek.",
     "owner": "AI Engineer",
     "branch": "feat/fg20-task-sig-001-proactive-intelligence",
     "sprint": "P5-20",
-    "status": "NOT_STARTED",
+    "status": "IN_PROGRESS",
     "tests": [
       "UT-SIG-001",
       "IT-SIG-001",
@@ -583,16 +592,20 @@
     ],
     "document": "04-features/FG-20-proactive-intelligence/README.md",
     "blockers": [
-      "FG-17"
+      "FG-17",
+      "FG-04",
+      "FG-37"
     ],
-    "evidence": [],
+    "evidence": [
+      "SaaS local contract tests passed. See 15-handoff/PM-SAAS-REPORT.md. Live providers pending."
+    ],
     "flow": "UF-SIG-001",
     "task": "TASK-SIG-001"
   },
   {
     "id": "US-ACT-001",
     "feature": "FG-21",
-    "actor": "manajer",
+    "actor": "USER",
     "goal": "mengajukan perubahan harga beserta alasan",
     "value": "usulan berversi menunggu keputusan tanpa efek eksternal",
     "priority": "P0",
@@ -600,11 +613,11 @@
     "dependencies": [
       "FG-04"
     ],
-    "acceptance": "US-ACT-001 diterima bila manajer dapat mengajukan perubahan harga beserta alasan dan sistem membuktikan usulan berversi menunggu keputusan tanpa efek eksternal. Jika harga usulan negatif, tidak ada efek parsial. Aktor/tenant tanpa izin ditolak; retry dengan ID sama tidak menggandakan efek.",
+    "acceptance": "US-ACT-001 diterima bila USER dapat mengajukan perubahan harga beserta alasan dan sistem membuktikan usulan berversi menunggu keputusan tanpa efek eksternal. Jika harga usulan negatif, tidak ada efek parsial. Aktor/tenant tanpa izin ditolak; retry dengan ID sama tidak menggandakan efek.",
     "owner": "Backend Engineer",
     "branch": "feat/fg21-task-act-001-action-center",
     "sprint": "P5-21",
-    "status": "NOT_STARTED",
+    "status": "IN_PROGRESS",
     "tests": [
       "UT-ACT-001",
       "IT-ACT-001",
@@ -613,25 +626,28 @@
     ],
     "document": "04-features/FG-21-action-center/README.md",
     "blockers": [
-      "FG-04"
+      "FG-04",
+      "FG-37"
     ],
-    "evidence": [],
+    "evidence": [
+      "SaaS local contract tests passed. See 15-handoff/PM-SAAS-REPORT.md. Live providers pending."
+    ],
     "flow": "UF-ACT-001",
     "task": "TASK-ACT-001"
   },
   {
     "id": "US-APR-001",
     "feature": "FG-22",
-    "actor": "penyetuju",
+    "actor": "USER",
     "goal": "menyetujui versi usulan yang ditampilkan",
-    "value": "keputusan terikat pada versi dan identitas penyetuju",
+    "value": "keputusan terikat pada versi dan identitas USER pemilik bisnis",
     "priority": "P0",
     "points": 5,
     "dependencies": [
       "FG-21",
       "FG-34"
     ],
-    "acceptance": "US-APR-001 diterima bila penyetuju dapat menyetujui versi usulan yang ditampilkan dan sistem membuktikan keputusan terikat pada versi dan identitas penyetuju. Jika versi berubah saat ditinjau, tidak ada efek parsial. Aktor/tenant tanpa izin ditolak; retry dengan ID sama tidak menggandakan efek.",
+    "acceptance": "US-APR-001 diterima bila USER dapat menyetujui versi usulan yang ditampilkan dan sistem membuktikan keputusan terikat pada versi dan identitas USER pemilik bisnis. Jika versi berubah saat ditinjau, tidak ada efek parsial. Aktor/tenant tanpa izin ditolak; retry dengan ID sama tidak menggandakan efek.",
     "owner": "Backend Engineer",
     "branch": "feat/fg22-task-apr-001-approval",
     "sprint": "P5-22",
@@ -654,7 +670,7 @@
   {
     "id": "US-EXE-001",
     "feature": "FG-23",
-    "actor": "operator",
+    "actor": "USER",
     "goal": "menjalankan usulan yang disetujui",
     "value": "satu pekerjaan memiliki bukti hasil untuk versi tersebut",
     "priority": "P0",
@@ -662,11 +678,11 @@
     "dependencies": [
       "FG-22"
     ],
-    "acceptance": "US-EXE-001 diterima bila operator dapat menjalankan usulan yang disetujui dan sistem membuktikan satu pekerjaan memiliki bukti hasil untuk versi tersebut. Jika persetujuan kedaluwarsa, tidak ada efek parsial. Aktor/tenant tanpa izin ditolak; retry dengan ID sama tidak menggandakan efek.",
+    "acceptance": "US-EXE-001 diterima bila USER dapat menjalankan usulan yang disetujui dan sistem membuktikan satu pekerjaan memiliki bukti hasil untuk versi tersebut. Jika persetujuan kedaluwarsa, tidak ada efek parsial. Aktor/tenant tanpa izin ditolak; retry dengan ID sama tidak menggandakan efek.",
     "owner": "Backend Engineer",
     "branch": "feat/fg23-task-exe-001-execution",
     "sprint": "P5-23",
-    "status": "NOT_STARTED",
+    "status": "IN_PROGRESS",
     "tests": [
       "UT-EXE-001",
       "IT-EXE-001",
@@ -675,16 +691,20 @@
     ],
     "document": "04-features/FG-23-execution/README.md",
     "blockers": [
-      "FG-22"
+      "FG-22",
+      "FG-04",
+      "FG-37"
     ],
-    "evidence": [],
+    "evidence": [
+      "SaaS local contract tests passed. See 15-handoff/PM-SAAS-REPORT.md. Live providers pending."
+    ],
     "flow": "UF-EXE-001",
     "task": "TASK-EXE-001"
   },
   {
     "id": "US-OUT-001",
     "feature": "FG-24",
-    "actor": "analis",
+    "actor": "USER",
     "goal": "membandingkan hasil tindakan dengan target",
     "value": "evaluasi mencatat selisih dan jendela pengukuran",
     "priority": "P0",
@@ -692,7 +712,7 @@
     "dependencies": [
       "FG-23"
     ],
-    "acceptance": "US-OUT-001 diterima bila analis dapat membandingkan hasil tindakan dengan target dan sistem membuktikan evaluasi mencatat selisih dan jendela pengukuran. Jika jendela pengukuran belum selesai, tidak ada efek parsial. Aktor/tenant tanpa izin ditolak; retry dengan ID sama tidak menggandakan efek.",
+    "acceptance": "US-OUT-001 diterima bila USER dapat membandingkan hasil tindakan dengan target dan sistem membuktikan evaluasi mencatat selisih dan jendela pengukuran. Jika jendela pengukuran belum selesai, tidak ada efek parsial. Aktor/tenant tanpa izin ditolak; retry dengan ID sama tidak menggandakan efek.",
     "owner": "Backend Engineer",
     "branch": "feat/fg24-task-out-001-outcome",
     "sprint": "P5-24",
@@ -714,7 +734,7 @@
   {
     "id": "US-MED-001",
     "feature": "FG-25",
-    "actor": "operator",
+    "actor": "USER",
     "goal": "mengunggah foto nota",
     "value": "pratinjau menunggu konfirmasi tanpa pembukuan",
     "priority": "P0",
@@ -722,7 +742,7 @@
     "dependencies": [
       "FG-04"
     ],
-    "acceptance": "US-MED-001 diterima bila operator dapat mengunggah foto nota dan sistem membuktikan pratinjau menunggu konfirmasi tanpa pembukuan. Jika isi berkas berbeda dari tipe deklarasi, tidak ada efek parsial. Aktor/tenant tanpa izin ditolak; retry dengan ID sama tidak menggandakan efek.",
+    "acceptance": "US-MED-001 diterima bila USER dapat mengunggah foto nota dan sistem membuktikan pratinjau menunggu konfirmasi tanpa pembukuan. Jika isi berkas berbeda dari tipe deklarasi, tidak ada efek parsial. Aktor/tenant tanpa izin ditolak; retry dengan ID sama tidak menggandakan efek.",
     "owner": "Backend Engineer",
     "branch": "feat/fg25-task-med-001-multimodal",
     "sprint": "P4-25",
@@ -744,7 +764,7 @@
   {
     "id": "US-KNO-001",
     "feature": "FG-26",
-    "actor": "editor",
+    "actor": "USER",
     "goal": "menerbitkan revisi panduan retur",
     "value": "pencarian mengutip versi yang diterbitkan",
     "priority": "P0",
@@ -752,11 +772,11 @@
     "dependencies": [
       "FG-04"
     ],
-    "acceptance": "US-KNO-001 diterima bila editor dapat menerbitkan revisi panduan retur dan sistem membuktikan pencarian mengutip versi yang diterbitkan. Jika dokumen sumber kosong, tidak ada efek parsial. Aktor/tenant tanpa izin ditolak; retry dengan ID sama tidak menggandakan efek.",
+    "acceptance": "US-KNO-001 diterima bila USER dapat menerbitkan revisi panduan retur dan sistem membuktikan pencarian mengutip versi yang diterbitkan. Jika dokumen sumber kosong, tidak ada efek parsial. Aktor/tenant tanpa izin ditolak; retry dengan ID sama tidak menggandakan efek.",
     "owner": "AI Engineer",
     "branch": "feat/fg26-task-kno-001-knowledge",
     "sprint": "P4-26",
-    "status": "NOT_STARTED",
+    "status": "IN_PROGRESS",
     "tests": [
       "UT-KNO-001",
       "IT-KNO-001",
@@ -765,16 +785,19 @@
     ],
     "document": "04-features/FG-26-knowledge/README.md",
     "blockers": [
-      "FG-04"
+      "FG-04",
+      "FG-37"
     ],
-    "evidence": [],
+    "evidence": [
+      "SaaS local contract tests passed. See 15-handoff/PM-SAAS-REPORT.md. Live providers pending."
+    ],
     "flow": "UF-KNO-001",
     "task": "TASK-KNO-001"
   },
   {
     "id": "US-KGR-001",
     "feature": "FG-27",
-    "actor": "editor",
+    "actor": "USER",
     "goal": "menautkan produk ke sumber pengetahuan",
     "value": "relasi menyertakan bukti yang dapat dibuka",
     "priority": "P0",
@@ -782,11 +805,11 @@
     "dependencies": [
       "FG-26"
     ],
-    "acceptance": "US-KGR-001 diterima bila editor dapat menautkan produk ke sumber pengetahuan dan sistem membuktikan relasi menyertakan bukti yang dapat dibuka. Jika simpul tujuan sudah diarsipkan, tidak ada efek parsial. Aktor/tenant tanpa izin ditolak; retry dengan ID sama tidak menggandakan efek.",
+    "acceptance": "US-KGR-001 diterima bila USER dapat menautkan produk ke sumber pengetahuan dan sistem membuktikan relasi menyertakan bukti yang dapat dibuka. Jika simpul tujuan sudah diarsipkan, tidak ada efek parsial. Aktor/tenant tanpa izin ditolak; retry dengan ID sama tidak menggandakan efek.",
     "owner": "AI Engineer",
     "branch": "feat/fg27-task-kgr-001-knowledge-graph",
     "sprint": "P4-27",
-    "status": "NOT_STARTED",
+    "status": "IN_PROGRESS",
     "tests": [
       "UT-KGR-001",
       "IT-KGR-001",
@@ -795,16 +818,20 @@
     ],
     "document": "04-features/FG-27-knowledge-graph/README.md",
     "blockers": [
-      "FG-26"
+      "FG-26",
+      "FG-04",
+      "FG-37"
     ],
-    "evidence": [],
+    "evidence": [
+      "SaaS local contract tests passed. See 15-handoff/PM-SAAS-REPORT.md. Live providers pending."
+    ],
     "flow": "UF-KGR-001",
     "task": "TASK-KGR-001"
   },
   {
     "id": "US-MEM-001",
     "feature": "FG-28",
-    "actor": "pemilik",
+    "actor": "USER",
     "goal": "mengonfirmasi preferensi dengan bukti",
     "value": "memori dapat ditinjau dan dicabut",
     "priority": "P0",
@@ -812,11 +839,11 @@
     "dependencies": [
       "FG-26"
     ],
-    "acceptance": "US-MEM-001 diterima bila pemilik dapat mengonfirmasi preferensi dengan bukti dan sistem membuktikan memori dapat ditinjau dan dicabut. Jika bukti tidak lagi tersedia, tidak ada efek parsial. Aktor/tenant tanpa izin ditolak; retry dengan ID sama tidak menggandakan efek.",
+    "acceptance": "US-MEM-001 diterima bila USER dapat mengonfirmasi preferensi dengan bukti dan sistem membuktikan memori dapat ditinjau dan dicabut. Jika bukti tidak lagi tersedia, tidak ada efek parsial. Aktor/tenant tanpa izin ditolak; retry dengan ID sama tidak menggandakan efek.",
     "owner": "AI Engineer",
     "branch": "feat/fg28-task-mem-001-memory",
     "sprint": "P4-28",
-    "status": "NOT_STARTED",
+    "status": "IN_PROGRESS",
     "tests": [
       "UT-MEM-001",
       "IT-MEM-001",
@@ -825,16 +852,20 @@
     ],
     "document": "04-features/FG-28-memory/README.md",
     "blockers": [
-      "FG-26"
+      "FG-26",
+      "FG-04",
+      "FG-37"
     ],
-    "evidence": [],
+    "evidence": [
+      "SaaS local contract tests passed. See 15-handoff/PM-SAAS-REPORT.md. Live providers pending."
+    ],
     "flow": "UF-MEM-001",
     "task": "TASK-MEM-001"
   },
   {
     "id": "US-PER-001",
     "feature": "FG-29",
-    "actor": "anggota",
+    "actor": "USER",
     "goal": "memilih urutan kartu ringkasan",
     "value": "urutan tersimpan hanya untuk akun sendiri",
     "priority": "P0",
@@ -842,11 +873,11 @@
     "dependencies": [
       "FG-28"
     ],
-    "acceptance": "US-PER-001 diterima bila anggota dapat memilih urutan kartu ringkasan dan sistem membuktikan urutan tersimpan hanya untuk akun sendiri. Jika kartu tidak diizinkan, tidak ada efek parsial. Aktor/tenant tanpa izin ditolak; retry dengan ID sama tidak menggandakan efek.",
+    "acceptance": "US-PER-001 diterima bila USER dapat memilih urutan kartu ringkasan dan sistem membuktikan urutan tersimpan hanya untuk akun sendiri. Jika kartu tidak diizinkan, tidak ada efek parsial. Aktor/tenant tanpa izin ditolak; retry dengan ID sama tidak menggandakan efek.",
     "owner": "Backend Engineer",
     "branch": "feat/fg29-task-per-001-personalization",
     "sprint": "P8-29",
-    "status": "NOT_STARTED",
+    "status": "IN_PROGRESS",
     "tests": [
       "UT-PER-001",
       "IT-PER-001",
@@ -855,16 +886,20 @@
     ],
     "document": "04-features/FG-29-personalization/README.md",
     "blockers": [
-      "FG-28"
+      "FG-28",
+      "FG-04",
+      "FG-37"
     ],
-    "evidence": [],
+    "evidence": [
+      "SaaS local contract tests passed. See 15-handoff/PM-SAAS-REPORT.md. Live providers pending."
+    ],
     "flow": "UF-PER-001",
     "task": "TASK-PER-001"
   },
   {
     "id": "US-LRN-001",
     "feature": "FG-30",
-    "actor": "analis",
+    "actor": "USER",
     "goal": "mencatat hipotesis dari evaluasi",
     "value": "hipotesis menautkan bukti tanpa mengubah kebijakan aktif",
     "priority": "P0",
@@ -872,11 +907,11 @@
     "dependencies": [
       "FG-24"
     ],
-    "acceptance": "US-LRN-001 diterima bila analis dapat mencatat hipotesis dari evaluasi dan sistem membuktikan hipotesis menautkan bukti tanpa mengubah kebijakan aktif. Jika evaluasi belum lengkap, tidak ada efek parsial. Aktor/tenant tanpa izin ditolak; retry dengan ID sama tidak menggandakan efek.",
+    "acceptance": "US-LRN-001 diterima bila USER dapat mencatat hipotesis dari evaluasi dan sistem membuktikan hipotesis menautkan bukti tanpa mengubah kebijakan aktif. Jika evaluasi belum lengkap, tidak ada efek parsial. Aktor/tenant tanpa izin ditolak; retry dengan ID sama tidak menggandakan efek.",
     "owner": "AI Engineer",
     "branch": "feat/fg30-task-lrn-001-learning",
     "sprint": "P8-30",
-    "status": "NOT_STARTED",
+    "status": "IN_PROGRESS",
     "tests": [
       "UT-LRN-001",
       "IT-LRN-001",
@@ -885,16 +920,20 @@
     ],
     "document": "04-features/FG-30-learning/README.md",
     "blockers": [
-      "FG-24"
+      "FG-24",
+      "FG-04",
+      "FG-37"
     ],
-    "evidence": [],
+    "evidence": [
+      "SaaS local contract tests passed. See 15-handoff/PM-SAAS-REPORT.md. Live providers pending."
+    ],
     "flow": "UF-LRN-001",
     "task": "TASK-LRN-001"
   },
   {
     "id": "US-INT-001",
     "feature": "FG-31",
-    "actor": "pemilik",
+    "actor": "USER",
     "goal": "mengizinkan koneksi baca katalog",
     "value": "koneksi mencatat cakupan dan waktu persetujuan",
     "priority": "P0",
@@ -902,7 +941,7 @@
     "dependencies": [
       "FG-36"
     ],
-    "acceptance": "US-INT-001 diterima bila pemilik dapat mengizinkan koneksi baca katalog dan sistem membuktikan koneksi mencatat cakupan dan waktu persetujuan. Jika penyedia meminta izin tulis, tidak ada efek parsial. Aktor/tenant tanpa izin ditolak; retry dengan ID sama tidak menggandakan efek.",
+    "acceptance": "US-INT-001 diterima bila USER dapat mengizinkan koneksi baca katalog dan sistem membuktikan koneksi mencatat cakupan dan waktu persetujuan. Jika penyedia meminta izin tulis, tidak ada efek parsial. Aktor/tenant tanpa izin ditolak; retry dengan ID sama tidak menggandakan efek.",
     "owner": "Backend Engineer",
     "branch": "feat/fg31-task-int-001-integrations",
     "sprint": "P7-31",
@@ -924,7 +963,7 @@
   {
     "id": "US-SYN-001",
     "feature": "FG-32",
-    "actor": "operator",
+    "actor": "USER",
     "goal": "memeriksa baris impor SKU",
     "value": "pratinjau memisahkan konflik sebelum penerapan",
     "priority": "P0",
@@ -932,7 +971,7 @@
     "dependencies": [
       "FG-13"
     ],
-    "acceptance": "US-SYN-001 diterima bila operator dapat memeriksa baris impor SKU dan sistem membuktikan pratinjau memisahkan konflik sebelum penerapan. Jika kolom SKU hilang, tidak ada efek parsial. Aktor/tenant tanpa izin ditolak; retry dengan ID sama tidak menggandakan efek.",
+    "acceptance": "US-SYN-001 diterima bila USER dapat memeriksa baris impor SKU dan sistem membuktikan pratinjau memisahkan konflik sebelum penerapan. Jika kolom SKU hilang, tidak ada efek parsial. Aktor/tenant tanpa izin ditolak; retry dengan ID sama tidak menggandakan efek.",
     "owner": "Backend Engineer",
     "branch": "feat/fg32-task-syn-001-import-sync",
     "sprint": "P7-32",
@@ -957,16 +996,14 @@
     "actor": "pemilik",
     "goal": "mengundang anggota dengan peran terbatas",
     "value": "undangan berlaku sekali dan memiliki tenggat",
-    "priority": "P0",
+    "priority": "RETIRED",
     "points": 5,
-    "dependencies": [
-      "FG-04"
-    ],
+    "dependencies": [],
     "acceptance": "US-TEM-001 diterima bila pemilik dapat mengundang anggota dengan peran terbatas dan sistem membuktikan undangan berlaku sekali dan memiliki tenggat. Jika penerima sudah menjadi anggota, tidak ada efek parsial. Aktor/tenant tanpa izin ditolak; retry dengan ID sama tidak menggandakan efek.",
     "owner": "Backend Engineer",
     "branch": "feat/fg33-task-tem-001-team",
     "sprint": "P1-33",
-    "status": "NOT_STARTED",
+    "status": "RETIRED",
     "tests": [
       "UT-TEM-001",
       "IT-TEM-001",
@@ -974,25 +1011,29 @@
       "K6-TEM-001"
     ],
     "document": "04-features/FG-33-team/README.md",
-    "blockers": [
-      "FG-04"
-    ],
+    "blockers": [],
     "evidence": [],
     "flow": "UF-TEM-001",
-    "task": "TASK-TEM-001"
+    "task": "TASK-TEM-001",
+    "lifecycle": "RETIRED",
+    "reason": "Satu USER mengelola satu bisnis tanpa pemilihan, undangan atau penugasan staf.",
+    "historical_priority": "P0",
+    "historical_blockers": [
+      "FG-04"
+    ]
   },
   {
     "id": "US-POL-001",
     "feature": "FG-34",
-    "actor": "pemilik",
+    "actor": "USER",
     "goal": "menetapkan batas persetujuan pengeluaran",
     "value": "versi kebijakan baru berlaku untuk usulan berikutnya",
     "priority": "P0",
     "points": 5,
     "dependencies": [
-      "FG-33"
+      "FG-04"
     ],
-    "acceptance": "US-POL-001 diterima bila pemilik dapat menetapkan batas persetujuan pengeluaran dan sistem membuktikan versi kebijakan baru berlaku untuk usulan berikutnya. Jika nilai ambang negatif, tidak ada efek parsial. Aktor/tenant tanpa izin ditolak; retry dengan ID sama tidak menggandakan efek.",
+    "acceptance": "US-POL-001 diterima bila USER dapat menetapkan batas persetujuan pengeluaran dan sistem membuktikan versi kebijakan baru berlaku untuk usulan berikutnya. Jika nilai ambang negatif, tidak ada efek parsial. Aktor/tenant tanpa izin ditolak; retry dengan ID sama tidak menggandakan efek.",
     "owner": "Backend Engineer",
     "branch": "feat/fg34-task-pol-001-automation-policy",
     "sprint": "P5-34",
@@ -1014,7 +1055,7 @@
   {
     "id": "US-NTF-001",
     "feature": "FG-35",
-    "actor": "anggota",
+    "actor": "USER",
     "goal": "menandai pemberitahuan sebagai dibaca",
     "value": "jumlah belum dibaca berkurang sekali",
     "priority": "P0",
@@ -1022,7 +1063,7 @@
     "dependencies": [
       "FG-04"
     ],
-    "acceptance": "US-NTF-001 diterima bila anggota dapat menandai pemberitahuan sebagai dibaca dan sistem membuktikan jumlah belum dibaca berkurang sekali. Jika pemberitahuan milik akun lain, tidak ada efek parsial. Aktor/tenant tanpa izin ditolak; retry dengan ID sama tidak menggandakan efek.",
+    "acceptance": "US-NTF-001 diterima bila USER dapat menandai pemberitahuan sebagai dibaca dan sistem membuktikan jumlah belum dibaca berkurang sekali. Jika pemberitahuan milik akun lain, tidak ada efek parsial. Aktor/tenant tanpa izin ditolak; retry dengan ID sama tidak menggandakan efek.",
     "owner": "Backend Engineer",
     "branch": "feat/fg35-task-ntf-001-notifications",
     "sprint": "P7-35",
@@ -1044,7 +1085,7 @@
   {
     "id": "US-SEC-001",
     "feature": "FG-36",
-    "actor": "pemilik",
+    "actor": "USER",
     "goal": "mencabut izin pemrosesan opsional",
     "value": "riwayat mencatat pencabutan dan tujuan pemrosesan",
     "priority": "P0",
@@ -1052,7 +1093,7 @@
     "dependencies": [
       "FG-04"
     ],
-    "acceptance": "US-SEC-001 diterima bila pemilik dapat mencabut izin pemrosesan opsional dan sistem membuktikan riwayat mencatat pencabutan dan tujuan pemrosesan. Jika tujuan pemrosesan tidak dikenal, tidak ada efek parsial. Aktor/tenant tanpa izin ditolak; retry dengan ID sama tidak menggandakan efek.",
+    "acceptance": "US-SEC-001 diterima bila USER dapat mencabut izin pemrosesan opsional dan sistem membuktikan riwayat mencatat pencabutan dan tujuan pemrosesan. Jika tujuan pemrosesan tidak dikenal, tidak ada efek parsial. Aktor/tenant tanpa izin ditolak; retry dengan ID sama tidak menggandakan efek.",
     "owner": "Backend Engineer",
     "branch": "feat/fg36-task-sec-001-settings-security",
     "sprint": "P1-36",
@@ -1074,7 +1115,7 @@
   {
     "id": "US-BIL-001",
     "feature": "FG-37",
-    "actor": "pemilik",
+    "actor": "USER",
     "goal": "memeriksa konsumsi kuota bulanan",
     "value": "sisa kuota memakai hak paket periode aktif",
     "priority": "P0",
@@ -1082,7 +1123,7 @@
     "dependencies": [
       "FG-04"
     ],
-    "acceptance": "US-BIL-001 diterima bila pemilik dapat memeriksa konsumsi kuota bulanan dan sistem membuktikan sisa kuota memakai hak paket periode aktif. Jika periode langganan tumpang tindih, tidak ada efek parsial. Aktor/tenant tanpa izin ditolak; retry dengan ID sama tidak menggandakan efek.",
+    "acceptance": "US-BIL-001 diterima bila USER dapat memeriksa konsumsi kuota bulanan dan sistem membuktikan sisa kuota memakai hak paket periode aktif. Jika periode langganan tumpang tindih, tidak ada efek parsial. Aktor/tenant tanpa izin ditolak; retry dengan ID sama tidak menggandakan efek.",
     "owner": "Backend Engineer",
     "branch": "feat/fg37-task-bil-001-billing",
     "sprint": "P8-37",
@@ -1104,7 +1145,7 @@
   {
     "id": "US-SUP-001",
     "feature": "FG-38",
-    "actor": "anggota",
+    "actor": "USER",
     "goal": "membuka tiket dengan kode insiden",
     "value": "tiket memiliki nomor pelacakan tanpa akses otomatis ke data",
     "priority": "P0",
@@ -1112,7 +1153,7 @@
     "dependencies": [
       "FG-36"
     ],
-    "acceptance": "US-SUP-001 diterima bila anggota dapat membuka tiket dengan kode insiden dan sistem membuktikan tiket memiliki nomor pelacakan tanpa akses otomatis ke data. Jika lampiran mengandung rahasia, tidak ada efek parsial. Aktor/tenant tanpa izin ditolak; retry dengan ID sama tidak menggandakan efek.",
+    "acceptance": "US-SUP-001 diterima bila USER dapat membuka tiket dengan kode insiden dan sistem membuktikan tiket memiliki nomor pelacakan tanpa akses otomatis ke data. Jika lampiran mengandung rahasia, tidak ada efek parsial. Aktor/tenant tanpa izin ditolak; retry dengan ID sama tidak menggandakan efek.",
     "owner": "Backend Engineer",
     "branch": "feat/fg38-task-sup-001-support",
     "sprint": "P8-38",
@@ -1134,7 +1175,7 @@
   {
     "id": "US-ADM-001",
     "feature": "FG-39",
-    "actor": "administrator",
+    "actor": "ADMIN",
     "goal": "meninjau permintaan akses dukungan terbatas",
     "value": "jejak audit memuat alasan dan masa berlaku akses",
     "priority": "P0",
@@ -1142,7 +1183,7 @@
     "dependencies": [
       "FG-38"
     ],
-    "acceptance": "US-ADM-001 diterima bila administrator dapat meninjau permintaan akses dukungan terbatas dan sistem membuktikan jejak audit memuat alasan dan masa berlaku akses. Jika persetujuan pemilik tidak ada, tidak ada efek parsial. Aktor/tenant tanpa izin ditolak; retry dengan ID sama tidak menggandakan efek.",
+    "acceptance": "US-ADM-001 diterima bila ADMIN dapat meninjau permintaan akses dukungan terbatas dan sistem membuktikan jejak audit memuat alasan dan masa berlaku akses. Jika persetujuan pemilik tidak ada, tidak ada efek parsial. Aktor/tenant tanpa izin ditolak; retry dengan ID sama tidak menggandakan efek.",
     "owner": "Backend Engineer",
     "branch": "feat/fg39-task-adm-001-administration",
     "sprint": "P8-39",
@@ -1191,13 +1232,13 @@
   {
     "id": "US-AUT-002",
     "feature": "FG-02",
-    "actor": "pemilik",
+    "actor": "USER",
     "goal": "meminta reset kata sandi",
     "value": "tautan sekali pakai dikirim ke alamat terverifikasi tanpa mengungkap apakah akun terdaftar",
     "priority": "P0",
     "points": 3,
     "dependencies": [],
-    "acceptance": "UF-AUT-002 terpenuhi bila pemilik dapat meminta reset kata sandi dan hasilnya tautan sekali pakai dikirim ke alamat terverifikasi tanpa mengungkap apakah akun terdaftar. Jika alamat belum terverifikasi atau batas permintaan tercapai, state tetap utuh; operasi mematuhi scope dan tidak menggandakan efek.",
+    "acceptance": "UF-AUT-002 terpenuhi bila USER dapat meminta reset kata sandi dan hasilnya tautan sekali pakai dikirim ke alamat terverifikasi tanpa mengungkap apakah akun terdaftar. Jika alamat belum terverifikasi atau batas permintaan tercapai, state tetap utuh; operasi mematuhi scope dan tidak menggandakan efek.",
     "owner": "Backend Engineer",
     "branch": "feat/fg02-task-aut-002-request-a-password-reset",
     "sprint": "P1-02",
@@ -1218,7 +1259,7 @@
   {
     "id": "US-ONB-002",
     "feature": "FG-03",
-    "actor": "pemilik",
+    "actor": "USER",
     "goal": "melengkapi profil usaha secara manual",
     "value": "nama, kategori, lokasi, dan target usaha tersimpan sebagai draf onboarding",
     "priority": "P0",
@@ -1226,7 +1267,7 @@
     "dependencies": [
       "FG-04"
     ],
-    "acceptance": "UF-ONB-002 terpenuhi bila pemilik dapat melengkapi profil usaha secara manual dan hasilnya nama, kategori, lokasi, dan target usaha tersimpan sebagai draf onboarding. Jika lokasi wajib kosong atau target tidak valid, kondisi sebelumnya tetap utuh; retry tidak menggandakan efek.",
+    "acceptance": "UF-ONB-002 terpenuhi bila USER dapat melengkapi profil usaha secara manual dan hasilnya nama, kategori, lokasi, dan target usaha tersimpan sebagai draf onboarding. Jika lokasi wajib kosong atau target tidak valid, kondisi sebelumnya tetap utuh; retry tidak menggandakan efek.",
     "owner": "Backend Engineer",
     "branch": "feat/fg03-task-onb-002-complete-business-profile-manual",
     "sprint": "P1-02",
@@ -1252,16 +1293,14 @@
     "actor": "pemilik",
     "goal": "berpindah ruang kerja aktif",
     "value": "pembacaan berikutnya memakai ruang kerja yang dipilih",
-    "priority": "P0",
+    "priority": "RETIRED",
     "points": 3,
-    "dependencies": [
-      "FG-02"
-    ],
+    "dependencies": [],
     "acceptance": "UF-WSP-002 terpenuhi bila pemilik dapat berpindah ruang kerja aktif dan hasilnya pembacaan berikutnya memakai ruang kerja yang dipilih. Jika slug tidak dikenal atau keanggotaan telah dicabut, kondisi sebelumnya tetap utuh; retry tidak menggandakan efek.",
     "owner": "Backend Engineer",
     "branch": "feat/fg04-task-wsp-002-switch-active-workspace",
     "sprint": "P1-02",
-    "status": "NOT_STARTED",
+    "status": "RETIRED",
     "tests": [
       "UT-WSP-002",
       "IT-WSP-002",
@@ -1269,18 +1308,25 @@
       "K6-WSP-002"
     ],
     "document": "04-features/FG-04-workspace/USER-FLOWS.md",
-    "blockers": [
-      "FG-02"
-    ],
+    "blockers": [],
     "evidence": [],
     "flow": "UF-WSP-002",
     "task": "TASK-WSP-002",
-    "api": "API-WSP-002"
+    "api": "API-WSP-002",
+    "lifecycle": "RETIRED",
+    "reason": "Satu USER mengelola satu bisnis tanpa pemilihan, undangan atau penugasan staf.",
+    "historical_priority": "P0",
+    "historical_dependencies": [
+      "FG-02"
+    ],
+    "historical_blockers": [
+      "FG-02"
+    ]
   },
   {
     "id": "US-CMD-002",
     "feature": "FG-05",
-    "actor": "pemilik",
+    "actor": "USER",
     "goal": "menyimpan periode ringkasan pilihan",
     "value": "ringkasan menampilkan periode, zona waktu, dan sumber metrik yang dipilih",
     "priority": "P0",
@@ -1288,7 +1334,7 @@
     "dependencies": [
       "FG-17"
     ],
-    "acceptance": "UF-CMD-002 terpenuhi bila pemilik dapat menyimpan periode ringkasan pilihan dan hasilnya ringkasan menampilkan periode, zona waktu, dan sumber metrik yang dipilih. Jika rentang tanggal terbalik atau sumber data belum lengkap, kondisi sebelumnya tetap utuh; retry tidak menggandakan efek.",
+    "acceptance": "UF-CMD-002 terpenuhi bila USER dapat menyimpan periode ringkasan pilihan dan hasilnya ringkasan menampilkan periode, zona waktu, dan sumber metrik yang dipilih. Jika rentang tanggal terbalik atau sumber data belum lengkap, kondisi sebelumnya tetap utuh; retry tidak menggandakan efek.",
     "owner": "Backend Engineer",
     "branch": "feat/fg05-task-cmd-002-save-a-preferred-summary-period",
     "sprint": "P3-02",
@@ -1311,7 +1357,7 @@
   {
     "id": "US-COP-002",
     "feature": "FG-06",
-    "actor": "pemilik",
+    "actor": "USER",
     "goal": "menjawab pertanyaan usaha dengan bukti",
     "value": "jawaban menyertakan rujukan sumber berwenang dan batas kepastian",
     "priority": "P0",
@@ -1319,11 +1365,11 @@
     "dependencies": [
       "FG-26"
     ],
-    "acceptance": "UF-COP-002 terpenuhi bila pemilik dapat menjawab pertanyaan usaha dengan bukti dan hasilnya jawaban menyertakan rujukan sumber berwenang dan batas kepastian. Jika sumber tidak tersedia atau bertentangan, kondisi sebelumnya tetap utuh; retry tidak menggandakan efek.",
+    "acceptance": "UF-COP-002 terpenuhi bila USER dapat menjawab pertanyaan usaha dengan bukti dan hasilnya jawaban menyertakan rujukan sumber berwenang dan batas kepastian. Jika sumber tidak tersedia atau bertentangan, kondisi sebelumnya tetap utuh; retry tidak menggandakan efek.",
     "owner": "AI Engineer",
     "branch": "feat/fg06-task-cop-002-answer-a-business-question-with",
     "sprint": "P5-02",
-    "status": "NOT_STARTED",
+    "status": "IN_PROGRESS",
     "tests": [
       "UT-COP-002",
       "IT-COP-002",
@@ -1332,9 +1378,13 @@
     ],
     "document": "04-features/FG-06-copilot/USER-FLOWS.md",
     "blockers": [
-      "FG-26"
+      "FG-26",
+      "FG-04",
+      "FG-37"
     ],
-    "evidence": [],
+    "evidence": [
+      "SaaS local contract tests passed. See 15-handoff/PM-SAAS-REPORT.md. Live providers pending."
+    ],
     "flow": "UF-COP-002",
     "task": "TASK-COP-002",
     "api": "API-COP-002"
@@ -1342,7 +1392,7 @@
   {
     "id": "US-STR-002",
     "feature": "FG-07",
-    "actor": "pemilik",
+    "actor": "USER",
     "goal": "meninjau kemajuan strategi terhadap KPI",
     "value": "kemajuan dihitung dari baseline, target, dan periode yang disepakati",
     "priority": "P0",
@@ -1350,7 +1400,7 @@
     "dependencies": [
       "FG-18"
     ],
-    "acceptance": "UF-STR-002 terpenuhi bila pemilik dapat meninjau kemajuan strategi terhadap KPI dan hasilnya kemajuan dihitung dari baseline, target, dan periode yang disepakati. Jika baseline atau periode ukur tidak tersedia, kondisi sebelumnya tetap utuh; retry tidak menggandakan efek.",
+    "acceptance": "UF-STR-002 terpenuhi bila USER dapat meninjau kemajuan strategi terhadap KPI dan hasilnya kemajuan dihitung dari baseline, target, dan periode yang disepakati. Jika baseline atau periode ukur tidak tersedia, kondisi sebelumnya tetap utuh; retry tidak menggandakan efek.",
     "owner": "Backend Engineer",
     "branch": "feat/fg07-task-str-002-review-strategy-progress-against",
     "sprint": "P6-02",
@@ -1373,7 +1423,7 @@
   {
     "id": "US-MKT-002",
     "feature": "FG-08",
-    "actor": "analis",
+    "actor": "USER",
     "goal": "membandingkan observasi harga pesaing",
     "value": "perbandingan menunjukkan produk, harga, sumber, dan waktu observasi",
     "priority": "P0",
@@ -1381,7 +1431,7 @@
     "dependencies": [
       "FG-04"
     ],
-    "acceptance": "UF-MKT-002 terpenuhi bila analis dapat membandingkan observasi harga pesaing dan hasilnya perbandingan menunjukkan produk, harga, sumber, dan waktu observasi. Jika produk pembanding atau sumber tidak dapat diverifikasi, kondisi sebelumnya tetap utuh; retry tidak menggandakan efek.",
+    "acceptance": "UF-MKT-002 terpenuhi bila USER dapat membandingkan observasi harga pesaing dan hasilnya perbandingan menunjukkan produk, harga, sumber, dan waktu observasi. Jika produk pembanding atau sumber tidak dapat diverifikasi, kondisi sebelumnya tetap utuh; retry tidak menggandakan efek.",
     "owner": "Backend Engineer",
     "branch": "feat/fg08-task-mkt-002-compare-competitor-price-observa",
     "sprint": "P6-02",
@@ -1404,7 +1454,7 @@
   {
     "id": "US-CAM-002",
     "feature": "FG-09",
-    "actor": "pemasar",
+    "actor": "USER",
     "goal": "menyetujui kampanye sebelum penjadwalan",
     "value": "kampanye hanya dijadwalkan setelah tinjauan dan pemeriksaan anggaran",
     "priority": "P0",
@@ -1412,7 +1462,7 @@
     "dependencies": [
       "FG-07"
     ],
-    "acceptance": "UF-CAM-002 terpenuhi bila pemasar dapat menyetujui kampanye sebelum penjadwalan dan hasilnya kampanye hanya dijadwalkan setelah tinjauan dan pemeriksaan anggaran. Jika anggaran terlampaui atau konten belum ditinjau, kondisi sebelumnya tetap utuh; retry tidak menggandakan efek.",
+    "acceptance": "UF-CAM-002 terpenuhi bila USER dapat menyetujui kampanye sebelum penjadwalan dan hasilnya kampanye hanya dijadwalkan setelah tinjauan dan pemeriksaan anggaran. Jika anggaran terlampaui atau konten belum ditinjau, kondisi sebelumnya tetap utuh; retry tidak menggandakan efek.",
     "owner": "Backend Engineer",
     "branch": "feat/fg09-task-cam-002-approve-campaign-before-scheduli",
     "sprint": "P6-02",
@@ -1435,7 +1485,7 @@
   {
     "id": "US-SAL-002",
     "feature": "FG-10",
-    "actor": "kasir",
+    "actor": "USER",
     "goal": "membatalkan pesanan sebelum pemenuhan",
     "value": "pesanan dibatalkan dan reservasi stok dilepas satu kali",
     "priority": "P0",
@@ -1444,7 +1494,7 @@
       "FG-12",
       "FG-13"
     ],
-    "acceptance": "UF-SAL-002 terpenuhi bila kasir dapat membatalkan pesanan sebelum pemenuhan dan hasilnya pesanan dibatalkan dan reservasi stok dilepas satu kali. Jika pesanan sudah dipenuhi atau dibatalkan, state tetap utuh; operasi mematuhi scope dan tidak menggandakan efek.",
+    "acceptance": "UF-SAL-002 terpenuhi bila USER dapat membatalkan pesanan sebelum pemenuhan dan hasilnya pesanan dibatalkan dan reservasi stok dilepas satu kali. Jika pesanan sudah dipenuhi atau dibatalkan, state tetap utuh; operasi mematuhi scope dan tidak menggandakan efek.",
     "owner": "Backend Engineer",
     "branch": "feat/fg10-task-sal-002-cancel-an-order-before-fulfillme",
     "sprint": "P2-02",
@@ -1471,16 +1521,14 @@
     "actor": "staf penjualan",
     "goal": "menetapkan prospek kepada staf aktif",
     "value": "penugasan dan riwayat perubahan tercatat",
-    "priority": "P0",
+    "priority": "RETIRED",
     "points": 3,
-    "dependencies": [
-      "FG-12"
-    ],
+    "dependencies": [],
     "acceptance": "UF-INB-002 terpenuhi bila staf penjualan dapat menetapkan prospek kepada staf aktif dan hasilnya penugasan dan riwayat perubahan tercatat. Jika staf tidak aktif atau tidak berwenang, kondisi sebelumnya tetap utuh; retry tidak menggandakan efek.",
     "owner": "Backend Engineer",
     "branch": "feat/fg11-task-inb-002-assign-a-lead-to-an-active-staff",
     "sprint": "P2-02",
-    "status": "NOT_STARTED",
+    "status": "RETIRED",
     "tests": [
       "UT-INB-002",
       "IT-INB-002",
@@ -1488,18 +1536,25 @@
       "K6-INB-002"
     ],
     "document": "04-features/FG-11-inbox/USER-FLOWS.md",
-    "blockers": [
-      "FG-12"
-    ],
+    "blockers": [],
     "evidence": [],
     "flow": "UF-INB-002",
     "task": "TASK-INB-002",
-    "api": "API-INB-002"
+    "api": "API-INB-002",
+    "lifecycle": "RETIRED",
+    "reason": "Satu USER mengelola satu bisnis tanpa pemilihan, undangan atau penugasan staf.",
+    "historical_priority": "P0",
+    "historical_dependencies": [
+      "FG-12"
+    ],
+    "historical_blockers": [
+      "FG-12"
+    ]
   },
   {
     "id": "US-CUS-002",
     "feature": "FG-12",
-    "actor": "staf penjualan",
+    "actor": "USER",
     "goal": "memperbarui kontak pelanggan dengan persetujuan",
     "value": "kontak baru tersimpan dan perubahan sensitif diaudit",
     "priority": "P0",
@@ -1507,7 +1562,7 @@
     "dependencies": [
       "FG-04"
     ],
-    "acceptance": "UF-CUS-002 terpenuhi bila staf penjualan dapat memperbarui kontak pelanggan dengan persetujuan dan hasilnya kontak baru tersimpan dan perubahan sensitif diaudit. Jika kontak duplikat atau tidak valid, kondisi sebelumnya tetap utuh; retry tidak menggandakan efek.",
+    "acceptance": "UF-CUS-002 terpenuhi bila USER dapat memperbarui kontak pelanggan dengan persetujuan dan hasilnya kontak baru tersimpan dan perubahan sensitif diaudit. Jika kontak duplikat atau tidak valid, kondisi sebelumnya tetap utuh; retry tidak menggandakan efek.",
     "owner": "Backend Engineer",
     "branch": "feat/fg12-task-cus-002-update-customer-contact-with-con",
     "sprint": "P2-02",
@@ -1530,7 +1585,7 @@
   {
     "id": "US-PRD-002",
     "feature": "FG-13",
-    "actor": "pengelola katalog",
+    "actor": "USER",
     "goal": "mengarsipkan produk tanpa menghapus riwayat",
     "value": "produk tidak tersedia untuk pesanan baru dan tetap ada di riwayat",
     "priority": "P0",
@@ -1538,7 +1593,7 @@
     "dependencies": [
       "FG-04"
     ],
-    "acceptance": "UF-PRD-002 terpenuhi bila pengelola katalog dapat mengarsipkan produk tanpa menghapus riwayat dan hasilnya produk tidak tersedia untuk pesanan baru dan tetap ada di riwayat. Jika pesanan terbuka atau reservasi masih merujuk produk, kondisi sebelumnya tetap utuh; retry tidak menggandakan efek.",
+    "acceptance": "UF-PRD-002 terpenuhi bila USER dapat mengarsipkan produk tanpa menghapus riwayat dan hasilnya produk tidak tersedia untuk pesanan baru dan tetap ada di riwayat. Jika pesanan terbuka atau reservasi masih merujuk produk, kondisi sebelumnya tetap utuh; retry tidak menggandakan efek.",
     "owner": "Backend Engineer",
     "branch": "feat/fg13-task-prd-002-archive-product-without-deleting",
     "sprint": "P2-02",
@@ -1561,7 +1616,7 @@
   {
     "id": "US-INV-002",
     "feature": "FG-14",
-    "actor": "petugas gudang",
+    "actor": "USER",
     "goal": "melepas reservasi stok yang tidak lagi diperlukan",
     "value": "stok tersedia bertambah satu kali dan riwayat pergerakan tetap utuh",
     "priority": "P0",
@@ -1569,7 +1624,7 @@
     "dependencies": [
       "FG-13"
     ],
-    "acceptance": "UF-INV-002 terpenuhi bila petugas gudang dapat melepas reservasi stok yang tidak lagi diperlukan dan hasilnya stok tersedia bertambah satu kali dan riwayat pergerakan tetap utuh. Jika reservasi telah dipenuhi atau sudah dilepas, state tetap utuh; operasi mematuhi scope dan tidak menggandakan efek.",
+    "acceptance": "UF-INV-002 terpenuhi bila USER dapat melepas reservasi stok yang tidak lagi diperlukan dan hasilnya stok tersedia bertambah satu kali dan riwayat pergerakan tetap utuh. Jika reservasi telah dipenuhi atau sudah dilepas, state tetap utuh; operasi mematuhi scope dan tidak menggandakan efek.",
     "owner": "Backend Engineer",
     "branch": "feat/fg14-task-inv-002-release-an-unused-stock-reservat",
     "sprint": "P2-02",
@@ -1592,7 +1647,7 @@
   {
     "id": "US-PUR-002",
     "feature": "FG-15",
-    "actor": "pembeli",
+    "actor": "USER",
     "goal": "mencatat penerimaan barang sebagian",
     "value": "jumlah diterima dan sisa pesanan pembelian tercatat terpisah",
     "priority": "P0",
@@ -1600,7 +1655,7 @@
     "dependencies": [
       "FG-13"
     ],
-    "acceptance": "UF-PUR-002 terpenuhi bila pembeli dapat mencatat penerimaan barang sebagian dan hasilnya jumlah diterima dan sisa pesanan pembelian tercatat terpisah. Jika jumlah diterima melebihi jumlah pesanan, kondisi sebelumnya tetap utuh; retry tidak menggandakan efek.",
+    "acceptance": "UF-PUR-002 terpenuhi bila USER dapat mencatat penerimaan barang sebagian dan hasilnya jumlah diterima dan sisa pesanan pembelian tercatat terpisah. Jika jumlah diterima melebihi jumlah pesanan, kondisi sebelumnya tetap utuh; retry tidak menggandakan efek.",
     "owner": "Backend Engineer",
     "branch": "feat/fg15-task-pur-002-record-partial-goods-receipt",
     "sprint": "P2-02",
@@ -1623,7 +1678,7 @@
   {
     "id": "US-FIN-002",
     "feature": "FG-16",
-    "actor": "bendahara",
+    "actor": "USER",
     "goal": "mencatat pemasukan usaha",
     "value": "akun, nilai, mata uang, tanggal efektif, dan kategori tercatat di ledger",
     "priority": "P0",
@@ -1631,7 +1686,7 @@
     "dependencies": [
       "FG-04"
     ],
-    "acceptance": "UF-FIN-002 terpenuhi bila bendahara dapat mencatat pemasukan usaha dan hasilnya akun, nilai, mata uang, tanggal efektif, dan kategori tercatat di ledger. Jika nilai tidak positif atau mata uang tidak didukung, kondisi sebelumnya tetap utuh; retry tidak menggandakan efek.",
+    "acceptance": "UF-FIN-002 terpenuhi bila USER dapat mencatat pemasukan usaha dan hasilnya akun, nilai, mata uang, tanggal efektif, dan kategori tercatat di ledger. Jika nilai tidak positif atau mata uang tidak didukung, kondisi sebelumnya tetap utuh; retry tidak menggandakan efek.",
     "owner": "Backend Engineer",
     "branch": "feat/fg16-task-fin-002-record-business-income",
     "sprint": "P2-02",
@@ -1654,13 +1709,13 @@
   {
     "id": "US-ANA-002",
     "feature": "FG-17",
-    "actor": "analis",
+    "actor": "USER",
     "goal": "membandingkan periode yang setara",
     "value": "perbandingan mencantumkan periode, zona waktu, sumber, dan perubahan nilai",
     "priority": "P0",
     "points": 3,
     "dependencies": [],
-    "acceptance": "UF-ANA-002 terpenuhi bila analis dapat membandingkan periode yang setara dan hasilnya perbandingan mencantumkan periode, zona waktu, sumber, dan perubahan nilai. Jika periode atau definisi KPI tidak dapat dibandingkan, kondisi sebelumnya tetap utuh; retry tidak menggandakan efek.",
+    "acceptance": "UF-ANA-002 terpenuhi bila USER dapat membandingkan periode yang setara dan hasilnya perbandingan mencantumkan periode, zona waktu, sumber, dan perubahan nilai. Jika periode atau definisi KPI tidak dapat dibandingkan, kondisi sebelumnya tetap utuh; retry tidak menggandakan efek.",
     "owner": "Backend Engineer",
     "branch": "feat/fg17-task-ana-002-compare-equivalent-periods",
     "sprint": "P3-02",
@@ -1681,7 +1736,7 @@
   {
     "id": "US-TWN-002",
     "feature": "FG-18",
-    "actor": "analis",
+    "actor": "USER",
     "goal": "membandingkan snapshot usaha deterministik",
     "value": "selisih metrik memakai versi sumber dan waktu potong yang tercatat",
     "priority": "P0",
@@ -1689,7 +1744,7 @@
     "dependencies": [
       "FG-17"
     ],
-    "acceptance": "UF-TWN-002 terpenuhi bila analis dapat membandingkan snapshot usaha deterministik dan hasilnya selisih metrik memakai versi sumber dan waktu potong yang tercatat. Jika snapshot berasal dari tenant atau definisi metrik berbeda, kondisi sebelumnya tetap utuh; retry tidak menggandakan efek.",
+    "acceptance": "UF-TWN-002 terpenuhi bila USER dapat membandingkan snapshot usaha deterministik dan hasilnya selisih metrik memakai versi sumber dan waktu potong yang tercatat. Jika snapshot berasal dari tenant atau definisi metrik berbeda, kondisi sebelumnya tetap utuh; retry tidak menggandakan efek.",
     "owner": "Backend Engineer",
     "branch": "feat/fg18-task-twn-002-compare-deterministic-business-s",
     "sprint": "P3-02",
@@ -1712,7 +1767,7 @@
   {
     "id": "US-SIM-002",
     "feature": "FG-19",
-    "actor": "pemilik",
+    "actor": "USER",
     "goal": "membandingkan beberapa skenario harga",
     "value": "proyeksi dan asumsi tampil berdampingan tanpa mengubah data operasional",
     "priority": "P0",
@@ -1720,7 +1775,7 @@
     "dependencies": [
       "FG-18"
     ],
-    "acceptance": "UF-SIM-002 terpenuhi bila pemilik dapat membandingkan beberapa skenario harga dan hasilnya proyeksi dan asumsi tampil berdampingan tanpa mengubah data operasional. Jika asumsi tidak lengkap atau baseline kedaluwarsa, kondisi sebelumnya tetap utuh; retry tidak menggandakan efek.",
+    "acceptance": "UF-SIM-002 terpenuhi bila USER dapat membandingkan beberapa skenario harga dan hasilnya proyeksi dan asumsi tampil berdampingan tanpa mengubah data operasional. Jika asumsi tidak lengkap atau baseline kedaluwarsa, kondisi sebelumnya tetap utuh; retry tidak menggandakan efek.",
     "owner": "Backend Engineer",
     "branch": "feat/fg19-task-sim-002-compare-multiple-price-scenarios",
     "sprint": "P6-02",
@@ -1743,7 +1798,7 @@
   {
     "id": "US-SIG-002",
     "feature": "FG-20",
-    "actor": "pemilik",
+    "actor": "USER",
     "goal": "mengakui sinyal usaha yang telah ditinjau",
     "value": "status, alasan, aktor, dan waktu tinjau tercatat",
     "priority": "P0",
@@ -1751,11 +1806,11 @@
     "dependencies": [
       "FG-17"
     ],
-    "acceptance": "UF-SIG-002 terpenuhi bila pemilik dapat mengakui sinyal usaha yang telah ditinjau dan hasilnya status, alasan, aktor, dan waktu tinjau tercatat. Jika sinyal sudah ditutup atau versi bukti berubah, kondisi sebelumnya tetap utuh; retry tidak menggandakan efek.",
+    "acceptance": "UF-SIG-002 terpenuhi bila USER dapat mengakui sinyal usaha yang telah ditinjau dan hasilnya status, alasan, aktor, dan waktu tinjau tercatat. Jika sinyal sudah ditutup atau versi bukti berubah, kondisi sebelumnya tetap utuh; retry tidak menggandakan efek.",
     "owner": "AI Engineer",
     "branch": "feat/fg20-task-sig-002-acknowledge-a-reviewed-business",
     "sprint": "P5-02",
-    "status": "NOT_STARTED",
+    "status": "IN_PROGRESS",
     "tests": [
       "UT-SIG-002",
       "IT-SIG-002",
@@ -1764,9 +1819,13 @@
     ],
     "document": "04-features/FG-20-proactive-intelligence/USER-FLOWS.md",
     "blockers": [
-      "FG-17"
+      "FG-17",
+      "FG-04",
+      "FG-37"
     ],
-    "evidence": [],
+    "evidence": [
+      "SaaS local contract tests passed. See 15-handoff/PM-SAAS-REPORT.md. Live providers pending."
+    ],
     "flow": "UF-SIG-002",
     "task": "TASK-SIG-002",
     "api": "API-SIG-002"
@@ -1774,7 +1833,7 @@
   {
     "id": "US-ACT-002",
     "feature": "FG-21",
-    "actor": "manajer",
+    "actor": "USER",
     "goal": "membatalkan usulan tindakan yang belum disetujui",
     "value": "usulan dibatalkan dan tidak dapat masuk antrean eksekusi",
     "priority": "P0",
@@ -1782,11 +1841,11 @@
     "dependencies": [
       "FG-04"
     ],
-    "acceptance": "UF-ACT-002 terpenuhi bila manajer dapat membatalkan usulan tindakan yang belum disetujui dan hasilnya usulan dibatalkan dan tidak dapat masuk antrean eksekusi. Jika usulan sudah disetujui atau dijalankan, kondisi sebelumnya tetap utuh; retry tidak menggandakan efek.",
+    "acceptance": "UF-ACT-002 terpenuhi bila USER dapat membatalkan usulan tindakan yang belum disetujui dan hasilnya usulan dibatalkan dan tidak dapat masuk antrean eksekusi. Jika usulan sudah disetujui atau dijalankan, kondisi sebelumnya tetap utuh; retry tidak menggandakan efek.",
     "owner": "Backend Engineer",
     "branch": "feat/fg21-task-act-002-cancel-an-unapproved-action-prop",
     "sprint": "P5-02",
-    "status": "NOT_STARTED",
+    "status": "IN_PROGRESS",
     "tests": [
       "UT-ACT-002",
       "IT-ACT-002",
@@ -1795,9 +1854,12 @@
     ],
     "document": "04-features/FG-21-action-center/USER-FLOWS.md",
     "blockers": [
-      "FG-04"
+      "FG-04",
+      "FG-37"
     ],
-    "evidence": [],
+    "evidence": [
+      "SaaS local contract tests passed. See 15-handoff/PM-SAAS-REPORT.md. Live providers pending."
+    ],
     "flow": "UF-ACT-002",
     "task": "TASK-ACT-002",
     "api": "API-ACT-002"
@@ -1805,7 +1867,7 @@
   {
     "id": "US-APR-002",
     "feature": "FG-22",
-    "actor": "penyetuju",
+    "actor": "USER",
     "goal": "meminta revisi atas usulan yang belum layak",
     "value": "usulan kembali ke status revisi dengan alasan dan versi sumber",
     "priority": "P0",
@@ -1814,7 +1876,7 @@
       "FG-21",
       "FG-34"
     ],
-    "acceptance": "UF-APR-002 terpenuhi bila penyetuju dapat meminta revisi atas usulan yang belum layak dan hasilnya usulan kembali ke status revisi dengan alasan dan versi sumber. Jika aktor bukan penyetuju atau usulan kedaluwarsa, kondisi sebelumnya tetap utuh; retry tidak menggandakan efek.",
+    "acceptance": "UF-APR-002 terpenuhi bila USER dapat meminta revisi atas usulan yang belum layak dan hasilnya usulan kembali ke status revisi dengan alasan dan versi sumber. Jika sesi USER tidak sesuai dengan bisnis usulan atau usulan kedaluwarsa, kondisi sebelumnya tetap utuh; retry tidak menggandakan efek.",
     "owner": "Backend Engineer",
     "branch": "feat/fg22-task-apr-002-request-revision-of-an-unsuitabl",
     "sprint": "P5-02",
@@ -1838,7 +1900,7 @@
   {
     "id": "US-EXE-002",
     "feature": "FG-23",
-    "actor": "operator",
+    "actor": "USER",
     "goal": "mencoba ulang langkah alur kerja yang gagal dengan aman",
     "value": "langkah gagal dilanjutkan tanpa mengulang langkah yang sudah selesai",
     "priority": "P0",
@@ -1846,11 +1908,11 @@
     "dependencies": [
       "FG-22"
     ],
-    "acceptance": "UF-EXE-002 terpenuhi bila operator dapat mencoba ulang langkah alur kerja yang gagal dengan aman dan hasilnya langkah gagal dilanjutkan tanpa mengulang langkah yang sudah selesai. Jika lease dimiliki worker lain atau batas percobaan tercapai, kondisi sebelumnya tetap utuh; retry tidak menggandakan efek.",
+    "acceptance": "UF-EXE-002 terpenuhi bila USER dapat mencoba ulang langkah alur kerja yang gagal dengan aman dan hasilnya langkah gagal dilanjutkan tanpa mengulang langkah yang sudah selesai. Jika lease dimiliki worker lain atau batas percobaan tercapai, kondisi sebelumnya tetap utuh; retry tidak menggandakan efek.",
     "owner": "Backend Engineer",
     "branch": "feat/fg23-task-exe-002-retry-a-failed-workflow-step-saf",
     "sprint": "P5-02",
-    "status": "NOT_STARTED",
+    "status": "IN_PROGRESS",
     "tests": [
       "UT-EXE-002",
       "IT-EXE-002",
@@ -1859,9 +1921,13 @@
     ],
     "document": "04-features/FG-23-execution/USER-FLOWS.md",
     "blockers": [
-      "FG-22"
+      "FG-22",
+      "FG-04",
+      "FG-37"
     ],
-    "evidence": [],
+    "evidence": [
+      "SaaS local contract tests passed. See 15-handoff/PM-SAAS-REPORT.md. Live providers pending."
+    ],
     "flow": "UF-EXE-002",
     "task": "TASK-EXE-002",
     "api": "API-EXE-002"
@@ -1869,7 +1935,7 @@
   {
     "id": "US-OUT-002",
     "feature": "FG-24",
-    "actor": "analis",
+    "actor": "USER",
     "goal": "mencatat umpan balik atas hasil terukur",
     "value": "umpan balik terhubung ke jendela ukur, hasil, dan tindakan asal",
     "priority": "P0",
@@ -1877,7 +1943,7 @@
     "dependencies": [
       "FG-23"
     ],
-    "acceptance": "UF-OUT-002 terpenuhi bila analis dapat mencatat umpan balik atas hasil terukur dan hasilnya umpan balik terhubung ke jendela ukur, hasil, dan tindakan asal. Jika jendela ukur masih terbuka atau hasil belum diverifikasi, kondisi sebelumnya tetap utuh; retry tidak menggandakan efek.",
+    "acceptance": "UF-OUT-002 terpenuhi bila USER dapat mencatat umpan balik atas hasil terukur dan hasilnya umpan balik terhubung ke jendela ukur, hasil, dan tindakan asal. Jika jendela ukur masih terbuka atau hasil belum diverifikasi, kondisi sebelumnya tetap utuh; retry tidak menggandakan efek.",
     "owner": "Backend Engineer",
     "branch": "feat/fg24-task-out-002-record-feedback-on-measured-outc",
     "sprint": "P5-02",
@@ -1900,7 +1966,7 @@
   {
     "id": "US-MED-002",
     "feature": "FG-25",
-    "actor": "operator",
+    "actor": "USER",
     "goal": "memperbaiki hasil ekstraksi nota sebelum konfirmasi",
     "value": "koreksi tampil pada pratinjau sebelum disimpan",
     "priority": "P0",
@@ -1908,7 +1974,7 @@
     "dependencies": [
       "FG-04"
     ],
-    "acceptance": "UF-MED-002 terpenuhi bila operator dapat memperbaiki hasil ekstraksi nota sebelum konfirmasi dan hasilnya koreksi tampil pada pratinjau sebelum disimpan. Jika berkas tidak terbaca atau keyakinan di bawah ambang, kondisi sebelumnya tetap utuh; retry tidak menggandakan efek.",
+    "acceptance": "UF-MED-002 terpenuhi bila USER dapat memperbaiki hasil ekstraksi nota sebelum konfirmasi dan hasilnya koreksi tampil pada pratinjau sebelum disimpan. Jika berkas tidak terbaca atau keyakinan di bawah ambang, kondisi sebelumnya tetap utuh; retry tidak menggandakan efek.",
     "owner": "Backend Engineer",
     "branch": "feat/fg25-task-med-002-correct-extracted-receipt-data-b",
     "sprint": "P4-02",
@@ -1931,7 +1997,7 @@
   {
     "id": "US-KNO-002",
     "feature": "FG-26",
-    "actor": "editor",
+    "actor": "USER",
     "goal": "mengarsipkan versi pengetahuan yang usang",
     "value": "versi lama tidak dipakai pada pencarian baru dan tetap dapat diaudit",
     "priority": "P0",
@@ -1939,11 +2005,11 @@
     "dependencies": [
       "FG-04"
     ],
-    "acceptance": "UF-KNO-002 terpenuhi bila editor dapat mengarsipkan versi pengetahuan yang usang dan hasilnya versi lama tidak dipakai pada pencarian baru dan tetap dapat diaudit. Jika dokumen tidak memiliki versi aktif lain, kondisi sebelumnya tetap utuh; retry tidak menggandakan efek.",
+    "acceptance": "UF-KNO-002 terpenuhi bila USER dapat mengarsipkan versi pengetahuan yang usang dan hasilnya versi lama tidak dipakai pada pencarian baru dan tetap dapat diaudit. Jika dokumen tidak memiliki versi aktif lain, kondisi sebelumnya tetap utuh; retry tidak menggandakan efek.",
     "owner": "AI Engineer",
     "branch": "feat/fg26-task-kno-002-archive-an-obsolete-knowledge-ve",
     "sprint": "P4-02",
-    "status": "NOT_STARTED",
+    "status": "IN_PROGRESS",
     "tests": [
       "UT-KNO-002",
       "IT-KNO-002",
@@ -1952,9 +2018,12 @@
     ],
     "document": "04-features/FG-26-knowledge/USER-FLOWS.md",
     "blockers": [
-      "FG-04"
+      "FG-04",
+      "FG-37"
     ],
-    "evidence": [],
+    "evidence": [
+      "SaaS local contract tests passed. See 15-handoff/PM-SAAS-REPORT.md. Live providers pending."
+    ],
     "flow": "UF-KNO-002",
     "task": "TASK-KNO-002",
     "api": "API-KNO-002"
@@ -1962,7 +2031,7 @@
   {
     "id": "US-KGR-002",
     "feature": "FG-27",
-    "actor": "editor",
+    "actor": "USER",
     "goal": "memastikan entitas produk yang ambigu",
     "value": "tautan graph dibuat setelah identitas dan bukti dipastikan",
     "priority": "P0",
@@ -1970,11 +2039,11 @@
     "dependencies": [
       "FG-26"
     ],
-    "acceptance": "UF-KGR-002 terpenuhi bila editor dapat memastikan entitas produk yang ambigu dan hasilnya tautan graph dibuat setelah identitas dan bukti dipastikan. Jika entitas kandidat tidak dapat dibedakan, kondisi sebelumnya tetap utuh; retry tidak menggandakan efek.",
+    "acceptance": "UF-KGR-002 terpenuhi bila USER dapat memastikan entitas produk yang ambigu dan hasilnya tautan graph dibuat setelah identitas dan bukti dipastikan. Jika entitas kandidat tidak dapat dibedakan, kondisi sebelumnya tetap utuh; retry tidak menggandakan efek.",
     "owner": "AI Engineer",
     "branch": "feat/fg27-task-kgr-002-resolve-an-ambiguous-product-ent",
     "sprint": "P4-02",
-    "status": "NOT_STARTED",
+    "status": "IN_PROGRESS",
     "tests": [
       "UT-KGR-002",
       "IT-KGR-002",
@@ -1983,9 +2052,13 @@
     ],
     "document": "04-features/FG-27-knowledge-graph/USER-FLOWS.md",
     "blockers": [
-      "FG-26"
+      "FG-26",
+      "FG-04",
+      "FG-37"
     ],
-    "evidence": [],
+    "evidence": [
+      "SaaS local contract tests passed. See 15-handoff/PM-SAAS-REPORT.md. Live providers pending."
+    ],
     "flow": "UF-KGR-002",
     "task": "TASK-KGR-002",
     "api": "API-KGR-002"
@@ -1993,7 +2066,7 @@
   {
     "id": "US-MEM-002",
     "feature": "FG-28",
-    "actor": "pemilik",
+    "actor": "USER",
     "goal": "mencabut memori preferensi yang telah dikonfirmasi",
     "value": "memori tidak dipakai pada konteks baru dan koreksi tercatat",
     "priority": "P0",
@@ -2001,11 +2074,11 @@
     "dependencies": [
       "FG-26"
     ],
-    "acceptance": "UF-MEM-002 terpenuhi bila pemilik dapat mencabut memori preferensi yang telah dikonfirmasi dan hasilnya memori tidak dipakai pada konteks baru dan koreksi tercatat. Jika aktor tidak memiliki izin atau versi memori berubah, kondisi sebelumnya tetap utuh; retry tidak menggandakan efek.",
+    "acceptance": "UF-MEM-002 terpenuhi bila USER dapat mencabut memori preferensi yang telah dikonfirmasi dan hasilnya memori tidak dipakai pada konteks baru dan koreksi tercatat. Jika aktor tidak memiliki izin atau versi memori berubah, kondisi sebelumnya tetap utuh; retry tidak menggandakan efek.",
     "owner": "AI Engineer",
     "branch": "feat/fg28-task-mem-002-revoke-a-confirmed-preference-me",
     "sprint": "P4-02",
-    "status": "NOT_STARTED",
+    "status": "IN_PROGRESS",
     "tests": [
       "UT-MEM-002",
       "IT-MEM-002",
@@ -2014,9 +2087,13 @@
     ],
     "document": "04-features/FG-28-memory/USER-FLOWS.md",
     "blockers": [
-      "FG-26"
+      "FG-26",
+      "FG-04",
+      "FG-37"
     ],
-    "evidence": [],
+    "evidence": [
+      "SaaS local contract tests passed. See 15-handoff/PM-SAAS-REPORT.md. Live providers pending."
+    ],
     "flow": "UF-MEM-002",
     "task": "TASK-MEM-002",
     "api": "API-MEM-002"
@@ -2024,7 +2101,7 @@
   {
     "id": "US-PER-002",
     "feature": "FG-29",
-    "actor": "anggota",
+    "actor": "USER",
     "goal": "mengembalikan personalisasi ke pengaturan awal",
     "value": "urutan kartu dan kepadatan informasi kembali ke nilai awal tanpa mengubah data usaha",
     "priority": "P0",
@@ -2032,11 +2109,11 @@
     "dependencies": [
       "FG-28"
     ],
-    "acceptance": "UF-PER-002 terpenuhi bila anggota dapat mengembalikan personalisasi ke pengaturan awal dan hasilnya urutan kartu dan kepadatan informasi kembali ke nilai awal tanpa mengubah data usaha. Jika kunci preferensi tidak dikenal atau skema profil berubah, kondisi sebelumnya tetap utuh; retry tidak menggandakan efek.",
+    "acceptance": "UF-PER-002 terpenuhi bila USER dapat mengembalikan personalisasi ke pengaturan awal dan hasilnya urutan kartu dan kepadatan informasi kembali ke nilai awal tanpa mengubah data usaha. Jika kunci preferensi tidak dikenal atau skema profil berubah, kondisi sebelumnya tetap utuh; retry tidak menggandakan efek.",
     "owner": "Backend Engineer",
     "branch": "feat/fg29-task-per-002-reset-personalization-to-default",
     "sprint": "P8-02",
-    "status": "NOT_STARTED",
+    "status": "IN_PROGRESS",
     "tests": [
       "UT-PER-002",
       "IT-PER-002",
@@ -2045,9 +2122,13 @@
     ],
     "document": "04-features/FG-29-personalization/USER-FLOWS.md",
     "blockers": [
-      "FG-28"
+      "FG-28",
+      "FG-04",
+      "FG-37"
     ],
-    "evidence": [],
+    "evidence": [
+      "SaaS local contract tests passed. See 15-handoff/PM-SAAS-REPORT.md. Live providers pending."
+    ],
     "flow": "UF-PER-002",
     "task": "TASK-PER-002",
     "api": "API-PER-002"
@@ -2055,7 +2136,7 @@
   {
     "id": "US-LRN-002",
     "feature": "FG-30",
-    "actor": "analis",
+    "actor": "USER",
     "goal": "meninjau hipotesis perbaikan sebelum diaktifkan",
     "value": "hipotesis mencatat bukti, peninjau, versi kebijakan, dan keputusan",
     "priority": "P0",
@@ -2063,11 +2144,11 @@
     "dependencies": [
       "FG-24"
     ],
-    "acceptance": "UF-LRN-002 terpenuhi bila analis dapat meninjau hipotesis perbaikan sebelum diaktifkan dan hasilnya hipotesis mencatat bukti, peninjau, versi kebijakan, dan keputusan. Jika bukti tidak cukup atau perubahan kebijakan belum disetujui, kondisi sebelumnya tetap utuh; retry tidak menggandakan efek.",
+    "acceptance": "UF-LRN-002 terpenuhi bila USER dapat meninjau hipotesis perbaikan sebelum diaktifkan dan hasilnya hipotesis mencatat bukti, peninjau, versi kebijakan, dan keputusan. Jika bukti tidak cukup atau perubahan kebijakan belum disetujui, kondisi sebelumnya tetap utuh; retry tidak menggandakan efek.",
     "owner": "AI Engineer",
     "branch": "feat/fg30-task-lrn-002-review-an-improvement-hypothesis",
     "sprint": "P8-02",
-    "status": "NOT_STARTED",
+    "status": "IN_PROGRESS",
     "tests": [
       "UT-LRN-002",
       "IT-LRN-002",
@@ -2076,9 +2157,13 @@
     ],
     "document": "04-features/FG-30-learning/USER-FLOWS.md",
     "blockers": [
-      "FG-24"
+      "FG-24",
+      "FG-04",
+      "FG-37"
     ],
-    "evidence": [],
+    "evidence": [
+      "SaaS local contract tests passed. See 15-handoff/PM-SAAS-REPORT.md. Live providers pending."
+    ],
     "flow": "UF-LRN-002",
     "task": "TASK-LRN-002",
     "api": "API-LRN-002"
@@ -2086,7 +2171,7 @@
   {
     "id": "US-INT-002",
     "feature": "FG-31",
-    "actor": "pemilik",
+    "actor": "USER",
     "goal": "memutus koneksi penyedia eksternal",
     "value": "rujukan kredensial dicabut dan sinkronisasi berikutnya berhenti",
     "priority": "P0",
@@ -2094,7 +2179,7 @@
     "dependencies": [
       "FG-36"
     ],
-    "acceptance": "UF-INT-002 terpenuhi bila pemilik dapat memutus koneksi penyedia eksternal dan hasilnya rujukan kredensial dicabut dan sinkronisasi berikutnya berhenti. Jika sinkronisasi aktif belum berhenti dengan aman, kondisi sebelumnya tetap utuh; retry tidak menggandakan efek.",
+    "acceptance": "UF-INT-002 terpenuhi bila USER dapat memutus koneksi penyedia eksternal dan hasilnya rujukan kredensial dicabut dan sinkronisasi berikutnya berhenti. Jika sinkronisasi aktif belum berhenti dengan aman, kondisi sebelumnya tetap utuh; retry tidak menggandakan efek.",
     "owner": "Backend Engineer",
     "branch": "feat/fg31-task-int-002-disconnect-an-external-provider",
     "sprint": "P7-02",
@@ -2117,7 +2202,7 @@
   {
     "id": "US-SYN-002",
     "feature": "FG-32",
-    "actor": "operator",
+    "actor": "USER",
     "goal": "mengonfirmasi impor sebagian setelah pratinjau",
     "value": "baris valid diterapkan dan baris gagal tetap tersedia untuk diperbaiki",
     "priority": "P0",
@@ -2125,7 +2210,7 @@
     "dependencies": [
       "FG-13"
     ],
-    "acceptance": "UF-SYN-002 terpenuhi bila operator dapat mengonfirmasi impor sebagian setelah pratinjau dan hasilnya baris valid diterapkan dan baris gagal tetap tersedia untuk diperbaiki. Jika pemetaan berubah setelah pratinjau atau ada konflik duplikat, kondisi sebelumnya tetap utuh; retry tidak menggandakan efek.",
+    "acceptance": "UF-SYN-002 terpenuhi bila USER dapat mengonfirmasi impor sebagian setelah pratinjau dan hasilnya baris valid diterapkan dan baris gagal tetap tersedia untuk diperbaiki. Jika pemetaan berubah setelah pratinjau atau ada konflik duplikat, kondisi sebelumnya tetap utuh; retry tidak menggandakan efek.",
     "owner": "Backend Engineer",
     "branch": "feat/fg32-task-syn-002-confirm-partial-import-after-pre",
     "sprint": "P7-02",
@@ -2151,16 +2236,14 @@
     "actor": "pemilik",
     "goal": "menghapus anggota dan mencabut akses",
     "value": "akses anggota berhenti dan pekerjaan aktif dialihkan dengan jejak audit",
-    "priority": "P0",
+    "priority": "RETIRED",
     "points": 3,
-    "dependencies": [
-      "FG-04"
-    ],
+    "dependencies": [],
     "acceptance": "UF-TEM-002 terpenuhi bila pemilik dapat menghapus anggota dan mencabut akses dan hasilnya akses anggota berhenti dan pekerjaan aktif dialihkan dengan jejak audit. Jika anggota pemilik tunggal atau pekerjaan penting belum dialihkan, kondisi sebelumnya tetap utuh; retry tidak menggandakan efek.",
     "owner": "Backend Engineer",
     "branch": "feat/fg33-task-tem-002-remove-a-member-and-revoke-acces",
     "sprint": "P1-02",
-    "status": "NOT_STARTED",
+    "status": "RETIRED",
     "tests": [
       "UT-TEM-002",
       "IT-TEM-002",
@@ -2168,26 +2251,30 @@
       "K6-TEM-002"
     ],
     "document": "04-features/FG-33-team/USER-FLOWS.md",
-    "blockers": [
-      "FG-04"
-    ],
+    "blockers": [],
     "evidence": [],
     "flow": "UF-TEM-002",
     "task": "TASK-TEM-002",
-    "api": "API-TEM-002"
+    "api": "API-TEM-002",
+    "lifecycle": "RETIRED",
+    "reason": "Satu USER mengelola satu bisnis tanpa pemilihan, undangan atau penugasan staf.",
+    "historical_priority": "P0",
+    "historical_blockers": [
+      "FG-04"
+    ]
   },
   {
     "id": "US-POL-002",
     "feature": "FG-34",
-    "actor": "pemilik",
+    "actor": "USER",
     "goal": "mengaktifkan revisi kebijakan baru",
     "value": "evaluasi baru memakai revisi aktif dan keputusan lama tetap dapat diaudit",
     "priority": "P0",
     "points": 3,
     "dependencies": [
-      "FG-33"
+      "FG-04"
     ],
-    "acceptance": "UF-POL-002 terpenuhi bila pemilik dapat mengaktifkan revisi kebijakan baru dan hasilnya evaluasi baru memakai revisi aktif dan keputusan lama tetap dapat diaudit. Jika revisi tidak valid atau penyetuju tidak berwenang, kondisi sebelumnya tetap utuh; retry tidak menggandakan efek.",
+    "acceptance": "UF-POL-002 terpenuhi bila USER dapat mengaktifkan revisi kebijakan baru dan hasilnya evaluasi baru memakai revisi aktif dan keputusan lama tetap dapat diaudit. Jika revisi tidak valid atau USER tidak berwenang, kondisi sebelumnya tetap utuh; retry tidak menggandakan efek.",
     "owner": "Backend Engineer",
     "branch": "feat/fg34-task-pol-002-activate-a-new-policy-revision",
     "sprint": "P5-02",
@@ -2210,7 +2297,7 @@
   {
     "id": "US-NTF-002",
     "feature": "FG-35",
-    "actor": "anggota",
+    "actor": "USER",
     "goal": "mengubah preferensi pemberitahuan per kategori",
     "value": "hanya kategori terpilih yang dikirim dan preferensi tersimpan per pengguna",
     "priority": "P0",
@@ -2218,7 +2305,7 @@
     "dependencies": [
       "FG-04"
     ],
-    "acceptance": "UF-NTF-002 terpenuhi bila anggota dapat mengubah preferensi pemberitahuan per kategori dan hasilnya hanya kategori terpilih yang dikirim dan preferensi tersimpan per pengguna. Jika kategori tidak dikenal atau kanal tidak tersedia, kondisi sebelumnya tetap utuh; retry tidak menggandakan efek.",
+    "acceptance": "UF-NTF-002 terpenuhi bila USER dapat mengubah preferensi pemberitahuan per kategori dan hasilnya hanya kategori terpilih yang dikirim dan preferensi tersimpan per pengguna. Jika kategori tidak dikenal atau kanal tidak tersedia, kondisi sebelumnya tetap utuh; retry tidak menggandakan efek.",
     "owner": "Backend Engineer",
     "branch": "feat/fg35-task-ntf-002-change-notification-preferences",
     "sprint": "P7-02",
@@ -2241,7 +2328,7 @@
   {
     "id": "US-SEC-002",
     "feature": "FG-36",
-    "actor": "pemilik",
+    "actor": "USER",
     "goal": "mencabut persetujuan pemrosesan AI opsional",
     "value": "pemrosesan opsional berikutnya berhenti dan status persetujuan terbaru tercatat",
     "priority": "P0",
@@ -2249,7 +2336,7 @@
     "dependencies": [
       "FG-04"
     ],
-    "acceptance": "UF-SEC-002 terpenuhi bila pemilik dapat mencabut persetujuan pemrosesan AI opsional dan hasilnya pemrosesan opsional berikutnya berhenti dan status persetujuan terbaru tercatat. Jika peminta bukan pemilik data yang berwenang, kondisi sebelumnya tetap utuh; retry tidak menggandakan efek.",
+    "acceptance": "UF-SEC-002 terpenuhi bila USER dapat mencabut persetujuan pemrosesan AI opsional dan hasilnya pemrosesan opsional berikutnya berhenti dan status persetujuan terbaru tercatat. Jika peminta bukan pemilik data yang berwenang, kondisi sebelumnya tetap utuh; retry tidak menggandakan efek.",
     "owner": "Backend Engineer",
     "branch": "feat/fg36-task-sec-002-revoke-optional-ai-processing-co",
     "sprint": "P1-02",
@@ -2272,7 +2359,7 @@
   {
     "id": "US-BIL-002",
     "feature": "FG-37",
-    "actor": "pemilik",
+    "actor": "USER",
     "goal": "menangani kuota paket yang telah tercapai",
     "value": "aksi di atas kuota ditolak dengan informasi pemakaian dan pilihan paket",
     "priority": "P0",
@@ -2280,7 +2367,7 @@
     "dependencies": [
       "FG-04"
     ],
-    "acceptance": "UF-BIL-002 terpenuhi bila pemilik dapat menangani kuota paket yang telah tercapai dan hasilnya aksi di atas kuota ditolak dengan informasi pemakaian dan pilihan paket. Jika meter periode atau hak paket tidak tersedia, kondisi sebelumnya tetap utuh; retry tidak menggandakan efek.",
+    "acceptance": "UF-BIL-002 terpenuhi bila USER dapat menangani kuota paket yang telah tercapai dan hasilnya aksi di atas kuota ditolak dengan informasi pemakaian dan pilihan paket. Jika meter periode atau hak paket tidak tersedia, kondisi sebelumnya tetap utuh; retry tidak menggandakan efek.",
     "owner": "Backend Engineer",
     "branch": "feat/fg37-task-bil-002-handle-a-reached-plan-quota",
     "sprint": "P8-02",
@@ -2303,7 +2390,7 @@
   {
     "id": "US-SUP-002",
     "feature": "FG-38",
-    "actor": "anggota",
+    "actor": "USER",
     "goal": "menyunting rahasia dari tiket dukungan",
     "value": "tiket menyimpan ringkasan tersunting tanpa kredensial atau token",
     "priority": "P0",
@@ -2311,7 +2398,7 @@
     "dependencies": [
       "FG-36"
     ],
-    "acceptance": "UF-SUP-002 terpenuhi bila anggota dapat menyunting rahasia dari tiket dukungan dan hasilnya tiket menyimpan ringkasan tersunting tanpa kredensial atau token. Jika rahasia masih ada di lampiran atau isi tiket, kondisi sebelumnya tetap utuh; retry tidak menggandakan efek.",
+    "acceptance": "UF-SUP-002 terpenuhi bila USER dapat menyunting rahasia dari tiket dukungan dan hasilnya tiket menyimpan ringkasan tersunting tanpa kredensial atau token. Jika rahasia masih ada di lampiran atau isi tiket, kondisi sebelumnya tetap utuh; retry tidak menggandakan efek.",
     "owner": "Backend Engineer",
     "branch": "feat/fg38-task-sup-002-redact-secrets-from-a-support-ti",
     "sprint": "P8-02",
@@ -2334,7 +2421,7 @@
   {
     "id": "US-ADM-002",
     "feature": "FG-39",
-    "actor": "administrator",
+    "actor": "ADMIN",
     "goal": "mencabut akses dukungan sementara",
     "value": "akses berakhir dan setiap penggunaan dapat diaudit",
     "priority": "P0",
@@ -2342,7 +2429,7 @@
     "dependencies": [
       "FG-38"
     ],
-    "acceptance": "UF-ADM-002 terpenuhi bila administrator dapat mencabut akses dukungan sementara dan hasilnya akses berakhir dan setiap penggunaan dapat diaudit. Jika grant tidak cocok dengan permintaan atau sesi operator masih aktif, kondisi sebelumnya tetap utuh; retry tidak menggandakan efek.",
+    "acceptance": "UF-ADM-002 terpenuhi bila ADMIN dapat mencabut akses dukungan sementara dan hasilnya akses berakhir dan setiap penggunaan dapat diaudit. Jika grant tidak cocok dengan permintaan atau sesi operator masih aktif, kondisi sebelumnya tetap utuh; retry tidak menggandakan efek.",
     "owner": "Backend Engineer",
     "branch": "feat/fg39-task-adm-002-revoke-temporary-support-access",
     "sprint": "P8-02",
@@ -2365,13 +2452,13 @@
   {
     "id": "US-AUT-003",
     "feature": "FG-02",
-    "actor": "pemilik",
+    "actor": "USER",
     "goal": "memverifikasi alamat email",
     "value": "akun aktif setelah token sekali pakai yang cocok digunakan",
     "priority": "P0",
     "points": 3,
     "dependencies": [],
-    "acceptance": "REQ-AUT-003 terpenuhi bila pemilik dapat memverifikasi alamat email dan hasilnya akun aktif setelah token sekali pakai yang cocok digunakan. Bila token kedaluwarsa, sudah dipakai, atau tidak cocok, kondisi sebelum operasi tetap utuh dan tidak ada efek ganda.",
+    "acceptance": "REQ-AUT-003 terpenuhi bila USER dapat memverifikasi alamat email dan hasilnya akun aktif setelah token sekali pakai yang cocok digunakan. Bila token kedaluwarsa, sudah dipakai, atau tidak cocok, kondisi sebelum operasi tetap utuh dan tidak ada efek ganda.",
     "owner": "Backend Engineer",
     "branch": "feat/fg02-task-aut-003-email-verification",
     "sprint": "P1-03",
@@ -2392,13 +2479,13 @@
   {
     "id": "US-AUT-004",
     "feature": "FG-02",
-    "actor": "pemilik",
+    "actor": "USER",
     "goal": "mengakhiri sesi akun",
     "value": "sesi terpilih dicabut dan permintaan terlindungi berikutnya ditolak",
     "priority": "P0",
     "points": 3,
     "dependencies": [],
-    "acceptance": "REQ-AUT-004 terpenuhi bila pemilik dapat mengakhiri sesi akun dan hasilnya sesi terpilih dicabut dan permintaan terlindungi berikutnya ditolak. Bila sesi sudah dicabut atau bukan milik aktor, kondisi sebelum operasi tetap utuh dan tidak ada efek ganda.",
+    "acceptance": "REQ-AUT-004 terpenuhi bila USER dapat mengakhiri sesi akun dan hasilnya sesi terpilih dicabut dan permintaan terlindungi berikutnya ditolak. Bila sesi sudah dicabut atau bukan milik aktor, kondisi sebelum operasi tetap utuh dan tidak ada efek ganda.",
     "owner": "Backend Engineer",
     "branch": "feat/fg02-task-aut-004-session-revocation",
     "sprint": "P1-04",
@@ -2419,13 +2506,13 @@
   {
     "id": "US-AUT-005",
     "feature": "FG-02",
-    "actor": "pemilik",
+    "actor": "USER",
     "goal": "menonaktifkan akun secara aman",
     "value": "akun tidak dapat masuk dan tindakan serta masa retensi dicatat",
     "priority": "P0",
     "points": 3,
     "dependencies": [],
-    "acceptance": "REQ-AUT-005 terpenuhi bila pemilik dapat menonaktifkan akun secara aman dan hasilnya akun tidak dapat masuk dan tindakan serta masa retensi dicatat. Bila akun masih menjadi pemilik tunggal workspace aktif, kondisi sebelum operasi tetap utuh dan tidak ada efek ganda.",
+    "acceptance": "REQ-AUT-005 terpenuhi bila USER dapat menonaktifkan akun secara aman dan hasilnya akun tidak dapat masuk dan tindakan serta masa retensi dicatat. Bila konfirmasi penonaktifan kedaluwarsa, kondisi sebelum operasi tetap utuh dan tidak ada efek ganda.",
     "owner": "Backend Engineer",
     "branch": "feat/fg02-task-aut-005-account-deactivation",
     "sprint": "P1-05",
@@ -2446,7 +2533,7 @@
   {
     "id": "US-SAL-003",
     "feature": "FG-10",
-    "actor": "kasir",
+    "actor": "USER",
     "goal": "mencatat pembayaran pesanan",
     "value": "pembayaran, mata uang, waktu, dan status terhubung ke pesanan yang benar",
     "priority": "P0",
@@ -2455,7 +2542,7 @@
       "FG-12",
       "FG-13"
     ],
-    "acceptance": "REQ-SAL-003 terpenuhi bila kasir dapat mencatat pembayaran pesanan dan hasilnya pembayaran, mata uang, waktu, dan status terhubung ke pesanan yang benar. Bila jumlah atau mata uang tidak cocok dengan saldo pesanan, kondisi sebelum operasi tetap utuh dan tidak ada efek ganda.",
+    "acceptance": "REQ-SAL-003 terpenuhi bila USER dapat mencatat pembayaran pesanan dan hasilnya pembayaran, mata uang, waktu, dan status terhubung ke pesanan yang benar. Bila jumlah atau mata uang tidak cocok dengan saldo pesanan, kondisi sebelum operasi tetap utuh dan tidak ada efek ganda.",
     "owner": "Backend Engineer",
     "branch": "feat/fg10-task-sal-003-order-payment",
     "sprint": "P2-03",
@@ -2479,7 +2566,7 @@
   {
     "id": "US-SAL-004",
     "feature": "FG-10",
-    "actor": "kasir",
+    "actor": "USER",
     "goal": "mencatat retur dan pengembalian dana",
     "value": "retur merujuk barang yang dipenuhi dan refund tidak melebihi pembayaran tertangkap",
     "priority": "P0",
@@ -2488,7 +2575,7 @@
       "FG-12",
       "FG-13"
     ],
-    "acceptance": "REQ-SAL-004 terpenuhi bila kasir dapat mencatat retur dan pengembalian dana dan hasilnya retur merujuk barang yang dipenuhi dan refund tidak melebihi pembayaran tertangkap. Bila barang belum dipenuhi atau refund melebihi nilai yang dibayar, kondisi sebelum operasi tetap utuh dan tidak ada efek ganda.",
+    "acceptance": "REQ-SAL-004 terpenuhi bila USER dapat mencatat retur dan pengembalian dana dan hasilnya retur merujuk barang yang dipenuhi dan refund tidak melebihi pembayaran tertangkap. Bila barang belum dipenuhi atau refund melebihi nilai yang dibayar, kondisi sebelum operasi tetap utuh dan tidak ada efek ganda.",
     "owner": "Backend Engineer",
     "branch": "feat/fg10-task-sal-004-return-refund",
     "sprint": "P2-04",
@@ -2512,7 +2599,7 @@
   {
     "id": "US-SAL-005",
     "feature": "FG-10",
-    "actor": "kasir",
+    "actor": "USER",
     "goal": "mencatat pemenuhan dan pengiriman pesanan",
     "value": "status pemenuhan dan bukti pengiriman terhubung ke pesanan dan tenant yang sama",
     "priority": "P0",
@@ -2521,7 +2608,7 @@
       "FG-12",
       "FG-13"
     ],
-    "acceptance": "REQ-SAL-005 terpenuhi bila kasir dapat mencatat pemenuhan dan pengiriman pesanan dan hasilnya status pemenuhan dan bukti pengiriman terhubung ke pesanan dan tenant yang sama. Bila pesanan belum dibayar sesuai syarat atau sudah selesai, kondisi sebelum operasi tetap utuh dan tidak ada efek ganda.",
+    "acceptance": "REQ-SAL-005 terpenuhi bila USER dapat mencatat pemenuhan dan pengiriman pesanan dan hasilnya status pemenuhan dan bukti pengiriman terhubung ke pesanan dan tenant yang sama. Bila pesanan belum dibayar sesuai syarat atau sudah selesai, kondisi sebelum operasi tetap utuh dan tidak ada efek ganda.",
     "owner": "Backend Engineer",
     "branch": "feat/fg10-task-sal-005-order-fulfillment",
     "sprint": "P2-05",
@@ -2545,7 +2632,7 @@
   {
     "id": "US-INV-003",
     "feature": "FG-14",
-    "actor": "petugas gudang",
+    "actor": "USER",
     "goal": "memindahkan stok antar lokasi",
     "value": "mutasi keluar dan masuk seimbang dalam satu transaksi dan riwayat tetap utuh",
     "priority": "P0",
@@ -2553,7 +2640,7 @@
     "dependencies": [
       "FG-13"
     ],
-    "acceptance": "REQ-INV-003 terpenuhi bila petugas gudang dapat memindahkan stok antar lokasi dan hasilnya mutasi keluar dan masuk seimbang dalam satu transaksi dan riwayat tetap utuh. Bila lokasi tujuan tidak aktif atau stok tersedia tidak cukup, kondisi sebelum operasi tetap utuh dan tidak ada efek ganda.",
+    "acceptance": "REQ-INV-003 terpenuhi bila USER dapat memindahkan stok antar lokasi dan hasilnya mutasi keluar dan masuk seimbang dalam satu transaksi dan riwayat tetap utuh. Bila lokasi tujuan tidak aktif atau stok tersedia tidak cukup, kondisi sebelum operasi tetap utuh dan tidak ada efek ganda.",
     "owner": "Backend Engineer",
     "branch": "feat/fg14-task-inv-003-stock-transfer",
     "sprint": "P2-03",
@@ -2576,7 +2663,7 @@
   {
     "id": "US-INV-004",
     "feature": "FG-14",
-    "actor": "petugas gudang",
+    "actor": "USER",
     "goal": "merekonsiliasi jumlah fisik dengan saldo stok",
     "value": "selisih menghasilkan adjustment terlacak tanpa menghapus riwayat pergerakan",
     "priority": "P0",
@@ -2584,7 +2671,7 @@
     "dependencies": [
       "FG-13"
     ],
-    "acceptance": "REQ-INV-004 terpenuhi bila petugas gudang dapat merekonsiliasi jumlah fisik dengan saldo stok dan hasilnya selisih menghasilkan adjustment terlacak tanpa menghapus riwayat pergerakan. Bila hitung fisik belum disetujui atau saldo berubah sejak pembacaan, kondisi sebelum operasi tetap utuh dan tidak ada efek ganda.",
+    "acceptance": "REQ-INV-004 terpenuhi bila USER dapat merekonsiliasi jumlah fisik dengan saldo stok dan hasilnya selisih menghasilkan adjustment terlacak tanpa menghapus riwayat pergerakan. Bila hitung fisik belum disetujui atau saldo berubah sejak pembacaan, kondisi sebelum operasi tetap utuh dan tidak ada efek ganda.",
     "owner": "Backend Engineer",
     "branch": "feat/fg14-task-inv-004-stock-reconciliation",
     "sprint": "P2-04",
@@ -2607,13 +2694,13 @@
   {
     "id": "US-AUT-006",
     "feature": "FG-02",
-    "actor": "pemilik",
+    "actor": "USER",
     "goal": "masuk dengan email dan sandi",
     "value": "sesi web aktif untuk pengguna dan tenant yang sama dan audit login tercatat",
     "priority": "P0",
     "points": 3,
     "dependencies": [],
-    "acceptance": "REQ-AUT-006 terpenuhi bila pemilik dengan kredensial valid menerima sesi web untuk pengguna dan tenant aktif yang sama dan audit login tercatat. Kredensial salah atau akun/tenant tidak aktif menerima respons generik tanpa sesi dan tanpa petunjuk keberadaan akun.",
+    "acceptance": "REQ-AUT-006 terpenuhi bila USER dengan kredensial valid menerima sesi web untuk pengguna dan tenant aktif yang sama dan audit login tercatat. Kredensial salah atau akun/tenant tidak aktif menerima respons generik tanpa sesi dan tanpa petunjuk keberadaan akun.",
     "owner": "Backend Engineer",
     "branch": "feat/fg02-task-aut-006-login",
     "sprint": "P1-06",
@@ -2630,5 +2717,390 @@
     "flow": "UF-AUT-006",
     "task": "TASK-AUT-006",
     "api": "API-AUT-006"
+  },
+  {
+    "id": "US-IDN-001",
+    "feature": "FG-02",
+    "actor": "USER",
+    "goal": "Registrasi USER dan migrasi peran",
+    "value": "ADMIN hanya melalui provisioning internal, anggota lama tanpa kepemilikan dikarantina",
+    "priority": "P0",
+    "points": 8,
+    "dependencies": [],
+    "acceptance": "ADMIN hanya melalui provisioning internal, anggota lama tanpa kepemilikan dikarantina",
+    "owner": "Full Stack Engineer",
+    "branch": "feat/fg02-task-idn-001-identity",
+    "sprint": "SaaS",
+    "status": "NOT_STARTED",
+    "tests": [
+      "UT-IDN-001",
+      "IT-IDN-001",
+      "E2E-IDN-001"
+    ],
+    "document": "04-features/FG-02-authentication/README.md",
+    "blockers": [],
+    "evidence": [],
+    "flow": "UF-IDN-001",
+    "task": "TASK-IDN-001"
+  },
+  {
+    "id": "US-SES-001",
+    "feature": "FG-02",
+    "actor": "USER",
+    "goal": "Migrasi sesi dan seed dua akun",
+    "value": "Token lama ditolak dan seed berulang tidak membuat bisnis tambahan",
+    "priority": "P0",
+    "points": 8,
+    "dependencies": [],
+    "acceptance": "Token lama ditolak dan seed berulang tidak membuat bisnis tambahan",
+    "owner": "Full Stack Engineer",
+    "branch": "feat/fg02-task-ses-001-sessions",
+    "sprint": "SaaS",
+    "status": "NOT_STARTED",
+    "tests": [
+      "UT-SES-001",
+      "IT-SES-001",
+      "E2E-SES-001"
+    ],
+    "document": "04-features/FG-02-authentication/README.md",
+    "blockers": [],
+    "evidence": [],
+    "flow": "UF-SES-001",
+    "task": "TASK-SES-001"
+  },
+  {
+    "id": "US-BIZ-001",
+    "feature": "FG-04",
+    "actor": "USER",
+    "goal": "Provisioning dan resolusi bisnis tunggal",
+    "value": "Dua registrasi serentak menghasilkan satu bisnis, akses silang ditolak",
+    "priority": "P0",
+    "points": 8,
+    "dependencies": [
+      "FG-02"
+    ],
+    "acceptance": "Dua registrasi serentak menghasilkan satu bisnis, akses silang ditolak",
+    "owner": "Full Stack Engineer",
+    "branch": "feat/fg04-task-biz-001-business",
+    "sprint": "SaaS",
+    "status": "NOT_STARTED",
+    "tests": [
+      "UT-BIZ-001",
+      "IT-BIZ-001",
+      "E2E-BIZ-001"
+    ],
+    "document": "04-features/FG-04-workspace/README.md",
+    "blockers": [],
+    "evidence": [],
+    "flow": "UF-BIZ-001",
+    "task": "TASK-BIZ-001"
+  },
+  {
+    "id": "US-PRF-001",
+    "feature": "FG-04",
+    "actor": "USER",
+    "goal": "Bisnis Saya dan navigasi USER",
+    "value": "Profil tersimpan tanpa pemilih slug, undangan dan rute ganti bisnis ditutup",
+    "priority": "P0",
+    "points": 8,
+    "dependencies": [
+      "FG-02"
+    ],
+    "acceptance": "Profil tersimpan tanpa pemilih slug, undangan dan rute ganti bisnis ditutup",
+    "owner": "Full Stack Engineer",
+    "branch": "feat/fg04-task-prf-001-profile",
+    "sprint": "SaaS",
+    "status": "NOT_STARTED",
+    "tests": [
+      "UT-PRF-001",
+      "IT-PRF-001",
+      "E2E-PRF-001"
+    ],
+    "document": "04-features/FG-04-workspace/README.md",
+    "blockers": [],
+    "evidence": [],
+    "flow": "UF-PRF-001",
+    "task": "TASK-PRF-001"
+  },
+  {
+    "id": "US-ISO-001",
+    "feature": "FG-04",
+    "actor": "USER",
+    "goal": "Migrasi kepemilikan dan RLS",
+    "value": "Konflik multi-bisnis masuk karantina, transaksi lama utuh dan RLS menolak akun kedua",
+    "priority": "P0",
+    "points": 8,
+    "dependencies": [
+      "FG-02"
+    ],
+    "acceptance": "Konflik multi-bisnis masuk karantina, transaksi lama utuh dan RLS menolak akun kedua",
+    "owner": "Full Stack Engineer",
+    "branch": "feat/fg04-task-iso-001-isolation",
+    "sprint": "SaaS",
+    "status": "NOT_STARTED",
+    "tests": [
+      "UT-ISO-001",
+      "IT-ISO-001",
+      "E2E-ISO-001"
+    ],
+    "document": "04-features/FG-04-workspace/README.md",
+    "blockers": [],
+    "evidence": [],
+    "flow": "UF-ISO-001",
+    "task": "TASK-ISO-001"
+  },
+  {
+    "id": "US-PLN-001",
+    "feature": "FG-37",
+    "actor": "ADMIN",
+    "goal": "Kelola paket dan hak fitur",
+    "value": "Versi harga lama tetap dapat diaudit dan paket tidak mengubah peran",
+    "priority": "P0",
+    "points": 8,
+    "dependencies": [
+      "FG-04"
+    ],
+    "acceptance": "Versi harga lama tetap dapat diaudit dan paket tidak mengubah peran",
+    "owner": "Full Stack Engineer",
+    "branch": "feat/fg37-task-pln-001-plans",
+    "sprint": "SaaS",
+    "status": "NOT_STARTED",
+    "tests": [
+      "UT-PLN-001",
+      "IT-PLN-001",
+      "E2E-PLN-001"
+    ],
+    "document": "04-features/FG-37-billing/README.md",
+    "blockers": [],
+    "evidence": [],
+    "flow": "UF-PLN-001",
+    "task": "TASK-PLN-001"
+  },
+  {
+    "id": "US-SUB-001",
+    "feature": "FG-37",
+    "actor": "USER",
+    "goal": "Terapkan siklus langganan",
+    "value": "Periode aktif tidak bertumpuk dan perubahan paket berlaku pada waktu efektif",
+    "priority": "P0",
+    "points": 8,
+    "dependencies": [
+      "FG-04"
+    ],
+    "acceptance": "Periode aktif tidak bertumpuk dan perubahan paket berlaku pada waktu efektif",
+    "owner": "Full Stack Engineer",
+    "branch": "feat/fg37-task-sub-001-subscriptions",
+    "sprint": "SaaS",
+    "status": "NOT_STARTED",
+    "tests": [
+      "UT-SUB-001",
+      "IT-SUB-001",
+      "E2E-SUB-001"
+    ],
+    "document": "04-features/FG-37-billing/README.md",
+    "blockers": [],
+    "evidence": [],
+    "flow": "UF-SUB-001",
+    "task": "TASK-SUB-001"
+  },
+  {
+    "id": "US-PAY-001",
+    "feature": "FG-37",
+    "actor": "USER",
+    "goal": "Verifikasi checkout dan faktur",
+    "value": "Callback sah ganda atau terlambat tidak menggandakan pembayaran",
+    "priority": "P0",
+    "points": 8,
+    "dependencies": [
+      "FG-04"
+    ],
+    "acceptance": "Callback sah ganda atau terlambat tidak menggandakan pembayaran",
+    "owner": "Full Stack Engineer",
+    "branch": "feat/fg37-task-pay-001-payments",
+    "sprint": "SaaS",
+    "status": "NOT_STARTED",
+    "tests": [
+      "UT-PAY-001",
+      "IT-PAY-001",
+      "E2E-PAY-001"
+    ],
+    "document": "04-features/FG-37-billing/README.md",
+    "blockers": [],
+    "evidence": [],
+    "flow": "UF-PAY-001",
+    "task": "TASK-PAY-001"
+  },
+  {
+    "id": "US-MTR-001",
+    "feature": "FG-37",
+    "actor": "USER",
+    "goal": "Reservasi dan pencatatan kuota",
+    "value": "Permintaan serentak tidak melampaui batas dan retry dihitung sekali",
+    "priority": "P0",
+    "points": 8,
+    "dependencies": [
+      "FG-04"
+    ],
+    "acceptance": "Permintaan serentak tidak melampaui batas dan retry dihitung sekali",
+    "owner": "Full Stack Engineer",
+    "branch": "feat/fg37-task-mtr-001-usage",
+    "sprint": "SaaS",
+    "status": "NOT_STARTED",
+    "tests": [
+      "UT-MTR-001",
+      "IT-MTR-001",
+      "E2E-MTR-001"
+    ],
+    "document": "04-features/FG-37-billing/README.md",
+    "blockers": [],
+    "evidence": [],
+    "flow": "UF-MTR-001",
+    "task": "TASK-MTR-001"
+  },
+  {
+    "id": "US-ACC-001",
+    "feature": "FG-39",
+    "actor": "ADMIN",
+    "goal": "Navigasi ADMIN dan pengelolaan akun",
+    "value": "Suspensi mencabut sesi dan pemulihan tercatat tanpa akses isi bisnis",
+    "priority": "P0",
+    "points": 8,
+    "dependencies": [
+      "FG-38"
+    ],
+    "acceptance": "Suspensi mencabut sesi dan pemulihan tercatat tanpa akses isi bisnis",
+    "owner": "Full Stack Engineer",
+    "branch": "feat/fg39-task-acc-001-accounts",
+    "sprint": "SaaS",
+    "status": "NOT_STARTED",
+    "tests": [
+      "UT-ACC-001",
+      "IT-ACC-001",
+      "E2E-ACC-001"
+    ],
+    "document": "04-features/FG-39-administration/README.md",
+    "blockers": [],
+    "evidence": [],
+    "flow": "UF-ACC-001",
+    "task": "TASK-ACC-001"
+  },
+  {
+    "id": "US-ADJ-001",
+    "feature": "FG-39",
+    "actor": "ADMIN",
+    "goal": "Koreksi langganan dan audit administratif",
+    "value": "Perubahan menyimpan alasan, nilai sebelum dan sesudah serta pelaku",
+    "priority": "P0",
+    "points": 8,
+    "dependencies": [
+      "FG-38"
+    ],
+    "acceptance": "Perubahan menyimpan alasan, nilai sebelum dan sesudah serta pelaku",
+    "owner": "Full Stack Engineer",
+    "branch": "feat/fg39-task-adj-001-adjustments",
+    "sprint": "SaaS",
+    "status": "NOT_STARTED",
+    "tests": [
+      "UT-ADJ-001",
+      "IT-ADJ-001",
+      "E2E-ADJ-001"
+    ],
+    "document": "04-features/FG-39-administration/README.md",
+    "blockers": [],
+    "evidence": [],
+    "flow": "UF-ADJ-001",
+    "task": "TASK-ADJ-001"
+  },
+  {
+    "id": "US-TKT-001",
+    "feature": "FG-38",
+    "actor": "ADMIN",
+    "goal": "Balas tiket USER sebagai ADMIN",
+    "value": "Hanya pembuka tiket dapat membaca balasan dan lampiran telah disaring",
+    "priority": "P0",
+    "points": 8,
+    "dependencies": [
+      "FG-36"
+    ],
+    "acceptance": "Hanya pembuka tiket dapat membaca balasan dan lampiran telah disaring",
+    "owner": "Full Stack Engineer",
+    "branch": "feat/fg38-task-tkt-001-tickets",
+    "sprint": "SaaS",
+    "status": "NOT_STARTED",
+    "tests": [
+      "UT-TKT-001",
+      "IT-TKT-001",
+      "E2E-TKT-001"
+    ],
+    "document": "04-features/FG-38-support/README.md",
+    "blockers": [],
+    "evidence": [],
+    "flow": "UF-TKT-001",
+    "task": "TASK-TKT-001"
+  },
+  {
+    "id": "US-CTX-001",
+    "feature": "FG-06",
+    "actor": "USER",
+    "goal": "Validasi konteks eksekusi agen",
+    "value": "Tolak ADMIN, akun nonaktif, bisnis asing, hak AI kosong dan kuota habis sebelum memanggil model",
+    "priority": "P0",
+    "points": 8,
+    "dependencies": [
+      "FG-26"
+    ],
+    "acceptance": "Tolak ADMIN, akun nonaktif, bisnis asing, hak AI kosong dan kuota habis sebelum memanggil model",
+    "owner": "AI Engineer",
+    "branch": "feat/fg06-task-ctx-001-ai-context",
+    "sprint": "SaaS",
+    "status": "IN_PROGRESS",
+    "tests": [
+      "UT-CTX-001",
+      "IT-CTX-001",
+      "E2E-CTX-001"
+    ],
+    "document": "04-features/FG-06-copilot/README.md",
+    "blockers": [
+      "FG-04",
+      "FG-37"
+    ],
+    "evidence": [
+      "SaaS local contract tests passed. See 15-handoff/PM-SAAS-REPORT.md. Live providers pending."
+    ],
+    "flow": "UF-CTX-001",
+    "task": "TASK-CTX-001"
+  },
+  {
+    "id": "US-EVL-001",
+    "feature": "FG-06",
+    "actor": "USER",
+    "goal": "Regresi orkestrasi dan evaluasi AI",
+    "value": "Uji isolasi dua akun, batas iterasi, abstensi tanpa sumber dan pencegahan eksekusi mandiri",
+    "priority": "P0",
+    "points": 8,
+    "dependencies": [
+      "FG-26"
+    ],
+    "acceptance": "Uji isolasi dua akun, batas iterasi, abstensi tanpa sumber dan pencegahan eksekusi mandiri",
+    "owner": "AI Engineer",
+    "branch": "feat/fg06-task-evl-001-ai-evaluation",
+    "sprint": "SaaS",
+    "status": "IN_PROGRESS",
+    "tests": [
+      "UT-EVL-001",
+      "IT-EVL-001",
+      "E2E-EVL-001"
+    ],
+    "document": "04-features/FG-06-copilot/README.md",
+    "blockers": [
+      "FG-26",
+      "FG-04",
+      "FG-37"
+    ],
+    "evidence": [
+      "SaaS local contract tests passed. See 15-handoff/PM-SAAS-REPORT.md. Live providers pending."
+    ],
+    "flow": "UF-EVL-001",
+    "task": "TASK-EVL-001"
   }
 ]

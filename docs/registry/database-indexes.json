@@ -459,5 +459,50 @@
       "thread_id"
     ],
     "unique": false
+  },
+  {
+    "id": "IDX-SQL-048",
+    "table": "tenants",
+    "name": "uq_tenants_owner_user_id",
+    "cols": [
+      "owner_user_id"
+    ],
+    "unique": true,
+    "status": "DESIGN_ONLY"
+  },
+  {
+    "id": "IDX-SQL-049",
+    "table": "billing_webhook_events",
+    "name": "uq_billing_webhook_events_provider_event_id",
+    "cols": [
+      "provider",
+      "event_id"
+    ],
+    "unique": true,
+    "status": "DESIGN_ONLY"
+  },
+  {
+    "id": "IDX-SQL-050",
+    "table": "usage_records",
+    "name": "uq_usage_records_business_id_operation_id_metric_code",
+    "cols": [
+      "business_id",
+      "operation_id",
+      "metric_code"
+    ],
+    "unique": true,
+    "status": "DESIGN_ONLY"
+  },
+  {
+    "id": "IDX-SQL-051",
+    "table": "usage_counters",
+    "name": "uq_usage_counters_business_id_metric_code_period_start",
+    "cols": [
+      "business_id",
+      "metric_code",
+      "period_start"
+    ],
+    "unique": true,
+    "status": "DESIGN_ONLY"
   }
 ]

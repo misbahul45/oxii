@@ -108,6 +108,8 @@ async def test_link_verifies_relationship_with_openable_evidence() -> None:
     assert str(key) == result["id"]
     assert value["product_id"] == str(PRODUCT_ID)
     assert value["version_id"] == str(VERSION_ID)
+    assert value["linked_by"] == str(ctx.actor.user_id)
+    assert value["linked_at"] == NOW.isoformat()
     json.dumps(value)
 
 

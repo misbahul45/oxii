@@ -1,5 +1,7 @@
 # FG-03 · Dependensi
 
+USER mengelola satu bisnis. Server menetapkan business_id dari sesi aktif. Tolak akses lintas bisnis sebelum membaca atau menulis.
+
 ## Hard gate
 
 FG-04

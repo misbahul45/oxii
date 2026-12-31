@@ -42,7 +42,7 @@ class Cancel(CancelInput, Command):
                 "recorded_at": result.recorded_at.isoformat() if result.recorded_at else None,
             },
         )
-        return {
+        receipt = {
             "action_id": str(self.action_id),
             "status": result.status,
             "version": result.proposal_version,
@@ -50,3 +50,5 @@ class Cancel(CancelInput, Command):
             "reason": result.reason,
             "recorded_at": result.recorded_at.isoformat() if result.recorded_at else None,
         }
+        await ctx.put("action_cancellation", self.action_id, receipt)
+        return receipt

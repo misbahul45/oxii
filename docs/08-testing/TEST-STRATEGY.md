@@ -5,7 +5,7 @@ Test mengunci hasil yang dilihat caller dan efek persisten. Spesifikasi BDD tida
 ## Urutan bukti
 
 1. Unit test menguji aturan domain murni, batas angka, transisi, dan policy.
-2. Test PostgreSQL memeriksa constraint, rollback, tenant scope, dan concurrency dengan database nyata.
+2. Test PostgreSQL memeriksa constraint, rollback, business scope, dan concurrency dengan database nyata.
 3. Integration test memeriksa service, Redis, dispatch, checkpoint, outbox, provider adapter, dan approval boundary.
 4. Browser E2E memeriksa journey yang dilalui pengguna, UI states, dan hasil API/database.
 5. k6 menguji beban terisolasi sesudah endpoint dan workload yang dimaksud benar-benar ada.
@@ -15,7 +15,17 @@ Test mengunci hasil yang dilihat caller dan efek persisten. Spesifikasi BDD tida
 
 Simpan commit, waktu UTC, image/tag lingkungan, command, fixture/corpus version, jumlah lulus/gagal, coverage bila diminta, dan artifact path. Masking berlaku pada log, trace, screenshot, dan URL. Hasil lama tidak menjadi hasil HEAD baru.
 
-Setiap rule deterministik memiliki test positif, penolakan, dan boundary bila applicable. Uji tenant, approval, idempotency, dan audit memverifikasi efek akhir, bukan private helper.
+Setiap rule deterministik memiliki test positif, penolakan, dan boundary bila applicable. Uji isolasi bisnis, approval, idempotency, dan audit memverifikasi efek akhir, bukan private helper.
+
+## Regresi target dua peran
+
+Gunakan [matriks regresi dan E2E dua peran](TWO-ROLE-REGRESSION-AND-E2E.md) untuk model `ADMIN`/`USER`. Urutan bukti target mengikuti kontrak D1, D3, dan PM AI.
+
+1. Contract test memeriksa role, business context, confirmation, subscription, usage, admin, dan schema AI.
+2. Database test memeriksa unique ownership, subscription period, usage counter, migration, dan RLS dengan identity terbatas.
+3. Integration test memeriksa concurrent onboarding, callback duplikat, quota race, approval recheck, dan isolasi job.
+4. Browser E2E memeriksa journey USER, ADMIN, subscription, isolasi, migrasi, UI state, dan recovery.
+5. AI evaluation memeriksa grounding, abstain, cross-business retrieval, tool choice, dan outcome.
 
 ## Baseline terukur sesi ini
 

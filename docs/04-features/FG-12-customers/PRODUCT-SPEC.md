@@ -1,8 +1,13 @@
 # FG-12 · Spesifikasi produk
 
+USER mengelola satu bisnis. Server menetapkan business_id dari sesi aktif. Tolak akses lintas bisnis sebelum membaca atau menulis.
+
+- TASK-CUS-001 · D2 · kode dapat dicari dalam ruang kerja
+- TASK-CUS-002 · D2 · kontak baru tersimpan dan perubahan sensitif diaudit
+
 ## Masalah dan hasil
 
-staf penjualan perlu mencatat nama dan kode pelanggan. Hasil yang harus diamati adalah **kode dapat dicari dalam ruang kerja**. Fitur bekerja pada tenant aktif dan menyatakan bila data tidak cukup atau berubah.
+USER perlu mencatat nama dan kode pelanggan. Hasil yang harus diamati adalah **kode dapat dicari dalam ruang kerja**. Fitur bekerja pada tenant aktif dan menyatakan bila data tidak cukup atau berubah.
 
 ## Alur dan batas
 

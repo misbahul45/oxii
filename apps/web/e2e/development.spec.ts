@@ -1,8 +1,20 @@
 import { readFileSync } from 'node:fs'
-import { expect, test } from '@playwright/test'
+import { resolve } from 'node:path'
+import { expect, test, type Page } from '@playwright/test'
+
+test.beforeEach(async ({ page }) => {
+  await page.addInitScript(() => {
+    document.addEventListener('submit', (event) => {
+      const form = event.target
+      if (form instanceof HTMLFormElement && form.querySelector('input[type=password]')) {
+        event.preventDefault()
+      }
+    })
+  })
+})
 
 const credentials = Object.fromEntries(
-  readFileSync('/workspace/.oxii-demo-credentials', 'utf8')
+  readFileSync(resolve(__dirname, '../../../.oxii-demo-credentials'), 'utf8')
     .trim()
     .split('\n')
     .map((line) => {
@@ -25,9 +37,9 @@ test('unauthenticated users are redirected to login', async ({ page }) => {
 test('settings sends one private attachment after authentication', async ({ page }) => {
   await page.goto('/login')
   await page.getByLabel('Email').fill(credential('OXII_DEMO_EMAIL'))
-  await page.getByLabel('Sandi').fill(credential('OXII_DEMO_PASSWORD'))
+  await page.getByLabel('Sandi', { exact: true }).fill(credential('OXII_DEMO_PASSWORD'))
   await page.getByRole('button', { name: 'Masuk', exact: true }).click()
-  await expect(page).toHaveURL(/\/dashboard/)
+  await expect(page).toHaveURL(/\/dashboard/, { timeout: 20000 })
   await page.goto('/settings')
   const rejected = await page.evaluate(async () => {
     const body = new FormData()
@@ -59,7 +71,7 @@ test('settings sends one private attachment after authentication', async ({ page
 test('a demo user signs in and completes a job', async ({ page }) => {
   await page.goto('/login')
   await page.getByLabel('Email').fill(credential('OXII_DEMO_EMAIL'))
-  await page.getByLabel('Sandi').fill(credential('OXII_DEMO_PASSWORD'))
+  await page.getByLabel('Sandi', { exact: true }).fill(credential('OXII_DEMO_PASSWORD'))
   await page.getByRole('button', { name: 'Masuk', exact: true }).click()
   await expect(page).toHaveURL(/\/dashboard/, { timeout: 20000 })
   await expect(page.getByRole('heading', { name: 'Dashboard', level: 1 })).toHaveCSS(
@@ -70,10 +82,26 @@ test('a demo user signs in and completes a job', async ({ page }) => {
     'font-family',
     /geist(?![\s_-]*mono)/i,
   )
-  await page.goto('/copilot')
-  await page.getByLabel('Task Description').fill('Analyze the local development workflow')
-  await page.getByRole('button', { name: 'Submit Task' }).click()
-  await expect(page.getByText('completed', { exact: true })).toBeVisible({ timeout: 30000 })
+  const jobId = await page.evaluate(async () => {
+    const response = await fetch('/bff/jobs', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json', 'Idempotency-Key': crypto.randomUUID() },
+      body: JSON.stringify({ task: 'Analyze the local development workflow' }),
+    })
+    if (response.status !== 202) throw new Error('Job submission failed: ' + response.status)
+    return (await response.json()).data.job_id as string
+  })
+  expect(jobId).toBeTruthy()
+  await expect
+    .poll(
+      () =>
+        page.evaluate(async (id) => {
+          const response = await fetch('/bff/jobs/' + id)
+          return (await response.json()).data.status
+        }, jobId),
+      { timeout: 30000 },
+    )
+    .toBe('completed')
   await page.goto('/dashboard')
   const cell = page.getByRole('table').getByRole('cell', { name: 'completed' }).first()
   await expect(cell).toHaveCSS('font-family', /geist(?![\s_-]*mono)/i)
@@ -85,4 +113,191 @@ test('a demo user signs in and completes a job', async ({ page }) => {
       ),
     )
     .toBe(0)
+})
+
+async function signInLab(page: Page, role = 'owner') {
+  await page.goto('/login')
+  await page.getByLabel('Email').fill(`${role}@pm-evidence.local`)
+  await page.getByLabel('Sandi', { exact: true }).fill(credential('OXII_DEMO_PASSWORD'))
+  await page.getByRole('button', { name: 'Masuk', exact: true }).click()
+  await expect(page).toHaveURL(/\/dashboard/, { timeout: 20000 })
+}
+
+async function publishEvidence(page: Page) {
+  const subject = 'retur-' + crypto.randomUUID().slice(0, 8)
+  const content = 'Pengembalian diterima dalam tujuh hari dengan nota asli.'
+  await signInLab(page)
+  await page.goto('/knowledge')
+  await page.getByLabel('Subjek', { exact: true }).fill(subject)
+  await page.getByLabel('Isi dokumen').fill(content)
+  const published = page.waitForResponse((response) =>
+    response.url().endsWith('/bff/knowledge/requests'),
+  )
+  await page.getByRole('button', { name: 'Terbitkan revisi', exact: true }).click()
+  const publication = await published
+  expect(publication.ok()).toBe(true)
+  const versionId: string = (await publication.json()).data.version_id
+  await expect(
+    page.getByText(`Revisi v1 "${subject}" berhasil diterbitkan.`, { exact: true }),
+  ).toBeVisible()
+  await page.getByLabel('Kata kunci').fill(subject)
+  await page.getByRole('button', { name: 'Cari', exact: true }).click()
+  await expect(page.getByRole('row').filter({ hasText: subject })).toContainText(content)
+  return { subject, content, versionId }
+}
+
+test('publishes and searches active knowledge', async ({ page }) => {
+  const { subject, content } = await publishEvidence(page)
+  const row = page.getByRole('row').filter({ hasText: subject })
+  await row.getByRole('button', { name: 'Revisi', exact: true }).click()
+  await expect(page.getByLabel('Isi dokumen')).toHaveValue(content)
+  const revision = 'Retur diterima dalam lima hari dengan bukti pembelian.'
+  await page.getByLabel('Isi dokumen').fill(revision)
+  await page.getByRole('button', { name: 'Terbitkan revisi', exact: true }).click()
+  await expect(row).toContainText(revision)
+  await expect(row).toContainText('v2')
+  await row.getByRole('button', { name: 'Riwayat' }).click()
+  const dialog = page.getByRole('dialog')
+  await expect(dialog.getByText('v2', { exact: true })).toBeVisible()
+  await dialog.getByRole('button', { name: 'Arsipkan', exact: true }).first().click()
+  await dialog.getByRole('button', { name: 'Ya, arsipkan' }).click()
+  await expect(dialog.getByText('Diarsipkan', { exact: true })).toBeVisible()
+  await page.keyboard.press('Escape')
+  await expect(row).toContainText(content)
+  await expect(row).not.toContainText(revision)
+  await page.setViewportSize({ width: 390, height: 844 })
+  await expect
+    .poll(() =>
+      page.evaluate(
+        () => document.documentElement.scrollWidth - document.documentElement.clientWidth,
+      ),
+    )
+    .toBe(0)
+})
+
+test('publishes an uploaded text file with server-generated chunks', async ({ page }) => {
+  await signInLab(page)
+  await page.goto('/knowledge')
+  const subject = 'panduan-' + crypto.randomUUID().slice(0, 8)
+  await page.getByLabel('Berkas sumber').setInputFiles({
+    name: 'panduan.txt',
+    mimeType: 'text/plain',
+    buffer: Buffer.from('Simpan bukti pembelian untuk proses retur.'),
+  })
+  const upload = page.locator('form').filter({ has: page.getByLabel('Berkas sumber') })
+  await upload.getByLabel('Subjek', { exact: true }).fill(subject)
+  await upload.getByRole('button', { name: 'Terbitkan berkas' }).click()
+  await expect(page.getByText('Berkas diterbitkan', { exact: true })).toBeVisible()
+  await expect(page.getByText(/1 segmen/)).toBeVisible()
+})
+
+test('Copilot cites the published return policy and abstains without evidence', async ({
+  page,
+}) => {
+  const { subject, content } = await publishEvidence(page)
+  await page.goto('/copilot')
+  await page.getByLabel('Subjek', { exact: true }).fill(subject)
+  await page.getByLabel('Pertanyaan', { exact: true }).fill('Apa syarat ' + subject + '?')
+  await page.getByRole('button', { name: 'Tanya Copilot', exact: true }).click()
+  await expect(page.getByText(content, { exact: true })).toBeVisible()
+  await expect(page.locator('blockquote')).toContainText(content)
+  await page.setViewportSize({ width: 390, height: 844 })
+  await expect(page.locator('blockquote')).toBeVisible()
+  const missing = 'kosong-' + crypto.randomUUID().slice(0, 8)
+  await page.getByLabel('Subjek', { exact: true }).fill(missing)
+  await page.getByLabel('Pertanyaan', { exact: true }).fill('Apa syarat ' + missing + '?')
+  await page.getByRole('button', { name: 'Tanya Copilot', exact: true }).click()
+  await expect(page.getByText('Bukti belum cukup untuk menjawab')).toBeVisible()
+  await expect(page.locator('blockquote')).toHaveCount(0)
+})
+
+test('confirms evidence-backed memory and removes it after revocation', async ({ page }) => {
+  const { content, versionId } = await publishEvidence(page)
+  await page.goto('/memory')
+  await page.getByLabel('ID versi sumber').fill(versionId)
+  await page.getByLabel('Preferensi', { exact: true }).fill(content)
+  await page.getByRole('button', { name: 'Konfirmasi preferensi', exact: true }).click()
+  await expect(page.getByText(content, { exact: true })).toBeVisible()
+  await page.reload()
+  await expect(page.getByText(content, { exact: true })).toBeVisible()
+  await page.getByRole('button', { name: 'Cabut', exact: true }).click()
+  await page.getByLabel('Koreksi').fill('Panduan lama tidak berlaku lagi.')
+  await page.getByRole('button', { name: 'Ya, cabut', exact: true }).click()
+  await expect(page.getByText(content, { exact: true })).toHaveCount(0)
+  await page.reload()
+  await expect(page.getByLabel('ID versi sumber')).toBeVisible()
+  await expect(page.getByText(content, { exact: true })).toHaveCount(0)
+})
+
+const labProducts = [
+  'e98f65c9-24b7-5f82-b8b4-1b8a5cde2b84',
+  '9e4fd99b-c0e9-510d-93ac-0e8a169ffcff',
+] as const
+
+test('saves personalization and restores defaults after reload', async ({ page }) => {
+  await signInLab(page)
+  await page.goto('/personalization')
+  const density = page.getByLabel('Kepadatan informasi')
+  await density.selectOption('compact')
+  await page.getByRole('button', { name: 'Simpan preferensi' }).click()
+  await expect(page.getByText('Preferensi berhasil disimpan.')).toBeVisible()
+  await page.reload()
+  await expect(density).toHaveValue('compact')
+  await page.getByRole('button', { name: 'Atur ulang', exact: true }).click()
+  await page.getByRole('button', { name: 'Ya, atur ulang' }).click()
+  await expect(page.getByText('Preferensi berhasil diatur ulang ke bawaan.')).toBeVisible()
+  await page.reload()
+  await expect(density).toHaveValue('comfortable')
+})
+
+test('proposes and cancels a price change without executing it', async ({ page }) => {
+  await signInLab(page, 'manager')
+  await page.goto('/action-center')
+  await page.getByLabel('ID produk').fill(labProducts[0])
+  await page.getByLabel('Versi harga saat ini').fill('1')
+  await page.getByLabel('Harga usulan').fill('15000')
+  await page.getByLabel('Alasan', { exact: true }).fill('Tinjau promo lokal')
+  await page.getByRole('button', { name: 'Buat usulan' }).click()
+  await page.getByRole('button', { name: 'Batalkan usulan' }).click()
+  await page.getByLabel('Alasan pembatalan').fill('Promo ditunda')
+  await page.getByRole('button', { name: 'Ya, batalkan' }).click()
+  await expect(page.getByText(/Usulan dibatalkan: Promo ditunda/)).toBeVisible()
+})
+
+test('resolves a product from two candidates with a published source', async ({ page }) => {
+  const { versionId } = await publishEvidence(page)
+  await page.context().clearCookies()
+  await signInLab(page, 'editor')
+  await page.goto('/knowledge-graph')
+  await page.getByLabel('ID versi sumber').fill(versionId)
+  await page.getByLabel('ID kandidat produk').fill(labProducts.join(', '))
+  await page.getByLabel('ID produk terpilih').fill(labProducts[1])
+  await page.getByRole('button', { name: 'Selesaikan entitas' }).click()
+  await expect(page.getByText('Entitas terselesaikan')).toBeVisible()
+})
+
+test('workspace navigation follows the active page on desktop and mobile', async ({ page }) => {
+  await signInLab(page)
+  await page.goto('/workspace')
+  const navigation = page.getByRole('navigation', { name: 'Navigasi utama' })
+  await expect(navigation).toBeVisible()
+  await expect(navigation).toHaveCSS('background-color', 'rgb(25, 26, 30)')
+  await expect(navigation).toHaveCSS('width', '248px')
+  const logo = navigation.getByRole('img', { name: 'OXII' })
+  await expect(logo).toHaveAttribute('src', /(?:%2F|\/)logo\.png/)
+  await expect(logo).toHaveJSProperty('complete', true)
+  await expect(logo).not.toHaveJSProperty('naturalWidth', 0)
+  await expect(navigation.getByRole('link', { name: 'Ruang usaha' })).toHaveAttribute(
+    'aria-current',
+    'page',
+  )
+  await navigation.getByRole('button', { name: 'Pustaka' }).click()
+  await navigation.getByRole('link', { name: 'Pengetahuan', exact: true }).click()
+  await expect(page).toHaveURL(/\/knowledge$/)
+  await page.setViewportSize({ width: 390, height: 844 })
+  await page.getByRole('button', { name: 'Buka navigasi' }).click()
+  await navigation.getByRole('button', { name: 'Pengaturan' }).click()
+  await navigation.getByRole('link', { name: 'Ruang usaha' }).click()
+  await expect(page).toHaveURL(/\/workspace$/)
+  await expect(navigation).toBeHidden()
 })

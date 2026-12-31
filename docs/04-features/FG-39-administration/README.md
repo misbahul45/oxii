@@ -1,5 +1,7 @@
 # FG-39 · PLATFORM ADMINISTRATION
 
+ADMIN mengelola platform dengan audit. Isi bisnis memerlukan akses dukungan terbatas.
+
 Sebagai administrator, saya ingin meninjau permintaan akses dukungan terbatas, agar jejak audit memuat alasan dan masa berlaku akses.
 
 **Fase:** 8 · **Prioritas:** P0 · **Status:** spesifikasi draft

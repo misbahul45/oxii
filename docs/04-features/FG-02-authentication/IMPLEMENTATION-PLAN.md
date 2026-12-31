@@ -1,5 +1,16 @@
 # FG-02 · Rencana implementasi
 
+Pendaftaran publik selalu USER. ADMIN diprovisikan secara internal.
+
+- TASK-AUT-001 · D1 · akun menunggu verifikasi email
+- TASK-AUT-002 · D1 · tautan sekali pakai dikirim ke alamat terverifikasi tanpa mengungkap apakah akun terdaftar
+- TASK-AUT-003 · D1 · akun aktif setelah token sekali pakai yang cocok digunakan
+- TASK-AUT-004 · D1 · sesi terpilih dicabut dan permintaan terlindungi berikutnya ditolak
+- TASK-AUT-005 · D1 · akun tidak dapat masuk dan tindakan serta masa retensi dicatat
+- TASK-AUT-006 · D1 · sesi web aktif untuk pengguna dan tenant yang sama dan audit login tercatat
+- TASK-IDN-001 · D1 · ADMIN hanya melalui provisioning internal, anggota lama tanpa kepemilikan dikarantina
+- TASK-SES-001 · D1 · Token lama ditolak dan seed berulang tidak membuat bisnis tambahan
+
 ## Metadata fitur
 
 - Authentication and account lifecycle; domain AUT; fase P01; prioritas P0; release scope CORE.
@@ -68,7 +79,7 @@ Acceptance setiap story di bawah menjadi acuan. DoR memerlukan semantik error au
 **Spesifikasi dan file untuk diperiksa.** 04-features/FG-02-authentication/README.md; existing apps/api/oxii/api/auth_router.py, apps/api/oxii/modules/auth/service.py, apps/api/oxii/modules/auth/repository.py, apps/web/src/features/auth/api/auth.api.ts, apps/web/src/features/auth/hooks/use-auth.ts, apps/web/src/app/(auth)/login/page.tsx, apps/web/src/app/bff/auth/login/route.ts, apps/api/tests/unit/test_api.py and apps/web/src/lib/auth/session-token.test.ts, apps/web/src/lib/auth/route-guard.test.ts if present. Existing route/service should be extended in place.
 **Kandidat file mendatang.** Prefer the existing auth module and login UI/BFF route. Add an auth module/schema/migration only if DATA-MODEL and API contract require it; do not create modules/aut or a duplicate /login route.
 **Database dan aturan.** users and session/account lifecycle; BR-AUT-001, BR-AUT-002, BR-AUT-003, BR-AUT-004, BR-AUT-005, BR-AUT-006; schema changes via Alembic.
-**Acceptance.** US-AUT-001 diterima bila pemilik dapat mendaftarkan email dan sandi dan sistem membuktikan akun menunggu verifikasi email. Jika email sudah terdaftar, tidak ada efek parsial. Aktor/tenant tanpa izin ditolak; retry dengan ID sama tidak menggandakan efek.
+**Acceptance.** US-AUT-001 diterima bila USER dapat mendaftarkan email dan sandi dan sistem membuktikan akun menunggu verifikasi email. Jika email sudah terdaftar, tidak ada efek parsial. Aktor/tenant tanpa izin ditolak; retry dengan ID sama tidak menggandakan efek.
 **BDD/pengujian.** BDD-AUT-001, BDD-AUT-002, BDD-AUT-003, BDD-AUT-004; UT-AUT-001, IT-AUT-001, E2E-AUT-001, K6-AUT-001.
 **Urutan implementasi.** Gunakan checklist bersama: lock contract; add failing negative test; validate boundary; update existing auth path; check error and retry behavior; run Docker tests.
 **Perintah verifikasi.** Jalankan command yang relevan dalam Docker. E2E memakai service e2e pada testing profile. Perintah terpisah dicantumkan pada rujukan di bawah.
@@ -82,7 +93,7 @@ Acceptance setiap story di bawah menjadi acuan. DoR memerlukan semantik error au
 **Spesifikasi dan file untuk diperiksa.** 04-features/FG-02-authentication/USER-FLOWS.md; existing apps/api/oxii/api/auth_router.py, apps/api/oxii/modules/auth/service.py, apps/api/oxii/modules/auth/repository.py, apps/web/src/features/auth/api/auth.api.ts, apps/web/src/features/auth/hooks/use-auth.ts, apps/web/src/app/(auth)/login/page.tsx, apps/web/src/app/bff/auth/login/route.ts, apps/api/tests/unit/test_api.py and apps/web/src/lib/auth/session-token.test.ts, apps/web/src/lib/auth/route-guard.test.ts if present. Existing route/service should be extended in place.
 **Kandidat file mendatang.** Prefer the existing auth module and login UI/BFF route. Add an auth module/schema/migration only if DATA-MODEL and API contract require it; do not create modules/aut or a duplicate /login route.
 **Database dan aturan.** users and session/account lifecycle; BR-AUT-001, BR-AUT-002, BR-AUT-003, BR-AUT-004, BR-AUT-005, BR-AUT-006; schema changes via Alembic.
-**Acceptance.** UF-AUT-002 terpenuhi bila pemilik dapat meminta reset kata sandi dan hasilnya tautan sekali pakai dikirim ke alamat terverifikasi tanpa mengungkap apakah akun terdaftar. Jika alamat belum terverifikasi atau batas permintaan tercapai, state tetap utuh; operasi mematuhi scope dan tidak menggandakan efek.
+**Acceptance.** UF-AUT-002 terpenuhi bila USER dapat meminta reset kata sandi dan hasilnya tautan sekali pakai dikirim ke alamat terverifikasi tanpa mengungkap apakah akun terdaftar. Jika alamat belum terverifikasi atau batas permintaan tercapai, state tetap utuh; operasi mematuhi scope dan tidak menggandakan efek.
 **BDD/pengujian.** BDD-AUT-005, BDD-AUT-006; UT-AUT-002, IT-AUT-002, E2E-AUT-002, K6-AUT-002.
 **Urutan implementasi.** Gunakan checklist bersama: lock contract; add failing negative test; validate boundary; update existing auth path; check error and retry behavior; run Docker tests.
 **Perintah verifikasi.** Jalankan command yang relevan dalam Docker. E2E memakai service e2e pada testing profile. Perintah terpisah dicantumkan pada rujukan di bawah.
@@ -96,7 +107,7 @@ Acceptance setiap story di bawah menjadi acuan. DoR memerlukan semantik error au
 **Spesifikasi dan file untuk diperiksa.** 04-features/FG-02-authentication/USER-FLOWS.md; existing apps/api/oxii/api/auth_router.py, apps/api/oxii/modules/auth/service.py, apps/api/oxii/modules/auth/repository.py, apps/web/src/features/auth/api/auth.api.ts, apps/web/src/features/auth/hooks/use-auth.ts, apps/web/src/app/(auth)/login/page.tsx, apps/web/src/app/bff/auth/login/route.ts, apps/api/tests/unit/test_api.py and apps/web/src/lib/auth/session-token.test.ts, apps/web/src/lib/auth/route-guard.test.ts if present. Existing route/service should be extended in place.
 **Kandidat file mendatang.** Prefer the existing auth module and login UI/BFF route. Add an auth module/schema/migration only if DATA-MODEL and API contract require it; do not create modules/aut or a duplicate /login route.
 **Database dan aturan.** users and session/account lifecycle; BR-AUT-001, BR-AUT-002, BR-AUT-003, BR-AUT-004, BR-AUT-005, BR-AUT-006; schema changes via Alembic.
-**Acceptance.** REQ-AUT-003 terpenuhi bila pemilik dapat memverifikasi alamat email dan hasilnya akun aktif setelah token sekali pakai yang cocok digunakan. Bila token kedaluwarsa, sudah dipakai, atau tidak cocok, kondisi sebelum operasi tetap utuh dan tidak ada efek ganda.
+**Acceptance.** REQ-AUT-003 terpenuhi bila USER dapat memverifikasi alamat email dan hasilnya akun aktif setelah token sekali pakai yang cocok digunakan. Bila token kedaluwarsa, sudah dipakai, atau tidak cocok, kondisi sebelum operasi tetap utuh dan tidak ada efek ganda.
 **BDD/pengujian.** BDD-AUT-007, BDD-AUT-008; UT-AUT-003, IT-AUT-003, E2E-AUT-003, K6-AUT-003.
 **Urutan implementasi.** Gunakan checklist bersama: lock contract; add failing negative test; validate boundary; update existing auth path; check error and retry behavior; run Docker tests.
 **Perintah verifikasi.** Jalankan command yang relevan dalam Docker. E2E memakai service e2e pada testing profile. Perintah terpisah dicantumkan pada rujukan di bawah.
@@ -110,7 +121,7 @@ Acceptance setiap story di bawah menjadi acuan. DoR memerlukan semantik error au
 **Spesifikasi dan file untuk diperiksa.** 04-features/FG-02-authentication/USER-FLOWS.md; existing apps/api/oxii/api/auth_router.py, apps/api/oxii/modules/auth/service.py, apps/api/oxii/modules/auth/repository.py, apps/web/src/features/auth/api/auth.api.ts, apps/web/src/features/auth/hooks/use-auth.ts, apps/web/src/app/(auth)/login/page.tsx, apps/web/src/app/bff/auth/login/route.ts, apps/api/tests/unit/test_api.py and apps/web/src/lib/auth/session-token.test.ts, apps/web/src/lib/auth/route-guard.test.ts if present. Existing route/service should be extended in place.
 **Kandidat file mendatang.** Prefer the existing auth module and login UI/BFF route. Add an auth module/schema/migration only if DATA-MODEL and API contract require it; do not create modules/aut or a duplicate /login route.
 **Database dan aturan.** users and session/account lifecycle; BR-AUT-001, BR-AUT-002, BR-AUT-003, BR-AUT-004, BR-AUT-005, BR-AUT-006; schema changes via Alembic.
-**Acceptance.** REQ-AUT-004 terpenuhi bila pemilik dapat mengakhiri sesi akun dan hasilnya sesi terpilih dicabut dan permintaan terlindungi berikutnya ditolak. Bila sesi sudah dicabut atau bukan milik aktor, kondisi sebelum operasi tetap utuh dan tidak ada efek ganda.
+**Acceptance.** REQ-AUT-004 terpenuhi bila USER dapat mengakhiri sesi akun dan hasilnya sesi terpilih dicabut dan permintaan terlindungi berikutnya ditolak. Bila sesi sudah dicabut atau bukan milik aktor, kondisi sebelum operasi tetap utuh dan tidak ada efek ganda.
 **BDD/pengujian.** BDD-AUT-009, BDD-AUT-010; UT-AUT-004, IT-AUT-004, E2E-AUT-004, K6-AUT-004.
 **Urutan implementasi.** Gunakan checklist bersama: lock contract; add failing negative test; validate boundary; update existing auth path; check error and retry behavior; run Docker tests.
 **Perintah verifikasi.** Jalankan command yang relevan dalam Docker. E2E memakai service e2e pada testing profile. Perintah terpisah dicantumkan pada rujukan di bawah.
@@ -124,7 +135,7 @@ Acceptance setiap story di bawah menjadi acuan. DoR memerlukan semantik error au
 **Spesifikasi dan file untuk diperiksa.** 04-features/FG-02-authentication/USER-FLOWS.md; existing apps/api/oxii/api/auth_router.py, apps/api/oxii/modules/auth/service.py, apps/api/oxii/modules/auth/repository.py, apps/web/src/features/auth/api/auth.api.ts, apps/web/src/features/auth/hooks/use-auth.ts, apps/web/src/app/(auth)/login/page.tsx, apps/web/src/app/bff/auth/login/route.ts, apps/api/tests/unit/test_api.py and apps/web/src/lib/auth/session-token.test.ts, apps/web/src/lib/auth/route-guard.test.ts if present. Existing route/service should be extended in place.
 **Kandidat file mendatang.** Prefer the existing auth module and login UI/BFF route. Add an auth module/schema/migration only if DATA-MODEL and API contract require it; do not create modules/aut or a duplicate /login route.
 **Database dan aturan.** users and session/account lifecycle; BR-AUT-001, BR-AUT-002, BR-AUT-003, BR-AUT-004, BR-AUT-005, BR-AUT-006; schema changes via Alembic.
-**Acceptance.** REQ-AUT-005 terpenuhi bila pemilik dapat menonaktifkan akun secara aman dan hasilnya akun tidak dapat masuk dan tindakan serta masa retensi dicatat. Bila akun masih menjadi pemilik tunggal workspace aktif, kondisi sebelum operasi tetap utuh dan tidak ada efek ganda.
+**Acceptance.** REQ-AUT-005 terpenuhi bila USER dapat menonaktifkan akun secara aman dan hasilnya akun tidak dapat masuk dan tindakan serta masa retensi dicatat. Bila konfirmasi penonaktifan kedaluwarsa, kondisi sebelum operasi tetap utuh dan tidak ada efek ganda.
 **BDD/pengujian.** BDD-AUT-011, BDD-AUT-012; UT-AUT-005, IT-AUT-005, E2E-AUT-005, K6-AUT-005.
 **Urutan implementasi.** Gunakan checklist bersama: lock contract; add failing negative test; validate boundary; update existing auth path; check error and retry behavior; run Docker tests.
 **Perintah verifikasi.** Jalankan command yang relevan dalam Docker. E2E memakai service e2e pada testing profile. Perintah terpisah dicantumkan pada rujukan di bawah.
@@ -154,3 +165,7 @@ Acceptance setiap story di bawah menjadi acuan. DoR memerlukan semantik error au
 - [ ] Sync contracts, docs, registry and evidence; prepare manager review.
 
 Checklist tetap terbuka sampai perubahan dicatat dalam commit oleh pemilik dan bukti per cerita ditinjau. [Rencana pengujian](TEST-PLAN.md) mencatat pemeriksaan pada branch bersama.
+
+- TASK-IDN-001 · D1 · Registrasi USER dan migrasi peran · `feat/fg02-task-idn-001-identity`
+
+- TASK-SES-001 · D1 · Migrasi sesi dan seed dua akun · `feat/fg02-task-ses-001-sessions`

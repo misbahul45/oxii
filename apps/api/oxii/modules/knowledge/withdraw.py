@@ -38,4 +38,10 @@ class Archive(ArchiveInput, Command):
             doc = await ctx.get("document", self.document_id)
             doc.update(version_id=str(active.version_id), version=active.version)
             await ctx.put("document", self.document_id, doc)
-        return {"status": "archived", "active_version_id": str(active.version_id)}
+        return {
+            "status": "archived",
+            "active_version_id": str(active.version_id),
+            "document_id": str(self.document_id),
+            "version_id": str(self.version_id),
+            "archived": True,
+        }

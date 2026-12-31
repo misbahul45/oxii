@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import asyncio
 import uuid
+from collections.abc import Awaitable, Callable
 from dataclasses import dataclass
 from datetime import UTC, datetime
 from typing import Any, cast
@@ -39,6 +40,7 @@ from oxii.modules.jobs.schemas import (
 )
 from oxii.modules.jobs.types import JobStatus, JobType
 from oxii.modules.orchestration.checkpoint import CheckpointerFactory
+from oxii.modules.orchestration.context import AgentExecutionContext, JobIdentity
 from oxii.modules.orchestration.graph import (
     build_graph,
     graph_config,
@@ -49,6 +51,7 @@ from oxii.modules.orchestration.state import (
     AgentState,
     EventRecorder,
 )
+from oxii.modules.orchestration.usage import UsageProvider, can_retry_job
 
 MAX_IDEMPOTENCY_KEY_LENGTH = 200
 
@@ -173,12 +176,17 @@ class JobService:
         dispatcher: JobDispatcher,
         provider: ReasoningProvider,
         checkpointer_factory: CheckpointerFactory,
+        usage: UsageProvider | None = None,
+        resolve_agent_context: Callable[[JobIdentity], Awaitable[AgentExecutionContext]]
+        | None = None,
     ) -> None:
         self._settings = settings
         self._session_factory = session_factory
         self._redis = redis
         self._dispatcher = dispatcher
         self._provider = provider
+        self._usage = usage
+        self._resolve_agent_context = resolve_agent_context
         self._checkpointers = checkpointer_factory
         self._logger = get_logger("oxii.jobs")
 
@@ -591,6 +599,8 @@ class JobService:
             async with self._checkpointers.session() as checkpointer:
                 graph = build_graph(
                     provider=self._provider,
+                    resolve=self._resolve_agent_context,
+                    usage=self._usage,
                     checkpointer=checkpointer,
                     recorder=recorder,
                 )
@@ -670,7 +680,7 @@ class JobService:
         self, job: Job, token: str, *, code: str, message: str
     ) -> ExecutionOutcome:
         summary = _short_error(message)
-        remaining = job.attempt_count < job.max_attempts
+        remaining = job.attempt_count < job.max_attempts and can_retry_job(code)
         persisted = False
         retry_outbox_id: uuid.UUID | None = None
         target_status = JobStatus.RETRYING if remaining else JobStatus.FAILED

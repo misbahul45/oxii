@@ -1,5 +1,7 @@
 # FG-18 · BUSINESS DIGITAL TWIN
 
+USER mengelola satu bisnis. Server menetapkan business_id dari sesi aktif. Tolak akses lintas bisnis sebelum membaca atau menulis.
+
 Sebagai analis, saya ingin membekukan kondisi bisnis per tanggal, agar snapshot mencatat versi metrik dan waktu potong.
 
 **Fase:** 3 · **Prioritas:** P0 · **Status:** spesifikasi draft

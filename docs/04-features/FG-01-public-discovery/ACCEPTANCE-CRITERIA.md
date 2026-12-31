@@ -1,5 +1,10 @@
 # FG-01 · Kriteria penerimaan
 
+Pengunjung melihat harga per bisnis. Pendaftaran selalu menghasilkan USER.
+
+- TASK-PUB-001 · D2 · tautan pendaftaran tampil tanpa sesi
+- TASK-PUB-002 · D2 · tautan panduan dan privasi tampil tanpa sesi
+
 ## Alur utama
 
 - **REQ-PUB-001** · pengunjung membuka ringkasan produk tanpa login; tautan pendaftaran tersedia dan halaman tidak memuat data akun atau bisnis privat.

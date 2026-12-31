@@ -1,5 +1,7 @@
 # FG-38 · Aturan bisnis
 
+USER membuka tiket sendiri. ADMIN membalas melalui akses terbatas.
+
 ## BR-SUP-001
 
 Jika lampiran mengandung rahasia, hentikan proses pada `new`. Jangan terbitkan `support.open.v1`.
@@ -14,3 +16,5 @@ Jika lampiran mengandung rahasia, hentikan proses pada `new`. Jangan terbitkan `
 ## BR-SUP-002
 
 tiket menyimpan ringkasan tersunting tanpa kredensial atau token. Jika rahasia masih ada di lampiran atau isi tiket, operasi ditolak sebelum commit dan state sebelumnya tetap utuh.
+
+- BR-TKT-001 · Hanya pembuka tiket dapat membaca balasan dan lampiran telah disaring

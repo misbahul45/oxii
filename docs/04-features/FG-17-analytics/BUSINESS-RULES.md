@@ -1,5 +1,7 @@
 # FG-17 · Aturan bisnis
 
+USER mengelola satu bisnis. Server menetapkan business_id dari sesi aktif. Tolak akses lintas bisnis sebelum membaca atau menulis.
+
 ## BR-ANA-001
 
 Jika zona waktu usaha belum ditetapkan, hentikan proses pada `pending`. Jangan terbitkan `analytics.computed.v1`.

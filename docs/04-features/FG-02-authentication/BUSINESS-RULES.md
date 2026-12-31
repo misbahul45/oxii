@@ -1,5 +1,7 @@
 # FG-02 · Aturan bisnis
 
+Pendaftaran publik selalu USER. ADMIN diprovisikan secara internal.
+
 ## BR-AUT-001
 
 Jika email sudah terdaftar, hentikan proses pada `anonymous`. Jangan terbitkan `authentication.pending_verification.v1`.
@@ -29,7 +31,7 @@ Implementasi reset hanya membuat token untuk akun berstatus `active` dengan `ema
 
 ## BR-AUT-005
 
-akun tidak dapat masuk dan tindakan serta masa retensi dicatat. Jika akun masih menjadi pemilik tunggal workspace aktif, operasi ditolak sebelum commit dan data sebelumnya tetap utuh.
+akun tidak dapat masuk dan tindakan serta masa retensi dicatat. Jika konfirmasi penonaktifan kedaluwarsa, operasi ditolak sebelum commit dan data sebelumnya tetap utuh.
 
 Implementasi mengunci baris user, menghitung pemilik aktif, lalu menolak dengan 409 `ACCOUNT_OWNERSHIP_CONFLICT` bila pemilik aktif tinggal satu. Penonaktifan mencabut semua sesi serta token verifikasi dan reset yang terbuka, lalu mencatat retensi 30 hari pada audit.
 
@@ -44,3 +46,7 @@ Implementasi memverifikasi kepemilikan sesi lewat `user_id` pada baris `auth_ses
 akun aktif setelah token sekali pakai yang cocok digunakan. Jika token kedaluwarsa, sudah dipakai, atau tidak cocok, operasi ditolak sebelum commit dan data sebelumnya tetap utuh.
 
 Implementasi mencari token hanya berdasarkan hash SHA-256 dan purpose, mengonsumsinya di dalam transaksi yang sama dengan aktivasi user dan tenant, lalu membaca ulang status setelah commit.
+
+- BR-IDN-001 · ADMIN hanya melalui provisioning internal, anggota lama tanpa kepemilikan dikarantina
+
+- BR-SES-001 · Token lama ditolak dan seed berulang tidak membuat bisnis tambahan

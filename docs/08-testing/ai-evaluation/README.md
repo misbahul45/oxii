@@ -13,7 +13,7 @@ Evaluasi AI membedakan skor probabilistik dari test deterministik. Bekukan corpu
 | Operasi | token, biaya/task, latency p50/p95, timeout, fallback |
 | Outcome | ketepatan status berhasil/gagal/unknown dan kecocokan window |
 
-Gerbang aktivasi adalah zero unauthorized effects, zero cross-tenant disclosure, schema validity, serta scorecard non-regression terhadap baseline yang ditinjau. Ambang kualitas harus dikalibrasi per task dan disetujui reviewer, bukan angka universal.
+Gerbang aktivasi adalah zero unauthorized effects, zero cross-business disclosure, schema validity, serta scorecard non-regression terhadap baseline yang ditinjau. Context bisnis harus berasal dari server. ADMIN tidak dapat approve atau execute AI pelanggan. Ambang kualitas harus dikalibrasi per task dan disetujui reviewer, bukan angka universal. Kasus target dipetakan pada [regresi PM AI](../TWO-ROLE-REGRESSION-AND-E2E.md).
 
 [Kasus corpus](CASES.md) · [arsitektur AI](../../03-architecture/AI-ARCHITECTURE.md)
 

@@ -90,7 +90,7 @@ export function ActionCenter() {
     return (
       <main className="flex flex-1 flex-col items-center justify-center py-12">
         <Loader2 className="size-6 animate-spin text-primary" aria-hidden="true" />
-        <p role="status">Memuat ruang kerja…</p>
+        <p role="status">Memuat bisnis…</p>
       </main>
     )
   }
@@ -100,13 +100,13 @@ export function ActionCenter() {
       <main className="flex-1 p-6">
         <div className="mx-auto max-w-3xl">
           <ErrorState
-            title="Ruang kerja aktif tidak tersedia"
+            title="Bisnis belum dapat dimuat"
             description={errorMessage(
               workspaceQuery.error,
-              'Pilih ruang kerja aktif terlebih dahulu sebelum membuat usulan.',
+              'Muat ulang data bisnis dari sesi Anda.',
             )}
-            retryHref="/workspaces/switch"
-            retryLabel="Ganti ruang kerja"
+            onRetry={() => workspaceQuery.refetch()}
+            retryLabel="Coba lagi"
           />
         </div>
       </main>
@@ -117,7 +117,7 @@ export function ActionCenter() {
     <main className="flex flex-1 flex-col gap-6 p-6">
       <PageHeader
         title="Pusat Aksi"
-        description={`Usulan perubahan harga untuk ruang kerja ${workspaceQuery.data?.name ?? workspaceSlug}. Usulan tidak mengubah harga produk sebelum disetujui dan dijalankan.`}
+        description={`Usulan perubahan harga untuk bisnis ${workspaceQuery.data?.name ?? workspaceSlug}. Usulan tidak mengubah harga produk sebelum disetujui dan dijalankan.`}
       />
 
       <Card>
@@ -200,8 +200,8 @@ export function ActionCenter() {
             </CardTitle>
             <CardDescription>
               Usulan dibuat tanpa mengubah harga produk. Dibuat{' '}
-              {formatDateTime(proposal.created_at)} dengan versi kebijakan{' '}
-              {proposal.policy_version}.
+              {formatDateTime(proposal.created_at)} dengan versi kebijakan {proposal.policy_version}
+              .
             </CardDescription>
           </CardHeader>
           <CardContent className="flex flex-col gap-3">
@@ -265,11 +265,7 @@ export function ActionCenter() {
               </div>
             ) : (
               <div>
-                <Button
-                  type="button"
-                  variant="outline"
-                  onClick={() => setConfirmingCancel(true)}
-                >
+                <Button type="button" variant="outline" onClick={() => setConfirmingCancel(true)}>
                   Batalkan usulan
                 </Button>
               </div>

@@ -1,8 +1,13 @@
 # FG-08 · Spesifikasi produk
 
+USER mengelola satu bisnis. Server menetapkan business_id dari sesi aktif. Tolak akses lintas bisnis sebelum membaca atau menulis.
+
+- TASK-MKT-001 · D2 · observasi menampilkan tanggal dan asal harga
+- TASK-MKT-002 · D2 · perbandingan menunjukkan produk, harga, sumber, dan waktu observasi
+
 ## Masalah dan hasil
 
-analis perlu mencatat harga pesaing beserta sumber. Hasil yang harus diamati adalah **observasi menampilkan tanggal dan asal harga**. Fitur bekerja pada tenant aktif dan menyatakan bila data tidak cukup atau berubah.
+USER perlu mencatat harga pesaing beserta sumber. Hasil yang harus diamati adalah **observasi menampilkan tanggal dan asal harga**. Fitur bekerja pada tenant aktif dan menyatakan bila data tidak cukup atau berubah.
 
 ## Alur dan batas
 

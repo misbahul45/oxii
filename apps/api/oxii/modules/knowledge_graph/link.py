@@ -45,6 +45,8 @@ class Link(Command):
             link_id,
             {
                 "id": str(link_id),
+                "linked_by": str(ctx.actor.user_id),
+                "linked_at": ctx.now.isoformat(),
                 "product_id": str(linked.product_id),
                 "version_id": str(self.version_id),
                 "document_id": str(source["document_id"]),

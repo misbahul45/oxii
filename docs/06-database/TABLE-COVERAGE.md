@@ -156,5 +156,11 @@ DESIGN_ONLY menunggu kontrak alur dan retensi. `financial_transactions` menjadi 
 | checkpoints | LangGraph | FG-23 | REUSE_EXISTING |
 | checkpoint_blobs | LangGraph | FG-23 | REUSE_EXISTING |
 | checkpoint_writes | LangGraph | FG-23 | REUSE_EXISTING |
+| subscription_history | PLATFORM AND RESOURCES | FG-37 | DESIGN_ONLY |
+| billing_invoices | PLATFORM AND RESOURCES | FG-37 | DESIGN_ONLY |
+| billing_payments | PLATFORM AND RESOURCES | FG-37 | DESIGN_ONLY |
+| billing_webhook_events | PLATFORM AND RESOURCES | FG-37 | DESIGN_ONLY |
+| usage_counters | PLATFORM AND RESOURCES | FG-37 | DESIGN_ONLY |
+| support_messages | SUPPORT | FG-38 | DESIGN_ONLY |
 
 [Indeks](../INDEX.md)

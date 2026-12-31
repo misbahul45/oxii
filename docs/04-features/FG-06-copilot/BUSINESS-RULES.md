@@ -1,5 +1,7 @@
 # FG-06 · Aturan bisnis
 
+USER mengelola satu bisnis. Server menetapkan business_id dari sesi aktif. Tolak akses lintas bisnis sebelum membaca atau menulis.
+
 ## BR-COP-001
 
 Jika dokumen rujukan sudah dicabut, hentikan proses pada `asked`. Jangan terbitkan `copilot.answered.v1`.
@@ -14,3 +16,7 @@ Jika dokumen rujukan sudah dicabut, hentikan proses pada `asked`. Jangan terbitk
 ## BR-COP-002
 
 jawaban menyertakan rujukan sumber berwenang dan batas kepastian. Jika sumber tidak tersedia atau bertentangan, operasi ditolak sebelum commit dan state sebelumnya tetap utuh.
+
+- BR-CTX-001 · Tolak ADMIN, akun nonaktif, bisnis asing, hak AI kosong dan kuota habis sebelum memanggil model
+
+- BR-EVL-001 · Uji isolasi dua akun, batas iterasi, abstensi tanpa sumber dan pencegahan eksekusi mandiri

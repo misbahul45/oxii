@@ -3,20 +3,20 @@ Feature: menanyakan kebijakan retur
 
   @BDD-COP-001 @UF-COP-001 @positive @e2e @R1 @P0
   Scenario: menanyakan kebijakan retur
-    Given pemilik memiliki izin dan prasyarat yang valid
+    Given USER memiliki izin dan prasyarat yang valid
     When pemilik menanyakan kebijakan retur
     Then jawaban mencantumkan kutipan dokumen aktif
 
   @BDD-COP-002 @UF-COP-001 @negative @boundary @R1 @P0
   Scenario: dokumen rujukan sudah dicabut
-    Given pemilik mencoba menanyakan kebijakan retur
+    Given USER mencoba menanyakan kebijakan retur
     And dokumen rujukan sudah dicabut
     When sistem memvalidasi operasi
     Then kondisi sebelumnya tetap utuh dan penolakan dapat ditindaklanjuti
 
   @BDD-COP-003 @UF-COP-001 @authorization @tenant @R1 @P0
   Scenario: akses tidak berwenang
-    Given pemilik tidak berwenang untuk objek atau tenant yang diminta
+    Given USER tidak berwenang untuk objek atau tenant yang diminta
     When pemilik menanyakan kebijakan retur
     Then sistem menolak operasi tanpa efek samping atau kebocoran data
 
@@ -28,13 +28,13 @@ Feature: menanyakan kebijakan retur
 
   @BDD-COP-005 @UF-COP-002 @positive @R1 @P0
   Scenario: menjawab pertanyaan usaha dengan bukti
-    Given pemilik memiliki izin dan prasyarat yang valid
+    Given USER memiliki izin dan prasyarat yang valid
     When pemilik menjawab pertanyaan usaha dengan bukti
     Then jawaban menyertakan rujukan sumber berwenang dan batas kepastian
 
   @BDD-COP-006 @UF-COP-002 @negative @boundary @recovery @R1 @P0
   Scenario: sumber tidak tersedia atau bertentangan
-    Given pemilik mencoba menjawab pertanyaan usaha dengan bukti
+    Given USER mencoba menjawab pertanyaan usaha dengan bukti
     And sumber tidak tersedia atau bertentangan
     When sistem memvalidasi operasi
     Then kondisi sebelumnya tetap utuh dan penolakan dapat ditindaklanjuti

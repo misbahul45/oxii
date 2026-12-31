@@ -1,5 +1,7 @@
 # FG-10 · Dependensi
 
+USER mengelola satu bisnis. Server menetapkan business_id dari sesi aktif. Tolak akses lintas bisnis sebelum membaca atau menulis.
+
 ## Hard gate
 
 FG-12, FG-13

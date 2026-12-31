@@ -102,6 +102,11 @@ async def test_propose_creates_versioned_proposal_without_touching_price() -> No
     assert result["reason"] == "Promo"
     assert result["policy_version"] == "3"
     stored = ctx.store[("action_proposal", result["action_id"])]
+    from oxii.modules.actions.propose import price_payload_digest
+
+    assert stored["payload_sha256"] == price_payload_digest(stored)
+    assert price_payload_digest({**stored, "amount": 1}) != stored["payload_sha256"]
+    assert price_payload_digest({**stored, "status": "approved"}) == stored["payload_sha256"]
     assert stored["status"] == "proposed"
     assert stored["proposer_id"] == str(MANAGER.user_id)
     assert ctx.store[("product_price", str(PRODUCT_ID))]["amount"] == 18000

@@ -1,5 +1,7 @@
 # FG-36 · STATE-MACHINES
 
+USER mengelola satu bisnis. Server menetapkan business_id dari sesi aktif. Tolak akses lintas bisnis sebelum membaca atau menulis.
+
 SM-SEC-001 · Siklus interaksi settings-security
 
 ```mermaid

@@ -1,8 +1,13 @@
 # FG-34 · Spesifikasi produk
 
+USER mengelola satu bisnis. Server menetapkan business_id dari sesi aktif. Tolak akses lintas bisnis sebelum membaca atau menulis.
+
+- TASK-POL-001 · D1 · versi kebijakan baru berlaku untuk usulan berikutnya
+- TASK-POL-002 · D1 · evaluasi baru memakai revisi aktif dan keputusan lama tetap dapat diaudit
+
 ## Masalah dan hasil
 
-pemilik perlu menetapkan batas persetujuan pengeluaran. Hasil yang harus diamati adalah **versi kebijakan baru berlaku untuk usulan berikutnya**. Fitur bekerja pada tenant aktif dan menyatakan bila data tidak cukup atau berubah.
+USER perlu menetapkan batas persetujuan pengeluaran. Hasil yang harus diamati adalah **versi kebijakan baru berlaku untuk usulan berikutnya**. Fitur bekerja pada tenant aktif dan menyatakan bila data tidak cukup atau berubah.
 
 ## Alur dan batas
 

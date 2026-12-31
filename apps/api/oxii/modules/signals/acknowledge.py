@@ -1,6 +1,6 @@
 from datetime import datetime
 from typing import Any
-from uuid import UUID
+from uuid import UUID, uuid5
 
 from pydantic import Field
 
@@ -55,6 +55,8 @@ class Acknowledge(AcknowledgeInput, Command):
             }
         )
         await ctx.put("alerts", self.alert_id, record)
+        history_id = uuid5(self.alert_id, str(updated.evidence_version))
+        await ctx.put("signal_acknowledgement", history_id, record)
         return {
             "alert_id": str(self.alert_id),
             "tenant_id": str(ctx.actor.tenant_id),

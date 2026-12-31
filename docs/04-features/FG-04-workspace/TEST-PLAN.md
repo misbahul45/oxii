@@ -1,5 +1,13 @@
 # FG-04 · Rencana pengujian
 
+Bisnis Saya. D1 menentukan bisnis dari sesi. WSP-001 dan WSP-002 hanya arsip.
+
+- UT-BIZ-001, IT-BIZ-001, E2E-BIZ-001 · Dua registrasi serentak menghasilkan satu bisnis, akses silang ditolak
+- UT-PRF-001, IT-PRF-001, E2E-PRF-001 · Profil tersimpan tanpa pemilih slug, undangan dan rute ganti bisnis ditutup
+- UT-ISO-001, IT-ISO-001, E2E-ISO-001 · Konflik multi-bisnis masuk karantina, transaksi lama utuh dan RLS menolak akun kedua
+
+## Arsip sebelum migrasi dan referensi ID
+
 - **Unit**: validasi memilih ruang kerja berdasarkan slug, aturan BR-WSP-001, konflik versi, dan idempotency key.
 - **Integrasi**: constraint persistence, isolasi tenant, transaksi atomik, dan dependensi FG-02.
 - **E2E**: jalankan [UF-WSP-001](USER-FLOWS.md) sebagai pemilik; pastikan hanya data ruang kerja terpilih yang tampil terlihat setelah pembacaan ulang.

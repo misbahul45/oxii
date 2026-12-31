@@ -1,5 +1,12 @@
 # IMPLEMENTATION-ROADMAP
 
+## Prioritas SaaS dua peran
+
+Ikuti [alokasi aktif](../10-project-management/MASTER-TASK-ALLOCATION.md) dan [papan proyek](../10-project-management/PROJECT-BOARD.md). D1 menyiapkan identitas, bisnis dan konfirmasi USER. D3 menyiapkan langganan dan ADMIN. D2 menangani operasi bisnis. PM memvalidasi konteks agen lalu mengintegrasikan fitur AI setelah kontrak tersedia. Pensiunkan pemilihan workspace dan kolaborasi tim.
+
+## Riwayat sebelum migrasi
+
+
 Urutan fase memberi dependency baseline, bukan jadwal atau waterfall. Penempatan feature group dan daftar cerita/task per fase diturunkan dari `features.json`; peta setiap pasangan cerita-task ada di [backlog lintas fase](../10-project-management/STORY-TASK-PLAN.md). Tim dapat mengerjakan rancangan dan validasi kontrak paralel setelah bentuk data disepakati, tetapi tidak boleh menghubungkan runtime sebelum provider memenuhi readiness pada registry.
 
 | Fase | Tujuan | Exit |

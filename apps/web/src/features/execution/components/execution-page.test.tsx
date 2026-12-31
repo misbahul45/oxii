@@ -2,14 +2,19 @@ import { cleanup, render, screen } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 
-const { useCurrentWorkspaceMock, useExecuteMock, useRetryMock, executeMutateMock, retryMutateMock } =
-  vi.hoisted(() => ({
-    useCurrentWorkspaceMock: vi.fn(),
-    useExecuteMock: vi.fn(),
-    useRetryMock: vi.fn(),
-    executeMutateMock: vi.fn(),
-    retryMutateMock: vi.fn(),
-  }))
+const {
+  useCurrentWorkspaceMock,
+  useExecuteMock,
+  useRetryMock,
+  executeMutateMock,
+  retryMutateMock,
+} = vi.hoisted(() => ({
+  useCurrentWorkspaceMock: vi.fn(),
+  useExecuteMock: vi.fn(),
+  useRetryMock: vi.fn(),
+  executeMutateMock: vi.fn(),
+  retryMutateMock: vi.fn(),
+}))
 
 vi.mock('@/features/workspace/hooks/use-workspace', () => ({
   useCurrentWorkspace: useCurrentWorkspaceMock,
@@ -50,6 +55,15 @@ afterEach(() => {
 })
 
 describe('ExecutionPage', () => {
+  it('retries the current business without offering a switch', async () => {
+    const refetch = vi.fn()
+    useCurrentWorkspaceMock.mockReturnValue({ data: undefined, error: null, refetch })
+    render(<ExecutionPage />)
+    expect(screen.queryByRole('link')).toBeNull()
+    await userEvent.click(screen.getByRole('button', { name: 'Coba lagi' }))
+    expect(refetch).toHaveBeenCalledOnce()
+  })
+
   it('executes an approved action by id', async () => {
     const user = userEvent.setup()
     render(<ExecutionPage />)

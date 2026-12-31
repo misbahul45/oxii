@@ -110,10 +110,19 @@ afterEach(() => {
 })
 
 describe('KnowledgePage', () => {
+  it('retries the current business without offering a switch', async () => {
+    const refetch = vi.fn()
+    useCurrentWorkspaceMock.mockReturnValue({ data: undefined, error: null, refetch })
+    render(<KnowledgePage />)
+    expect(screen.queryByRole('link')).toBeNull()
+    await userEvent.click(screen.getByRole('button', { name: 'Coba lagi' }))
+    expect(refetch).toHaveBeenCalledOnce()
+  })
+
   it('shows a loading state while the workspace resolves', () => {
     useCurrentWorkspaceMock.mockReturnValue({ data: undefined, isLoading: true, error: null })
     render(<KnowledgePage />)
-    expect(screen.getByRole('status').textContent).toMatch(/memuat ruang kerja/i)
+    expect(screen.getByRole('status').textContent).toMatch(/memuat bisnis/i)
   })
 
   it('shows an error state when no active workspace is available', () => {
@@ -123,7 +132,7 @@ describe('KnowledgePage', () => {
       error: new Error('no workspace'),
     })
     render(<KnowledgePage />)
-    expect(screen.getByText('Ruang kerja aktif tidak tersedia')).toBeTruthy()
+    expect(screen.getByText('Bisnis belum dapat dimuat')).toBeTruthy()
   })
 
   it('renders document rows and opens the source dialog on click', async () => {
@@ -286,7 +295,7 @@ describe('KnowledgePage workspace role gate', () => {
     workspaceOk('viewer')
     render(<KnowledgePage />)
 
-    expect(screen.getByText('Peran ruang kerja tidak diizinkan')).toBeTruthy()
+    expect(screen.getByText('Akses pengetahuan tidak tersedia')).toBeTruthy()
     expect(screen.queryByText('panduan retur')).toBeNull()
     expect(screen.queryByRole('button', { name: /terbitkan revisi/i })).toBeNull()
     expect(screen.queryByRole('button', { name: /^cari$/i })).toBeNull()
@@ -315,7 +324,7 @@ describe('KnowledgePage workspace role gate', () => {
   it('fails closed when the membership role is missing', () => {
     workspaceWithoutRole()
     render(<KnowledgePage />)
-    expect(screen.getByText('Peran ruang kerja tidak diizinkan')).toBeTruthy()
+    expect(screen.getByText('Akses pengetahuan tidak tersedia')).toBeTruthy()
     expect(screen.queryByRole('button', { name: /terbitkan revisi/i })).toBeNull()
     expect(useKnowledgeDocumentsMock).toHaveBeenCalledWith(undefined, expect.anything())
   })
@@ -323,7 +332,7 @@ describe('KnowledgePage workspace role gate', () => {
   it('fails closed for a role outside owner and editor', () => {
     workspaceOk('admin')
     render(<KnowledgePage />)
-    expect(screen.getByText('Peran ruang kerja tidak diizinkan')).toBeTruthy()
+    expect(screen.getByText('Akses pengetahuan tidak tersedia')).toBeTruthy()
     expect(useKnowledgeDocumentsMock).toHaveBeenCalledWith(undefined, expect.anything())
   })
 
@@ -361,7 +370,7 @@ describe('KnowledgePage workspace role gate', () => {
     workspaceOk('viewer')
     rerender(<KnowledgePage />)
 
-    expect(screen.getByText('Peran ruang kerja tidak diizinkan')).toBeTruthy()
+    expect(screen.getByText('Akses pengetahuan tidak tersedia')).toBeTruthy()
     expect(useKnowledgeDocumentsMock).toHaveBeenLastCalledWith(undefined, expect.anything())
     expect(screen.queryByLabelText('Subjek')).toBeNull()
 

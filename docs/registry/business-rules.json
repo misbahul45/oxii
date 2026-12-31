@@ -21,7 +21,9 @@
     "id": "BR-WSP-001",
     "feature": "FG-04",
     "rule": "Jika keanggotaan dicabut, hentikan proses pada `unselected`. Jangan terbitkan `workspace.active.v1`.",
-    "state": "SM-WSP-001"
+    "state": "SM-WSP-001",
+    "lifecycle": "RETIRED",
+    "reason": "Satu USER mengelola satu bisnis tanpa pemilihan, undangan atau penugasan staf."
   },
   {
     "id": "BR-CMD-001",
@@ -195,7 +197,9 @@
     "id": "BR-TEM-001",
     "feature": "FG-33",
     "rule": "Jika penerima sudah menjadi anggota, hentikan proses pada `draft`. Jangan terbitkan `team.invited.v1`.",
-    "state": "SM-TEM-001"
+    "state": "SM-TEM-001",
+    "lifecycle": "RETIRED",
+    "reason": "Satu USER mengelola satu bisnis tanpa pemilihan, undangan atau penugasan staf."
   },
   {
     "id": "BR-POL-001",
@@ -255,7 +259,9 @@
     "id": "BR-WSP-002",
     "feature": "FG-04",
     "rule": "pembacaan berikutnya memakai ruang kerja yang dipilih. Jika slug tidak dikenal atau keanggotaan telah dicabut, operasi ditolak sebelum commit dan kondisi sebelumnya tetap utuh.",
-    "state": "SM-WSP-001"
+    "state": "SM-WSP-001",
+    "lifecycle": "RETIRED",
+    "reason": "Satu USER mengelola satu bisnis tanpa pemilihan, undangan atau penugasan staf."
   },
   {
     "id": "BR-CMD-002",
@@ -297,7 +303,9 @@
     "id": "BR-INB-002",
     "feature": "FG-11",
     "rule": "penugasan dan riwayat perubahan tercatat. Jika staf tidak aktif atau tidak berwenang, operasi ditolak sebelum commit dan kondisi sebelumnya tetap utuh.",
-    "state": "SM-INB-001"
+    "state": "SM-INB-001",
+    "lifecycle": "RETIRED",
+    "reason": "Satu USER mengelola satu bisnis tanpa pemilihan, undangan atau penugasan staf."
   },
   {
     "id": "BR-CUS-002",
@@ -362,7 +370,7 @@
   {
     "id": "BR-APR-002",
     "feature": "FG-22",
-    "rule": "usulan kembali ke status revisi dengan alasan dan versi sumber. Jika aktor bukan penyetuju atau usulan kedaluwarsa, operasi ditolak sebelum commit dan kondisi sebelumnya tetap utuh.",
+    "rule": "usulan kembali ke status revisi dengan alasan dan versi sumber. Jika sesi USER tidak sesuai dengan bisnis usulan atau usulan kedaluwarsa, operasi ditolak sebelum commit dan kondisi sebelumnya tetap utuh.",
     "state": "SM-APR-001"
   },
   {
@@ -429,12 +437,14 @@
     "id": "BR-TEM-002",
     "feature": "FG-33",
     "rule": "akses anggota berhenti dan pekerjaan aktif dialihkan dengan jejak audit. Jika anggota pemilik tunggal atau pekerjaan penting belum dialihkan, operasi ditolak sebelum commit dan kondisi sebelumnya tetap utuh.",
-    "state": "SM-TEM-001"
+    "state": "SM-TEM-001",
+    "lifecycle": "RETIRED",
+    "reason": "Satu USER mengelola satu bisnis tanpa pemilihan, undangan atau penugasan staf."
   },
   {
     "id": "BR-POL-002",
     "feature": "FG-34",
-    "rule": "evaluasi baru memakai revisi aktif dan keputusan lama tetap dapat diaudit. Jika revisi tidak valid atau penyetuju tidak berwenang, operasi ditolak sebelum commit dan kondisi sebelumnya tetap utuh.",
+    "rule": "evaluasi baru memakai revisi aktif dan keputusan lama tetap dapat diaudit. Jika revisi tidak valid atau USER tidak berwenang, operasi ditolak sebelum commit dan kondisi sebelumnya tetap utuh.",
     "state": "SM-POL-001"
   },
   {
@@ -482,7 +492,7 @@
   {
     "id": "BR-AUT-005",
     "feature": "FG-02",
-    "rule": "akun tidak dapat masuk dan tindakan serta masa retensi dicatat. Jika akun masih menjadi pemilik tunggal workspace aktif, operasi ditolak sebelum commit dan data sebelumnya tetap utuh.",
+    "rule": "akun tidak dapat masuk dan tindakan serta masa retensi dicatat. Jika konfirmasi penonaktifan kedaluwarsa, operasi ditolak sebelum commit dan data sebelumnya tetap utuh.",
     "state": "SM-AUT-005"
   },
   {
@@ -520,5 +530,89 @@
     "feature": "FG-02",
     "rule": "Kredensial valid untuk pengguna dan tenant aktif menghasilkan token sesi dan mencatat audit login. Kredensial salah atau akun/tenant tidak aktif menghasilkan respons generik tanpa token dan tanpa membocorkan keberadaan akun.",
     "state": "SM-AUT-004"
+  },
+  {
+    "id": "BR-IDN-001",
+    "feature": "FG-02",
+    "rule": "ADMIN hanya melalui provisioning internal, anggota lama tanpa kepemilikan dikarantina",
+    "state": "SM-IDN-001"
+  },
+  {
+    "id": "BR-SES-001",
+    "feature": "FG-02",
+    "rule": "Token lama ditolak dan seed berulang tidak membuat bisnis tambahan",
+    "state": "SM-SES-001"
+  },
+  {
+    "id": "BR-BIZ-001",
+    "feature": "FG-04",
+    "rule": "Dua registrasi serentak menghasilkan satu bisnis, akses silang ditolak",
+    "state": "SM-BIZ-001"
+  },
+  {
+    "id": "BR-PRF-001",
+    "feature": "FG-04",
+    "rule": "Profil tersimpan tanpa pemilih slug, undangan dan rute ganti bisnis ditutup",
+    "state": "SM-PRF-001"
+  },
+  {
+    "id": "BR-ISO-001",
+    "feature": "FG-04",
+    "rule": "Konflik multi-bisnis masuk karantina, transaksi lama utuh dan RLS menolak akun kedua",
+    "state": "SM-ISO-001"
+  },
+  {
+    "id": "BR-PLN-001",
+    "feature": "FG-37",
+    "rule": "Versi harga lama tetap dapat diaudit dan paket tidak mengubah peran",
+    "state": "SM-PLN-001"
+  },
+  {
+    "id": "BR-SUB-001",
+    "feature": "FG-37",
+    "rule": "Periode aktif tidak bertumpuk dan perubahan paket berlaku pada waktu efektif",
+    "state": "SM-SUB-001"
+  },
+  {
+    "id": "BR-PAY-001",
+    "feature": "FG-37",
+    "rule": "Callback sah ganda atau terlambat tidak menggandakan pembayaran",
+    "state": "SM-PAY-001"
+  },
+  {
+    "id": "BR-MTR-001",
+    "feature": "FG-37",
+    "rule": "Permintaan serentak tidak melampaui batas dan retry dihitung sekali",
+    "state": "SM-MTR-001"
+  },
+  {
+    "id": "BR-ACC-001",
+    "feature": "FG-39",
+    "rule": "Suspensi mencabut sesi dan pemulihan tercatat tanpa akses isi bisnis",
+    "state": "SM-ACC-001"
+  },
+  {
+    "id": "BR-ADJ-001",
+    "feature": "FG-39",
+    "rule": "Perubahan menyimpan alasan, nilai sebelum dan sesudah serta pelaku",
+    "state": "SM-ADJ-001"
+  },
+  {
+    "id": "BR-TKT-001",
+    "feature": "FG-38",
+    "rule": "Hanya pembuka tiket dapat membaca balasan dan lampiran telah disaring",
+    "state": "SM-TKT-001"
+  },
+  {
+    "id": "BR-CTX-001",
+    "feature": "FG-06",
+    "rule": "Tolak ADMIN, akun nonaktif, bisnis asing, hak AI kosong dan kuota habis sebelum memanggil model",
+    "state": "SM-CTX-001"
+  },
+  {
+    "id": "BR-EVL-001",
+    "feature": "FG-06",
+    "rule": "Uji isolasi dua akun, batas iterasi, abstensi tanpa sumber dan pencegahan eksekusi mandiri",
+    "state": "SM-EVL-001"
   }
 ]

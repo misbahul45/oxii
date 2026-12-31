@@ -103,6 +103,11 @@ async def test_review_reports_baseline_value_and_decline() -> None:
     assert result["baseline_value"] == 70000
     assert result["current_value"] == 30000
     assert result["change"] == -40000
+    assert result["decline_bps"] == 5714
+    await command().apply(ctx)
+    history = [v for (kind, _), v in ctx.records.items() if kind == "signal_evidence"]
+    assert len(history) == 1
+    assert history[0]["baseline_version"] == result["baseline_version"]
     assert result["baseline_start"] == "2026-01-01"
     assert result["baseline_end"] == "2026-01-08"
     assert result["current_start"] == "2026-01-08"

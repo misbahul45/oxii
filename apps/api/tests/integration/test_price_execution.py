@@ -88,3 +88,81 @@ async def test_approval_changes_price_only_once_and_retry_preserves_completed_ef
             assert list(prices) == [18000, 15000]
     finally:
         await engine.dispose()
+
+
+async def test_user_confirmation_dispatches_one_price_effect(shop_factory) -> None:
+    from unittest.mock import AsyncMock
+
+    from oxii.modules.execution.confirmed import Decision, dispatch_price
+    from oxii.modules.orchestration.context import ExecutionPolicy, JobIdentity, resolve_context
+    from tests.unit.test_agent_context import (
+        BUSINESS_ID,
+        make_account,
+        make_business,
+        resolve_kwargs,
+    )
+
+    engine = create_engine(get_settings())
+    try:
+        async with AsyncSession(engine) as db:
+            shop = shop_factory(db)
+            actor = await shop.actor("owner")
+            tenant = actor.tenant_id
+            ctx = Context(db, actor, datetime.now(UTC))
+            await shop.run("owner", SetPolicy, expected_version=0, threshold=20000)
+            product = Product(tenant_id=tenant, sku="SALE", name="Coffee")
+            db.add(product)
+            await db.flush()
+            db.add(
+                ProductPrice(
+                    tenant_id=tenant,
+                    product_id=product.id,
+                    amount=16000,
+                    effective_at=ctx.now - timedelta(days=1),
+                )
+            )
+            await db.flush()
+            proposal = await shop.run(
+                "manager",
+                Propose,
+                product_id=product.id,
+                amount=15000,
+                reason="Sale",
+                expected_version=1,
+            )
+            action = UUID(proposal["action_id"])
+            row = await ctx.get("action_proposal", action)
+            job = JobIdentity(uuid4(), actor.user_id, tenant)
+            access = await resolve_context(
+                **resolve_kwargs(
+                    authenticated_user_id=actor.user_id,
+                    account=make_account(user_id=actor.user_id),
+                    business=make_business(tenant_id=tenant, owner_user_id=actor.user_id),
+                    job=job,
+                    policy=ExecutionPolicy(frozenset({"ai.run", "execution.execute"})),
+                )
+            )
+            resolve = AsyncMock(return_value=access)
+            confirm = AsyncMock(
+                return_value=Decision(
+                    uuid4(),
+                    action,
+                    BUSINESS_ID,
+                    1,
+                    row["payload_sha256"],
+                    "APPROVED",
+                    actor.user_id,
+                    ctx.now,
+                    ctx.now + timedelta(hours=1),
+                    "1",
+                    True,
+                )
+            )
+            first = await dispatch_price(ctx, job, action, resolve, confirm)
+            replay = await dispatch_price(ctx, job, action, resolve, confirm)
+            assert first["execution_id"] == replay["execution_id"]
+            after = Context(db, actor, datetime.now(UTC))
+            assert (await after.get("product_price", product.id))["version"] == 2
+            confirm.assert_awaited_once_with(BUSINESS_ID, action)
+    finally:
+        await engine.dispose()

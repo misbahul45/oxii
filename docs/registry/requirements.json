@@ -29,7 +29,9 @@
     "goal": "memilih ruang kerja berdasarkan slug",
     "result": "hanya data ruang kerja terpilih yang tampil",
     "capability": "CAP-WSP-001",
-    "story": "US-WSP-001"
+    "story": "US-WSP-001",
+    "lifecycle": "RETIRED",
+    "reason": "Satu USER mengelola satu bisnis tanpa pemilihan, undangan atau penugasan staf."
   },
   {
     "id": "REQ-CMD-001",
@@ -171,7 +173,7 @@
     "id": "REQ-APR-001",
     "feature": "FG-22",
     "goal": "menyetujui versi usulan yang ditampilkan",
-    "result": "keputusan terikat pada versi dan identitas penyetuju",
+    "result": "keputusan terikat pada versi dan identitas USER pemilik bisnis",
     "capability": "CAP-APR-001",
     "story": "US-APR-001"
   },
@@ -261,7 +263,9 @@
     "goal": "mengundang anggota dengan peran terbatas",
     "result": "undangan berlaku sekali dan memiliki tenggat",
     "capability": "CAP-TEM-001",
-    "story": "US-TEM-001"
+    "story": "US-TEM-001",
+    "lifecycle": "RETIRED",
+    "reason": "Satu USER mengelola satu bisnis tanpa pemilihan, undangan atau penugasan staf."
   },
   {
     "id": "REQ-POL-001",
@@ -341,7 +345,9 @@
     "goal": "berpindah ruang kerja aktif",
     "result": "pembacaan berikutnya memakai ruang kerja yang dipilih",
     "capability": "CAP-WSP-002",
-    "story": "US-WSP-002"
+    "story": "US-WSP-002",
+    "lifecycle": "RETIRED",
+    "reason": "Satu USER mengelola satu bisnis tanpa pemilihan, undangan atau penugasan staf."
   },
   {
     "id": "REQ-CMD-002",
@@ -397,7 +403,9 @@
     "goal": "menetapkan prospek kepada staf aktif",
     "result": "penugasan dan riwayat perubahan tercatat",
     "capability": "CAP-INB-009",
-    "story": "US-INB-002"
+    "story": "US-INB-002",
+    "lifecycle": "RETIRED",
+    "reason": "Satu USER mengelola satu bisnis tanpa pemilihan, undangan atau penugasan staf."
   },
   {
     "id": "REQ-CUS-002",
@@ -573,7 +581,9 @@
     "goal": "menghapus anggota dan mencabut akses",
     "result": "akses anggota berhenti dan pekerjaan aktif dialihkan dengan jejak audit",
     "capability": "CAP-TEM-002",
-    "story": "US-TEM-002"
+    "story": "US-TEM-002",
+    "lifecycle": "RETIRED",
+    "reason": "Satu USER mengelola satu bisnis tanpa pemilihan, undangan atau penugasan staf."
   },
   {
     "id": "REQ-POL-002",
@@ -694,5 +704,117 @@
     "result": "sesi web aktif untuk pengguna dan tenant yang sama dan audit login tercatat",
     "capability": "CAP-AUT-004",
     "story": "US-AUT-006"
+  },
+  {
+    "id": "REQ-IDN-001",
+    "feature": "FG-02",
+    "goal": "Registrasi USER dan migrasi peran",
+    "result": "ADMIN hanya melalui provisioning internal, anggota lama tanpa kepemilikan dikarantina",
+    "capability": "CAP-IDN-001",
+    "story": "US-IDN-001"
+  },
+  {
+    "id": "REQ-SES-001",
+    "feature": "FG-02",
+    "goal": "Migrasi sesi dan seed dua akun",
+    "result": "Token lama ditolak dan seed berulang tidak membuat bisnis tambahan",
+    "capability": "CAP-SES-001",
+    "story": "US-SES-001"
+  },
+  {
+    "id": "REQ-BIZ-001",
+    "feature": "FG-04",
+    "goal": "Provisioning dan resolusi bisnis tunggal",
+    "result": "Dua registrasi serentak menghasilkan satu bisnis, akses silang ditolak",
+    "capability": "CAP-BIZ-001",
+    "story": "US-BIZ-001"
+  },
+  {
+    "id": "REQ-PRF-001",
+    "feature": "FG-04",
+    "goal": "Bisnis Saya dan navigasi USER",
+    "result": "Profil tersimpan tanpa pemilih slug, undangan dan rute ganti bisnis ditutup",
+    "capability": "CAP-PRF-001",
+    "story": "US-PRF-001"
+  },
+  {
+    "id": "REQ-ISO-001",
+    "feature": "FG-04",
+    "goal": "Migrasi kepemilikan dan RLS",
+    "result": "Konflik multi-bisnis masuk karantina, transaksi lama utuh dan RLS menolak akun kedua",
+    "capability": "CAP-ISO-001",
+    "story": "US-ISO-001"
+  },
+  {
+    "id": "REQ-PLN-001",
+    "feature": "FG-37",
+    "goal": "Kelola paket dan hak fitur",
+    "result": "Versi harga lama tetap dapat diaudit dan paket tidak mengubah peran",
+    "capability": "CAP-PLN-001",
+    "story": "US-PLN-001"
+  },
+  {
+    "id": "REQ-SUB-001",
+    "feature": "FG-37",
+    "goal": "Terapkan siklus langganan",
+    "result": "Periode aktif tidak bertumpuk dan perubahan paket berlaku pada waktu efektif",
+    "capability": "CAP-SUB-001",
+    "story": "US-SUB-001"
+  },
+  {
+    "id": "REQ-PAY-001",
+    "feature": "FG-37",
+    "goal": "Verifikasi checkout dan faktur",
+    "result": "Callback sah ganda atau terlambat tidak menggandakan pembayaran",
+    "capability": "CAP-PAY-001",
+    "story": "US-PAY-001"
+  },
+  {
+    "id": "REQ-MTR-001",
+    "feature": "FG-37",
+    "goal": "Reservasi dan pencatatan kuota",
+    "result": "Permintaan serentak tidak melampaui batas dan retry dihitung sekali",
+    "capability": "CAP-MTR-001",
+    "story": "US-MTR-001"
+  },
+  {
+    "id": "REQ-ACC-001",
+    "feature": "FG-39",
+    "goal": "Navigasi ADMIN dan pengelolaan akun",
+    "result": "Suspensi mencabut sesi dan pemulihan tercatat tanpa akses isi bisnis",
+    "capability": "CAP-ACC-001",
+    "story": "US-ACC-001"
+  },
+  {
+    "id": "REQ-ADJ-001",
+    "feature": "FG-39",
+    "goal": "Koreksi langganan dan audit administratif",
+    "result": "Perubahan menyimpan alasan, nilai sebelum dan sesudah serta pelaku",
+    "capability": "CAP-ADJ-001",
+    "story": "US-ADJ-001"
+  },
+  {
+    "id": "REQ-TKT-001",
+    "feature": "FG-38",
+    "goal": "Balas tiket USER sebagai ADMIN",
+    "result": "Hanya pembuka tiket dapat membaca balasan dan lampiran telah disaring",
+    "capability": "CAP-TKT-001",
+    "story": "US-TKT-001"
+  },
+  {
+    "id": "REQ-CTX-001",
+    "feature": "FG-06",
+    "goal": "Validasi konteks eksekusi agen",
+    "result": "Tolak ADMIN, akun nonaktif, bisnis asing, hak AI kosong dan kuota habis sebelum memanggil model",
+    "capability": "CAP-CTX-001",
+    "story": "US-CTX-001"
+  },
+  {
+    "id": "REQ-EVL-001",
+    "feature": "FG-06",
+    "goal": "Regresi orkestrasi dan evaluasi AI",
+    "result": "Uji isolasi dua akun, batas iterasi, abstensi tanpa sumber dan pencegahan eksekusi mandiri",
+    "capability": "CAP-EVL-001",
+    "story": "US-EVL-001"
   }
 ]

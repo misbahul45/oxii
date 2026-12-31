@@ -1,6 +1,8 @@
 # Registri halaman
 
-Indeks ini memuat 87 halaman rencana. [Registry machine-readable](../registry/pages.json) menjadi sumber canonical. Rute merupakan usulan, bukan bukti bahwa halaman sudah ada di aplikasi.
+Tabel di bawah adalah baseline historis untuk 87 halaman rencana. [Registry machine-readable](../registry/pages.json) tetap menjadi sumber canonical. Gunakan [navigasi dua peran](TWO-ROLE-USER-FLOWS.md) sebagai acuan target.
+
+`PG-WSP-001`, `PG-WSP-002`, `PG-TEM-001`, `PG-TEM-002`, dan `PG-INB-002` berstatus retired pada target. Halaman bisnis lain hanya untuk `USER` pada bisnis sendiri. Halaman administrasi hanya untuk `ADMIN`. Rute dalam tabel bukan bukti bahwa halaman masih boleh dipakai.
 
 | id | feature | route | flow |
 |---|---|---|---|

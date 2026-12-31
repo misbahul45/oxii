@@ -3,20 +3,20 @@ Feature: mencatat harga pesaing beserta sumber
 
   @BDD-MKT-001 @UF-MKT-001 @positive @e2e @R1 @P0
   Scenario: mencatat harga pesaing beserta sumber
-    Given analis memiliki izin dan prasyarat yang valid
+    Given USER memiliki izin dan prasyarat yang valid
     When analis mencatat harga pesaing beserta sumber
     Then observasi menampilkan tanggal dan asal harga
 
   @BDD-MKT-002 @UF-MKT-001 @negative @boundary @R1 @P0
   Scenario: sumber tidak diberikan
-    Given analis mencoba mencatat harga pesaing beserta sumber
+    Given USER mencoba mencatat harga pesaing beserta sumber
     And sumber tidak diberikan
     When sistem memvalidasi operasi
     Then kondisi sebelumnya tetap utuh dan penolakan dapat ditindaklanjuti
 
   @BDD-MKT-003 @UF-MKT-001 @authorization @tenant @R1 @P0
   Scenario: akses tidak berwenang
-    Given analis tidak berwenang untuk objek atau tenant yang diminta
+    Given USER tidak berwenang untuk objek atau tenant yang diminta
     When analis mencatat harga pesaing beserta sumber
     Then sistem menolak operasi tanpa efek samping atau kebocoran data
 
@@ -28,13 +28,13 @@ Feature: mencatat harga pesaing beserta sumber
 
   @BDD-MKT-005 @UF-MKT-002 @positive @R1 @P0
   Scenario: membandingkan observasi harga pesaing
-    Given analis memiliki izin dan prasyarat yang valid
+    Given USER memiliki izin dan prasyarat yang valid
     When analis membandingkan observasi harga pesaing
     Then perbandingan menunjukkan produk, harga, sumber, dan waktu observasi
 
   @BDD-MKT-006 @UF-MKT-002 @negative @boundary @recovery @R1 @P0
   Scenario: produk pembanding atau sumber tidak dapat diverifikasi
-    Given analis mencoba membandingkan observasi harga pesaing
+    Given USER mencoba membandingkan observasi harga pesaing
     And produk pembanding atau sumber tidak dapat diverifikasi
     When sistem memvalidasi operasi
     Then kondisi sebelumnya tetap utuh dan penolakan dapat ditindaklanjuti

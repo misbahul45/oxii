@@ -1,8 +1,13 @@
 # FG-24 · Spesifikasi produk
 
+USER mengelola satu bisnis. Server menetapkan business_id dari sesi aktif. Tolak akses lintas bisnis sebelum membaca atau menulis.
+
+- TASK-OUT-001 · D2 · evaluasi mencatat selisih dan jendela pengukuran
+- TASK-OUT-002 · D2 · umpan balik terhubung ke jendela ukur, hasil, dan tindakan asal
+
 ## Masalah dan hasil
 
-analis perlu membandingkan hasil tindakan dengan target. Hasil yang harus diamati adalah **evaluasi mencatat selisih dan jendela pengukuran**. Fitur bekerja pada tenant aktif dan menyatakan bila data tidak cukup atau berubah.
+USER perlu membandingkan hasil tindakan dengan target. Hasil yang harus diamati adalah **evaluasi mencatat selisih dan jendela pengukuran**. Fitur bekerja pada tenant aktif dan menyatakan bila data tidak cukup atau berubah.
 
 ## Alur dan batas
 

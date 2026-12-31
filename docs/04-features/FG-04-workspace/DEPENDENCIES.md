@@ -1,5 +1,11 @@
 # FG-04 · Dependensi
 
+Bisnis Saya. D1 menentukan bisnis dari sesi. WSP-001 dan WSP-002 hanya arsip.
+
+
+
+## Arsip sebelum migrasi dan referensi ID
+
 ## Hard gate
 
 FG-02

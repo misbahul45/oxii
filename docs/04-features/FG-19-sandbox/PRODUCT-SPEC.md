@@ -1,8 +1,13 @@
 # FG-19 · Spesifikasi produk
 
+USER mengelola satu bisnis. Server menetapkan business_id dari sesi aktif. Tolak akses lintas bisnis sebelum membaca atau menulis.
+
+- TASK-SIM-001 · D2 · selisih margin tampil tanpa mengubah harga aktif
+- TASK-SIM-002 · D2 · proyeksi dan asumsi tampil berdampingan tanpa mengubah data operasional
+
 ## Masalah dan hasil
 
-pemilik perlu menguji kenaikan harga sepuluh persen. Hasil yang harus diamati adalah **selisih margin tampil tanpa mengubah harga aktif**. Fitur bekerja pada tenant aktif dan menyatakan bila data tidak cukup atau berubah.
+USER perlu menguji kenaikan harga sepuluh persen. Hasil yang harus diamati adalah **selisih margin tampil tanpa mengubah harga aktif**. Fitur bekerja pada tenant aktif dan menyatakan bila data tidak cukup atau berubah.
 
 ## Alur dan batas
 

@@ -1,5 +1,17 @@
 # FG-04 · Rencana implementasi
 
+Bisnis Saya. D1 menentukan bisnis dari sesi. WSP-001 dan WSP-002 hanya arsip.
+
+
+- TASK-BIZ-001 · D1 · Dua registrasi serentak menghasilkan satu bisnis, akses silang ditolak
+- TASK-PRF-001 · D1 · Profil tersimpan tanpa pemilih slug, undangan dan rute ganti bisnis ditutup
+- TASK-ISO-001 · D1 · Konflik multi-bisnis masuk karantina, transaksi lama utuh dan RLS menolak akun kedua
+- TASK-BIZ-001 · D1 · Provisioning dan resolusi bisnis tunggal · `feat/fg04-task-biz-001-business`
+- TASK-PRF-001 · D1 · Bisnis Saya dan navigasi USER · `feat/fg04-task-prf-001-profile`
+- TASK-ISO-001 · D1 · Migrasi kepemilikan dan RLS · `feat/fg04-task-iso-001-isolation`
+
+## Arsip sebelum migrasi dan referensi ID
+
 ## Metadata fitur
 
 - WORKSPACE AND ORGANIZATION; domain WSP; fase P01; P0; cakupan CORE.

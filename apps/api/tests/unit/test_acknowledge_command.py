@@ -98,6 +98,8 @@ async def test_acknowledge_is_idempotent_for_same_evidence_and_reason() -> None:
     first = await command.apply(ctx)
     second = await command.apply(ctx)
     assert second == first
+    history = [v for (kind, _), v in ctx.records.items() if kind == "signal_acknowledgement"]
+    assert history == [ctx.records[("alerts", ALERT)]]
 
 
 async def test_acknowledge_rejects_stale_version_closed_or_missing_alert() -> None:

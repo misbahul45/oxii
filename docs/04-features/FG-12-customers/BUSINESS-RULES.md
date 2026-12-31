@@ -1,5 +1,7 @@
 # FG-12 · Aturan bisnis
 
+USER mengelola satu bisnis. Server menetapkan business_id dari sesi aktif. Tolak akses lintas bisnis sebelum membaca atau menulis.
+
 ## BR-CUS-001
 
 Jika kode pelanggan telah dipakai, hentikan proses pada `new`. Jangan terbitkan `customers.active.v1`.

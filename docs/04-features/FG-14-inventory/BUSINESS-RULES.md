@@ -1,5 +1,7 @@
 # FG-14 · Aturan bisnis
 
+USER mengelola satu bisnis. Server menetapkan business_id dari sesi aktif. Tolak akses lintas bisnis sebelum membaca atau menulis.
+
 ## BR-INV-001
 
 Jika stok telah dicadangkan pesanan lain, hentikan proses pada `available`. Jangan terbitkan `inventory.reserved.v1`.

@@ -1,5 +1,7 @@
 # FG-05 · Aturan bisnis
 
+USER mengelola satu bisnis. Server menetapkan business_id dari sesi aktif. Tolak akses lintas bisnis sebelum membaca atau menulis.
+
 ## BR-CMD-001
 
 Jika periode terbalik, hentikan proses pada `idle`. Jangan terbitkan `command_center.visible.v1`.

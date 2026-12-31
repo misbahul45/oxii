@@ -78,14 +78,20 @@ afterEach(() => {
 })
 
 describe('MemoryPage', () => {
+  it('retries the current business without offering a switch', async () => {
+    const refetch = vi.fn()
+    useCurrentWorkspaceMock.mockReturnValue({ data: undefined, error: null, refetch })
+    render(<MemoryPage />)
+    expect(screen.queryByRole('link')).toBeNull()
+    await userEvent.click(screen.getByRole('button', { name: 'Coba lagi' }))
+    expect(refetch).toHaveBeenCalledOnce()
+  })
+
   it('confirms a preference from an active knowledge version', async () => {
     const user = userEvent.setup()
     render(<MemoryPage />)
     await user.type(screen.getByLabelText('ID versi sumber'), VERSION_ID)
-    await user.type(
-      screen.getByLabelText('Preferensi'),
-      'Retur barang berlaku maksimal 7 hari',
-    )
+    await user.type(screen.getByLabelText('Preferensi'), 'Retur barang berlaku maksimal 7 hari')
     await user.click(screen.getByRole('button', { name: /konfirmasi preferensi/i }))
     expect(confirmMutateMock).toHaveBeenCalledWith(
       expect.objectContaining({

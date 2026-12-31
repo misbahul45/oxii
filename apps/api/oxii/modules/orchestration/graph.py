@@ -2,7 +2,9 @@
 
 from __future__ import annotations
 
+from collections.abc import Awaitable, Callable
 from typing import Any
+from uuid import UUID
 
 from langchain_core.runnables import RunnableConfig
 from langgraph.checkpoint.base import BaseCheckpointSaver
@@ -13,7 +15,12 @@ from oxii.infrastructure.llm.base import (
     ReasoningProvider,
     ReasoningRequest,
 )
-from oxii.modules.agents.registry import select_default_agent
+from oxii.modules.agents.registry import resolve_operational_agent, select_default_agent
+from oxii.modules.orchestration.context import (
+    AgentExecutionContext,
+    ExecutionContextError,
+    JobIdentity,
+)
 from oxii.modules.orchestration.policies import (
     classify_intent,
     evaluate_result,
@@ -25,6 +32,26 @@ from oxii.modules.orchestration.state import (
     EventRecorder,
     NullEventRecorder,
 )
+from oxii.modules.orchestration.usage import UsageDenied, UsageProvider, metered_call
+
+
+def authorization_failure(code: str) -> dict[str, Any]:
+    messages = {
+        "ACCOUNT_INACTIVE": "Akun tidak aktif. Periksa status akun sebelum mencoba lagi.",
+        "SUBSCRIPTION_INVALID": "Langganan tidak aktif. Periksa masa berlaku paket.",
+        "ENTITLEMENT_MISSING": "Paket ini belum mengizinkan penggunaan AI.",
+        "QUOTA_EXHAUSTED": "Kuota AI habis. Periksa periode kuota paket.",
+        "USAGE_REJECTED": "Reservasi kuota AI ditolak. Periksa sisa kuota.",
+        "USAGE_DUPLICATE": "Permintaan sudah tercatat. Periksa status tugas sebelumnya.",
+        "USAGE_RECONCILIATION_REQUIRED": "Pencatatan kuota belum pasti. Jangan kirim ulang.",
+        "USAGE_UNAVAILABLE": "Layanan kuota AI belum tersedia. Coba lagi nanti.",
+        "PROVIDER_UNAVAILABLE": "Layanan AI belum tersedia. Coba lagi nanti.",
+    }
+    return {
+        "code": code,
+        "message": messages.get(code, "Akses AI untuk bisnis ini belum dapat diverifikasi."),
+        "terminal": True,
+    }
 
 
 def build_graph(
@@ -32,6 +59,8 @@ def build_graph(
     provider: ReasoningProvider,
     checkpointer: BaseCheckpointSaver[str] | None = None,
     recorder: EventRecorder | None = None,
+    usage: UsageProvider | None = None,
+    resolve: Callable[[JobIdentity], Awaitable[AgentExecutionContext]] | None = None,
 ) -> Any:
     events: EventRecorder = recorder or NullEventRecorder()
 
@@ -45,11 +74,16 @@ def build_graph(
             errors.append({"code": "TASK_TOO_LONG", "message": "Task exceeds maximum length"})
         max_iterations = int(state.get("max_iterations", 3))
         max_iterations = max(1, min(max_iterations, 5))
+        used = max(0, int(state.get("iteration_count", 0)))
+        if used >= max_iterations:
+            errors.append({"code": "BUDGET_EXHAUSTED", "message": "No attempts remaining"})
         return {
             "task": task,
             "errors": errors,
             "max_iterations": max_iterations,
-            "iteration_count": int(state.get("iteration_count", 0)),
+            "iteration_count": used,
+            "evaluation": {"status": "failed"} if errors else {},
+            "result": None,
             "requires_approval": False,
             "retrieved_evidence": list(state.get("retrieved_evidence", [])),
         }
@@ -61,14 +95,46 @@ def build_graph(
 
     async def load_business_context(state: AgentState) -> dict[str, Any]:
         await events.record(event_type="workflow_node", workflow_node="load_business_context")
-        # The Business Digital Twin is a planned extension point; the starter uses
-        # a clearly labelled tenant-scoped default context rather than fake data.
-        context = {
-            "tenant_id": state.get("tenant_id", ""),
-            "context_source": "starter_default",
-            "business_twin_connected": False,
+        if resolve is not None:
+            try:
+                job = JobIdentity(
+                    job_id=UUID(state["job_id"]),
+                    user_id=UUID(state["user_id"]),
+                    tenant_id=UUID(state["tenant_id"]),
+                )
+                verified = await resolve(job)
+                if (
+                    verified.job_id == job.job_id
+                    and verified.tenant_id == job.tenant_id
+                    and verified.authenticated_user_id == job.user_id
+                    and verified.provider.wraps(provider)
+                ):
+                    return {
+                        "business_context": {
+                            "business_id": str(verified.business_id),
+                            "context_source": "verified",
+                        }
+                    }
+            except ExecutionContextError as exc:
+                return {
+                    "business_context": {},
+                    "evaluation": {"status": "failed"},
+                    "errors": [authorization_failure(exc.code.value)],
+                }
+            except (KeyError, ValueError):
+                pass
+        elif provider.is_mock is True:
+            return {"business_context": {"context_source": "mock"}}
+        return {
+            "business_context": {},
+            "evaluation": {"status": "failed"},
+            "errors": [
+                {
+                    "code": "BUSINESS_CONTEXT_DENIED",
+                    "message": "Verified business context required",
+                }
+            ],
         }
-        return {"business_context": context}
 
     async def route_agent(state: AgentState) -> dict[str, Any]:
         await events.record(event_type="workflow_node", workflow_node="route_agent")
@@ -76,11 +142,7 @@ def build_graph(
         plan = {
             "selected_agent": selected_agent,
             "specialist_hint": specialist_hint,
-            "note": (
-                "Only the business_reasoner agent is operational in the starter."
-                if specialist_hint
-                else "Default operational agent selected."
-            ),
+            "mode": "read_only_analysis",
         }
         return {"selected_agent": selected_agent, "plan": plan}
 
@@ -92,15 +154,53 @@ def build_graph(
             payload={"iteration": iteration, "provider": provider.name},
         )
         try:
-            output = await provider.generate_structured(
-                ReasoningRequest(
-                    task=state["task"],
-                    intent=state.get("intent", "general"),
-                    selected_agent=state.get("selected_agent", "business_reasoner"),
-                    business_context=state.get("business_context", {}),
-                    iteration=iteration,
-                )
+            selected, _ = select_default_agent(classify_intent(state["task"]))
+            if selected != state.get("selected_agent"):
+                raise UsageDenied("BUSINESS_CONTEXT_DENIED")
+            specialist = resolve_operational_agent(selected)
+            request = ReasoningRequest(
+                task=state["task"],
+                intent=state.get("intent", "general"),
+                selected_agent=state.get("selected_agent", "business_reasoner"),
+                business_context={
+                    "business_id": state.get("business_context", {}).get("business_id"),
+                    "brief": specialist.description,
+                    "allowed_tools": [],
+                },
+                iteration=iteration,
             )
+            if resolve is None:
+                if provider.is_mock is not True:
+                    raise UsageDenied("BUSINESS_CONTEXT_DENIED")
+                output = await provider.generate_structured(request)
+            else:
+                job = JobIdentity(
+                    job_id=UUID(state["job_id"]),
+                    user_id=UUID(state["user_id"]),
+                    tenant_id=UUID(state["tenant_id"]),
+                )
+                verified = await resolve(job)
+                if (
+                    verified.job_id != job.job_id
+                    or verified.authenticated_user_id != job.user_id
+                    or verified.tenant_id != job.tenant_id
+                    or not verified.provider.wraps(provider)
+                    or request.business_context.get("business_id") != str(verified.business_id)
+                ):
+                    raise UsageDenied("BUSINESS_CONTEXT_DENIED")
+                output = await metered_call(
+                    usage,
+                    verified,
+                    iteration,
+                    lambda: verified.provider.generate_structured(request),
+                )
+        except (UsageDenied, ExecutionContextError) as exc:
+            code = str(exc) if isinstance(exc, UsageDenied) else exc.code.value
+            return {
+                "iteration_count": iteration,
+                "errors": [authorization_failure(code)],
+                "result": None,
+            }
         except ProviderError as exc:
             return {
                 "iteration_count": iteration,
@@ -169,6 +269,8 @@ def build_graph(
         return "classify_intent"
 
     def route_after_evaluation(state: AgentState) -> str:
+        if any(error.get("terminal") for error in state.get("errors", [])):
+            return "persist_final_result"
         return next_step_after_evaluation(
             state.get("evaluation", {}),
             iteration_count=int(state.get("iteration_count", 0)),
@@ -194,7 +296,11 @@ def build_graph(
         },
     )
     builder.add_edge("classify_intent", "load_business_context")
-    builder.add_edge("load_business_context", "route_agent")
+    builder.add_conditional_edges(
+        "load_business_context",
+        lambda state: "persist_final_result" if state.get("errors") else "route_agent",
+        ["persist_final_result", "route_agent"],
+    )
     builder.add_edge("route_agent", "execute_reasoning")
     builder.add_edge("execute_reasoning", "evaluate_result")
     builder.add_conditional_edges(

@@ -1,5 +1,7 @@
 # FG-32 · CONTRACTS
 
+USER mengelola satu bisnis. Server menetapkan business_id dari sesi aktif. Tolak akses lintas bisnis sebelum membaca atau menulis.
+
 Usulan API-SYN-001 · `POST /api/v1/import-sync/requests`. Masukan untuk memeriksa baris impor SKU mengikuti [alur](USER-FLOWS.md). Kembalikan status `validated` dan request ID. Konflik versi menghasilkan 409, akses ditolak 403. EVT-SYN-001 · `import_sync.validated.v1` membawa ID korelasi dan versi tanpa isi sensitif.
 
 ## Kontrak yang direncanakan

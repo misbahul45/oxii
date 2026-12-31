@@ -1,5 +1,7 @@
 # FG-13 · Aturan bisnis
 
+USER mengelola satu bisnis. Server menetapkan business_id dari sesi aktif. Tolak akses lintas bisnis sebelum membaca atau menulis.
+
 ## BR-PRD-001
 
 Jika SKU sudah digunakan, hentikan proses pada `new`. Jangan terbitkan `catalog.active.v1`.

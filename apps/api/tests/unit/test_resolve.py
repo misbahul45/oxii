@@ -113,6 +113,8 @@ async def test_resolve_creates_link_after_identity_and_evidence_confirmed() -> N
     kind, key, value = ctx.puts[0]
     assert kind == "knowledge_relationship"
     assert str(key) == result["id"]
+    assert value["resolved_by"] == str(ctx.actor.user_id)
+    assert value["candidates"] == [str(CANDIDATE_A), str(CANDIDATE_B)]
     assert value["product_id"] == str(CANDIDATE_A)
     assert value["version_id"] == str(VERSION_ID)
     json.dumps(value)

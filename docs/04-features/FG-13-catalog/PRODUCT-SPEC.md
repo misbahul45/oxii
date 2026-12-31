@@ -1,8 +1,13 @@
 # FG-13 · Spesifikasi produk
 
+USER mengelola satu bisnis. Server menetapkan business_id dari sesi aktif. Tolak akses lintas bisnis sebelum membaca atau menulis.
+
+- TASK-PRD-001 · D2 · produk muncul tepat sekali saat dicari lewat SKU
+- TASK-PRD-002 · D2 · produk tidak tersedia untuk pesanan baru dan tetap ada di riwayat
+
 ## Masalah dan hasil
 
-pengelola katalog perlu mendaftarkan SKU dan nama produk. Hasil yang harus diamati adalah **produk muncul tepat sekali saat dicari lewat SKU**. Fitur bekerja pada tenant aktif dan menyatakan bila data tidak cukup atau berubah.
+USER perlu mendaftarkan SKU dan nama produk. Hasil yang harus diamati adalah **produk muncul tepat sekali saat dicari lewat SKU**. Fitur bekerja pada tenant aktif dan menyatakan bila data tidak cukup atau berubah.
 
 ## Alur dan batas
 

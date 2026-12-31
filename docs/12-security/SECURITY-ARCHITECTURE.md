@@ -4,26 +4,33 @@
 
 | Aset | Dampak utama | Batas yang harus mengontrol akses |
 |---|---|---|
-| data transaksi, tenant, customer, finance | kebocoran atau perubahan ledger/stok | browser → BFF/API → repository/database |
-| sesi, API key, provider credentials | takeover atau penyalahgunaan provider | browser/server config → API/provider adapter |
-| proposal, approval, policy | aksi bisnis tanpa izin | agent/workflow → policy service → human approver → executor |
-| upload dokumen dan hasil retrieval | parser abuse atau prompt injection | upload → parser → knowledge store → model |
-| job, webhook, event, checkpoint | replay, duplicate effect, state poisoning | QStash/provider → signed receiver → job service |
-| log, trace, support tooling | bocor data sensitif atau privilege escalation | aplikasi → observability/support access |
+| Data transaksi, bisnis, pelanggan, dan finance | Kebocoran atau perubahan ledger/stok | Browser ke BFF/API ke repository/database dengan konteks bisnis |
+| Metadata akun, subscription, usage, dan audit platform | Privilege escalation atau manipulasi platform | Browser ADMIN ke API ADMIN ke platform service |
+| Sesi, API key, payment webhook, dan provider credentials | Takeover atau penyalahgunaan provider | Browser/server config → API/provider adapter |
+| Proposal, confirmation, dan policy | Aksi bisnis tanpa otorisasi | Agent/workflow ke policy service ke USER confirmation ke executor |
+| Upload dokumen dan hasil retrieval | Parser abuse atau prompt injection | Upload ke parser ke knowledge store ke model |
+| Job, webhook, event, dan checkpoint | Replay, duplicate effect, state poisoning | QStash/provider ke signed receiver ke job service |
+| Log, trace, support tooling, dan derived AI data | Bocor data sensitif atau akses lintas bisnis | Aplikasi ke observability/support boundary |
 
 ## Ancaman dan kontrol desain
 
 | Abuse path | Aset | Kontrol |
 |---|---|---|
-| pengguna mengubah `tenant_id` pada request | data tenant | actor context dari sesi; filter repository; composite constraint; test silang tenant |
-| approval lama dipakai untuk payload baru | ledger, stok, harga | approval terikat version/hash/expiry; executor memvalidasi ulang |
-| dokumen memerintahkan model memanggil tool tulis | aksi bisnis | pisahkan content dan instruction; allow-list; tool service mengotorisasi ulang |
-| callback diulang atau signature palsu | job dan outbox | verifikasi signature; timestamp/replay protection; idempotency key; ownership lease |
-| upload mislabeled atau terlalu besar | parser dan availability | validasi isi, size cap, parser sandbox/time budget, karantina |
-| timeout provider menghasilkan retry duplikat | external effect | tandai `unknown`; rekonsiliasi sebelum retry |
-| support melihat tenant tanpa izin | customer data | access request beralasan, owner approval, scope/expiry, audit |
-| secret masuk client/log | credentials | server-only config, redaction, secret scanning, rotasi melalui prosedur |
+| Signup publik mencoba membuat `ADMIN` atau mengubah role sendiri | Identity dan platform | Registrasi selalu `USER`; role hanya diubah melalui proses platform yang terkontrol |
+| Klien mengubah `tenant_id`, `workspace_id`, atau `business_id` | Data bisnis | Context dari sesi dan ownership server; filter repository; composite constraint |
+| `USER` membuka endpoint `ADMIN` | Metadata platform | Guard `role = ADMIN` di server dan test negatif |
+| ADMIN membaca konten privat pelanggan | Data bisnis dan derived AI | Metadata boundary, tidak ada bypass RLS, grant dukungan yang eksplisit dan terbatas |
+| Onboarding konkurensi membuat bisnis ganda | Ownership | Unique `owner_user_id`, transaksi, dan idempotency |
+| Approval lama dipakai untuk payload baru | Ledger, stok, dan harga | Confirmation terikat pada USER, version/hash/expiry; executor memvalidasi ulang |
+| Callback payment duplikat, palsu, atau salah nominal | Subscription dan invoice | Signature, timestamp, delivery dedupe, amount/currency validation, transaksi |
+| Request konkurensi melebihi kuota | Usage dan biaya | Counter atomik dan unique operation reference |
+| Dokumen memerintahkan model memanggil tool tulis | Aksi bisnis | Pisahkan content dan instruction; allowlist; tool service mengotorisasi ulang |
+| Akun suspended atau entitlement dicabut sebelum delayed execution | Efek eksternal | Recheck segera sebelum side effect dan hentikan pending action |
+| Upload mislabeled atau terlalu besar | Parser dan availability | Validasi isi, size cap, parser sandbox/time budget, karantina |
+| Timeout provider menghasilkan retry duplikat | External effect | Tandai `unknown`; rekonsiliasi sebelum retry |
+| Support melakukan impersonasi tidak terbatas | Data privat | Grant beralasan, scope/expiry, revocation, audit, tanpa impersonasi umum |
+| Secret masuk client atau log | Credentials | Server-only config, redaction, secret scanning, rotasi |
 
-Dokumen ini adalah threat-informed design, bukan audit runtime. Status implementasi harus dikonfirmasi dari kode dan test pada task masing-masing.
+Dokumen ini adalah threat-informed design, bukan audit runtime. Status implementasi harus dikonfirmasi dari kode dan test pada task masing-masing. Matriks bukti target berada di [security test plan](SECURITY-TEST-PLAN.md) dan [regresi dua peran](../08-testing/TWO-ROLE-REGRESSION-AND-E2E.md).
 
 [Daftar bagian](README.md)

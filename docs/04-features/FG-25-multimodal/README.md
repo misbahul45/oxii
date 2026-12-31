@@ -1,5 +1,7 @@
 # FG-25 · MULTIMODAL INPUT
 
+USER mengelola satu bisnis. Server menetapkan business_id dari sesi aktif. Tolak akses lintas bisnis sebelum membaca atau menulis.
+
 Sebagai operator, saya ingin mengunggah foto nota, agar pratinjau menunggu konfirmasi tanpa pembukuan.
 
 **Fase:** 4 · **Prioritas:** P0 · **Status:** spesifikasi draft

@@ -1,5 +1,7 @@
 # FG-09 · Rencana pengujian
 
+USER mengelola satu bisnis. Server menetapkan business_id dari sesi aktif. Tolak akses lintas bisnis sebelum membaca atau menulis.
+
 - **Unit**: validasi menyusun kampanye dengan batas biaya, aturan BR-CAM-001, konflik versi, dan idempotency key.
 - **Integrasi**: constraint persistence, isolasi tenant, transaksi atomik, dan dependensi FG-07.
 - **E2E**: jalankan [UF-CAM-001](USER-FLOWS.md) sebagai pemasar; pastikan draf memuat sasaran tanpa mengirim pesan terlihat setelah pembacaan ulang.

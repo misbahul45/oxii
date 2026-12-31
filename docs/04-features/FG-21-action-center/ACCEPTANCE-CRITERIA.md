@@ -1,8 +1,13 @@
 # FG-21 · Kriteria penerimaan
 
+USER mengelola satu bisnis. Server menetapkan business_id dari sesi aktif. Tolak akses lintas bisnis sebelum membaca atau menulis.
+
+- TASK-ACT-001 · PM · usulan berversi menunggu keputusan tanpa efek eksternal
+- TASK-ACT-002 · PM · usulan dibatalkan dan tidak dapat masuk antrean eksekusi
+
 ## Alur utama
 
-- **REQ-ACT-001** · manajer dapat mengajukan perubahan harga beserta alasan; sistem menghasilkan **usulan berversi menunggu keputusan tanpa efek eksternal** dalam tenant dan versi data yang dipilih.
+- **REQ-ACT-001** · USER dapat mengajukan perubahan harga beserta alasan; sistem menghasilkan **usulan berversi menunggu keputusan tanpa efek eksternal** dalam bisnis sendiri pada versi yang diperiksa.
 - Sistem membaca ulang sumber otoritatif sebelum menampilkan hasil sebagai berhasil.
 
 ## Batas dan pemulihan
@@ -17,6 +22,6 @@ BDD membuktikan jalur diterima, validasi, otorisasi, dan retry. Spesifikasi teta
 
 ## REQ-ACT-002 · membatalkan usulan tindakan yang belum disetujui
 
-- manajer dapat membatalkan usulan tindakan yang belum disetujui; hasil baca ulang adalah **usulan dibatalkan dan tidak dapat masuk antrean eksekusi**.
+- USER dapat membatalkan usulan tindakan yang belum disetujui; hasil baca ulang adalah **usulan dibatalkan dan tidak dapat masuk antrean eksekusi**.
 - Jika usulan sudah disetujui atau dijalankan, state sebelumnya tetap utuh dan alasan penolakan dapat ditindaklanjuti.
 - Retry memakai `Idempotency-Key`; request/correlation ID tetap membedakan percobaan.

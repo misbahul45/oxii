@@ -1,5 +1,7 @@
 # FG-22 · Dependensi
 
+USER mengonfirmasi payload sendiri. Risiko tinggi memerlukan autentikasi ulang. Otorisasi independen eksternal tetap wajib.
+
 ## Hard gate
 
 FG-21, FG-34

@@ -1,5 +1,14 @@
 # FG-37 · Rencana implementasi
 
+USER mengelola satu bisnis. Server menetapkan business_id dari sesi aktif. Tolak akses lintas bisnis sebelum membaca atau menulis.
+
+- TASK-BIL-001 · D3 · sisa kuota memakai hak paket periode aktif
+- TASK-BIL-002 · D3 · aksi di atas kuota ditolak dengan informasi pemakaian dan pilihan paket
+- TASK-PLN-001 · D3 · Versi harga lama tetap dapat diaudit dan paket tidak mengubah peran
+- TASK-SUB-001 · D3 · Periode aktif tidak bertumpuk dan perubahan paket berlaku pada waktu efektif
+- TASK-PAY-001 · D3 · Callback sah ganda atau terlambat tidak menggandakan pembayaran
+- TASK-MTR-001 · D3 · Permintaan serentak tidak melampaui batas dan retry dihitung sekali
+
 ## Metadata fitur
 
 - BILLING, SUBSCRIPTIONS AND RESOURCE MANAGEMENT; domain BIL; fase P08; P0; cakupan CORE.
@@ -8,7 +17,7 @@
 
 ## Tujuan, pengguna, masalah, dan nilai bisnis
 
-Tujuan: memeriksa konsumsi kuota bulanan. Aktor sasaran: pemilik. Nilai bisnis dan kriteria penerimaan terperinci dicatat pada setiap story di bawah.
+Tujuan: memeriksa konsumsi kuota bulanan. Aktor sasaran: USER. Nilai bisnis dan kriteria penerimaan terperinci dicatat pada setiap story di bawah.
 
 ## Cakupan inti, lanjutan, dan tingkat lanjut
 
@@ -69,7 +78,7 @@ Acceptance setiap task di bawah menunjukkan hasil teramati dan batas kegagalanny
 **File existing untuk diperiksa.** apps/api/main.py, apps/api/oxii/core/database.py, apps/api/oxii/api/auth_router.py, apps/api/oxii/modules/auth/service.py, apps/api/oxii/modules/auth/repository.py, apps/api/oxii/modules/foundation/models.py, apps/api/oxii/modules/jobs/policies.py, apps/api/oxii/modules/agents/registry.py, apps/api/oxii/modules/approvals/__init__.py, apps/api/oxii/modules/knowledge/__init__.py, apps/api/oxii/modules/orchestration/graph.py, apps/web/src/app/layout.tsx, apps/web/src/app/(auth)/login/page.tsx, apps/web/src/features/auth/api/auth.api.ts, apps/web/src/features/dashboard/components/dashboard-page.tsx, apps/web/src/features/copilot/components/copilot-page.tsx, apps/web/src/features/jobs/hooks/use-jobs.ts, apps/web/src/lib/api/backend.ts, apps/web/src/proxy.ts, apps/api/tests/unit/test_api.py, apps/api/tests/test_foundation.py.
 **Kandidat file mendatang.** Gunakan kembali apps/api/oxii/modules/billing/ bila sesuai dengan kepemilikan domain; kandidat file baru hanya ditambahkan setelah pendaftaran route aktual diperiksa. Reuse existing auth module and login route for FG-02, dashboard for FG-05, copilot for FG-06, jobs/orchestration for execution paths. Kandidat web feature apps/web/src/features/billing/ dan route di apps/web/src/app/; verifikasi sebelum membuatnya dan jangan menduplikasi module yang sudah ada.
 **Persyaratan database.** usage_records; exact fields/constraints from DATA-MODEL; tenant scoped; schema change via Alembic only.
-**Kriteria penerimaan.** US-BIL-001 diterima bila pemilik dapat memeriksa konsumsi kuota bulanan dan sistem membuktikan sisa kuota memakai hak paket periode aktif. Jika periode langganan tumpang tindih, tidak ada efek parsial. Aktor/tenant tanpa izin ditolak; retry dengan ID sama tidak menggandakan efek.
+**Kriteria penerimaan.** US-BIL-001 diterima bila USER dapat memeriksa konsumsi kuota bulanan dan sistem membuktikan sisa kuota memakai hak paket periode aktif. Jika periode langganan tumpang tindih, tidak ada efek parsial. Aktor/tenant tanpa izin ditolak; retry dengan ID sama tidak menggandakan efek.
 **Unit/integration/E2E/performance tests.** UT UT-BIL-001; IT IT-BIL-001; E2E E2E-BIL-001; K6 K6-BIL-001.
 **Urutan implementasi.** Gunakan checklist bersama di bawah; bekukan contract dan failure behavior; tambahkan failing behavior test; ubah layer pemilik sekecil mungkin; verifikasi sukses/penolakan/retry/tenant; sinkronkan consumer.
 **Perintah verifikasi.** Jalankan command yang relevan dalam Docker. E2E memakai service e2e pada testing profile. Perintah terpisah dicantumkan pada rujukan di bawah.
@@ -84,7 +93,7 @@ Acceptance setiap task di bawah menunjukkan hasil teramati dan batas kegagalanny
 **File existing untuk diperiksa.** apps/api/main.py, apps/api/oxii/core/database.py, apps/api/oxii/api/auth_router.py, apps/api/oxii/modules/auth/service.py, apps/api/oxii/modules/auth/repository.py, apps/api/oxii/modules/foundation/models.py, apps/api/oxii/modules/jobs/policies.py, apps/api/oxii/modules/agents/registry.py, apps/api/oxii/modules/approvals/__init__.py, apps/api/oxii/modules/knowledge/__init__.py, apps/api/oxii/modules/orchestration/graph.py, apps/web/src/app/layout.tsx, apps/web/src/app/(auth)/login/page.tsx, apps/web/src/features/auth/api/auth.api.ts, apps/web/src/features/dashboard/components/dashboard-page.tsx, apps/web/src/features/copilot/components/copilot-page.tsx, apps/web/src/features/jobs/hooks/use-jobs.ts, apps/web/src/lib/api/backend.ts, apps/web/src/proxy.ts, apps/api/tests/unit/test_api.py, apps/api/tests/test_foundation.py.
 **Kandidat file mendatang.** Gunakan kembali apps/api/oxii/modules/billing/ bila sesuai dengan kepemilikan domain; kandidat file baru hanya ditambahkan setelah pendaftaran route aktual diperiksa. Reuse existing auth module and login route for FG-02, dashboard for FG-05, copilot for FG-06, jobs/orchestration for execution paths. Kandidat web feature apps/web/src/features/billing/ dan route di apps/web/src/app/; verifikasi sebelum membuatnya dan jangan menduplikasi module yang sudah ada.
 **Persyaratan database.** usage_records; exact fields/constraints from DATA-MODEL; tenant scoped; schema change via Alembic only.
-**Kriteria penerimaan.** UF-BIL-002 terpenuhi bila pemilik dapat menangani kuota paket yang telah tercapai dan hasilnya aksi di atas kuota ditolak dengan informasi pemakaian dan pilihan paket. Jika meter periode atau hak paket tidak tersedia, kondisi sebelumnya tetap utuh; retry tidak menggandakan efek.
+**Kriteria penerimaan.** UF-BIL-002 terpenuhi bila USER dapat menangani kuota paket yang telah tercapai dan hasilnya aksi di atas kuota ditolak dengan informasi pemakaian dan pilihan paket. Jika meter periode atau hak paket tidak tersedia, kondisi sebelumnya tetap utuh; retry tidak menggandakan efek.
 **Unit/integration/E2E/performance tests.** UT UT-BIL-002; IT IT-BIL-002; E2E E2E-BIL-002; K6 K6-BIL-002.
 **Urutan implementasi.** Gunakan checklist bersama di bawah; bekukan contract dan failure behavior; tambahkan failing behavior test; ubah layer pemilik sekecil mungkin; verifikasi sukses/penolakan/retry/tenant; sinkronkan consumer.
 **Perintah verifikasi.** Jalankan command yang relevan dalam Docker. E2E memakai service e2e pada testing profile. Perintah terpisah dicantumkan pada rujukan di bawah.
@@ -118,3 +127,11 @@ Saat gagal, hentikan traffic pada jalur terdampak dan pulihkan revision aplikasi
 ## Batas scope
 
 Rencana saja; jangan membuat module, route, branch, migration, atau test mendatang.
+
+- TASK-PLN-001 · D3 · Kelola paket dan hak fitur · `feat/fg37-task-pln-001-plans`
+
+- TASK-SUB-001 · D3 · Terapkan siklus langganan · `feat/fg37-task-sub-001-subscriptions`
+
+- TASK-PAY-001 · D3 · Verifikasi checkout dan faktur · `feat/fg37-task-pay-001-payments`
+
+- TASK-MTR-001 · D3 · Reservasi dan pencatatan kuota · `feat/fg37-task-mtr-001-usage`

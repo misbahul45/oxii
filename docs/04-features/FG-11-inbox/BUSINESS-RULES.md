@@ -1,5 +1,7 @@
 # FG-11 · Aturan bisnis
 
+USER mengelola satu bisnis. Server menetapkan business_id dari sesi aktif. Tolak akses lintas bisnis sebelum membaca atau menulis.
+
 ## BR-INB-001
 
 Jika nomor cocok dengan dua pelanggan, hentikan proses pada `unassigned`. Jangan terbitkan `inbox.linked.v1`.

@@ -1,30 +1,14 @@
-# Papan proyek
+# Papan proyek SaaS
 
-Snapshot penugasan memakai `master` di `c398eeb`. Seluruh 87 tugas sudah mendapat PIC. Fase 0 memiliki bukti teknis dan masih menunggu keputusan PM. Lihat [alokasi tugas](MASTER-TASK-ALLOCATION.md) dan [tinjauan fondasi](../15-handoff/FOUNDATION-REVIEW.md).
+Baseline 99a221a. Dari 87 tugas, lima dipensiunkan dan 14 ditambahkan. 96 aktif. [Antrean dan branch](MASTER-TASK-ALLOCATION.md). Semua bukti lama harus diperiksa ulang untuk model dua peran.
 
-## Status resmi dan bukti lokal
-
-Registri fitur mencatat FG-02 dan FG-04 sebagai `IN_REVIEW` serta 37 fitur lain sebagai `NOT_STARTED`. Registri cerita masih mencatat 87 cerita sebagai `NOT_STARTED`. Tabel ini mengarahkan tinjauan per PIC berdasarkan kode di baseline dan bukti uji yang tersedia. Lihat [registri fitur](../registry/features.json) dan [registri cerita](../registry/user-stories.json).
-
-| PIC | Alokasi | Kode atau bukti lokal untuk ditinjau | Tugas lainnya |
-|---|---:|---|---:|
-| PM | 18 | 16 tugas. KNO-001/002 dan 14 tugas dari COP, ACT, MEM, EXE, SIG, LRN, dan KGR memiliki implementasi API lokal. Uji browser terdahulu mencakup kedua alur Copilot. | 2 |
-| D1 | 24 | 9 tugas. AUT-001–006 memiliki kode autentikasi dan hasil uji terdahulu. POL-001, APR-001, dan OUT-001 memiliki potongan backend lokal yang dipakai alur PM. | 15 |
-| D2 | 22 | 2 tugas. PUB-001 memiliki landing dan uji navigasi. ANA-001 memiliki perhitungan omzet lokal, sedangkan kontrak ledger FG-10 dan FG-16 masih perlu bukti penyedia. | 20 |
-| D3 | 23 | 2 tugas. WSP-001 dan WSP-002 masuk commit `c398eeb` dengan migrasi, router, UI, dan tes. Bukti browser terdahulu menyimulasikan rute BFF. | 21 |
-| **Total** | **87** | **29 tugas dengan kode atau bukti lokal yang terpetakan.** | **58** |
-
-Kolom tugas lainnya mencakup pekerjaan yang belum dipetakan ke bukti implementasi dalam snapshot ini. Gunakan tabel alokasi untuk melihat PIC per ID.
-
-## Prioritas tinjauan
-
-| PIC | Tugas yang perlu ditinjau atau disiapkan | Bukti atau celah |
+| Dimensi | Sebelum | Aktif |
 |---|---|---|
-| PM | Tinjau KNO-001/002 dan 14 tugas AI dari baseline. Masukkan PER-001/002 setelah FG-28 siap. | Copilot memakai penyedia model simulasi. Alur AI lain memiliki bukti API lokal. Tinjau kesiapan sumber, izin setelah pergantian workspace, dan approval sebelum integrasi. Lihat [matriks eksekusi lokal](../11-engineering-loop/context/CURRENT-EXECUTION-STATE.md). |
-| D1 | Tinjau AUT-001–006, lalu bagi bukti per tugas. Lanjutkan TEM-001/002 setelah FG-04 siap. | Pengiriman email langsung belum dibuktikan. Sejumlah tindakan keamanan memakai BFF simulasi di browser dan diuji pada integrasi API. Lihat [rencana uji autentikasi](../04-features/FG-02-authentication/TEST-PLAN.md). |
-| D2 | Tinjau PUB-001 dan siapkan PUB-002 untuk bantuan serta privasi. Lanjutkan katalog setelah FG-04 siap. | Landing menyediakan tautan pendaftaran. Route publik `/help` yang ditentukan UF-PUB-002 belum ditemukan di baseline. Lihat [alur penemuan produk](../04-features/FG-01-public-discovery/USER-FLOWS.md). |
-| D3 | Validasi WSP-001/002 sesudah FG-02 memenuhi kesiapan pembuktian. Siapkan handoff workspace untuk konsumen. | Head kode `c8e4a1f39b12` dan revisi PostgreSQL Docker `c236ed9b7a01` terukur pada snapshot ini. Koordinasikan migrasi lokal dengan PM sebelum mengulang uji runtime. Lihat [rencana uji workspace](../04-features/FG-04-workspace/TEST-PLAN.md). |
+| pic | D1 × 24, D2 × 22, D3 × 23, PM × 18 | D1 × 21, D2 × 36, D3 × 19, PM × 20 |
+| feature | FG-01 × 2, FG-02 × 6, FG-03 × 2, FG-04 × 2, FG-05 × 2, FG-06 × 2, FG-07 × 2, FG-08 × 2, FG-09 × 2, FG-10 × 5, FG-11 × 2, FG-12 × 2, FG-13 × 2, FG-14 × 4, FG-15 × 2, FG-16 × 2, FG-17 × 2, FG-18 × 2, FG-19 × 2, FG-20 × 2, FG-21 × 2, FG-22 × 2, FG-23 × 2, FG-24 × 2, FG-25 × 2, FG-26 × 2, FG-27 × 2, FG-28 × 2, FG-29 × 2, FG-30 × 2, FG-31 × 2, FG-32 × 2, FG-33 × 2, FG-34 × 2, FG-35 × 2, FG-36 × 2, FG-37 × 2, FG-38 × 2, FG-39 × 2 | FG-01 × 2, FG-02 × 8, FG-03 × 2, FG-04 × 3, FG-05 × 2, FG-06 × 4, FG-07 × 2, FG-08 × 2, FG-09 × 2, FG-10 × 5, FG-11 × 1, FG-12 × 2, FG-13 × 2, FG-14 × 4, FG-15 × 2, FG-16 × 2, FG-17 × 2, FG-18 × 2, FG-19 × 2, FG-20 × 2, FG-21 × 2, FG-22 × 2, FG-23 × 2, FG-24 × 2, FG-25 × 2, FG-26 × 2, FG-27 × 2, FG-28 × 2, FG-29 × 2, FG-30 × 2, FG-31 × 2, FG-32 × 2, FG-34 × 2, FG-35 × 2, FG-36 × 2, FG-37 × 6, FG-38 × 3, FG-39 × 4 |
+| priority | P0 × 87 | P0 × 96 |
+| complexity | belum dipetakan | L × 38, M × 58 |
+| implementation_state | belum dipetakan | BASELINE_REVIEW × 6, PLANNED × 70, INTEGRATION_PENDING × 20 |
+| readiness | belum dipetakan | mandiri × 10, menunggu × 86 |
 
-Catat keputusan per tugas dan dependensi yang masih terbuka. Tinjauan kode dan bukti lokal mengikuti [Definition of Ready](DEFINITION-OF-READY.md), [Definition of Done](DEFINITION-OF-DONE.md), dan [register blocker](BLOCKERS.md).
-
-[Daftar bagian](README.md)
+[Bukti dan batas verifikasi PM](../15-handoff/PM-SAAS-REPORT.md).

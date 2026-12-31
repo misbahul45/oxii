@@ -1,5 +1,7 @@
 # FG-08 · STATE-MACHINES
 
+USER mengelola satu bisnis. Server menetapkan business_id dari sesi aktif. Tolak akses lintas bisnis sebelum membaca atau menulis.
+
 SM-MKT-001 · Siklus interaksi market-intelligence
 
 ```mermaid

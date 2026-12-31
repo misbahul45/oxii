@@ -28,44 +28,44 @@ AGENTS: tuple[AgentDefinition, ...] = (
     AgentDefinition(
         id="marketing_agent",
         name="Marketing Agent",
-        description="Planned specialist for campaign and audience analysis.",
-        status="planned",
-        capabilities=(),
+        description="Compare campaign goals, audiences and costs. Do not send or publish messages.",
+        status="operational",
+        capabilities=("read_only_analysis", "structured_reasoning"),
     ),
     AgentDefinition(
         id="sales_agent",
         name="Sales Agent",
-        description="Planned specialist for pipeline and deal analysis.",
-        status="planned",
-        capabilities=(),
+        description="Compare sales periods. Never invent revenue or lead data.",
+        status="operational",
+        capabilities=("read_only_analysis", "structured_reasoning"),
     ),
     AgentDefinition(
         id="finance_agent",
         name="Finance Agent",
-        description="Planned specialist for financial state analysis.",
-        status="planned",
-        capabilities=(),
+        description="Explain verified margins. Never change prices or move funds.",
+        status="operational",
+        capabilities=("read_only_analysis", "structured_reasoning"),
     ),
     AgentDefinition(
         id="operations_agent",
         name="Operations Agent",
-        description="Planned specialist for operations and inventory analysis.",
-        status="planned",
-        capabilities=(),
+        description="Identify stock and fulfillment constraints. Never modify inventory or orders.",
+        status="operational",
+        capabilities=("read_only_analysis", "structured_reasoning"),
     ),
     AgentDefinition(
         id="customer_intelligence_agent",
         name="Customer Intelligence Agent",
-        description="Planned specialist for customer feedback and retention analysis.",
-        status="planned",
-        capabilities=(),
+        description="Analyze anonymized retention data. Never contact customers.",
+        status="operational",
+        capabilities=("read_only_analysis", "structured_reasoning"),
     ),
     AgentDefinition(
         id="business_strategy_agent",
         name="Business Strategy Agent",
-        description="Planned specialist for competitive and growth strategy analysis.",
-        status="planned",
-        capabilities=(),
+        description="Compare dated market sources. Distinguish forecasts from facts.",
+        status="operational",
+        capabilities=("read_only_analysis", "structured_reasoning"),
     ),
 )
 
@@ -107,6 +107,5 @@ def resolve_operational_agent(agent_id: str | None = None) -> AgentDefinition:
 
 
 def select_default_agent(intent: str) -> tuple[str, str | None]:
-    """Return the operational agent id and an optional planned specialist hint."""
-    operational = resolve_operational_agent(None)
-    return operational.id, _INTENT_AGENT_HINT.get(intent)
+    selected = resolve_operational_agent(_INTENT_AGENT_HINT.get(intent))
+    return selected.id, None
