@@ -45,6 +45,13 @@ export function LandingFooter({ hasSession }: LandingFooterProps) {
               </a>
             ))}
 
+            <Link href="/help" className={landingStyles.navigationLink}>
+              Help
+            </Link>
+            <Link href="/help#privacy" className={landingStyles.navigationLink}>
+              Privacy
+            </Link>
+
             {hasSession ? (
               <>
                 <Link href={landingRoutes.settings} className={landingStyles.navigationLink}>
