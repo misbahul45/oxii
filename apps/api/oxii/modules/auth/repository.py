@@ -14,7 +14,28 @@ from oxii.modules.auth.models import (
     AuthSession,
     AuthToken,
 )
-from oxii.modules.workspaces.models import WorkspaceMembership
+from oxii.modules.workspaces.models import BusinessOwnership, WorkspaceMembership
+
+PLATFORM_SLUG = "oxii-platform-internal"
+
+
+async def platform_is_isolated(session: AsyncSession, tenant_id: uuid.UUID) -> bool:
+    admins = select(User.id).where(User.tenant_id == tenant_id)
+    conflict = await session.scalar(
+        select(
+            exists().where(User.tenant_id == tenant_id, User.role != "ADMIN")
+            | exists().where(
+                (WorkspaceMembership.tenant_id == tenant_id)
+                | WorkspaceMembership.user_id.in_(admins)
+            )
+            | exists().where(
+                (BusinessOwnership.tenant_id == tenant_id)
+                | BusinessOwnership.owner_user_id.in_(admins)
+            )
+        )
+    )
+    return conflict is False
+
 
 _RATE_LIMIT_UPSERT = text(
     """
@@ -121,14 +142,14 @@ async def list_active_owner_tenant_ids(session: AsyncSession, user: User) -> lis
             .join(Tenant, Tenant.id == WorkspaceMembership.tenant_id)
             .where(
                 WorkspaceMembership.user_id == user.id,
-                WorkspaceMembership.role == "owner",
+                WorkspaceMembership.role.in_(("USER", "owner")),
                 WorkspaceMembership.status == "active",
                 Tenant.status == "active",
             )
         )
     ).all()
     tenant_ids = list(dict.fromkeys(rows))
-    if user.role == "owner" and user.tenant_id not in tenant_ids:
+    if user.role in {"USER", "owner"} and user.tenant_id not in tenant_ids:
         home_tenant = await get_tenant_by_id(session, user.tenant_id)
         if home_tenant is not None and home_tenant.status == "active":
             home_membership = await get_membership(
@@ -144,7 +165,7 @@ async def count_active_owners(session: AsyncSession, tenant_id: uuid.UUID) -> in
         select(WorkspaceMembership.id).where(
             WorkspaceMembership.tenant_id == tenant_id,
             WorkspaceMembership.user_id == User.id,
-            WorkspaceMembership.role == "owner",
+            WorkspaceMembership.role.in_(("USER", "owner")),
             WorkspaceMembership.status == "active",
         )
     )
@@ -154,7 +175,9 @@ async def count_active_owners(session: AsyncSession, tenant_id: uuid.UUID) -> in
             WorkspaceMembership.user_id == User.id,
         )
     )
-    legacy_owner = (User.tenant_id == tenant_id) & (User.role == "owner") & (~any_membership)
+    legacy_owner = (
+        (User.tenant_id == tenant_id) & User.role.in_(("USER", "owner")) & (~any_membership)
+    )
     total = await session.scalar(
         select(func.count(func.distinct(User.id)))
         .select_from(User)

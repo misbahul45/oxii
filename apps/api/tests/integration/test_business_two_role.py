@@ -712,7 +712,7 @@ async def test_bdd_prf_001_profile_sync_partial_update_retired_endpoints_and_aud
         assert current_res.status_code == 200
         current_version = current_res.json()["data"]["version"]
         assert current_version == 3
-        assert current_res.json()["data"]["membership_role"] == "owner"
+        assert current_res.json()["data"]["membership_role"] == actor.identity.role
 
         patch_res = await client.patch(
             "/api/v1/workspaces/current",
@@ -722,7 +722,7 @@ async def test_bdd_prf_001_profile_sync_partial_update_retired_endpoints_and_aud
         assert patch_res.status_code == 200
         assert patch_res.json()["data"]["timezone"] == "Asia/Jayapura"
         assert patch_res.json()["data"]["version"] == 4
-        assert patch_res.json()["data"]["membership_role"] == "owner"
+        assert patch_res.json()["data"]["membership_role"] == actor.identity.role
         assert (
             business_env.scalar(
                 "SELECT timezone FROM workspace_settings WHERE tenant_id = :tid",
@@ -1063,6 +1063,45 @@ async def test_bdd_iso_001_quarantine_multi_business_owner_preserves_history(
         )
         == history["tx_total"]
     )
+
+
+@pytest.mark.asyncio
+@pytest.mark.parametrize(
+    ("account", "membership"),
+    [("staff", "owner"), ("admin", "admin"), ("USER", "owner"), ("owner", "USER")],
+)
+async def test_conflicting_roles_cannot_claim_business(
+    business_env: BusinessEnv, account: str, membership: str
+) -> None:
+    tenant = await _create_tenant(business_env, name="Conflicting roles")
+    actor = await _create_actor(
+        business_env,
+        tenant_id=tenant.id,
+        role=account,
+        membership_role=membership,
+        with_membership=True,
+    )
+    service = BusinessService(settings=get_settings(), session_factory=business_env.session_factory)
+    with pytest.raises(ForbiddenError):
+        await service.get_business(identity=actor.identity)
+    assert business_env.scalar("SELECT count(*) FROM business_ownerships") == 0
+
+
+@pytest.mark.asyncio
+async def test_verified_business_rechecks_membership(business_env: BusinessEnv) -> None:
+    tenant = await _create_tenant(business_env, name="Membership revoked")
+    actor = await _create_actor(
+        business_env, tenant_id=tenant.id, role="USER", with_membership=True
+    )
+    service = BusinessService(settings=get_settings(), session_factory=business_env.session_factory)
+    business = await service.get_business(identity=actor.identity)
+    assert business.owner_user_id == actor.user_id
+    business_env.execute(
+        "UPDATE workspace_memberships SET status = 'revoked' WHERE user_id = :uid",
+        uid=actor.user_id,
+    )
+    with pytest.raises(ForbiddenError):
+        await service.get_business(identity=actor.identity)
 
 
 @pytest.mark.asyncio
@@ -1411,14 +1450,14 @@ async def test_stakeholder_security_and_adr008_role_hardening(business_env: Busi
     unprov_tenant = await _create_tenant(business_env, name="Archived Old", status="archived")
     unprov_actor = await _create_actor(business_env, tenant_id=unprov_tenant.id, role="user")
 
-    platform_tenant = await _create_tenant(business_env, name="Platform Tenant")
+    async with business_env.session_factory.begin() as session:
+        platform_tenant = Tenant(name="OXII Platform", slug="oxii-platform-internal")
+        session.add(platform_tenant)
+        await session.flush()
     platform_admin = await _create_actor(
         business_env,
         tenant_id=platform_tenant.id,
         role="ADMIN",
-        with_membership=True,
-        membership_role="ADMIN",
-        with_workspace_rows=True,
     )
 
     contested_tenant = await _create_tenant(business_env, name="Contested Biz")

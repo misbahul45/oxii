@@ -6,7 +6,7 @@ from uuid import UUID, uuid4
 from pydantic import Field
 
 from oxii.modules.actions.price_proposal import ProductPrice, WorkspaceGrant, propose_price
-from oxii.modules.workspace.operations import Command, Context
+from oxii.modules.workspace.operations import BusinessCommand, Context
 
 
 def price_payload_digest(record: dict[str, Any]) -> str:
@@ -20,14 +20,15 @@ def price_payload_digest(record: dict[str, Any]) -> str:
     return sha256(payload.encode()).hexdigest()
 
 
-class Propose(Command):
+class Propose(BusinessCommand):
+    legacy_role = "manager"
     product_id: UUID
     amount: int = Field(strict=True)
     reason: str
     expected_version: int
 
     async def apply(self, ctx: Context) -> dict[str, Any]:
-        ctx.require("manager")
+        ctx.require("manager", "owner")
         grant = WorkspaceGrant(
             ctx.actor.tenant_id, ctx.actor.user_id, self.workspace_slug, ctx.actor.role, "active"
         )

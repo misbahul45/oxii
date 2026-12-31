@@ -108,7 +108,7 @@ async def test_resolve_creates_link_after_identity_and_evidence_confirmed() -> N
     assert result["digest"] == DIGEST
     UUID(result["id"])
     json.dumps(result)
-    assert ctx.required == [("editor",)]
+    assert ctx.required == [("editor", "owner")]
     assert len(ctx.puts) == 1
     kind, key, value = ctx.puts[0]
     assert kind == "knowledge_relationship"
@@ -143,9 +143,12 @@ async def test_resolve_rejects_unknown_selection_and_archived_candidate() -> Non
 async def test_resolve_rejects_inaccessible_candidate_and_wrong_role() -> None:
     with pytest.raises(ForbiddenError):
         await make_command().apply(FakeContext(products={CANDIDATE_A: PRODUCTS[CANDIDATE_A]}))
-    member = Identity(uuid4(), TENANT, "member@example.test", "member", "session", uuid4())
-    with pytest.raises(ForbiddenError):
-        await make_command().apply(FakeContext(actor=member))
+    for role in ("member", "ADMIN", "manager", "USER"):
+        actor = Identity(uuid4(), TENANT, "denied@example.test", role, "session", uuid4())
+        ctx = FakeContext(actor=actor)
+        with pytest.raises(ForbiddenError):
+            await make_command().apply(ctx)
+        assert ctx.puts == []
 
 
 async def test_resolve_rejects_incomplete_source_provenance() -> None:

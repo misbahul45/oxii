@@ -31,6 +31,18 @@ Tab Tugas menampilkan job melalui listJobs dan getJobEvents. Browser host memuat
 18. Di development dan test, “Tampilkan usulan harga” memuat maksimal 10 usulan nyata. Pemilik harus meninjau dan mengonfirmasi. Pemeriksaan versi, payload, harga, owner dan tenant mendahului pemanggilan Approve melalui perform. Persetujuan terpisah dari eksekusi operator. Saat riwayat dibaca ulang, bukti eksekusi harus cocok dengan proposal, versi dan keputusan. Uji PostgreSQL memastikan harga belum berubah setelah persetujuan, replay idempoten dan bukti baru tersedia sesudah eksekusi terpisah.
 19. Panel mendukung keyboard, Escape, fokus dan riwayat per jawaban. Markdown Copilot tidak memuat gambar eksternal. SSE menolak urutan terputus dan memeriksa terminasi. Kinerja dibatasi penulisan ulang JSONB setiap delta dan histori 50 run. Belum ada pengukuran beban produksi.
 
+20. Regresi setelah penggabungan FG-04. Pada basis `c82b469`, dua dari 12 skenario browser gagal karena akun lama manager dan editor mendapat 403 dari workspace aktif. Skenario usulan harga, pembatalan dan pemilihan produk kini memakai sesi pemilik. Jalur USER dan owner memeriksa rekaman kepemilikan terverifikasi dari FG-04 untuk pengguna dan tenant yang sama sebelum menjalankan perintah atau mengembalikan hasil tersimpan. Kandidat tanpa rekaman, konflik kepemilikan dan ADMIN ditolak. Hak lama manager dan editor tetap terbatas pada perintah masing-masing selama migrasi. Pengusul tetap tidak dapat menyetujui usulannya sendiri.
+
+### Bukti fase 20
+
+Pada branch `fix/fg06-pm-workspace-regression`, `bun run check` lulus dengan 588 tes unit API dan 397 tes unit web, lint dengan dua peringatan, pemeriksaan tipe, sinkronisasi OpenAPI dan build. Pengulangan membatasi konkurensi setelah timeout pengujian profil. Pemeriksaan format terpisah masih menemukan 3 berkas API dan 24 berkas web pada baseline. Semua berkas kode yang diubah dalam perbaikan ini lulus pemeriksaan format.
+
+- Migrasi lokal ke `f6a8d3e21b40` memulihkan pembacaan workspace. Chromium menerima HTTP 200 untuk workspace, dokumen dan memori. Pemilih sumber muncul di Standar Bisnis.
+- Satu sampel DeepSeek di Chromium host menunjukkan 2, 5, 6, 7 lalu 8 simpul. Teks terlihat 2.125 ms sebelum tombol Hentikan hilang. Setelah refresh, 8 simpul tetap terlihat. Pengukuran ini tidak mewakili latensi rata-rata.
+- Uji layanan dan HTTP di `test_price_execution.py`, `test_product_evidence.py` dan `test_chat_approval.py` mencakup penolakan akun tanpa kepemilikan, isolasi tenant, persetujuan terpisah, pengulangan idempoten dan penolakan replay ketika kepemilikan dikarantina. Ketujuh tes lulus di PostgreSQL lokal.
+- Smoke dan Playwright otomatis memakai layanan QA terisolasi dengan provider uji. Grant development untuk DeepSeek hanya berlaku bagi pemilik workspace yang dikonfigurasi.
+- Sesudah perbaikan, 12 dari 12 skenario di `development.spec.ts` lulus. Smoke mencakup login, penyelesaian job dan event. Uji integrasi penuh mencatat 143 lulus dan 14 gagal. Daftar kegagalan sama sebelum dan sesudah perubahan PM. Ada 13 di `test_workspace_lifecycle.py` dan satu di `test_team_lifecycle.py`. Sebanyak 12 permintaan mendapat HTTP 410 dan dua mendapat 403. Tim pemilik alur perlu menyelaraskan ekspektasi dengan kontrak satu bisnis. Tes lama tetap aktif.
+
 ## Pengaturan lokal
 
 Gunakan `apps/api/.env` yang diabaikan Git. `LLM_PROVIDER=openai` menandai protokol. `LLM_MODEL=deepseek-v4-flash` dan `OPENAI_API_BASE_URL=https://ai.flaz.id/v1` memilih model serta gateway. Isi OPENAI_API_KEY hanya di server. Uji sintetik di gateway memeriksa JSON terstruktur dan stream. Klien OXII juga diuji melalui BFF, FastAPI dan database. Jangan sertakan rahasia atau transkrip pengguna dalam bukti.
