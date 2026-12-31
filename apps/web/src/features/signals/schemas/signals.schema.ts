@@ -31,6 +31,7 @@ export const signalResultSchema = z.object({
   change: z.number().int(),
   timezone: z.string().min(1),
   currency: z.string().min(1),
+  reason: z.string().nullish(),
 })
 
 export const signalAcknowledgeBodySchema = z

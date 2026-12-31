@@ -301,3 +301,29 @@ test('workspace navigation follows the active page on desktop and mobile', async
   await expect(page).toHaveURL(/\/workspace$/)
   await expect(navigation).toBeHidden()
 })
+
+test('reviews revenue evidence and retains its acknowledgement on reload', async ({ page }) => {
+  await signInLab(page)
+  const review = async () => {
+    await page.goto('/proactive-intelligence')
+    await page.getByLabel('Awal baseline').fill('2026-01-01')
+    await page.getByLabel('Akhir baseline').fill('2026-01-02')
+    await page.getByLabel('Awal periode kini').fill('2026-01-02')
+    await page.getByLabel('Akhir periode kini').fill('2026-01-03')
+    const response = page.waitForResponse('**/bff/proactive-intelligence/requests')
+    await page.getByRole('button', { name: 'Tinjau sinyal' }).click()
+    expect((await response).status()).toBe(200)
+    await expect(page.getByText('-10000', { exact: true })).toBeVisible()
+  }
+  await review()
+  const record = page.getByText('Diakui: Bukti omzet diperiksa.')
+  if (await page.getByText('reviewed', { exact: true }).isVisible()) {
+    await page.getByRole('button', { name: 'Akui sinyal' }).click()
+    await page.getByLabel('Alasan pengakuan').fill('Bukti omzet diperiksa')
+    await page.getByRole('button', { name: 'Ya, akui' }).click()
+    await expect(record).toBeVisible()
+  }
+  await review()
+  await expect(record).toBeVisible()
+  await expect(page.getByRole('button', { name: 'Akui sinyal' })).toHaveCount(0)
+})

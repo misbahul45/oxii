@@ -1,4 +1,4 @@
-from uuid import uuid4
+from uuid import UUID, uuid4
 
 import pytest
 from sqlalchemy.ext.asyncio import AsyncSession
@@ -55,6 +55,8 @@ async def test_graph_and_memory_follow_product_and_source_access(shop_factory) -
             with pytest.raises(ValueError):
                 await shop.run("owner", Revoke, expected_version=2, **revoke)
             assert (await shop.run("owner", Revoke, expected_version=1, **revoke))["version"] == 2
+            revoked = await ctx.get("memory", UUID(memory["id"]))
+            assert revoked["revoked_by"] == str(ctx.actor.user_id)
             assert await active_preferences(ctx) == []
             assert await presentation_hints(ctx) == {}
             with pytest.raises(ValueError):
