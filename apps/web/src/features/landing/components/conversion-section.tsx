@@ -5,17 +5,15 @@ import { cn } from '@/lib/utils'
 import { Button } from '@/components/ui/button'
 
 import { landingStyles } from '../lib/landing-styles'
-import { getLandingAction } from '../lib/landing-links'
+import type { LandingAction } from '../lib/landing-links'
 
 import { AnimatedBorder } from './animated-border'
 
 interface ConversionSectionProps {
-  hasSession: boolean
+  action: LandingAction
 }
 
-export function ConversionSection({ hasSession }: ConversionSectionProps) {
-  const action = getLandingAction(hasSession)
-
+export function ConversionSection({ action }: ConversionSectionProps) {
   return (
     <section
       aria-labelledby="conversion-title"
@@ -59,19 +57,21 @@ export function ConversionSection({ hasSession }: ConversionSectionProps) {
             act on.
           </p>
 
-          <Button
-            asChild
-            size="lg"
-            className="group mt-9 h-14 max-w-full rounded-full bg-foreground px-8 text-base font-semibold text-background shadow-lg transition-all duration-300 hover:-translate-y-1 hover:bg-primary hover:text-primary-foreground"
-          >
-            <Link href={action.href}>
-              {action.label}
-              <ArrowUpRight
-                aria-hidden="true"
-                className="size-5 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
-              />
-            </Link>
-          </Button>
+          {action && (
+            <Button
+              asChild
+              size="lg"
+              className="group mt-9 h-14 max-w-full rounded-full bg-foreground px-8 text-base font-semibold text-background shadow-lg transition-all duration-300 hover:-translate-y-1 hover:bg-primary hover:text-primary-foreground"
+            >
+              <Link href={action.href}>
+                {action.label}
+                <ArrowUpRight
+                  aria-hidden="true"
+                  className="size-5 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
+                />
+              </Link>
+            </Button>
+          )}
         </div>
       </AnimatedBorder>
     </section>

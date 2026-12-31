@@ -1,3 +1,4 @@
+import { type LandingAction, landingRoutes } from '../lib/landing-links'
 import { LandingMotion } from './landing-motion'
 import { LandingHeader } from './landing-header'
 import { HeroSection } from './hero-section'
@@ -8,10 +9,10 @@ import { ConversionSection } from './conversion-section'
 import { LandingFooter } from './landing-footer'
 
 interface LandingPageProps {
-  hasSession: boolean
+  action: LandingAction
 }
 
-export function LandingPage({ hasSession }: LandingPageProps) {
+export function LandingPage({ action }: LandingPageProps) {
   return (
     <LandingMotion>
       <a
@@ -21,10 +22,10 @@ export function LandingPage({ hasSession }: LandingPageProps) {
         Skip to content
       </a>
 
-      <LandingHeader hasSession={hasSession} />
+      <LandingHeader action={action} />
 
       <main id="main-content" tabIndex={-1} className="min-w-0 outline-none">
-        <HeroSection hasSession={hasSession} />
+        <HeroSection action={action} />
 
         <ProductStory />
 
@@ -32,10 +33,10 @@ export function LandingPage({ hasSession }: LandingPageProps) {
 
         <CustomerSection />
 
-        <ConversionSection hasSession={hasSession} />
+        <ConversionSection action={action} />
       </main>
 
-      <LandingFooter hasSession={hasSession} />
+      <LandingFooter hasSession={action?.href === landingRoutes.workspace} />
     </LandingMotion>
   )
 }

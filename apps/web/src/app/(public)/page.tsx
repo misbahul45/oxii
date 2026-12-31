@@ -1,5 +1,6 @@
 import type { Metadata } from 'next'
 import { LandingPage } from '@/features/landing/components/landing-page'
+import { getLandingAction } from '@/features/landing/lib/landing-links'
 import { getSession } from '@/lib/auth/session'
 
 const description =
@@ -19,5 +20,6 @@ export const metadata: Metadata = {
 
 export default async function PublicPage() {
   const session = await getSession()
-  return <LandingPage hasSession={Boolean(session)} />
+  const action = getLandingAction(Boolean(session), process.env.OXII_LANDING_REGISTRATION_ENABLED)
+  return <LandingPage action={action} />
 }
