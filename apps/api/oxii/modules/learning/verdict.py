@@ -36,5 +36,6 @@ class ReviewHypothesis(ReviewHypothesisInput, Command):
             decision=review.decision,
             reviewed_at=review.reviewed_at.isoformat(),
         )
+        await ctx.put("hypothesis_review", self.hypothesis_id, row.copy())
         await ctx.put("hypothesis", self.hypothesis_id, row)
         return await ctx.get("hypothesis", self.hypothesis_id)

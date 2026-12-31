@@ -1,5 +1,5 @@
 from datetime import UTC, datetime, timedelta
-from uuid import uuid4
+from uuid import UUID, uuid4
 
 import pytest
 from sqlalchemy.ext.asyncio import AsyncSession
@@ -74,6 +74,11 @@ async def test_learning_requires_completed_evidence_and_does_not_activate_policy
             decision = await shop.run("analyst", ReviewHypothesis, key=key, **review)
             assert await shop.run("analyst", ReviewHypothesis, key=key, **review) == decision
             assert decision["reviewer_id"] == str(actor.user_id)
+            audit = await ctx.get("hypothesis_review", UUID(draft["hypothesis_id"]))
+            assert audit["decision"] == "accept"
+            assert audit["outcome_id"] == draft["outcome_id"]
+            assert audit["activation"] == "inactive"
+            assert audit["reviewer_id"] == str(actor.user_id)
             assert await ctx.get("policy", actor.tenant_id) == policy
             with pytest.raises(ValueError):
                 await shop.run("analyst", ReviewHypothesis, **review)

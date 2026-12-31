@@ -40,6 +40,7 @@ class Revoke(RevokeInput, Command):
                 "owner_id": str(updated.owner_id),
                 "version": updated.version,
                 "revoked_at": revoked_at_iso,
+                "revoked_by": str(ctx.actor.user_id),
                 "correction": updated.correction,
             },
         )

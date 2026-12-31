@@ -37,7 +37,15 @@ export function SignalsPage() {
   const [ackReason, setAckReason] = useState('')
   const [ackError, setAckError] = useState<string | null>(null)
   const signal = reviewMutation.data
-  const acknowledged = ackMutation.data
+  const receipt = ackMutation.data
+  const acknowledged =
+    signal?.status === 'acknowledged'
+      ? signal
+      : receipt &&
+          receipt.alert_id === signal?.alert_id &&
+          receipt.evidence_version === signal.evidence_version
+        ? receipt
+        : undefined
 
   function handleReview(event: FormEvent<HTMLFormElement>) {
     event.preventDefault()
@@ -54,6 +62,9 @@ export function SignalsPage() {
       setFormError(parsed.error.issues[0]?.message ?? 'Periode tidak valid.')
       return
     }
+    setConfirmingAck(false)
+    setAckReason('')
+    setAckError(null)
     reviewMutation.mutate({ body: parsed.data, idempotencyKey: crypto.randomUUID() })
   }
 

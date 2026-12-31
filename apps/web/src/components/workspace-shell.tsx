@@ -202,6 +202,11 @@ function Navigation({
 
 export function WorkspaceShell({ children }: { children: ReactNode }) {
   const pathname = usePathname()
+  if (/^\/(settings|team)(\/|$)/.test(pathname)) return children
+  return <WorkspaceFrame pathname={pathname}>{children}</WorkspaceFrame>
+}
+
+function WorkspaceFrame({ children, pathname }: { children: ReactNode; pathname: string }) {
   const router = useRouter()
   const [mobile, setMobile] = useState(false)
   const [search, setSearch] = useState(false)

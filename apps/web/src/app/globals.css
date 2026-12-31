@@ -305,7 +305,6 @@
 }
 
 .oxii-content .type-page-heading {
-  font-family: var(--font-geist-sans), sans-serif;
   font-size: clamp(1.5rem, 2.3vw, 2rem);
   font-weight: 700;
   letter-spacing: -0.04em;

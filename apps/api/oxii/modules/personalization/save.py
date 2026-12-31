@@ -2,6 +2,7 @@ from typing import Any
 
 from pydantic import Field
 
+from oxii.modules.memory.confirm import presentation_hints
 from oxii.modules.personalization.preferences import (
     default_preferences,
     validate_preferences,
@@ -23,7 +24,9 @@ async def current_preferences(ctx: Context) -> Data:
     record = await ctx.lookup("preference", ctx.actor.user_id)
     if record is None:
         result = serialize(ctx, default_preferences())
-        result["workspace_slug"] = ""
+        if ctx.actor.role == "owner":
+            hints = await presentation_hints(ctx)
+            result["density"] = hints.get("density", result["density"])
         return result
     return record
 
@@ -47,6 +50,11 @@ class ResetPreferencesInput(WorkspaceInput):
 
 
 class ResetPreferences(ResetPreferencesInput, Command):
+    async def validate_replay(self, ctx: Context, result: Data) -> None:
+        record = await ctx.lookup("preference", ctx.actor.user_id)
+        if record is None or record["version"] != result["version"]:
+            raise ValueError("Preferences have changed since reset")
+
     async def apply(self, ctx: Context) -> Data:
         existing = await ctx.lookup("preference", ctx.actor.user_id)
         current_version = int(existing["version"]) if existing else 1

@@ -6,8 +6,10 @@ Jangan simpan kredensial, token, URL berparameter sensitif, payload pengguna, at
 
 [Daftar bagian](README.md)
 
-## Kelanjutan V3 pada 99a221a
+## Kelanjutan V3
 
-Branch lokal `feat/fg06-task-ctx-001-ai-context`, tanpa commit. ADR-008 ACCEPTED. [Laporan PM](../15-handoff/PM-SAAS-REPORT.md) menyimpan baseline per tugas. Registri lulus 39 fitur, 2.599 rekaman dan 96 tugas aktif. FG-33 menyimpan status database historis dan tag BDD arsip. Skema lokal dan syarat D1 tercatat pada [spesifikasi migrasi](../06-database/TWO-ROLE-MIGRATION-SPEC.md).
+Baseline awal `99a221a`. Reflog menunjukkan perpindahan eksternal dari `feat/fg06-task-ctx-001-ai-context` ke `master` dan fast-forward ke `1e4183e`. Periksa `git status` sebelum memisahkan perubahan lanjutan. Agen tidak membuat commit, merge atau push.
 
-TASK-CTX-001, PM, INTEGRATION_PENDING. Astra menyambungkan jobs_router, JobService, graph dan usage. Uji graph_access mencakup otorisasi ulang, denial, kegagalan model dan pencatatan akhir. Mistral Large 4 ditugaskan pada konsumen snapshot. Flash pada dokumen perjalanan dan FG-22. D1 FG-04 dan D3 FG-37 belum mengirim penyedia produksi. Jalankan pytest tests/unit/test_graph_access.py tests/unit/test_agent_context.py di Docker API. Langkah berikut adalah memeriksa konsumen lalu mengikuti [antrean PM](../10-project-management/MASTER-TASK-ALLOCATION.md).
+[Alokasi](../10-project-management/MASTER-TASK-ALLOCATION.md) dan [matriks 20 tugas PM](PM-EVIDENCE-V3.md) mengikuti ADR-008. Validator menerima 39 fitur, 2.603 rekaman dan 96 tugas aktif. FG-22 mengikat keputusan langsung ke USER. FG-33 menjadi arsip. Database pengembangan masih memakai skema lama, lihat [rencana migrasi](../06-database/TWO-ROLE-MIGRATION-SPEC.md).
+
+[Laporan PM](../15-handoff/PM-SAAS-REPORT.md) memisahkan bukti pengujian lokal dari kebutuhan integrasi. Seluruh tugas PM tetap INTEGRATION_PENDING. Verifikasi ulang dengan penyedia D1, D2 dan D3 saat tersedia. Jangan mengaktifkan fixture sebagai penyedia produksi.
