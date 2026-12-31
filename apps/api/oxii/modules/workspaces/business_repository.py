@@ -18,7 +18,7 @@ from oxii.modules.workspaces.models import (
     WorkspaceMembership,
 )
 
-OWNER_COMPAT_ROLES = frozenset({"owner", "admin", "user"})
+OWNER_COMPAT_ROLES = frozenset({"owner", "USER", "user"})
 
 
 @dataclass(frozen=True)
@@ -34,18 +34,8 @@ def _is_platform_admin_role(role: str) -> bool:
     return role.strip() == "ADMIN"
 
 
-def _normalize_role(role: str) -> str:
-    return role.strip().lower()
-
-
 def is_owner_role(role: str) -> bool:
-    if _is_platform_admin_role(role):
-        return False
-    return _normalize_role(role) in OWNER_COMPAT_ROLES
-
-
-def _is_owner_role(role: str) -> bool:
-    return is_owner_role(role)
+    return role in OWNER_COMPAT_ROLES
 
 
 class BusinessOwnershipRepository:
@@ -274,21 +264,15 @@ class BusinessOwnershipRepository:
             )
 
         existing = await self.get_ownership_by_owner(session, user.id)
-        if existing is not None:
-            if existing.ownership_status == "quarantined":
-                return OwnershipClassification(
-                    status="quarantined",
-                    ownership=existing,
-                    conflict_type="ambiguous_ownership",
-                    candidate_tenant_ids=(str(existing.tenant_id),),
-                    details={"reason": "ownership_quarantined"},
-                )
+        if existing is not None and (
+            existing.ownership_status == "quarantined" or existing.tenant_id != user.tenant_id
+        ):
             return OwnershipClassification(
-                status="verified",
+                status="quarantined",
                 ownership=existing,
-                conflict_type=None,
+                conflict_type="ambiguous_ownership",
                 candidate_tenant_ids=(str(existing.tenant_id),),
-                details={},
+                details={"reason": "ownership_quarantined"},
             )
 
         memberships = list(
@@ -298,7 +282,6 @@ class BusinessOwnershipRepository:
                     .join(Tenant, Tenant.id == WorkspaceMembership.tenant_id)
                     .where(
                         WorkspaceMembership.user_id == user.id,
-                        WorkspaceMembership.status == "active",
                         Tenant.status == "active",
                     )
                     .order_by(WorkspaceMembership.created_at.asc())
@@ -307,10 +290,10 @@ class BusinessOwnershipRepository:
         )
 
         if memberships:
-            owner_rows = [(m, t) for m, t in memberships if _is_owner_role(m.role)]
-            if len(owner_rows) > 1:
-                candidates = [str(t.id) for _, t in owner_rows]
-                details = {"reason": "multiple_active_owned_tenants", "count": len(owner_rows)}
+            active = [(m, t) for m, t in memberships if m.status == "active"]
+            if len(active) > 1:
+                candidates = [str(t.id) for _, t in active]
+                details = {"reason": "multiple_active_memberships", "count": len(active)}
                 if persist:
                     await self.record_conflict(
                         session,
@@ -326,7 +309,12 @@ class BusinessOwnershipRepository:
                     candidate_tenant_ids=tuple(candidates),
                     details=details,
                 )
-            if len(owner_rows) == 0:
+            if (
+                not active
+                or not is_owner_role(user.role)
+                or active[0][0].role != user.role
+                or active[0][1].id != user.tenant_id
+            ):
                 candidates = [str(t.id) for _, t in memberships]
                 roles = sorted({m.role for m, _ in memberships})
                 details = {"reason": "former_staff_not_promoted", "roles": roles}
@@ -345,15 +333,14 @@ class BusinessOwnershipRepository:
                     candidate_tenant_ids=tuple(candidates),
                     details=details,
                 )
-            target_membership, target_tenant = owner_rows[0]
+            target_membership, target_tenant = active[0]
             other_owners = list(
                 (
                     await session.execute(
                         select(WorkspaceMembership.user_id).where(
                             WorkspaceMembership.tenant_id == target_tenant.id,
                             WorkspaceMembership.status == "active",
-                            WorkspaceMembership.role != "ADMIN",
-                            func.lower(WorkspaceMembership.role).in_(OWNER_COMPAT_ROLES),
+                            WorkspaceMembership.role.in_(OWNER_COMPAT_ROLES),
                         )
                     )
                 )
@@ -385,7 +372,7 @@ class BusinessOwnershipRepository:
             target_tenant_id = target_membership.tenant_id
             initial_version = max(target_tenant.version, 1)
         else:
-            if not _is_owner_role(user.role):
+            if not is_owner_role(user.role):
                 details = {"reason": "non_owner_role_not_promoted", "role": user.role}
                 if persist:
                     await self.record_conflict(
@@ -404,12 +391,28 @@ class BusinessOwnershipRepository:
                 )
             home_tenant = await session.get(Tenant, user.tenant_id)
             if home_tenant is None or home_tenant.status != "active":
+                if existing is not None:
+                    return OwnershipClassification(
+                        status="quarantined",
+                        ownership=None,
+                        conflict_type="ambiguous_ownership",
+                        candidate_tenant_ids=(str(existing.tenant_id),),
+                        details={"reason": "inactive_owned_tenant"},
+                    )
                 return OwnershipClassification(
                     status="unprovisioned",
                     ownership=None,
                     conflict_type=None,
                     candidate_tenant_ids=(),
                     details={},
+                )
+            if user.role == "USER":
+                return OwnershipClassification(
+                    status="quarantined",
+                    ownership=None,
+                    conflict_type="ambiguous_ownership",
+                    candidate_tenant_ids=(str(home_tenant.id),),
+                    details={"reason": "missing_user_membership"},
                 )
             existing_membership_owners = list(
                 (
@@ -418,8 +421,7 @@ class BusinessOwnershipRepository:
                             WorkspaceMembership.tenant_id == home_tenant.id,
                             WorkspaceMembership.status == "active",
                             WorkspaceMembership.user_id != user.id,
-                            WorkspaceMembership.role != "ADMIN",
-                            func.lower(WorkspaceMembership.role).in_(OWNER_COMPAT_ROLES),
+                            WorkspaceMembership.role.in_(OWNER_COMPAT_ROLES),
                         )
                     )
                 )
@@ -450,6 +452,14 @@ class BusinessOwnershipRepository:
             target_tenant_id = home_tenant.id
             initial_version = max(home_tenant.version, 1)
 
+        if existing is not None:
+            return OwnershipClassification(
+                status="verified",
+                ownership=existing,
+                conflict_type=None,
+                candidate_tenant_ids=(str(existing.tenant_id),),
+                details={},
+            )
         tenant_taken = await self.get_ownership_by_tenant(session, target_tenant_id)
         if tenant_taken is not None and tenant_taken.owner_user_id != user.id:
             details = {

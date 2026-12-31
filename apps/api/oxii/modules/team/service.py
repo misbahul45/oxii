@@ -730,6 +730,8 @@ class TeamService:
                 token_hash=token_hash,
                 require_verified=True,
             )
+            if user.role in {"USER", "ADMIN"}:
+                raise ForbiddenError("This account cannot join a legacy workspace")
             if invitation.tenant_id != tenant_id:
                 raise InvitationUnavailableError()
             if await self._expire_if_needed(session, invitation, now):
@@ -782,6 +784,8 @@ class TeamService:
         body: TeamInvitationTokenRequest,
         idempotency_key: str,
     ) -> TeamInvitationDecisionData:
+        if identity.role in {"USER", "ADMIN"}:
+            raise ForbiddenError("This account cannot join a legacy workspace")
         secret = self._secret()
         key = normalize_key(idempotency_key)
         token_hash = hash_invite_token(body.token, secret)

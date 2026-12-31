@@ -1,5 +1,3 @@
-"""Account registration that produces a pending-verification tenant and owner."""
-
 from __future__ import annotations
 
 import asyncio
@@ -159,7 +157,7 @@ class RegistrationService:
             tenant_id=tenant.id,
             email=email,
             password_hash=password_hash,
-            role="owner",
+            role="USER",
             status=PENDING_STATUS,
         )
         session.add(user)
@@ -168,7 +166,7 @@ class RegistrationService:
             WorkspaceMembership(
                 tenant_id=tenant.id,
                 user_id=user.id,
-                role="owner",
+                role=user.role,
                 status="active",
             )
         )
