@@ -338,6 +338,367 @@
         "title": "BranchUpdateRequest",
         "type": "object"
       },
+      "BusinessProfileData": {
+        "properties": {
+          "business_category": {
+            "title": "Business Category",
+            "type": "string"
+          },
+          "business_id": {
+            "format": "uuid",
+            "title": "Business Id",
+            "type": "string"
+          },
+          "business_name": {
+            "title": "Business Name",
+            "type": "string"
+          },
+          "created_at": {
+            "format": "date-time",
+            "title": "Created At",
+            "type": "string"
+          },
+          "currency": {
+            "const": "IDR",
+            "title": "Currency",
+            "type": "string"
+          },
+          "details": {
+            "$ref": "#/components/schemas/BusinessProfileDetails"
+          },
+          "onboarding_status": {
+            "enum": [
+              "NOT_STARTED",
+              "IN_PROGRESS",
+              "CONFIRMED"
+            ],
+            "title": "Onboarding Status",
+            "type": "string"
+          },
+          "owner_user_id": {
+            "format": "uuid",
+            "title": "Owner User Id",
+            "type": "string"
+          },
+          "ownership_status": {
+            "enum": [
+              "verified",
+              "quarantined"
+            ],
+            "title": "Ownership Status",
+            "type": "string"
+          },
+          "status": {
+            "enum": [
+              "PROVISIONING",
+              "ACTIVE",
+              "SUSPENDED",
+              "CLOSED"
+            ],
+            "title": "Status",
+            "type": "string"
+          },
+          "timezone": {
+            "title": "Timezone",
+            "type": "string"
+          },
+          "updated_at": {
+            "format": "date-time",
+            "title": "Updated At",
+            "type": "string"
+          },
+          "version": {
+            "title": "Version",
+            "type": "integer"
+          }
+        },
+        "required": [
+          "business_id",
+          "owner_user_id",
+          "business_name",
+          "business_category",
+          "details",
+          "onboarding_status",
+          "status",
+          "ownership_status",
+          "currency",
+          "timezone",
+          "version",
+          "created_at",
+          "updated_at"
+        ],
+        "title": "BusinessProfileData",
+        "type": "object"
+      },
+      "BusinessProfileDetails": {
+        "properties": {
+          "description": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Description"
+          },
+          "location": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Location"
+          },
+          "target_monthly_revenue": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Target Monthly Revenue"
+          }
+        },
+        "required": [
+          "location",
+          "description",
+          "target_monthly_revenue"
+        ],
+        "title": "BusinessProfileDetails",
+        "type": "object"
+      },
+      "BusinessProfileResponse": {
+        "properties": {
+          "data": {
+            "$ref": "#/components/schemas/BusinessProfileData"
+          },
+          "request_id": {
+            "title": "Request Id",
+            "type": "string"
+          }
+        },
+        "required": [
+          "data",
+          "request_id"
+        ],
+        "title": "BusinessProfileResponse",
+        "type": "object"
+      },
+      "BusinessProfileUpdateRequest": {
+        "additionalProperties": false,
+        "properties": {
+          "business_category": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Business Category"
+          },
+          "business_name": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Business Name"
+          },
+          "confirm": {
+            "default": true,
+            "title": "Confirm",
+            "type": "boolean"
+          },
+          "currency": {
+            "anyOf": [
+              {
+                "const": "IDR",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Currency"
+          },
+          "description": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Description"
+          },
+          "expected_version": {
+            "minimum": 1,
+            "title": "Expected Version",
+            "type": "integer"
+          },
+          "location": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Location"
+          },
+          "target_monthly_revenue": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Target Monthly Revenue"
+          },
+          "timezone": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Timezone"
+          }
+        },
+        "required": [
+          "expected_version"
+        ],
+        "title": "BusinessProfileUpdateRequest",
+        "type": "object"
+      },
+      "BusinessProvisionData": {
+        "properties": {
+          "business_id": {
+            "format": "uuid",
+            "title": "Business Id",
+            "type": "string"
+          },
+          "created": {
+            "title": "Created",
+            "type": "boolean"
+          },
+          "onboarding_status": {
+            "enum": [
+              "NOT_STARTED",
+              "IN_PROGRESS",
+              "CONFIRMED"
+            ],
+            "title": "Onboarding Status",
+            "type": "string"
+          },
+          "owner_user_id": {
+            "format": "uuid",
+            "title": "Owner User Id",
+            "type": "string"
+          },
+          "ownership_status": {
+            "enum": [
+              "verified",
+              "quarantined"
+            ],
+            "title": "Ownership Status",
+            "type": "string"
+          },
+          "profile": {
+            "$ref": "#/components/schemas/BusinessProfileData"
+          },
+          "status": {
+            "enum": [
+              "PROVISIONING",
+              "ACTIVE",
+              "SUSPENDED",
+              "CLOSED"
+            ],
+            "title": "Status",
+            "type": "string"
+          }
+        },
+        "required": [
+          "business_id",
+          "owner_user_id",
+          "ownership_status",
+          "onboarding_status",
+          "status",
+          "created",
+          "profile"
+        ],
+        "title": "BusinessProvisionData",
+        "type": "object"
+      },
+      "BusinessProvisionRequest": {
+        "additionalProperties": false,
+        "properties": {
+          "business_category": {
+            "default": "retail",
+            "title": "Business Category",
+            "type": "string"
+          },
+          "business_name": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Business Name"
+          },
+          "currency": {
+            "const": "IDR",
+            "default": "IDR",
+            "title": "Currency",
+            "type": "string"
+          },
+          "timezone": {
+            "default": "Asia/Jakarta",
+            "title": "Timezone",
+            "type": "string"
+          }
+        },
+        "title": "BusinessProvisionRequest",
+        "type": "object"
+      },
+      "BusinessProvisionResponse": {
+        "properties": {
+          "data": {
+            "$ref": "#/components/schemas/BusinessProvisionData"
+          },
+          "request_id": {
+            "title": "Request Id",
+            "type": "string"
+          }
+        },
+        "required": [
+          "data",
+          "request_id"
+        ],
+        "title": "BusinessProvisionResponse",
+        "type": "object"
+      },
       "CancelInput": {
         "additionalProperties": false,
         "properties": {
@@ -1178,6 +1539,101 @@
         "title": "HTTPValidationError",
         "type": "object"
       },
+      "IsolationAuditRequest": {
+        "additionalProperties": false,
+        "properties": {
+          "dry_run": {
+            "default": false,
+            "title": "Dry Run",
+            "type": "boolean"
+          }
+        },
+        "title": "IsolationAuditRequest",
+        "type": "object"
+      },
+      "IsolationStatusData": {
+        "properties": {
+          "business_id": {
+            "anyOf": [
+              {
+                "format": "uuid",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Business Id"
+          },
+          "checked_at": {
+            "format": "date-time",
+            "title": "Checked At",
+            "type": "string"
+          },
+          "conflicts": {
+            "items": {
+              "$ref": "#/components/schemas/OwnershipConflictItem"
+            },
+            "title": "Conflicts",
+            "type": "array"
+          },
+          "historical_orders_count": {
+            "title": "Historical Orders Count",
+            "type": "integer"
+          },
+          "historical_transactions_count": {
+            "title": "Historical Transactions Count",
+            "type": "integer"
+          },
+          "ownership_status": {
+            "enum": [
+              "verified",
+              "quarantined",
+              "unprovisioned"
+            ],
+            "title": "Ownership Status",
+            "type": "string"
+          },
+          "rls_tables_active": {
+            "title": "Rls Tables Active",
+            "type": "integer"
+          },
+          "user_id": {
+            "format": "uuid",
+            "title": "User Id",
+            "type": "string"
+          }
+        },
+        "required": [
+          "user_id",
+          "business_id",
+          "ownership_status",
+          "rls_tables_active",
+          "historical_orders_count",
+          "historical_transactions_count",
+          "conflicts",
+          "checked_at"
+        ],
+        "title": "IsolationStatusData",
+        "type": "object"
+      },
+      "IsolationStatusResponse": {
+        "properties": {
+          "data": {
+            "$ref": "#/components/schemas/IsolationStatusData"
+          },
+          "request_id": {
+            "title": "Request Id",
+            "type": "string"
+          }
+        },
+        "required": [
+          "data",
+          "request_id"
+        ],
+        "title": "IsolationStatusResponse",
+        "type": "object"
+      },
       "JobAcceptedData": {
         "properties": {
           "job_id": {
@@ -1770,6 +2226,79 @@
           "request_id"
         ],
         "title": "MeResponse",
+        "type": "object"
+      },
+      "OwnershipConflictItem": {
+        "properties": {
+          "candidate_tenant_ids": {
+            "items": {
+              "type": "string"
+            },
+            "title": "Candidate Tenant Ids",
+            "type": "array"
+          },
+          "conflict_type": {
+            "enum": [
+              "multi_business_owner",
+              "multi_owner_tenant",
+              "former_staff_unpromoted",
+              "ambiguous_ownership"
+            ],
+            "title": "Conflict Type",
+            "type": "string"
+          },
+          "details": {
+            "additionalProperties": true,
+            "title": "Details",
+            "type": "object"
+          },
+          "detected_at": {
+            "format": "date-time",
+            "title": "Detected At",
+            "type": "string"
+          },
+          "id": {
+            "format": "uuid",
+            "title": "Id",
+            "type": "string"
+          },
+          "resolved_at": {
+            "anyOf": [
+              {
+                "format": "date-time",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Resolved At"
+          },
+          "status": {
+            "enum": [
+              "quarantined",
+              "resolved"
+            ],
+            "title": "Status",
+            "type": "string"
+          },
+          "user_id": {
+            "format": "uuid",
+            "title": "User Id",
+            "type": "string"
+          }
+        },
+        "required": [
+          "id",
+          "user_id",
+          "conflict_type",
+          "candidate_tenant_ids",
+          "details",
+          "status",
+          "detected_at",
+          "resolved_at"
+        ],
+        "title": "OwnershipConflictItem",
         "type": "object"
       },
       "OwnershipTransferData": {
@@ -4899,6 +5428,77 @@
         ]
       }
     },
+    "/api/v1/business": {
+      "get": {
+        "operationId": "get_business_api_v1_business_get",
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/BusinessProfileResponse"
+                }
+              }
+            },
+            "description": "Successful Response"
+          }
+        },
+        "summary": "Resolve the authenticated user's single verified business",
+        "tags": [
+          "business"
+        ]
+      },
+      "post": {
+        "operationId": "provision_business_api_v1_business_post",
+        "parameters": [
+          {
+            "in": "header",
+            "name": "Idempotency-Key",
+            "required": true,
+            "schema": {
+              "title": "Idempotency-Key",
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/BusinessProvisionRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/BusinessProvisionResponse"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Provision or resolve the authenticated user's single business",
+        "tags": [
+          "business"
+        ]
+      }
+    },
     "/api/v1/copilot/answers": {
       "post": {
         "operationId": "answer_api_v1_copilot_answers_post",
@@ -5265,6 +5865,77 @@
         "summary": "Retry",
         "tags": [
           "workspace"
+        ]
+      }
+    },
+    "/api/v1/isolation": {
+      "get": {
+        "operationId": "get_isolation_api_v1_isolation_get",
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/IsolationStatusResponse"
+                }
+              }
+            },
+            "description": "Successful Response"
+          }
+        },
+        "summary": "Get ownership isolation and quarantine status for the authenticated account",
+        "tags": [
+          "business"
+        ]
+      },
+      "post": {
+        "operationId": "run_isolation_api_v1_isolation_post",
+        "parameters": [
+          {
+            "in": "header",
+            "name": "Idempotency-Key",
+            "required": true,
+            "schema": {
+              "title": "Idempotency-Key",
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/IsolationAuditRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/IsolationStatusResponse"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Run ownership classification and quarantine audit without deleting data",
+        "tags": [
+          "business"
         ]
       }
     },
@@ -6654,6 +7325,77 @@
         "summary": "Review Signal",
         "tags": [
           "workspace"
+        ]
+      }
+    },
+    "/api/v1/profile": {
+      "get": {
+        "operationId": "get_profile_api_v1_profile_get",
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/BusinessProfileResponse"
+                }
+              }
+            },
+            "description": "Successful Response"
+          }
+        },
+        "summary": "Get the authenticated user's business profile",
+        "tags": [
+          "business"
+        ]
+      },
+      "post": {
+        "operationId": "save_profile_api_v1_profile_post",
+        "parameters": [
+          {
+            "in": "header",
+            "name": "Idempotency-Key",
+            "required": true,
+            "schema": {
+              "title": "Idempotency-Key",
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/BusinessProfileUpdateRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/BusinessProfileResponse"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Update and confirm the authenticated user's business profile",
+        "tags": [
+          "business"
         ]
       }
     },

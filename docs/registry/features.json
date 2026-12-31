@@ -411,9 +411,9 @@
     "phase": 1,
     "owner_role": "Backend Engineer",
     "specification_status": "DRAFT",
-    "implementation_status": "IN_PROGRESS",
-    "database_status": "MIGRATED",
-    "testing_status": "IMPLEMENTED",
+    "implementation_status": "IN_REVIEW",
+    "database_status": "VERIFIED",
+    "testing_status": "PASSING",
     "dependencies": [
       "FG-02"
     ],
@@ -504,7 +504,8 @@
     ],
     "evidence": [
       "Migration c8e4a1f39b12 applied cleanly on top of c236ed9b7a01 with downgrade verified. See FG-04 TEST-PLAN.md.",
-      "Re-verified against origin/master a54c04f. Pending owner commit and PM review."
+      "Re-verified against origin/master a54c04f. Pending owner commit and PM review.",
+      "ADR-008 two-role cutover on feat/fg04-task-biz-001-business (base c737181): migration f6a8d3e21b40 (enabled_rls==17, round-trip verified), 81/81 pytest, 24/24 Vitest, 4/4 Docker Playwright (24-state DOM scan), OpenAPI 78/78 exact match, 4/4 independent stakeholder APPROVE (UI/UX 8.89/10). Pending owner commit and PM review. See 04-features/FG-04-workspace/TEST-PLAN.md."
     ],
     "capabilities": [
       "CAP-WSP-001",

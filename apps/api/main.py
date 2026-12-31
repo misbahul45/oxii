@@ -12,6 +12,7 @@ from oxii.api.auth_router import router as auth_router
 from oxii.api.auth_sessions_router import router as auth_sessions_router
 from oxii.api.authentication_router import internal_router as internal_authentication_router
 from oxii.api.authentication_router import router as authentication_router
+from oxii.api.business_router import business_router
 from oxii.api.chat_router import router as chat_router
 from oxii.api.jobs_router import internal_router as internal_jobs_router
 from oxii.api.jobs_router import router as jobs_router
@@ -104,6 +105,7 @@ def create_app() -> FastAPI:
 
         app.include_router(workspace_router, prefix="/api/v1")
     app.include_router(chat_router, prefix="/api/v1")
+    app.include_router(business_router, prefix="/api/v1")
     app.include_router(jobs_router, prefix="/api/v1/jobs", tags=["jobs"])
     app.include_router(internal_jobs_router, prefix="/internal/jobs")
     app.include_router(internal_jobs_router, prefix="/api/internal/jobs", include_in_schema=False)

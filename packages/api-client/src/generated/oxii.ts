@@ -136,6 +136,122 @@ export interface BranchUpdateRequest {
   name?: string | null;
 }
 
+export type BusinessProfileDataOnboardingStatus = typeof BusinessProfileDataOnboardingStatus[keyof typeof BusinessProfileDataOnboardingStatus];
+
+
+export const BusinessProfileDataOnboardingStatus = {
+  NOT_STARTED: 'NOT_STARTED',
+  IN_PROGRESS: 'IN_PROGRESS',
+  CONFIRMED: 'CONFIRMED',
+} as const;
+
+export type BusinessProfileDataOwnershipStatus = typeof BusinessProfileDataOwnershipStatus[keyof typeof BusinessProfileDataOwnershipStatus];
+
+
+export const BusinessProfileDataOwnershipStatus = {
+  verified: 'verified',
+  quarantined: 'quarantined',
+} as const;
+
+export type BusinessProfileDataStatus = typeof BusinessProfileDataStatus[keyof typeof BusinessProfileDataStatus];
+
+
+export const BusinessProfileDataStatus = {
+  PROVISIONING: 'PROVISIONING',
+  ACTIVE: 'ACTIVE',
+  SUSPENDED: 'SUSPENDED',
+  CLOSED: 'CLOSED',
+} as const;
+
+export interface BusinessProfileDetails {
+  description: string | null;
+  location: string | null;
+  target_monthly_revenue: string | null;
+}
+
+export interface BusinessProfileData {
+  business_category: string;
+  business_id: string;
+  business_name: string;
+  created_at: string;
+  currency: 'IDR';
+  details: BusinessProfileDetails;
+  onboarding_status: BusinessProfileDataOnboardingStatus;
+  owner_user_id: string;
+  ownership_status: BusinessProfileDataOwnershipStatus;
+  status: BusinessProfileDataStatus;
+  timezone: string;
+  updated_at: string;
+  version: number;
+}
+
+export interface BusinessProfileResponse {
+  data: BusinessProfileData;
+  request_id: string;
+}
+
+export interface BusinessProfileUpdateRequest {
+  business_category?: string | null;
+  business_name?: string | null;
+  confirm?: boolean;
+  currency?: 'IDR' | null;
+  description?: string | null;
+  /** @minimum 1 */
+  expected_version: number;
+  location?: string | null;
+  target_monthly_revenue?: string | null;
+  timezone?: string | null;
+}
+
+export type BusinessProvisionDataOnboardingStatus = typeof BusinessProvisionDataOnboardingStatus[keyof typeof BusinessProvisionDataOnboardingStatus];
+
+
+export const BusinessProvisionDataOnboardingStatus = {
+  NOT_STARTED: 'NOT_STARTED',
+  IN_PROGRESS: 'IN_PROGRESS',
+  CONFIRMED: 'CONFIRMED',
+} as const;
+
+export type BusinessProvisionDataOwnershipStatus = typeof BusinessProvisionDataOwnershipStatus[keyof typeof BusinessProvisionDataOwnershipStatus];
+
+
+export const BusinessProvisionDataOwnershipStatus = {
+  verified: 'verified',
+  quarantined: 'quarantined',
+} as const;
+
+export type BusinessProvisionDataStatus = typeof BusinessProvisionDataStatus[keyof typeof BusinessProvisionDataStatus];
+
+
+export const BusinessProvisionDataStatus = {
+  PROVISIONING: 'PROVISIONING',
+  ACTIVE: 'ACTIVE',
+  SUSPENDED: 'SUSPENDED',
+  CLOSED: 'CLOSED',
+} as const;
+
+export interface BusinessProvisionData {
+  business_id: string;
+  created: boolean;
+  onboarding_status: BusinessProvisionDataOnboardingStatus;
+  owner_user_id: string;
+  ownership_status: BusinessProvisionDataOwnershipStatus;
+  profile: BusinessProfileData;
+  status: BusinessProvisionDataStatus;
+}
+
+export interface BusinessProvisionRequest {
+  business_category?: string;
+  business_name?: string | null;
+  currency?: 'IDR';
+  timezone?: string;
+}
+
+export interface BusinessProvisionResponse {
+  data: BusinessProvisionData;
+  request_id: string;
+}
+
 export interface CancelInput {
   expected_version: number;
   reason: string;
@@ -424,6 +540,66 @@ export interface ValidationError {
 
 export interface HTTPValidationError {
   detail?: ValidationError[];
+}
+
+export interface IsolationAuditRequest {
+  dry_run?: boolean;
+}
+
+export type IsolationStatusDataOwnershipStatus = typeof IsolationStatusDataOwnershipStatus[keyof typeof IsolationStatusDataOwnershipStatus];
+
+
+export const IsolationStatusDataOwnershipStatus = {
+  verified: 'verified',
+  quarantined: 'quarantined',
+  unprovisioned: 'unprovisioned',
+} as const;
+
+export type OwnershipConflictItemConflictType = typeof OwnershipConflictItemConflictType[keyof typeof OwnershipConflictItemConflictType];
+
+
+export const OwnershipConflictItemConflictType = {
+  multi_business_owner: 'multi_business_owner',
+  multi_owner_tenant: 'multi_owner_tenant',
+  former_staff_unpromoted: 'former_staff_unpromoted',
+  ambiguous_ownership: 'ambiguous_ownership',
+} as const;
+
+export type OwnershipConflictItemStatus = typeof OwnershipConflictItemStatus[keyof typeof OwnershipConflictItemStatus];
+
+
+export const OwnershipConflictItemStatus = {
+  quarantined: 'quarantined',
+  resolved: 'resolved',
+} as const;
+
+export type OwnershipConflictItemDetails = { [key: string]: unknown };
+
+export interface OwnershipConflictItem {
+  candidate_tenant_ids: string[];
+  conflict_type: OwnershipConflictItemConflictType;
+  details: OwnershipConflictItemDetails;
+  detected_at: string;
+  id: string;
+  resolved_at: string | null;
+  status: OwnershipConflictItemStatus;
+  user_id: string;
+}
+
+export interface IsolationStatusData {
+  business_id: string | null;
+  checked_at: string;
+  conflicts: OwnershipConflictItem[];
+  historical_orders_count: number;
+  historical_transactions_count: number;
+  ownership_status: IsolationStatusDataOwnershipStatus;
+  rls_tables_active: number;
+  user_id: string;
+}
+
+export interface IsolationStatusResponse {
+  data: IsolationStatusData;
+  request_id: string;
 }
 
 export type JobStatus = typeof JobStatus[keyof typeof JobStatus];
@@ -1800,6 +1976,53 @@ export const getSetPolicyApiV1AutomationPolicyRequestsPostUrl = () => {
 }
 
 /**
+ * @summary Resolve the authenticated user's single verified business
+ */
+export const getBusinessApiV1BusinessGet = (
+     options?: AxiosRequestConfig
+ ): Promise<AxiosResponse<BusinessProfileResponse>> => {
+    return axios.get(
+      `/api/v1/business`,options
+    );
+  }
+export const getGetBusinessApiV1BusinessGetUrl = () => {
+
+  return axios.create({
+    baseURL: '',
+    params: null,
+  }).getUri({
+    url: `/api/v1/business`,
+    baseURL: '',
+
+
+  });
+}
+
+/**
+ * @summary Provision or resolve the authenticated user's single business
+ */
+export const provisionBusinessApiV1BusinessPost = (
+    businessProvisionRequest: BusinessProvisionRequest, options?: AxiosRequestConfig
+ ): Promise<AxiosResponse<BusinessProvisionResponse>> => {
+    return axios.post(
+      `/api/v1/business`,
+      businessProvisionRequest,options
+    );
+  }
+export const getProvisionBusinessApiV1BusinessPostUrl = () => {
+
+  return axios.create({
+    baseURL: '',
+    params: null,
+  }).getUri({
+    url: `/api/v1/business`,
+    baseURL: '',
+
+
+  });
+}
+
+/**
  * @summary Answer
  */
 export const answerApiV1CopilotAnswersPost = (
@@ -1961,6 +2184,53 @@ export const getRetryApiV1ExecutionsExecutionIdRetryPostUrl = (executionId: stri
     params: null,
   }).getUri({
     url: `/api/v1/executions/${executionId}/retry`,
+    baseURL: '',
+
+
+  });
+}
+
+/**
+ * @summary Get ownership isolation and quarantine status for the authenticated account
+ */
+export const getIsolationApiV1IsolationGet = (
+     options?: AxiosRequestConfig
+ ): Promise<AxiosResponse<IsolationStatusResponse>> => {
+    return axios.get(
+      `/api/v1/isolation`,options
+    );
+  }
+export const getGetIsolationApiV1IsolationGetUrl = () => {
+
+  return axios.create({
+    baseURL: '',
+    params: null,
+  }).getUri({
+    url: `/api/v1/isolation`,
+    baseURL: '',
+
+
+  });
+}
+
+/**
+ * @summary Run ownership classification and quarantine audit without deleting data
+ */
+export const runIsolationApiV1IsolationPost = (
+    isolationAuditRequest: IsolationAuditRequest, options?: AxiosRequestConfig
+ ): Promise<AxiosResponse<IsolationStatusResponse>> => {
+    return axios.post(
+      `/api/v1/isolation`,
+      isolationAuditRequest,options
+    );
+  }
+export const getRunIsolationApiV1IsolationPostUrl = () => {
+
+  return axios.create({
+    baseURL: '',
+    params: null,
+  }).getUri({
+    url: `/api/v1/isolation`,
     baseURL: '',
 
 
@@ -2529,6 +2799,53 @@ export const getReviewSignalApiV1ProactiveIntelligenceRequestsPostUrl = () => {
     params: null,
   }).getUri({
     url: `/api/v1/proactive-intelligence/requests`,
+    baseURL: '',
+
+
+  });
+}
+
+/**
+ * @summary Get the authenticated user's business profile
+ */
+export const getProfileApiV1ProfileGet = (
+     options?: AxiosRequestConfig
+ ): Promise<AxiosResponse<BusinessProfileResponse>> => {
+    return axios.get(
+      `/api/v1/profile`,options
+    );
+  }
+export const getGetProfileApiV1ProfileGetUrl = () => {
+
+  return axios.create({
+    baseURL: '',
+    params: null,
+  }).getUri({
+    url: `/api/v1/profile`,
+    baseURL: '',
+
+
+  });
+}
+
+/**
+ * @summary Update and confirm the authenticated user's business profile
+ */
+export const saveProfileApiV1ProfilePost = (
+    businessProfileUpdateRequest: BusinessProfileUpdateRequest, options?: AxiosRequestConfig
+ ): Promise<AxiosResponse<BusinessProfileResponse>> => {
+    return axios.post(
+      `/api/v1/profile`,
+      businessProfileUpdateRequest,options
+    );
+  }
+export const getSaveProfileApiV1ProfilePostUrl = () => {
+
+  return axios.create({
+    baseURL: '',
+    params: null,
+  }).getUri({
+    url: `/api/v1/profile`,
     baseURL: '',
 
 
@@ -3358,6 +3675,8 @@ export type ListSessionsApiV1AuthSessionsGetResult = AxiosResponse<SessionListRe
 export type RevokeSessionApiV1AuthSessionsRevokePostResult = AxiosResponse<SessionRevokeResponse>
 export type RequestAuthenticationApiV1AuthenticationRequestsPostResult = AxiosResponse<RegistrationResponse>
 export type SetPolicyApiV1AutomationPolicyRequestsPostResult = AxiosResponse<Response>
+export type GetBusinessApiV1BusinessGetResult = AxiosResponse<BusinessProfileResponse>
+export type ProvisionBusinessApiV1BusinessPostResult = AxiosResponse<BusinessProvisionResponse>
 export type AnswerApiV1CopilotAnswersPostResult = AxiosResponse<Response>
 export type AskReturnsApiV1CopilotRequestsPostResult = AxiosResponse<Response>
 export type ListChatRunsApiV1CopilotRunsGetResult = AxiosResponse<Data>
@@ -3365,6 +3684,8 @@ export type EditConversationApiV1CopilotRunsPatchResult = AxiosResponse<Data>
 export type RespondApiV1CopilotRunsPostResult = AxiosResponse<void>
 export type ExecuteApiV1ExecutionRequestsPostResult = AxiosResponse<Response>
 export type RetryApiV1ExecutionsExecutionIdRetryPostResult = AxiosResponse<Response>
+export type GetIsolationApiV1IsolationGetResult = AxiosResponse<IsolationStatusResponse>
+export type RunIsolationApiV1IsolationPostResult = AxiosResponse<IsolationStatusResponse>
 export type ListJobsApiV1JobsGetResult = AxiosResponse<JobListResponse>
 export type SubmitJobApiV1JobsPostResult = AxiosResponse<JobAcceptedResponse>
 export type GetSummaryApiV1JobsSummaryGetResult = AxiosResponse<JobSummaryResponse>
@@ -3388,6 +3709,8 @@ export type GetPersonalizationApiV1PersonalizationGetResult = AxiosResponse<Resp
 export type SavePersonalizationApiV1PersonalizationRequestsPostResult = AxiosResponse<Response>
 export type ResetPersonalizationApiV1PersonalizationResetPostResult = AxiosResponse<Response>
 export type ReviewSignalApiV1ProactiveIntelligenceRequestsPostResult = AxiosResponse<Response>
+export type GetProfileApiV1ProfileGetResult = AxiosResponse<BusinessProfileResponse>
+export type SaveProfileApiV1ProfilePostResult = AxiosResponse<BusinessProfileResponse>
 export type ListConsentsApiV1SettingsSecurityConsentsGetResult = AxiosResponse<ConsentOverviewResponse>
 export type CheckConsentEnforcementApiV1SettingsSecurityConsentsPurposeEnforcementGetResult = AxiosResponse<ConsentEnforcementResponse>
 export type GrantConsentApiV1SettingsSecurityConsentsPurposeGrantPostResult = AxiosResponse<ConsentMutationResponse>

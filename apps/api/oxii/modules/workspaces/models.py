@@ -104,3 +104,94 @@ class WorkspaceIdempotencyRecord(Base):
         DateTime(timezone=True), nullable=False, default=utcnow, server_default=func.now()
     )
     expires_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), nullable=False)
+
+
+class BusinessOwnership(Base):
+    __tablename__ = "business_ownerships"
+    __table_args__ = (
+        UniqueConstraint("owner_user_id", name="uq_business_ownerships_owner_user_id"),
+        CheckConstraint(
+            "ownership_status IN ('verified', 'quarantined')",
+            name="ownership_status_valid",
+        ),
+        CheckConstraint(
+            "onboarding_status IN ('NOT_STARTED', 'IN_PROGRESS', 'CONFIRMED')",
+            name="onboarding_status_valid",
+        ),
+        CheckConstraint("version >= 1", name="version_positive"),
+        Index("ix_business_ownerships_status", "ownership_status"),
+    )
+
+    tenant_id: Mapped[uuid.UUID] = mapped_column(
+        Uuid, ForeignKey("tenants.id", ondelete="CASCADE"), primary_key=True
+    )
+    owner_user_id: Mapped[uuid.UUID] = mapped_column(
+        Uuid, ForeignKey("users.id", ondelete="CASCADE"), nullable=False
+    )
+    ownership_status: Mapped[str] = mapped_column(
+        String(32), nullable=False, default="verified", server_default="verified"
+    )
+    onboarding_status: Mapped[str] = mapped_column(
+        String(32), nullable=False, default="CONFIRMED", server_default="CONFIRMED"
+    )
+    business_category: Mapped[str] = mapped_column(
+        String(120), nullable=False, default="retail", server_default="retail"
+    )
+    location: Mapped[str | None] = mapped_column(String(200), nullable=True)
+    description: Mapped[str | None] = mapped_column(String(500), nullable=True)
+    target_monthly_revenue: Mapped[str | None] = mapped_column(String(64), nullable=True)
+    version: Mapped[int] = mapped_column(
+        Integer, nullable=False, default=1, server_default=text("1")
+    )
+    verified_at: Mapped[datetime] = mapped_column(
+        DateTime(timezone=True), nullable=False, default=utcnow, server_default=func.now()
+    )
+    created_at: Mapped[datetime] = mapped_column(
+        DateTime(timezone=True), nullable=False, default=utcnow, server_default=func.now()
+    )
+    updated_at: Mapped[datetime] = mapped_column(
+        DateTime(timezone=True),
+        nullable=False,
+        default=utcnow,
+        onupdate=utcnow,
+        server_default=func.now(),
+    )
+
+
+class BusinessOwnershipConflict(Base):
+    __tablename__ = "business_ownership_conflicts"
+    __table_args__ = (
+        CheckConstraint(
+            "conflict_type IN ("
+            "'multi_business_owner', "
+            "'multi_owner_tenant', "
+            "'former_staff_unpromoted', "
+            "'ambiguous_ownership'"
+            ")",
+            name="conflict_type_valid",
+        ),
+        CheckConstraint("status IN ('quarantined', 'resolved')", name="status_valid"),
+        Index("ix_business_ownership_conflicts_user_status", "user_id", "status"),
+    )
+
+    id: Mapped[uuid.UUID] = mapped_column(Uuid, primary_key=True, default=uuid.uuid4)
+    user_id: Mapped[uuid.UUID] = mapped_column(
+        Uuid, ForeignKey("users.id", ondelete="CASCADE"), nullable=False
+    )
+    conflict_type: Mapped[str] = mapped_column(String(64), nullable=False)
+    candidate_tenant_ids: Mapped[list[str]] = mapped_column(
+        JSONB, nullable=False, default=list, server_default=text("'[]'::jsonb")
+    )
+    details: Mapped[dict[str, Any]] = mapped_column(
+        JSONB, nullable=False, default=dict, server_default=text("'{}'::jsonb")
+    )
+    status: Mapped[str] = mapped_column(
+        String(32), nullable=False, default="quarantined", server_default="quarantined"
+    )
+    detected_at: Mapped[datetime] = mapped_column(
+        DateTime(timezone=True), nullable=False, default=utcnow, server_default=func.now()
+    )
+    resolved_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True), nullable=True)
+    created_at: Mapped[datetime] = mapped_column(
+        DateTime(timezone=True), nullable=False, default=utcnow, server_default=func.now()
+    )

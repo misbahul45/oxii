@@ -1,249 +1,448 @@
 import { readFileSync } from 'node:fs'
-import { expect, test, type Page, type Route } from '@playwright/test'
+import { expect, test, type Page, type Response as PwResponse } from '@playwright/test'
 
-const credentials = Object.fromEntries(
-  readFileSync('/workspace/.oxii-demo-credentials', 'utf8')
-    .trim()
-    .split('\n')
-    .map((line) => {
-      const separator = line.indexOf('=')
-      return [line.slice(0, separator), line.slice(separator + 1)]
-    }),
-)
+function loadDemoCredentials(): Record<string, string> {
+  if (process.env.OXII_DEMO_EMAIL && process.env.OXII_DEMO_PASSWORD) {
+    return {
+      OXII_DEMO_EMAIL: process.env.OXII_DEMO_EMAIL,
+      OXII_DEMO_PASSWORD: process.env.OXII_DEMO_PASSWORD,
+    }
+  }
+  return Object.fromEntries(
+    readFileSync('/workspace/.oxii-demo-credentials', 'utf8')
+      .trim()
+      .split('\n')
+      .map((line) => {
+        const separator = line.indexOf('=')
+        return [line.slice(0, separator), line.slice(separator + 1)]
+      }),
+  )
+}
 
 function credential(name: string): string {
-  const value = credentials[name]
+  const value = loadDemoCredentials()[name]
   if (!value) throw new Error(`Missing demo credential: ${name}`)
   return value
 }
 
-const UUID_V4 = /^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/
-const ALPHA_ID = '1a2b3c4d-5e6f-4a7b-8c9d-0e1f2a3b4c5d'
-const BETA_ID = '2b3c4d5e-6f7a-4b8c-9d0e-1f2a3b4c5d6e'
-
-const WORKSPACE_ALPHA = {
-  id: ALPHA_ID,
-  tenant_id: ALPHA_ID,
-  name: 'Toko Alpha',
-  slug: 'toko-alpha',
-  workspace_slug: 'toko-alpha',
-  status: 'active',
-  version: 1,
-  membership_role: 'owner',
-  membership_status: 'active',
-  currency: 'IDR',
-  timezone: 'Asia/Jakarta',
-  business_hours: {},
-  branches: [{ id: '3c4d5e6f-7a8b-4c9d-8e0f-1a2b3c4d5e6f', name: 'Alpha HQ', code: 'ALP-01' }],
-}
-
-const WORKSPACE_BETA = {
-  id: BETA_ID,
-  tenant_id: BETA_ID,
-  name: 'Toko Beta',
-  slug: 'toko-beta',
-  workspace_slug: 'toko-beta',
-  status: 'active',
-  version: 2,
-  membership_role: 'admin',
-  membership_status: 'active',
-  currency: 'IDR',
-  timezone: 'Asia/Makassar',
-  business_hours: {},
-  branches: [{ id: '4d5e6f7a-8b9c-4d0e-9f1a-2b3c4d5e6f7a', name: 'Beta HQ', code: 'BET-01' }],
-}
-
-const WORKSPACE_UNAVAILABLE = {
-  error: {
-    code: 'WORKSPACE_UNAVAILABLE',
-    message: 'Workspace is unavailable or access has been revoked',
-  },
-  request_id: 'stub-workspace-unavailable',
-}
-
-type Captured = {
-  path: string
-  method: string
-  idempotencyKey: string | null
-  body: string
-}
-
-type MockResponse = { status: number; payload: unknown }
-
 async function signIn(page: Page): Promise<void> {
   await page.goto('/login')
   await page.getByLabel('Email').fill(credential('OXII_DEMO_EMAIL'))
-  await page.getByLabel('Sandi').fill(credential('OXII_DEMO_PASSWORD'))
+  await page.getByLabel('Sandi', { exact: true }).fill(credential('OXII_DEMO_PASSWORD'))
   await page.getByRole('button', { name: 'Masuk', exact: true }).click()
   await expect(page).toHaveURL(/\/dashboard/, { timeout: 20000 })
 }
 
-function capture(route: Route): Captured {
-  const request = route.request()
+function attachRuntimeMonitors(page: Page) {
+  const consoleErrors: string[] = []
+  const pageErrors: string[] = []
+  const unexpectedHttpErrors: string[] = []
+
+  page.on('console', (msg) => {
+    if (msg.type() === 'error') consoleErrors.push(msg.text())
+  })
+  page.on('pageerror', (err) => {
+    pageErrors.push(String(err))
+  })
+  page.on('response', (res: PwResponse) => {
+    if (res.status() >= 400) unexpectedHttpErrors.push(`${res.status()} ${res.url()}`)
+  })
+
   return {
-    path: new URL(request.url()).pathname,
-    method: request.method(),
-    idempotencyKey: request.headers()['idempotency-key'] ?? null,
-    body: request.postData() ?? '',
+    assertClean(context: string) {
+      expect(consoleErrors, `console errors on ${context}`).toEqual([])
+      expect(pageErrors, `page errors on ${context}`).toEqual([])
+      expect(unexpectedHttpErrors, `unexpected HTTP >=400 responses on ${context}`).toEqual([])
+    },
   }
 }
 
-async function fulfill(route: Route, response: MockResponse): Promise<void> {
-  await route.fulfill({
-    status: response.status,
-    contentType: 'application/json',
-    body: JSON.stringify(response.payload),
+async function waitForPaint(page: Page): Promise<void> {
+  await page.evaluate(
+    () =>
+      new Promise<void>((resolve) => {
+        requestAnimationFrame(() => requestAnimationFrame(() => resolve()))
+      }),
+  )
+}
+
+async function waitForAnimations(page: Page): Promise<void> {
+  await page.evaluate(async () => {
+    const animations = document.getAnimations()
+    await Promise.allSettled(animations.map((animation) => animation.finished))
   })
 }
 
-test('selecting a workspace by slug sends UUID v4 Idempotency-Key and surfaces revoked error', async ({
-  page,
-}) => {
-  await signIn(page)
+async function setTheme(page: Page, theme: 'light' | 'dark'): Promise<void> {
+  await page.evaluate((value) => {
+    window.localStorage.setItem('theme', value)
+  }, theme)
+  await page.reload({ waitUntil: 'domcontentloaded' })
+  await expect(page.locator('main h1')).toBeVisible()
+  await waitForPaint(page)
+  const isDark = await page.evaluate(() => document.documentElement.classList.contains('dark'))
+  expect(isDark, `expected theme ${theme}`).toBe(theme === 'dark')
+}
 
-  let active = WORKSPACE_ALPHA
-  const selectCalls: Captured[] = []
-
-  await page.route('**/bff/workspace**', async (route) => {
-    const call = capture(route)
-
-    if (call.path === '/bff/workspaces/current' && call.method === 'GET') {
-      await fulfill(route, { status: 200, payload: { data: active, request_id: 'stub-current' } })
-      return
+async function assertNoDomAnomalies(page: Page, context: string): Promise<void> {
+  await waitForPaint(page)
+  const report = await page.evaluate(() => {
+    const issues: string[] = []
+    const docOverflow = document.documentElement.scrollWidth - document.documentElement.clientWidth
+    if (docOverflow > 1) {
+      issues.push(`document horizontal overflow: ${docOverflow}px`)
     }
 
-    if (call.path === '/bff/workspaces' && call.method === 'GET') {
-      await fulfill(route, {
-        status: 200,
-        payload: {
-          data: {
-            items: [WORKSPACE_ALPHA, WORKSPACE_BETA].map((workspace) => ({
-              id: workspace.id,
-              name: workspace.name,
-              slug: workspace.slug,
-              status: workspace.status,
-              version: workspace.version,
-              membership_role: workspace.membership_role,
-              membership_status: workspace.membership_status,
-            })),
-            total: 2,
-            limit: 20,
-            offset: 0,
-          },
-          request_id: 'stub-list',
-        },
-      })
-      return
-    }
-
-    if (call.path === '/bff/workspace/requests' && call.method === 'POST') {
-      selectCalls.push(call)
-      const body = JSON.parse(call.body || '{}') as { slug?: string }
-      if (body.slug === 'revoked-slug') {
-        await fulfill(route, { status: 403, payload: WORKSPACE_UNAVAILABLE })
-        return
+    const hasHiddenAncestor = (el: Element): boolean => {
+      let current: Element | null = el
+      while (current) {
+        const s = window.getComputedStyle(current)
+        if (s.display === 'none' || s.visibility === 'hidden') return true
+        current = current.parentElement
       }
-      active = WORKSPACE_BETA
-      await fulfill(route, {
-        status: 200,
-        payload: {
-          data: { status: 'active', workspace: active, event_type: 'workspace.active.v1' },
-          request_id: 'stub-select',
-        },
-      })
-      return
+      return false
     }
 
-    await route.continue()
+    const isVisible = (el: Element): boolean => {
+      if (hasHiddenAncestor(el)) return false
+      const style = window.getComputedStyle(el)
+      if (Number(style.opacity) === 0) return false
+      const rect = el.getBoundingClientRect()
+      return rect.width > 0 || rect.height > 0
+    }
+
+    const checkOverlaps = (container: Element, scope: string): void => {
+      const selector = 'a, button, [role="tab"], input, select, textarea, [role="combobox"]'
+      const controls = Array.from(container.querySelectorAll(selector)).filter((el) => {
+        if (!isVisible(el)) return false
+        const rect = el.getBoundingClientRect()
+        return rect.width > 0 && rect.height > 0
+      })
+      for (let i = 0; i < controls.length; i += 1) {
+        const a = controls[i]
+        if (!a) continue
+        const ra = a.getBoundingClientRect()
+        for (let j = i + 1; j < controls.length; j += 1) {
+          const b = controls[j]
+          if (!b) continue
+          if (a.contains(b) || b.contains(a)) continue
+          const rb = b.getBoundingClientRect()
+          const overlapW = Math.min(ra.right, rb.right) - Math.max(ra.left, rb.left)
+          const overlapH = Math.min(ra.bottom, rb.bottom) - Math.max(ra.top, rb.top)
+          if (overlapW > 2 && overlapH > 2) {
+            issues.push(
+              `overlapping controls in ${scope}: "${a.textContent?.trim() || a.getAttribute('aria-label')}" and "${b.textContent?.trim() || b.getAttribute('aria-label')}"`,
+            )
+          }
+        }
+      }
+    }
+
+    for (const tablist of document.querySelectorAll('[role="tablist"]')) {
+      if (!isVisible(tablist)) continue
+      if (tablist.scrollWidth > tablist.clientWidth + 1) {
+        issues.push(
+          `tablist horizontal scrollbar: scrollWidth=${tablist.scrollWidth} clientWidth=${tablist.clientWidth}`,
+        )
+      }
+      if (tablist.scrollHeight > tablist.clientHeight + 1) {
+        issues.push(
+          `tablist vertical scrollbar: scrollHeight=${tablist.scrollHeight} clientHeight=${tablist.clientHeight}`,
+        )
+      }
+    }
+
+    for (const tab of document.querySelectorAll('[role="tab"]')) {
+      if (!isVisible(tab)) continue
+      if (tab.scrollWidth > tab.clientWidth + 1) {
+        issues.push(`tab clipped horizontally: ${tab.textContent?.trim()}`)
+      }
+      if (tab.scrollHeight > tab.clientHeight + 1) {
+        issues.push(`tab clipped vertically: ${tab.textContent?.trim()}`)
+      }
+    }
+
+    for (const el of document.querySelectorAll('main *')) {
+      if (!(el instanceof HTMLElement)) continue
+      if (!isVisible(el)) continue
+      const style = window.getComputedStyle(el)
+      if (
+        (style.overflowX === 'auto' || style.overflowX === 'scroll') &&
+        el.scrollWidth > el.clientWidth + 1
+      ) {
+        issues.push(
+          `unexpected horizontal scroll on <${el.tagName.toLowerCase()}> "${el.textContent?.trim().slice(0, 32)}"`,
+        )
+      }
+    }
+
+    const header = document.querySelector('header')
+    if (header && isVisible(header)) {
+      const headerRect = header.getBoundingClientRect()
+      for (const item of header.querySelectorAll('a, button')) {
+        if (!isVisible(item)) continue
+        const rect = item.getBoundingClientRect()
+        if (rect.left < headerRect.left - 1 || rect.right > headerRect.right + 1) {
+          issues.push(
+            `header item clipped horizontally: ${item.textContent?.trim() || item.getAttribute('aria-label')}`,
+          )
+        }
+        if (rect.top < headerRect.top - 1 || rect.bottom > headerRect.bottom + 1) {
+          issues.push(
+            `header item clipped vertically: ${item.textContent?.trim() || item.getAttribute('aria-label')}`,
+          )
+        }
+        if (item.scrollWidth > item.clientWidth + 1) {
+          issues.push(
+            `header item text clipped: ${item.textContent?.trim() || item.getAttribute('aria-label')}`,
+          )
+        }
+      }
+      checkOverlaps(header, 'header')
+    }
+
+    const main = document.querySelector('main')
+    if (main && isVisible(main)) {
+      checkOverlaps(main, 'main')
+      for (const el of main.querySelectorAll('h1, h2, h3, label, button, [data-slot="badge"]')) {
+        if (!isVisible(el)) continue
+        if (el.scrollWidth > el.clientWidth + 1 && el.getBoundingClientRect().width > 0) {
+          const text = el.textContent?.trim().slice(0, 32)
+          if (text) {
+            issues.push(`clipped text on <${el.tagName.toLowerCase()}> "${text}"`)
+          }
+        }
+      }
+    }
+
+    const dialog = document.querySelector('[role="dialog"]')
+    if (dialog && isVisible(dialog)) {
+      const dialogRect = dialog.getBoundingClientRect()
+      if (dialogRect.left < -1 || dialogRect.right > window.innerWidth + 1) {
+        issues.push('dialog overflows viewport horizontally')
+      }
+      if (dialog.scrollWidth > dialog.clientWidth + 1) {
+        issues.push('dialog has horizontal scrollbar')
+      }
+      checkOverlaps(dialog, 'dialog')
+    }
+
+    for (const button of document.querySelectorAll('button')) {
+      if (hasHiddenAncestor(button)) continue
+      if (button.closest('[hidden], [aria-hidden="true"], .sr-only')) continue
+      const rect = button.getBoundingClientRect()
+      if (rect.width === 0 || rect.height === 0) {
+        issues.push(
+          `zero-size visible button: ${button.textContent?.trim() || button.getAttribute('aria-label') || 'unnamed'}`,
+        )
+      }
+    }
+
+    return issues
   })
 
-  await page.goto('/workspace')
-  await expect(page.getByText('Toko Alpha')).toBeVisible()
+  expect(report, `DOM anomalies on ${context}`).toEqual([])
+}
 
-  await page.getByLabel(/slug/i).fill('revoked-slug')
-  await page.getByRole('button', { name: /pilih|select/i }).click()
+type ProfileSnapshot = {
+  business_name: string
+  business_category: string
+  details: {
+    location: string | null
+    description: string | null
+    target_monthly_revenue: string | null
+  }
+  currency: 'IDR'
+  timezone: string
+  version: number
+}
 
-  await expect.poll(() => selectCalls.length).toBe(1)
-  expect(selectCalls[0]?.idempotencyKey).toMatch(UUID_V4)
-  await expect(page.locator('[data-slot="alert"]')).toContainText(
-    /unavailable|revoked|tidak tersedia/i,
-  )
-  await expect(page.getByText('ALP-01')).toBeVisible()
+test('unauthenticated access to /workspace and /workspaces/switch redirects to /login', async ({
+  page,
+}) => {
+  const monitor = attachRuntimeMonitors(page)
+  try {
+    await page.goto('/workspace')
+    await expect(page).toHaveURL(/\/login/)
 
-  await page.getByLabel(/slug/i).fill('toko-beta')
-  await page.getByRole('button', { name: /pilih|select/i }).click()
-
-  await expect.poll(() => selectCalls.length).toBe(2)
-  expect(selectCalls[1]?.idempotencyKey).toMatch(UUID_V4)
-  expect(selectCalls[1]?.idempotencyKey).not.toBe(selectCalls[0]?.idempotencyKey)
-  await expect(page.getByRole('heading', { name: 'Toko Beta' })).toBeVisible()
-  await expect(page.getByText('BET-01')).toBeVisible()
-  await expect(page.getByText('ALP-01')).toHaveCount(0)
+    await page.goto('/workspaces/switch')
+    await expect(page).toHaveURL(/\/login/)
+  } finally {
+    monitor.assertClean('unauthenticated redirects')
+  }
 })
 
-test('switching active workspace on /workspaces/switch sends Idempotency-Key and isolates data', async ({
+test('authenticated /workspaces/switch redirects cleanly to /workspace', async ({ page }) => {
+  const monitor = attachRuntimeMonitors(page)
+  try {
+    await signIn(page)
+    await page.goto('/workspaces/switch')
+    await expect(page).toHaveURL(/\/workspace$/)
+    await expect(page.getByTestId('tab-profile')).toBeVisible()
+  } finally {
+    monitor.assertClean('authenticated switch redirect')
+  }
+})
+
+test('single-business profile editing, rename header sync, reload persistence, and isolation audit', async ({
   page,
 }) => {
-  await signIn(page)
+  const monitor = attachRuntimeMonitors(page)
+  let original: ProfileSnapshot | null = null
+  let modified = false
 
-  let active = WORKSPACE_ALPHA
-  const switchCalls: Captured[] = []
+  try {
+    await signIn(page)
+    const profileResponsePromise = page.waitForResponse(
+      (res) => res.url().endsWith('/bff/profile') && res.request().method() === 'GET',
+    )
+    await page.goto('/workspace')
+    const profileResponse = await profileResponsePromise
+    expect(profileResponse.status()).toBe(200)
+    const envelope = (await profileResponse.json()) as { data: ProfileSnapshot }
+    original = envelope.data
 
-  await page.route('**/bff/workspace**', async (route) => {
-    const call = capture(route)
+    const nav = page.getByRole('navigation', { name: 'Navigasi utama' })
+    await expect(nav).toBeVisible()
+    await expect(nav.getByRole('link', { name: 'Ruang usaha' })).toHaveAttribute(
+      'aria-current',
+      'page',
+    )
+    await expect(page.getByRole('heading', { name: original.business_name })).toBeVisible()
 
-    if (call.path === '/bff/workspaces/current' && call.method === 'GET') {
-      await fulfill(route, { status: 200, payload: { data: active, request_id: 'stub-current' } })
-      return
-    }
+    await expect(page.getByLabel(/slug/i)).toHaveCount(0)
+    await expect(page.getByText(/ganti ruang kerja/i)).toHaveCount(0)
+    await expect(page.getByRole('button', { name: /undang|hapus anggota|transfer/i })).toHaveCount(
+      0,
+    )
 
-    if (call.path === '/bff/workspaces' && call.method === 'GET') {
-      await fulfill(route, {
-        status: 200,
-        payload: {
-          data: {
-            items: [WORKSPACE_ALPHA, WORKSPACE_BETA].map((workspace) => ({
-              id: workspace.id,
-              name: workspace.name,
-              slug: workspace.slug,
-              status: workspace.status,
-              version: workspace.version,
-              membership_role: workspace.membership_role,
-              membership_status: workspace.membership_status,
-            })),
-            total: 2,
-            limit: 20,
-            offset: 0,
-          },
-          request_id: 'stub-list',
+    const nextName = `${original.business_name} E2E`
+    const nextLocation = 'Yogyakarta E2E'
+    const nextDescription = 'Deskripsi uji persistensi bisnis tunggal E2E'
+    const nextTimezone = original.timezone === 'Asia/Makassar' ? 'Asia/Jakarta' : 'Asia/Makassar'
+
+    await page.getByLabel('Nama bisnis').fill(nextName)
+    await page.getByLabel('Lokasi').fill(nextLocation)
+    await page.getByLabel('Deskripsi singkat').fill(nextDescription)
+    await page.getByLabel('Zona waktu').click()
+    await page.getByRole('option', { name: nextTimezone, exact: true }).click()
+
+    const savePromise = page.waitForResponse(
+      (res) => res.url().endsWith('/bff/profile') && res.request().method() === 'POST',
+    )
+    await page.getByRole('button', { name: 'Simpan profil bisnis' }).click()
+    const saveRes = await savePromise
+    expect(saveRes.status()).toBe(200)
+    modified = true
+
+    await expect(page.getByRole('heading', { name: nextName })).toBeVisible()
+    await expect(page.getByRole('link', { name: nextName, exact: true })).toBeVisible()
+
+    await page.reload({ waitUntil: 'domcontentloaded' })
+    await expect(page.getByRole('heading', { name: nextName })).toBeVisible()
+    await expect(page.getByRole('link', { name: nextName, exact: true })).toBeVisible()
+    await expect(page.getByLabel('Lokasi')).toHaveValue(nextLocation)
+    await expect(page.getByLabel('Deskripsi singkat')).toHaveValue(nextDescription)
+    await expect(page.getByLabel('Zona waktu')).toContainText(nextTimezone)
+
+    await page.getByTestId('tab-isolation').click()
+    await expect(page.getByTestId('isolation-ownership-status')).toHaveText('Terverifikasi')
+    const rlsValue = Number.parseInt(
+      (await page.getByTestId('isolation-rls-count').textContent())?.trim() ?? '0',
+      10,
+    )
+    expect(rlsValue).toBeGreaterThanOrEqual(17)
+
+    const auditPromise = page.waitForResponse(
+      (res) => res.url().endsWith('/bff/isolation') && res.request().method() === 'POST',
+    )
+    await page.getByRole('button', { name: 'Verifikasi isolasi' }).click()
+    const auditRes = await auditPromise
+    expect(auditRes.status()).toBe(200)
+    await expect(page.getByTestId('isolation-ownership-status')).toHaveText('Terverifikasi')
+  } finally {
+    if (modified && original) {
+      const origin = new URL(page.url()).origin
+      const latestRes = await page.request.get(`${origin}/bff/profile`)
+      expect(latestRes.status(), 'cleanup GET /bff/profile must succeed').toBe(200)
+      const latestJson = (await latestRes.json()) as { data: ProfileSnapshot }
+      const restoreRes = await page.request.post(`${origin}/bff/profile`, {
+        headers: {
+          origin,
+          'content-type': 'application/json',
+          'idempotency-key': crypto.randomUUID(),
+        },
+        data: {
+          expected_version: latestJson.data.version,
+          business_name: original.business_name,
+          business_category: original.business_category,
+          location: original.details.location,
+          description: original.details.description,
+          target_monthly_revenue: original.details.target_monthly_revenue,
+          currency: original.currency,
+          timezone: original.timezone,
+          confirm: true,
         },
       })
-      return
+      expect(restoreRes.status(), 'cleanup POST /bff/profile must succeed').toBe(200)
     }
+    monitor.assertClean('single-business profile lifecycle')
+  }
+})
 
-    if (call.path === `/bff/workspaces/${BETA_ID}/switch` && call.method === 'POST') {
-      switchCalls.push(call)
-      active = WORKSPACE_BETA
-      await fulfill(route, {
-        status: 200,
-        payload: {
-          data: { status: 'active', workspace: active, event_type: 'workspace.switched.v1' },
-          request_id: 'stub-switch',
-        },
-      })
-      return
+test('workspace page passes DOM anomaly scan across viewports, themes, tabs, dialogs, and mobile drawer', async ({
+  page,
+}) => {
+  const monitor = attachRuntimeMonitors(page)
+  const viewports = [
+    { width: 1440, height: 900 },
+    { width: 1024, height: 768 },
+    { width: 640, height: 800 },
+    { width: 390, height: 844 },
+  ]
+  const tabTestIds = ['tab-profile', 'tab-branches', 'tab-isolation'] as const
+
+  try {
+    await signIn(page)
+    await page.goto('/workspace')
+    await expect(page.getByTestId('tab-profile')).toBeVisible()
+
+    for (const theme of ['light', 'dark'] as const) {
+      await setTheme(page, theme)
+      for (const viewport of viewports) {
+        await page.setViewportSize(viewport)
+        const label = `${theme} ${viewport.width}x${viewport.height}`
+        for (const tabTestId of tabTestIds) {
+          await page.getByTestId(tabTestId).click()
+          await waitForAnimations(page)
+          await assertNoDomAnomalies(page, `${label} ${tabTestId}`)
+        }
+
+        await page.getByRole('button', { name: 'Arsipkan bisnis' }).click()
+        const archiveDialog = page.getByRole('dialog')
+        await expect(archiveDialog).toBeVisible()
+        await waitForAnimations(page)
+        await assertNoDomAnomalies(page, `${label} archive-dialog`)
+        await page.keyboard.press('Escape')
+        await expect(archiveDialog).toBeHidden()
+        await waitForAnimations(page)
+
+        await page.getByTestId('tab-profile').click()
+        await waitForAnimations(page)
+
+        if (viewport.width < 1024) {
+          await page.getByRole('button', { name: 'Buka navigasi' }).click()
+          const drawer = page.getByRole('dialog')
+          await expect(drawer).toBeVisible()
+          await waitForAnimations(page)
+          await assertNoDomAnomalies(page, `${label} mobile-drawer`)
+          await page.keyboard.press('Escape')
+          await expect(drawer).toBeHidden()
+          await waitForAnimations(page)
+        }
+      }
     }
-
-    await route.continue()
-  })
-
-  await page.goto('/workspaces/switch')
-  await expect(page.getByText('Toko Beta')).toBeVisible()
-
-  await page.getByRole('button', { name: 'Beralih ke Toko Beta', exact: true }).click()
-
-  await expect.poll(() => switchCalls.length).toBe(1)
-  expect(switchCalls[0]?.idempotencyKey).toMatch(UUID_V4)
-  await expect(page.getByText('BET-01')).toBeVisible()
-  await expect(page.getByText('ALP-01')).toHaveCount(0)
+  } finally {
+    monitor.assertClean('workspace DOM anomaly scan')
+  }
 })
