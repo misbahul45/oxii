@@ -123,9 +123,10 @@ async function signInLab(page: Page, role = 'owner') {
   await expect(page).toHaveURL(/\/dashboard/, { timeout: 20000 })
 }
 
-async function publishEvidence(page: Page) {
+async function publishEvidence(page: Page, unique = false) {
   const subject = 'retur-' + crypto.randomUUID().slice(0, 8)
-  const content = 'Pengembalian diterima dalam tujuh hari dengan nota asli.'
+  const content =
+    'Pengembalian diterima dalam tujuh hari dengan nota asli.' + (unique ? ' ' + subject : '')
   await signInLab(page)
   await page.goto('/knowledge')
   await page.getByLabel('Subjek', { exact: true }).fill(subject)
@@ -196,36 +197,75 @@ test('Copilot cites the published return policy and abstains without evidence', 
 }) => {
   const { subject, content } = await publishEvidence(page)
   await page.goto('/copilot')
-  await page.getByLabel('Subjek', { exact: true }).fill(subject)
   await page.getByLabel('Pertanyaan', { exact: true }).fill('Apa syarat ' + subject + '?')
   await page.getByRole('button', { name: 'Tanya Copilot', exact: true }).click()
-  await expect(page.getByText(content, { exact: true })).toBeVisible()
-  await expect(page.locator('blockquote')).toContainText(content)
+  await expect(page.locator('article').last().locator('blockquote')).toContainText(content)
+  await expect(page.getByRole('button', { name: 'Hentikan' })).toHaveCount(0, { timeout: 60000 })
+  const positive = page
+    .locator('article')
+    .last()
+    .getByRole('button', { name: 'Membantu', exact: true })
+  const saved = page.waitForResponse(
+    (response) =>
+      response.url().endsWith('/bff/copilot/runs') && response.request().method() === 'PATCH',
+  )
+  await positive.click()
+  expect((await saved).ok()).toBe(true)
+  await page.reload()
+  await expect(positive).toHaveAttribute('aria-pressed', 'true')
+  await expect(page.locator('article').last()).toContainText('Apa syarat ' + subject + '?')
+  await page.getByRole('button', { name: 'Kanvas', exact: true }).click()
+  const panel = page.getByRole('complementary', { name: 'Kanvas Copilot' })
+  await expect(
+    panel.locator('.react-flow__node').filter({ hasText: 'Periksa data usaha' }),
+  ).toBeVisible()
+  await expect(panel.locator('.react-flow__edge').first()).toBeAttached()
+  const divider = page.getByRole('separator', { name: 'Lebar kanvas' })
+  await divider.press('ArrowLeft')
+  await expect(divider).toHaveAttribute('aria-valuenow', '55')
+  await panel.getByRole('button', { name: 'Aktivitas' }).click()
+  await expect(panel.getByRole('list')).toContainText('Data diperiksa')
+  await panel.getByRole('button', { name: 'Tugas', exact: true }).click()
+  await expect(panel.getByRole('region', { name: 'Tugas latar belakang' })).toBeVisible()
+  await panel.getByRole('button', { name: 'Tutup kanvas' }).click()
   await page.setViewportSize({ width: 390, height: 844 })
-  await expect(page.locator('blockquote')).toBeVisible()
+  await expect(page.locator('article').last().locator('blockquote')).toBeVisible()
   const missing = 'kosong-' + crypto.randomUUID().slice(0, 8)
-  await page.getByLabel('Subjek', { exact: true }).fill(missing)
   await page.getByLabel('Pertanyaan', { exact: true }).fill('Apa syarat ' + missing + '?')
   await page.getByRole('button', { name: 'Tanya Copilot', exact: true }).click()
-  await expect(page.getByText('Bukti belum cukup untuk menjawab')).toBeVisible()
-  await expect(page.locator('blockquote')).toHaveCount(0)
+  await expect(page.locator('article').last()).toContainText(
+    /belum cukup|tidak tersedia|tidak ada|belum ada|tidak ditemukan|belum memiliki/i,
+    { timeout: 60000 },
+  )
+  await expect(page.locator('article').last().locator('blockquote')).toHaveCount(0)
+  await page.locator('article').nth(-2).getByRole('button', { name: 'Lihat proses' }).click()
+  await expect(panel.locator('.react-flow__node').filter({ hasText: subject })).toBeVisible()
+  await panel.getByRole('button', { name: 'Hasil' }).click()
+  await expect(panel).toContainText(/tujuh|7/i)
 })
 
 test('confirms evidence-backed memory and removes it after revocation', async ({ page }) => {
-  const { content, versionId } = await publishEvidence(page)
+  const { content, versionId, subject } = await publishEvidence(page, true)
   await page.goto('/memory')
-  await page.getByLabel('ID versi sumber').fill(versionId)
-  await page.getByLabel('Preferensi', { exact: true }).fill(content)
+  await page.getByLabel('Cari standar').fill(subject)
+  await page.getByRole('button', { name: 'Cari', exact: true }).click()
+  await page.getByLabel('Sumber aktif').selectOption(versionId)
+  await expect(page.getByLabel('Preferensi', { exact: true })).toHaveValue(content)
   await page.getByRole('button', { name: 'Konfirmasi preferensi', exact: true }).click()
+  await expect(page.getByLabel('Sumber aktif', { exact: true })).toHaveValue('')
   await expect(page.getByText(content, { exact: true })).toBeVisible()
   await page.reload()
   await expect(page.getByText(content, { exact: true })).toBeVisible()
-  await page.getByRole('button', { name: 'Cabut', exact: true }).click()
+  await page
+    .getByText(content, { exact: true })
+    .locator('../..')
+    .getByRole('button', { name: 'Cabut', exact: true })
+    .click()
   await page.getByLabel('Koreksi').fill('Panduan lama tidak berlaku lagi.')
   await page.getByRole('button', { name: 'Ya, cabut', exact: true }).click()
   await expect(page.getByText(content, { exact: true })).toHaveCount(0)
   await page.reload()
-  await expect(page.getByLabel('ID versi sumber')).toBeVisible()
+  await expect(page.getByLabel('Sumber aktif', { exact: true })).toBeVisible()
   await expect(page.getByText(content, { exact: true })).toHaveCount(0)
 })
 

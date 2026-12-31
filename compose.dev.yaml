@@ -31,9 +31,6 @@ x-development: &development
     REDIS_PROVIDER: local
     REDIS_URL: redis://redis:6379/0
     JOB_DISPATCH_PROVIDER: local_test
-    LLM_PROVIDER: mock
-    LLM_MODEL: mock-oxii-reasoner-v1
-    OPENAI_API_KEY: ""
     LANGFUSE_PUBLIC_KEY: ""
     LANGFUSE_SECRET_KEY: ""
     API_BASE_URL: http://api:8000

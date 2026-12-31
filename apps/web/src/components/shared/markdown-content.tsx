@@ -3,12 +3,21 @@ import remarkGfm from 'remark-gfm'
 
 import { cn } from '@/lib/utils'
 
-export function MarkdownContent({ content, className }: { content: string; className?: string }) {
+export function MarkdownContent({
+  content,
+  className,
+  allowImages = true,
+}: {
+  content: string
+  className?: string
+  allowImages?: boolean
+}) {
   return (
     <div className={cn('min-w-0 space-y-3 text-sm leading-relaxed break-words', className)}>
       <ReactMarkdown
         remarkPlugins={[remarkGfm]}
         components={{
+          ...(!allowImages ? { img: ({ alt }: { alt?: string }) => <span>{alt}</span> } : {}),
           h1: ({ children }) => (
             <h2 className="mt-4 text-base font-semibold first:mt-0">{children}</h2>
           ),

@@ -91,12 +91,12 @@ function rejectedBody(code: string, message: string) {
   return { error: { code, message }, request_id: REQUEST_ID }
 }
 
-function renderUpload() {
+function renderUpload(onPublished?: (subject: string) => void) {
   const client = new QueryClient({ defaultOptions: { queries: { retry: false } } })
   const invalidate = vi.spyOn(client, 'invalidateQueries')
   render(
     <QueryClientProvider client={client}>
-      <KnowledgeUpload workspaceSlug={WORKSPACE_SLUG} />
+      <KnowledgeUpload workspaceSlug={WORKSPACE_SLUG} onPublished={onPublished} />
     </QueryClientProvider>,
   )
   return { client, invalidate }
@@ -170,7 +170,8 @@ describe('KnowledgeUpload', () => {
 
   it('publishes the reviewed file as multipart to the knowledge upload route', async () => {
     const user = userEvent.setup({ applyAccept: false })
-    const { invalidate } = renderUpload()
+    const onPublished = vi.fn()
+    const { invalidate } = renderUpload(onPublished)
 
     await user.upload(screen.getByLabelText('Berkas sumber'), reviewableFile())
     await user.type(screen.getByLabelText('Subjek'), 'Panduan Retur')
@@ -193,6 +194,7 @@ describe('KnowledgeUpload', () => {
     expect(await screen.findByText('Berkas diterbitkan')).toBeTruthy()
     expect(screen.getByText(/panduan retur · v1/)).toBeTruthy()
     expect(screen.getByText(/3 segmen/i)).toBeTruthy()
+    expect(onPublished).toHaveBeenCalledWith('panduan retur')
     expect(invalidate).toHaveBeenCalledWith({ queryKey: ['knowledge', 'documents'] })
   })
 

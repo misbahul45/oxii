@@ -29,6 +29,7 @@ class OpenAIReasoningProvider(ReasoningProvider):
         model: str,
         api_key: str,
         timeout_seconds: float,
+        base_url: str = "https://api.openai.com/v1",
         max_retries: int = 2,
     ) -> None:
         if not api_key:
@@ -38,6 +39,7 @@ class OpenAIReasoningProvider(ReasoningProvider):
         chat = ChatOpenAI(
             model=model,
             api_key=api_key,
+            base_url=base_url,
             timeout=timeout_seconds,
             max_retries=max_retries,
             temperature=0,

@@ -19,12 +19,12 @@ import {
   SlidersHorizontal,
   Sparkles,
   Store,
-  TrendingUp,
   type LucideIcon,
 } from 'lucide-react'
 import Image from 'next/image'
 import Link from 'next/link'
 import { usePathname, useRouter } from 'next/navigation'
+import { useHydrated } from '@/hooks/use-hydrated'
 import { useState, type ReactNode } from 'react'
 
 import {
@@ -49,10 +49,9 @@ const sections: Section[] = [
     icon: Sparkles,
     links: [
       ['Tanya Copilot', '/copilot'],
-      ['Ingatan AI', '/memory'],
+      ['Standar Bisnis', '/memory'],
     ],
   },
-  { title: 'Pertumbuhan', icon: TrendingUp, links: [['Pembelajaran', '/learning']] },
   {
     title: 'Operasional',
     icon: Package,
@@ -108,6 +107,7 @@ function Navigation({
   close: () => void
 }) {
   const active = (url: string) => pathname === url || pathname.startsWith(url + '/')
+  const hydrated = useHydrated()
   const [expanded, setExpanded] = useState(
     items.find((section) => section.links.some(([, url]) => active(url)))?.title,
   )
@@ -139,6 +139,7 @@ function Navigation({
             <div key={title} className="mb-1">
               <button
                 type="button"
+                disabled={!hydrated}
                 aria-expanded={open}
                 onClick={() => setExpanded(open ? undefined : title)}
                 className="flex h-[42px] w-full items-center gap-3 rounded-md px-2.5 font-medium hover:bg-sidebar-accent aria-expanded:font-bold"

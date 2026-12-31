@@ -18,5 +18,6 @@ def create_reasoning_provider(settings: Settings) -> ReasoningProvider:
     return OpenAIReasoningProvider(
         model=settings.llm_model,
         api_key=api_key,
+        base_url=settings.openai_api_base_url,
         timeout_seconds=settings.llm_request_timeout,
     )

@@ -85,7 +85,13 @@ function FilePreview({ file }: { file: File }) {
   )
 }
 
-export function KnowledgeUpload({ workspaceSlug }: { workspaceSlug: string }) {
+export function KnowledgeUpload({
+  workspaceSlug,
+  onPublished,
+}: {
+  workspaceSlug: string
+  onPublished?: (subject: string) => void
+}) {
   const [state, setState] = useState<UploadState>({ status: 'empty' })
   const queryClient = useQueryClient()
   const fileFieldId = useId()
@@ -161,6 +167,7 @@ export function KnowledgeUpload({ workspaceSlug }: { workspaceSlug: string }) {
       })
       await queryClient.invalidateQueries({ queryKey: KNOWLEDGE_DOCUMENTS_QUERY_KEY })
       setState({ status: 'published', result })
+      onPublished?.(result.subject)
       if (fileInput.current) fileInput.current.value = ''
     } catch (error) {
       setState({

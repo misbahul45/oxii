@@ -54,6 +54,11 @@ export interface Answer {
   workspace_slug: string;
 }
 
+export interface ApprovalEdit {
+  approve_action: string;
+  run_id: string;
+}
+
 export interface Approve {
   action_id: string;
   expected_version: number;
@@ -139,6 +144,16 @@ export interface CancelInput {
      * @maxLength 100
      */
   workspace_slug: string;
+}
+
+export interface ChatRequest {
+  conversation_id: string;
+  /**
+     * @minLength 1
+     * @maxLength 2000
+     */
+  question: string;
+  revision_of?: string | null;
 }
 
 export interface ComputeMetric {
@@ -302,6 +317,16 @@ export interface ConsentRequestLookupResponse {
   request_id: string;
 }
 
+export interface ConversationEdit {
+  archived: boolean;
+  conversation_id: string;
+  /**
+     * @minLength 1
+     * @maxLength 100
+     */
+  title: string;
+}
+
 export interface Data { [key: string]: unknown }
 
 export interface DraftHypothesis {
@@ -353,6 +378,27 @@ export interface Execute {
      * @maxLength 100
      */
   workspace_slug: string;
+}
+
+export type RatingRating = typeof RatingRating[keyof typeof RatingRating];
+
+
+export const RatingRating = {
+  up: 'up',
+  down: 'down',
+} as const;
+
+export interface Rating {
+  /** @maxLength 1000 */
+  comment?: string;
+  rating: RatingRating;
+  /** @maxLength 100 */
+  reason?: string;
+}
+
+export interface FeedbackEdit {
+  feedback: Rating | null;
+  run_id: string;
 }
 
 export interface GrantConsentRequest {
@@ -1802,6 +1848,77 @@ export const getAskReturnsApiV1CopilotRequestsPostUrl = () => {
 }
 
 /**
+ * @summary List Chat Runs
+ */
+export const listChatRunsApiV1CopilotRunsGet = (
+     options?: AxiosRequestConfig
+ ): Promise<AxiosResponse<Data>> => {
+    return axios.get(
+      `/api/v1/copilot/runs`,options
+    );
+  }
+export const getListChatRunsApiV1CopilotRunsGetUrl = () => {
+
+  return axios.create({
+    baseURL: '',
+    params: null,
+  }).getUri({
+    url: `/api/v1/copilot/runs`,
+    baseURL: '',
+
+
+  });
+}
+
+/**
+ * @summary Edit Conversation
+ */
+export const editConversationApiV1CopilotRunsPatch = (
+    conversationEditFeedbackEditApprovalEdit: ConversationEdit | FeedbackEdit | ApprovalEdit, options?: AxiosRequestConfig
+ ): Promise<AxiosResponse<Data>> => {
+    return axios.patch(
+      `/api/v1/copilot/runs`,
+      conversationEditFeedbackEditApprovalEdit,options
+    );
+  }
+export const getEditConversationApiV1CopilotRunsPatchUrl = () => {
+
+  return axios.create({
+    baseURL: '',
+    params: null,
+  }).getUri({
+    url: `/api/v1/copilot/runs`,
+    baseURL: '',
+
+
+  });
+}
+
+/**
+ * @summary Respond
+ */
+export const respondApiV1CopilotRunsPost = (
+    chatRequest: ChatRequest, options?: AxiosRequestConfig
+ ): Promise<AxiosResponse<void>> => {
+    return axios.post(
+      `/api/v1/copilot/runs`,
+      chatRequest,options
+    );
+  }
+export const getRespondApiV1CopilotRunsPostUrl = () => {
+
+  return axios.create({
+    baseURL: '',
+    params: null,
+  }).getUri({
+    url: `/api/v1/copilot/runs`,
+    baseURL: '',
+
+
+  });
+}
+
+/**
  * @summary Execute
  */
 export const executeApiV1ExecutionRequestsPost = (
@@ -3243,6 +3360,9 @@ export type RequestAuthenticationApiV1AuthenticationRequestsPostResult = AxiosRe
 export type SetPolicyApiV1AutomationPolicyRequestsPostResult = AxiosResponse<Response>
 export type AnswerApiV1CopilotAnswersPostResult = AxiosResponse<Response>
 export type AskReturnsApiV1CopilotRequestsPostResult = AxiosResponse<Response>
+export type ListChatRunsApiV1CopilotRunsGetResult = AxiosResponse<Data>
+export type EditConversationApiV1CopilotRunsPatchResult = AxiosResponse<Data>
+export type RespondApiV1CopilotRunsPostResult = AxiosResponse<void>
 export type ExecuteApiV1ExecutionRequestsPostResult = AxiosResponse<Response>
 export type RetryApiV1ExecutionsExecutionIdRetryPostResult = AxiosResponse<Response>
 export type ListJobsApiV1JobsGetResult = AxiosResponse<JobListResponse>

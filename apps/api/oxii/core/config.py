@@ -11,6 +11,7 @@ from __future__ import annotations
 from enum import StrEnum
 from functools import lru_cache
 from typing import Any
+from urllib.parse import urlsplit
 
 from pydantic import SecretStr, field_validator, model_validator
 from pydantic_settings import BaseSettings, SettingsConfigDict
@@ -92,8 +93,11 @@ class Settings(BaseSettings):
 
     llm_provider: LLMProvider = LLMProvider.MOCK
     llm_model: str = "mock-oxii-reasoner-v1"
+    openai_api_base_url: str = "https://api.openai.com/v1"
     openai_api_key: SecretStr = SecretStr("")
     llm_request_timeout: float = 20.0
+    development_ai_workspace: str = ""
+    development_ai_daily_limit: int = 0
 
     langfuse_public_key: SecretStr = SecretStr("")
     langfuse_secret_key: SecretStr = SecretStr("")
@@ -108,6 +112,22 @@ class Settings(BaseSettings):
     max_request_body_bytes: int = 65536
 
     cors_origins: list[str] = []
+
+    @field_validator("openai_api_base_url")
+    @classmethod
+    def _validate_openai_base(cls, value: str) -> str:
+        url = urlsplit(value)
+        if (
+            url.scheme != "https"
+            or not url.hostname
+            or url.username is not None
+            or url.query
+            or url.fragment
+            or "\\" in value
+            or any(char.isspace() for char in value)
+        ):
+            raise ValueError("OPENAI_API_BASE_URL must be an HTTPS endpoint without credentials")
+        return value.rstrip("/")
 
     @field_validator("log_level")
     @classmethod

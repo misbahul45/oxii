@@ -96,6 +96,27 @@
         "title": "Answer",
         "type": "object"
       },
+      "ApprovalEdit": {
+        "additionalProperties": false,
+        "properties": {
+          "approve_action": {
+            "format": "uuid",
+            "title": "Approve Action",
+            "type": "string"
+          },
+          "run_id": {
+            "format": "uuid",
+            "title": "Run Id",
+            "type": "string"
+          }
+        },
+        "required": [
+          "run_id",
+          "approve_action"
+        ],
+        "title": "ApprovalEdit",
+        "type": "object"
+      },
       "Approve": {
         "additionalProperties": false,
         "properties": {
@@ -341,6 +362,40 @@
           "reason"
         ],
         "title": "CancelInput",
+        "type": "object"
+      },
+      "ChatRequest": {
+        "additionalProperties": false,
+        "properties": {
+          "conversation_id": {
+            "format": "uuid",
+            "title": "Conversation Id",
+            "type": "string"
+          },
+          "question": {
+            "maxLength": 2000,
+            "minLength": 1,
+            "title": "Question",
+            "type": "string"
+          },
+          "revision_of": {
+            "anyOf": [
+              {
+                "format": "uuid",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Revision Of"
+          }
+        },
+        "required": [
+          "conversation_id",
+          "question"
+        ],
+        "title": "ChatRequest",
         "type": "object"
       },
       "ComputeMetric": {
@@ -883,6 +938,33 @@
         "title": "ConsentRequestLookupResponse",
         "type": "object"
       },
+      "ConversationEdit": {
+        "additionalProperties": false,
+        "properties": {
+          "archived": {
+            "title": "Archived",
+            "type": "boolean"
+          },
+          "conversation_id": {
+            "format": "uuid",
+            "title": "Conversation Id",
+            "type": "string"
+          },
+          "title": {
+            "maxLength": 100,
+            "minLength": 1,
+            "title": "Title",
+            "type": "string"
+          }
+        },
+        "required": [
+          "conversation_id",
+          "title",
+          "archived"
+        ],
+        "title": "ConversationEdit",
+        "type": "object"
+      },
       "Data": {
         "additionalProperties": true,
         "type": "object"
@@ -1021,6 +1103,32 @@
           "action_id"
         ],
         "title": "Execute",
+        "type": "object"
+      },
+      "FeedbackEdit": {
+        "additionalProperties": false,
+        "properties": {
+          "feedback": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/Rating"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "run_id": {
+            "format": "uuid",
+            "title": "Run Id",
+            "type": "string"
+          }
+        },
+        "required": [
+          "run_id",
+          "feedback"
+        ],
+        "title": "FeedbackEdit",
         "type": "object"
       },
       "GrantConsentRequest": {
@@ -1939,6 +2047,36 @@
           "content"
         ],
         "title": "Publish",
+        "type": "object"
+      },
+      "Rating": {
+        "additionalProperties": false,
+        "properties": {
+          "comment": {
+            "default": "",
+            "maxLength": 1000,
+            "title": "Comment",
+            "type": "string"
+          },
+          "rating": {
+            "enum": [
+              "up",
+              "down"
+            ],
+            "title": "Rating",
+            "type": "string"
+          },
+          "reason": {
+            "default": "",
+            "maxLength": 100,
+            "title": "Reason",
+            "type": "string"
+          }
+        },
+        "required": [
+          "rating"
+        ],
+        "title": "Rating",
         "type": "object"
       },
       "RegistrationData": {
@@ -4880,6 +5018,121 @@
         "summary": "Ask Returns",
         "tags": [
           "workspace"
+        ]
+      }
+    },
+    "/api/v1/copilot/runs": {
+      "get": {
+        "operationId": "list_chat_runs_api_v1_copilot_runs_get",
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Data"
+                }
+              }
+            },
+            "description": "Successful Response"
+          }
+        },
+        "summary": "List Chat Runs",
+        "tags": [
+          "copilot"
+        ]
+      },
+      "patch": {
+        "operationId": "edit_conversation_api_v1_copilot_runs_patch",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "anyOf": [
+                  {
+                    "$ref": "#/components/schemas/ConversationEdit"
+                  },
+                  {
+                    "$ref": "#/components/schemas/FeedbackEdit"
+                  },
+                  {
+                    "$ref": "#/components/schemas/ApprovalEdit"
+                  }
+                ],
+                "title": "Body"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Data"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Edit Conversation",
+        "tags": [
+          "copilot"
+        ]
+      },
+      "post": {
+        "operationId": "respond_api_v1_copilot_runs_post",
+        "parameters": [
+          {
+            "in": "header",
+            "name": "Idempotency-Key",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "title": "Idempotency-Key",
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ChatRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Respond",
+        "tags": [
+          "copilot"
         ]
       }
     },

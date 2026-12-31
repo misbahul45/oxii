@@ -12,6 +12,7 @@ from oxii.api.auth_router import router as auth_router
 from oxii.api.auth_sessions_router import router as auth_sessions_router
 from oxii.api.authentication_router import internal_router as internal_authentication_router
 from oxii.api.authentication_router import router as authentication_router
+from oxii.api.chat_router import router as chat_router
 from oxii.api.jobs_router import internal_router as internal_jobs_router
 from oxii.api.jobs_router import router as jobs_router
 from oxii.api.middleware import RequestContextMiddleware
@@ -45,6 +46,22 @@ async def lifespan(app: FastAPI) -> Any:
     # Configure structured logging
     configure_logging(settings)
 
+    if (
+        settings.app_env == AppEnv.DEVELOPMENT
+        and settings.development_ai_workspace
+        and settings.development_ai_daily_limit > 0
+        and settings.llm_provider.value == "openai"
+    ):
+        from oxii.core.database import create_engine, create_session_factory
+        from oxii.modules.copilot.development import DevelopmentMeter
+
+        meter = DevelopmentMeter(
+            create_session_factory(create_engine(settings)),
+            settings.development_ai_workspace,
+            settings.development_ai_daily_limit,
+        )
+        app.state.agent_context_factory = meter.resolver
+        app.state.ai_usage_provider = meter
     logger.info("oxii_startup_complete")
     yield
     runner = getattr(app.state, "job_runner", None)
@@ -86,6 +103,7 @@ def create_app() -> FastAPI:
         from oxii.api.workspace_router import router as workspace_router
 
         app.include_router(workspace_router, prefix="/api/v1")
+    app.include_router(chat_router, prefix="/api/v1")
     app.include_router(jobs_router, prefix="/api/v1/jobs", tags=["jobs"])
     app.include_router(internal_jobs_router, prefix="/internal/jobs")
     app.include_router(internal_jobs_router, prefix="/api/internal/jobs", include_in_schema=False)

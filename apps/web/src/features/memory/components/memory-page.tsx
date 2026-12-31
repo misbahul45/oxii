@@ -1,6 +1,7 @@
 'use client'
 
-import { Brain, Loader2 } from 'lucide-react'
+import { Brain, Loader2, Search } from 'lucide-react'
+import Link from 'next/link'
 import { useState, type FormEvent } from 'react'
 
 import { EmptyState } from '@/components/shared/empty-state'
@@ -13,8 +14,9 @@ import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/com
 import { Input } from '@/components/ui/input'
 import { Label } from '@/components/ui/label'
 import { Textarea } from '@/components/ui/textarea'
-import { formatDateTime, shortId } from '@/lib/format'
+import { formatDateTime } from '@/lib/format'
 
+import { useKnowledgeDocuments, useKnowledgeSource } from '@/features/knowledge/hooks/use-knowledge'
 import { useCurrentWorkspace } from '@/features/workspace/hooks/use-workspace'
 
 import { useConfirmPreference, useMemories, useRevokePreference } from '../hooks/use-memory'
@@ -67,8 +69,7 @@ function MemoryRow({ item, workspaceSlug }: { item: MemoryItem; workspaceSlug: s
         )}
       </div>
       <span className="text-xs text-muted-foreground">
-        Dikonfirmasi {formatDateTime(item.confirmed_at)} · versi sumber{' '}
-        {shortId(item.version_id, 8)}… · digest {shortId(item.digest, 12)}…
+        Dikonfirmasi {formatDateTime(item.confirmed_at)} · versi {item.version}
       </span>
       {confirming ? (
         <div className="flex flex-col gap-2">
@@ -108,24 +109,41 @@ function MemoryRow({ item, workspaceSlug }: { item: MemoryItem; workspaceSlug: s
   )
 }
 
-export function MemoryPage() {
-  const workspaceQuery = useCurrentWorkspace()
-  const workspaceSlug = workspaceQuery.data?.workspace_slug
+function MemoryWorkspace({ workspaceSlug }: { workspaceSlug: string }) {
   const memoriesQuery = useMemories(workspaceSlug)
   const confirmMutation = useConfirmPreference()
-  const [preference, setPreference] = useState('')
-  const [versionId, setVersionId] = useState('')
+  const [searchInput, setSearchInput] = useState('')
+  const [query, setQuery] = useState('')
+  const [selectedVersionId, setSelectedVersionId] = useState<string | null>(null)
   const [formError, setFormError] = useState<string | null>(null)
+  const documentsQuery = useKnowledgeDocuments(workspaceSlug, { query, limit: 50, offset: 0 })
+  const documents = documentsQuery.data?.items ?? []
+  const selectedDocument = documents.find((item) => item.version_id === selectedVersionId) ?? null
+  const sourceQuery = useKnowledgeSource(selectedDocument?.version_id ?? null, workspaceSlug)
+  const source = sourceQuery.data
+  const selectedSource =
+    selectedDocument && source && source.version_id === selectedDocument.version_id ? source : null
+  const preference = selectedSource && !selectedSource.archived_at ? selectedSource.content : ''
   const items = memoriesQuery.data?.items ?? []
+
+  function handleSearch(event: FormEvent<HTMLFormElement>) {
+    event.preventDefault()
+    setQuery(searchInput.trim())
+    setSelectedVersionId(null)
+    setFormError(null)
+  }
 
   function handleConfirm(event: FormEvent<HTMLFormElement>) {
     event.preventDefault()
-    if (!workspaceSlug) return
     setFormError(null)
+    if (!selectedDocument || !selectedSource || selectedSource.archived_at) {
+      setFormError('Pilih sumber aktif yang masih tersedia sebelum mengonfirmasi preferensi.')
+      return
+    }
     const parsed = memoryConfirmBodySchema.safeParse({
       workspace_slug: workspaceSlug,
-      preference,
-      version_id: versionId.trim(),
+      preference: selectedSource.content,
+      version_id: selectedDocument.version_id,
     })
     if (!parsed.success) {
       setFormError(parsed.error.issues[0]?.message ?? 'Preferensi tidak valid.')
@@ -135,14 +153,226 @@ export function MemoryPage() {
       { body: parsed.data, idempotencyKey: crypto.randomUUID() },
       {
         onSuccess: () => {
-          setPreference('')
-          setVersionId('')
+          setSelectedVersionId(null)
+          setFormError(null)
         },
         onError: (error) =>
           setFormError(errorMessage(error, 'Preferensi tidak dapat dikonfirmasi. Coba lagi.')),
       },
     )
   }
+
+  return (
+    <main className="flex flex-1 flex-col gap-6 p-6">
+      <PageHeader
+        title="Standar Bisnis"
+        description="Kelola aturan, kebijakan, dan prosedur yang digunakan OXII untuk membantu menjalankan bisnismu."
+        actions={
+          <>
+            <Button asChild variant="outline">
+              <Link href="/knowledge">Kelola revisi</Link>
+            </Button>
+            <Button asChild variant="outline">
+              <Link href="/copilot">Buka Copilot</Link>
+            </Button>
+          </>
+        }
+      />
+
+      <Card>
+        <CardHeader>
+          <CardTitle>Preferensi terkonfirmasi</CardTitle>
+          <CardDescription>
+            Hanya preferensi dengan bukti versi pengetahuan aktif yang ditampilkan.
+          </CardDescription>
+        </CardHeader>
+        <CardContent>
+          {memoriesQuery.isLoading ? (
+            <div className="flex items-center gap-2 py-6 text-sm text-muted-foreground">
+              <Loader2 className="size-4 animate-spin" aria-hidden="true" />
+              Memuat memori…
+            </div>
+          ) : memoriesQuery.error ? (
+            <ErrorState
+              title="Memori tidak dapat dimuat"
+              description={errorMessage(memoriesQuery.error, 'Coba muat ulang daftar memori.')}
+              onRetry={() => memoriesQuery.refetch()}
+            />
+          ) : items.length === 0 ? (
+            <EmptyState
+              icon={Brain}
+              title="Belum ada preferensi terkonfirmasi"
+              description="Pilih sumber aktif lalu konfirmasi isi yang ditampilkan."
+            />
+          ) : (
+            <div className="flex flex-col gap-2">
+              {items.map((item) => (
+                <MemoryRow key={item.id} item={item} workspaceSlug={workspaceSlug} />
+              ))}
+            </div>
+          )}
+        </CardContent>
+      </Card>
+
+      <Card>
+        <CardHeader>
+          <CardTitle>Cari sumber aktif</CardTitle>
+          <CardDescription>
+            Cari berdasarkan subjek atau isi versi yang sedang aktif.
+          </CardDescription>
+        </CardHeader>
+        <CardContent>
+          <form onSubmit={handleSearch} className="flex flex-col gap-3 sm:flex-row sm:items-end">
+            <div className="flex flex-1 flex-col gap-1.5">
+              <Label htmlFor="memory-search">Cari standar</Label>
+              <Input
+                id="memory-search"
+                value={searchInput}
+                onChange={(event) => setSearchInput(event.target.value)}
+                placeholder="contoh: retur barang"
+                autoComplete="off"
+                disabled={confirmMutation.isPending}
+              />
+            </div>
+            <Button type="submit" variant="secondary" disabled={confirmMutation.isPending}>
+              <Search aria-hidden="true" />
+              Cari
+            </Button>
+          </form>
+        </CardContent>
+      </Card>
+
+      <Card>
+        <CardHeader>
+          <CardTitle>Konfirmasi preferensi dari sumber aktif</CardTitle>
+          <CardDescription>
+            Subjek dan versi berasal dari dokumen aktif. Isi preferensi mengikuti sumber secara
+            persis.
+          </CardDescription>
+        </CardHeader>
+        <CardContent className="flex flex-col gap-4">
+          {formError ? (
+            <Alert variant="destructive">
+              <AlertTitle>Konfirmasi gagal</AlertTitle>
+              <AlertDescription>{formError}</AlertDescription>
+            </Alert>
+          ) : null}
+
+          <div className="flex flex-col gap-1.5">
+            <Label htmlFor="memory-source">Sumber aktif</Label>
+            <select
+              id="memory-source"
+              className="h-8 w-full rounded-lg border border-input bg-background px-2.5 py-1 text-sm outline-none focus-visible:border-ring focus-visible:ring-3 focus-visible:ring-ring/50 disabled:cursor-not-allowed disabled:opacity-50"
+              value={selectedVersionId ?? ''}
+              onChange={(event) => {
+                setSelectedVersionId(event.target.value || null)
+                setFormError(null)
+              }}
+              disabled={
+                confirmMutation.isPending ||
+                documentsQuery.isLoading ||
+                Boolean(documentsQuery.error) ||
+                documents.length === 0
+              }
+            >
+              <option value="">Pilih subjek dan versi</option>
+              {documents.map((item) => (
+                <option key={item.version_id} value={item.version_id}>
+                  {item.subject} · v{item.version}
+                </option>
+              ))}
+            </select>
+          </div>
+
+          {documentsQuery.isLoading ? (
+            <div role="status" className="flex items-center gap-2 text-sm text-muted-foreground">
+              <Loader2 className="size-4 animate-spin" aria-hidden="true" />
+              Memuat sumber aktif…
+            </div>
+          ) : documentsQuery.error ? (
+            <ErrorState
+              title="Sumber aktif tidak dapat dimuat"
+              description={errorMessage(documentsQuery.error, 'Coba muat ulang daftar sumber.')}
+              onRetry={() => documentsQuery.refetch()}
+              retryLabel="Coba lagi"
+            />
+          ) : documents.length === 0 ? (
+            <EmptyState
+              icon={Brain}
+              title={query ? `Tidak ada sumber untuk "${query}"` : 'Belum ada sumber aktif'}
+              description="Kelola revisi di Pengetahuan lalu kembali untuk mengonfirmasi standar."
+            />
+          ) : null}
+
+          {selectedDocument ? (
+            <div className="flex flex-col gap-3 rounded-md border p-3">
+              <div className="flex flex-wrap items-center gap-2">
+                <span className="font-medium">{selectedDocument.subject}</span>
+                <Badge variant="secondary">v{selectedDocument.version}</Badge>
+              </div>
+              {sourceQuery.isLoading ? (
+                <div
+                  role="status"
+                  className="flex items-center gap-2 text-sm text-muted-foreground"
+                >
+                  <Loader2 className="size-4 animate-spin" aria-hidden="true" />
+                  Memuat isi sumber…
+                </div>
+              ) : sourceQuery.error ? (
+                <ErrorState
+                  title="Isi sumber tidak dapat dimuat"
+                  description={errorMessage(sourceQuery.error, 'Versi ini tidak lagi tersedia.')}
+                  onRetry={() => sourceQuery.refetch()}
+                  retryLabel="Coba lagi"
+                />
+              ) : selectedSource ? (
+                <>
+                  {selectedSource.archived_at ? (
+                    <Alert variant="destructive">
+                      <AlertTitle>Sumber tidak lagi aktif</AlertTitle>
+                      <AlertDescription>
+                        Pilih versi aktif lain atau kelola revisi sebelum mengonfirmasi.
+                      </AlertDescription>
+                    </Alert>
+                  ) : null}
+                  <section aria-label="Pratinjau isi" className="flex flex-col gap-2">
+                    <span className="text-sm font-medium">Pratinjau isi</span>
+                    <pre className="max-h-64 overflow-auto rounded-md bg-muted/40 p-3 text-sm leading-relaxed break-words whitespace-pre-wrap">
+                      {selectedSource.content}
+                    </pre>
+                  </section>
+                </>
+              ) : null}
+            </div>
+          ) : null}
+
+          <form onSubmit={handleConfirm} className="flex flex-col gap-3">
+            <div className="flex flex-col gap-1.5">
+              <Label htmlFor="memory-preference">Preferensi</Label>
+              <Textarea
+                id="memory-preference"
+                value={preference}
+                readOnly
+                rows={5}
+                placeholder="Pilih sumber aktif untuk melihat isi preferensi."
+                disabled={confirmMutation.isPending}
+              />
+            </div>
+            <div>
+              <Button type="submit" disabled={confirmMutation.isPending}>
+                {confirmMutation.isPending ? 'Mengonfirmasi…' : 'Konfirmasi preferensi'}
+              </Button>
+            </div>
+          </form>
+        </CardContent>
+      </Card>
+    </main>
+  )
+}
+
+export function MemoryPage() {
+  const workspaceQuery = useCurrentWorkspace()
+  const workspaceSlug = workspaceQuery.data?.workspace_slug
 
   if (workspaceQuery.isLoading) {
     return (
@@ -171,91 +401,5 @@ export function MemoryPage() {
     )
   }
 
-  return (
-    <main className="flex flex-1 flex-col gap-6 p-6">
-      <PageHeader
-        title="Ingatan AI Saya"
-        description={`Preferensi terkonfirmasi untuk bisnis ${workspaceQuery.data?.name ?? workspaceSlug}. Memori yang dicabut tidak dipakai lagi dalam konteks baru.`}
-      />
-
-      <Card>
-        <CardHeader>
-          <CardTitle>Preferensi terkonfirmasi</CardTitle>
-          <CardDescription>
-            Hanya preferensi dengan bukti versi pengetahuan aktif yang ditampilkan.
-          </CardDescription>
-        </CardHeader>
-        <CardContent>
-          {memoriesQuery.isLoading ? (
-            <div className="flex items-center gap-2 py-6 text-sm text-muted-foreground">
-              <Loader2 className="size-4 animate-spin" aria-hidden="true" />
-              Memuat memori…
-            </div>
-          ) : memoriesQuery.error ? (
-            <ErrorState
-              title="Memori tidak dapat dimuat"
-              description={errorMessage(memoriesQuery.error, 'Coba muat ulang daftar memori.')}
-              onRetry={() => memoriesQuery.refetch()}
-            />
-          ) : items.length === 0 ? (
-            <EmptyState
-              icon={Brain}
-              title="Belum ada preferensi terkonfirmasi"
-              description="Konfirmasi preferensi pertama dari versi pengetahuan aktif melalui formulir di bawah."
-            />
-          ) : (
-            <div className="flex flex-col gap-2">
-              {items.map((item) => (
-                <MemoryRow key={item.id} item={item} workspaceSlug={workspaceSlug} />
-              ))}
-            </div>
-          )}
-        </CardContent>
-      </Card>
-
-      <Card>
-        <CardHeader>
-          <CardTitle>Konfirmasi preferensi baru</CardTitle>
-          <CardDescription>
-            Preferensi harus sama persis dengan isi versi pengetahuan aktif yang menjadi buktinya.
-          </CardDescription>
-        </CardHeader>
-        <CardContent>
-          <form onSubmit={handleConfirm} className="flex flex-col gap-3">
-            {formError ? (
-              <Alert variant="destructive">
-                <AlertTitle>Konfirmasi gagal</AlertTitle>
-                <AlertDescription>{formError}</AlertDescription>
-              </Alert>
-            ) : null}
-            <div className="flex flex-col gap-1.5">
-              <Label htmlFor="memory-version-id">ID versi sumber</Label>
-              <Input
-                id="memory-version-id"
-                value={versionId}
-                onChange={(event) => setVersionId(event.target.value)}
-                autoComplete="off"
-                disabled={confirmMutation.isPending}
-              />
-            </div>
-            <div className="flex flex-col gap-1.5">
-              <Label htmlFor="memory-preference">Preferensi</Label>
-              <Textarea
-                id="memory-preference"
-                value={preference}
-                onChange={(event) => setPreference(event.target.value)}
-                rows={3}
-                disabled={confirmMutation.isPending}
-              />
-            </div>
-            <div>
-              <Button type="submit" disabled={confirmMutation.isPending}>
-                {confirmMutation.isPending ? 'Mengonfirmasi…' : 'Konfirmasi preferensi'}
-              </Button>
-            </div>
-          </form>
-        </CardContent>
-      </Card>
-    </main>
-  )
+  return <MemoryWorkspace key={workspaceSlug} workspaceSlug={workspaceSlug} />
 }
