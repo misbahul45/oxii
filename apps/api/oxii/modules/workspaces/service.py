@@ -124,7 +124,7 @@ class WorkspaceService:
                 slug=tenant.slug,
                 status=tenant.status,
                 version=tenant.version,
-                membership_role="owner",
+                membership_role=identity.role,
                 membership_status="active",
             )
             page = [summary] if offset == 0 else []
@@ -162,7 +162,7 @@ class WorkspaceService:
                 workspace_slug=tenant.slug,
                 status=tenant.status,
                 version=tenant.version,
-                membership_role="owner",
+                membership_role=identity.role,
                 membership_status="active",
                 currency=_as_currency(profile.currency if profile is not None else "IDR"),
                 timezone=setting.timezone if setting is not None else "Asia/Jakarta",
@@ -216,14 +216,14 @@ class WorkspaceService:
                     assert_matches(
                         existing_idem, operation=UPDATE_OPERATION, request_hash=request_hash
                     )
-                    return WorkspaceDetail.model_validate(existing_idem.response_payload)
+                    cached = WorkspaceDetail.model_validate(existing_idem.response_payload)
+                    return cached.model_copy(update={"membership_role": identity.role})
 
                 tenant = await self._repo.get_tenant_by_id(
                     session, target_tenant_id, for_update=True
                 )
                 if tenant is None or tenant.status != "active":
                     raise WorkspaceUnavailableError()
-                role = "owner"
                 status = "active"
                 if tenant.version != body.expected_version:
                     raise VersionConflictError()
@@ -304,7 +304,7 @@ class WorkspaceService:
                     workspace_slug=tenant.slug,
                     status=tenant.status,
                     version=tenant.version,
-                    membership_role=role,
+                    membership_role=identity.role,
                     membership_status=status,
                     currency=_as_currency(profile.currency if profile is not None else "IDR"),
                     timezone=setting.timezone if setting is not None else "Asia/Jakarta",

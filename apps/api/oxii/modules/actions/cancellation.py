@@ -20,7 +20,7 @@ class ProposalState:
 def cancel(
     item: ProposalState, actor: Identity, expected_version: int, reason: str, now: datetime
 ) -> ProposalState:
-    if actor.tenant_id != item.tenant_id or actor.role != "manager":
+    if actor.tenant_id != item.tenant_id or actor.role not in {"manager", "owner"}:
         raise ForbiddenError("ProposalState access denied")
     if expected_version < 1 or item.proposal_version != expected_version:
         raise ValueError("Refresh the proposal before continuing")

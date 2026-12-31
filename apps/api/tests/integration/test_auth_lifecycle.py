@@ -165,7 +165,52 @@ def _register_verified(env: AuthEnv, emails: list[dict[str, str]]) -> tuple[str,
     return email, session.json()["data"]["token"], session.json()["data"]["session_id"]
 
 
-def test_registration_creates_pending_tenant_and_owner(
+def test_registration_rejects_admin_role(auth_env: AuthEnv) -> None:
+    response = auth_env.client.post(
+        "/api/v1/authentication/requests",
+        json={"email": _email(), "password": PASSWORD, "role": "ADMIN"},
+        headers={"Idempotency-Key": _key()},
+    )
+    assert response.status_code == 422
+    assert auth_env.scalar("SELECT count(*) FROM users") == 0
+    assert auth_env.scalar("SELECT count(*) FROM tenants") == 0
+
+
+def test_verified_signup_keeps_user_role_and_resolves_one_business(
+    auth_env: AuthEnv, sent_emails: list[dict[str, str]]
+) -> None:
+    email = _email()
+    assert register(auth_env.client, email).status_code == 202
+    assert verify(auth_env.client, sent_emails[-1]["token"]).status_code == 200
+    session = login(auth_env.client, email).json()["data"]
+    headers = _bearer(session["token"])
+    user = session["user"]
+    assert user["role"] == "USER"
+    assert auth_env.client.get("/api/v1/auth/me", headers=headers).json()["data"] == user
+    business = auth_env.client.get("/api/v1/business", headers=headers).json()["data"]
+    assert business["owner_user_id"] == user["id"]
+    assert business["business_id"] == user["tenant_id"]
+    assert business["ownership_status"] == "verified"
+    current = auth_env.client.get("/api/v1/workspaces/current", headers=headers).json()["data"]
+    assert current["membership_role"] == "USER"
+    listed = auth_env.client.get("/api/v1/workspaces", headers=headers).json()["data"]
+    assert [item["membership_role"] for item in listed["items"]] == ["USER"]
+    transfer = auth_env.client.post(
+        "/api/v1/workspaces/current/ownership/transfer",
+        headers={**headers, "Idempotency-Key": _key()},
+        json={"new_owner_user_id": str(uuid4()), "expected_version": current["version"]},
+    )
+    assert transfer.status_code == 410
+    invitation = auth_env.client.post(
+        "/api/v1/team/invitations/accept",
+        headers={**headers, "Idempotency-Key": _key()},
+        json={"token": uuid4().hex},
+    )
+    assert invitation.status_code == 403
+    assert auth_env.client.get("/api/v1/auth/me", headers=headers).json()["data"] == user
+
+
+def test_registration_creates_pending_tenant_and_user(
     auth_env: AuthEnv, sent_emails: list[dict[str, str]]
 ) -> None:
     email = _email()
@@ -181,7 +226,11 @@ def test_registration_creates_pending_tenant_and_owner(
     )
     assert len(users) == 1
     assert users[0]["status"] == "pending_verification"
-    assert users[0]["role"] == "owner"
+    assert users[0]["role"] == "USER"
+    assert auth_env.rows(
+        "SELECT role, tenant_id FROM workspace_memberships WHERE user_id = :id",
+        id=users[0]["id"],
+    ) == [{"role": "USER", "tenant_id": users[0]["tenant_id"]}]
     assert users[0]["email_verified_at"] is None
 
     tenant = auth_env.rows(

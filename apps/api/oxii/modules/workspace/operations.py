@@ -2,7 +2,7 @@ from abc import ABC, abstractmethod
 from dataclasses import dataclass, replace
 from datetime import datetime
 from hashlib import sha256
-from typing import Any
+from typing import Any, ClassVar
 from uuid import UUID, uuid5
 from zoneinfo import ZoneInfo, ZoneInfoNotFoundError
 
@@ -21,6 +21,7 @@ from oxii.modules.jobs.models import Job
 from oxii.modules.jobs.repository import create_event
 from oxii.modules.workspace.models import WorkspaceRecord
 from oxii.modules.workspace.repository import resolve_workspace
+from oxii.modules.workspaces.business_repository import BusinessOwnershipRepository
 
 type Data = dict[str, Any]
 
@@ -155,6 +156,28 @@ class Command(WorkspaceInput, ABC):
         return None
 
 
+class BusinessCommand(Command):
+    legacy_role: ClassVar[str]
+
+    async def authorized_context(self, ctx: Context) -> Context:
+        if ctx.actor.role == self.legacy_role:
+            return ctx
+        ctx.require("owner", "USER")
+        classification = await BusinessOwnershipRepository().classify_and_sync_ownership(
+            ctx.db, user_id=ctx.actor.user_id, persist=False
+        )
+        ownership = classification.ownership
+        if (
+            classification.status != "verified"
+            or ownership is None
+            or ownership.ownership_status != "verified"
+            or ownership.owner_user_id != ctx.actor.user_id
+            or ownership.tenant_id != ctx.actor.tenant_id
+        ):
+            raise ForbiddenError()
+        return replace(ctx, actor=replace(ctx.actor, role="owner"))
+
+
 class ConfigureWorkspace(Command):
     timezone: str = Field(min_length=1, max_length=100)
 
@@ -183,15 +206,18 @@ async def perform(db: AsyncSession, actor: Identity, command: Command, key: str)
     digest = sha256(command.model_dump_json().encode()).hexdigest()
     ctx = await open_context(db, actor, command.workspace_slug)
     current = ctx.actor
+    authorized = (
+        await command.authorized_context(ctx) if isinstance(command, BusinessCommand) else ctx
+    )
     receipt = await ctx.lookup("receipt", receipt_id)
     if receipt is not None:
         ctx.require(receipt["role"])
         if receipt["operation"] != operation or receipt["digest"] != digest:
             raise IdempotencyConflictError()
         result: Data = receipt["result"]
-        await command.validate_replay(ctx, result)
+        await command.validate_replay(authorized, result)
         return result
-    result = await command.apply(ctx)
+    result = await command.apply(authorized)
     await db.flush()
     if (await resolve_workspace(db, actor, command.workspace_slug)).membership_role != current.role:
         raise ForbiddenError()

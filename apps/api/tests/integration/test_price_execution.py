@@ -17,6 +17,7 @@ from oxii.modules.execution.retry import Retry
 from oxii.modules.foundation.models import Product, ProductPrice
 from oxii.modules.jobs.models import Job
 from oxii.modules.workspace.operations import Context
+from oxii.modules.workspaces.business_repository import BusinessOwnershipRepository
 from tests.integration.workspace_case import shop_factory as shop_factory
 
 pytestmark = pytest.mark.integration
@@ -45,6 +46,31 @@ async def test_approval_changes_price_only_once_and_retry_preserves_completed_ef
             )
             await db.flush()
             args = dict(product_id=product.id, amount=15000, reason="Promo", expected_version=1)
+            with pytest.raises(ForbiddenError):
+                await shop.run("ADMIN", Propose, **args)
+            ownership = BusinessOwnershipRepository()
+            user = await shop.actor("USER")
+            with pytest.raises(ForbiddenError):
+                await shop.run("USER", Propose, **args)
+            async with db.begin_nested() as transaction:
+                await ownership.create_ownership(db, tenant_id=tenant, owner_user_id=user.user_id)
+                user_key = str(uuid4())
+                user_proposal = await shop.run("USER", Propose, key=user_key, **args)
+                assert user_proposal == await shop.run("USER", Propose, key=user_key, **args)
+                assert user_proposal["status"] == "proposed"
+                await transaction.rollback()
+            await ownership.create_ownership(
+                db, tenant_id=tenant, owner_user_id=(await shop.actor("owner")).user_id
+            )
+            with pytest.raises(ForbiddenError):
+                await shop.run("USER", Propose, **args)
+            own = await shop.run("owner", Propose, **args)
+            with pytest.raises(ForbiddenError):
+                await shop.run("owner", Approve, action_id=own["action_id"], expected_version=1)
+            withdrawn = await shop.run(
+                "owner", Cancel, action_id=own["action_id"], expected_version=1, reason="Withdraw"
+            )
+            assert withdrawn["status"] == "cancelled"
             cancelled = await shop.run("manager", Propose, **args)
             cancel = dict(action_id=cancelled["action_id"], expected_version=1, reason="Typo")
             assert (await shop.run("manager", Cancel, **cancel))["status"] == "cancelled"
