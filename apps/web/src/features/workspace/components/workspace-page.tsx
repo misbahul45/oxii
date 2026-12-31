@@ -1,181 +1,306 @@
 'use client'
 
-import { Loader2, ArrowRightLeft } from 'lucide-react'
-import Link from 'next/link'
-import { useState, type FormEvent } from 'react'
-
-import { Alert, AlertDescription, AlertTitle } from '@/components/ui/alert'
+import { useState } from 'react'
 import {
-  AlertDialog,
-  AlertDialogAction,
-  AlertDialogCancel,
-  AlertDialogContent,
-  AlertDialogDescription,
-  AlertDialogFooter,
-  AlertDialogHeader,
-  AlertDialogTitle,
-  AlertDialogTrigger,
-} from '@/components/ui/alert-dialog'
-import { Badge } from '@/components/ui/badge'
+  AlertTriangle,
+  Building2,
+  Loader2,
+  Plus,
+  RefreshCw,
+  ShieldAlert,
+  ShieldCheck,
+  Store,
+} from 'lucide-react'
+
+import { PageHeader } from '@/components/shared/page-header'
+import { Alert, AlertDescription, AlertTitle } from '@/components/ui/alert'
 import { Button } from '@/components/ui/button'
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card'
+import {
+  Dialog,
+  DialogContent,
+  DialogDescription,
+  DialogFooter,
+  DialogHeader,
+  DialogTitle,
+} from '@/components/ui/dialog'
 import { Input } from '@/components/ui/input'
 import { Label } from '@/components/ui/label'
+import {
+  Select,
+  SelectContent,
+  SelectItem,
+  SelectTrigger,
+  SelectValue,
+} from '@/components/ui/select'
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs'
+import { Textarea } from '@/components/ui/textarea'
+import { BffError } from '@/lib/api/bff-client'
 
 import {
   useArchiveCurrentWorkspace,
+  useBusinessProfile,
   useCreateBranch,
-  useCreateWorkspace,
   useCurrentWorkspace,
-  useSelectWorkspace,
-  useTransferOwnership,
+  useIdempotencyKeyStore,
+  useIsolationStatus,
+  useRunIsolationAudit,
+  useSaveBusinessProfile,
   useUpdateBranch,
-  useUpdateCurrentWorkspace,
-  useWorkspaceMembers,
 } from '../hooks/use-workspace'
-import {
-  workspaceBranchBodySchema,
-  workspaceCreateBodySchema,
-  workspaceIdSchema,
-  workspaceSelectBodySchema,
-  workspaceUpdateBodySchema,
-  type WorkspaceBranchSummary,
-  type WorkspaceDetail,
-} from '../schemas/workspace.schema'
+import type { BusinessProfile, WorkspaceBranchSummary } from '../schemas/workspace.schema'
 
-function errorMessage(error: unknown, fallback: string): string {
-  if (error instanceof Error && error.message.trim().length > 0) return error.message
-  return fallback
+const TIMEZONES = ['Asia/Jakarta', 'Asia/Makassar', 'Asia/Jayapura', 'UTC'] as const
+const CATEGORIES = [
+  { value: 'retail', label: 'Ritel' },
+  { value: 'food_beverage', label: 'Makanan & Minuman' },
+  { value: 'services', label: 'Jasa' },
+  { value: 'fashion', label: 'Fesyen' },
+  { value: 'health_beauty', label: 'Kesehatan & Kecantikan' },
+  { value: 'other', label: 'Lainnya' },
+] as const
+
+const ONBOARDING_LABELS: Record<string, string> = {
+  CONFIRMED: 'Terkonfirmasi',
+  IN_PROGRESS: 'Dalam proses',
+  NOT_STARTED: 'Belum dimulai',
 }
 
-function SelectWorkspaceCard({ onError }: { onError: (message: string | null) => void }) {
-  const selectMutation = useSelectWorkspace()
-  const [slug, setSlug] = useState('')
+function onboardingStatusLabel(status: string): string {
+  return ONBOARDING_LABELS[status] ?? 'Belum tersedia'
+}
 
-  function handleSubmit(event: FormEvent<HTMLFormElement>) {
+function localizeAccessError(error: unknown): string {
+  if (error instanceof Error) {
+    const raw = error.message.toLowerCase()
+    if (raw.includes('quarantin')) {
+      return 'Kepemilikan bisnis sedang dikarantina karena konflik data. Hubungi dukungan platform.'
+    }
+    if (raw.includes('inactive')) {
+      return 'Akun tidak aktif atau sedang dibatasi.'
+    }
+    if (error.message.trim().length > 0) {
+      return error.message
+    }
+  }
+  return 'Kepemilikan bisnis sedang dikarantina atau tidak valid.'
+}
+
+const DIALOG_CONTENT_CLASS =
+  'border border-[#d1d5db] bg-white shadow-xl sm:max-w-md dark:border-[#4b453e] dark:bg-[#211e1b]'
+const DIALOG_FOOTER_CLASS =
+  'gap-2 border-t border-[#e3e5e9] bg-[#f7f8fa] dark:border-[#37322d] dark:bg-[#292521]'
+
+function BusinessProfileForm({
+  profile,
+  onReload,
+}: {
+  profile: BusinessProfile
+  onReload: () => Promise<void>
+}) {
+  const [businessName, setBusinessName] = useState(profile.business_name)
+  const [businessCategory, setBusinessCategory] = useState(profile.business_category)
+  const [location, setLocation] = useState(profile.details.location ?? '')
+  const [description, setDescription] = useState(profile.details.description ?? '')
+  const [targetRevenue, setTargetRevenue] = useState(profile.details.target_monthly_revenue ?? '')
+  const [timezone, setTimezone] = useState(profile.timezone)
+  const [formError, setFormError] = useState<string | null>(null)
+  const [conflictError, setConflictError] = useState(false)
+
+  const { getKey, clearKey } = useIdempotencyKeyStore()
+  const saveMutation = useSaveBusinessProfile()
+
+  async function handleSubmit(event: React.FormEvent<HTMLFormElement>) {
     event.preventDefault()
-    onError(null)
-    const parsed = workspaceSelectBodySchema.safeParse({ slug })
-    if (!parsed.success) {
-      onError(parsed.error.issues[0]?.message ?? 'Slug ruang kerja tidak valid.')
+    setFormError(null)
+    setConflictError(false)
+
+    const trimmedName = businessName.trim()
+    if (!trimmedName) {
+      setFormError('Nama bisnis wajib diisi.')
       return
     }
-    selectMutation.mutate(
-      { body: parsed.data, idempotencyKey: crypto.randomUUID() },
-      {
-        onSuccess: () => {
-          setSlug('')
-          onError(null)
-        },
-        onError: (error) => {
-          onError(errorMessage(error, 'Ruang kerja tidak tersedia atau akses telah dicabut.'))
-        },
-      },
-    )
-  }
+    const trimmedRevenue = targetRevenue.trim()
+    if (trimmedRevenue && !/^\d+(?:\.\d{1,2})?$/.test(trimmedRevenue)) {
+      setFormError('Target omzet harus berupa angka desimal non-negatif.')
+      return
+    }
 
-  return (
-    <Card>
-      <CardHeader>
-        <CardTitle>Pilih ruang kerja berdasarkan slug</CardTitle>
-        <CardDescription>
-          Masukkan slug ruang kerja yang aktif untuk memindahkan konteks sesi saat ini.
-        </CardDescription>
-      </CardHeader>
-      <CardContent>
-        <form onSubmit={handleSubmit} className="flex flex-col gap-3 sm:flex-row sm:items-end">
-          <div className="flex flex-1 flex-col gap-1.5">
-            <Label htmlFor="workspace-select-slug">Slug ruang kerja</Label>
-            <Input
-              id="workspace-select-slug"
-              name="slug"
-              value={slug}
-              onChange={(event) => setSlug(event.target.value)}
-              placeholder="contoh: toko-beta"
-              autoComplete="off"
-              disabled={selectMutation.isPending}
-            />
-          </div>
-          <Button type="submit" disabled={selectMutation.isPending}>
-            {selectMutation.isPending ? 'Memilih…' : 'Pilih ruang kerja'}
-          </Button>
-        </form>
-      </CardContent>
-    </Card>
-  )
-}
-
-function ProfileSettingsCard({
-  workspace,
-  canEdit,
-  onError,
-}: {
-  workspace: WorkspaceDetail
-  canEdit: boolean
-  onError: (message: string | null) => void
-}) {
-  const updateMutation = useUpdateCurrentWorkspace()
-  const [name, setName] = useState(workspace.name)
-  const [timezone, setTimezone] = useState(workspace.timezone)
-
-  function handleSubmit(event: FormEvent<HTMLFormElement>) {
-    event.preventDefault()
-    onError(null)
-    const parsed = workspaceUpdateBodySchema.safeParse({
-      expected_version: workspace.version,
-      name,
+    const payload = {
+      expected_version: profile.version,
+      business_name: trimmedName,
+      business_category: businessCategory,
+      location: location.trim() || null,
+      description: description.trim() || null,
+      target_monthly_revenue: trimmedRevenue || null,
+      currency: 'IDR' as const,
       timezone,
-    })
-    if (!parsed.success) {
-      onError(parsed.error.issues[0]?.message ?? 'Perubahan profil ruang kerja tidak valid.')
-      return
+      confirm: true,
     }
-    updateMutation.mutate(
-      { body: parsed.data, idempotencyKey: crypto.randomUUID() },
-      {
-        onError: (error) => {
-          onError(errorMessage(error, 'Gagal menyimpan perubahan ruang kerja.'))
-        },
-      },
-    )
+    const signature = JSON.stringify(['profile_save', payload])
+    const idempotencyKey = getKey(signature)
+
+    try {
+      await saveMutation.mutateAsync({ body: payload, idempotencyKey })
+      clearKey(signature)
+    } catch (error) {
+      if (error instanceof BffError && error.status === 409) {
+        setConflictError(true)
+      }
+      setFormError(error instanceof Error ? error.message : 'Gagal menyimpan profil bisnis.')
+    }
   }
 
   return (
     <Card>
       <CardHeader>
-        <CardTitle>Profil bisnis dan pengaturan</CardTitle>
+        <CardTitle className="text-lg">Profil Bisnis Saya</CardTitle>
         <CardDescription>
-          Perubahan menggunakan kontrol versi optimistik (versi saat ini {workspace.version}).
+          Bisnis ditentukan otomatis dari sesi akun Anda. Perubahan zona waktu disinkronkan
+          langsung ke Copilot.
         </CardDescription>
       </CardHeader>
       <CardContent>
-        <form onSubmit={handleSubmit} className="grid gap-4 sm:grid-cols-2">
-          <div className="flex flex-col gap-1.5">
-            <Label htmlFor="workspace-profile-name">Nama ruang kerja</Label>
-            <Input
-              id="workspace-profile-name"
-              value={name}
-              onChange={(event) => setName(event.target.value)}
-              disabled={!canEdit || updateMutation.isPending}
+        <form onSubmit={(event) => void handleSubmit(event)} className="space-y-5">
+          <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
+            <div className="space-y-1.5">
+              <Label htmlFor="business-name">Nama bisnis</Label>
+              <Input
+                id="business-name"
+                value={businessName}
+                onChange={(event) => setBusinessName(event.target.value)}
+                maxLength={200}
+                className="h-9"
+                required
+              />
+            </div>
+
+            <div className="space-y-1.5">
+              <Label htmlFor="business-category">Kategori bisnis</Label>
+              <Select value={businessCategory} onValueChange={setBusinessCategory}>
+                <SelectTrigger id="business-category" className="w-full data-[size=default]:h-9">
+                  <SelectValue />
+                </SelectTrigger>
+                <SelectContent>
+                  {CATEGORIES.map((category) => (
+                    <SelectItem key={category.value} value={category.value}>
+                      {category.label}
+                    </SelectItem>
+                  ))}
+                  {!CATEGORIES.some((item) => item.value === businessCategory) && (
+                    <SelectItem value={businessCategory}>{businessCategory}</SelectItem>
+                  )}
+                </SelectContent>
+              </Select>
+            </div>
+
+            <div className="space-y-1.5">
+              <Label htmlFor="business-location">Lokasi</Label>
+              <Input
+                id="business-location"
+                value={location}
+                onChange={(event) => setLocation(event.target.value)}
+                placeholder="Contoh: Jakarta Selatan"
+                maxLength={200}
+                className="h-9"
+              />
+            </div>
+
+            <div className="space-y-1.5">
+              <Label htmlFor="business-timezone">Zona waktu</Label>
+              <Select value={timezone} onValueChange={setTimezone}>
+                <SelectTrigger id="business-timezone" className="w-full data-[size=default]:h-9">
+                  <SelectValue />
+                </SelectTrigger>
+                <SelectContent>
+                  {TIMEZONES.map((zone) => (
+                    <SelectItem key={zone} value={zone}>
+                      {zone}
+                    </SelectItem>
+                  ))}
+                </SelectContent>
+              </Select>
+            </div>
+
+            <div className="space-y-1.5">
+              <Label htmlFor="business-revenue">Target omzet bulanan (IDR)</Label>
+              <Input
+                id="business-revenue"
+                value={targetRevenue}
+                onChange={(event) => setTargetRevenue(event.target.value)}
+                placeholder="Contoh: 50000000"
+                inputMode="decimal"
+                maxLength={64}
+                className="h-9 font-sans tabular-nums"
+              />
+              <p className="text-xs text-muted-foreground">Masukkan angka tanpa titik atau koma.</p>
+            </div>
+
+            <div className="space-y-1.5">
+              <Label htmlFor="business-currency">Mata uang</Label>
+              <Input
+                id="business-currency"
+                value={profile.currency}
+                disabled
+                className="h-9 bg-muted text-foreground opacity-100 disabled:opacity-100"
+              />
+            </div>
+          </div>
+
+          <div className="space-y-1.5">
+            <Label htmlFor="business-description">Deskripsi singkat</Label>
+            <Textarea
+              id="business-description"
+              value={description}
+              onChange={(event) => setDescription(event.target.value)}
+              placeholder="Ceritakan produk utama atau model operasional bisnis Anda"
+              maxLength={500}
+              rows={3}
             />
+            <p className="text-xs text-muted-foreground">{description.length}/500 karakter</p>
           </div>
-          <div className="flex flex-col gap-1.5">
-            <Label htmlFor="workspace-profile-timezone">Zona waktu</Label>
-            <Input
-              id="workspace-profile-timezone"
-              value={timezone}
-              onChange={(event) => setTimezone(event.target.value)}
-              disabled={!canEdit || updateMutation.isPending}
-            />
-          </div>
-          <div className="flex flex-col gap-1.5">
-            <Label htmlFor="workspace-profile-currency">Mata uang</Label>
-            <Input id="workspace-profile-currency" value={workspace.currency} disabled />
-          </div>
-          <div className="flex items-end">
-            <Button type="submit" disabled={!canEdit || updateMutation.isPending}>
-              {updateMutation.isPending ? 'Menyimpan…' : 'Simpan perubahan'}
+
+          {formError && (
+            <div
+              role="alert"
+              className="flex items-start gap-2.5 rounded-lg bg-red-50 px-4 py-3 text-sm text-red-900 dark:bg-red-950/50 dark:text-red-100"
+            >
+              <AlertTriangle aria-hidden="true" className="mt-0.5 size-4 shrink-0 text-red-700 dark:text-red-300" />
+              <div className="space-y-2">
+                <p className="font-medium">Gagal menyimpan profil</p>
+                <p>{formError}</p>
+                {conflictError && (
+                  <Button
+                    type="button"
+                    variant="outline"
+                    size="sm"
+                    className="h-8 rounded-lg"
+                    onClick={() => void onReload()}
+                  >
+                    Muat ulang versi terbaru
+                  </Button>
+                )}
+              </div>
+            </div>
+          )}
+
+          <div className="flex flex-wrap items-center justify-between gap-3 border-t border-border pt-4">
+            <p className="text-xs text-muted-foreground">
+              Status persiapan bisnis:{' '}
+              <span className="font-medium text-foreground">
+                {onboardingStatusLabel(profile.onboarding_status)}
+              </span>
+            </p>
+            <Button
+              type="submit"
+              size="lg"
+              className="h-9 rounded-lg px-5"
+              disabled={saveMutation.isPending}
+            >
+              {saveMutation.isPending && (
+                <Loader2 aria-hidden="true" className="mr-2 size-4 animate-spin" />
+              )}
+              Simpan profil bisnis
             </Button>
           </div>
         </form>
@@ -184,464 +309,293 @@ function ProfileSettingsCard({
   )
 }
 
-function BranchRow({
-  branch,
-  canEdit,
-  onError,
-}: {
-  branch: WorkspaceBranchSummary
-  canEdit: boolean
-  onError: (message: string | null) => void
-}) {
-  const updateBranchMutation = useUpdateBranch()
-  const [editing, setEditing] = useState(false)
-  const [name, setName] = useState(branch.name)
-  const [code, setCode] = useState(branch.code)
-
-  function handleSave(event: FormEvent<HTMLFormElement>) {
-    event.preventDefault()
-    onError(null)
-    const parsed = workspaceBranchBodySchema.safeParse({ name, code })
-    if (!parsed.success) {
-      onError(parsed.error.issues[0]?.message ?? 'Data cabang tidak valid.')
-      return
-    }
-    updateBranchMutation.mutate(
-      { branchId: branch.id, body: parsed.data, idempotencyKey: crypto.randomUUID() },
-      {
-        onSuccess: () => setEditing(false),
-        onError: (error) => {
-          onError(errorMessage(error, 'Gagal memperbarui cabang.'))
-        },
-      },
-    )
-  }
-
-  if (editing) {
-    return (
-      <li className="rounded-lg border p-3">
-        <form onSubmit={handleSave} className="grid gap-3 sm:grid-cols-[1fr_10rem_auto]">
-          <Input
-            aria-label="Nama cabang"
-            value={name}
-            onChange={(event) => setName(event.target.value)}
-            disabled={updateBranchMutation.isPending}
-          />
-          <Input
-            aria-label="Kode cabang"
-            value={code}
-            onChange={(event) => setCode(event.target.value)}
-            disabled={updateBranchMutation.isPending}
-          />
-          <div className="flex gap-2">
-            <Button type="submit" size="sm" disabled={updateBranchMutation.isPending}>
-              Simpan
-            </Button>
-            <Button
-              type="button"
-              size="sm"
-              variant="outline"
-              onClick={() => {
-                setName(branch.name)
-                setCode(branch.code)
-                setEditing(false)
-              }}
-            >
-              Batal
-            </Button>
-          </div>
-        </form>
-      </li>
-    )
-  }
-
-  return (
-    <li className="flex flex-wrap items-center justify-between gap-2 rounded-lg border p-3">
-      <div className="flex flex-col gap-0.5">
-        <span className="font-medium">{branch.name}</span>
-        <span className="font-mono text-xs text-muted-foreground">{branch.code}</span>
-      </div>
-      {canEdit ? (
-        <Button type="button" variant="outline" size="sm" onClick={() => setEditing(true)}>
-          Ubah
-        </Button>
-      ) : null}
-    </li>
-  )
-}
-
-function BranchesCard({
-  branches,
-  canEdit,
-  onError,
-}: {
-  branches: WorkspaceBranchSummary[]
-  canEdit: boolean
-  onError: (message: string | null) => void
-}) {
-  const createBranchMutation = useCreateBranch()
+function BranchesTab({ branches }: { branches: WorkspaceBranchSummary[] }) {
   const [name, setName] = useState('')
   const [code, setCode] = useState('')
+  const [editing, setEditing] = useState<WorkspaceBranchSummary | null>(null)
+  const [editName, setEditName] = useState('')
+  const [editCode, setEditCode] = useState('')
+  const [branchError, setBranchError] = useState<string | null>(null)
+  const [editBranchError, setEditBranchError] = useState<string | null>(null)
 
-  function handleCreate(event: FormEvent<HTMLFormElement>) {
+  const createMutation = useCreateBranch()
+  const updateMutation = useUpdateBranch()
+
+  async function handleCreate(event: React.FormEvent<HTMLFormElement>) {
     event.preventDefault()
-    onError(null)
-    const parsed = workspaceBranchBodySchema.safeParse({ name, code })
-    if (!parsed.success) {
-      onError(parsed.error.issues[0]?.message ?? 'Data cabang baru tidak valid.')
+    setBranchError(null)
+    if (!name.trim() || !code.trim()) {
+      setBranchError('Nama dan kode cabang wajib diisi.')
       return
     }
-    createBranchMutation.mutate(
-      { body: parsed.data, idempotencyKey: crypto.randomUUID() },
-      {
-        onSuccess: () => {
-          setName('')
-          setCode('')
-        },
-        onError: (error) => {
-          onError(errorMessage(error, 'Gagal menambahkan cabang baru.'))
-        },
-      },
-    )
+    try {
+      await createMutation.mutateAsync({ body: { name: name.trim(), code: code.trim() } })
+      setName('')
+      setCode('')
+    } catch (error) {
+      setBranchError(error instanceof Error ? error.message : 'Gagal menambah cabang.')
+    }
+  }
+
+  async function handleUpdate(event: React.FormEvent<HTMLFormElement>) {
+    event.preventDefault()
+    if (!editing) return
+    setEditBranchError(null)
+    try {
+      await updateMutation.mutateAsync({
+        branchId: editing.id,
+        body: { name: editName.trim(), code: editCode.trim() },
+      })
+      setEditing(null)
+    } catch (error) {
+      setEditBranchError(error instanceof Error ? error.message : 'Gagal memperbarui cabang.')
+    }
   }
 
   return (
-    <Card>
-      <CardHeader>
-        <CardTitle>Cabang aktif</CardTitle>
-        <CardDescription>Daftar cabang yang terisolasi pada ruang kerja aktif ini.</CardDescription>
-      </CardHeader>
-      <CardContent className="flex flex-col gap-4">
-        {branches.length === 0 ? (
-          <p className="text-sm text-muted-foreground">Belum ada cabang terdaftar.</p>
-        ) : (
-          <ul className="flex flex-col gap-2">
-            {branches.map((branch) => (
-              <BranchRow key={branch.id} branch={branch} canEdit={canEdit} onError={onError} />
-            ))}
-          </ul>
-        )}
-        {canEdit ? (
-          <form
-            onSubmit={handleCreate}
-            className="grid gap-3 border-t pt-4 sm:grid-cols-[1fr_10rem_auto]"
-          >
-            <div className="flex flex-col gap-1.5">
-              <Label htmlFor="branch-create-name">Nama cabang baru</Label>
-              <Input
-                id="branch-create-name"
-                value={name}
-                onChange={(event) => setName(event.target.value)}
-                placeholder="Cabang Selatan"
-                disabled={createBranchMutation.isPending}
-              />
-            </div>
-            <div className="flex flex-col gap-1.5">
-              <Label htmlFor="branch-create-code">Kode cabang</Label>
-              <Input
-                id="branch-create-code"
-                value={code}
-                onChange={(event) => setCode(event.target.value)}
-                placeholder="SLT-01"
-                disabled={createBranchMutation.isPending}
-              />
-            </div>
-            <div className="flex items-end">
-              <Button type="submit" disabled={createBranchMutation.isPending}>
-                {createBranchMutation.isPending ? 'Menambah…' : 'Tambah cabang'}
-              </Button>
-            </div>
-          </form>
-        ) : null}
-      </CardContent>
-    </Card>
-  )
-}
-
-function CreateWorkspaceCard({ onError }: { onError: (message: string | null) => void }) {
-  const createMutation = useCreateWorkspace()
-  const [name, setName] = useState('')
-  const [slug, setSlug] = useState('')
-  const [timezone, setTimezone] = useState('Asia/Jakarta')
-
-  function handleSubmit(event: FormEvent<HTMLFormElement>) {
-    event.preventDefault()
-    onError(null)
-    const parsed = workspaceCreateBodySchema.safeParse({
-      name,
-      slug,
-      currency: 'IDR',
-      timezone,
-      business_hours: {},
-    })
-    if (!parsed.success) {
-      onError(parsed.error.issues[0]?.message ?? 'Data ruang kerja baru tidak valid.')
-      return
-    }
-    createMutation.mutate(
-      { body: parsed.data, idempotencyKey: crypto.randomUUID() },
-      {
-        onSuccess: () => {
-          setName('')
-          setSlug('')
-        },
-        onError: (error) => {
-          onError(errorMessage(error, 'Gagal membuat ruang kerja baru.'))
-        },
-      },
-    )
-  }
-
-  return (
-    <Card>
-      <CardHeader>
-        <CardTitle>Buat ruang kerja baru</CardTitle>
-        <CardDescription>
-          Ruang kerja baru menggunakan mata uang IDR dan mengisolasi seluruh data cabang.
-        </CardDescription>
-      </CardHeader>
-      <CardContent>
-        <form onSubmit={handleSubmit} className="grid gap-4 sm:grid-cols-2">
-          <div className="flex flex-col gap-1.5">
-            <Label htmlFor="workspace-create-name">Nama ruang kerja</Label>
-            <Input
-              id="workspace-create-name"
-              value={name}
-              onChange={(event) => setName(event.target.value)}
-              placeholder="Toko Nusantara"
-              disabled={createMutation.isPending}
-            />
-          </div>
-          <div className="flex flex-col gap-1.5">
-            <Label htmlFor="workspace-create-slug">Pengenal URL</Label>
-            <Input
-              id="workspace-create-slug"
-              value={slug}
-              onChange={(event) => setSlug(event.target.value)}
-              placeholder="toko-nusantara"
-              autoComplete="off"
-              disabled={createMutation.isPending}
-            />
-          </div>
-          <div className="flex flex-col gap-1.5">
-            <Label htmlFor="workspace-create-timezone">Zona waktu</Label>
-            <Input
-              id="workspace-create-timezone"
-              value={timezone}
-              onChange={(event) => setTimezone(event.target.value)}
-              disabled={createMutation.isPending}
-            />
-          </div>
-          <div className="flex flex-col gap-1.5">
-            <Label htmlFor="workspace-create-currency">Mata uang</Label>
-            <Input id="workspace-create-currency" value="IDR" disabled />
-          </div>
-          <div className="sm:col-span-2">
-            <Button type="submit" disabled={createMutation.isPending}>
-              {createMutation.isPending ? 'Membuat…' : 'Buat ruang kerja'}
-            </Button>
-          </div>
-        </form>
-      </CardContent>
-    </Card>
-  )
-}
-
-function MembersAndOwnershipCard({
-  workspace,
-  isOwner,
-  enabled,
-  onError,
-}: {
-  workspace: WorkspaceDetail
-  isOwner: boolean
-  enabled: boolean
-  onError: (message: string | null) => void
-}) {
-  const membersQuery = useWorkspaceMembers(enabled)
-  const transferMutation = useTransferOwnership()
-  const archiveMutation = useArchiveCurrentWorkspace()
-  const [targetUserId, setTargetUserId] = useState('')
-
-  function handleTransfer(event: FormEvent<HTMLFormElement>) {
-    event.preventDefault()
-    onError(null)
-    const parsedId = workspaceIdSchema.safeParse(targetUserId.trim())
-    if (!parsedId.success) {
-      onError('Masukkan ID pengguna pemilik baru dalam format UUID yang valid.')
-      return
-    }
-    transferMutation.mutate(
-      {
-        body: { new_owner_user_id: parsedId.data, expected_version: workspace.version },
-        idempotencyKey: crypto.randomUUID(),
-      },
-      {
-        onSuccess: () => setTargetUserId(''),
-        onError: (error) => {
-          onError(errorMessage(error, 'Gagal memindahkan kepemilikan ruang kerja.'))
-        },
-      },
-    )
-  }
-
-  function handleArchive() {
-    onError(null)
-    archiveMutation.mutate(
-      { body: { expected_version: workspace.version }, idempotencyKey: crypto.randomUUID() },
-      {
-        onError: (error) => {
-          onError(errorMessage(error, 'Gagal mengarsipkan ruang kerja.'))
-        },
-      },
-    )
-  }
-
-  return (
-    <div className="flex flex-col gap-6">
+    <div className="space-y-4">
       <Card>
         <CardHeader>
-          <CardTitle>Anggota ruang kerja</CardTitle>
-          <CardDescription>Daftar akun yang memiliki akses ke ruang kerja aktif.</CardDescription>
+          <CardTitle className="text-lg">Tambah cabang</CardTitle>
+          <CardDescription>Catat lokasi atau gerai fisik di dalam bisnis Anda.</CardDescription>
         </CardHeader>
         <CardContent>
-          {membersQuery.isLoading ? (
-            <p role="status" className="text-sm text-muted-foreground">
-              Memuat daftar anggota…
-            </p>
-          ) : membersQuery.error ? (
-            <Alert variant="destructive">
-              <AlertTitle>Gagal memuat daftar anggota</AlertTitle>
-              <AlertDescription className="flex flex-wrap items-center justify-between gap-2">
-                <span>
-                  {errorMessage(membersQuery.error, 'Daftar anggota belum dapat dimuat.')}
-                </span>
-                <Button
-                  type="button"
-                  variant="outline"
-                  size="sm"
-                  onClick={() => membersQuery.refetch()}
-                >
-                  Coba lagi
-                </Button>
-              </AlertDescription>
-            </Alert>
-          ) : !membersQuery.data || membersQuery.data.items.length === 0 ? (
-            <p className="text-sm text-muted-foreground">Belum ada anggota lain.</p>
-          ) : (
-            <ul className="flex flex-col gap-2">
-              {membersQuery.data.items.map((member) => (
-                <li
-                  key={member.id}
-                  className="flex flex-wrap items-center justify-between gap-2 rounded-lg border p-3"
-                >
-                  <div className="flex flex-col gap-0.5">
-                    <span className="font-medium">{member.email}</span>
-                    <span className="font-mono text-xs text-muted-foreground">
-                      {member.user_id}
-                    </span>
-                  </div>
-                  <div className="flex items-center gap-2">
-                    <Badge variant="secondary">{member.role}</Badge>
-                    <Badge variant="outline">{member.status}</Badge>
-                  </div>
-                </li>
-              ))}
-            </ul>
+          <form
+            onSubmit={(event) => void handleCreate(event)}
+            className="grid grid-cols-1 gap-3 sm:grid-cols-[1fr_1fr_auto] sm:items-end"
+          >
+            <div className="space-y-1.5">
+              <Label htmlFor="branch-name">Nama cabang</Label>
+              <Input
+                id="branch-name"
+                value={name}
+                onChange={(event) => setName(event.target.value)}
+                placeholder="Contoh: Cabang Kemang"
+                className="h-9"
+              />
+            </div>
+            <div className="space-y-1.5">
+              <Label htmlFor="branch-code">Kode cabang</Label>
+              <Input
+                id="branch-code"
+                value={code}
+                onChange={(event) => setCode(event.target.value)}
+                placeholder="Contoh: KMG-01"
+                className="h-9 font-mono"
+              />
+            </div>
+            <Button
+              type="submit"
+              className="h-9 rounded-lg px-4"
+              disabled={createMutation.isPending}
+            >
+              {createMutation.isPending ? (
+                <Loader2 aria-hidden="true" className="mr-2 size-4 animate-spin" />
+              ) : (
+                <Plus aria-hidden="true" className="mr-2 size-4" />
+              )}
+              Tambah cabang
+            </Button>
+          </form>
+          {branchError && (
+            <div
+              role="alert"
+              className="mt-4 flex items-center gap-2 rounded-lg bg-red-50 px-4 py-3 text-sm text-red-900 dark:bg-red-950/50 dark:text-red-100"
+            >
+              <AlertTriangle aria-hidden="true" className="size-4 shrink-0 text-red-700 dark:text-red-300" />
+              <span>{branchError}</span>
+            </div>
           )}
         </CardContent>
       </Card>
 
-      {isOwner ? (
-        <Card>
-          <CardHeader>
-            <CardTitle>Transfer kepemilikan dan arsip</CardTitle>
-            <CardDescription>
-              Tindakan ini hanya tersedia untuk pemilik ruang kerja aktif.
-            </CardDescription>
-          </CardHeader>
-          <CardContent className="flex flex-col gap-6">
-            <form
-              onSubmit={handleTransfer}
-              className="flex flex-col gap-3 sm:flex-row sm:items-end"
-            >
-              <div className="flex flex-1 flex-col gap-1.5">
-                <Label htmlFor="ownership-transfer-user-id">ID pengguna pemilik baru</Label>
-                <Input
-                  id="ownership-transfer-user-id"
-                  value={targetUserId}
-                  onChange={(event) => setTargetUserId(event.target.value)}
-                  placeholder="UUID anggota aktif"
-                  disabled={transferMutation.isPending}
-                />
-              </div>
-              <Button type="submit" variant="outline" disabled={transferMutation.isPending}>
-                {transferMutation.isPending ? 'Memindahkan…' : 'Transfer kepemilikan'}
-              </Button>
-            </form>
-
-            <div className="flex flex-wrap items-center justify-between gap-3 border-t pt-4">
-              <p className="text-sm text-muted-foreground">
-                Mengarsipkan ruang kerja mencabut semua sesi aktif yang terhubung.
+      <Card>
+        <CardHeader>
+          <CardTitle className="text-lg">Daftar cabang</CardTitle>
+          <CardDescription>{branches.length} cabang terdaftar</CardDescription>
+        </CardHeader>
+        <CardContent>
+          {branches.length === 0 ? (
+            <div className="py-8 text-center text-sm text-muted-foreground">
+              <Store aria-hidden="true" className="mx-auto mb-2 size-6 text-muted-foreground" />
+              <p className="font-medium text-foreground">Belum ada cabang tambahan</p>
+              <p className="mt-1">
+                Gunakan formulir Tambah cabang di atas bila bisnis beroperasi di lebih dari satu
+                lokasi.
               </p>
-              <AlertDialog>
-                <AlertDialogTrigger asChild>
-                  <Button type="button" variant="destructive" disabled={archiveMutation.isPending}>
-                    Arsipkan ruang kerja
-                  </Button>
-                </AlertDialogTrigger>
-                <AlertDialogContent>
-                  <AlertDialogHeader>
-                    <AlertDialogTitle>Arsipkan ruang kerja ini?</AlertDialogTitle>
-                    <AlertDialogDescription>
-                      Ruang kerja {workspace.name} akan diarsipkan dan seluruh sesi aktif dicabut.
-                    </AlertDialogDescription>
-                  </AlertDialogHeader>
-                  <AlertDialogFooter>
-                    <AlertDialogCancel>Batal</AlertDialogCancel>
-                    <AlertDialogAction variant="destructive" onClick={handleArchive}>
-                      Ya, arsipkan
-                    </AlertDialogAction>
-                  </AlertDialogFooter>
-                </AlertDialogContent>
-              </AlertDialog>
             </div>
-          </CardContent>
-        </Card>
-      ) : null}
+          ) : (
+            <div className="divide-y divide-border">
+              {branches.map((branch) => (
+                <div
+                  key={branch.id}
+                  className="flex flex-wrap items-center justify-between gap-3 py-3.5 first:pt-0 last:pb-0"
+                >
+                  <div className="flex min-w-0 items-center gap-3">
+                    <Store aria-hidden="true" className="size-4 shrink-0 text-muted-foreground" />
+                    <div className="min-w-0">
+                      <p className="font-medium text-foreground">{branch.name}</p>
+                      <p className="font-mono text-xs text-muted-foreground">{branch.code}</p>
+                    </div>
+                  </div>
+                  <Button
+                    type="button"
+                    variant="outline"
+                    size="sm"
+                    className="h-8 rounded-lg"
+                    onClick={() => {
+                      setEditing(branch)
+                      setEditName(branch.name)
+                      setEditCode(branch.code)
+                      setEditBranchError(null)
+                    }}
+                  >
+                    Ubah
+                  </Button>
+                </div>
+              ))}
+            </div>
+          )}
+        </CardContent>
+      </Card>
+
+      <Dialog
+        open={editing !== null}
+        onOpenChange={(open) => {
+          if (!open) {
+            setEditing(null)
+            setEditBranchError(null)
+          }
+        }}
+      >
+        <DialogContent className={DIALOG_CONTENT_CLASS}>
+          <DialogHeader>
+            <DialogTitle>Ubah cabang</DialogTitle>
+            <DialogDescription>Perbarui nama atau kode cabang aktif.</DialogDescription>
+          </DialogHeader>
+          <form onSubmit={(event) => void handleUpdate(event)} className="space-y-4">
+            <div className="space-y-1.5">
+              <Label htmlFor="edit-branch-name">Nama cabang</Label>
+              <Input
+                id="edit-branch-name"
+                value={editName}
+                onChange={(event) => setEditName(event.target.value)}
+                className="h-9"
+                required
+              />
+            </div>
+            <div className="space-y-1.5">
+              <Label htmlFor="edit-branch-code">Kode cabang</Label>
+              <Input
+                id="edit-branch-code"
+                value={editCode}
+                onChange={(event) => setEditCode(event.target.value)}
+                className="h-9 font-mono"
+                required
+              />
+            </div>
+            {editBranchError && (
+              <div
+                role="alert"
+                className="flex items-center gap-2 rounded-lg bg-red-50 px-3 py-2.5 text-sm text-red-900 dark:bg-red-950/50 dark:text-red-100"
+              >
+                <AlertTriangle aria-hidden="true" className="size-4 shrink-0 text-red-700 dark:text-red-300" />
+                <span>{editBranchError}</span>
+              </div>
+            )}
+            <DialogFooter className={DIALOG_FOOTER_CLASS}>
+              <Button
+                type="button"
+                variant="outline"
+                className="h-9 rounded-lg border-[#d1d5db] dark:border-[#4b453e]"
+                onClick={() => {
+                  setEditing(null)
+                  setEditBranchError(null)
+                }}
+              >
+                Batal
+              </Button>
+              <Button type="submit" className="h-9 rounded-lg" disabled={updateMutation.isPending}>
+                Simpan cabang
+              </Button>
+            </DialogFooter>
+          </form>
+        </DialogContent>
+      </Dialog>
     </div>
   )
 }
 
 export function WorkspacePage() {
-  const workspaceQuery = useCurrentWorkspace()
-  const [actionError, setActionError] = useState<string | null>(null)
-  const [activeTab, setActiveTab] = useState('overview')
+  const [activeTab, setActiveTab] = useState<'profile' | 'branches' | 'isolation'>('profile')
+  const [archiveOpen, setArchiveOpen] = useState(false)
+  const [archiveError, setArchiveError] = useState<string | null>(null)
+  const [auditError, setAuditError] = useState<string | null>(null)
 
-  if (workspaceQuery.isLoading) {
+  const workspaceQuery = useCurrentWorkspace()
+  const profileQuery = useBusinessProfile()
+  const isolationQuery = useIsolationStatus()
+  const auditMutation = useRunIsolationAudit()
+  const archiveMutation = useArchiveCurrentWorkspace()
+
+  const workspace = workspaceQuery.data
+  const profile = profileQuery.data
+  const isolation = isolationQuery.data
+
+  async function reloadAll() {
+    setAuditError(null)
+    await Promise.all([
+      workspaceQuery.refetch(),
+      profileQuery.refetch(),
+      isolationQuery.refetch(),
+    ])
+  }
+
+  async function handleRunAudit() {
+    setAuditError(null)
+    try {
+      await auditMutation.mutateAsync({ body: { dry_run: false } })
+    } catch (error) {
+      setAuditError(
+        error instanceof Error ? error.message : 'Gagal menjalankan verifikasi isolasi.',
+      )
+    }
+  }
+
+  async function handleArchive() {
+    if (!workspace) return
+    setArchiveError(null)
+    try {
+      await archiveMutation.mutateAsync({ body: { expected_version: workspace.version } })
+    } catch (error) {
+      setArchiveError(error instanceof Error ? error.message : 'Gagal mengarsipkan bisnis.')
+    }
+  }
+
+  if (profileQuery.isLoading || workspaceQuery.isLoading) {
     return (
-      <main className="flex flex-1 flex-col items-center justify-center py-12">
-        <Loader2 className="size-6 animate-spin text-primary" aria-hidden="true" />
-        <p role="status">Memuat ruang kerja…</p>
+      <main className="flex flex-1 flex-col items-center justify-center gap-3 py-16">
+        <Loader2 aria-hidden="true" className="size-6 animate-spin text-muted-foreground" />
+        <p className="text-sm text-muted-foreground">Memuat profil bisnis...</p>
       </main>
     )
   }
 
-  if (workspaceQuery.error || !workspaceQuery.data) {
+  if (profileQuery.isError || !profile) {
     return (
       <main className="flex-1 p-6">
         <div className="mx-auto max-w-4xl">
-          <Alert variant="destructive">
-            <AlertTitle>Gagal memuat ruang kerja</AlertTitle>
-            <AlertDescription className="flex flex-wrap items-center justify-between gap-2">
-              <span>
-                {errorMessage(workspaceQuery.error, 'Tidak dapat memuat detail ruang kerja aktif.')}
-              </span>
+          <Alert className="border-red-700/30 bg-red-50 text-red-900 dark:border-red-500/40 dark:bg-red-950/50 dark:text-red-100">
+            <ShieldAlert aria-hidden="true" className="size-4 text-red-700 dark:text-red-300" />
+            <AlertTitle>Akses bisnis tidak tersedia</AlertTitle>
+            <AlertDescription className="space-y-3">
+              <p>{localizeAccessError(profileQuery.error)}</p>
               <Button
                 type="button"
                 variant="outline"
                 size="sm"
-                onClick={() => workspaceQuery.refetch()}
+                className="h-9 rounded-lg"
+                onClick={() => void reloadAll()}
               >
                 Coba lagi
               </Button>
@@ -652,81 +606,328 @@ export function WorkspacePage() {
     )
   }
 
-  const workspace = workspaceQuery.data
-  const canEdit = workspace.membership_role === 'owner' || workspace.membership_role === 'admin'
-  const isOwner = workspace.membership_role === 'owner'
+  const verified = profile.ownership_status === 'verified'
 
   return (
     <main className="flex-1 p-6">
       <div className="mx-auto flex max-w-4xl flex-col gap-6">
-        <header className="flex flex-wrap items-start justify-between gap-4">
-          <div className="flex flex-col gap-2">
-            <div className="flex flex-wrap items-center gap-2">
-              <h1 className="type-page-heading">{workspace.name}</h1>
-              <Badge>{workspace.status}</Badge>
-              <Badge variant="secondary">{workspace.membership_role}</Badge>
-              <Badge variant="outline">v{workspace.version}</Badge>
-            </div>
-            <p className="text-sm text-muted-foreground">
-              <span className="font-mono">{workspace.slug}</span> · {workspace.currency} ·{' '}
-              {workspace.timezone}
-            </p>
-          </div>
-          <Button asChild variant="outline">
-            <Link href="/workspaces/switch">
-              <ArrowRightLeft aria-hidden="true" />
-              Ganti ruang kerja
-            </Link>
-          </Button>
-        </header>
-
-        {actionError ? (
-          <Alert variant="destructive">
-            <AlertTitle>Permintaan tidak dapat diproses</AlertTitle>
-            <AlertDescription>{actionError}</AlertDescription>
-          </Alert>
-        ) : null}
-
-        <SelectWorkspaceCard onError={setActionError} />
+        <PageHeader
+          title={profile.business_name}
+          description="Bisnis Saya · Kelola profil bisnis tunggal, cabang, dan verifikasi isolasi data."
+          actions={
+            <>
+              <span
+                className={
+                  verified
+                    ? 'inline-flex items-center gap-1.5 text-sm font-medium text-emerald-800 dark:text-emerald-300'
+                    : 'inline-flex items-center gap-1.5 text-sm font-medium text-red-700 dark:text-red-300'
+                }
+              >
+                <span
+                  aria-hidden="true"
+                  className={
+                    verified
+                      ? 'size-2 rounded-full bg-emerald-600 dark:bg-emerald-400'
+                      : 'size-2 rounded-full bg-red-600 dark:bg-red-400'
+                  }
+                />
+                {verified ? 'Terverifikasi' : 'Dikarantina'}
+              </span>
+              <span
+                className="font-mono text-xs text-muted-foreground tabular-nums"
+                data-testid="business-version-badge"
+              >
+                v{profile.version}
+              </span>
+              <Button
+                type="button"
+                variant="outline"
+                size="sm"
+                className="h-9 rounded-lg"
+                onClick={() => void reloadAll()}
+                disabled={profileQuery.isFetching || isolationQuery.isFetching}
+              >
+                <RefreshCw
+                  aria-hidden="true"
+                  className={
+                    profileQuery.isFetching || isolationQuery.isFetching
+                      ? 'mr-2 size-4 animate-spin'
+                      : 'mr-2 size-4'
+                  }
+                />
+                Muat ulang
+              </Button>
+            </>
+          }
+        />
 
         <Tabs
           value={activeTab}
-          onValueChange={(value) => {
-            setActionError(null)
-            setActiveTab(value)
-          }}
+          onValueChange={(value) => setActiveTab(value as 'profile' | 'branches' | 'isolation')}
+          className="space-y-4"
         >
-          <TabsList>
-            <TabsTrigger value="overview">Cabang & pengaturan</TabsTrigger>
-            <TabsTrigger value="members">Anggota</TabsTrigger>
-            <TabsTrigger value="create">Buat ruang kerja</TabsTrigger>
+          <TabsList className="grid w-full grid-cols-3 rounded-lg bg-muted p-1 sm:inline-flex sm:w-auto sm:self-start sm:overflow-visible group-data-horizontal/tabs:h-auto">
+            <TabsTrigger
+              value="profile"
+              data-testid="tab-profile"
+              className="h-9 min-w-0 flex-none rounded-md px-2 text-xs whitespace-nowrap text-muted-foreground after:hidden sm:px-3.5 sm:text-sm data-[state=active]:bg-background data-[state=active]:text-foreground data-[state=active]:shadow-sm"
+            >
+              <Building2 aria-hidden="true" className="mr-1 size-3.5 shrink-0 sm:mr-1.5 sm:size-4" />
+              <span>
+                Profil<span className="hidden sm:inline"> Bisnis</span>
+              </span>
+            </TabsTrigger>
+            <TabsTrigger
+              value="branches"
+              data-testid="tab-branches"
+              className="h-9 min-w-0 flex-none rounded-md px-2 text-xs whitespace-nowrap text-muted-foreground after:hidden sm:px-3.5 sm:text-sm data-[state=active]:bg-background data-[state=active]:text-foreground data-[state=active]:shadow-sm"
+            >
+              <Store aria-hidden="true" className="mr-1 size-3.5 shrink-0 sm:mr-1.5 sm:size-4" />
+              <span>Cabang</span>
+            </TabsTrigger>
+            <TabsTrigger
+              value="isolation"
+              data-testid="tab-isolation"
+              className="h-9 min-w-0 flex-none rounded-md px-2 text-xs whitespace-nowrap text-muted-foreground after:hidden sm:px-3.5 sm:text-sm data-[state=active]:bg-background data-[state=active]:text-foreground data-[state=active]:shadow-sm"
+            >
+              <ShieldCheck aria-hidden="true" className="mr-1 size-3.5 shrink-0 sm:mr-1.5 sm:size-4" />
+              <span>
+                Isolasi<span className="hidden sm:inline"> & Keamanan</span>
+              </span>
+            </TabsTrigger>
           </TabsList>
-          <TabsContent value="overview" className="mt-4 flex flex-col gap-6">
-            <BranchesCard
-              branches={workspace.branches}
-              canEdit={canEdit}
-              onError={setActionError}
-            />
-            <ProfileSettingsCard
-              key={`${workspace.id}-${workspace.version}`}
-              workspace={workspace}
-              canEdit={canEdit}
-              onError={setActionError}
+
+          <TabsContent value="profile">
+            <BusinessProfileForm
+              key={`${profile.business_id}-${profile.version}`}
+              profile={profile}
+              onReload={reloadAll}
             />
           </TabsContent>
-          <TabsContent value="members" className="mt-4">
-            <MembersAndOwnershipCard
-              workspace={workspace}
-              isOwner={isOwner}
-              enabled={activeTab === 'members'}
-              onError={setActionError}
-            />
+
+          <TabsContent value="branches">
+            <BranchesTab branches={workspace?.branches ?? []} />
           </TabsContent>
-          <TabsContent value="create" className="mt-4">
-            <CreateWorkspaceCard onError={setActionError} />
+
+          <TabsContent value="isolation" className="space-y-4">
+            <Card>
+              <CardHeader className="flex flex-col gap-3 sm:flex-row sm:items-start sm:justify-between">
+                <div>
+                  <CardTitle className="text-lg">Status isolasi & kepemilikan</CardTitle>
+                  <CardDescription>
+                    Satu akun pemilik terikat pada tepat satu bisnis. Konflik historis dikarantina
+                    tanpa menghapus transaksi lama.
+                  </CardDescription>
+                </div>
+                <Button
+                  type="button"
+                  size="sm"
+                  className="h-9 shrink-0 rounded-lg px-4"
+                  onClick={() => void handleRunAudit()}
+                  disabled={auditMutation.isPending}
+                >
+                  {auditMutation.isPending ? (
+                    <Loader2 aria-hidden="true" className="mr-2 size-4 animate-spin" />
+                  ) : (
+                    <ShieldCheck aria-hidden="true" className="mr-2 size-4" />
+                  )}
+                  Verifikasi isolasi
+                </Button>
+              </CardHeader>
+              <CardContent className="space-y-4">
+                {auditError && (
+                  <div
+                    role="alert"
+                    className="flex items-center gap-2 rounded-lg bg-red-50 px-4 py-3 text-sm text-red-900 dark:bg-red-950/50 dark:text-red-100"
+                  >
+                    <ShieldAlert
+                      aria-hidden="true"
+                      className="size-4 shrink-0 text-red-700 dark:text-red-300"
+                    />
+                    <span>{auditError}</span>
+                  </div>
+                )}
+
+                {isolationQuery.isLoading ? (
+                  <div className="flex items-center justify-center gap-2 py-8 text-sm text-muted-foreground">
+                    <Loader2 aria-hidden="true" className="size-4 animate-spin" />
+                    <span>Memuat status isolasi...</span>
+                  </div>
+                ) : isolationQuery.isError || !isolation ? (
+                  <div
+                    role="alert"
+                    className="flex items-start gap-2.5 rounded-lg bg-red-50 px-4 py-3.5 text-sm text-red-900 dark:bg-red-950/50 dark:text-red-100"
+                  >
+                    <ShieldAlert
+                      aria-hidden="true"
+                      className="mt-0.5 size-4 shrink-0 text-red-700 dark:text-red-300"
+                    />
+                    <div className="space-y-2.5">
+                      <p className="font-medium">Gagal memuat status isolasi</p>
+                      <p>
+                        {isolationQuery.error instanceof Error
+                          ? isolationQuery.error.message
+                          : 'Status keamanan tidak dapat diverifikasi saat ini.'}
+                      </p>
+                      <Button
+                        type="button"
+                        variant="outline"
+                        size="sm"
+                        className="h-8 rounded-lg"
+                        onClick={() => void isolationQuery.refetch()}
+                      >
+                        Coba lagi
+                      </Button>
+                    </div>
+                  </div>
+                ) : (
+                  <>
+                    <dl className="grid grid-cols-2 gap-y-4 border-y border-border py-4 lg:grid-cols-4 lg:divide-x lg:divide-border">
+                      <div className="lg:pr-6">
+                        <dt className="text-xs text-muted-foreground">Status kepemilikan</dt>
+                        <dd
+                          className="mt-1 font-sans text-lg font-semibold tabular-nums text-foreground"
+                          data-testid="isolation-ownership-status"
+                        >
+                          {isolation.ownership_status === 'verified'
+                            ? 'Terverifikasi'
+                            : isolation.ownership_status === 'quarantined'
+                              ? 'Dikarantina'
+                              : 'Belum disiapkan'}
+                        </dd>
+                      </div>
+                      <div className="lg:px-6">
+                        <dt className="text-xs text-muted-foreground">Lapisan isolasi aktif</dt>
+                        <dd
+                          className="mt-1 font-sans text-lg font-semibold tabular-nums text-foreground"
+                          data-testid="isolation-rls-count"
+                        >
+                          {isolation.rls_tables_active}
+                        </dd>
+                      </div>
+                      <div className="lg:px-6">
+                        <dt className="text-xs text-muted-foreground">Pesanan tersimpan</dt>
+                        <dd
+                          className="mt-1 font-sans text-lg font-semibold tabular-nums text-foreground"
+                          data-testid="isolation-orders-count"
+                        >
+                          {isolation.historical_orders_count}
+                        </dd>
+                      </div>
+                      <div className="lg:pl-6">
+                        <dt className="text-xs text-muted-foreground">Transaksi keuangan</dt>
+                        <dd
+                          className="mt-1 font-sans text-lg font-semibold tabular-nums text-foreground"
+                          data-testid="isolation-transactions-count"
+                        >
+                          {isolation.historical_transactions_count}
+                        </dd>
+                      </div>
+                    </dl>
+
+                    {isolation.conflicts.length > 0 ? (
+                      <div
+                        role="alert"
+                        className="flex items-start gap-2.5 rounded-lg bg-red-50 px-4 py-3 text-sm text-red-900 dark:bg-red-950/50 dark:text-red-100"
+                      >
+                        <ShieldAlert
+                          aria-hidden="true"
+                          className="mt-0.5 size-4 shrink-0 text-red-700 dark:text-red-300"
+                        />
+                        <div>
+                          <p className="font-medium">Konflik kepemilikan dikarantina</p>
+                          <p className="mt-0.5">
+                            {isolation.conflicts.length} konflik terdeteksi. Hubungi dukungan
+                            platform untuk tinjauan manual. Data historis tetap utuh.
+                          </p>
+                        </div>
+                      </div>
+                    ) : (
+                      <div className="flex items-start gap-2.5 rounded-lg bg-emerald-50 px-4 py-3 text-sm text-emerald-950 dark:bg-emerald-950/40 dark:text-emerald-100">
+                        <ShieldCheck
+                          aria-hidden="true"
+                          className="mt-0.5 size-4 shrink-0 text-emerald-700 dark:text-emerald-300"
+                        />
+                        <div>
+                          <p className="font-medium">Tidak ada konflik kepemilikan</p>
+                          <p className="mt-0.5">
+                            Kepemilikan tunggal valid dan isolasi data aktif tanpa kebocoran lintas
+                            akun.
+                          </p>
+                        </div>
+                      </div>
+                    )}
+                  </>
+                )}
+              </CardContent>
+            </Card>
+
+            <Card>
+              <CardHeader>
+                <CardTitle className="text-lg">Zona bahaya</CardTitle>
+                <CardDescription>
+                  Pengarsipan menonaktifkan akses bisnis dan mencabut seluruh sesi aktif segera.
+                </CardDescription>
+              </CardHeader>
+              <CardContent>
+                <Button
+                  type="button"
+                  variant="outline"
+                  className="h-9 rounded-lg border-red-700/40 text-red-700 hover:bg-red-50 hover:text-red-800 dark:border-red-500/50 dark:text-red-300 dark:hover:bg-red-950/60"
+                  onClick={() => {
+                    setArchiveError(null)
+                    setArchiveOpen(true)
+                  }}
+                >
+                  Arsipkan bisnis
+                </Button>
+              </CardContent>
+            </Card>
           </TabsContent>
         </Tabs>
       </div>
+
+      <Dialog open={archiveOpen} onOpenChange={setArchiveOpen}>
+        <DialogContent className={DIALOG_CONTENT_CLASS}>
+          <DialogHeader>
+            <DialogTitle>Arsipkan {profile.business_name}?</DialogTitle>
+            <DialogDescription>
+              Semua sesi aktif akan dicabut dan Anda akan keluar dari akun. Data transaksi lama
+              tidak dihapus.
+            </DialogDescription>
+          </DialogHeader>
+          {archiveError && (
+            <div
+              role="alert"
+              className="rounded-lg bg-red-50 px-3 py-2.5 text-sm text-red-900 dark:bg-red-950/50 dark:text-red-100"
+            >
+              {archiveError}
+            </div>
+          )}
+          <DialogFooter className={DIALOG_FOOTER_CLASS}>
+            <Button
+              type="button"
+              variant="outline"
+              className="h-9 rounded-lg border-[#d1d5db] dark:border-[#4b453e]"
+              onClick={() => setArchiveOpen(false)}
+              disabled={archiveMutation.isPending}
+            >
+              Batal
+            </Button>
+            <Button
+              type="button"
+              className="h-9 rounded-lg bg-red-700 text-white hover:bg-red-800 dark:bg-red-600 dark:hover:bg-red-700"
+              onClick={() => void handleArchive()}
+              disabled={archiveMutation.isPending}
+            >
+              {archiveMutation.isPending && (
+                <Loader2 aria-hidden="true" className="mr-2 size-4 animate-spin" />
+              )}
+              Konfirmasi arsip
+            </Button>
+          </DialogFooter>
+        </DialogContent>
+      </Dialog>
     </main>
   )
 }

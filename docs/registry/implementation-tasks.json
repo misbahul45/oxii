@@ -4691,10 +4691,12 @@
       "E2E-BIZ-001"
     ],
     "plan": "04-features/FG-04-workspace/IMPLEMENTATION-PLAN.md",
-    "evidence": [],
+    "evidence": [
+      "Implemented on feat/fg04-task-biz-001-business: additive business_ownerships (UNIQUE owner_user_id), 20w unprovisioned HTTP race yields 1 business, cross-user same-tenant race returns 403, user.tenant_id synced, platform ADMIN rejected 403. Docker 81/81 pytest + 4/4 Playwright + 4/4 stakeholder APPROVE."
+    ],
     "sprint": "SaaS",
     "previous_pic": null,
-    "implementation_state": "PLANNED",
+    "implementation_state": "IN_REVIEW",
     "priority": "P0",
     "dependencies": [
       "FG-02"
@@ -4732,10 +4734,12 @@
       "E2E-PRF-001"
     ],
     "plan": "04-features/FG-04-workspace/IMPLEMENTATION-PLAN.md",
-    "evidence": [],
+    "evidence": [
+      "Implemented on feat/fg04-task-biz-001-business: Bisnis Saya UI (no slug switcher, /workspaces/switch redirects, workspace-switch-page.tsx deleted), retired routes return 410, timezone synced to workspace_records(kind=settings), clearTenantCache() wipes stale cache, WCAG 2.2 AA contrast & Bahasa Indonesia copy. Docker 24/24 Vitest + 4/4 Playwright + 4/4 stakeholder APPROVE (UI/UX 8.89/10)."
+    ],
     "sprint": "SaaS",
     "previous_pic": null,
-    "implementation_state": "PLANNED",
+    "implementation_state": "IN_REVIEW",
     "priority": "P0",
     "dependencies": [
       "FG-02"
@@ -4773,10 +4777,12 @@
       "E2E-ISO-001"
     ],
     "plan": "04-features/FG-04-workspace/IMPLEMENTATION-PLAN.md",
-    "evidence": [],
+    "evidence": [
+      "Implemented on feat/fg04-task-biz-001-business: migration f6a8d3e21b40 linear head with symmetric downgrade, conflict quarantine preserves historical orders/transactions, classify_and_sync_ownership runs before idempotency replay on all mutating and audit endpoints, 17-table NOBYPASSRLS + WITH CHECK proof. Docker 81/81 pytest + 4/4 stakeholder APPROVE."
+    ],
     "sprint": "SaaS",
     "previous_pic": null,
-    "implementation_state": "PLANNED",
+    "implementation_state": "IN_REVIEW",
     "priority": "P0",
     "dependencies": [
       "FG-02"
