@@ -205,7 +205,7 @@ class BusinessService:
                         session,
                         tenant_id=tenant.id,
                         user_id=user.id,
-                        role="owner",
+                        role=user.role,
                         status="active",
                     )
                     created_ownership = await self._ownership.create_ownership(
