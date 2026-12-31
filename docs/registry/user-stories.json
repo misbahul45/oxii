@@ -2864,7 +2864,7 @@
     "owner": "Full Stack Engineer",
     "branch": "feat/fg37-task-pln-001-plans",
     "sprint": "SaaS",
-    "status": "NOT_STARTED",
+    "status": "IN_PROGRESS",
     "tests": [
       "UT-PLN-001",
       "IT-PLN-001",
@@ -2872,7 +2872,7 @@
     ],
     "document": "04-features/FG-37-billing/README.md",
     "blockers": [],
-    "evidence": [],
+    "evidence": ["04-features/FG-37-billing/TEST-PLAN.md#task-pln-001"],
     "flow": "UF-PLN-001",
     "task": "TASK-PLN-001"
   },

@@ -2469,6 +2469,387 @@
         "title": "PasswordResetResponse",
         "type": "object"
       },
+      "Plan": {
+        "additionalProperties": false,
+        "properties": {
+          "billing_interval": {
+            "enum": [
+              "MONTHLY",
+              "YEARLY"
+            ],
+            "title": "Billing Interval",
+            "type": "string"
+          },
+          "code": {
+            "maxLength": 80,
+            "pattern": "^\\S+$",
+            "title": "Code",
+            "type": "string"
+          },
+          "description": {
+            "title": "Description",
+            "type": "string"
+          },
+          "effective_at": {
+            "format": "date-time",
+            "title": "Effective At",
+            "type": "string"
+          },
+          "entitlements": {
+            "items": {
+              "$ref": "#/components/schemas/PlanEntitlement"
+            },
+            "title": "Entitlements",
+            "type": "array"
+          },
+          "name": {
+            "title": "Name",
+            "type": "string"
+          },
+          "plan_id": {
+            "format": "uuid",
+            "title": "Plan Id",
+            "type": "string"
+          },
+          "price": {
+            "$ref": "#/components/schemas/PlanPrice"
+          },
+          "status": {
+            "enum": [
+              "ACTIVE",
+              "ARCHIVED"
+            ],
+            "title": "Status",
+            "type": "string"
+          },
+          "trial_duration_days": {
+            "minimum": 0,
+            "title": "Trial Duration Days",
+            "type": "integer"
+          }
+        },
+        "required": [
+          "plan_id",
+          "code",
+          "name",
+          "description",
+          "price",
+          "billing_interval",
+          "trial_duration_days",
+          "status",
+          "effective_at",
+          "entitlements"
+        ],
+        "title": "Plan",
+        "type": "object"
+      },
+      "PlanCatalog": {
+        "additionalProperties": false,
+        "properties": {
+          "items": {
+            "items": {
+              "$ref": "#/components/schemas/PlanEntry"
+            },
+            "title": "Items",
+            "type": "array"
+          }
+        },
+        "required": [
+          "items"
+        ],
+        "title": "PlanCatalog",
+        "type": "object"
+      },
+      "PlanChange": {
+        "additionalProperties": false,
+        "properties": {
+          "confirm": {
+            "title": "Confirm",
+            "type": "boolean"
+          },
+          "effective_at": {
+            "anyOf": [
+              {
+                "format": "date-time",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Effective At"
+          },
+          "entitlement_changes": {
+            "anyOf": [
+              {
+                "items": {
+                  "$ref": "#/components/schemas/PlanEntitlement"
+                },
+                "maxItems": 100,
+                "minItems": 1,
+                "type": "array"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Entitlement Changes"
+          },
+          "expected_version": {
+            "maximum": 2147483646,
+            "minimum": 1,
+            "title": "Expected Version",
+            "type": "integer"
+          },
+          "plan_id": {
+            "format": "uuid",
+            "title": "Plan Id",
+            "type": "string"
+          },
+          "price": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/PlanPrice"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "reason": {
+            "maxLength": 180,
+            "pattern": "\\S",
+            "title": "Reason",
+            "type": "string"
+          }
+        },
+        "required": [
+          "plan_id",
+          "expected_version",
+          "effective_at",
+          "reason",
+          "confirm"
+        ],
+        "title": "PlanChange",
+        "type": "object"
+      },
+      "PlanEntitlement": {
+        "additionalProperties": false,
+        "properties": {
+          "enabled": {
+            "title": "Enabled",
+            "type": "boolean"
+          },
+          "feature_code": {
+            "maxLength": 80,
+            "pattern": "^\\S+$",
+            "title": "Feature Code",
+            "type": "string"
+          },
+          "metric_code": {
+            "anyOf": [
+              {
+                "maxLength": 80,
+                "pattern": "^\\S+$",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Metric Code"
+          },
+          "quota_limit": {
+            "anyOf": [
+              {
+                "pattern": "^[1-9][0-9]{0,11}$",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Quota Limit"
+          },
+          "reset_policy": {
+            "enum": [
+              "NEVER",
+              "BILLING_PERIOD",
+              "MONTHLY",
+              "YEARLY"
+            ],
+            "title": "Reset Policy",
+            "type": "string"
+          }
+        },
+        "required": [
+          "feature_code",
+          "metric_code",
+          "enabled",
+          "quota_limit",
+          "reset_policy"
+        ],
+        "title": "PlanEntitlement",
+        "type": "object"
+      },
+      "PlanEntry": {
+        "additionalProperties": false,
+        "properties": {
+          "current": {
+            "$ref": "#/components/schemas/PlanRevision"
+          },
+          "scheduled": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/PlanRevision"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          }
+        },
+        "required": [
+          "current",
+          "scheduled"
+        ],
+        "title": "PlanEntry",
+        "type": "object"
+      },
+      "PlanHistory": {
+        "additionalProperties": false,
+        "properties": {
+          "items": {
+            "items": {
+              "$ref": "#/components/schemas/PlanRevision"
+            },
+            "title": "Items",
+            "type": "array"
+          }
+        },
+        "required": [
+          "items"
+        ],
+        "title": "PlanHistory",
+        "type": "object"
+      },
+      "PlanPrice": {
+        "additionalProperties": false,
+        "properties": {
+          "amount": {
+            "pattern": "^(0|[1-9][0-9]{0,11})$",
+            "title": "Amount",
+            "type": "string"
+          },
+          "currency": {
+            "const": "IDR",
+            "title": "Currency",
+            "type": "string"
+          }
+        },
+        "required": [
+          "amount",
+          "currency"
+        ],
+        "title": "PlanPrice",
+        "type": "object"
+      },
+      "PlanResponse_PlanCatalog_": {
+        "additionalProperties": false,
+        "properties": {
+          "data": {
+            "$ref": "#/components/schemas/PlanCatalog"
+          },
+          "request_id": {
+            "title": "Request Id",
+            "type": "string"
+          }
+        },
+        "required": [
+          "data",
+          "request_id"
+        ],
+        "title": "PlanResponse[PlanCatalog]",
+        "type": "object"
+      },
+      "PlanResponse_PlanHistory_": {
+        "additionalProperties": false,
+        "properties": {
+          "data": {
+            "$ref": "#/components/schemas/PlanHistory"
+          },
+          "request_id": {
+            "title": "Request Id",
+            "type": "string"
+          }
+        },
+        "required": [
+          "data",
+          "request_id"
+        ],
+        "title": "PlanResponse[PlanHistory]",
+        "type": "object"
+      },
+      "PlanResponse_PlanRevision_": {
+        "additionalProperties": false,
+        "properties": {
+          "data": {
+            "$ref": "#/components/schemas/PlanRevision"
+          },
+          "request_id": {
+            "title": "Request Id",
+            "type": "string"
+          }
+        },
+        "required": [
+          "data",
+          "request_id"
+        ],
+        "title": "PlanResponse[PlanRevision]",
+        "type": "object"
+      },
+      "PlanRevision": {
+        "additionalProperties": false,
+        "properties": {
+          "actor_account_id": {
+            "anyOf": [
+              {
+                "format": "uuid",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Actor Account Id"
+          },
+          "plan": {
+            "$ref": "#/components/schemas/Plan"
+          },
+          "reason": {
+            "title": "Reason",
+            "type": "string"
+          },
+          "recorded_at": {
+            "format": "date-time",
+            "title": "Recorded At",
+            "type": "string"
+          },
+          "version": {
+            "title": "Version",
+            "type": "integer"
+          }
+        },
+        "required": [
+          "version",
+          "recorded_at",
+          "actor_account_id",
+          "reason",
+          "plan"
+        ],
+        "title": "PlanRevision",
+        "type": "object"
+      },
       "Propose": {
         "additionalProperties": false,
         "properties": {
@@ -7264,6 +7645,139 @@
         "summary": "Reset Personalization",
         "tags": [
           "workspace"
+        ]
+      }
+    },
+    "/api/v1/plans": {
+      "get": {
+        "operationId": "list_plans_api_v1_plans_get",
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PlanResponse_PlanCatalog_"
+                }
+              }
+            },
+            "description": "Successful Response"
+          }
+        },
+        "summary": "List Plans",
+        "tags": [
+          "plans"
+        ]
+      },
+      "post": {
+        "operationId": "change_plan_api_v1_plans_post",
+        "parameters": [
+          {
+            "in": "header",
+            "name": "Idempotency-Key",
+            "required": true,
+            "schema": {
+              "pattern": "^\\S{1,200}$",
+              "title": "Idempotency-Key",
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/PlanChange"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PlanResponse_PlanRevision_"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Change Plan",
+        "tags": [
+          "plans"
+        ]
+      }
+    },
+    "/api/v1/plans/{plan_id}/versions": {
+      "get": {
+        "operationId": "plan_versions_api_v1_plans__plan_id__versions_get",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "plan_id",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "title": "Plan Id",
+              "type": "string"
+            }
+          },
+          {
+            "in": "query",
+            "name": "before_version",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "maximum": 2147483647,
+                  "minimum": 1,
+                  "type": "integer"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Before Version"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PlanResponse_PlanHistory_"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Plan Versions",
+        "tags": [
+          "plans"
         ]
       }
     },

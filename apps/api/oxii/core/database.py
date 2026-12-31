@@ -60,6 +60,7 @@ def import_models() -> None:
     from oxii.modules.accounts import models as accounts
     from oxii.modules.audit import models as audit
     from oxii.modules.auth import models as auth
+    from oxii.modules.billing import models as billing
     from oxii.modules.foundation import models as foundation
     from oxii.modules.jobs import models as jobs
     from oxii.modules.settings_security import models as settings_security
@@ -71,6 +72,7 @@ def import_models() -> None:
         accounts,
         audit,
         auth,
+        billing,
         foundation,
         jobs,
         settings_security,

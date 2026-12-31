@@ -22,7 +22,7 @@ export function useLogin(nextPath: string) {
     mutationFn: loginWithPassword,
     onSuccess: (user) => {
       toast.success(`Signed in as ${user.email}`)
-      router.replace(safeNextPath(nextPath))
+      router.replace(user.role === 'ADMIN' ? '/admin/plans' : safeNextPath(nextPath))
       router.refresh()
     },
     onError: (error) => {

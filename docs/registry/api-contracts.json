@@ -1287,7 +1287,7 @@
     "feature": "FG-37",
     "api": "POST /api/v1/plans",
     "event": "EVT-PLN-001",
-    "status": "PROPOSED",
+    "status": "IN_REVIEW",
     "bdd": [
       "BDD-PLN-001"
     ]
