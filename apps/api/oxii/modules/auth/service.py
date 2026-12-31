@@ -81,7 +81,10 @@ class AuthService:
             if not valid:
                 raise AppError(ErrorCode.INVALID_CREDENTIALS, "Invalid email or password", 401)
 
-            target_tenant_id, target_role = await self._resolve_login_workspace(session, user)
+            target_role = await self._session_role(session, user)
+            if target_role is None:
+                raise AppError(ErrorCode.INVALID_CREDENTIALS, "Invalid email or password", 401)
+            target_tenant_id = user.tenant_id
 
             await repo.create_session(
                 session,
@@ -117,29 +120,30 @@ class AuthService:
 
         return SessionGrant(token=token, session_id=session_id, user=public_user)
 
-    async def _resolve_login_workspace(
-        self, session: AsyncSession, user: User
-    ) -> tuple[uuid.UUID, str]:
-        home_membership = await repo.get_membership(
-            session, user_id=user.id, tenant_id=user.tenant_id
-        )
-        home_tenant = await repo.get_tenant_by_id(session, user.tenant_id)
-        if (
-            home_membership is not None
-            and home_membership.status == "active"
-            and home_tenant is not None
-            and home_tenant.status == "active"
-        ):
-            return home_tenant.id, home_membership.role
-
-        primary = await repo.get_primary_active_membership(session, user.id)
-        if primary is not None:
-            return primary[1].id, primary[0].role
-
-        if home_membership is None and home_tenant is not None and home_tenant.status == "active":
-            return home_tenant.id, user.role
-
-        raise AppError(ErrorCode.INVALID_CREDENTIALS, "Invalid email or password", 401)
+    async def _session_role(self, session: AsyncSession, user: User) -> str | None:
+        tenant = await repo.get_tenant_by_id(session, user.tenant_id)
+        if tenant is None or tenant.status != "active":
+            return None
+        if tenant.slug == repo.PLATFORM_SLUG:
+            if (
+                user.role == "ADMIN"
+                and user.email_verified_at is not None
+                and await repo.platform_is_isolated(session, tenant.id)
+            ):
+                return user.role
+            return None
+        if user.role.strip() == "ADMIN":
+            return None
+        membership = await repo.get_membership(session, user_id=user.id, tenant_id=tenant.id)
+        if membership is None:
+            if user.role == "USER":
+                return None
+            return None if await repo.has_any_membership(session, user.id) else user.role
+        if membership.status != "active" or membership.role.strip() == "ADMIN":
+            return None
+        if "USER" in {membership.role, user.role} and membership.role != user.role:
+            return None
+        return membership.role
 
     async def resolve_identity(self, identity: Identity) -> Identity:
         if identity.session_id is None:
@@ -155,25 +159,19 @@ class AuthService:
             user = await session.get(User, live.user_id)
             if user is None or user.status != "active":
                 raise UnauthorizedError("Account is not active or no longer valid")
-            tenant = await repo.get_tenant_by_id(session, live.tenant_id)
-            if tenant is None or tenant.status != "active":
-                raise UnauthorizedError("Account is not active or no longer valid")
-            membership = await repo.get_membership(
-                session, user_id=user.id, tenant_id=live.tenant_id
-            )
-            if membership is not None:
-                if membership.status != "active":
-                    raise UnauthorizedError("Workspace access has been revoked")
-                resolved_role = membership.role
-            elif user.tenant_id == live.tenant_id:
-                resolved_role = user.role
-            else:
-                raise UnauthorizedError("Workspace access has been revoked")
+            role = await self._session_role(session, user)
+            canonical = bool({"ADMIN", "USER"} & {identity.role, user.role})
+            if (
+                user.tenant_id != live.tenant_id
+                or role is None
+                or (canonical and identity.role != role)
+            ):
+                raise UnauthorizedError("Session is no longer valid")
             return Identity(
                 user_id=user.id,
                 tenant_id=live.tenant_id,
                 email=user.email,
-                role=resolved_role,
+                role=role,
                 source=identity.source,
                 session_id=identity.session_id,
             )
