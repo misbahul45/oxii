@@ -24,12 +24,12 @@ import {
   SheetTrigger,
 } from '@/components/ui/sheet'
 
-import { landingLinks, landingRoutes } from '../lib/landing-links'
+import { type LandingAction, landingLinks, landingRoutes } from '../lib/landing-links'
 
 gsap.registerPlugin(useGSAP, ScrollTrigger)
 
 interface LandingHeaderProps {
-  hasSession: boolean
+  action: LandingAction
 }
 
 function smoothstep(value: number) {
@@ -38,7 +38,7 @@ function smoothstep(value: number) {
   return t * t * (3 - 2 * t)
 }
 
-export function LandingHeader({ hasSession }: LandingHeaderProps) {
+export function LandingHeader({ action }: LandingHeaderProps) {
   const headerRef = useRef<HTMLElement>(null)
 
   const shellRef = useRef<HTMLDivElement>(null)
@@ -337,7 +337,7 @@ export function LandingHeader({ hasSession }: LandingHeaderProps) {
     },
     {
       scope: headerRef,
-      dependencies: [hasSession],
+      dependencies: [action?.href],
       revertOnUpdate: true,
     },
   )
@@ -465,7 +465,7 @@ export function LandingHeader({ hasSession }: LandingHeaderProps) {
 
             <div aria-hidden="true" className="hidden h-5 w-px bg-border sm:block" />
 
-            {!hasSession && (
+            {action?.href !== landingRoutes.workspace && (
               <Link
                 href="/login"
                 className="hidden px-1 text-sm font-medium whitespace-nowrap text-muted-foreground transition-colors hover:text-foreground xl:block"
@@ -474,19 +474,21 @@ export function LandingHeader({ hasSession }: LandingHeaderProps) {
               </Link>
             )}
 
-            <Button
-              asChild
-              className="group h-9 rounded-xl bg-foreground px-3.5 text-xs font-medium text-background shadow-none transition-all duration-300 hover:bg-primary hover:text-primary-foreground sm:h-10 sm:px-5 sm:text-sm"
-            >
-              <Link href={hasSession ? '/dashboard' : landingRoutes.register}>
-                {hasSession ? 'Workspace' : 'Get started'}
+            {action && (
+              <Button
+                asChild
+                className="group h-9 rounded-xl bg-foreground px-3.5 text-xs font-medium text-background shadow-none transition-all duration-300 hover:bg-primary hover:text-primary-foreground sm:h-10 sm:px-5 sm:text-sm"
+              >
+                <Link href={action.href}>
+                  {action.shortLabel}
 
-                <ArrowUpRight
-                  aria-hidden="true"
-                  className="hidden size-4 transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 sm:block"
-                />
-              </Link>
-            </Button>
+                  <ArrowUpRight
+                    aria-hidden="true"
+                    className="hidden size-4 transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 sm:block"
+                  />
+                </Link>
+              </Button>
+            )}
 
             {/* Mobile navigation */}
 
@@ -542,16 +544,18 @@ export function LandingHeader({ hasSession }: LandingHeaderProps) {
                     <ThemeSwitcher />
                   </div>
 
-                  <SheetClose asChild>
-                    <Link
-                      href={hasSession ? '/dashboard' : landingRoutes.register}
-                      className="inline-flex h-12 items-center justify-center gap-2 rounded-xl bg-primary text-sm font-semibold text-primary-foreground transition-colors hover:bg-primary-hover"
-                    >
-                      {hasSession ? 'Open workspace' : 'Get started'}
+                  {action && (
+                    <SheetClose asChild>
+                      <Link
+                        href={action.href}
+                        className="inline-flex h-12 items-center justify-center gap-2 rounded-xl bg-primary text-sm font-semibold text-primary-foreground transition-colors hover:bg-primary-hover"
+                      >
+                        {action.label}
 
-                      <ArrowUpRight className="size-4" />
-                    </Link>
-                  </SheetClose>
+                        <ArrowUpRight className="size-4" />
+                      </Link>
+                    </SheetClose>
+                  )}
                 </nav>
 
                 <div className="mt-auto px-6 py-8">

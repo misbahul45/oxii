@@ -46,7 +46,7 @@ import { FaFileExcel } from 'react-icons/fa6'
 import { Button } from '@/components/ui/button'
 import { cn } from '@/lib/utils'
 
-import { landingRoutes } from '../lib/landing-links'
+import type { LandingAction } from '../lib/landing-links'
 
 gsap.registerPlugin(useGSAP, ScrollTrigger)
 
@@ -55,7 +55,7 @@ gsap.registerPlugin(useGSAP, ScrollTrigger)
    ========================================================= */
 
 interface HeroSectionProps {
-  hasSession: boolean
+  action: LandingAction
 }
 
 type ChatMode = 'ask' | 'analyze' | 'inventory' | 'strategy'
@@ -1457,7 +1457,7 @@ function ChatComposer({ mode, running, active, onModeChange, onSubmit }: Compose
    MAIN HERO
    ========================================================= */
 
-export function HeroSection({ hasSession }: HeroSectionProps) {
+export function HeroSection({ action }: HeroSectionProps) {
   const heroRef = useRef<HTMLElement>(null)
 
   const [mode, setMode] = useState<ChatMode>('ask')
@@ -1610,16 +1610,18 @@ export function HeroSection({ hasSession }: HeroSectionProps) {
                   data-hero-enter=""
                   className="flex flex-wrap items-center justify-center gap-2 sm:gap-3"
                 >
-                  <Button
-                    asChild
-                    className="group h-11 rounded-xl bg-primary px-4 text-sm font-semibold text-primary-foreground shadow-[0_8px_24px_rgba(255,138,0,0.15)] transition-all duration-300 hover:-translate-y-0.5 hover:bg-primary-hover sm:h-12 sm:px-6 [@media(max-height:600px)]:h-9"
-                  >
-                    <Link href={hasSession ? '/dashboard' : landingRoutes.register}>
-                      {hasSession ? 'Workspace' : 'Get started'}
+                  {action && (
+                    <Button
+                      asChild
+                      className="group h-11 rounded-xl bg-primary px-4 text-sm font-semibold text-primary-foreground shadow-[0_8px_24px_rgba(255,138,0,0.15)] transition-all duration-300 hover:-translate-y-0.5 hover:bg-primary-hover sm:h-12 sm:px-6 [@media(max-height:600px)]:h-9"
+                    >
+                      <Link href={action.href}>
+                        {action.shortLabel}
 
-                      <ArrowUpRight className="size-4 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
-                    </Link>
-                  </Button>
+                        <ArrowUpRight className="size-4 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
+                      </Link>
+                    </Button>
+                  )}
 
                   <Button
                     asChild

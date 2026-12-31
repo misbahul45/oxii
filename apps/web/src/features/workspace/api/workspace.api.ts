@@ -1,6 +1,12 @@
 import { bffRequest } from '@/lib/api/bff-client'
 
 import {
+  businessProfileSchema,
+  businessProfileUpdateBodySchema,
+  businessProvisionBodySchema,
+  businessProvisionResultSchema,
+  isolationAuditBodySchema,
+  isolationStatusSchema,
   ownershipTransferBodySchema,
   ownershipTransferDataSchema,
   workspaceArchiveBodySchema,
@@ -17,6 +23,12 @@ import {
   workspaceSelectionResultSchema,
   workspaceSwitchBodySchema,
   workspaceUpdateBodySchema,
+  type BusinessProfile,
+  type BusinessProfileUpdateBody,
+  type BusinessProvisionBody,
+  type BusinessProvisionResult,
+  type IsolationAuditBody,
+  type IsolationStatus,
   type OwnershipTransferBody,
   type OwnershipTransferData,
   type WorkspaceArchiveBody,
@@ -199,4 +211,62 @@ export async function archiveCurrentWorkspace(
     redirectOnUnauthorized: true,
   })
   return workspaceArchiveDataSchema.parse(data)
+}
+
+export async function getBusinessProfile(): Promise<BusinessProfile> {
+  const data = await bffRequest<unknown>('/bff/profile', {
+    method: 'GET',
+    redirectOnUnauthorized: true,
+  })
+  return businessProfileSchema.parse(data)
+}
+
+export async function provisionBusiness(
+  body: BusinessProvisionBody,
+  idempotencyKey: string,
+): Promise<BusinessProvisionResult> {
+  const payload = businessProvisionBodySchema.parse(body)
+  const data = await bffRequest<unknown>('/bff/business', {
+    method: 'POST',
+    body: payload,
+    headers: { 'Idempotency-Key': idempotencyKey },
+    redirectOnUnauthorized: true,
+  })
+  return businessProvisionResultSchema.parse(data)
+}
+
+export async function saveBusinessProfile(
+  body: BusinessProfileUpdateBody,
+  idempotencyKey: string,
+): Promise<BusinessProfile> {
+  const payload = businessProfileUpdateBodySchema.parse(body)
+  const data = await bffRequest<unknown>('/bff/profile', {
+    method: 'POST',
+    body: payload,
+    headers: { 'Idempotency-Key': idempotencyKey },
+    redirectOnUnauthorized: true,
+  })
+  return businessProfileSchema.parse(data)
+}
+
+export async function getIsolationStatus(): Promise<IsolationStatus> {
+  const data = await bffRequest<unknown>('/bff/isolation', {
+    method: 'GET',
+    redirectOnUnauthorized: true,
+  })
+  return isolationStatusSchema.parse(data)
+}
+
+export async function runIsolationAudit(
+  body: IsolationAuditBody,
+  idempotencyKey: string,
+): Promise<IsolationStatus> {
+  const payload = isolationAuditBodySchema.parse(body)
+  const data = await bffRequest<unknown>('/bff/isolation', {
+    method: 'POST',
+    body: payload,
+    headers: { 'Idempotency-Key': idempotencyKey },
+    redirectOnUnauthorized: true,
+  })
+  return isolationStatusSchema.parse(data)
 }
