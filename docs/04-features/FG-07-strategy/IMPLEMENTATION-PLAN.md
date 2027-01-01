@@ -1,5 +1,7 @@
 # FG-07 · Rencana implementasi
 
+[Bukti D2](../../11-engineering-loop/D2-EVIDENCE.md) mencatat implementasi lokal, pengujian dan batas penerimaan.
+
 USER mengelola satu bisnis. Server menetapkan business_id dari sesi aktif. Tolak akses lintas bisnis sebelum membaca atau menulis.
 
 - TASK-STR-001 · D2 · rencana mencatat selisih dari margin awal
@@ -8,7 +10,7 @@ USER mengelola satu bisnis. Server menetapkan business_id dari sesi aktif. Tolak
 ## Metadata fitur
 
 - STRATEGY WORKSPACE; domain STR; fase P06; P0; cakupan CORE.
-- Spesifikasi DRAFT; implementasi NOT_STARTED; database PLANNED; pengujian SPECIFIED. Peran pemilik: Backend Engineer.
+- Spesifikasi DRAFT; implementasi IN_REVIEW; database PLANNED; pengujian IMPLEMENTED. Peran pemilik: Backend Engineer.
 - Ini rencana pekerjaan mendatang, bukan bukti task dimulai atau feature selesai.
 
 ## Tujuan, pengguna, masalah, dan nilai bisnis
@@ -67,7 +69,7 @@ Acceptance setiap task di bawah menunjukkan hasil teramati dan batas kegagalanny
 
 ### TASK-STR-001 — menentukan target margin dan tenggat
 
-**Metadata.** US-STR-001; P0; 5 poin relatif; Backend Engineer; NOT_STARTED; usulan sprint P6-07; target branch feat/fg07-task-str-001-strategy.
+**Metadata.** US-STR-001; P0; 5 poin relatif; Backend Engineer; IN_REVIEW; usulan sprint P6-07; target branch feat/fg07-task-str-001-strategy.
 **Tujuan/nilai bisnis.** menentukan target margin dan tenggat; rencana mencatat selisih dari margin awal.
 **Dependensi.** FG-18; contract-only edges tidak ada.
 **Spesifikasi terkait.** 04-features/FG-07-strategy/README.md; flow UF-STR-001; BDD BDD-STR-001, BDD-STR-002, BDD-STR-003, BDD-STR-004; rules BR-STR-001, BR-STR-002.
@@ -82,7 +84,7 @@ Acceptance setiap task di bawah menunjukkan hasil teramati dan batas kegagalanny
 
 ### TASK-STR-002 — meninjau kemajuan strategi terhadap KPI
 
-**Metadata.** US-STR-002; P0; 3 poin relatif; Backend Engineer; NOT_STARTED; usulan sprint P6-02; target branch feat/fg07-task-str-002-review-strategy-progress-against.
+**Metadata.** US-STR-002; P0; 3 poin relatif; Backend Engineer; IN_REVIEW; usulan sprint P6-02; target branch feat/fg07-task-str-002-review-strategy-progress-against.
 **Tujuan/nilai bisnis.** meninjau kemajuan strategi terhadap KPI; kemajuan dihitung dari baseline, target, dan periode yang disepakati.
 **Dependensi.** FG-18; contract-only edges tidak ada.
 **Spesifikasi terkait.** 04-features/FG-07-strategy/USER-FLOWS.md; flow UF-STR-002; BDD BDD-STR-005, BDD-STR-006; rules BR-STR-001, BR-STR-002.

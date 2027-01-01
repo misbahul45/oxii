@@ -19,6 +19,7 @@ import {
   SlidersHorizontal,
   Sparkles,
   Store,
+  TrendingUp,
   type LucideIcon,
 } from 'lucide-react'
 import Image from 'next/image'
@@ -48,6 +49,7 @@ const sections: Section[] = [
     icon: House,
     links: [
       ['Ringkasan', '/dashboard'],
+      ['Ringkasan penjualan', '/command-center'],
       ['Pemberitahuan', '/notifications'],
     ],
   },
@@ -60,17 +62,38 @@ const sections: Section[] = [
     ],
   },
   {
+    title: 'Pertumbuhan',
+    icon: TrendingUp,
+    links: [
+      ['Strategi', '/strategy'],
+      ['Harga pasar', '/market-intelligence'],
+      ['Kampanye', '/marketing'],
+      ['Kotak masuk', '/inbox'],
+      ['Pelanggan', '/customers'],
+    ],
+  },
+  {
     title: 'Operasional',
     icon: Package,
     links: [
       ['Daftar tugas', '/jobs'],
       ['Orkestrasi', '/orchestrator'],
+      ['Katalog produk', '/catalog'],
+      ['Persediaan', '/inventory'],
+      ['Pembelian', '/procurement'],
+      ['Penjualan', '/sales'],
+      ['Keuangan', '/finance'],
     ],
   },
   {
     title: 'Analisis',
     icon: ChartNoAxesCombined,
-    links: [['Sinyal usaha', '/proactive-intelligence']],
+    links: [
+      ['Sinyal usaha', '/proactive-intelligence'],
+      ['Analitik', '/analytics'],
+      ['Potret usaha', '/digital-twin'],
+      ['Simulasi harga', '/sandbox'],
+    ],
   },
   {
     title: 'Tindakan',
@@ -79,6 +102,7 @@ const sections: Section[] = [
       ['Pusat tindakan', '/action-center'],
       ['Persetujuan', '/decisions'],
       ['Eksekusi', '/execution'],
+      ['Hasil tindakan', '/outcome'],
     ],
   },
   {

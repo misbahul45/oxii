@@ -1,5 +1,7 @@
 # FG-18 · Rencana implementasi
 
+[Bukti D2](../../11-engineering-loop/D2-EVIDENCE.md) mencatat implementasi lokal, pengujian dan batas penerimaan.
+
 USER mengelola satu bisnis. Server menetapkan business_id dari sesi aktif. Tolak akses lintas bisnis sebelum membaca atau menulis.
 
 - TASK-TWN-001 · D2 · snapshot mencatat versi metrik dan waktu potong
@@ -8,7 +10,7 @@ USER mengelola satu bisnis. Server menetapkan business_id dari sesi aktif. Tolak
 ## Metadata fitur
 
 - BUSINESS DIGITAL TWIN; domain TWN; fase P03; P0; cakupan CORE.
-- Spesifikasi DRAFT; implementasi NOT_STARTED; database PLANNED; pengujian SPECIFIED. Peran pemilik: Backend Engineer.
+- Spesifikasi DRAFT; implementasi IN_REVIEW; database PLANNED; pengujian IMPLEMENTED. Peran pemilik: Backend Engineer.
 - Ini rencana pekerjaan mendatang, bukan bukti task dimulai atau feature selesai.
 
 ## Tujuan, pengguna, masalah, dan nilai bisnis
@@ -67,7 +69,7 @@ Acceptance setiap task di bawah menunjukkan hasil teramati dan batas kegagalanny
 
 ### TASK-TWN-001 — membekukan kondisi bisnis per tanggal
 
-**Metadata.** US-TWN-001; P0; 5 poin relatif; Backend Engineer; NOT_STARTED; usulan sprint P3-18; target branch feat/fg18-task-twn-001-digital-twin.
+**Metadata.** US-TWN-001; P0; 5 poin relatif; Backend Engineer; IN_REVIEW; usulan sprint P3-18; target branch feat/fg18-task-twn-001-digital-twin.
 **Tujuan/nilai bisnis.** membekukan kondisi bisnis per tanggal; snapshot mencatat versi metrik dan waktu potong.
 **Dependensi.** FG-17; contract-only edges tidak ada.
 **Spesifikasi terkait.** 04-features/FG-18-digital-twin/README.md; flow UF-TWN-001; BDD BDD-TWN-001, BDD-TWN-002, BDD-TWN-003, BDD-TWN-004; rules BR-TWN-001, BR-TWN-002.
@@ -82,7 +84,7 @@ Acceptance setiap task di bawah menunjukkan hasil teramati dan batas kegagalanny
 
 ### TASK-TWN-002 — membandingkan snapshot usaha deterministik
 
-**Metadata.** US-TWN-002; P0; 3 poin relatif; Backend Engineer; NOT_STARTED; usulan sprint P3-02; target branch feat/fg18-task-twn-002-compare-deterministic-business-s.
+**Metadata.** US-TWN-002; P0; 3 poin relatif; Backend Engineer; IN_REVIEW; usulan sprint P3-02; target branch feat/fg18-task-twn-002-compare-deterministic-business-s.
 **Tujuan/nilai bisnis.** membandingkan snapshot usaha deterministik; selisih metrik memakai versi sumber dan waktu potong yang tercatat.
 **Dependensi.** FG-17; contract-only edges tidak ada.
 **Spesifikasi terkait.** 04-features/FG-18-digital-twin/USER-FLOWS.md; flow UF-TWN-002; BDD BDD-TWN-005, BDD-TWN-006; rules BR-TWN-001, BR-TWN-002.

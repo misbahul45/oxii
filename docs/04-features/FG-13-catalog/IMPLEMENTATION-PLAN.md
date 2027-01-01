@@ -1,5 +1,7 @@
 # FG-13 · Rencana implementasi
 
+[Bukti D2](../../11-engineering-loop/D2-EVIDENCE.md) mencatat implementasi lokal, pengujian dan batas penerimaan.
+
 USER mengelola satu bisnis. Server menetapkan business_id dari sesi aktif. Tolak akses lintas bisnis sebelum membaca atau menulis.
 
 - TASK-PRD-001 · D2 · produk muncul tepat sekali saat dicari lewat SKU
@@ -8,7 +10,7 @@ USER mengelola satu bisnis. Server menetapkan business_id dari sesi aktif. Tolak
 ## Metadata fitur
 
 - PRODUCT AND SERVICE CATALOG; domain PRD; fase P02; P0; cakupan CORE.
-- Spesifikasi DRAFT; implementasi NOT_STARTED; database PLANNED; pengujian SPECIFIED. Peran pemilik: Backend Engineer.
+- Spesifikasi DRAFT; implementasi IN_REVIEW; database PLANNED; pengujian IMPLEMENTED. Peran pemilik: Backend Engineer.
 - Ini rencana pekerjaan mendatang, bukan bukti task dimulai atau feature selesai.
 
 ## Tujuan, pengguna, masalah, dan nilai bisnis
@@ -67,7 +69,7 @@ Acceptance setiap task di bawah menunjukkan hasil teramati dan batas kegagalanny
 
 ### TASK-PRD-001 — mendaftarkan SKU dan nama produk
 
-**Metadata.** US-PRD-001; P0; 5 poin relatif; Backend Engineer; NOT_STARTED; usulan sprint P2-13; target branch feat/fg13-task-prd-001-catalog.
+**Metadata.** US-PRD-001; P0; 5 poin relatif; Backend Engineer; IN_REVIEW; usulan sprint P2-13; target branch feat/fg13-task-prd-001-catalog.
 **Tujuan/nilai bisnis.** mendaftarkan SKU dan nama produk; produk muncul tepat sekali saat dicari lewat SKU.
 **Dependensi.** FG-04; contract-only edges tidak ada.
 **Spesifikasi terkait.** 04-features/FG-13-catalog/README.md; flow UF-PRD-001; BDD BDD-PRD-001, BDD-PRD-002, BDD-PRD-003, BDD-PRD-004; rules BR-PRD-001, BR-PRD-002.
@@ -82,7 +84,7 @@ Acceptance setiap task di bawah menunjukkan hasil teramati dan batas kegagalanny
 
 ### TASK-PRD-002 — mengarsipkan produk tanpa menghapus riwayat
 
-**Metadata.** US-PRD-002; P0; 3 poin relatif; Backend Engineer; NOT_STARTED; usulan sprint P2-02; target branch feat/fg13-task-prd-002-archive-product-without-deleting.
+**Metadata.** US-PRD-002; P0; 3 poin relatif; Backend Engineer; IN_REVIEW; usulan sprint P2-02; target branch feat/fg13-task-prd-002-archive-product-without-deleting.
 **Tujuan/nilai bisnis.** mengarsipkan produk tanpa menghapus riwayat; produk tidak tersedia untuk pesanan baru dan tetap ada di riwayat.
 **Dependensi.** FG-04; contract-only edges tidak ada.
 **Spesifikasi terkait.** 04-features/FG-13-catalog/USER-FLOWS.md; flow UF-PRD-002; BDD BDD-PRD-005, BDD-PRD-006; rules BR-PRD-001, BR-PRD-002.

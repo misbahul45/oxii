@@ -14,7 +14,6 @@ from oxii.modules.actions.approve import Approve
 from oxii.modules.actions.cancel import Cancel, CancelInput
 from oxii.modules.actions.policy import SetPolicy
 from oxii.modules.actions.propose import Propose
-from oxii.modules.analytics.metrics import ComputeMetric
 from oxii.modules.approvals.decision import ApproveDecision
 from oxii.modules.copilot.answer import Answer
 from oxii.modules.copilot.returns import AskReturns
@@ -33,7 +32,6 @@ from oxii.modules.knowledge.withdraw import Archive, ArchiveInput
 from oxii.modules.knowledge_graph.link import Link
 from oxii.modules.knowledge_graph.resolve import Resolve
 from oxii.modules.learning.draft import DraftHypothesis
-from oxii.modules.learning.evaluate import Evaluate
 from oxii.modules.learning.verdict import ReviewHypothesis, ReviewHypothesisInput
 from oxii.modules.memory.confirm import Confirm, active_preferences
 from oxii.modules.memory.revoke import Revoke, RevokeInput
@@ -254,11 +252,6 @@ async def answer(body: Answer, op: OperationDep) -> Response:
     return await op.run(body)
 
 
-@router.post("/analytics/requests")
-async def compute_metric(body: ComputeMetric, op: OperationDep) -> Response:
-    return await op.run(body)
-
-
 @router.post("/proactive-intelligence/requests")
 async def review_signal(body: ReviewSignal, op: OperationDep) -> Response:
     return await op.run(body)
@@ -303,11 +296,6 @@ async def execute(body: Execute, op: OperationDep) -> Response:
 @router.post("/executions/{execution_id}/retry")
 async def retry(execution_id: UUID, body: RetryInput, op: OperationDep) -> Response:
     return await op.run(Retry.model_validate({**body.model_dump(), "execution_id": execution_id}))
-
-
-@router.post("/outcome/requests")
-async def evaluate(body: Evaluate, op: OperationDep) -> Response:
-    return await op.run(body)
 
 
 @router.post("/learning/requests")

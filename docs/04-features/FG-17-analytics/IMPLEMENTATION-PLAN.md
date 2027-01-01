@@ -1,5 +1,7 @@
 # FG-17 · Rencana implementasi
 
+[Bukti D2](../../11-engineering-loop/D2-EVIDENCE.md) mencatat implementasi lokal, pengujian dan batas penerimaan.
+
 USER mengelola satu bisnis. Server menetapkan business_id dari sesi aktif. Tolak akses lintas bisnis sebelum membaca atau menulis.
 
 - TASK-ANA-001 · D2 · hasil mengecualikan pesanan batal
@@ -8,7 +10,7 @@ USER mengelola satu bisnis. Server menetapkan business_id dari sesi aktif. Tolak
 ## Metadata fitur
 
 - BUSINESS INTELLIGENCE AND ANALYTICS; domain ANA; fase P03; P0; cakupan CORE.
-- Spesifikasi DRAFT; implementasi NOT_STARTED; database PLANNED; pengujian SPECIFIED. Peran pemilik: Backend Engineer.
+- Spesifikasi DRAFT; implementasi IN_REVIEW; database PLANNED; pengujian IMPLEMENTED. Peran pemilik: Backend Engineer.
 - Ini rencana pekerjaan mendatang, bukan bukti task dimulai atau feature selesai.
 
 ## Tujuan, pengguna, masalah, dan nilai bisnis
@@ -67,7 +69,7 @@ Acceptance setiap task di bawah menunjukkan hasil teramati dan batas kegagalanny
 
 ### TASK-ANA-001 — menghitung omzet pesanan terpenuhi per hari
 
-**Metadata.** US-ANA-001; P0; 5 poin relatif; Backend Engineer; NOT_STARTED; usulan sprint P3-17; target branch feat/fg17-task-ana-001-analytics.
+**Metadata.** US-ANA-001; P0; 5 poin relatif; Backend Engineer; IN_REVIEW; usulan sprint P3-17; target branch feat/fg17-task-ana-001-analytics.
 **Tujuan/nilai bisnis.** menghitung omzet pesanan terpenuhi per hari; hasil mengecualikan pesanan batal.
 **Dependensi.** tidak ada; contract-only edges FG-10 fulfilled order ledger, FG-16 posted finance ledger.
 **Spesifikasi terkait.** 04-features/FG-17-analytics/README.md; flow UF-ANA-001; BDD BDD-ANA-001, BDD-ANA-002, BDD-ANA-003, BDD-ANA-004; rules BR-ANA-001, BR-ANA-002.
@@ -82,7 +84,7 @@ Acceptance setiap task di bawah menunjukkan hasil teramati dan batas kegagalanny
 
 ### TASK-ANA-002 — membandingkan periode yang setara
 
-**Metadata.** US-ANA-002; P0; 3 poin relatif; Backend Engineer; NOT_STARTED; usulan sprint P3-02; target branch feat/fg17-task-ana-002-compare-equivalent-periods.
+**Metadata.** US-ANA-002; P0; 3 poin relatif; Backend Engineer; IN_REVIEW; usulan sprint P3-02; target branch feat/fg17-task-ana-002-compare-equivalent-periods.
 **Tujuan/nilai bisnis.** membandingkan periode yang setara; perbandingan mencantumkan periode, zona waktu, sumber, dan perubahan nilai.
 **Dependensi.** tidak ada; contract-only edges FG-10 fulfilled order ledger, FG-16 posted finance ledger.
 **Spesifikasi terkait.** 04-features/FG-17-analytics/USER-FLOWS.md; flow UF-ANA-002; BDD BDD-ANA-005, BDD-ANA-006; rules BR-ANA-001, BR-ANA-002.

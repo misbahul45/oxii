@@ -10,9 +10,9 @@
     "phase": 1,
     "owner_role": "Frontend Engineer",
     "specification_status": "DRAFT",
-    "implementation_status": "NOT_STARTED",
+    "implementation_status": "IN_REVIEW",
     "database_status": "NOT_REQUIRED",
-    "testing_status": "SPECIFIED",
+    "testing_status": "IMPLEMENTED",
     "dependencies": [],
     "documents": [
       "04-features/FG-01-public-discovery/PRODUCT-SPEC.md",
@@ -555,9 +555,9 @@
     "phase": 3,
     "owner_role": "Backend Engineer",
     "specification_status": "DRAFT",
-    "implementation_status": "NOT_STARTED",
+    "implementation_status": "IN_REVIEW",
     "database_status": "PLANNED",
-    "testing_status": "SPECIFIED",
+    "testing_status": "IMPLEMENTED",
     "dependencies": [
       "FG-17"
     ],
@@ -798,9 +798,9 @@
     "phase": 6,
     "owner_role": "Backend Engineer",
     "specification_status": "DRAFT",
-    "implementation_status": "NOT_STARTED",
+    "implementation_status": "IN_REVIEW",
     "database_status": "PLANNED",
-    "testing_status": "SPECIFIED",
+    "testing_status": "IMPLEMENTED",
     "dependencies": [
       "FG-18"
     ],
@@ -902,9 +902,9 @@
     "phase": 6,
     "owner_role": "Backend Engineer",
     "specification_status": "DRAFT",
-    "implementation_status": "NOT_STARTED",
+    "implementation_status": "IN_REVIEW",
     "database_status": "PLANNED",
-    "testing_status": "SPECIFIED",
+    "testing_status": "IMPLEMENTED",
     "dependencies": [
       "FG-04"
     ],
@@ -1003,9 +1003,9 @@
     "phase": 6,
     "owner_role": "Backend Engineer",
     "specification_status": "DRAFT",
-    "implementation_status": "NOT_STARTED",
+    "implementation_status": "IN_REVIEW",
     "database_status": "PLANNED",
-    "testing_status": "SPECIFIED",
+    "testing_status": "IMPLEMENTED",
     "dependencies": [
       "FG-07"
     ],
@@ -1111,9 +1111,9 @@
     "phase": 2,
     "owner_role": "Backend Engineer",
     "specification_status": "DRAFT",
-    "implementation_status": "NOT_STARTED",
+    "implementation_status": "IN_REVIEW",
     "database_status": "PLANNED",
-    "testing_status": "SPECIFIED",
+    "testing_status": "IMPLEMENTED",
     "dependencies": [
       "FG-12",
       "FG-13"
@@ -1281,9 +1281,9 @@
     "phase": 2,
     "owner_role": "Backend Engineer",
     "specification_status": "DRAFT",
-    "implementation_status": "NOT_STARTED",
+    "implementation_status": "IN_REVIEW",
     "database_status": "PLANNED",
-    "testing_status": "SPECIFIED",
+    "testing_status": "IMPLEMENTED",
     "dependencies": [
       "FG-12"
     ],
@@ -1386,9 +1386,9 @@
     "phase": 2,
     "owner_role": "Backend Engineer",
     "specification_status": "DRAFT",
-    "implementation_status": "NOT_STARTED",
+    "implementation_status": "IN_REVIEW",
     "database_status": "PLANNED",
-    "testing_status": "SPECIFIED",
+    "testing_status": "IMPLEMENTED",
     "dependencies": [
       "FG-04"
     ],
@@ -1491,9 +1491,9 @@
     "phase": 2,
     "owner_role": "Backend Engineer",
     "specification_status": "DRAFT",
-    "implementation_status": "NOT_STARTED",
+    "implementation_status": "IN_REVIEW",
     "database_status": "PLANNED",
-    "testing_status": "SPECIFIED",
+    "testing_status": "IMPLEMENTED",
     "dependencies": [
       "FG-04"
     ],
@@ -1599,9 +1599,9 @@
     "phase": 2,
     "owner_role": "Backend Engineer",
     "specification_status": "DRAFT",
-    "implementation_status": "NOT_STARTED",
+    "implementation_status": "IN_REVIEW",
     "database_status": "PLANNED",
-    "testing_status": "SPECIFIED",
+    "testing_status": "IMPLEMENTED",
     "dependencies": [
       "FG-13"
     ],
@@ -1741,9 +1741,9 @@
     "phase": 2,
     "owner_role": "Backend Engineer",
     "specification_status": "DRAFT",
-    "implementation_status": "NOT_STARTED",
+    "implementation_status": "IN_REVIEW",
     "database_status": "PLANNED",
-    "testing_status": "SPECIFIED",
+    "testing_status": "IMPLEMENTED",
     "dependencies": [
       "FG-13"
     ],
@@ -1846,9 +1846,9 @@
     "phase": 2,
     "owner_role": "Backend Engineer",
     "specification_status": "DRAFT",
-    "implementation_status": "NOT_STARTED",
+    "implementation_status": "IN_REVIEW",
     "database_status": "PLANNED",
-    "testing_status": "SPECIFIED",
+    "testing_status": "IMPLEMENTED",
     "dependencies": [
       "FG-04"
     ],
@@ -1962,9 +1962,9 @@
     "phase": 3,
     "owner_role": "Backend Engineer",
     "specification_status": "DRAFT",
-    "implementation_status": "NOT_STARTED",
+    "implementation_status": "IN_REVIEW",
     "database_status": "PLANNED",
-    "testing_status": "SPECIFIED",
+    "testing_status": "IMPLEMENTED",
     "dependencies": [],
     "documents": [
       "04-features/FG-17-analytics/PRODUCT-SPEC.md",
@@ -2068,9 +2068,9 @@
     "phase": 3,
     "owner_role": "Backend Engineer",
     "specification_status": "DRAFT",
-    "implementation_status": "NOT_STARTED",
+    "implementation_status": "IN_REVIEW",
     "database_status": "PLANNED",
-    "testing_status": "SPECIFIED",
+    "testing_status": "IMPLEMENTED",
     "dependencies": [
       "FG-17"
     ],
@@ -2167,9 +2167,9 @@
     "phase": 6,
     "owner_role": "Backend Engineer",
     "specification_status": "DRAFT",
-    "implementation_status": "NOT_STARTED",
+    "implementation_status": "IN_REVIEW",
     "database_status": "PLANNED",
-    "testing_status": "SPECIFIED",
+    "testing_status": "IMPLEMENTED",
     "dependencies": [
       "FG-18"
     ],
@@ -2703,9 +2703,9 @@
     "phase": 5,
     "owner_role": "Backend Engineer",
     "specification_status": "DRAFT",
-    "implementation_status": "NOT_STARTED",
+    "implementation_status": "IN_REVIEW",
     "database_status": "PLANNED",
-    "testing_status": "SPECIFIED",
+    "testing_status": "IMPLEMENTED",
     "dependencies": [
       "FG-23"
     ],

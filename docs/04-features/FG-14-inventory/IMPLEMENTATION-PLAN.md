@@ -1,5 +1,7 @@
 # FG-14 · Rencana implementasi
 
+[Bukti D2](../../11-engineering-loop/D2-EVIDENCE.md) mencatat implementasi lokal, pengujian dan batas penerimaan.
+
 USER mengelola satu bisnis. Server menetapkan business_id dari sesi aktif. Tolak akses lintas bisnis sebelum membaca atau menulis.
 
 - TASK-INV-001 · D2 · stok tersedia nol dan stok fisik tetap satu
@@ -10,7 +12,7 @@ USER mengelola satu bisnis. Server menetapkan business_id dari sesi aktif. Tolak
 ## Metadata fitur
 
 - INVENTORY AND OPERATIONS; domain INV; fase P02; P0; cakupan CORE.
-- Spesifikasi DRAFT; implementasi NOT_STARTED; database PLANNED; pengujian SPECIFIED. Peran pemilik: Backend Engineer.
+- Spesifikasi DRAFT; implementasi IN_REVIEW; database PLANNED; pengujian IMPLEMENTED. Peran pemilik: Backend Engineer.
 - Ini rencana pekerjaan mendatang, bukan bukti task dimulai atau feature selesai.
 
 ## Tujuan, pengguna, masalah, dan nilai bisnis
@@ -69,7 +71,7 @@ Acceptance setiap task di bawah menunjukkan hasil teramati dan batas kegagalanny
 
 ### TASK-INV-001 — mencadangkan satu unit stok terakhir
 
-**Metadata.** US-INV-001; P0; 5 poin relatif; Backend Engineer; NOT_STARTED; usulan sprint P2-14; target branch feat/fg14-task-inv-001-inventory.
+**Metadata.** US-INV-001; P0; 5 poin relatif; Backend Engineer; IN_REVIEW; usulan sprint P2-14; target branch feat/fg14-task-inv-001-inventory.
 **Tujuan/nilai bisnis.** mencadangkan satu unit stok terakhir; stok tersedia nol dan stok fisik tetap satu.
 **Dependensi.** FG-13; contract-only edges tidak ada.
 **Spesifikasi terkait.** 04-features/FG-14-inventory/README.md; flow UF-INV-001; BDD BDD-INV-005, BDD-INV-001, BDD-INV-002, BDD-INV-003, BDD-INV-004; rules BR-INV-001, BR-INV-002, BR-INV-003, BR-INV-004.
@@ -84,7 +86,7 @@ Acceptance setiap task di bawah menunjukkan hasil teramati dan batas kegagalanny
 
 ### TASK-INV-002 — melepas reservasi stok yang tidak lagi diperlukan
 
-**Metadata.** US-INV-002; P0; 3 poin relatif; Backend Engineer; NOT_STARTED; usulan sprint P2-02; target branch feat/fg14-task-inv-002-release-an-unused-stock-reservat.
+**Metadata.** US-INV-002; P0; 3 poin relatif; Backend Engineer; IN_REVIEW; usulan sprint P2-02; target branch feat/fg14-task-inv-002-release-an-unused-stock-reservat.
 **Tujuan/nilai bisnis.** melepas reservasi stok yang tidak lagi diperlukan; stok tersedia bertambah satu kali dan riwayat pergerakan tetap utuh.
 **Dependensi.** FG-13; contract-only edges tidak ada.
 **Spesifikasi terkait.** 04-features/FG-14-inventory/USER-FLOWS.md; flow UF-INV-002; BDD BDD-INV-006, BDD-INV-007; rules BR-INV-001, BR-INV-002, BR-INV-003, BR-INV-004.
@@ -99,7 +101,7 @@ Acceptance setiap task di bawah menunjukkan hasil teramati dan batas kegagalanny
 
 ### TASK-INV-003 — memindahkan stok antar lokasi
 
-**Metadata.** US-INV-003; P0; 3 poin relatif; Backend Engineer; NOT_STARTED; usulan sprint P2-03; target branch feat/fg14-task-inv-003-stock-transfer.
+**Metadata.** US-INV-003; P0; 3 poin relatif; Backend Engineer; IN_REVIEW; usulan sprint P2-03; target branch feat/fg14-task-inv-003-stock-transfer.
 **Tujuan/nilai bisnis.** memindahkan stok antar lokasi; mutasi keluar dan masuk seimbang dalam satu transaksi dan riwayat tetap utuh.
 **Dependensi.** FG-13; contract-only edges tidak ada.
 **Spesifikasi terkait.** 04-features/FG-14-inventory/USER-FLOWS.md; flow UF-INV-003; BDD BDD-INV-008, BDD-INV-009; rules BR-INV-001, BR-INV-002, BR-INV-003, BR-INV-004.
@@ -114,7 +116,7 @@ Acceptance setiap task di bawah menunjukkan hasil teramati dan batas kegagalanny
 
 ### TASK-INV-004 — merekonsiliasi jumlah fisik dengan saldo stok
 
-**Metadata.** US-INV-004; P0; 3 poin relatif; Backend Engineer; NOT_STARTED; usulan sprint P2-04; target branch feat/fg14-task-inv-004-stock-reconciliation.
+**Metadata.** US-INV-004; P0; 3 poin relatif; Backend Engineer; IN_REVIEW; usulan sprint P2-04; target branch feat/fg14-task-inv-004-stock-reconciliation.
 **Tujuan/nilai bisnis.** merekonsiliasi jumlah fisik dengan saldo stok; selisih menghasilkan adjustment terlacak tanpa menghapus riwayat pergerakan.
 **Dependensi.** FG-13; contract-only edges tidak ada.
 **Spesifikasi terkait.** 04-features/FG-14-inventory/USER-FLOWS.md; flow UF-INV-004; BDD BDD-INV-010, BDD-INV-011; rules BR-INV-001, BR-INV-002, BR-INV-003, BR-INV-004.

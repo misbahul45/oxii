@@ -1,5 +1,7 @@
 # FG-12 · Rencana implementasi
 
+[Bukti D2](../../11-engineering-loop/D2-EVIDENCE.md) mencatat implementasi lokal, pengujian dan batas penerimaan.
+
 USER mengelola satu bisnis. Server menetapkan business_id dari sesi aktif. Tolak akses lintas bisnis sebelum membaca atau menulis.
 
 - TASK-CUS-001 · D2 · kode dapat dicari dalam ruang kerja
@@ -8,7 +10,7 @@ USER mengelola satu bisnis. Server menetapkan business_id dari sesi aktif. Tolak
 ## Metadata fitur
 
 - CUSTOMER INTELLIGENCE AND RETENTION; domain CUS; fase P02; P0; cakupan CORE.
-- Spesifikasi DRAFT; implementasi NOT_STARTED; database PLANNED; pengujian SPECIFIED. Peran pemilik: Backend Engineer.
+- Spesifikasi DRAFT; implementasi IN_REVIEW; database PLANNED; pengujian IMPLEMENTED. Peran pemilik: Backend Engineer.
 - Ini rencana pekerjaan mendatang, bukan bukti task dimulai atau feature selesai.
 
 ## Tujuan, pengguna, masalah, dan nilai bisnis
@@ -67,7 +69,7 @@ Acceptance setiap task di bawah menunjukkan hasil teramati dan batas kegagalanny
 
 ### TASK-CUS-001 — mencatat nama dan kode pelanggan
 
-**Metadata.** US-CUS-001; P0; 5 poin relatif; Backend Engineer; NOT_STARTED; usulan sprint P2-12; target branch feat/fg12-task-cus-001-customers.
+**Metadata.** US-CUS-001; P0; 5 poin relatif; Backend Engineer; IN_REVIEW; usulan sprint P2-12; target branch feat/fg12-task-cus-001-customers.
 **Tujuan/nilai bisnis.** mencatat nama dan kode pelanggan; kode dapat dicari dalam ruang kerja.
 **Dependensi.** FG-04; contract-only edges tidak ada.
 **Spesifikasi terkait.** 04-features/FG-12-customers/README.md; flow UF-CUS-001; BDD BDD-CUS-001, BDD-CUS-002, BDD-CUS-003, BDD-CUS-004; rules BR-CUS-001, BR-CUS-002.
@@ -82,7 +84,7 @@ Acceptance setiap task di bawah menunjukkan hasil teramati dan batas kegagalanny
 
 ### TASK-CUS-002 — memperbarui kontak pelanggan dengan persetujuan
 
-**Metadata.** US-CUS-002; P0; 3 poin relatif; Backend Engineer; NOT_STARTED; usulan sprint P2-02; target branch feat/fg12-task-cus-002-update-customer-contact-with-con.
+**Metadata.** US-CUS-002; P0; 3 poin relatif; Backend Engineer; IN_REVIEW; usulan sprint P2-02; target branch feat/fg12-task-cus-002-update-customer-contact-with-con.
 **Tujuan/nilai bisnis.** memperbarui kontak pelanggan dengan persetujuan; kontak baru tersimpan dan perubahan sensitif diaudit.
 **Dependensi.** FG-04; contract-only edges tidak ada.
 **Spesifikasi terkait.** 04-features/FG-12-customers/USER-FLOWS.md; flow UF-CUS-002; BDD BDD-CUS-005, BDD-CUS-006; rules BR-CUS-001, BR-CUS-002.
