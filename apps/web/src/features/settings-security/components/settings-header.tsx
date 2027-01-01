@@ -3,7 +3,7 @@
 import Image from 'next/image'
 import Link from 'next/link'
 import { usePathname } from 'next/navigation'
-import { ArrowUpRight, Menu } from 'lucide-react'
+import { Menu } from 'lucide-react'
 
 import { ThemeSwitcher } from '@/components/shared/theme-switcher'
 import { Button } from '@/components/ui/button'
@@ -18,12 +18,12 @@ import {
 import { useLogout } from '@/features/auth/hooks/use-auth'
 
 const NAV_LINKS = [
-  { label: 'Dashboard', href: '/dashboard' },
-  { label: 'Workspace', href: '/workspace' },
-  { label: 'Settings', href: '/settings' },
-  { label: 'Privacy', href: '/settings/privacy' },
-  { label: 'AI Consent', href: '/settings/consent/revoke' },
-  { label: 'Account', href: '/account/security' },
+  { label: 'Ringkasan', href: '/dashboard' },
+  { label: 'Bisnis Saya', href: '/workspace' },
+  { label: 'Pengaturan', href: '/settings' },
+  { label: 'Privasi', href: '/settings/privacy' },
+  { label: 'Izin AI', href: '/settings/consent/revoke' },
+  { label: 'Keamanan', href: '/account/security' },
 ] as const
 
 function isActiveRoute(pathname: string, href: string): boolean {
@@ -36,7 +36,7 @@ export function SettingsHeader() {
   const logout = useLogout()
 
   return (
-    <header className="sticky top-0 z-40 border-b border-border/75 bg-background/85 backdrop-blur-md">
+    <header className="sticky top-0 z-40 border-b border-border bg-background">
       <div className="mx-auto flex h-16 max-w-7xl items-center justify-between gap-4 px-4 sm:px-6 lg:h-[72px] lg:px-10">
         <Link href="/dashboard" className="flex shrink-0 items-center gap-2 rounded-lg py-1">
           <Image
@@ -49,7 +49,7 @@ export function SettingsHeader() {
           />
         </Link>
 
-        <nav aria-label="Settings navigation" className="hidden items-center gap-1 lg:flex">
+        <nav aria-label="Navigasi pengaturan" className="hidden items-center gap-1 lg:flex">
           {NAV_LINKS.map(({ label, href }) => {
             const active = isActiveRoute(pathname, href)
             return (
@@ -77,11 +77,11 @@ export function SettingsHeader() {
               type="button"
               variant="outline"
               size="sm"
-              className="h-9 rounded-xl px-4 font-medium"
+              className="h-9 rounded-lg px-4 font-medium"
               onClick={() => logout.mutate()}
               disabled={logout.isPending}
             >
-              Sign out
+              Keluar
             </Button>
           </div>
 
@@ -91,8 +91,8 @@ export function SettingsHeader() {
                 type="button"
                 variant="ghost"
                 size="icon"
-                aria-label="Open navigation"
-                className="size-9 shrink-0 rounded-xl text-foreground lg:hidden"
+                aria-label="Buka navigasi"
+                className="size-9 shrink-0 rounded-lg text-foreground lg:hidden"
               >
                 <Menu className="size-5" aria-hidden="true" />
               </Button>
@@ -100,7 +100,7 @@ export function SettingsHeader() {
             <SheetContent
               side="right"
               aria-describedby={undefined}
-              className="flex w-[min(90vw,380px)] flex-col overflow-y-auto border-border bg-background text-foreground"
+              className="oxii-shell flex w-[min(90vw,360px)] flex-col overflow-y-auto border-border bg-background text-foreground"
             >
               <SheetHeader className="px-6 pt-7">
                 <SheetTitle className="text-left">
@@ -114,45 +114,42 @@ export function SettingsHeader() {
                 </SheetTitle>
               </SheetHeader>
 
-              <nav aria-label="Mobile settings navigation" className="mt-5 flex flex-col px-6">
+              <nav aria-label="Navigasi pengaturan seluler" className="mt-5 flex flex-col px-6">
                 {NAV_LINKS.map(({ label, href }) => {
                   const active = isActiveRoute(pathname, href)
                   return (
-                    <SheetClose key={href} asChild>
+                    <SheetClose asChild key={href}>
                       <Link
                         href={href}
                         aria-current={active ? 'page' : undefined}
                         className={
                           active
-                            ? 'group flex items-center justify-between gap-3 border-b border-border py-4 font-heading text-lg font-semibold tracking-tight text-amber-800 dark:text-primary'
-                            : 'group flex items-center justify-between gap-3 border-b border-border py-4 font-heading text-lg font-medium tracking-tight text-muted-foreground transition-colors hover:text-foreground'
+                            ? 'rounded-lg bg-muted px-3 py-2.5 text-sm font-semibold text-foreground'
+                            : 'rounded-lg px-3 py-2.5 text-sm font-medium text-muted-foreground hover:bg-muted hover:text-foreground'
                         }
                       >
                         {label}
-                        <ArrowUpRight
-                          aria-hidden="true"
-                          className="size-5 opacity-70 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
-                        />
                       </Link>
                     </SheetClose>
                   )
                 })}
+              </nav>
 
-                <div className="flex items-center justify-between py-5">
-                  <span className="text-sm font-medium">Appearance</span>
+              <div className="mt-auto border-t border-border p-6">
+                <div className="mb-4 flex items-center justify-between">
+                  <span className="text-sm text-muted-foreground">Tema</span>
                   <ThemeSwitcher />
                 </div>
-
                 <Button
                   type="button"
                   variant="outline"
-                  className="h-11 w-full rounded-xl font-semibold"
+                  className="h-9 w-full rounded-lg"
                   onClick={() => logout.mutate()}
                   disabled={logout.isPending}
                 >
-                  Sign out
+                  Keluar
                 </Button>
-              </nav>
+              </div>
             </SheetContent>
           </Sheet>
         </div>

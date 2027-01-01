@@ -38,6 +38,7 @@ from oxii.modules.settings_security.schemas import (
     RevokeConsentRequest,
 )
 from oxii.modules.settings_security.service import SettingsSecurityService
+from oxii.modules.workspaces.business_repository import BusinessOwnershipRepository
 from oxii.modules.workspaces.models import WorkspaceMembership
 
 pytestmark = pytest.mark.integration
@@ -262,8 +263,9 @@ async def test_bdd_sec_001_owner_and_admin_revoke_optional_processing_consent(
     consent_env: ConsentEnv,
 ) -> None:
     tenant = await _create_tenant(consent_env)
+    admin_tenant = await _create_tenant(consent_env, "Admin Tenant")
     owner = await _create_actor(consent_env, tenant_id=tenant.id, db_role="owner")
-    admin = await _create_actor(consent_env, tenant_id=tenant.id, db_role="admin")
+    admin = await _create_actor(consent_env, tenant_id=admin_tenant.id, db_role="admin")
 
     owner_req_id = str(uuid.uuid4())
     admin_req_id = str(uuid.uuid4())
@@ -301,13 +303,7 @@ async def test_bdd_sec_001_owner_and_admin_revoke_optional_processing_consent(
             },
             headers=_headers(admin, key=str(uuid.uuid4()), request_id=admin_req_id),
         )
-        assert admin_resp.status_code == 200, admin_resp.text
-        admin_data = admin_resp.json()["data"]
-        assert admin_data["purpose"] == "optional_marketing_insights"
-        assert admin_data["decision"] == "revoked"
-        assert admin_data["version"] == 2
-        assert admin_data["event_name"] == REVOKE_OPTIONAL_EVENT
-        assert admin_data["withdrawn_at"] is not None
+        assert admin_resp.status_code == 403, admin_resp.text
 
         overview_resp = await client.get(
             "/api/v1/settings-security/consents",
@@ -321,11 +317,11 @@ async def test_bdd_sec_001_owner_and_admin_revoke_optional_processing_consent(
         assert items["optional_analytics"]["decision"] == "revoked"
         assert items["optional_analytics"]["version"] == 2
         assert items["optional_analytics"]["withdrawn_at"] is not None
-        assert items["optional_marketing_insights"]["decision"] == "revoked"
-        assert items["optional_marketing_insights"]["version"] == 2
+        assert items["optional_marketing_insights"]["decision"] == "granted"
+        assert items["optional_marketing_insights"]["version"] == 1
         assert items["optional_product_telemetry"]["decision"] == "granted"
         assert items["optional_product_telemetry"]["version"] == 1
-        assert len(overview["history"]) == 2
+        assert len(overview["history"]) == 1
 
         limit_one = await client.get(
             "/api/v1/settings-security/consents",
@@ -351,10 +347,16 @@ async def test_bdd_sec_001_owner_and_admin_revoke_optional_processing_consent(
         ).status_code == 422
 
     assert _counts(consent_env, tenant.id) == {
-        "states": 2,
-        "records": 2,
-        "idempotency": 2,
-        "audits": 2,
+        "states": 1,
+        "records": 1,
+        "idempotency": 1,
+        "audits": 1,
+    }
+    assert _counts(consent_env, admin_tenant.id) == {
+        "states": 0,
+        "records": 0,
+        "idempotency": 0,
+        "audits": 0,
     }
     analytics_record = consent_env.rows(
         "SELECT * FROM consent_records WHERE tenant_id = :tid AND purpose = 'optional_analytics'",
@@ -368,10 +370,12 @@ async def test_bdd_sec_001_owner_and_admin_revoke_optional_processing_consent(
         row["metadata"]["purpose"]: row
         for row in consent_env.rows(
             "SELECT user_id, resource_id, action, metadata FROM audit_logs "
-            "WHERE tenant_id = :tid AND resource_type = 'consent_record'",
+            "WHERE tenant_id IN (:tid, :aid) AND resource_type = 'consent_record'",
             tid=tenant.id,
+            aid=admin_tenant.id,
         )
     }
+    assert set(audit_rows.keys()) == {"optional_analytics"}
     _assert_audit_entry(
         audit_rows["optional_analytics"],
         user_id=owner.identity.user_id,
@@ -383,18 +387,6 @@ async def test_bdd_sec_001_owner_and_admin_revoke_optional_processing_consent(
         version=2,
         actor_role="owner",
         correlation_id=owner_req_id,
-    )
-    _assert_audit_entry(
-        audit_rows["optional_marketing_insights"],
-        user_id=admin.identity.user_id,
-        resource_id=admin_data["consent_id"],
-        action=REVOKE_OPTIONAL_EVENT,
-        purpose="optional_marketing_insights",
-        decision="revoked",
-        policy_version="2026-01",
-        version=2,
-        actor_role="admin",
-        correlation_id=admin_req_id,
     )
 
 
@@ -537,9 +529,7 @@ async def test_bdd_sec_003_unauthorized_actors_and_cross_tenant_isolation(
             "/api/v1/settings-security/consents",
             headers=_headers(member_a),
         )
-        assert member_overview.status_code == 200
-        assert member_overview.json()["data"]["can_manage_consent"] is False
-        assert member_overview.json()["data"]["actor_role"] == "member"
+        assert member_overview.status_code == 403
 
         committed = await client.post(
             "/api/v1/settings-security/requests",
@@ -1357,3 +1347,450 @@ async def test_request_id_lookup_and_extra_field_rejection(consent_env: ConsentE
         await consent_env.service.lookup_request(identity=owner_a.identity, request_id="   ")
     assert exc_info.value.code is ErrorCode.VALIDATION_ERROR
     assert exc_info.value.status_code == 422
+
+
+@pytest.mark.asyncio
+async def test_adr008_user_allowed_platform_admin_and_quarantined_blocked_with_no_store(
+    consent_env: ConsentEnv,
+) -> None:
+    user_tenant = await _create_tenant(consent_env, name="ADR008 Consent User")
+    user_actor = await _create_actor(consent_env, tenant_id=user_tenant.id, db_role="user")
+
+    admin_tenant = await _create_tenant(consent_env, name="Platform Admin Tenant")
+    platform_admin = await _create_actor(consent_env, tenant_id=admin_tenant.id, db_role="ADMIN")
+
+    staff_tenant = await _create_tenant(consent_env, name="Former Staff Tenant")
+    former_staff = await _create_actor(consent_env, tenant_id=staff_tenant.id, db_role="staff")
+
+    multi_tenant_a = await _create_tenant(consent_env, name="Multi A")
+    multi_tenant_b = await _create_tenant(consent_env, name="Multi B")
+    multi_owner = await _create_actor(consent_env, tenant_id=multi_tenant_a.id, db_role="owner")
+    async with consent_env.session_factory() as session, session.begin():
+        session.add(
+            WorkspaceMembership(
+                tenant_id=multi_tenant_b.id,
+                user_id=multi_owner.identity.user_id,
+                role="owner",
+                status="active",
+            )
+        )
+
+    corr_id = f"corr-nostore-{uuid.uuid4().hex[:12]}"
+    async with AsyncClient(
+        transport=ASGITransport(app=consent_env.app), base_url="http://test"
+    ) as client:
+        overview = await client.get(
+            "/api/v1/settings-security/consents", headers=_headers(user_actor)
+        )
+        assert overview.status_code == 200
+        assert overview.headers.get("cache-control") == "no-store"
+        assert overview.json()["data"]["can_manage_consent"] is True
+
+        revoke_key = str(uuid.uuid4())
+        revoke_res = await client.post(
+            "/api/v1/settings-security/requests",
+            headers=_headers(user_actor, key=revoke_key, request_id=corr_id),
+            json={"purpose": "optional_analytics", "expected_version": 1},
+        )
+        assert revoke_res.status_code == 200
+        assert revoke_res.headers.get("cache-control") == "no-store"
+
+        revoke_conflict = await client.post(
+            "/api/v1/settings-security/requests",
+            headers=_headers(user_actor, key=str(uuid.uuid4())),
+            json={"purpose": "optional_analytics", "expected_version": 1},
+        )
+        assert revoke_conflict.status_code == 409
+        assert revoke_conflict.headers.get("cache-control") == "no-store"
+
+        revoke_idem = await client.post(
+            "/api/v1/settings-security/requests",
+            headers=_headers(user_actor, key=revoke_key),
+            json={"purpose": "optional_analytics", "expected_version": 1, "reason": "Mismatch"},
+        )
+        assert revoke_idem.status_code == 409
+        assert revoke_idem.headers.get("cache-control") == "no-store"
+
+        ai_key = str(uuid.uuid4())
+        ai_ok = await client.post(
+            "/api/v1/settings/consent/revoke",
+            headers=_headers(user_actor, key=ai_key),
+            json={"purpose": "optional_ai_processing", "expected_version": 1},
+        )
+        assert ai_ok.status_code == 200
+        assert ai_ok.headers.get("cache-control") == "no-store"
+
+        ai_conflict = await client.post(
+            "/api/v1/settings/consent/revoke",
+            headers=_headers(user_actor, key=str(uuid.uuid4())),
+            json={"purpose": "optional_ai_processing", "expected_version": 1},
+        )
+        assert ai_conflict.status_code == 409
+        assert ai_conflict.headers.get("cache-control") == "no-store"
+
+        ai_idem = await client.post(
+            "/api/v1/settings/consent/revoke",
+            headers=_headers(user_actor, key=ai_key),
+            json={"purpose": "optional_ai_processing", "expected_version": 1, "reason": "Mismatch"},
+        )
+        assert ai_idem.status_code == 409
+        assert ai_idem.headers.get("cache-control") == "no-store"
+
+        grant_key = str(uuid.uuid4())
+        grant_ok = await client.post(
+            "/api/v1/settings-security/consents/optional_analytics/grant",
+            headers=_headers(user_actor, key=grant_key),
+            json={"expected_version": 2},
+        )
+        assert grant_ok.status_code == 200
+        assert grant_ok.headers.get("cache-control") == "no-store"
+
+        grant_conflict = await client.post(
+            "/api/v1/settings-security/consents/optional_analytics/grant",
+            headers=_headers(user_actor, key=str(uuid.uuid4())),
+            json={"expected_version": 2},
+        )
+        assert grant_conflict.status_code == 409
+        assert grant_conflict.headers.get("cache-control") == "no-store"
+
+        grant_idem = await client.post(
+            "/api/v1/settings-security/consents/optional_analytics/grant",
+            headers=_headers(user_actor, key=grant_key),
+            json={"expected_version": 2, "reason": "Mismatch"},
+        )
+        assert grant_idem.status_code == 409
+        assert grant_idem.headers.get("cache-control") == "no-store"
+
+        enf_ok = await client.get(
+            "/api/v1/settings-security/consents/optional_ai_processing/enforcement",
+            headers=_headers(user_actor),
+        )
+        assert enf_ok.status_code == 200
+        assert enf_ok.headers.get("cache-control") == "no-store"
+
+        lookup_ok = await client.get(
+            f"/api/v1/settings-security/requests/{corr_id}",
+            headers=_headers(user_actor),
+        )
+        assert lookup_ok.status_code == 200
+        assert lookup_ok.headers.get("cache-control") == "no-store"
+
+        for bad_method, bad_path, bad_body in (
+            (
+                "POST",
+                "/api/v1/settings-security/requests",
+                {"purpose": "unknown_purpose", "expected_version": 1},
+            ),
+            (
+                "POST",
+                "/api/v1/settings/consent/revoke",
+                {"purpose": "optional_analytics", "expected_version": 1},
+            ),
+            (
+                "POST",
+                "/api/v1/settings/consent/revoke",
+                {"purpose": "unknown_ai_purpose", "expected_version": 1},
+            ),
+            (
+                "POST",
+                "/api/v1/settings-security/consents/unknown_purpose/grant",
+                {"expected_version": 1},
+            ),
+            (
+                "GET",
+                "/api/v1/settings-security/consents/unknown_purpose/enforcement",
+                None,
+            ),
+            (
+                "GET",
+                "/api/v1/settings-security/requests/%20%20%20",
+                None,
+            ),
+        ):
+            if bad_method == "GET":
+                bad_res = await client.get(bad_path, headers=_headers(user_actor))
+            else:
+                bad_res = await client.post(
+                    bad_path,
+                    headers=_headers(user_actor, key=str(uuid.uuid4())),
+                    json=bad_body,
+                )
+            assert bad_res.status_code == 422, f"{bad_method} {bad_path}: {bad_res.text}"
+            assert bad_res.headers.get("cache-control") == "no-store"
+
+        for forbidden_actor in (platform_admin, multi_owner, former_staff):
+            for method, path, body in (
+                ("GET", "/api/v1/settings-security/consents", None),
+                (
+                    "POST",
+                    "/api/v1/settings-security/requests",
+                    {"purpose": "optional_analytics", "expected_version": 1},
+                ),
+                (
+                    "POST",
+                    "/api/v1/settings/consent/revoke",
+                    {"purpose": "optional_ai_processing", "expected_version": 1},
+                ),
+                (
+                    "POST",
+                    "/api/v1/settings-security/consents/optional_analytics/grant",
+                    {"expected_version": 1},
+                ),
+                (
+                    "GET",
+                    "/api/v1/settings-security/consents/optional_analytics/enforcement",
+                    None,
+                ),
+                (
+                    "GET",
+                    f"/api/v1/settings-security/requests/{corr_id}",
+                    None,
+                ),
+            ):
+                if method == "GET":
+                    res = await client.get(path, headers=_headers(forbidden_actor))
+                else:
+                    res = await client.post(
+                        path,
+                        headers=_headers(forbidden_actor, key=str(uuid.uuid4())),
+                        json=body,
+                    )
+                expected_status = 401 if forbidden_actor is platform_admin else 403
+                assert res.status_code == expected_status, f"{method} {path}: {res.text}"
+                assert res.headers.get("cache-control") == "no-store"
+
+
+async def test_set_tenant_context_is_transaction_scoped_and_clears_after_commit(
+    consent_env: ConsentEnv,
+) -> None:
+    tenant = await _create_tenant(consent_env, name="Pooled Context Tenant")
+    owner = await _create_actor(consent_env, tenant_id=tenant.id, db_role="owner")
+    schema = consent_env.scalar("SELECT current_schema()")
+    pooled_engine = create_async_engine(
+        os.environ["DATABASE_URL"],
+        pool_size=1,
+        max_overflow=0,
+        connect_args={"server_settings": {"search_path": str(schema)}},
+    )
+    pooled_factory = async_sessionmaker(pooled_engine, class_=AsyncSession, expire_on_commit=False)
+    observed: list[tuple[str | None, uuid.UUID]] = []
+
+    class SpyOwnershipRepository(BusinessOwnershipRepository):
+        async def set_tenant_context(self, session: AsyncSession, tenant_id: uuid.UUID) -> None:
+            await super().set_tenant_context(session, tenant_id)
+            current = await session.scalar(sa.text("SELECT current_setting('app.tenant_id', true)"))
+            observed.append((str(current) if current is not None else None, tenant_id))
+
+    service = SettingsSecurityService(
+        session_factory=pooled_factory,
+        ownership_repo=SpyOwnershipRepository(),
+    )
+
+    async def assert_context_cleared() -> None:
+        async with pooled_factory() as check_session, check_session.begin():
+            leaked = await check_session.scalar(
+                sa.text("SELECT current_setting('app.tenant_id', true)")
+            )
+            assert leaked in {None, ""}
+
+    try:
+        observed.clear()
+        await service.get_overview(identity=owner.identity)
+        assert observed == [(str(tenant.id), tenant.id)]
+        await assert_context_cleared()
+
+        observed.clear()
+        await service.check_enforcement(
+            identity=owner.identity, purpose_raw="optional_ai_processing"
+        )
+        assert observed == [(str(tenant.id), tenant.id)]
+        await assert_context_cleared()
+
+        observed.clear()
+        await service.lookup_request(identity=owner.identity, request_id="missing-ctx-check-1")
+        assert observed == [(str(tenant.id), tenant.id)]
+        await assert_context_cleared()
+
+        observed.clear()
+        await service.revoke_optional_consent(
+            identity=owner.identity,
+            body=RevokeConsentRequest(purpose="optional_analytics", expected_version=1),
+            idempotency_key=str(uuid.uuid4()),
+            correlation_id=f"corr-ctx-{uuid.uuid4().hex[:12]}",
+        )
+        assert len(observed) == 2
+        assert all(seen == str(tid) and tid == tenant.id for seen, tid in observed)
+        await assert_context_cleared()
+
+        observed.clear()
+        await service.revoke_ai_consent(
+            identity=owner.identity,
+            body=RevokeAiConsentRequest(purpose="optional_ai_processing", expected_version=1),
+            idempotency_key=str(uuid.uuid4()),
+            correlation_id=f"corr-ctx-{uuid.uuid4().hex[:12]}",
+        )
+        assert len(observed) == 2
+        assert all(seen == str(tid) and tid == tenant.id for seen, tid in observed)
+        await assert_context_cleared()
+
+        observed.clear()
+        await service.grant_consent(
+            identity=owner.identity,
+            purpose_raw="optional_analytics",
+            body=GrantConsentRequest(expected_version=2),
+            idempotency_key=str(uuid.uuid4()),
+            correlation_id=f"corr-ctx-{uuid.uuid4().hex[:12]}",
+        )
+        assert len(observed) == 2
+        assert all(seen == str(tid) and tid == tenant.id for seen, tid in observed)
+        await assert_context_cleared()
+    finally:
+        await pooled_engine.dispose()
+
+
+async def test_two_parallel_revoke_requests_same_version_persist_one_record_and_audit(
+    consent_env: ConsentEnv,
+) -> None:
+    tenant = await _create_tenant(consent_env, name="Parallel Pair Tenant")
+    owner = await _create_actor(consent_env, tenant_id=tenant.id, db_role="owner")
+
+    async def attempt() -> tuple[int, str | None]:
+        async with AsyncClient(
+            transport=ASGITransport(app=consent_env.app), base_url="http://test"
+        ) as client:
+            resp = await client.post(
+                "/api/v1/settings-security/requests",
+                json={
+                    "purpose": "optional_analytics",
+                    "expected_version": 1,
+                    "policy_version": "2026-01",
+                },
+                headers=_headers(owner, key=str(uuid.uuid4()), request_id=str(uuid.uuid4())),
+            )
+            return resp.status_code, resp.headers.get("cache-control")
+
+    results = await asyncio.gather(attempt(), attempt())
+    statuses = [status for status, _ in results]
+    assert sorted(statuses) == [200, 409]
+    assert all(cache == "no-store" for _, cache in results)
+    assert _counts(consent_env, tenant.id) == {
+        "states": 1,
+        "records": 1,
+        "idempotency": 1,
+        "audits": 1,
+    }
+
+
+async def test_mutate_consent_commits_quarantine_conflict_row_on_forbidden(
+    consent_env: ConsentEnv,
+) -> None:
+    tenant_a = await _create_tenant(consent_env, name="Conflict A")
+    tenant_b = await _create_tenant(consent_env, name="Conflict B")
+    owner = await _create_actor(consent_env, tenant_id=tenant_a.id, db_role="owner")
+    async with consent_env.session_factory() as session, session.begin():
+        session.add(
+            WorkspaceMembership(
+                tenant_id=tenant_b.id,
+                user_id=owner.identity.user_id,
+                role="owner",
+                status="active",
+            )
+        )
+
+    async with AsyncClient(
+        transport=ASGITransport(app=consent_env.app), base_url="http://test"
+    ) as client:
+        unauth = await client.get("/api/v1/settings-security/consents")
+        assert unauth.status_code == 401
+        assert unauth.headers.get("cache-control") == "no-store"
+
+        bad_limit = await client.get(
+            "/api/v1/settings-security/consents?limit=-1",
+            headers=_headers(owner, request_id="req-bad-limit-1234"),
+        )
+        assert bad_limit.status_code == 422
+        assert bad_limit.headers.get("cache-control") == "no-store"
+        assert bad_limit.headers.get("x-request-id") == "req-bad-limit-1234"
+        assert bad_limit.json()["request_id"] == "req-bad-limit-1234"
+
+        resp = await client.post(
+            "/api/v1/settings-security/requests",
+            json={
+                "purpose": "optional_analytics",
+                "expected_version": 1,
+                "policy_version": "2026-01",
+            },
+            headers=_headers(owner, key=str(uuid.uuid4()), request_id="req-quarantine-1234"),
+        )
+        assert resp.status_code == 403
+        assert resp.headers.get("cache-control") == "no-store"
+        assert resp.headers.get("x-request-id") == "req-quarantine-1234"
+        assert resp.json()["request_id"] == "req-quarantine-1234"
+
+    conflicts = consent_env.scalar(
+        "SELECT COUNT(*) FROM business_ownership_conflicts "
+        "WHERE user_id = :uid AND status = 'quarantined'",
+        uid=str(owner.identity.user_id),
+    )
+    assert int(conflicts or 0) == 1
+
+
+async def test_set_tenant_context_clears_on_rollback_and_matches_backend_pid(
+    consent_env: ConsentEnv,
+) -> None:
+    tenant = await _create_tenant(consent_env, name="Rollback Ctx Tenant")
+    owner = await _create_actor(consent_env, tenant_id=tenant.id, db_role="owner")
+    schema = consent_env.scalar("SELECT current_schema()")
+    pooled_engine = create_async_engine(
+        os.environ["DATABASE_URL"],
+        pool_size=1,
+        max_overflow=0,
+        connect_args={"server_settings": {"search_path": str(schema)}},
+    )
+    pooled_factory = async_sessionmaker(pooled_engine, class_=AsyncSession, expire_on_commit=False)
+    observed_pids: list[tuple[str, int]] = []
+
+    class FailingSpyOwnership(BusinessOwnershipRepository):
+        async def set_tenant_context(self, session: AsyncSession, tenant_id: uuid.UUID) -> None:
+            await super().set_tenant_context(session, tenant_id)
+            current = await session.scalar(sa.text("SELECT current_setting('app.tenant_id', true)"))
+            pid = int((await session.scalar(sa.text("SELECT pg_backend_pid()"))) or 0)
+            observed_pids.append((str(current or ""), pid))
+            raise ForbiddenError("forced rollback")
+
+    service = SettingsSecurityService(
+        session_factory=pooled_factory,
+        ownership_repo=FailingSpyOwnership(),
+    )
+    try:
+        with pytest.raises(ForbiddenError):
+            await service.get_overview(identity=owner.identity)
+        assert observed_pids[0][0] == str(tenant.id)
+        async with pooled_factory() as check_session, check_session.begin():
+            leaked = await check_session.scalar(
+                sa.text("SELECT current_setting('app.tenant_id', true)")
+            )
+            pid_after = int((await check_session.scalar(sa.text("SELECT pg_backend_pid()"))) or 0)
+        assert leaked in {None, ""}
+        assert pid_after == observed_pids[0][1]
+    finally:
+        await pooled_engine.dispose()
+
+
+async def test_x_request_id_header_matches_body_on_200_success(
+    consent_env: ConsentEnv,
+) -> None:
+    tenant = await _create_tenant(consent_env, name="Header Match Tenant")
+    owner = await _create_actor(consent_env, tenant_id=tenant.id, db_role="owner")
+    corr = "req-header-match-987654"
+    async with AsyncClient(
+        transport=ASGITransport(app=consent_env.app), base_url="http://test"
+    ) as client:
+        resp = await client.get(
+            "/api/v1/settings-security/consents",
+            headers=_headers(owner, request_id=corr),
+        )
+        assert resp.status_code == 200
+        assert resp.headers.get("cache-control") == "no-store"
+        assert resp.headers.get("x-request-id") == corr
+        assert resp.json()["request_id"] == corr

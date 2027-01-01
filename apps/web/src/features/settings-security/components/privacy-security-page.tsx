@@ -16,8 +16,7 @@ import {
 } from 'lucide-react'
 import { toast } from 'sonner'
 
-import { Alert, AlertDescription, AlertTitle } from '@/components/ui/alert'
-import { Badge } from '@/components/ui/badge'
+import { PageHeader } from '@/components/shared/page-header'
 import { Button } from '@/components/ui/button'
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card'
 import {
@@ -41,6 +40,13 @@ import {
   useIdempotencyKeyStore,
   useRevokeOptionalConsent,
 } from '../hooks/use-settings-security'
+import {
+  formatActorRole,
+  formatConsentError,
+  formatConsentTimestamp,
+  formatEventLabel,
+  formatPurposeCopy,
+} from '../lib/consent-format'
 import type { ConsentHistoryItem, ConsentItem } from '../schemas/settings-security.schema'
 import { SettingsHeader } from './settings-header'
 
@@ -51,21 +57,8 @@ type PendingDialog = {
 
 const REQUEST_ID_FORMAT = /^[A-Za-z0-9_-]{8,128}$/
 
-function formatTimestamp(value: string | null): string {
-  if (!value) return 'Baseline active'
-  const date = new Date(value)
-  if (Number.isNaN(date.getTime())) return value
-  return new Intl.DateTimeFormat('en-US', {
-    dateStyle: 'medium',
-    timeStyle: 'short',
-  }).format(date)
-}
-
-function decisionBadgeClass(decision: 'granted' | 'revoked'): string {
-  if (decision === 'granted') {
-    return 'border-emerald-700/30 bg-emerald-50 text-emerald-800 dark:border-emerald-500/40 dark:bg-emerald-950/60 dark:text-emerald-300'
-  }
-  return 'border-red-700/30 bg-red-50 text-red-700 dark:border-red-500/40 dark:bg-red-950/60 dark:text-red-300'
+function decisionLabel(decision: 'granted' | 'revoked'): string {
+  return decision === 'revoked' ? 'Dicabut' : 'Diizinkan'
 }
 
 export function PrivacySecurityPage() {
@@ -97,6 +90,14 @@ export function PrivacySecurityPage() {
   const revokedCount = items.filter((item) => item.decision === 'revoked').length
   const canManage = overview?.can_manage_consent ?? false
   const isMutating = revokeMutation.isPending || grantMutation.isPending
+  const dialogCopy = dialog
+    ? formatPurposeCopy(dialog.item.purpose, {
+        label: dialog.item.label,
+        description: dialog.item.description,
+        consequence: dialog.item.consequence,
+      })
+    : null
+  const formattedDialogError = dialogError ? formatConsentError(dialogError) : null
 
   function openDialog(item: ConsentItem, mode: 'revoke' | 'grant') {
     setDialog({ item, mode })
@@ -118,6 +119,11 @@ export function PrivacySecurityPage() {
   async function handleConfirm() {
     if (!dialog) return
     setDialogError(null)
+    const copy = formatPurposeCopy(dialog.item.purpose, {
+      label: dialog.item.label,
+      description: dialog.item.description,
+      consequence: dialog.item.consequence,
+    })
     const trimmedReason = reason.trim()
     const payloadReason = trimmedReason.length > 0 ? trimmedReason : null
     const signature = JSON.stringify([
@@ -140,7 +146,7 @@ export function PrivacySecurityPage() {
             reason: payloadReason,
           },
         })
-        toast.success(`${dialog.item.label} revoked`)
+        toast.success(`Izin ${copy.label} dicabut`)
       } else {
         await grantMutation.mutateAsync({
           purpose: dialog.item.purpose,
@@ -151,14 +157,16 @@ export function PrivacySecurityPage() {
             reason: payloadReason,
           },
         })
-        toast.success(`${dialog.item.label} granted`)
+        toast.success(`Izin ${copy.label} dipulihkan`)
       }
       clearKey(signature)
       await refreshAll()
       setDialog(null)
       setReason('')
     } catch (error) {
-      setDialogError(error instanceof Error ? error : new Error('Unable to save consent decision'))
+      setDialogError(
+        error instanceof Error ? error : new Error('Gagal menyimpan keputusan persetujuan.'),
+      )
     }
   }
 
@@ -168,9 +176,7 @@ export function PrivacySecurityPage() {
     setLookupError(null)
     if (!REQUEST_ID_FORMAT.test(trimmed)) {
       setLookupResult({ searched: false, found: false, record: null })
-      setLookupError(
-        'Enter a valid request ID (8 to 128 letters, numbers, dashes, or underscores).',
-      )
+      setLookupError('Masukkan ID permintaan yang valid (8 hingga 128 huruf, angka, - atau _).')
       return
     }
     setLookupPending(true)
@@ -179,7 +185,7 @@ export function PrivacySecurityPage() {
       setLookupResult({ searched: true, found: result.found, record: result.record })
     } catch (error) {
       setLookupResult({ searched: false, found: false, record: null })
-      setLookupError(error instanceof Error ? error.message : 'Unable to look up request ID.')
+      setLookupError(formatConsentError(error).message)
     } finally {
       setLookupPending(false)
     }
@@ -188,53 +194,68 @@ export function PrivacySecurityPage() {
   async function handleCopy(value: string) {
     try {
       await navigator.clipboard.writeText(value)
-      toast.success('Copied request ID')
+      toast.success('ID permintaan disalin')
     } catch {
-      toast.error('Clipboard access unavailable')
+      toast.error('Akses papan klip tidak tersedia')
     }
   }
 
   function renderConsentRow(item: ConsentItem) {
     const isRevoked = item.decision === 'revoked'
+    const copy = formatPurposeCopy(item.purpose, {
+      label: item.label,
+      description: item.description,
+      consequence: item.consequence,
+    })
     return (
       <div
         key={item.purpose}
         data-testid={`consent-row-${item.purpose}`}
-        className="flex flex-col gap-4 rounded-xl border border-border bg-card p-5 sm:flex-row sm:items-start sm:justify-between"
+        className="flex flex-col gap-4 py-4 first:pt-0 last:pb-0 sm:flex-row sm:items-start sm:justify-between"
       >
-        <div className="min-w-0 flex-1 space-y-2">
-          <div className="flex flex-wrap items-center gap-2">
-            <h3 className="text-base font-semibold text-foreground">{item.label}</h3>
-            <Badge
-              variant="outline"
-              className={decisionBadgeClass(item.decision)}
+        <div className="min-w-0 flex-1 space-y-1.5">
+          <div className="flex flex-wrap items-center gap-x-3 gap-y-1">
+            <h3 className="text-base font-semibold text-foreground">{copy.label}</h3>
+            <span
               data-testid={`consent-status-${item.purpose}`}
+              className={
+                isRevoked
+                  ? 'inline-flex items-center gap-1.5 text-xs font-medium text-red-700 dark:text-red-300'
+                  : 'inline-flex items-center gap-1.5 text-xs font-medium text-emerald-800 dark:text-emerald-300'
+              }
             >
-              {isRevoked ? 'Revoked' : 'Granted'}
-            </Badge>
-            <Badge
-              variant="outline"
-              className="font-mono text-xs text-muted-foreground"
+              <span
+                aria-hidden="true"
+                className={
+                  isRevoked
+                    ? 'size-1.5 rounded-full bg-red-600 dark:bg-red-400'
+                    : 'size-1.5 rounded-full bg-emerald-600 dark:bg-emerald-400'
+                }
+              />
+              {decisionLabel(item.decision)}
+            </span>
+            <span
+              className="font-mono text-xs text-muted-foreground tabular-nums"
               data-testid={`consent-version-${item.purpose}`}
             >
               v{item.version}
-            </Badge>
-            <Badge variant="outline" className="font-mono text-xs text-muted-foreground">
-              Policy {item.policy_version}
-            </Badge>
+            </span>
+            <span className="font-mono text-xs text-muted-foreground">
+              Kebijakan {item.policy_version}
+            </span>
           </div>
-          <p className="text-sm text-muted-foreground">{item.description}</p>
+          <p className="text-sm text-muted-foreground">{copy.description}</p>
           <p className="text-xs text-muted-foreground">
             {isRevoked
-              ? `Withdrawn ${formatTimestamp(item.withdrawn_at)}`
-              : `Last updated ${formatTimestamp(item.decided_at)}`}
+              ? `Dicabut ${formatConsentTimestamp(item.withdrawn_at)}`
+              : `Diperbarui ${formatConsentTimestamp(item.decided_at)}`}
           </p>
         </div>
 
         <div className="flex shrink-0 flex-wrap items-center gap-2 sm:justify-end">
           {item.purpose === 'optional_ai_processing' && (
-            <Button asChild variant="outline" size="sm" className="h-9 rounded-xl px-3.5">
-              <Link href="/settings/consent/revoke">AI flow</Link>
+            <Button asChild variant="outline" size="sm" className="h-9 rounded-lg px-3.5">
+              <Link href="/settings/consent/revoke">Alur izin AI</Link>
             </Button>
           )}
           {isRevoked ? (
@@ -242,22 +263,22 @@ export function PrivacySecurityPage() {
               type="button"
               variant="outline"
               size="sm"
-              className="h-9 rounded-xl px-4"
+              className="h-9 rounded-lg px-4"
               disabled={!canManage}
               onClick={() => openDialog(item, 'grant')}
             >
-              Restore consent
+              Pulihkan izin
             </Button>
           ) : (
             <Button
               type="button"
               variant="outline"
               size="sm"
-              className="h-9 rounded-xl border-red-700/40 px-4 text-red-700 hover:bg-red-50 hover:text-red-800 dark:border-red-500/50 dark:text-red-300 dark:hover:bg-red-950/60"
+              className="h-9 rounded-lg border-red-700/40 px-4 text-red-700 hover:bg-red-50 hover:text-red-800 dark:border-red-500/50 dark:text-red-300 dark:hover:bg-red-950/60"
               disabled={!canManage}
               onClick={() => openDialog(item, 'revoke')}
             >
-              Revoke consent
+              Cabut izin
             </Button>
           )}
         </div>
@@ -266,213 +287,206 @@ export function PrivacySecurityPage() {
   }
 
   return (
-    <div className="flex min-h-screen flex-col bg-background">
+    <div className="oxii-shell flex min-h-screen flex-col bg-background">
       <SettingsHeader />
 
-      <main className="mx-auto flex w-full max-w-7xl flex-1 flex-col gap-6 px-4 py-8 sm:px-6 lg:px-10">
-        <div className="flex flex-col gap-4 border-b border-border pb-6 sm:flex-row sm:items-end sm:justify-between">
-          <div className="space-y-1.5">
-            <p className="text-xs font-semibold tracking-wider text-muted-foreground uppercase">
-              Settings & Governance
-            </p>
-            <h1 className="font-heading text-3xl font-semibold tracking-tight text-foreground">
-              Privacy & Consent Controls
-            </h1>
-            <p className="max-w-2xl text-sm text-muted-foreground">
-              Review and revoke optional workspace processing consents with an append-only audit
-              history and immediate enforcement checks.
-            </p>
-          </div>
-          <div className="flex flex-wrap items-center gap-2.5">
-            <Button
-              type="button"
-              variant="outline"
-              size="sm"
-              className="h-9 rounded-xl px-4"
-              onClick={() => void refreshAll()}
-              disabled={overviewQuery.isFetching || aiGateQuery.isFetching}
-            >
-              <RefreshCw
-                aria-hidden="true"
-                className={
-                  overviewQuery.isFetching || aiGateQuery.isFetching
-                    ? 'mr-2 size-4 animate-spin'
-                    : 'mr-2 size-4'
-                }
-              />
-              Refresh
-            </Button>
-            <Button asChild size="sm" className="h-9 rounded-xl px-4">
-              <Link href="/settings/consent/revoke">
-                <Sparkles aria-hidden="true" className="mr-2 size-4" />
-                AI Consent Flow
-              </Link>
-            </Button>
-          </div>
-        </div>
-
-        {overviewQuery.isLoading ? (
-          <div className="flex flex-1 flex-col items-center justify-center gap-3 py-16">
-            <Loader2 className="size-6 animate-spin text-muted-foreground" aria-hidden="true" />
-            <p className="text-sm text-muted-foreground">Loading consent controls...</p>
-          </div>
-        ) : overviewQuery.isError ? (
-          <Alert className="border-red-700/40 bg-red-50 text-red-800 dark:border-red-500/50 dark:bg-red-950/50 dark:text-red-200">
-            <ShieldAlert className="size-4 text-red-700 dark:text-red-300" aria-hidden="true" />
-            <AlertTitle>Unable to load privacy controls</AlertTitle>
-            <AlertDescription className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
-              <span>
-                {overviewQuery.error instanceof Error
-                  ? overviewQuery.error.message
-                  : 'Unexpected error while loading consent records.'}
-              </span>
+      <main className="mx-auto flex w-full max-w-5xl flex-1 flex-col gap-6 px-4 py-8 sm:px-6">
+        <PageHeader
+          title="Privasi & Persetujuan Data"
+          description="Tinjau dan cabut izin pemrosesan opsional dengan catatan audit permanen dan pemeriksaan penegakan langsung."
+          actions={
+            <>
               <Button
                 type="button"
                 variant="outline"
                 size="sm"
-                className="h-9 rounded-xl border-red-700/40 text-red-700 dark:border-red-400/50 dark:text-red-200"
+                className="h-9 rounded-lg px-4"
                 onClick={() => void refreshAll()}
+                disabled={overviewQuery.isFetching || aiGateQuery.isFetching}
               >
-                Try again
+                <RefreshCw
+                  aria-hidden="true"
+                  className={
+                    overviewQuery.isFetching || aiGateQuery.isFetching
+                      ? 'mr-2 size-4 animate-spin'
+                      : 'mr-2 size-4'
+                  }
+                />
+                Muat ulang
               </Button>
-            </AlertDescription>
-          </Alert>
+              <Button asChild size="sm" className="h-9 rounded-lg px-4">
+                <Link href="/settings/consent/revoke">
+                  <Sparkles aria-hidden="true" className="mr-2 size-4" />
+                  Cabut izin AI
+                </Link>
+              </Button>
+            </>
+          }
+        />
+
+        {overviewQuery.isLoading ? (
+          <div className="flex flex-1 flex-col items-center justify-center gap-3 py-16">
+            <Loader2 className="size-6 animate-spin text-muted-foreground" aria-hidden="true" />
+            <p className="text-sm text-muted-foreground">Memuat kontrol persetujuan…</p>
+          </div>
+        ) : overviewQuery.isError ? (
+          <div
+            role="alert"
+            className="flex flex-col gap-3 rounded-lg bg-red-50 px-5 py-4 text-sm text-red-900 sm:flex-row sm:items-center sm:justify-between dark:bg-red-950/50 dark:text-red-100"
+          >
+            <div className="flex items-start gap-2.5">
+              <ShieldAlert
+                className="mt-0.5 size-4 shrink-0 text-red-700 dark:text-red-300"
+                aria-hidden="true"
+              />
+              <div>
+                <p className="font-medium">Gagal memuat kontrol privasi</p>
+                <p className="mt-0.5">{formatConsentError(overviewQuery.error).message}</p>
+              </div>
+            </div>
+            <Button
+              type="button"
+              variant="outline"
+              size="sm"
+              className="h-9 shrink-0 rounded-lg"
+              onClick={() => void refreshAll()}
+            >
+              Coba lagi
+            </Button>
+          </div>
         ) : (
           <>
             {!canManage && (
-              <Alert>
-                <AlertTriangle className="size-4" aria-hidden="true" />
-                <AlertTitle>Read-only access</AlertTitle>
-                <AlertDescription>
-                  Peran Anda saat ini <span className="font-semibold">{overview?.actor_role}</span>.
-                  Hanya pemilik bisnis terverifikasi yang dapat mengubah persetujuan.
-                </AlertDescription>
-              </Alert>
+              <div
+                role="status"
+                className="flex items-start gap-2.5 rounded-lg bg-muted px-4 py-3 text-sm text-foreground"
+              >
+                <AlertTriangle className="mt-0.5 size-4 shrink-0" aria-hidden="true" />
+                <p>
+                  Akses baca-saja. Peran Anda saat ini adalah{' '}
+                  <span className="font-semibold">{formatActorRole(overview?.actor_role)}</span>.
+                  Hanya pemilik bisnis yang berwenang mengubah izin pemrosesan.
+                </p>
+              </div>
             )}
 
-            <section
-              aria-label="Consent summary"
-              className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4"
+            <dl
+              aria-label="Ringkasan persetujuan"
+              className="grid grid-cols-2 gap-y-4 border-y border-border py-4 lg:grid-cols-4 lg:divide-x lg:divide-border"
             >
-              <Card>
-                <CardHeader className="pb-2">
-                  <CardDescription>Granted</CardDescription>
-                  <CardTitle className="font-heading text-3xl">{grantedCount}</CardTitle>
-                </CardHeader>
-                <CardContent className="text-xs text-muted-foreground">
-                  Active optional purposes
-                </CardContent>
-              </Card>
-
-              <Card>
-                <CardHeader className="pb-2">
-                  <CardDescription>Revoked</CardDescription>
-                  <CardTitle className="font-heading text-3xl">{revokedCount}</CardTitle>
-                </CardHeader>
-                <CardContent className="text-xs text-muted-foreground">
-                  Stopped purposes recorded in ledger
-                </CardContent>
-              </Card>
-
-              <Card data-testid="ai-gate-kpi">
-                <CardHeader className="pb-2">
-                  <CardDescription>AI Processing Gate</CardDescription>
-                  <CardTitle className="flex items-center gap-2 font-heading text-xl">
-                    {aiGateQuery.data?.allowed === false ? (
-                      <>
-                        <ShieldAlert
-                          aria-hidden="true"
-                          className="size-5 text-red-700 dark:text-red-300"
-                        />
-                        <span className="text-red-700 dark:text-red-300">Blocked</span>
-                      </>
-                    ) : (
-                      <>
-                        <ShieldCheck
-                          aria-hidden="true"
-                          className="size-5 text-emerald-700 dark:text-emerald-300"
-                        />
-                        <span className="text-emerald-800 dark:text-emerald-300">Allowed</span>
-                      </>
-                    )}
-                  </CardTitle>
-                </CardHeader>
-                <CardContent className="text-xs text-muted-foreground">
-                  Live check for optional_ai_processing
-                </CardContent>
-              </Card>
-
-              <Card>
-                <CardHeader className="pb-2">
-                  <CardDescription>Policy version</CardDescription>
-                  <CardTitle className="font-mono text-2xl">{overview?.policy_version}</CardTitle>
-                </CardHeader>
-                <CardContent className="text-xs text-muted-foreground">
-                  Append-only entries: {history.length}
-                </CardContent>
-              </Card>
-            </section>
+              <div className="lg:pr-6">
+                <dt className="text-xs text-muted-foreground">Diizinkan</dt>
+                <dd className="mt-1 font-sans text-2xl font-semibold text-foreground tabular-nums">
+                  {grantedCount}
+                </dd>
+              </div>
+              <div className="lg:px-6">
+                <dt className="text-xs text-muted-foreground">Dicabut</dt>
+                <dd className="mt-1 font-sans text-2xl font-semibold text-foreground tabular-nums">
+                  {revokedCount}
+                </dd>
+              </div>
+              <div className="lg:px-6" data-testid="ai-gate-kpi">
+                <dt className="text-xs text-muted-foreground">Gerbang pemrosesan AI</dt>
+                <dd className="mt-1 flex items-center gap-1.5 font-sans text-lg font-semibold text-foreground">
+                  {aiGateQuery.isLoading ? (
+                    <>
+                      <Loader2
+                        aria-hidden="true"
+                        className="size-4 animate-spin text-muted-foreground"
+                      />
+                      <span className="text-muted-foreground">Memeriksa…</span>
+                    </>
+                  ) : aiGateQuery.isError || !aiGateQuery.data ? (
+                    <>
+                      <AlertTriangle
+                        aria-hidden="true"
+                        className="size-4 text-red-700 dark:text-red-300"
+                      />
+                      <span className="text-red-700 dark:text-red-300">Tidak tersedia</span>
+                    </>
+                  ) : aiGateQuery.data.allowed === false ? (
+                    <>
+                      <ShieldAlert
+                        aria-hidden="true"
+                        className="size-4 text-red-700 dark:text-red-300"
+                      />
+                      <span className="text-red-700 dark:text-red-300">Diblokir</span>
+                    </>
+                  ) : (
+                    <>
+                      <ShieldCheck
+                        aria-hidden="true"
+                        className="size-4 text-emerald-700 dark:text-emerald-300"
+                      />
+                      <span className="text-emerald-800 dark:text-emerald-300">Diizinkan</span>
+                    </>
+                  )}
+                </dd>
+              </div>
+              <div className="lg:pl-6">
+                <dt className="text-xs text-muted-foreground">Versi kebijakan</dt>
+                <dd className="mt-1 font-mono text-lg font-semibold text-foreground tabular-nums">
+                  {overview?.policy_version}
+                </dd>
+              </div>
+            </dl>
 
             <Tabs
               value={activeTab}
               onValueChange={(value) => setActiveTab(value as 'controls' | 'history')}
               className="space-y-4"
             >
-              <TabsList className="grid w-full grid-cols-2 rounded-xl p-1 group-data-horizontal/tabs:h-auto sm:inline-flex sm:w-auto">
+              <TabsList className="grid w-full grid-cols-2 rounded-lg bg-muted p-1 group-data-horizontal/tabs:h-auto sm:inline-flex sm:w-auto sm:self-start">
                 <TabsTrigger
                   value="controls"
-                  className="h-9 rounded-lg px-4 after:hidden data-[state=active]:bg-background data-[state=active]:text-foreground data-[state=active]:shadow-sm"
+                  className="h-9 rounded-md px-4 text-muted-foreground after:hidden data-[state=active]:bg-background data-[state=active]:text-foreground data-[state=active]:shadow-sm"
                 >
-                  Consent controls
+                  Kontrol izin
                 </TabsTrigger>
                 <TabsTrigger
                   value="history"
-                  className="h-9 rounded-lg px-4 after:hidden data-[state=active]:bg-background data-[state=active]:text-foreground data-[state=active]:shadow-sm"
+                  className="h-9 rounded-md px-4 text-muted-foreground after:hidden data-[state=active]:bg-background data-[state=active]:text-foreground data-[state=active]:shadow-sm"
                 >
                   <History aria-hidden="true" className="mr-1.5 size-4" />
-                  Audit history
+                  Riwayat audit
                 </TabsTrigger>
               </TabsList>
 
-              <TabsContent value="controls" className="space-y-6">
-                <section aria-labelledby="optional-processing-heading" className="space-y-3">
-                  <div>
-                    <h2
-                      id="optional-processing-heading"
-                      className="font-heading text-xl font-semibold text-foreground"
-                    >
-                      Optional processing
-                    </h2>
-                    <p className="text-sm text-muted-foreground">
-                      Control non-essential analytics, telemetry, and marketing insights.
-                    </p>
-                  </div>
-                  <div className="space-y-3">{processingItems.map(renderConsentRow)}</div>
-                </section>
-
-                <section aria-labelledby="optional-ai-heading" className="space-y-3">
-                  <div>
-                    <h2
-                      id="optional-ai-heading"
-                      className="font-heading text-xl font-semibold text-foreground"
-                    >
-                      Optional AI processing
-                    </h2>
-                    <p className="text-sm text-muted-foreground">
-                      Revoking AI processing immediately blocks subsequent optional AI requests.
-                    </p>
-                  </div>
-                  <div className="space-y-3">{aiItems.map(renderConsentRow)}</div>
-                </section>
-              </TabsContent>
-
-              <TabsContent value="history" className="space-y-6">
+              <TabsContent value="controls" className="space-y-5">
                 <Card>
                   <CardHeader>
-                    <CardTitle className="text-lg">Look up request outcome</CardTitle>
+                    <CardTitle className="text-lg">Pemrosesan opsional</CardTitle>
                     <CardDescription>
-                      If a network timeout occurred during revocation, verify the request ID before
-                      retrying.
+                      Kontrol analitik agregat, telemetri produk, dan wawasan pemasaran opsional.
+                    </CardDescription>
+                  </CardHeader>
+                  <CardContent className="divide-y divide-border">
+                    {processingItems.map(renderConsentRow)}
+                  </CardContent>
+                </Card>
+
+                <Card>
+                  <CardHeader>
+                    <CardTitle className="text-lg">Pemrosesan AI opsional</CardTitle>
+                    <CardDescription>
+                      Pencabutan izin AI langsung menghentikan permintaan pemrosesan AI opsional
+                      berikutnya.
+                    </CardDescription>
+                  </CardHeader>
+                  <CardContent className="divide-y divide-border">
+                    {aiItems.map(renderConsentRow)}
+                  </CardContent>
+                </Card>
+              </TabsContent>
+
+              <TabsContent value="history" className="space-y-5">
+                <Card>
+                  <CardHeader>
+                    <CardTitle className="text-lg">Periksa hasil permintaan</CardTitle>
+                    <CardDescription>
+                      Bila koneksi terputus saat mencabut izin, verifikasi ID permintaan sebelum
+                      mencoba lagi.
                     </CardDescription>
                   </CardHeader>
                   <CardContent className="space-y-4">
@@ -481,19 +495,19 @@ export function PrivacySecurityPage() {
                       className="flex flex-col gap-3 sm:flex-row sm:items-end"
                     >
                       <div className="flex-1 space-y-1.5">
-                        <Label htmlFor="lookup-request-id">Request ID</Label>
+                        <Label htmlFor="lookup-request-id">ID permintaan</Label>
                         <Input
                           id="lookup-request-id"
                           value={lookupInput}
                           onChange={(event) => setLookupInput(event.target.value)}
-                          placeholder="Enter correlation or request ID"
+                          placeholder="Masukkan ID korelasi atau permintaan"
                           className="h-9 font-mono text-sm"
                         />
                       </div>
                       <Button
                         type="submit"
                         size="lg"
-                        className="h-9 rounded-xl px-4"
+                        className="h-9 rounded-lg px-4"
                         disabled={lookupPending}
                       >
                         {lookupPending ? (
@@ -501,123 +515,135 @@ export function PrivacySecurityPage() {
                         ) : (
                           <Search aria-hidden="true" className="mr-2 size-4" />
                         )}
-                        Verify ID
+                        Periksa ID
                       </Button>
                     </form>
 
                     {lookupError && (
-                      <Alert className="border-red-700/40 bg-red-50 text-red-800 dark:border-red-500/50 dark:bg-red-950/50 dark:text-red-200">
-                        <AlertDescription>{lookupError}</AlertDescription>
-                      </Alert>
+                      <div
+                        role="alert"
+                        className="rounded-lg bg-red-50 px-4 py-3 text-sm text-red-900 dark:bg-red-950/50 dark:text-red-100"
+                      >
+                        {lookupError}
+                      </div>
                     )}
 
                     {lookupResult.searched && !lookupResult.found && (
-                      <Alert>
-                        <AlertDescription>
-                          No consent decision was recorded for that request ID in this workspace.
-                        </AlertDescription>
-                      </Alert>
+                      <div className="rounded-lg bg-muted px-4 py-3 text-sm text-foreground">
+                        Tidak ditemukan catatan persetujuan untuk ID permintaan tersebut.
+                      </div>
                     )}
 
                     {lookupResult.searched && lookupResult.record && (
-                      <Alert className="border-emerald-700/30 bg-emerald-50 text-emerald-900 dark:border-emerald-500/40 dark:bg-emerald-950/50 dark:text-emerald-200">
-                        <CheckCircle2 aria-hidden="true" className="size-4" />
-                        <AlertTitle>Committed record found</AlertTitle>
-                        <AlertDescription className="space-y-1 text-xs">
+                      <div className="flex items-start gap-2.5 rounded-lg bg-emerald-50 px-4 py-3 text-sm text-emerald-950 dark:bg-emerald-950/40 dark:text-emerald-100">
+                        <CheckCircle2
+                          aria-hidden="true"
+                          className="mt-0.5 size-4 shrink-0 text-emerald-700 dark:text-emerald-300"
+                        />
+                        <div className="space-y-1 text-xs">
+                          <p className="text-sm font-medium">Catatan ditemukan</p>
                           <p>
-                            {lookupResult.record.purpose_label} set to{' '}
-                            <span className="font-semibold">{lookupResult.record.decision}</span> (v
-                            {lookupResult.record.version}, policy{' '}
+                            {
+                              formatPurposeCopy(lookupResult.record.purpose, {
+                                label: lookupResult.record.purpose_label,
+                              }).label
+                            }
+                            :{' '}
+                            <span className="font-semibold">
+                              {decisionLabel(lookupResult.record.decision)}
+                            </span>{' '}
+                            (v{lookupResult.record.version}, kebijakan{' '}
                             {lookupResult.record.policy_version}).
                           </p>
-                          <p className="font-mono break-all">
-                            Event: {lookupResult.record.event_name} | Record:{' '}
-                            {lookupResult.record.consent_id}
+                          <p>
+                            {formatEventLabel(lookupResult.record.event_name)} ·{' '}
+                            <span className="font-mono break-all">
+                              {lookupResult.record.correlation_id}
+                            </span>
                           </p>
-                        </AlertDescription>
-                      </Alert>
+                        </div>
+                      </div>
                     )}
                   </CardContent>
                 </Card>
 
                 <Card>
                   <CardHeader>
-                    <CardTitle className="text-lg">Append-only decision ledger</CardTitle>
+                    <CardTitle className="text-lg">Buku besar keputusan persetujuan</CardTitle>
                     <CardDescription>
-                      Every revocation and restoration records purpose, policy version, event, and
-                      correlation ID.
+                      Setiap pencabutan dan pemulihan mencatat tujuan, versi kebijakan, dan ID
+                      korelasi secara permanen.
                     </CardDescription>
                   </CardHeader>
                   <CardContent>
                     {history.length === 0 ? (
-                      <div className="rounded-xl border border-dashed border-border px-6 py-10 text-center text-sm text-muted-foreground">
-                        No consent changes have been recorded yet. Baseline optional processing
-                        consents are active at version 1.
-                      </div>
+                      <p className="py-8 text-center text-sm text-muted-foreground">
+                        Belum ada perubahan persetujuan yang tercatat. Pengaturan bawaan aktif pada
+                        versi 1.
+                      </p>
                     ) : (
-                      <div className="space-y-3" data-testid="consent-history-list">
-                        {history.map((entry) => (
-                          <div
-                            key={entry.consent_id}
-                            data-testid="consent-history-entry"
-                            data-correlation-id={entry.correlation_id}
-                            className="flex flex-col gap-3 rounded-xl border border-border p-4"
-                          >
-                            <div className="flex flex-wrap items-center justify-between gap-2">
-                              <div className="flex flex-wrap items-center gap-2">
-                                <span className="font-semibold text-foreground">
-                                  {entry.purpose_label}
+                      <div className="divide-y divide-border" data-testid="consent-history-list">
+                        {history.map((entry) => {
+                          const entryCopy = formatPurposeCopy(entry.purpose, {
+                            label: entry.purpose_label,
+                          })
+                          return (
+                            <div
+                              key={entry.consent_id}
+                              data-testid="consent-history-entry"
+                              data-correlation-id={entry.correlation_id}
+                              className="flex flex-col gap-2 py-4 first:pt-0 last:pb-0"
+                            >
+                              <div className="flex flex-wrap items-center justify-between gap-2">
+                                <div className="flex flex-wrap items-center gap-x-3 gap-y-1">
+                                  <span className="font-semibold text-foreground">
+                                    {entryCopy.label}
+                                  </span>
+                                  <span
+                                    className={
+                                      entry.decision === 'revoked'
+                                        ? 'text-xs font-medium text-red-700 dark:text-red-300'
+                                        : 'text-xs font-medium text-emerald-800 dark:text-emerald-300'
+                                    }
+                                  >
+                                    {decisionLabel(entry.decision)}
+                                  </span>
+                                  <span className="font-mono text-xs text-muted-foreground tabular-nums">
+                                    v{entry.version} · {entry.policy_version}
+                                  </span>
+                                </div>
+                                <span className="text-xs text-muted-foreground tabular-nums">
+                                  {formatConsentTimestamp(entry.decided_at)}
                                 </span>
-                                <Badge
-                                  variant="outline"
-                                  className={decisionBadgeClass(entry.decision)}
-                                >
-                                  {entry.decision === 'revoked' ? 'Revoked' : 'Granted'}
-                                </Badge>
-                                <Badge
-                                  variant="outline"
-                                  className="font-mono text-xs text-muted-foreground"
-                                >
-                                  v{entry.version}
-                                </Badge>
-                                <Badge
-                                  variant="outline"
-                                  className="font-mono text-xs text-muted-foreground"
-                                >
-                                  {entry.policy_version}
-                                </Badge>
                               </div>
-                              <span className="text-xs text-muted-foreground">
-                                {formatTimestamp(entry.decided_at)}
-                              </span>
-                            </div>
 
-                            {entry.reason && (
-                              <p className="text-sm break-words text-muted-foreground">
-                                Reason: {entry.reason}
-                              </p>
-                            )}
+                              {entry.reason && (
+                                <p className="text-sm break-words text-muted-foreground">
+                                  Alasan: {entry.reason}
+                                </p>
+                              )}
 
-                            <div className="flex flex-wrap items-center justify-between gap-2 border-t border-border/70 pt-2.5 text-xs text-muted-foreground">
-                              <span className="font-mono break-all">{entry.event_name}</span>
-                              <div className="flex min-w-0 items-center gap-1.5">
-                                <span className="font-mono break-all">
-                                  ID: {entry.correlation_id}
-                                </span>
-                                <Button
-                                  type="button"
-                                  variant="ghost"
-                                  size="icon"
-                                  aria-label={`Copy request ID ${entry.correlation_id}`}
-                                  className="size-7 shrink-0"
-                                  onClick={() => void handleCopy(entry.correlation_id)}
-                                >
-                                  <Copy className="size-3.5" aria-hidden="true" />
-                                </Button>
+                              <div className="flex flex-wrap items-center justify-between gap-2 text-xs text-muted-foreground">
+                                <span>{formatEventLabel(entry.event_name)}</span>
+                                <div className="flex min-w-0 items-center gap-1.5">
+                                  <span className="font-mono break-all">
+                                    ID: {entry.correlation_id}
+                                  </span>
+                                  <Button
+                                    type="button"
+                                    variant="ghost"
+                                    size="icon"
+                                    aria-label={`Salin ID permintaan ${entry.correlation_id}`}
+                                    className="size-8 shrink-0"
+                                    onClick={() => void handleCopy(entry.correlation_id)}
+                                  >
+                                    <Copy className="size-3.5" aria-hidden="true" />
+                                  </Button>
+                                </div>
                               </div>
                             </div>
-                          </div>
-                        ))}
+                          )
+                        })}
                       </div>
                     )}
                   </CardContent>
@@ -629,60 +655,54 @@ export function PrivacySecurityPage() {
       </main>
 
       <Dialog open={dialog !== null} onOpenChange={(open) => (!open ? closeDialog() : undefined)}>
-        <DialogContent className="sm:max-w-lg">
-          {dialog && (
+        <DialogContent className="oxii-shell border border-border bg-card shadow-xl sm:max-w-lg">
+          {dialog && dialogCopy && (
             <>
               <DialogHeader>
                 <DialogTitle>
                   {dialog.mode === 'revoke'
-                    ? `Revoke ${dialog.item.label}?`
-                    : `Restore ${dialog.item.label}?`}
+                    ? `Cabut izin ${dialogCopy.label}?`
+                    : `Pulihkan izin ${dialogCopy.label}?`}
                 </DialogTitle>
                 <DialogDescription>
                   {dialog.mode === 'revoke'
-                    ? dialog.item.consequence
-                    : 'Re-enables this optional processing purpose under the current policy version.'}
+                    ? dialogCopy.consequence
+                    : 'Mengaktifkan kembali tujuan pemrosesan opsional ini pada versi kebijakan saat ini.'}
                 </DialogDescription>
               </DialogHeader>
 
               <div className="space-y-4 py-2">
-                <div className="flex flex-wrap items-center gap-2 text-xs text-muted-foreground">
-                  <Badge variant="outline" className="font-mono">
-                    {dialog.item.purpose}
-                  </Badge>
-                  <Badge variant="outline" className="font-mono">
-                    Current v{dialog.item.version}
-                  </Badge>
-                  <Badge variant="outline" className="font-mono">
-                    Policy {dialog.item.policy_version}
-                  </Badge>
-                </div>
+                <p className="text-xs text-muted-foreground">
+                  Versi <span className="font-mono tabular-nums">v{dialog.item.version}</span> ·
+                  Kebijakan <span className="font-mono">{dialog.item.policy_version}</span>
+                </p>
 
                 <div className="space-y-1.5">
-                  <Label htmlFor="consent-reason">Reason (optional)</Label>
+                  <Label htmlFor="consent-reason">Alasan (opsional)</Label>
                   <Textarea
                     id="consent-reason"
                     value={reason}
                     onChange={(event) => setReason(event.target.value)}
-                    placeholder="Document why this consent is being updated"
+                    placeholder="Catatan singkat alasan perubahan izin"
                     maxLength={500}
                     rows={3}
                   />
-                  <p className="text-xs text-muted-foreground">{reason.length}/500 characters</p>
+                  <p className="text-xs text-muted-foreground">{reason.length}/500 karakter</p>
                 </div>
 
-                {dialogError && (
-                  <Alert className="border-red-700/40 bg-red-50 text-red-800 dark:border-red-500/50 dark:bg-red-950/50 dark:text-red-200">
+                {formattedDialogError && (
+                  <div
+                    role="alert"
+                    className="flex items-start gap-2.5 rounded-lg bg-red-50 px-3.5 py-3 text-sm text-red-900 dark:bg-red-950/50 dark:text-red-100"
+                  >
                     <AlertTriangle
-                      className="size-4 text-red-700 dark:text-red-300"
+                      className="mt-0.5 size-4 shrink-0 text-red-700 dark:text-red-300"
                       aria-hidden="true"
                     />
-                    <AlertTitle>
-                      {dialogError instanceof ConsentApiError ? dialogError.code : 'Action failed'}
-                    </AlertTitle>
-                    <AlertDescription className="space-y-2">
-                      <p>{dialogError.message}</p>
-                      {dialogError instanceof ConsentApiError && dialogError.status === 409 && (
+                    <div className="space-y-2">
+                      <p className="font-medium">{formattedDialogError.title}</p>
+                      <p>{formattedDialogError.message}</p>
+                      {formattedDialogError.isConflict && (
                         <Button
                           type="button"
                           variant="outline"
@@ -693,31 +713,31 @@ export function PrivacySecurityPage() {
                             closeDialog()
                           }}
                         >
-                          Reload latest state
+                          Muat ulang status terbaru
                         </Button>
                       )}
-                    </AlertDescription>
-                  </Alert>
+                    </div>
+                  </div>
                 )}
               </div>
 
-              <DialogFooter className="gap-2">
+              <DialogFooter className="gap-2 border-t border-border bg-muted">
                 <Button
                   type="button"
                   variant="outline"
-                  className="h-9 rounded-xl"
+                  className="h-9 rounded-lg"
                   onClick={closeDialog}
                   disabled={isMutating}
                 >
-                  Cancel
+                  Batal
                 </Button>
                 <Button
                   type="button"
                   variant={dialog.mode === 'revoke' ? 'destructive' : 'default'}
                   className={
                     dialog.mode === 'revoke'
-                      ? 'h-9 rounded-xl bg-red-700 text-white hover:bg-red-800 dark:bg-red-600 dark:hover:bg-red-700'
-                      : 'h-9 rounded-xl'
+                      ? 'h-9 rounded-lg bg-red-700 text-white hover:bg-red-800 dark:bg-red-600 dark:hover:bg-red-700'
+                      : 'h-9 rounded-lg'
                   }
                   onClick={() => void handleConfirm()}
                   disabled={isMutating}
@@ -725,7 +745,7 @@ export function PrivacySecurityPage() {
                   {isMutating && (
                     <Loader2 aria-hidden="true" className="mr-2 size-4 animate-spin" />
                   )}
-                  {dialog.mode === 'revoke' ? 'Confirm revocation' : 'Confirm grant'}
+                  {dialog.mode === 'revoke' ? 'Konfirmasi pencabutan' : 'Konfirmasi izin'}
                 </Button>
               </DialogFooter>
             </>

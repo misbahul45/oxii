@@ -11,6 +11,8 @@ const toastMock = vi.hoisted(() => ({
   success: vi.fn(),
   error: vi.fn(),
 }))
+const requireAuthMock = vi.hoisted(() => vi.fn())
+const getSystemStatusMock = vi.hoisted(() => vi.fn())
 
 vi.mock('next/headers', () => ({ cookies: () => cookiesMock() }))
 vi.mock('next/navigation', () => ({
@@ -23,6 +25,17 @@ vi.mock('next-themes', () => ({
 vi.mock('@/features/auth/hooks/use-auth', () => ({
   useLogout: () => ({ mutate: vi.fn(), isPending: false }),
 }))
+vi.mock('@/lib/auth/route-guard', () => ({
+  requireAuth: () => requireAuthMock(),
+}))
+vi.mock('@oxii/api-client', () => ({
+  api: {
+    getSystemStatus: (options?: { signal?: AbortSignal }) => getSystemStatusMock(options),
+  },
+}))
+vi.mock('@/features/uploads/components/upload-card', () => ({
+  UploadCard: () => <div data-testid="upload-card-stub" />,
+}))
 vi.mock('sonner', () => ({ toast: toastMock }))
 
 import { GET as listConsentsRoute } from '@/app/bff/settings-security/consents/route'
@@ -31,10 +44,19 @@ import { POST as grantConsentRoute } from '@/app/bff/settings-security/consents/
 import { GET as lookupRequestRoute } from '@/app/bff/settings-security/requests/[requestId]/route'
 import { POST as revokeConsentRoute } from '@/app/bff/settings-security/requests/route'
 import { POST as revokeAiConsentRoute } from '@/app/bff/settings/consent/revoke/route'
+import SettingsPage from '@/features/settings/components/settings-page'
 import { createSessionPayload, signSessionToken } from '@/lib/auth/session-token'
 
+import { ConsentApiError } from './api/settings-security.api'
 import { AiConsentRevokePage } from './components/ai-consent-revoke-page'
 import { PrivacySecurityPage } from './components/privacy-security-page'
+import {
+  formatActorRole,
+  formatConsentError,
+  formatConsentTimestamp,
+  formatEventLabel,
+  formatPurposeCopy,
+} from './lib/consent-format'
 import {
   PURPOSE_PARAM_PATTERN,
   REQUEST_ID_PARAM_PATTERN,
@@ -52,6 +74,33 @@ const USER_ID = '8c1f4a2b-7d3e-4f6a-9b8c-2e1d0a5f6b7c'
 const CONSENT_ID = '3f2d5a68-9f1e-4c7b-a2d4-8b6c1e0f9a77'
 const IDEMPOTENCY_KEY = '6f1a4c62-9d4e-4c1b-9f8e-2b7d5a3c1e90'
 const REQUEST_ID = 'req-fg36-valid-12345678'
+
+const FORBIDDEN_RAW_STRINGS = [
+  'optional_analytics',
+  'optional_product_telemetry',
+  'optional_marketing_insights',
+  'optional_ai_processing',
+  'optional_ai_training',
+  'settings_security.revoked.v1',
+  'privacy.ai_consent_revoked.v1',
+  'settings_security.granted.v1',
+  'VERSION_CONFLICT',
+  'IDEMPOTENCY_CONFLICT',
+  'FORBIDDEN',
+  'INTERNAL_ERROR',
+  'Aggregate workspace usage analytics',
+  'Subsequent optional AI processing requests',
+  'Non-essential interaction telemetry',
+  'Optional campaign attribution',
+  'Opt-in use of de-identified workspace patterns',
+] as const
+
+function expectNoRawStrings(text: string | null | undefined): void {
+  const value = text ?? ''
+  for (const raw of FORBIDDEN_RAW_STRINGS) {
+    expect(value).not.toContain(raw)
+  }
+}
 
 class ResizeObserverStub {
   observe() {}
@@ -708,6 +757,144 @@ describe('settings-security BFF route handlers', () => {
   })
 })
 
+describe('consent-format helpers', () => {
+  it('formats known purposes and falls back cleanly for unknown purposes', () => {
+    expect(formatPurposeCopy('optional_analytics').label).toBe('Analitik opsional')
+    expect(formatPurposeCopy('optional_ai_processing').label).toBe('Pemrosesan AI opsional')
+    expect(formatPurposeCopy('optional_ai_training').label).toBe('Peningkatan model AI opsional')
+    expect(
+      formatPurposeCopy('custom_future_purpose', {
+        label: '  Tujuan kustom  ',
+        description: '  Deskripsi kustom  ',
+        consequence: '  Dampak kustom  ',
+      }),
+    ).toEqual({
+      label: 'Tujuan kustom',
+      description: 'Deskripsi kustom',
+      consequence: 'Dampak kustom',
+    })
+    expect(
+      formatPurposeCopy('custom_empty_purpose', {
+        label: '   ',
+        description: '',
+        consequence: '   ',
+      }),
+    ).toEqual({
+      label: 'Tujuan pemrosesan opsional',
+      description: 'Pengaturan pemrosesan data opsional untuk bisnis Anda.',
+      consequence: 'Perubahan berlaku segera pada permintaan pemrosesan opsional berikutnya.',
+    })
+  })
+
+  it('formats known and unknown audit event names in Bahasa Indonesia', () => {
+    expect(formatEventLabel('settings_security.revoked.v1')).toBe('Pencabutan izin opsional')
+    expect(formatEventLabel('privacy.ai_consent_revoked.v1')).toBe('Pencabutan izin pemrosesan AI')
+    expect(formatEventLabel('settings_security.granted.v1')).toBe('Pemulihan izin opsional')
+    expect(formatEventLabel('unknown.event.v1')).toBe('Perubahan persetujuan data')
+  })
+
+  it('distinguishes uppercase platform ADMIN from lowercase workspace admin', () => {
+    expect(formatActorRole('owner')).toBe('Pemilik bisnis')
+    expect(formatActorRole('user')).toBe('Pemilik bisnis')
+    expect(formatActorRole('USER')).toBe('Pemilik bisnis')
+    expect(formatActorRole('admin')).toBe('Admin ruang usaha')
+    expect(formatActorRole('Admin')).toBe('Admin ruang usaha')
+    expect(formatActorRole('ADMIN')).toBe('Admin platform')
+    expect(formatActorRole(' ADMIN ')).toBe('Admin platform')
+    expect(formatActorRole('member')).toBe('Anggota baca-saja')
+    expect(formatActorRole('staff')).toBe('Anggota baca-saja')
+    expect(formatActorRole('viewer')).toBe('Anggota baca-saja')
+    expect(formatActorRole('other_role')).toBe('Anggota baca-saja')
+    expect(formatActorRole('__proto__')).toBe('Anggota baca-saja')
+    expect(formatActorRole('toString')).toBe('Anggota baca-saja')
+    expect(formatActorRole('   ')).toBe('Pengguna')
+    expect(formatActorRole(null)).toBe('Pengguna')
+    expect(formatActorRole(undefined)).toBe('Pengguna')
+    expect(formatActorRole('')).toBe('Pengguna')
+  })
+
+  it('formats ConsentApiError by code, status fallback, and unknown errors', () => {
+    expect(
+      formatConsentError(
+        new ConsentApiError({
+          status: 401,
+          code: 'UNAUTHENTICATED',
+          message: 'raw 401',
+          requestId: REQUEST_ID,
+        }),
+      ),
+    ).toEqual({
+      title: 'Sesi berakhir',
+      message: 'Silakan masuk kembali untuk melanjutkan pengelolaan persetujuan data.',
+      isConflict: false,
+    })
+    expect(
+      formatConsentError(
+        new ConsentApiError({
+          status: 401,
+          code: 'UNKNOWN_401',
+          message: 'raw',
+          requestId: REQUEST_ID,
+        }),
+      ).title,
+    ).toBe('Sesi berakhir')
+    expect(
+      formatConsentError(
+        new ConsentApiError({
+          status: 403,
+          code: 'UNKNOWN_403',
+          message: 'raw',
+          requestId: REQUEST_ID,
+        }),
+      ).title,
+    ).toBe('Akses ditolak')
+    expect(
+      formatConsentError(
+        new ConsentApiError({
+          status: 409,
+          code: 'UNKNOWN_409',
+          message: 'raw',
+          requestId: REQUEST_ID,
+        }),
+      ),
+    ).toEqual({
+      title: 'Status persetujuan berubah',
+      message:
+        'Data izin ini telah diperbarui oleh permintaan lain. Muat ulang status terbaru lalu coba lagi.',
+      isConflict: true,
+    })
+    expect(
+      formatConsentError(
+        new ConsentApiError({
+          status: 500,
+          code: 'INTERNAL_ERROR',
+          message: 'raw 500',
+          requestId: REQUEST_ID,
+        }),
+      ),
+    ).toEqual({
+      title: 'Tindakan belum berhasil',
+      message:
+        'Terjadi kendala saat memproses permintaan privasi. Silakan muat ulang dan coba lagi.',
+      isConflict: false,
+    })
+    expect(formatConsentError(new Error('network boom'))).toEqual({
+      title: 'Tindakan belum berhasil',
+      message:
+        'Terjadi kendala saat memproses permintaan privasi. Silakan muat ulang dan coba lagi.',
+      isConflict: false,
+    })
+  })
+
+  it('formats timestamps and handles null or invalid dates', () => {
+    expect(formatConsentTimestamp(null)).toBe('Bawaan aktif')
+    expect(formatConsentTimestamp(null, 'Belum dicabut')).toBe('Belum dicabut')
+    expect(formatConsentTimestamp('not-a-date')).toBe('Bawaan aktif')
+    expect(formatConsentTimestamp('not-a-date', 'Belum dicabut')).toBe('Belum dicabut')
+    expect(formatConsentTimestamp('2026-01-10T10:00:00Z')).toMatch(/2026/)
+  })
+})
+
 describe('PrivacySecurityPage', () => {
   it('renders read-only banner and disables controls when can_manage_consent is false', async () => {
     vi.stubGlobal(
@@ -724,15 +911,14 @@ describe('PrivacySecurityPage', () => {
       }),
     )
 
-    renderWithQuery(<PrivacySecurityPage />)
+    const { container } = renderWithQuery(<PrivacySecurityPage />)
 
-    expect(await screen.findByText('Read-only access')).toBeTruthy()
-    expect(screen.getByText('Allowed')).toBeTruthy()
+    expect(await screen.findByText(/Akses baca-saja/i)).toBeTruthy()
+    expect(screen.getByText('Anggota baca-saja')).toBeTruthy()
+    expect(within(screen.getByTestId('ai-gate-kpi')).getByText('Diizinkan')).toBeTruthy()
     const row = screen.getByTestId('consent-row-optional_analytics')
-    expect(within(row).getByRole('button', { name: 'Revoke consent' })).toHaveProperty(
-      'disabled',
-      true,
-    )
+    expect(within(row).getByRole('button', { name: 'Cabut izin' })).toHaveProperty('disabled', true)
+    expectNoRawStrings(container.textContent)
   })
 
   it('reuses Idempotency-Key on retry with identical payload and rotates when payload changes', async () => {
@@ -761,13 +947,14 @@ describe('PrivacySecurityPage', () => {
 
     renderWithQuery(<PrivacySecurityPage />)
     const row = await screen.findByTestId('consent-row-optional_analytics')
-    await user.click(within(row).getByRole('button', { name: 'Revoke consent' }))
-    const reasonInput = screen.getByLabelText('Reason (optional)')
+    await user.click(within(row).getByRole('button', { name: 'Cabut izin' }))
+    const reasonInput = screen.getByLabelText('Alasan (opsional)')
     await user.type(reasonInput, 'Retry check')
-    await user.click(screen.getByRole('button', { name: 'Confirm revocation' }))
-    await screen.findByText('INTERNAL_ERROR')
+    await user.click(screen.getByRole('button', { name: 'Konfirmasi pencabutan' }))
+    await screen.findByText('Tindakan belum berhasil')
+    expectNoRawStrings(document.body.textContent)
 
-    await user.click(screen.getByRole('button', { name: 'Confirm revocation' }))
+    await user.click(screen.getByRole('button', { name: 'Konfirmasi pencabutan' }))
     await waitFor(() => {
       expect(attempts).toHaveLength(2)
     })
@@ -776,11 +963,36 @@ describe('PrivacySecurityPage', () => {
 
     await user.clear(reasonInput)
     await user.type(reasonInput, 'Modified note')
-    await user.click(screen.getByRole('button', { name: 'Confirm revocation' }))
+    await user.click(screen.getByRole('button', { name: 'Konfirmasi pencabutan' }))
     await waitFor(() => {
       expect(attempts).toHaveLength(3)
     })
     expect(attempts[2]?.key).not.toBe(attempts[1]?.key)
+  })
+
+  it('opens and cancels the confirmation dialog cleanly', async () => {
+    const user = userEvent.setup()
+    vi.stubGlobal(
+      'fetch',
+      vi.fn(async (input: RequestInfo | URL) => {
+        if (String(input).includes('/enforcement')) {
+          return jsonRes({ data: makeEnforcement() })
+        }
+        return jsonRes({ data: makeOverview() })
+      }),
+    )
+
+    renderWithQuery(<PrivacySecurityPage />)
+    const row = await screen.findByTestId('consent-row-optional_analytics')
+    await user.click(within(row).getByRole('button', { name: 'Cabut izin' }))
+    expect(screen.getByRole('dialog')).toBeTruthy()
+    expect(screen.getByText('Cabut izin Analitik opsional?')).toBeTruthy()
+    expectNoRawStrings(document.body.textContent)
+
+    await user.click(screen.getByRole('button', { name: 'Batal' }))
+    await waitFor(() => {
+      expect(screen.queryByRole('dialog')).toBeNull()
+    })
   })
 
   it('revokes consent via dialog, refreshes overview, and supports restore flow', async () => {
@@ -860,12 +1072,12 @@ describe('PrivacySecurityPage', () => {
 
     renderWithQuery(<PrivacySecurityPage />)
     const row = await screen.findByTestId('consent-row-optional_analytics')
-    await user.click(within(row).getByRole('button', { name: 'Revoke consent' }))
-    await user.type(screen.getByLabelText('Reason (optional)'), 'Stop tracking')
-    await user.click(screen.getByRole('button', { name: 'Confirm revocation' }))
+    await user.click(within(row).getByRole('button', { name: 'Cabut izin' }))
+    await user.type(screen.getByLabelText('Alasan (opsional)'), 'Stop tracking')
+    await user.click(screen.getByRole('button', { name: 'Konfirmasi pencabutan' }))
 
     await waitFor(() => {
-      expect(screen.getByTestId('consent-status-optional_analytics').textContent).toBe('Revoked')
+      expect(screen.getByTestId('consent-status-optional_analytics').textContent).toBe('Dicabut')
     })
     expect(calls[0]?.key).toMatch(/^[0-9a-f-]{36}$/)
     expect(calls[0]?.body).toEqual({
@@ -874,22 +1086,23 @@ describe('PrivacySecurityPage', () => {
       policy_version: '2026-01',
       reason: 'Stop tracking',
     })
-    expect(toastMock.success).toHaveBeenCalledWith('Optional analytics revoked')
+    expect(toastMock.success).toHaveBeenCalledWith('Izin Analitik opsional dicabut')
 
     const revokedRow = screen.getByTestId('consent-row-optional_analytics')
-    await user.click(within(revokedRow).getByRole('button', { name: 'Restore consent' }))
-    await user.type(screen.getByLabelText('Reason (optional)'), 'Re-enable analytics')
-    await user.click(screen.getByRole('button', { name: 'Confirm grant' }))
+    await user.click(within(revokedRow).getByRole('button', { name: 'Pulihkan izin' }))
+    await user.type(screen.getByLabelText('Alasan (opsional)'), 'Re-enable analytics')
+    await user.click(screen.getByRole('button', { name: 'Konfirmasi izin' }))
 
     await waitFor(() => {
-      expect(screen.getByTestId('consent-status-optional_analytics').textContent).toBe('Granted')
+      expect(screen.getByTestId('consent-status-optional_analytics').textContent).toBe('Diizinkan')
     })
     expect(calls[1]?.body).toEqual({
       expected_version: 2,
       policy_version: '2026-01',
       reason: 'Re-enable analytics',
     })
-    expect(toastMock.success).toHaveBeenCalledWith('Optional analytics granted')
+    expect(toastMock.success).toHaveBeenCalledWith('Izin Analitik opsional dipulihkan')
+    expectNoRawStrings(document.body.textContent)
   })
 
   it('shows overview load error with Try again recovery', async () => {
@@ -914,15 +1127,21 @@ describe('PrivacySecurityPage', () => {
     )
 
     renderWithQuery(<PrivacySecurityPage />)
-    expect(await screen.findByText('Unable to load privacy controls')).toBeTruthy()
-    expect(screen.getByText('Database unavailable')).toBeTruthy()
+    expect(await screen.findByText('Gagal memuat kontrol privasi')).toBeTruthy()
+    expect(
+      screen.getByText(
+        'Terjadi kendala saat memproses permintaan privasi. Silakan muat ulang dan coba lagi.',
+      ),
+    ).toBeTruthy()
+    expect(screen.queryByText('Database unavailable')).toBeNull()
+    expectNoRawStrings(document.body.textContent)
 
     fail = false
-    await user.click(screen.getByRole('button', { name: 'Try again' }))
+    await user.click(screen.getByRole('button', { name: 'Coba lagi' }))
     expect(await screen.findByTestId('consent-row-optional_analytics')).toBeTruthy()
   })
 
-  it('shows VERSION_CONFLICT error and reload action on 409 response', async () => {
+  it('shows localized conflict message and reload action on 409 response', async () => {
     const user = userEvent.setup()
     let overviewCalls = 0
 
@@ -952,13 +1171,18 @@ describe('PrivacySecurityPage', () => {
 
     renderWithQuery(<PrivacySecurityPage />)
     const row = await screen.findByTestId('consent-row-optional_analytics')
-    await user.click(within(row).getByRole('button', { name: 'Revoke consent' }))
-    await user.click(screen.getByRole('button', { name: 'Confirm revocation' }))
+    await user.click(within(row).getByRole('button', { name: 'Cabut izin' }))
+    await user.click(screen.getByRole('button', { name: 'Konfirmasi pencabutan' }))
 
-    expect(await screen.findByText('VERSION_CONFLICT')).toBeTruthy()
-    expect(screen.getByText('Consent was updated by another request')).toBeTruthy()
+    expect(await screen.findByText('Status persetujuan berubah')).toBeTruthy()
+    expect(
+      screen.getByText(
+        'Data izin ini telah diperbarui oleh permintaan lain. Muat ulang status terbaru lalu coba lagi.',
+      ),
+    ).toBeTruthy()
+    expectNoRawStrings(document.body.textContent)
     const beforeReload = overviewCalls
-    await user.click(screen.getByRole('button', { name: 'Reload latest state' }))
+    await user.click(screen.getByRole('button', { name: 'Muat ulang status terbaru' }))
 
     await waitFor(() => {
       expect(overviewCalls).toBeGreaterThan(beforeReload)
@@ -1006,36 +1230,42 @@ describe('PrivacySecurityPage', () => {
 
     renderWithQuery(<PrivacySecurityPage />)
     await screen.findByTestId('consent-row-optional_analytics')
-    await user.click(screen.getByRole('tab', { name: /audit history/i }))
+    await user.click(screen.getByRole('tab', { name: /riwayat audit/i }))
 
     expect(await screen.findByTestId('consent-history-list')).toBeTruthy()
-    expect(screen.getByTestId('consent-history-entry').getAttribute('data-correlation-id')).toBe(
-      REQUEST_ID,
-    )
+    const entryEl = screen.getByTestId('consent-history-entry')
+    expect(entryEl.getAttribute('data-correlation-id')).toBe(REQUEST_ID)
+    expect(within(entryEl).getByText('Analitik opsional')).toBeTruthy()
+    expect(within(entryEl).getByText('Pencabutan izin opsional')).toBeTruthy()
+    expectNoRawStrings(document.body.textContent)
 
-    const input = screen.getByLabelText('Request ID')
+    const input = screen.getByLabelText('ID permintaan')
     await user.type(input, 'bad')
-    await user.click(screen.getByRole('button', { name: /verify id/i }))
-    expect(await screen.findByText(/enter a valid request id/i)).toBeTruthy()
+    await user.click(screen.getByRole('button', { name: /periksa id/i }))
+    expect(await screen.findByText(/masukkan id permintaan yang valid/i)).toBeTruthy()
 
     await user.clear(input)
     await user.type(input, REQUEST_ID)
-    await user.click(screen.getByRole('button', { name: /verify id/i }))
-    expect(await screen.findByText('Committed record found')).toBeTruthy()
+    await user.click(screen.getByRole('button', { name: /periksa id/i }))
+    expect(await screen.findByText('Catatan ditemukan')).toBeTruthy()
+    expectNoRawStrings(document.body.textContent)
 
     await user.clear(input)
     await user.type(input, 'missing-id-12345')
-    await user.click(screen.getByRole('button', { name: /verify id/i }))
+    await user.click(screen.getByRole('button', { name: /periksa id/i }))
     expect(
-      await screen.findByText(
-        'No consent decision was recorded for that request ID in this workspace.',
-      ),
+      await screen.findByText('Tidak ditemukan catatan persetujuan untuk ID permintaan tersebut.'),
     ).toBeTruthy()
 
     await user.clear(input)
     await user.type(input, 'error-id-123456')
-    await user.click(screen.getByRole('button', { name: /verify id/i }))
-    expect(await screen.findByText('Lookup service down')).toBeTruthy()
+    await user.click(screen.getByRole('button', { name: /periksa id/i }))
+    expect(
+      await screen.findByText(
+        'Terjadi kendala saat memproses permintaan privasi. Silakan muat ulang dan coba lagi.',
+      ),
+    ).toBeTruthy()
+    expect(screen.queryByText('Lookup service down')).toBeNull()
   })
 })
 
@@ -1149,14 +1379,15 @@ describe('AiConsentRevokePage', () => {
     )
 
     renderWithQuery(<AiConsentRevokePage />)
-    expect((await screen.findByTestId('ai-gate-badge')).textContent).toBe('Allowed (Granted)')
+    expect((await screen.findByTestId('ai-gate-badge')).textContent).toBe('Diizinkan')
 
-    await user.type(screen.getByLabelText('Reason (optional)'), 'Pause AI now')
-    await user.click(screen.getByRole('button', { name: 'Revoke AI consent' }))
+    await user.type(screen.getByLabelText('Alasan (opsional)'), 'Pause AI now')
+    await user.click(screen.getByRole('button', { name: 'Cabut izin AI' }))
 
     const receipt = await screen.findByTestId('ai-consent-receipt')
-    expect(within(receipt).getByText('Decision committed and verified')).toBeTruthy()
-    expect(within(receipt).getByText(/privacy\.ai_consent_revoked\.v1/)).toBeTruthy()
+    expect(within(receipt).getByText('Keputusan tersimpan dan terverifikasi')).toBeTruthy()
+    expect(within(receipt).getByText('Pencabutan izin pemrosesan AI')).toBeTruthy()
+    expectNoRawStrings(document.body.textContent)
     expect(
       within(receipt).getByTestId('ai-receipt-correlation-id').getAttribute('data-correlation-id'),
     ).toBe(REQUEST_ID)
@@ -1170,12 +1401,12 @@ describe('AiConsentRevokePage', () => {
     expect(revokeCalls[0]?.idempotencyKey).toMatch(/^[0-9a-f-]{36}$/)
     expect(revokeCalls[0]?.requestId).toMatch(/^[0-9a-f-]{36}$/)
     await waitFor(() => {
-      expect(screen.getByTestId('ai-gate-badge').textContent).toBe('Blocked (Revoked)')
+      expect(screen.getByTestId('ai-gate-badge').textContent).toBe('Diblokir (Dicabut)')
     })
 
-    await user.click(screen.getByRole('button', { name: 'Restore AI consent' }))
+    await user.click(screen.getByRole('button', { name: 'Pulihkan izin AI' }))
     await waitFor(() => {
-      expect(screen.getByTestId('ai-gate-badge').textContent).toBe('Allowed (Granted)')
+      expect(screen.getByTestId('ai-gate-badge').textContent).toBe('Diizinkan')
     })
     expect(grantCalls).toHaveLength(1)
     expect(grantCalls[0]?.body).toEqual({
@@ -1184,8 +1415,8 @@ describe('AiConsentRevokePage', () => {
       reason: null,
     })
 
-    await user.click(screen.getByRole('combobox', { name: 'AI processing purpose' }))
-    await user.click(screen.getByRole('option', { name: 'Optional AI model improvement' }))
+    await user.click(screen.getByRole('combobox', { name: 'Tujuan pemrosesan AI' }))
+    await user.click(screen.getByRole('option', { name: 'Peningkatan model AI opsional' }))
 
     await waitFor(() => {
       expect(requestedEnforcements.some((u) => u.includes('optional_ai_training'))).toBe(true)
@@ -1207,11 +1438,8 @@ describe('AiConsentRevokePage', () => {
     )
 
     renderWithQuery(<AiConsentRevokePage />)
-    expect(await screen.findByText('Read-only access')).toBeTruthy()
-    expect(screen.getByRole('button', { name: 'Revoke AI consent' })).toHaveProperty(
-      'disabled',
-      true,
-    )
+    expect(await screen.findByText(/Akses baca-saja/i)).toBeTruthy()
+    expect(screen.getByRole('button', { name: 'Cabut izin AI' })).toHaveProperty('disabled', true)
   })
 
   it('shows error alert with Reload state and omits receipt when revoke fails', async () => {
@@ -1241,16 +1469,150 @@ describe('AiConsentRevokePage', () => {
 
     renderWithQuery(<AiConsentRevokePage />)
     await screen.findByTestId('ai-gate-badge')
-    await user.click(screen.getByRole('button', { name: 'Revoke AI consent' }))
+    await user.click(screen.getByRole('button', { name: 'Cabut izin AI' }))
 
-    expect(await screen.findByText('VERSION_CONFLICT')).toBeTruthy()
-    expect(screen.getByText('AI consent already updated')).toBeTruthy()
+    expect(await screen.findByText('Status persetujuan berubah')).toBeTruthy()
+    expect(
+      screen.getByText(
+        'Data izin ini telah diperbarui oleh permintaan lain. Muat ulang status terbaru lalu coba lagi.',
+      ),
+    ).toBeTruthy()
     expect(screen.queryByTestId('ai-consent-receipt')).toBeNull()
+    expectNoRawStrings(document.body.textContent)
 
     const beforeReload = overviewCalls
-    await user.click(screen.getByRole('button', { name: 'Reload state' }))
+    await user.click(screen.getByRole('button', { name: 'Muat ulang status' }))
     await waitFor(() => {
       expect(overviewCalls).toBeGreaterThan(beforeReload)
     })
+  })
+
+  it('fails closed on enforcement error, clears reason on purpose switch, and hides consent_id UUID', async () => {
+    const user = userEvent.setup()
+    let failEnforcement = true
+
+    vi.stubGlobal(
+      'fetch',
+      vi.fn(async (input: RequestInfo | URL, init?: RequestInit) => {
+        const url = String(input)
+        if (init?.method === 'POST' && url.includes('/bff/settings/consent/revoke')) {
+          return jsonRes({
+            data: {
+              consent_id: CONSENT_ID,
+              tenant_id: TENANT_ID,
+              purpose: 'optional_ai_training',
+              decision: 'revoked',
+              policy_version: '2026-01',
+              version: 2,
+              event_name: 'privacy.ai_consent_revoked.v1',
+              correlation_id: REQUEST_ID,
+              decided_at: '2026-01-10T10:00:00Z',
+              withdrawn_at: '2026-01-10T10:00:00Z',
+              replayed: false,
+            },
+            request_id: REQUEST_ID,
+          })
+        }
+        if (url.includes('/enforcement')) {
+          if (failEnforcement) {
+            return jsonRes(
+              {
+                error: { code: 'INTERNAL_ERROR', message: 'Gate unavailable' },
+                request_id: REQUEST_ID,
+              },
+              500,
+            )
+          }
+          return jsonRes({
+            data: makeEnforcement({
+              purpose: url.includes('optional_ai_training')
+                ? 'optional_ai_training'
+                : 'optional_ai_processing',
+            }),
+          })
+        }
+        return jsonRes({ data: makeOverview() })
+      }),
+    )
+
+    renderWithQuery(<AiConsentRevokePage />)
+    expect(await screen.findByText('Gagal memuat status izin AI')).toBeTruthy()
+    expect(screen.queryByTestId('ai-gate-badge')).toBeNull()
+
+    failEnforcement = false
+    await user.click(screen.getByRole('button', { name: 'Coba lagi' }))
+    expect(await screen.findByTestId('ai-gate-badge')).toBeTruthy()
+
+    const reasonInput = screen.getByLabelText('Alasan (opsional)') as HTMLTextAreaElement
+    await user.type(reasonInput, 'Catatan khusus proses')
+    expect(reasonInput.value).toBe('Catatan khusus proses')
+
+    await user.click(screen.getByRole('combobox', { name: 'Tujuan pemrosesan AI' }))
+    await user.click(screen.getByRole('option', { name: 'Peningkatan model AI opsional' }))
+    await waitFor(() => {
+      expect((screen.getByLabelText('Alasan (opsional)') as HTMLTextAreaElement).value).toBe('')
+    })
+
+    await user.click(screen.getByRole('button', { name: 'Cabut izin AI' }))
+    const receipt = await screen.findByTestId('ai-consent-receipt')
+    expect(receipt.textContent).not.toContain(CONSENT_ID)
+    expect(toastMock.success).toHaveBeenCalledWith('Izin Peningkatan model AI opsional dicabut')
+  })
+
+  it('shows unavailable AI gate KPI instead of Diizinkan when enforcement check fails on PrivacySecurityPage', async () => {
+    vi.stubGlobal(
+      'fetch',
+      vi.fn(async (input: RequestInfo | URL) => {
+        if (String(input).includes('/enforcement')) {
+          return jsonRes(
+            {
+              error: { code: 'INTERNAL_ERROR', message: 'Gate down' },
+              request_id: REQUEST_ID,
+            },
+            500,
+          )
+        }
+        return jsonRes({ data: makeOverview() })
+      }),
+    )
+
+    renderWithQuery(<PrivacySecurityPage />)
+    const kpi = await screen.findByTestId('ai-gate-kpi')
+    await waitFor(() => {
+      expect(kpi.textContent).toContain('Tidak tersedia')
+    })
+    expect(kpi.textContent).not.toContain('Diizinkan')
+  })
+})
+
+describe('SettingsPage', () => {
+  it('renders Bahasa Indonesia labels without leaking raw environment or provider codes', async () => {
+    requireAuthMock.mockResolvedValue(undefined)
+    getSystemStatusMock.mockResolvedValue({
+      environment: 'development',
+      app_version: '0.1.0',
+      ai: { provider: 'openai', model: 'gpt-4o-mini' },
+      checks: { redis: { status: 'ok' } },
+      dispatch: { provider: 'local_test' },
+    })
+
+    const { container } = renderWithQuery(<SettingsPage />)
+
+    expect(await screen.findByRole('heading', { name: 'Pengaturan', level: 1 })).toBeTruthy()
+    expect(screen.getByText('Lingkungan')).toBeTruthy()
+    expect(screen.getByText('Pengembangan')).toBeTruthy()
+    expect(screen.getByText('Status Redis')).toBeTruthy()
+    expect(screen.getByText('Normal')).toBeTruthy()
+    expect(screen.getByText('Penyedia antrean')).toBeTruthy()
+    expect(screen.getByText('Pengujian lokal')).toBeTruthy()
+    expect(screen.getByText('Privasi & Persetujuan Data')).toBeTruthy()
+    expect(screen.getByRole('link', { name: /kelola persetujuan privasi/i })).toBeTruthy()
+    expect(screen.getByRole('link', { name: /cabut izin ai/i })).toBeTruthy()
+    expect(screen.getByText('Akun')).toBeTruthy()
+    expect(screen.getByRole('link', { name: /keamanan akun/i })).toBeTruthy()
+    const bodyText = container.textContent ?? ''
+    expect(bodyText).not.toContain('development')
+    expect(bodyText).not.toContain('local_test')
+    expectNoRawStrings(bodyText)
   })
 })

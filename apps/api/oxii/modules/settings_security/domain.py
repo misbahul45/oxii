@@ -6,7 +6,7 @@ from enum import StrEnum
 from oxii.core.errors import AppError, ErrorCode
 
 DEFAULT_POLICY_VERSION = "2026-01"
-AUTHORIZED_CONSENT_ROLES = frozenset({"owner", "admin"})
+AUTHORIZED_CONSENT_ROLES = frozenset({"owner", "admin", "user"})
 REVOKE_OPTIONAL_EVENT = "settings_security.revoked.v1"
 REVOKE_AI_EVENT = "privacy.ai_consent_revoked.v1"
 GRANT_EVENT = "settings_security.granted.v1"
@@ -112,5 +112,11 @@ def resolve_purpose(raw: str, *, ai_only: bool = False) -> PurposeSpec:
     return spec
 
 
+EXACT_AUTHORIZED_CONSENT_ROLES = frozenset({"owner", "admin", "user", "USER"})
+
+
 def is_authorized_consent_role(role: str) -> bool:
-    return role.strip().lower() in AUTHORIZED_CONSENT_ROLES
+    cleaned = role.strip()
+    if cleaned == "ADMIN":
+        return False
+    return cleaned in EXACT_AUTHORIZED_CONSENT_ROLES

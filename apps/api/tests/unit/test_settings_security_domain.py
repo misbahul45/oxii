@@ -1,7 +1,7 @@
 from __future__ import annotations
 
 import pytest
-from pydantic import ValidationError
+from pydantic import BaseModel, ValidationError
 
 from oxii.core.errors import AppError, ErrorCode
 from oxii.modules.settings_security.domain import (
@@ -41,7 +41,7 @@ def test_purpose_catalog_contains_all_five_purposes_across_both_categories() -> 
     assert len(PURPOSE_CATALOG) == 5
     assert set(PURPOSE_VALUES) == {item.value for item in expected}
     assert DEFAULT_POLICY_VERSION == "2026-01"
-    assert frozenset({"owner", "admin"}) == AUTHORIZED_CONSENT_ROLES
+    assert frozenset({"owner", "admin", "user"}) == AUTHORIZED_CONSENT_ROLES
 
     optional_processing = [
         spec
@@ -87,13 +87,43 @@ def test_resolve_purpose_accepts_and_normalizes_known_purposes(
     assert spec is PURPOSE_CATALOG[expected]
 
 
-@pytest.mark.parametrize("raw", ["", "   ", "\t\n", "unknown_purpose", "core_billing", "../ai"])
+@pytest.mark.parametrize(
+    "raw",
+    [
+        "",
+        "   ",
+        "\t\n",
+        "\u00a0",
+        "\u2003\u3000",
+        "\u00a0\t\n\u200b",
+        "unknown_purpose",
+        "core_billing",
+        "../ai",
+        "\x00",
+        "optional_analytics\x00",
+        "optional_analytics' OR 1=1",
+        "optional_analytics; DROP TABLE consent_states;--",
+        "<script>alert(1)</script>",
+    ],
+)
 def test_resolve_purpose_rejects_empty_and_unknown_purposes(raw: str) -> None:
     with pytest.raises(AppError) as exc_info:
         resolve_purpose(raw)
     assert exc_info.value.code is ErrorCode.VALIDATION_ERROR
     assert exc_info.value.status_code == 422
     assert exc_info.value.message == "Unknown processing purpose"
+
+
+@pytest.mark.parametrize(
+    ("raw", "expected"),
+    [
+        ("\u00a0optional_analytics\u00a0", ConsentPurpose.OPTIONAL_ANALYTICS),
+        ("\u2003optional_ai_processing\u3000", ConsentPurpose.OPTIONAL_AI_PROCESSING),
+    ],
+)
+def test_resolve_purpose_normalizes_unicode_whitespace(raw: str, expected: ConsentPurpose) -> None:
+    spec = resolve_purpose(raw)
+    assert spec.purpose is expected
 
 
 @pytest.mark.parametrize(
@@ -128,15 +158,49 @@ def test_resolve_purpose_ai_only_accepts_ai_purposes(raw: str, expected: Consent
     assert spec.category is ConsentCategory.OPTIONAL_AI
 
 
-@pytest.mark.parametrize("role", ["owner", "admin", " OWNER ", "\tAdMiN\n", "Owner"])
-def test_is_authorized_consent_role_accepts_owner_and_admin(role: str) -> None:
+@pytest.mark.parametrize(
+    "role",
+    [
+        "USER",
+        "user",
+        "owner",
+        "admin",
+        " owner ",
+        " admin ",
+        " USER ",
+        "\u00a0user\u00a0",
+    ],
+)
+def test_is_authorized_consent_role_accepts_owner_admin_and_user(role: str) -> None:
     assert is_authorized_consent_role(role) is True
 
 
 @pytest.mark.parametrize(
-    "role", ["member", "staff", "viewer", "", "   ", "editor", "owner_readonly", "superadmin"]
+    "role",
+    [
+        "ADMIN",
+        " ADMIN ",
+        "\tADMIN\n",
+        "\u00a0ADMIN\u00a0",
+        "Admin",
+        "\tAdMiN\n",
+        "Owner",
+        "OWNER",
+        "member",
+        "staff",
+        "viewer",
+        "",
+        "   ",
+        "\u00a0\u2003",
+        "editor",
+        "owner_readonly",
+        "superadmin",
+        "owner\x00",
+        "admin' OR '1'='1",
+        "<script>alert(1)</script>",
+    ],
 )
-def test_is_authorized_consent_role_rejects_non_privileged_roles(role: str) -> None:
+def test_is_authorized_consent_role_rejects_non_privileged_and_platform_admin(role: str) -> None:
     assert is_authorized_consent_role(role) is False
 
 
@@ -254,7 +318,7 @@ def test_pydantic_request_schemas_enforce_bounds_and_extra_forbid() -> None:
     valid_grant = GrantConsentRequest(expected_version=2, reason="r" * 500)
     assert valid_grant.policy_version == DEFAULT_POLICY_VERSION
 
-    invalid_cases = [
+    invalid_cases: list[tuple[type[BaseModel], dict[str, object]]] = [
         (RevokeConsentRequest, {"purpose": "", "expected_version": 1}),
         (RevokeConsentRequest, {"purpose": "p" * 65, "expected_version": 1}),
         (RevokeConsentRequest, {"purpose": "optional_analytics", "expected_version": 0}),
