@@ -2,6 +2,7 @@ from __future__ import annotations
 
 import hashlib
 import json
+import re
 import uuid
 from typing import Any
 from uuid import UUID
@@ -77,11 +78,10 @@ def parse_price(raw: Any) -> int | None:
             raise ValueError("price_invalid")
         value = int(raw)
     else:
-        text = str(raw).strip().replace(",", "")
-        try:
-            value = int(text)
-        except ValueError as exc:
-            raise ValueError("price_invalid") from exc
+        text = str(raw).strip()
+        if not re.fullmatch(r"[0-9]+|[0-9]{1,3}(?:,[0-9]{3})+", text):
+            raise ValueError("price_invalid")
+        value = int(text.replace(",", ""))
     if value < 0:
         raise ValueError("price_invalid")
     return value

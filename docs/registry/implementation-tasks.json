@@ -13,7 +13,8 @@
     ],
     "plan": "04-features/FG-01-public-discovery/IMPLEMENTATION-PLAN.md",
     "evidence": [
-      "11-engineering-loop/D2-EVIDENCE.md"
+      "11-engineering-loop/D2-EVIDENCE.md",
+      "11-engineering-loop/ALL-PICS-ACCEPTANCE.md"
     ],
     "dependencies": [],
     "sprint": "P1-01",
@@ -25,7 +26,7 @@
     ],
     "pic": "D2",
     "previous_pic": "D2",
-    "implementation_state": "IN_REVIEW",
+    "implementation_state": "VERIFIED",
     "priority": "P0",
     "hard_dependencies": [],
     "contract_dependencies": [],
@@ -43,11 +44,11 @@
     "acceptance": "US-PUB-001 diterima bila pengunjung dapat membuka ringkasan produk dan sistem membuktikan tautan pendaftaran tampil tanpa sesi. Jika tautan tujuan tidak tersedia, tidak ada efek parsial. Aktor/tenant tanpa izin ditolak; retry dengan ID sama tidak menggandakan efek.",
     "blockers": [],
     "local_verification": {
-      "status": "PARTIAL",
+      "status": "VERIFIED",
       "tests": [
         "apps/web/e2e/landing.spec.ts"
       ],
-      "report": "11-engineering-loop/D2-EVIDENCE.md"
+      "report": "11-engineering-loop/ALL-PICS-ACCEPTANCE.md"
     }
   },
   {
@@ -67,7 +68,8 @@
       "Docker registration validation and landing CTA tests passed. See FG-02 TEST-PLAN.md for the scope of browser simulations.",
       "Resend transport passed 17 mocked unit tests. Delivery regression suite passed 15 integration tests including post-response dispatch. No live emails.",
       "OpenAPI client verified across 20 paths. Changes pending commit and PM review.",
-      "11-engineering-loop/D1-EVIDENCE.md"
+      "11-engineering-loop/D1-EVIDENCE.md",
+      "11-engineering-loop/ALL-PICS-ACCEPTANCE.md"
     ],
     "dependencies": [],
     "sprint": "P1-02",
@@ -79,7 +81,7 @@
     ],
     "pic": "D1",
     "previous_pic": "D1",
-    "implementation_state": "IN_REVIEW",
+    "implementation_state": "VERIFIED",
     "priority": "P0",
     "hard_dependencies": [],
     "contract_dependencies": [],
@@ -97,14 +99,14 @@
     "acceptance": "US-AUT-001 diterima bila USER dapat mendaftarkan email dan sandi dan sistem membuktikan akun menunggu verifikasi email. Jika email sudah terdaftar, tidak ada efek parsial. Aktor/tenant tanpa izin ditolak; retry dengan ID sama tidak menggandakan efek.",
     "blockers": [],
     "local_verification": {
-      "status": "PARTIAL",
+      "status": "VERIFIED",
       "tests": [
         "apps/api/tests/integration/test_auth_lifecycle.py",
         "apps/api/tests/integration/test_auth_session_listing.py",
         "apps/web/e2e/authentication.spec.ts",
         "apps/web/e2e/account-security.spec.ts"
       ],
-      "report": "11-engineering-loop/D1-EVIDENCE.md"
+      "report": "11-engineering-loop/ALL-PICS-ACCEPTANCE.md"
     }
   },
   {
@@ -121,7 +123,8 @@
     ],
     "plan": "04-features/FG-03-onboarding/IMPLEMENTATION-PLAN.md",
     "evidence": [
-      "11-engineering-loop/D1-EVIDENCE.md"
+      "11-engineering-loop/D1-EVIDENCE.md",
+      "11-engineering-loop/ALL-PICS-ACCEPTANCE.md"
     ],
     "dependencies": [
       "FG-04"
@@ -135,7 +138,7 @@
     ],
     "pic": "D1",
     "previous_pic": "D3",
-    "implementation_state": "IN_REVIEW",
+    "implementation_state": "VERIFIED",
     "priority": "P0",
     "hard_dependencies": [
       "FG-04"
@@ -155,11 +158,11 @@
     "acceptance": "US-ONB-001 diterima bila USER dapat mengonfirmasi jenis usaha dan target omzet dan sistem membuktikan profil menyimpan jawaban yang dikonfirmasi. Jika target omzet negatif, tidak ada efek parsial. Aktor/tenant tanpa izin ditolak; retry dengan ID sama tidak menggandakan efek.",
     "blockers": [],
     "local_verification": {
-      "status": "PARTIAL",
+      "status": "VERIFIED",
       "tests": [
         "apps/api/tests/integration/test_onboarding.py"
       ],
-      "report": "11-engineering-loop/D1-EVIDENCE.md"
+      "report": "11-engineering-loop/ALL-PICS-ACCEPTANCE.md"
     }
   },
   {
@@ -224,7 +227,8 @@
     ],
     "plan": "04-features/FG-05-command-center/IMPLEMENTATION-PLAN.md",
     "evidence": [
-      "11-engineering-loop/D2-EVIDENCE.md"
+      "11-engineering-loop/D2-EVIDENCE.md",
+      "11-engineering-loop/ALL-PICS-ACCEPTANCE.md"
     ],
     "dependencies": [
       "FG-17"
@@ -238,7 +242,7 @@
     ],
     "pic": "D2",
     "previous_pic": "D3",
-    "implementation_state": "IN_REVIEW",
+    "implementation_state": "VERIFIED",
     "priority": "P0",
     "hard_dependencies": [
       "FG-17"
@@ -256,17 +260,15 @@
     "suggested_model": "mistral-5-0-flash",
     "reasoning_effort": "high",
     "acceptance": "US-CMD-001 diterima bila USER dapat memilih periode ringkasan penjualan dan sistem membuktikan kartu omzet menyertakan periode dan sumber. Jika periode terbalik, tidak ada efek parsial. Aktor/tenant tanpa izin ditolak; retry dengan ID sama tidak menggandakan efek.",
-    "blockers": [
-      "FG-17"
-    ],
+    "blockers": [],
     "local_verification": {
-      "status": "PARTIAL",
+      "status": "VERIFIED",
       "tests": [
         "apps/api/tests/integration/test_insights.py",
         "apps/web/src/features/operations/contracts.node.test.ts",
         "apps/web/e2e/business-operations.spec.ts"
       ],
-      "report": "11-engineering-loop/D2-EVIDENCE.md"
+      "report": "11-engineering-loop/ALL-PICS-ACCEPTANCE.md"
     }
   },
   {
@@ -356,7 +358,8 @@
     ],
     "plan": "04-features/FG-07-strategy/IMPLEMENTATION-PLAN.md",
     "evidence": [
-      "11-engineering-loop/D2-EVIDENCE.md"
+      "11-engineering-loop/D2-EVIDENCE.md",
+      "11-engineering-loop/ALL-PICS-ACCEPTANCE.md"
     ],
     "dependencies": [
       "FG-18"
@@ -370,7 +373,7 @@
     ],
     "pic": "D2",
     "previous_pic": "D2",
-    "implementation_state": "IN_REVIEW",
+    "implementation_state": "VERIFIED",
     "priority": "P0",
     "hard_dependencies": [
       "FG-18"
@@ -388,17 +391,15 @@
     "suggested_model": "mistral-5-0-flash",
     "reasoning_effort": "high",
     "acceptance": "US-STR-001 diterima bila USER dapat menentukan target margin dan tenggat dan sistem membuktikan rencana mencatat selisih dari margin awal. Jika tenggat sudah lewat, tidak ada efek parsial. Aktor/tenant tanpa izin ditolak; retry dengan ID sama tidak menggandakan efek.",
-    "blockers": [
-      "FG-18"
-    ],
+    "blockers": [],
     "local_verification": {
-      "status": "PARTIAL",
+      "status": "VERIFIED",
       "tests": [
         "apps/api/tests/integration/test_growth.py",
         "apps/web/src/features/operations/contracts.node.test.ts",
         "apps/web/e2e/business-operations.spec.ts"
       ],
-      "report": "11-engineering-loop/D2-EVIDENCE.md"
+      "report": "11-engineering-loop/ALL-PICS-ACCEPTANCE.md"
     }
   },
   {
@@ -415,7 +416,8 @@
     ],
     "plan": "04-features/FG-08-market-intelligence/IMPLEMENTATION-PLAN.md",
     "evidence": [
-      "11-engineering-loop/D2-EVIDENCE.md"
+      "11-engineering-loop/D2-EVIDENCE.md",
+      "11-engineering-loop/ALL-PICS-ACCEPTANCE.md"
     ],
     "dependencies": [
       "FG-04"
@@ -429,7 +431,7 @@
     ],
     "pic": "D2",
     "previous_pic": "D3",
-    "implementation_state": "IN_REVIEW",
+    "implementation_state": "VERIFIED",
     "priority": "P0",
     "hard_dependencies": [
       "FG-04"
@@ -447,17 +449,15 @@
     "suggested_model": "mistral-5-0-flash",
     "reasoning_effort": "high",
     "acceptance": "US-MKT-001 diterima bila USER dapat mencatat harga pesaing beserta sumber dan sistem membuktikan observasi menampilkan tanggal dan asal harga. Jika sumber tidak diberikan, tidak ada efek parsial. Aktor/tenant tanpa izin ditolak; retry dengan ID sama tidak menggandakan efek.",
-    "blockers": [
-      "FG-04"
-    ],
+    "blockers": [],
     "local_verification": {
-      "status": "PARTIAL",
+      "status": "VERIFIED",
       "tests": [
         "apps/api/tests/integration/test_growth.py",
         "apps/web/src/features/operations/contracts.node.test.ts",
         "apps/web/e2e/business-operations.spec.ts"
       ],
-      "report": "11-engineering-loop/D2-EVIDENCE.md"
+      "report": "11-engineering-loop/ALL-PICS-ACCEPTANCE.md"
     }
   },
   {
@@ -474,7 +474,8 @@
     ],
     "plan": "04-features/FG-09-marketing/IMPLEMENTATION-PLAN.md",
     "evidence": [
-      "11-engineering-loop/D2-EVIDENCE.md"
+      "11-engineering-loop/D2-EVIDENCE.md",
+      "11-engineering-loop/ALL-PICS-ACCEPTANCE.md"
     ],
     "dependencies": [
       "FG-07"
@@ -488,7 +489,7 @@
     ],
     "pic": "D2",
     "previous_pic": "D2",
-    "implementation_state": "IN_REVIEW",
+    "implementation_state": "VERIFIED",
     "priority": "P0",
     "hard_dependencies": [
       "FG-07"
@@ -506,17 +507,15 @@
     "suggested_model": "mistral-5-0-flash",
     "reasoning_effort": "high",
     "acceptance": "US-CAM-001 diterima bila USER dapat menyusun kampanye dengan batas biaya dan sistem membuktikan draf memuat sasaran tanpa mengirim pesan. Jika biaya melebihi batas, tidak ada efek parsial. Aktor/tenant tanpa izin ditolak; retry dengan ID sama tidak menggandakan efek.",
-    "blockers": [
-      "FG-07"
-    ],
+    "blockers": [],
     "local_verification": {
-      "status": "PARTIAL",
+      "status": "VERIFIED",
       "tests": [
         "apps/api/tests/integration/test_growth.py",
         "apps/web/src/features/operations/contracts.node.test.ts",
         "apps/web/e2e/business-operations.spec.ts"
       ],
-      "report": "11-engineering-loop/D2-EVIDENCE.md"
+      "report": "11-engineering-loop/ALL-PICS-ACCEPTANCE.md"
     }
   },
   {
@@ -533,7 +532,8 @@
     ],
     "plan": "04-features/FG-10-sales/IMPLEMENTATION-PLAN.md",
     "evidence": [
-      "11-engineering-loop/D2-EVIDENCE.md"
+      "11-engineering-loop/D2-EVIDENCE.md",
+      "11-engineering-loop/ALL-PICS-ACCEPTANCE.md"
     ],
     "dependencies": [
       "FG-12",
@@ -548,7 +548,7 @@
     ],
     "pic": "D2",
     "previous_pic": "D3",
-    "implementation_state": "IN_REVIEW",
+    "implementation_state": "VERIFIED",
     "priority": "P0",
     "hard_dependencies": [
       "FG-12",
@@ -569,19 +569,15 @@
     "suggested_model": "mistral-5-0-flash",
     "reasoning_effort": "high",
     "acceptance": "UF-SAL-001 terpenuhi bila USER dapat mengonfirmasi dua unit produk dalam pesanan dan hasilnya pesanan menyimpan harga saat konfirmasi dan reservasi dua unit. Jika kuantitas diminta melebihi stok tersedia, state tetap utuh; operasi mematuhi scope dan tidak menggandakan efek.",
-    "blockers": [
-      "FG-12",
-      "FG-13",
-      "FG-14"
-    ],
+    "blockers": [],
     "local_verification": {
-      "status": "PARTIAL",
+      "status": "VERIFIED",
       "tests": [
         "apps/api/tests/integration/test_commerce.py",
         "apps/web/src/features/operations/contracts.node.test.ts",
         "apps/web/e2e/business-operations.spec.ts"
       ],
-      "report": "11-engineering-loop/D2-EVIDENCE.md"
+      "report": "11-engineering-loop/ALL-PICS-ACCEPTANCE.md"
     }
   },
   {
@@ -598,7 +594,8 @@
     ],
     "plan": "04-features/FG-11-inbox/IMPLEMENTATION-PLAN.md",
     "evidence": [
-      "11-engineering-loop/D2-EVIDENCE.md"
+      "11-engineering-loop/D2-EVIDENCE.md",
+      "11-engineering-loop/ALL-PICS-ACCEPTANCE.md"
     ],
     "dependencies": [
       "FG-12"
@@ -612,7 +609,7 @@
     ],
     "pic": "D2",
     "previous_pic": "D2",
-    "implementation_state": "IN_REVIEW",
+    "implementation_state": "VERIFIED",
     "priority": "P0",
     "hard_dependencies": [
       "FG-12"
@@ -630,17 +627,15 @@
     "suggested_model": "mistral-5-0-flash",
     "reasoning_effort": "high",
     "acceptance": "US-INB-001 diterima bila USER dapat menautkan percakapan ke pelanggan dan sistem membuktikan riwayat tampil pada satu pelanggan yang dipilih. Jika nomor cocok dengan dua pelanggan, tidak ada efek parsial. Aktor/tenant tanpa izin ditolak; retry dengan ID sama tidak menggandakan efek.",
-    "blockers": [
-      "FG-12"
-    ],
+    "blockers": [],
     "local_verification": {
-      "status": "PARTIAL",
+      "status": "VERIFIED",
       "tests": [
         "apps/api/tests/integration/test_growth.py",
         "apps/web/src/features/operations/contracts.node.test.ts",
         "apps/web/e2e/business-operations.spec.ts"
       ],
-      "report": "11-engineering-loop/D2-EVIDENCE.md"
+      "report": "11-engineering-loop/ALL-PICS-ACCEPTANCE.md"
     }
   },
   {
@@ -657,7 +652,8 @@
     ],
     "plan": "04-features/FG-12-customers/IMPLEMENTATION-PLAN.md",
     "evidence": [
-      "11-engineering-loop/D2-EVIDENCE.md"
+      "11-engineering-loop/D2-EVIDENCE.md",
+      "11-engineering-loop/ALL-PICS-ACCEPTANCE.md"
     ],
     "dependencies": [
       "FG-04"
@@ -671,7 +667,7 @@
     ],
     "pic": "D2",
     "previous_pic": "D3",
-    "implementation_state": "IN_REVIEW",
+    "implementation_state": "VERIFIED",
     "priority": "P0",
     "hard_dependencies": [
       "FG-04"
@@ -689,17 +685,15 @@
     "suggested_model": "mistral-5-0-flash",
     "reasoning_effort": "high",
     "acceptance": "US-CUS-001 diterima bila USER dapat mencatat nama dan kode pelanggan dan sistem membuktikan kode dapat dicari dalam ruang kerja. Jika kode pelanggan telah dipakai, tidak ada efek parsial. Aktor/tenant tanpa izin ditolak; retry dengan ID sama tidak menggandakan efek.",
-    "blockers": [
-      "FG-04"
-    ],
+    "blockers": [],
     "local_verification": {
-      "status": "PARTIAL",
+      "status": "VERIFIED",
       "tests": [
         "apps/api/tests/integration/test_growth.py",
         "apps/web/src/features/operations/contracts.node.test.ts",
         "apps/web/e2e/business-operations.spec.ts"
       ],
-      "report": "11-engineering-loop/D2-EVIDENCE.md"
+      "report": "11-engineering-loop/ALL-PICS-ACCEPTANCE.md"
     }
   },
   {
@@ -716,7 +710,8 @@
     ],
     "plan": "04-features/FG-13-catalog/IMPLEMENTATION-PLAN.md",
     "evidence": [
-      "11-engineering-loop/D2-EVIDENCE.md"
+      "11-engineering-loop/D2-EVIDENCE.md",
+      "11-engineering-loop/ALL-PICS-ACCEPTANCE.md"
     ],
     "dependencies": [
       "FG-04"
@@ -730,7 +725,7 @@
     ],
     "pic": "D2",
     "previous_pic": "D2",
-    "implementation_state": "IN_REVIEW",
+    "implementation_state": "VERIFIED",
     "priority": "P0",
     "hard_dependencies": [
       "FG-04"
@@ -748,17 +743,15 @@
     "suggested_model": "mistral-5-0-flash",
     "reasoning_effort": "high",
     "acceptance": "US-PRD-001 diterima bila USER dapat mendaftarkan SKU dan nama produk dan sistem membuktikan produk muncul tepat sekali saat dicari lewat SKU. Jika SKU sudah digunakan, tidak ada efek parsial. Aktor/tenant tanpa izin ditolak; retry dengan ID sama tidak menggandakan efek.",
-    "blockers": [
-      "FG-04"
-    ],
+    "blockers": [],
     "local_verification": {
-      "status": "PARTIAL",
+      "status": "VERIFIED",
       "tests": [
         "apps/api/tests/integration/test_commerce.py",
         "apps/web/src/features/operations/contracts.node.test.ts",
         "apps/web/e2e/business-operations.spec.ts"
       ],
-      "report": "11-engineering-loop/D2-EVIDENCE.md"
+      "report": "11-engineering-loop/ALL-PICS-ACCEPTANCE.md"
     }
   },
   {
@@ -775,7 +768,8 @@
     ],
     "plan": "04-features/FG-14-inventory/IMPLEMENTATION-PLAN.md",
     "evidence": [
-      "11-engineering-loop/D2-EVIDENCE.md"
+      "11-engineering-loop/D2-EVIDENCE.md",
+      "11-engineering-loop/ALL-PICS-ACCEPTANCE.md"
     ],
     "dependencies": [
       "FG-13"
@@ -789,7 +783,7 @@
     ],
     "pic": "D2",
     "previous_pic": "D2",
-    "implementation_state": "IN_REVIEW",
+    "implementation_state": "VERIFIED",
     "priority": "P0",
     "hard_dependencies": [
       "FG-13"
@@ -807,17 +801,15 @@
     "suggested_model": "mistral-5-0-flash",
     "reasoning_effort": "high",
     "acceptance": "US-INV-001 diterima bila USER dapat mencadangkan satu unit stok terakhir dan sistem membuktikan stok tersedia nol dan stok fisik tetap satu. Jika stok telah dicadangkan pesanan lain, tidak ada efek parsial. Aktor/tenant tanpa izin ditolak; retry dengan ID sama tidak menggandakan efek.",
-    "blockers": [
-      "FG-13"
-    ],
+    "blockers": [],
     "local_verification": {
-      "status": "PARTIAL",
+      "status": "VERIFIED",
       "tests": [
         "apps/api/tests/integration/test_commerce.py",
         "apps/web/src/features/operations/contracts.node.test.ts",
         "apps/web/e2e/business-operations.spec.ts"
       ],
-      "report": "11-engineering-loop/D2-EVIDENCE.md"
+      "report": "11-engineering-loop/ALL-PICS-ACCEPTANCE.md"
     }
   },
   {
@@ -834,7 +826,8 @@
     ],
     "plan": "04-features/FG-15-procurement/IMPLEMENTATION-PLAN.md",
     "evidence": [
-      "11-engineering-loop/D2-EVIDENCE.md"
+      "11-engineering-loop/D2-EVIDENCE.md",
+      "11-engineering-loop/ALL-PICS-ACCEPTANCE.md"
     ],
     "dependencies": [
       "FG-13"
@@ -848,7 +841,7 @@
     ],
     "pic": "D2",
     "previous_pic": "D2",
-    "implementation_state": "IN_REVIEW",
+    "implementation_state": "VERIFIED",
     "priority": "P0",
     "hard_dependencies": [
       "FG-13"
@@ -866,17 +859,15 @@
     "suggested_model": "mistral-5-0-flash",
     "reasoning_effort": "high",
     "acceptance": "US-PUR-001 diterima bila USER dapat mencatat pesanan pembelian ke pemasok dan sistem membuktikan total mengikuti kuantitas dikali harga tanpa menambah stok. Jika kuantitas bernilai nol, tidak ada efek parsial. Aktor/tenant tanpa izin ditolak; retry dengan ID sama tidak menggandakan efek.",
-    "blockers": [
-      "FG-13"
-    ],
+    "blockers": [],
     "local_verification": {
-      "status": "PARTIAL",
+      "status": "VERIFIED",
       "tests": [
         "apps/api/tests/integration/test_commerce.py",
         "apps/web/src/features/operations/contracts.node.test.ts",
         "apps/web/e2e/business-operations.spec.ts"
       ],
-      "report": "11-engineering-loop/D2-EVIDENCE.md"
+      "report": "11-engineering-loop/ALL-PICS-ACCEPTANCE.md"
     }
   },
   {
@@ -893,7 +884,8 @@
     ],
     "plan": "04-features/FG-16-finance/IMPLEMENTATION-PLAN.md",
     "evidence": [
-      "11-engineering-loop/D2-EVIDENCE.md"
+      "11-engineering-loop/D2-EVIDENCE.md",
+      "11-engineering-loop/ALL-PICS-ACCEPTANCE.md"
     ],
     "dependencies": [
       "FG-04"
@@ -907,7 +899,7 @@
     ],
     "pic": "D2",
     "previous_pic": "D3",
-    "implementation_state": "IN_REVIEW",
+    "implementation_state": "VERIFIED",
     "priority": "P0",
     "hard_dependencies": [
       "FG-04"
@@ -925,17 +917,15 @@
     "suggested_model": "mistral-5-0-flash",
     "reasoning_effort": "high",
     "acceptance": "US-FIN-001 diterima bila USER dapat membukukan pengeluaran Rp25000 dan sistem membuktikan saldo akun berkurang tepat Rp25000. Jika referensi transaksi telah dibukukan, tidak ada efek parsial. Aktor/tenant tanpa izin ditolak; retry dengan ID sama tidak menggandakan efek.",
-    "blockers": [
-      "FG-04"
-    ],
+    "blockers": [],
     "local_verification": {
-      "status": "PARTIAL",
+      "status": "VERIFIED",
       "tests": [
         "apps/api/tests/integration/test_insights.py",
         "apps/web/src/features/operations/contracts.node.test.ts",
         "apps/web/e2e/business-operations.spec.ts"
       ],
-      "report": "11-engineering-loop/D2-EVIDENCE.md"
+      "report": "11-engineering-loop/ALL-PICS-ACCEPTANCE.md"
     }
   },
   {
@@ -952,7 +942,8 @@
     ],
     "plan": "04-features/FG-17-analytics/IMPLEMENTATION-PLAN.md",
     "evidence": [
-      "11-engineering-loop/D2-EVIDENCE.md"
+      "11-engineering-loop/D2-EVIDENCE.md",
+      "11-engineering-loop/ALL-PICS-ACCEPTANCE.md"
     ],
     "dependencies": [],
     "sprint": "P3-17",
@@ -964,7 +955,7 @@
     ],
     "pic": "D2",
     "previous_pic": "D2",
-    "implementation_state": "IN_REVIEW",
+    "implementation_state": "VERIFIED",
     "priority": "P0",
     "hard_dependencies": [],
     "contract_dependencies": [
@@ -983,18 +974,15 @@
     "suggested_model": "mistral-5-0-flash",
     "reasoning_effort": "high",
     "acceptance": "US-ANA-001 diterima bila USER dapat menghitung omzet pesanan terpenuhi per hari dan sistem membuktikan hasil mengecualikan pesanan batal. Jika zona waktu usaha belum ditetapkan, tidak ada efek parsial. Aktor/tenant tanpa izin ditolak; retry dengan ID sama tidak menggandakan efek.",
-    "blockers": [
-      "FG-10",
-      "FG-16"
-    ],
+    "blockers": [],
     "local_verification": {
-      "status": "PARTIAL",
+      "status": "VERIFIED",
       "tests": [
         "apps/api/tests/integration/test_insights.py",
         "apps/web/src/features/operations/contracts.node.test.ts",
         "apps/web/e2e/business-operations.spec.ts"
       ],
-      "report": "11-engineering-loop/D2-EVIDENCE.md"
+      "report": "11-engineering-loop/ALL-PICS-ACCEPTANCE.md"
     }
   },
   {
@@ -1011,7 +999,8 @@
     ],
     "plan": "04-features/FG-18-digital-twin/IMPLEMENTATION-PLAN.md",
     "evidence": [
-      "11-engineering-loop/D2-EVIDENCE.md"
+      "11-engineering-loop/D2-EVIDENCE.md",
+      "11-engineering-loop/ALL-PICS-ACCEPTANCE.md"
     ],
     "dependencies": [
       "FG-17"
@@ -1025,7 +1014,7 @@
     ],
     "pic": "D2",
     "previous_pic": "D2",
-    "implementation_state": "IN_REVIEW",
+    "implementation_state": "VERIFIED",
     "priority": "P0",
     "hard_dependencies": [
       "FG-17"
@@ -1043,17 +1032,15 @@
     "suggested_model": "mistral-5-0-flash",
     "reasoning_effort": "high",
     "acceptance": "US-TWN-001 diterima bila USER dapat membekukan kondisi bisnis per tanggal dan sistem membuktikan snapshot mencatat versi metrik dan waktu potong. Jika metrik berasal dari periode berbeda, tidak ada efek parsial. Aktor/tenant tanpa izin ditolak; retry dengan ID sama tidak menggandakan efek.",
-    "blockers": [
-      "FG-17"
-    ],
+    "blockers": [],
     "local_verification": {
-      "status": "PARTIAL",
+      "status": "VERIFIED",
       "tests": [
         "apps/api/tests/integration/test_insights.py",
         "apps/web/src/features/operations/contracts.node.test.ts",
         "apps/web/e2e/business-operations.spec.ts"
       ],
-      "report": "11-engineering-loop/D2-EVIDENCE.md"
+      "report": "11-engineering-loop/ALL-PICS-ACCEPTANCE.md"
     }
   },
   {
@@ -1070,7 +1057,8 @@
     ],
     "plan": "04-features/FG-19-sandbox/IMPLEMENTATION-PLAN.md",
     "evidence": [
-      "11-engineering-loop/D2-EVIDENCE.md"
+      "11-engineering-loop/D2-EVIDENCE.md",
+      "11-engineering-loop/ALL-PICS-ACCEPTANCE.md"
     ],
     "dependencies": [
       "FG-18"
@@ -1084,7 +1072,7 @@
     ],
     "pic": "D2",
     "previous_pic": "D1",
-    "implementation_state": "IN_REVIEW",
+    "implementation_state": "VERIFIED",
     "priority": "P0",
     "hard_dependencies": [
       "FG-18"
@@ -1102,17 +1090,15 @@
     "suggested_model": "mistral-5-0-flash",
     "reasoning_effort": "high",
     "acceptance": "US-SIM-001 diterima bila USER dapat menguji kenaikan harga sepuluh persen dan sistem membuktikan selisih margin tampil tanpa mengubah harga aktif. Jika biaya dasar tidak diketahui, tidak ada efek parsial. Aktor/tenant tanpa izin ditolak; retry dengan ID sama tidak menggandakan efek.",
-    "blockers": [
-      "FG-18"
-    ],
+    "blockers": [],
     "local_verification": {
-      "status": "PARTIAL",
+      "status": "VERIFIED",
       "tests": [
         "apps/api/tests/integration/test_insights.py",
         "apps/web/src/features/operations/contracts.node.test.ts",
         "apps/web/e2e/business-operations.spec.ts"
       ],
-      "report": "11-engineering-loop/D2-EVIDENCE.md"
+      "report": "11-engineering-loop/ALL-PICS-ACCEPTANCE.md"
     }
   },
   {
@@ -1271,7 +1257,8 @@
     ],
     "plan": "04-features/FG-22-approval/IMPLEMENTATION-PLAN.md",
     "evidence": [
-      "11-engineering-loop/D1-EVIDENCE.md"
+      "11-engineering-loop/D1-EVIDENCE.md",
+      "11-engineering-loop/ALL-PICS-ACCEPTANCE.md"
     ],
     "dependencies": [
       "FG-21",
@@ -1286,7 +1273,7 @@
     ],
     "pic": "D1",
     "previous_pic": "D1",
-    "implementation_state": "IN_REVIEW",
+    "implementation_state": "VERIFIED",
     "priority": "P0",
     "hard_dependencies": [
       "FG-21",
@@ -1307,12 +1294,14 @@
     "acceptance": "US-APR-001 diterima bila USER dapat menyetujui versi usulan yang ditampilkan dan sistem membuktikan keputusan terikat pada versi dan identitas USER pemilik bisnis. Jika versi berubah saat ditinjau, tidak ada efek parsial. Aktor/tenant tanpa izin ditolak; retry dengan ID sama tidak menggandakan efek.",
     "blockers": [],
     "local_verification": {
-      "status": "PARTIAL",
+      "status": "VERIFIED",
       "tests": [
         "apps/api/tests/integration/test_price_execution.py",
-        "apps/api/tests/integration/test_decisions_http.py"
+        "apps/api/tests/integration/test_decisions_http.py",
+        "apps/web/e2e/approval.spec.ts",
+        "apps/api/tests/unit/test_workspace_compatibility.py"
       ],
-      "report": "11-engineering-loop/D1-EVIDENCE.md"
+      "report": "11-engineering-loop/ALL-PICS-ACCEPTANCE.md"
     }
   },
   {
@@ -1402,7 +1391,8 @@
     ],
     "plan": "04-features/FG-24-outcome/IMPLEMENTATION-PLAN.md",
     "evidence": [
-      "11-engineering-loop/D2-EVIDENCE.md"
+      "11-engineering-loop/D2-EVIDENCE.md",
+      "11-engineering-loop/ALL-PICS-ACCEPTANCE.md"
     ],
     "dependencies": [
       "FG-23"
@@ -1416,7 +1406,7 @@
     ],
     "pic": "D2",
     "previous_pic": "D1",
-    "implementation_state": "IN_REVIEW",
+    "implementation_state": "VERIFIED",
     "priority": "P0",
     "hard_dependencies": [
       "FG-23"
@@ -1436,18 +1426,15 @@
     "suggested_model": "mistral-5-0-flash",
     "reasoning_effort": "high",
     "acceptance": "US-OUT-001 diterima bila USER dapat membandingkan hasil tindakan dengan target dan sistem membuktikan evaluasi mencatat selisih dan jendela pengukuran. Jika jendela pengukuran belum selesai, tidak ada efek parsial. Aktor/tenant tanpa izin ditolak; retry dengan ID sama tidak menggandakan efek.",
-    "blockers": [
-      "FG-23",
-      "FG-17"
-    ],
+    "blockers": [],
     "local_verification": {
-      "status": "PARTIAL",
+      "status": "VERIFIED",
       "tests": [
         "apps/api/tests/integration/test_insights.py",
         "apps/web/src/features/operations/contracts.node.test.ts",
         "apps/web/e2e/business-operations.spec.ts"
       ],
-      "report": "11-engineering-loop/D2-EVIDENCE.md"
+      "report": "11-engineering-loop/ALL-PICS-ACCEPTANCE.md"
     }
   },
   {
@@ -1464,7 +1451,8 @@
     ],
     "plan": "04-features/FG-25-multimodal/IMPLEMENTATION-PLAN.md",
     "evidence": [
-      "11-engineering-loop/D3-EVIDENCE.md"
+      "11-engineering-loop/D3-EVIDENCE.md",
+      "11-engineering-loop/ALL-PICS-ACCEPTANCE.md"
     ],
     "dependencies": [
       "FG-04"
@@ -1478,7 +1466,7 @@
     ],
     "pic": "D3",
     "previous_pic": "D3",
-    "implementation_state": "IN_REVIEW",
+    "implementation_state": "VERIFIED",
     "priority": "P0",
     "hard_dependencies": [
       "FG-04"
@@ -1496,16 +1484,15 @@
     "suggested_model": "mistral-5-0-flash",
     "reasoning_effort": "high",
     "acceptance": "US-MED-001 diterima bila USER dapat mengunggah foto nota dan sistem membuktikan pratinjau menunggu konfirmasi tanpa pembukuan. Jika isi berkas berbeda dari tipe deklarasi, tidak ada efek parsial. Aktor/tenant tanpa izin ditolak; retry dengan ID sama tidak menggandakan efek.",
-    "blockers": [
-      "FG-04"
-    ],
+    "blockers": [],
     "local_verification": {
-      "status": "PARTIAL",
+      "status": "VERIFIED",
       "tests": [
         "apps/api/tests/integration/test_receipts.py",
-        "apps/api/tests/unit/test_d3_access.py"
+        "apps/api/tests/unit/test_d3_access.py",
+        "apps/web/e2e/receipts.spec.ts"
       ],
-      "report": "11-engineering-loop/D3-EVIDENCE.md"
+      "report": "11-engineering-loop/ALL-PICS-ACCEPTANCE.md"
     }
   },
   {
@@ -1875,7 +1862,8 @@
     ],
     "plan": "04-features/FG-31-integrations/IMPLEMENTATION-PLAN.md",
     "evidence": [
-      "11-engineering-loop/D3-EVIDENCE.md"
+      "11-engineering-loop/D3-EVIDENCE.md",
+      "11-engineering-loop/ALL-PICS-ACCEPTANCE.md"
     ],
     "dependencies": [
       "FG-36"
@@ -1889,7 +1877,7 @@
     ],
     "pic": "D3",
     "previous_pic": "D1",
-    "implementation_state": "IN_REVIEW",
+    "implementation_state": "VERIFIED",
     "priority": "P0",
     "hard_dependencies": [
       "FG-36"
@@ -1907,16 +1895,15 @@
     "suggested_model": "mistral-5-0-flash",
     "reasoning_effort": "high",
     "acceptance": "US-INT-001 diterima bila USER dapat mengizinkan koneksi baca katalog dan sistem membuktikan koneksi mencatat cakupan dan waktu persetujuan. Jika penyedia meminta izin tulis, tidak ada efek parsial. Aktor/tenant tanpa izin ditolak; retry dengan ID sama tidak menggandakan efek.",
-    "blockers": [
-      "FG-36"
-    ],
+    "blockers": [],
     "local_verification": {
-      "status": "PARTIAL",
+      "status": "VERIFIED",
       "tests": [
         "apps/api/tests/integration/test_integrations.py",
-        "apps/api/tests/unit/test_d3_access.py"
+        "apps/api/tests/unit/test_d3_access.py",
+        "apps/web/e2e/catalog-connection.spec.ts"
       ],
-      "report": "11-engineering-loop/D3-EVIDENCE.md"
+      "report": "11-engineering-loop/ALL-PICS-ACCEPTANCE.md"
     }
   },
   {
@@ -1933,7 +1920,8 @@
     ],
     "plan": "04-features/FG-32-import-sync/IMPLEMENTATION-PLAN.md",
     "evidence": [
-      "11-engineering-loop/D3-EVIDENCE.md"
+      "11-engineering-loop/D3-EVIDENCE.md",
+      "11-engineering-loop/ALL-PICS-ACCEPTANCE.md"
     ],
     "dependencies": [
       "FG-13"
@@ -1947,7 +1935,7 @@
     ],
     "pic": "D3",
     "previous_pic": "D1",
-    "implementation_state": "IN_REVIEW",
+    "implementation_state": "VERIFIED",
     "priority": "P0",
     "hard_dependencies": [
       "FG-13"
@@ -1965,16 +1953,15 @@
     "suggested_model": "mistral-5-0-flash",
     "reasoning_effort": "high",
     "acceptance": "US-SYN-001 diterima bila USER dapat memeriksa baris impor SKU dan sistem membuktikan pratinjau memisahkan konflik sebelum penerapan. Jika kolom SKU hilang, tidak ada efek parsial. Aktor/tenant tanpa izin ditolak; retry dengan ID sama tidak menggandakan efek.",
-    "blockers": [
-      "FG-13"
-    ],
+    "blockers": [],
     "local_verification": {
-      "status": "PARTIAL",
+      "status": "VERIFIED",
       "tests": [
         "apps/api/tests/integration/test_import_sync.py",
-        "apps/api/tests/unit/test_d3_access.py"
+        "apps/api/tests/unit/test_d3_access.py",
+        "apps/web/e2e/catalog-import.spec.ts"
       ],
-      "report": "11-engineering-loop/D3-EVIDENCE.md"
+      "report": "11-engineering-loop/ALL-PICS-ACCEPTANCE.md"
     }
   },
   {
@@ -2041,7 +2028,8 @@
     ],
     "plan": "04-features/FG-34-automation-policy/IMPLEMENTATION-PLAN.md",
     "evidence": [
-      "11-engineering-loop/D1-EVIDENCE.md"
+      "11-engineering-loop/D1-EVIDENCE.md",
+      "11-engineering-loop/ALL-PICS-ACCEPTANCE.md"
     ],
     "dependencies": [
       "FG-04"
@@ -2055,7 +2043,7 @@
     ],
     "pic": "D1",
     "previous_pic": "D1",
-    "implementation_state": "IN_REVIEW",
+    "implementation_state": "VERIFIED",
     "priority": "P0",
     "hard_dependencies": [
       "FG-04"
@@ -2075,11 +2063,13 @@
     "acceptance": "US-POL-001 diterima bila USER dapat menetapkan batas persetujuan pengeluaran dan sistem membuktikan versi kebijakan baru berlaku untuk usulan berikutnya. Jika nilai ambang negatif, tidak ada efek parsial. Aktor/tenant tanpa izin ditolak; retry dengan ID sama tidak menggandakan efek.",
     "blockers": [],
     "local_verification": {
-      "status": "PARTIAL",
+      "status": "VERIFIED",
       "tests": [
-        "apps/api/tests/integration/test_decisions_http.py"
+        "apps/api/tests/integration/test_decisions_http.py",
+        "apps/web/e2e/automation-policy.spec.ts",
+        "apps/api/tests/unit/test_workspace_compatibility.py"
       ],
-      "report": "11-engineering-loop/D1-EVIDENCE.md"
+      "report": "11-engineering-loop/ALL-PICS-ACCEPTANCE.md"
     }
   },
   {
@@ -2096,7 +2086,8 @@
     ],
     "plan": "04-features/FG-35-notifications/IMPLEMENTATION-PLAN.md",
     "evidence": [
-      "11-engineering-loop/D1-EVIDENCE.md"
+      "11-engineering-loop/D1-EVIDENCE.md",
+      "11-engineering-loop/ALL-PICS-ACCEPTANCE.md"
     ],
     "dependencies": [
       "FG-04"
@@ -2110,7 +2101,7 @@
     ],
     "pic": "D1",
     "previous_pic": "D1",
-    "implementation_state": "IN_REVIEW",
+    "implementation_state": "VERIFIED",
     "priority": "P0",
     "hard_dependencies": [
       "FG-04"
@@ -2130,12 +2121,14 @@
     "acceptance": "US-NTF-001 diterima bila USER dapat menandai pemberitahuan sebagai dibaca dan sistem membuktikan jumlah belum dibaca berkurang sekali. Jika pemberitahuan milik akun lain, tidak ada efek parsial. Aktor/tenant tanpa izin ditolak; retry dengan ID sama tidak menggandakan efek.",
     "blockers": [],
     "local_verification": {
-      "status": "PARTIAL",
+      "status": "VERIFIED",
       "tests": [
         "apps/api/tests/integration/test_notifications.py",
-        "apps/web/e2e/development.spec.ts"
+        "apps/web/e2e/development.spec.ts",
+        "apps/web/e2e/notifications.spec.ts",
+        "apps/api/tests/unit/test_workspace_compatibility.py"
       ],
-      "report": "11-engineering-loop/D1-EVIDENCE.md"
+      "report": "11-engineering-loop/ALL-PICS-ACCEPTANCE.md"
     }
   },
   {
@@ -2152,7 +2145,8 @@
     ],
     "plan": "04-features/FG-36-settings-security/IMPLEMENTATION-PLAN.md",
     "evidence": [
-      "11-engineering-loop/D1-EVIDENCE.md"
+      "11-engineering-loop/D1-EVIDENCE.md",
+      "11-engineering-loop/ALL-PICS-ACCEPTANCE.md"
     ],
     "dependencies": [
       "FG-04"
@@ -2166,7 +2160,7 @@
     ],
     "pic": "D1",
     "previous_pic": "D1",
-    "implementation_state": "IN_REVIEW",
+    "implementation_state": "VERIFIED",
     "priority": "P0",
     "hard_dependencies": [
       "FG-04"
@@ -2186,12 +2180,12 @@
     "acceptance": "US-SEC-001 diterima bila USER dapat mencabut izin pemrosesan opsional dan sistem membuktikan riwayat mencatat pencabutan dan tujuan pemrosesan. Jika tujuan pemrosesan tidak dikenal, tidak ada efek parsial. Aktor/tenant tanpa izin ditolak; retry dengan ID sama tidak menggandakan efek.",
     "blockers": [],
     "local_verification": {
-      "status": "PARTIAL",
+      "status": "VERIFIED",
       "tests": [
         "apps/api/tests/integration/test_auth_session_listing.py",
         "apps/web/e2e/settings-security.spec.ts"
       ],
-      "report": "11-engineering-loop/D1-EVIDENCE.md"
+      "report": "11-engineering-loop/ALL-PICS-ACCEPTANCE.md"
     }
   },
   {
@@ -2208,7 +2202,8 @@
     ],
     "plan": "04-features/FG-37-billing/IMPLEMENTATION-PLAN.md",
     "evidence": [
-      "11-engineering-loop/D3-EVIDENCE.md"
+      "11-engineering-loop/D3-EVIDENCE.md",
+      "11-engineering-loop/ALL-PICS-ACCEPTANCE.md"
     ],
     "dependencies": [
       "FG-04"
@@ -2222,7 +2217,7 @@
     ],
     "pic": "D3",
     "previous_pic": "D2",
-    "implementation_state": "IN_REVIEW",
+    "implementation_state": "VERIFIED",
     "priority": "P0",
     "hard_dependencies": [
       "FG-04"
@@ -2240,16 +2235,14 @@
     "suggested_model": "mistral-5-0-flash",
     "reasoning_effort": "high",
     "acceptance": "US-BIL-001 diterima bila USER dapat memeriksa konsumsi kuota bulanan dan sistem membuktikan sisa kuota memakai hak paket periode aktif. Jika periode langganan tumpang tindih, tidak ada efek parsial. Aktor/tenant tanpa izin ditolak; retry dengan ID sama tidak menggandakan efek.",
-    "blockers": [
-      "FG-04"
-    ],
+    "blockers": [],
     "local_verification": {
-      "status": "PARTIAL",
+      "status": "VERIFIED",
       "tests": [
         "apps/api/tests/integration/test_billing_payments.py",
         "apps/api/tests/unit/test_d3_access.py"
       ],
-      "report": "11-engineering-loop/D3-EVIDENCE.md"
+      "report": "11-engineering-loop/ALL-PICS-ACCEPTANCE.md"
     }
   },
   {
@@ -2266,7 +2259,8 @@
     ],
     "plan": "04-features/FG-38-support/IMPLEMENTATION-PLAN.md",
     "evidence": [
-      "11-engineering-loop/D3-EVIDENCE.md"
+      "11-engineering-loop/D3-EVIDENCE.md",
+      "11-engineering-loop/ALL-PICS-ACCEPTANCE.md"
     ],
     "dependencies": [
       "FG-36"
@@ -2280,7 +2274,7 @@
     ],
     "pic": "D3",
     "previous_pic": "D3",
-    "implementation_state": "IN_REVIEW",
+    "implementation_state": "VERIFIED",
     "priority": "P0",
     "hard_dependencies": [
       "FG-36"
@@ -2298,16 +2292,14 @@
     "suggested_model": "mistral-5-0-flash",
     "reasoning_effort": "high",
     "acceptance": "US-SUP-001 diterima bila USER dapat membuka tiket dengan kode insiden dan sistem membuktikan tiket memiliki nomor pelacakan tanpa akses otomatis ke data. Jika lampiran mengandung rahasia, tidak ada efek parsial. Aktor/tenant tanpa izin ditolak; retry dengan ID sama tidak menggandakan efek.",
-    "blockers": [
-      "FG-36"
-    ],
+    "blockers": [],
     "local_verification": {
-      "status": "PARTIAL",
+      "status": "VERIFIED",
       "tests": [
         "apps/api/tests/integration/test_support_flow.py",
         "apps/api/tests/unit/test_d3_access.py"
       ],
-      "report": "11-engineering-loop/D3-EVIDENCE.md"
+      "report": "11-engineering-loop/ALL-PICS-ACCEPTANCE.md"
     }
   },
   {
@@ -2324,7 +2316,8 @@
     ],
     "plan": "04-features/FG-39-administration/IMPLEMENTATION-PLAN.md",
     "evidence": [
-      "11-engineering-loop/D3-EVIDENCE.md"
+      "11-engineering-loop/D3-EVIDENCE.md",
+      "11-engineering-loop/ALL-PICS-ACCEPTANCE.md"
     ],
     "dependencies": [
       "FG-38"
@@ -2338,7 +2331,7 @@
     ],
     "pic": "D3",
     "previous_pic": "D3",
-    "implementation_state": "IN_REVIEW",
+    "implementation_state": "VERIFIED",
     "priority": "P0",
     "hard_dependencies": [
       "FG-38"
@@ -2356,16 +2349,14 @@
     "suggested_model": "mistral-5-0-flash",
     "reasoning_effort": "high",
     "acceptance": "US-ADM-001 diterima bila ADMIN dapat meninjau permintaan akses dukungan terbatas dan sistem membuktikan jejak audit memuat alasan dan masa berlaku akses. Jika persetujuan pemilik tidak ada, tidak ada efek parsial. Aktor/tenant tanpa izin ditolak; retry dengan ID sama tidak menggandakan efek.",
-    "blockers": [
-      "FG-38"
-    ],
+    "blockers": [],
     "local_verification": {
-      "status": "PARTIAL",
+      "status": "VERIFIED",
       "tests": [
         "apps/api/tests/integration/test_administration_flow.py",
         "apps/api/tests/unit/test_d3_access.py"
       ],
-      "report": "11-engineering-loop/D3-EVIDENCE.md"
+      "report": "11-engineering-loop/ALL-PICS-ACCEPTANCE.md"
     }
   },
   {
@@ -2382,7 +2373,8 @@
     ],
     "plan": "04-features/FG-01-public-discovery/IMPLEMENTATION-PLAN.md",
     "evidence": [
-      "11-engineering-loop/D2-EVIDENCE.md"
+      "11-engineering-loop/D2-EVIDENCE.md",
+      "11-engineering-loop/ALL-PICS-ACCEPTANCE.md"
     ],
     "dependencies": [],
     "sprint": "P1-02",
@@ -2394,7 +2386,7 @@
     ],
     "pic": "D2",
     "previous_pic": "D2",
-    "implementation_state": "IN_REVIEW",
+    "implementation_state": "VERIFIED",
     "priority": "P0",
     "hard_dependencies": [],
     "contract_dependencies": [],
@@ -2412,11 +2404,11 @@
     "acceptance": "UF-PUB-002 terpenuhi bila pengunjung dapat membuka panduan penggunaan dan informasi privasi dan hasilnya tautan panduan dan privasi tampil tanpa sesi. Jika tautan bantuan publik tidak tersedia, kondisi sebelumnya tetap utuh; retry tidak menggandakan efek.",
     "blockers": [],
     "local_verification": {
-      "status": "PARTIAL",
+      "status": "VERIFIED",
       "tests": [
         "apps/web/e2e/public-help.spec.ts"
       ],
-      "report": "11-engineering-loop/D2-EVIDENCE.md"
+      "report": "11-engineering-loop/ALL-PICS-ACCEPTANCE.md"
     }
   },
   {
@@ -2434,7 +2426,8 @@
     "plan": "04-features/FG-02-authentication/IMPLEMENTATION-PLAN.md",
     "evidence": [
       "Docker checks on the shared TASK-AUT-001 working tree cover generic reset requests, password replacement and session invalidation. See FG-02 TEST-PLAN.md. Separate story review pending.",
-      "11-engineering-loop/D1-EVIDENCE.md"
+      "11-engineering-loop/D1-EVIDENCE.md",
+      "11-engineering-loop/ALL-PICS-ACCEPTANCE.md"
     ],
     "dependencies": [],
     "sprint": "P1-02",
@@ -2446,7 +2439,7 @@
     ],
     "pic": "D1",
     "previous_pic": "D1",
-    "implementation_state": "IN_REVIEW",
+    "implementation_state": "VERIFIED",
     "priority": "P0",
     "hard_dependencies": [],
     "contract_dependencies": [],
@@ -2464,14 +2457,14 @@
     "acceptance": "UF-AUT-002 terpenuhi bila USER dapat meminta reset kata sandi dan hasilnya tautan sekali pakai dikirim ke alamat terverifikasi tanpa mengungkap apakah akun terdaftar. Jika alamat belum terverifikasi atau batas permintaan tercapai, state tetap utuh; operasi mematuhi scope dan tidak menggandakan efek.",
     "blockers": [],
     "local_verification": {
-      "status": "PARTIAL",
+      "status": "VERIFIED",
       "tests": [
         "apps/api/tests/integration/test_auth_lifecycle.py",
         "apps/api/tests/integration/test_auth_session_listing.py",
         "apps/web/e2e/authentication.spec.ts",
         "apps/web/e2e/account-security.spec.ts"
       ],
-      "report": "11-engineering-loop/D1-EVIDENCE.md"
+      "report": "11-engineering-loop/ALL-PICS-ACCEPTANCE.md"
     }
   },
   {
@@ -2488,7 +2481,8 @@
     ],
     "plan": "04-features/FG-03-onboarding/IMPLEMENTATION-PLAN.md",
     "evidence": [
-      "11-engineering-loop/D1-EVIDENCE.md"
+      "11-engineering-loop/D1-EVIDENCE.md",
+      "11-engineering-loop/ALL-PICS-ACCEPTANCE.md"
     ],
     "dependencies": [
       "FG-04"
@@ -2502,7 +2496,7 @@
     ],
     "pic": "D1",
     "previous_pic": "D3",
-    "implementation_state": "IN_REVIEW",
+    "implementation_state": "VERIFIED",
     "priority": "P0",
     "hard_dependencies": [
       "FG-04"
@@ -2522,11 +2516,11 @@
     "acceptance": "UF-ONB-002 terpenuhi bila USER dapat melengkapi profil usaha secara manual dan hasilnya nama, kategori, lokasi, dan target usaha tersimpan sebagai draf onboarding. Jika lokasi wajib kosong atau target tidak valid, kondisi sebelumnya tetap utuh; retry tidak menggandakan efek.",
     "blockers": [],
     "local_verification": {
-      "status": "PARTIAL",
+      "status": "VERIFIED",
       "tests": [
         "apps/api/tests/integration/test_onboarding.py"
       ],
-      "report": "11-engineering-loop/D1-EVIDENCE.md"
+      "report": "11-engineering-loop/ALL-PICS-ACCEPTANCE.md"
     }
   },
   {
@@ -2591,7 +2585,8 @@
     ],
     "plan": "04-features/FG-05-command-center/IMPLEMENTATION-PLAN.md",
     "evidence": [
-      "11-engineering-loop/D2-EVIDENCE.md"
+      "11-engineering-loop/D2-EVIDENCE.md",
+      "11-engineering-loop/ALL-PICS-ACCEPTANCE.md"
     ],
     "dependencies": [
       "FG-17"
@@ -2605,7 +2600,7 @@
     ],
     "pic": "D2",
     "previous_pic": "D3",
-    "implementation_state": "IN_REVIEW",
+    "implementation_state": "VERIFIED",
     "priority": "P0",
     "hard_dependencies": [
       "FG-17"
@@ -2623,17 +2618,15 @@
     "suggested_model": "mistral-5-0-flash",
     "reasoning_effort": "high",
     "acceptance": "UF-CMD-002 terpenuhi bila USER dapat menyimpan periode ringkasan pilihan dan hasilnya ringkasan menampilkan periode, zona waktu, dan sumber metrik yang dipilih. Jika rentang tanggal terbalik atau sumber data belum lengkap, kondisi sebelumnya tetap utuh; retry tidak menggandakan efek.",
-    "blockers": [
-      "FG-17"
-    ],
+    "blockers": [],
     "local_verification": {
-      "status": "PARTIAL",
+      "status": "VERIFIED",
       "tests": [
         "apps/api/tests/integration/test_insights.py",
         "apps/web/src/features/operations/contracts.node.test.ts",
         "apps/web/e2e/business-operations.spec.ts"
       ],
-      "report": "11-engineering-loop/D2-EVIDENCE.md"
+      "report": "11-engineering-loop/ALL-PICS-ACCEPTANCE.md"
     }
   },
   {
@@ -2726,7 +2719,8 @@
     ],
     "plan": "04-features/FG-07-strategy/IMPLEMENTATION-PLAN.md",
     "evidence": [
-      "11-engineering-loop/D2-EVIDENCE.md"
+      "11-engineering-loop/D2-EVIDENCE.md",
+      "11-engineering-loop/ALL-PICS-ACCEPTANCE.md"
     ],
     "dependencies": [
       "FG-18"
@@ -2740,7 +2734,7 @@
     ],
     "pic": "D2",
     "previous_pic": "D2",
-    "implementation_state": "IN_REVIEW",
+    "implementation_state": "VERIFIED",
     "priority": "P0",
     "hard_dependencies": [
       "FG-18"
@@ -2758,17 +2752,15 @@
     "suggested_model": "mistral-5-0-flash",
     "reasoning_effort": "high",
     "acceptance": "UF-STR-002 terpenuhi bila USER dapat meninjau kemajuan strategi terhadap KPI dan hasilnya kemajuan dihitung dari baseline, target, dan periode yang disepakati. Jika baseline atau periode ukur tidak tersedia, kondisi sebelumnya tetap utuh; retry tidak menggandakan efek.",
-    "blockers": [
-      "FG-18"
-    ],
+    "blockers": [],
     "local_verification": {
-      "status": "PARTIAL",
+      "status": "VERIFIED",
       "tests": [
         "apps/api/tests/integration/test_growth.py",
         "apps/web/src/features/operations/contracts.node.test.ts",
         "apps/web/e2e/business-operations.spec.ts"
       ],
-      "report": "11-engineering-loop/D2-EVIDENCE.md"
+      "report": "11-engineering-loop/ALL-PICS-ACCEPTANCE.md"
     }
   },
   {
@@ -2785,7 +2777,8 @@
     ],
     "plan": "04-features/FG-08-market-intelligence/IMPLEMENTATION-PLAN.md",
     "evidence": [
-      "11-engineering-loop/D2-EVIDENCE.md"
+      "11-engineering-loop/D2-EVIDENCE.md",
+      "11-engineering-loop/ALL-PICS-ACCEPTANCE.md"
     ],
     "dependencies": [
       "FG-04"
@@ -2799,7 +2792,7 @@
     ],
     "pic": "D2",
     "previous_pic": "D3",
-    "implementation_state": "IN_REVIEW",
+    "implementation_state": "VERIFIED",
     "priority": "P0",
     "hard_dependencies": [
       "FG-04"
@@ -2817,17 +2810,15 @@
     "suggested_model": "mistral-5-0-flash",
     "reasoning_effort": "high",
     "acceptance": "UF-MKT-002 terpenuhi bila USER dapat membandingkan observasi harga pesaing dan hasilnya perbandingan menunjukkan produk, harga, sumber, dan waktu observasi. Jika produk pembanding atau sumber tidak dapat diverifikasi, kondisi sebelumnya tetap utuh; retry tidak menggandakan efek.",
-    "blockers": [
-      "FG-04"
-    ],
+    "blockers": [],
     "local_verification": {
-      "status": "PARTIAL",
+      "status": "VERIFIED",
       "tests": [
         "apps/api/tests/integration/test_growth.py",
         "apps/web/src/features/operations/contracts.node.test.ts",
         "apps/web/e2e/business-operations.spec.ts"
       ],
-      "report": "11-engineering-loop/D2-EVIDENCE.md"
+      "report": "11-engineering-loop/ALL-PICS-ACCEPTANCE.md"
     }
   },
   {
@@ -2844,7 +2835,8 @@
     ],
     "plan": "04-features/FG-09-marketing/IMPLEMENTATION-PLAN.md",
     "evidence": [
-      "11-engineering-loop/D2-EVIDENCE.md"
+      "11-engineering-loop/D2-EVIDENCE.md",
+      "11-engineering-loop/ALL-PICS-ACCEPTANCE.md"
     ],
     "dependencies": [
       "FG-07"
@@ -2858,7 +2850,7 @@
     ],
     "pic": "D2",
     "previous_pic": "D2",
-    "implementation_state": "IN_REVIEW",
+    "implementation_state": "VERIFIED",
     "priority": "P0",
     "hard_dependencies": [
       "FG-07"
@@ -2876,17 +2868,15 @@
     "suggested_model": "mistral-5-0-flash",
     "reasoning_effort": "high",
     "acceptance": "UF-CAM-002 terpenuhi bila USER dapat menyetujui kampanye sebelum penjadwalan dan hasilnya kampanye hanya dijadwalkan setelah tinjauan dan pemeriksaan anggaran. Jika anggaran terlampaui atau konten belum ditinjau, kondisi sebelumnya tetap utuh; retry tidak menggandakan efek.",
-    "blockers": [
-      "FG-07"
-    ],
+    "blockers": [],
     "local_verification": {
-      "status": "PARTIAL",
+      "status": "VERIFIED",
       "tests": [
         "apps/api/tests/integration/test_growth.py",
         "apps/web/src/features/operations/contracts.node.test.ts",
         "apps/web/e2e/business-operations.spec.ts"
       ],
-      "report": "11-engineering-loop/D2-EVIDENCE.md"
+      "report": "11-engineering-loop/ALL-PICS-ACCEPTANCE.md"
     }
   },
   {
@@ -2903,7 +2893,8 @@
     ],
     "plan": "04-features/FG-10-sales/IMPLEMENTATION-PLAN.md",
     "evidence": [
-      "11-engineering-loop/D2-EVIDENCE.md"
+      "11-engineering-loop/D2-EVIDENCE.md",
+      "11-engineering-loop/ALL-PICS-ACCEPTANCE.md"
     ],
     "dependencies": [
       "FG-12",
@@ -2918,7 +2909,7 @@
     ],
     "pic": "D2",
     "previous_pic": "D3",
-    "implementation_state": "IN_REVIEW",
+    "implementation_state": "VERIFIED",
     "priority": "P0",
     "hard_dependencies": [
       "FG-12",
@@ -2939,19 +2930,15 @@
     "suggested_model": "mistral-5-0-flash",
     "reasoning_effort": "high",
     "acceptance": "UF-SAL-002 terpenuhi bila USER dapat membatalkan pesanan sebelum pemenuhan dan hasilnya pesanan dibatalkan dan reservasi stok dilepas satu kali. Jika pesanan sudah dipenuhi atau dibatalkan, state tetap utuh; operasi mematuhi scope dan tidak menggandakan efek.",
-    "blockers": [
-      "FG-12",
-      "FG-13",
-      "FG-14"
-    ],
+    "blockers": [],
     "local_verification": {
-      "status": "PARTIAL",
+      "status": "VERIFIED",
       "tests": [
         "apps/api/tests/integration/test_commerce.py",
         "apps/web/src/features/operations/contracts.node.test.ts",
         "apps/web/e2e/business-operations.spec.ts"
       ],
-      "report": "11-engineering-loop/D2-EVIDENCE.md"
+      "report": "11-engineering-loop/ALL-PICS-ACCEPTANCE.md"
     }
   },
   {
@@ -3014,7 +3001,8 @@
     ],
     "plan": "04-features/FG-12-customers/IMPLEMENTATION-PLAN.md",
     "evidence": [
-      "11-engineering-loop/D2-EVIDENCE.md"
+      "11-engineering-loop/D2-EVIDENCE.md",
+      "11-engineering-loop/ALL-PICS-ACCEPTANCE.md"
     ],
     "dependencies": [
       "FG-04"
@@ -3028,7 +3016,7 @@
     ],
     "pic": "D2",
     "previous_pic": "D3",
-    "implementation_state": "IN_REVIEW",
+    "implementation_state": "VERIFIED",
     "priority": "P0",
     "hard_dependencies": [
       "FG-04"
@@ -3046,17 +3034,15 @@
     "suggested_model": "mistral-5-0-flash",
     "reasoning_effort": "high",
     "acceptance": "UF-CUS-002 terpenuhi bila USER dapat memperbarui kontak pelanggan dengan persetujuan dan hasilnya kontak baru tersimpan dan perubahan sensitif diaudit. Jika kontak duplikat atau tidak valid, kondisi sebelumnya tetap utuh; retry tidak menggandakan efek.",
-    "blockers": [
-      "FG-04"
-    ],
+    "blockers": [],
     "local_verification": {
-      "status": "PARTIAL",
+      "status": "VERIFIED",
       "tests": [
         "apps/api/tests/integration/test_growth.py",
         "apps/web/src/features/operations/contracts.node.test.ts",
         "apps/web/e2e/business-operations.spec.ts"
       ],
-      "report": "11-engineering-loop/D2-EVIDENCE.md"
+      "report": "11-engineering-loop/ALL-PICS-ACCEPTANCE.md"
     }
   },
   {
@@ -3073,7 +3059,8 @@
     ],
     "plan": "04-features/FG-13-catalog/IMPLEMENTATION-PLAN.md",
     "evidence": [
-      "11-engineering-loop/D2-EVIDENCE.md"
+      "11-engineering-loop/D2-EVIDENCE.md",
+      "11-engineering-loop/ALL-PICS-ACCEPTANCE.md"
     ],
     "dependencies": [
       "FG-04"
@@ -3087,7 +3074,7 @@
     ],
     "pic": "D2",
     "previous_pic": "D2",
-    "implementation_state": "IN_REVIEW",
+    "implementation_state": "VERIFIED",
     "priority": "P0",
     "hard_dependencies": [
       "FG-04"
@@ -3105,17 +3092,15 @@
     "suggested_model": "mistral-5-0-flash",
     "reasoning_effort": "high",
     "acceptance": "UF-PRD-002 terpenuhi bila USER dapat mengarsipkan produk tanpa menghapus riwayat dan hasilnya produk tidak tersedia untuk pesanan baru dan tetap ada di riwayat. Jika pesanan terbuka atau reservasi masih merujuk produk, kondisi sebelumnya tetap utuh; retry tidak menggandakan efek.",
-    "blockers": [
-      "FG-04"
-    ],
+    "blockers": [],
     "local_verification": {
-      "status": "PARTIAL",
+      "status": "VERIFIED",
       "tests": [
         "apps/api/tests/integration/test_commerce.py",
         "apps/web/src/features/operations/contracts.node.test.ts",
         "apps/web/e2e/business-operations.spec.ts"
       ],
-      "report": "11-engineering-loop/D2-EVIDENCE.md"
+      "report": "11-engineering-loop/ALL-PICS-ACCEPTANCE.md"
     }
   },
   {
@@ -3132,7 +3117,8 @@
     ],
     "plan": "04-features/FG-14-inventory/IMPLEMENTATION-PLAN.md",
     "evidence": [
-      "11-engineering-loop/D2-EVIDENCE.md"
+      "11-engineering-loop/D2-EVIDENCE.md",
+      "11-engineering-loop/ALL-PICS-ACCEPTANCE.md"
     ],
     "dependencies": [
       "FG-13"
@@ -3146,7 +3132,7 @@
     ],
     "pic": "D2",
     "previous_pic": "D2",
-    "implementation_state": "IN_REVIEW",
+    "implementation_state": "VERIFIED",
     "priority": "P0",
     "hard_dependencies": [
       "FG-13"
@@ -3164,17 +3150,15 @@
     "suggested_model": "mistral-5-0-flash",
     "reasoning_effort": "high",
     "acceptance": "UF-INV-002 terpenuhi bila USER dapat melepas reservasi stok yang tidak lagi diperlukan dan hasilnya stok tersedia bertambah satu kali dan riwayat pergerakan tetap utuh. Jika reservasi telah dipenuhi atau sudah dilepas, state tetap utuh; operasi mematuhi scope dan tidak menggandakan efek.",
-    "blockers": [
-      "FG-13"
-    ],
+    "blockers": [],
     "local_verification": {
-      "status": "PARTIAL",
+      "status": "VERIFIED",
       "tests": [
         "apps/api/tests/integration/test_commerce.py",
         "apps/web/src/features/operations/contracts.node.test.ts",
         "apps/web/e2e/business-operations.spec.ts"
       ],
-      "report": "11-engineering-loop/D2-EVIDENCE.md"
+      "report": "11-engineering-loop/ALL-PICS-ACCEPTANCE.md"
     }
   },
   {
@@ -3191,7 +3175,8 @@
     ],
     "plan": "04-features/FG-15-procurement/IMPLEMENTATION-PLAN.md",
     "evidence": [
-      "11-engineering-loop/D2-EVIDENCE.md"
+      "11-engineering-loop/D2-EVIDENCE.md",
+      "11-engineering-loop/ALL-PICS-ACCEPTANCE.md"
     ],
     "dependencies": [
       "FG-13"
@@ -3205,7 +3190,7 @@
     ],
     "pic": "D2",
     "previous_pic": "D2",
-    "implementation_state": "IN_REVIEW",
+    "implementation_state": "VERIFIED",
     "priority": "P0",
     "hard_dependencies": [
       "FG-13"
@@ -3223,17 +3208,15 @@
     "suggested_model": "mistral-5-0-flash",
     "reasoning_effort": "high",
     "acceptance": "UF-PUR-002 terpenuhi bila USER dapat mencatat penerimaan barang sebagian dan hasilnya jumlah diterima dan sisa pesanan pembelian tercatat terpisah. Jika jumlah diterima melebihi jumlah pesanan, kondisi sebelumnya tetap utuh; retry tidak menggandakan efek.",
-    "blockers": [
-      "FG-13"
-    ],
+    "blockers": [],
     "local_verification": {
-      "status": "PARTIAL",
+      "status": "VERIFIED",
       "tests": [
         "apps/api/tests/integration/test_commerce.py",
         "apps/web/src/features/operations/contracts.node.test.ts",
         "apps/web/e2e/business-operations.spec.ts"
       ],
-      "report": "11-engineering-loop/D2-EVIDENCE.md"
+      "report": "11-engineering-loop/ALL-PICS-ACCEPTANCE.md"
     }
   },
   {
@@ -3250,7 +3233,8 @@
     ],
     "plan": "04-features/FG-16-finance/IMPLEMENTATION-PLAN.md",
     "evidence": [
-      "11-engineering-loop/D2-EVIDENCE.md"
+      "11-engineering-loop/D2-EVIDENCE.md",
+      "11-engineering-loop/ALL-PICS-ACCEPTANCE.md"
     ],
     "dependencies": [
       "FG-04"
@@ -3264,7 +3248,7 @@
     ],
     "pic": "D2",
     "previous_pic": "D3",
-    "implementation_state": "IN_REVIEW",
+    "implementation_state": "VERIFIED",
     "priority": "P0",
     "hard_dependencies": [
       "FG-04"
@@ -3282,17 +3266,15 @@
     "suggested_model": "mistral-5-0-flash",
     "reasoning_effort": "high",
     "acceptance": "UF-FIN-002 terpenuhi bila USER dapat mencatat pemasukan usaha dan hasilnya akun, nilai, mata uang, tanggal efektif, dan kategori tercatat di ledger. Jika nilai tidak positif atau mata uang tidak didukung, kondisi sebelumnya tetap utuh; retry tidak menggandakan efek.",
-    "blockers": [
-      "FG-04"
-    ],
+    "blockers": [],
     "local_verification": {
-      "status": "PARTIAL",
+      "status": "VERIFIED",
       "tests": [
         "apps/api/tests/integration/test_insights.py",
         "apps/web/src/features/operations/contracts.node.test.ts",
         "apps/web/e2e/business-operations.spec.ts"
       ],
-      "report": "11-engineering-loop/D2-EVIDENCE.md"
+      "report": "11-engineering-loop/ALL-PICS-ACCEPTANCE.md"
     }
   },
   {
@@ -3309,7 +3291,8 @@
     ],
     "plan": "04-features/FG-17-analytics/IMPLEMENTATION-PLAN.md",
     "evidence": [
-      "11-engineering-loop/D2-EVIDENCE.md"
+      "11-engineering-loop/D2-EVIDENCE.md",
+      "11-engineering-loop/ALL-PICS-ACCEPTANCE.md"
     ],
     "dependencies": [],
     "sprint": "P3-02",
@@ -3321,7 +3304,7 @@
     ],
     "pic": "D2",
     "previous_pic": "D2",
-    "implementation_state": "IN_REVIEW",
+    "implementation_state": "VERIFIED",
     "priority": "P0",
     "hard_dependencies": [],
     "contract_dependencies": [
@@ -3340,18 +3323,15 @@
     "suggested_model": "mistral-5-0-flash",
     "reasoning_effort": "high",
     "acceptance": "UF-ANA-002 terpenuhi bila USER dapat membandingkan periode yang setara dan hasilnya perbandingan mencantumkan periode, zona waktu, sumber, dan perubahan nilai. Jika periode atau definisi KPI tidak dapat dibandingkan, kondisi sebelumnya tetap utuh; retry tidak menggandakan efek.",
-    "blockers": [
-      "FG-10",
-      "FG-16"
-    ],
+    "blockers": [],
     "local_verification": {
-      "status": "PARTIAL",
+      "status": "VERIFIED",
       "tests": [
         "apps/api/tests/integration/test_insights.py",
         "apps/web/src/features/operations/contracts.node.test.ts",
         "apps/web/e2e/business-operations.spec.ts"
       ],
-      "report": "11-engineering-loop/D2-EVIDENCE.md"
+      "report": "11-engineering-loop/ALL-PICS-ACCEPTANCE.md"
     }
   },
   {
@@ -3368,7 +3348,8 @@
     ],
     "plan": "04-features/FG-18-digital-twin/IMPLEMENTATION-PLAN.md",
     "evidence": [
-      "11-engineering-loop/D2-EVIDENCE.md"
+      "11-engineering-loop/D2-EVIDENCE.md",
+      "11-engineering-loop/ALL-PICS-ACCEPTANCE.md"
     ],
     "dependencies": [
       "FG-17"
@@ -3382,7 +3363,7 @@
     ],
     "pic": "D2",
     "previous_pic": "D2",
-    "implementation_state": "IN_REVIEW",
+    "implementation_state": "VERIFIED",
     "priority": "P0",
     "hard_dependencies": [
       "FG-17"
@@ -3400,17 +3381,15 @@
     "suggested_model": "mistral-5-0-flash",
     "reasoning_effort": "high",
     "acceptance": "UF-TWN-002 terpenuhi bila USER dapat membandingkan snapshot usaha deterministik dan hasilnya selisih metrik memakai versi sumber dan waktu potong yang tercatat. Jika snapshot berasal dari tenant atau definisi metrik berbeda, kondisi sebelumnya tetap utuh; retry tidak menggandakan efek.",
-    "blockers": [
-      "FG-17"
-    ],
+    "blockers": [],
     "local_verification": {
-      "status": "PARTIAL",
+      "status": "VERIFIED",
       "tests": [
         "apps/api/tests/integration/test_insights.py",
         "apps/web/src/features/operations/contracts.node.test.ts",
         "apps/web/e2e/business-operations.spec.ts"
       ],
-      "report": "11-engineering-loop/D2-EVIDENCE.md"
+      "report": "11-engineering-loop/ALL-PICS-ACCEPTANCE.md"
     }
   },
   {
@@ -3427,7 +3406,8 @@
     ],
     "plan": "04-features/FG-19-sandbox/IMPLEMENTATION-PLAN.md",
     "evidence": [
-      "11-engineering-loop/D2-EVIDENCE.md"
+      "11-engineering-loop/D2-EVIDENCE.md",
+      "11-engineering-loop/ALL-PICS-ACCEPTANCE.md"
     ],
     "dependencies": [
       "FG-18"
@@ -3441,7 +3421,7 @@
     ],
     "pic": "D2",
     "previous_pic": "D1",
-    "implementation_state": "IN_REVIEW",
+    "implementation_state": "VERIFIED",
     "priority": "P0",
     "hard_dependencies": [
       "FG-18"
@@ -3459,17 +3439,15 @@
     "suggested_model": "mistral-5-0-flash",
     "reasoning_effort": "high",
     "acceptance": "UF-SIM-002 terpenuhi bila USER dapat membandingkan beberapa skenario harga dan hasilnya proyeksi dan asumsi tampil berdampingan tanpa mengubah data operasional. Jika asumsi tidak lengkap atau baseline kedaluwarsa, kondisi sebelumnya tetap utuh; retry tidak menggandakan efek.",
-    "blockers": [
-      "FG-18"
-    ],
+    "blockers": [],
     "local_verification": {
-      "status": "PARTIAL",
+      "status": "VERIFIED",
       "tests": [
         "apps/api/tests/integration/test_insights.py",
         "apps/web/src/features/operations/contracts.node.test.ts",
         "apps/web/e2e/business-operations.spec.ts"
       ],
-      "report": "11-engineering-loop/D2-EVIDENCE.md"
+      "report": "11-engineering-loop/ALL-PICS-ACCEPTANCE.md"
     }
   },
   {
@@ -3630,7 +3608,8 @@
     ],
     "plan": "04-features/FG-22-approval/IMPLEMENTATION-PLAN.md",
     "evidence": [
-      "11-engineering-loop/D1-EVIDENCE.md"
+      "11-engineering-loop/D1-EVIDENCE.md",
+      "11-engineering-loop/ALL-PICS-ACCEPTANCE.md"
     ],
     "dependencies": [
       "FG-21",
@@ -3645,7 +3624,7 @@
     ],
     "pic": "D1",
     "previous_pic": "D1",
-    "implementation_state": "IN_REVIEW",
+    "implementation_state": "VERIFIED",
     "priority": "P0",
     "hard_dependencies": [
       "FG-21",
@@ -3666,12 +3645,14 @@
     "acceptance": "UF-APR-002 terpenuhi bila USER dapat meminta revisi atas usulan yang belum layak dan hasilnya usulan kembali ke status revisi dengan alasan dan versi sumber. Jika sesi USER tidak sesuai dengan bisnis usulan atau usulan kedaluwarsa, kondisi sebelumnya tetap utuh; retry tidak menggandakan efek.",
     "blockers": [],
     "local_verification": {
-      "status": "PARTIAL",
+      "status": "VERIFIED",
       "tests": [
         "apps/api/tests/integration/test_price_execution.py",
-        "apps/api/tests/integration/test_decisions_http.py"
+        "apps/api/tests/integration/test_decisions_http.py",
+        "apps/web/e2e/approval.spec.ts",
+        "apps/api/tests/unit/test_workspace_compatibility.py"
       ],
-      "report": "11-engineering-loop/D1-EVIDENCE.md"
+      "report": "11-engineering-loop/ALL-PICS-ACCEPTANCE.md"
     }
   },
   {
@@ -3761,7 +3742,8 @@
     ],
     "plan": "04-features/FG-24-outcome/IMPLEMENTATION-PLAN.md",
     "evidence": [
-      "11-engineering-loop/D2-EVIDENCE.md"
+      "11-engineering-loop/D2-EVIDENCE.md",
+      "11-engineering-loop/ALL-PICS-ACCEPTANCE.md"
     ],
     "dependencies": [
       "FG-23"
@@ -3775,7 +3757,7 @@
     ],
     "pic": "D2",
     "previous_pic": "D1",
-    "implementation_state": "IN_REVIEW",
+    "implementation_state": "VERIFIED",
     "priority": "P0",
     "hard_dependencies": [
       "FG-23"
@@ -3795,18 +3777,15 @@
     "suggested_model": "mistral-5-0-flash",
     "reasoning_effort": "high",
     "acceptance": "UF-OUT-002 terpenuhi bila USER dapat mencatat umpan balik atas hasil terukur dan hasilnya umpan balik terhubung ke jendela ukur, hasil, dan tindakan asal. Jika jendela ukur masih terbuka atau hasil belum diverifikasi, kondisi sebelumnya tetap utuh; retry tidak menggandakan efek.",
-    "blockers": [
-      "FG-23",
-      "FG-17"
-    ],
+    "blockers": [],
     "local_verification": {
-      "status": "PARTIAL",
+      "status": "VERIFIED",
       "tests": [
         "apps/api/tests/integration/test_insights.py",
         "apps/web/src/features/operations/contracts.node.test.ts",
         "apps/web/e2e/business-operations.spec.ts"
       ],
-      "report": "11-engineering-loop/D2-EVIDENCE.md"
+      "report": "11-engineering-loop/ALL-PICS-ACCEPTANCE.md"
     }
   },
   {
@@ -3823,7 +3802,8 @@
     ],
     "plan": "04-features/FG-25-multimodal/IMPLEMENTATION-PLAN.md",
     "evidence": [
-      "11-engineering-loop/D3-EVIDENCE.md"
+      "11-engineering-loop/D3-EVIDENCE.md",
+      "11-engineering-loop/ALL-PICS-ACCEPTANCE.md"
     ],
     "dependencies": [
       "FG-04"
@@ -3837,7 +3817,7 @@
     ],
     "pic": "D3",
     "previous_pic": "D3",
-    "implementation_state": "IN_REVIEW",
+    "implementation_state": "VERIFIED",
     "priority": "P0",
     "hard_dependencies": [
       "FG-04"
@@ -3855,16 +3835,15 @@
     "suggested_model": "mistral-5-0-flash",
     "reasoning_effort": "high",
     "acceptance": "UF-MED-002 terpenuhi bila USER dapat memperbaiki hasil ekstraksi nota sebelum konfirmasi dan hasilnya koreksi tampil pada pratinjau sebelum disimpan. Jika berkas tidak terbaca atau keyakinan di bawah ambang, kondisi sebelumnya tetap utuh; retry tidak menggandakan efek.",
-    "blockers": [
-      "FG-04"
-    ],
+    "blockers": [],
     "local_verification": {
-      "status": "PARTIAL",
+      "status": "VERIFIED",
       "tests": [
         "apps/api/tests/integration/test_receipts.py",
-        "apps/api/tests/unit/test_d3_access.py"
+        "apps/api/tests/unit/test_d3_access.py",
+        "apps/web/e2e/receipts.spec.ts"
       ],
-      "report": "11-engineering-loop/D3-EVIDENCE.md"
+      "report": "11-engineering-loop/ALL-PICS-ACCEPTANCE.md"
     }
   },
   {
@@ -4234,7 +4213,8 @@
     ],
     "plan": "04-features/FG-31-integrations/IMPLEMENTATION-PLAN.md",
     "evidence": [
-      "11-engineering-loop/D3-EVIDENCE.md"
+      "11-engineering-loop/D3-EVIDENCE.md",
+      "11-engineering-loop/ALL-PICS-ACCEPTANCE.md"
     ],
     "dependencies": [
       "FG-36"
@@ -4248,7 +4228,7 @@
     ],
     "pic": "D3",
     "previous_pic": "D1",
-    "implementation_state": "IN_REVIEW",
+    "implementation_state": "VERIFIED",
     "priority": "P0",
     "hard_dependencies": [
       "FG-36"
@@ -4266,16 +4246,15 @@
     "suggested_model": "mistral-5-0-flash",
     "reasoning_effort": "high",
     "acceptance": "UF-INT-002 terpenuhi bila USER dapat memutus koneksi penyedia eksternal dan hasilnya rujukan kredensial dicabut dan sinkronisasi berikutnya berhenti. Jika sinkronisasi aktif belum berhenti dengan aman, kondisi sebelumnya tetap utuh; retry tidak menggandakan efek.",
-    "blockers": [
-      "FG-36"
-    ],
+    "blockers": [],
     "local_verification": {
-      "status": "PARTIAL",
+      "status": "VERIFIED",
       "tests": [
         "apps/api/tests/integration/test_integrations.py",
-        "apps/api/tests/unit/test_d3_access.py"
+        "apps/api/tests/unit/test_d3_access.py",
+        "apps/web/e2e/catalog-connection.spec.ts"
       ],
-      "report": "11-engineering-loop/D3-EVIDENCE.md"
+      "report": "11-engineering-loop/ALL-PICS-ACCEPTANCE.md"
     }
   },
   {
@@ -4292,7 +4271,8 @@
     ],
     "plan": "04-features/FG-32-import-sync/IMPLEMENTATION-PLAN.md",
     "evidence": [
-      "11-engineering-loop/D3-EVIDENCE.md"
+      "11-engineering-loop/D3-EVIDENCE.md",
+      "11-engineering-loop/ALL-PICS-ACCEPTANCE.md"
     ],
     "dependencies": [
       "FG-13"
@@ -4306,7 +4286,7 @@
     ],
     "pic": "D3",
     "previous_pic": "D1",
-    "implementation_state": "IN_REVIEW",
+    "implementation_state": "VERIFIED",
     "priority": "P0",
     "hard_dependencies": [
       "FG-13"
@@ -4324,16 +4304,15 @@
     "suggested_model": "mistral-5-0-flash",
     "reasoning_effort": "high",
     "acceptance": "UF-SYN-002 terpenuhi bila USER dapat mengonfirmasi impor sebagian setelah pratinjau dan hasilnya baris valid diterapkan dan baris gagal tetap tersedia untuk diperbaiki. Jika pemetaan berubah setelah pratinjau atau ada konflik duplikat, kondisi sebelumnya tetap utuh; retry tidak menggandakan efek.",
-    "blockers": [
-      "FG-13"
-    ],
+    "blockers": [],
     "local_verification": {
-      "status": "PARTIAL",
+      "status": "VERIFIED",
       "tests": [
         "apps/api/tests/integration/test_import_sync.py",
-        "apps/api/tests/unit/test_d3_access.py"
+        "apps/api/tests/unit/test_d3_access.py",
+        "apps/web/e2e/catalog-import.spec.ts"
       ],
-      "report": "11-engineering-loop/D3-EVIDENCE.md"
+      "report": "11-engineering-loop/ALL-PICS-ACCEPTANCE.md"
     }
   },
   {
@@ -4400,7 +4379,8 @@
     ],
     "plan": "04-features/FG-34-automation-policy/IMPLEMENTATION-PLAN.md",
     "evidence": [
-      "11-engineering-loop/D1-EVIDENCE.md"
+      "11-engineering-loop/D1-EVIDENCE.md",
+      "11-engineering-loop/ALL-PICS-ACCEPTANCE.md"
     ],
     "dependencies": [
       "FG-04"
@@ -4414,7 +4394,7 @@
     ],
     "pic": "D1",
     "previous_pic": "D1",
-    "implementation_state": "IN_REVIEW",
+    "implementation_state": "VERIFIED",
     "priority": "P0",
     "hard_dependencies": [
       "FG-04"
@@ -4434,11 +4414,13 @@
     "acceptance": "UF-POL-002 terpenuhi bila USER dapat mengaktifkan revisi kebijakan baru dan hasilnya evaluasi baru memakai revisi aktif dan keputusan lama tetap dapat diaudit. Jika revisi tidak valid atau USER tidak berwenang, kondisi sebelumnya tetap utuh; retry tidak menggandakan efek.",
     "blockers": [],
     "local_verification": {
-      "status": "PARTIAL",
+      "status": "VERIFIED",
       "tests": [
-        "apps/api/tests/integration/test_decisions_http.py"
+        "apps/api/tests/integration/test_decisions_http.py",
+        "apps/web/e2e/automation-policy.spec.ts",
+        "apps/api/tests/unit/test_workspace_compatibility.py"
       ],
-      "report": "11-engineering-loop/D1-EVIDENCE.md"
+      "report": "11-engineering-loop/ALL-PICS-ACCEPTANCE.md"
     }
   },
   {
@@ -4455,7 +4437,8 @@
     ],
     "plan": "04-features/FG-35-notifications/IMPLEMENTATION-PLAN.md",
     "evidence": [
-      "11-engineering-loop/D1-EVIDENCE.md"
+      "11-engineering-loop/D1-EVIDENCE.md",
+      "11-engineering-loop/ALL-PICS-ACCEPTANCE.md"
     ],
     "dependencies": [
       "FG-04"
@@ -4469,7 +4452,7 @@
     ],
     "pic": "D1",
     "previous_pic": "D1",
-    "implementation_state": "IN_REVIEW",
+    "implementation_state": "VERIFIED",
     "priority": "P0",
     "hard_dependencies": [
       "FG-04"
@@ -4489,12 +4472,14 @@
     "acceptance": "UF-NTF-002 terpenuhi bila USER dapat mengubah preferensi pemberitahuan per kategori dan hasilnya hanya kategori terpilih yang dikirim dan preferensi tersimpan per pengguna. Jika kategori tidak dikenal atau kanal tidak tersedia, kondisi sebelumnya tetap utuh; retry tidak menggandakan efek.",
     "blockers": [],
     "local_verification": {
-      "status": "PARTIAL",
+      "status": "VERIFIED",
       "tests": [
         "apps/api/tests/integration/test_notifications.py",
-        "apps/web/e2e/development.spec.ts"
+        "apps/web/e2e/development.spec.ts",
+        "apps/web/e2e/notifications.spec.ts",
+        "apps/api/tests/unit/test_workspace_compatibility.py"
       ],
-      "report": "11-engineering-loop/D1-EVIDENCE.md"
+      "report": "11-engineering-loop/ALL-PICS-ACCEPTANCE.md"
     }
   },
   {
@@ -4511,7 +4496,8 @@
     ],
     "plan": "04-features/FG-36-settings-security/IMPLEMENTATION-PLAN.md",
     "evidence": [
-      "11-engineering-loop/D1-EVIDENCE.md"
+      "11-engineering-loop/D1-EVIDENCE.md",
+      "11-engineering-loop/ALL-PICS-ACCEPTANCE.md"
     ],
     "dependencies": [
       "FG-04"
@@ -4525,7 +4511,7 @@
     ],
     "pic": "D1",
     "previous_pic": "D1",
-    "implementation_state": "IN_REVIEW",
+    "implementation_state": "VERIFIED",
     "priority": "P0",
     "hard_dependencies": [
       "FG-04"
@@ -4545,12 +4531,12 @@
     "acceptance": "UF-SEC-002 terpenuhi bila USER dapat mencabut persetujuan pemrosesan AI opsional dan hasilnya pemrosesan opsional berikutnya berhenti dan status persetujuan terbaru tercatat. Jika peminta bukan pemilik data yang berwenang, kondisi sebelumnya tetap utuh; retry tidak menggandakan efek.",
     "blockers": [],
     "local_verification": {
-      "status": "PARTIAL",
+      "status": "VERIFIED",
       "tests": [
         "apps/api/tests/integration/test_auth_session_listing.py",
         "apps/web/e2e/settings-security.spec.ts"
       ],
-      "report": "11-engineering-loop/D1-EVIDENCE.md"
+      "report": "11-engineering-loop/ALL-PICS-ACCEPTANCE.md"
     }
   },
   {
@@ -4567,7 +4553,8 @@
     ],
     "plan": "04-features/FG-37-billing/IMPLEMENTATION-PLAN.md",
     "evidence": [
-      "11-engineering-loop/D3-EVIDENCE.md"
+      "11-engineering-loop/D3-EVIDENCE.md",
+      "11-engineering-loop/ALL-PICS-ACCEPTANCE.md"
     ],
     "dependencies": [
       "FG-04"
@@ -4581,7 +4568,7 @@
     ],
     "pic": "D3",
     "previous_pic": "D2",
-    "implementation_state": "IN_REVIEW",
+    "implementation_state": "VERIFIED",
     "priority": "P0",
     "hard_dependencies": [
       "FG-04"
@@ -4599,16 +4586,14 @@
     "suggested_model": "mistral-5-0-flash",
     "reasoning_effort": "high",
     "acceptance": "UF-BIL-002 terpenuhi bila USER dapat menangani kuota paket yang telah tercapai dan hasilnya aksi di atas kuota ditolak dengan informasi pemakaian dan pilihan paket. Jika meter periode atau hak paket tidak tersedia, kondisi sebelumnya tetap utuh; retry tidak menggandakan efek.",
-    "blockers": [
-      "FG-04"
-    ],
+    "blockers": [],
     "local_verification": {
-      "status": "PARTIAL",
+      "status": "VERIFIED",
       "tests": [
         "apps/api/tests/integration/test_billing_payments.py",
         "apps/api/tests/unit/test_d3_access.py"
       ],
-      "report": "11-engineering-loop/D3-EVIDENCE.md"
+      "report": "11-engineering-loop/ALL-PICS-ACCEPTANCE.md"
     }
   },
   {
@@ -4625,7 +4610,8 @@
     ],
     "plan": "04-features/FG-38-support/IMPLEMENTATION-PLAN.md",
     "evidence": [
-      "11-engineering-loop/D3-EVIDENCE.md"
+      "11-engineering-loop/D3-EVIDENCE.md",
+      "11-engineering-loop/ALL-PICS-ACCEPTANCE.md"
     ],
     "dependencies": [
       "FG-36"
@@ -4639,7 +4625,7 @@
     ],
     "pic": "D3",
     "previous_pic": "D3",
-    "implementation_state": "IN_REVIEW",
+    "implementation_state": "VERIFIED",
     "priority": "P0",
     "hard_dependencies": [
       "FG-36"
@@ -4657,16 +4643,14 @@
     "suggested_model": "mistral-5-0-flash",
     "reasoning_effort": "high",
     "acceptance": "UF-SUP-002 terpenuhi bila USER dapat menyunting rahasia dari tiket dukungan dan hasilnya tiket menyimpan ringkasan tersunting tanpa kredensial atau token. Jika rahasia masih ada di lampiran atau isi tiket, kondisi sebelumnya tetap utuh; retry tidak menggandakan efek.",
-    "blockers": [
-      "FG-36"
-    ],
+    "blockers": [],
     "local_verification": {
-      "status": "PARTIAL",
+      "status": "VERIFIED",
       "tests": [
         "apps/api/tests/integration/test_support_flow.py",
         "apps/api/tests/unit/test_d3_access.py"
       ],
-      "report": "11-engineering-loop/D3-EVIDENCE.md"
+      "report": "11-engineering-loop/ALL-PICS-ACCEPTANCE.md"
     }
   },
   {
@@ -4683,7 +4667,8 @@
     ],
     "plan": "04-features/FG-39-administration/IMPLEMENTATION-PLAN.md",
     "evidence": [
-      "11-engineering-loop/D3-EVIDENCE.md"
+      "11-engineering-loop/D3-EVIDENCE.md",
+      "11-engineering-loop/ALL-PICS-ACCEPTANCE.md"
     ],
     "dependencies": [
       "FG-38"
@@ -4697,7 +4682,7 @@
     ],
     "pic": "D3",
     "previous_pic": "D3",
-    "implementation_state": "IN_REVIEW",
+    "implementation_state": "VERIFIED",
     "priority": "P0",
     "hard_dependencies": [
       "FG-38"
@@ -4715,16 +4700,14 @@
     "suggested_model": "mistral-5-0-flash",
     "reasoning_effort": "high",
     "acceptance": "UF-ADM-002 terpenuhi bila ADMIN dapat mencabut akses dukungan sementara dan hasilnya akses berakhir dan setiap penggunaan dapat diaudit. Jika grant tidak cocok dengan permintaan atau sesi operator masih aktif, kondisi sebelumnya tetap utuh; retry tidak menggandakan efek.",
-    "blockers": [
-      "FG-38"
-    ],
+    "blockers": [],
     "local_verification": {
-      "status": "PARTIAL",
+      "status": "VERIFIED",
       "tests": [
         "apps/api/tests/integration/test_administration_flow.py",
         "apps/api/tests/unit/test_d3_access.py"
       ],
-      "report": "11-engineering-loop/D3-EVIDENCE.md"
+      "report": "11-engineering-loop/ALL-PICS-ACCEPTANCE.md"
     }
   },
   {
@@ -4742,7 +4725,8 @@
     "plan": "04-features/FG-02-authentication/IMPLEMENTATION-PLAN.md",
     "evidence": [
       "Docker checks on the shared TASK-AUT-001 working tree cover single-use activation of tenant and owner, rejection of expired tokens. See FG-02 TEST-PLAN.md. Separate story review pending.",
-      "11-engineering-loop/D1-EVIDENCE.md"
+      "11-engineering-loop/D1-EVIDENCE.md",
+      "11-engineering-loop/ALL-PICS-ACCEPTANCE.md"
     ],
     "dependencies": [],
     "sprint": "P1-03",
@@ -4754,7 +4738,7 @@
     ],
     "pic": "D1",
     "previous_pic": "D1",
-    "implementation_state": "IN_REVIEW",
+    "implementation_state": "VERIFIED",
     "priority": "P0",
     "hard_dependencies": [],
     "contract_dependencies": [],
@@ -4772,14 +4756,14 @@
     "acceptance": "REQ-AUT-003 terpenuhi bila USER dapat memverifikasi alamat email dan hasilnya akun aktif setelah token sekali pakai yang cocok digunakan. Bila token kedaluwarsa, sudah dipakai, atau tidak cocok, kondisi sebelum operasi tetap utuh dan tidak ada efek ganda.",
     "blockers": [],
     "local_verification": {
-      "status": "PARTIAL",
+      "status": "VERIFIED",
       "tests": [
         "apps/api/tests/integration/test_auth_lifecycle.py",
         "apps/api/tests/integration/test_auth_session_listing.py",
         "apps/web/e2e/authentication.spec.ts",
         "apps/web/e2e/account-security.spec.ts"
       ],
-      "report": "11-engineering-loop/D1-EVIDENCE.md"
+      "report": "11-engineering-loop/ALL-PICS-ACCEPTANCE.md"
     }
   },
   {
@@ -4797,7 +4781,8 @@
     "plan": "04-features/FG-02-authentication/IMPLEMENTATION-PLAN.md",
     "evidence": [
       "Docker checks on the shared TASK-AUT-001 working tree cover revocation blocking protected requests and tenant-scoped session listing. See FG-02 TEST-PLAN.md. Separate story review pending.",
-      "11-engineering-loop/D1-EVIDENCE.md"
+      "11-engineering-loop/D1-EVIDENCE.md",
+      "11-engineering-loop/ALL-PICS-ACCEPTANCE.md"
     ],
     "dependencies": [],
     "sprint": "P1-04",
@@ -4809,7 +4794,7 @@
     ],
     "pic": "D1",
     "previous_pic": "D1",
-    "implementation_state": "IN_REVIEW",
+    "implementation_state": "VERIFIED",
     "priority": "P0",
     "hard_dependencies": [],
     "contract_dependencies": [],
@@ -4827,14 +4812,14 @@
     "acceptance": "REQ-AUT-004 terpenuhi bila USER dapat mengakhiri sesi akun dan hasilnya sesi terpilih dicabut dan permintaan terlindungi berikutnya ditolak. Bila sesi sudah dicabut atau bukan milik aktor, kondisi sebelum operasi tetap utuh dan tidak ada efek ganda.",
     "blockers": [],
     "local_verification": {
-      "status": "PARTIAL",
+      "status": "VERIFIED",
       "tests": [
         "apps/api/tests/integration/test_auth_lifecycle.py",
         "apps/api/tests/integration/test_auth_session_listing.py",
         "apps/web/e2e/authentication.spec.ts",
         "apps/web/e2e/account-security.spec.ts"
       ],
-      "report": "11-engineering-loop/D1-EVIDENCE.md"
+      "report": "11-engineering-loop/ALL-PICS-ACCEPTANCE.md"
     }
   },
   {
@@ -4852,7 +4837,8 @@
     "plan": "04-features/FG-02-authentication/IMPLEMENTATION-PLAN.md",
     "evidence": [
       "Docker checks on the shared TASK-AUT-001 working tree cover sole-owner rejection, disabled login and recorded retention. See FG-02 TEST-PLAN.md. Separate story review pending.",
-      "11-engineering-loop/D1-EVIDENCE.md"
+      "11-engineering-loop/D1-EVIDENCE.md",
+      "11-engineering-loop/ALL-PICS-ACCEPTANCE.md"
     ],
     "dependencies": [],
     "sprint": "P1-05",
@@ -4864,7 +4850,7 @@
     ],
     "pic": "D1",
     "previous_pic": "D1",
-    "implementation_state": "IN_REVIEW",
+    "implementation_state": "VERIFIED",
     "priority": "P0",
     "hard_dependencies": [],
     "contract_dependencies": [],
@@ -4882,14 +4868,14 @@
     "acceptance": "REQ-AUT-005 terpenuhi bila USER dapat menonaktifkan akun secara aman dan hasilnya akun tidak dapat masuk dan tindakan serta masa retensi dicatat. Bila konfirmasi penonaktifan kedaluwarsa, kondisi sebelum operasi tetap utuh dan tidak ada efek ganda.",
     "blockers": [],
     "local_verification": {
-      "status": "PARTIAL",
+      "status": "VERIFIED",
       "tests": [
         "apps/api/tests/integration/test_auth_lifecycle.py",
         "apps/api/tests/integration/test_auth_session_listing.py",
         "apps/web/e2e/authentication.spec.ts",
         "apps/web/e2e/account-security.spec.ts"
       ],
-      "report": "11-engineering-loop/D1-EVIDENCE.md"
+      "report": "11-engineering-loop/ALL-PICS-ACCEPTANCE.md"
     }
   },
   {
@@ -4906,7 +4892,8 @@
     ],
     "plan": "04-features/FG-10-sales/IMPLEMENTATION-PLAN.md",
     "evidence": [
-      "11-engineering-loop/D2-EVIDENCE.md"
+      "11-engineering-loop/D2-EVIDENCE.md",
+      "11-engineering-loop/ALL-PICS-ACCEPTANCE.md"
     ],
     "dependencies": [
       "FG-12",
@@ -4921,7 +4908,7 @@
     ],
     "pic": "D2",
     "previous_pic": "D3",
-    "implementation_state": "IN_REVIEW",
+    "implementation_state": "VERIFIED",
     "priority": "P0",
     "hard_dependencies": [
       "FG-12",
@@ -4942,19 +4929,15 @@
     "suggested_model": "mistral-5-0-flash",
     "reasoning_effort": "high",
     "acceptance": "REQ-SAL-003 terpenuhi bila USER dapat mencatat pembayaran pesanan dan hasilnya pembayaran, mata uang, waktu, dan status terhubung ke pesanan yang benar. Bila jumlah atau mata uang tidak cocok dengan saldo pesanan, kondisi sebelum operasi tetap utuh dan tidak ada efek ganda.",
-    "blockers": [
-      "FG-12",
-      "FG-13",
-      "FG-14"
-    ],
+    "blockers": [],
     "local_verification": {
-      "status": "PARTIAL",
+      "status": "VERIFIED",
       "tests": [
         "apps/api/tests/integration/test_commerce.py",
         "apps/web/src/features/operations/contracts.node.test.ts",
         "apps/web/e2e/business-operations.spec.ts"
       ],
-      "report": "11-engineering-loop/D2-EVIDENCE.md"
+      "report": "11-engineering-loop/ALL-PICS-ACCEPTANCE.md"
     }
   },
   {
@@ -4971,7 +4954,8 @@
     ],
     "plan": "04-features/FG-10-sales/IMPLEMENTATION-PLAN.md",
     "evidence": [
-      "11-engineering-loop/D2-EVIDENCE.md"
+      "11-engineering-loop/D2-EVIDENCE.md",
+      "11-engineering-loop/ALL-PICS-ACCEPTANCE.md"
     ],
     "dependencies": [
       "FG-12",
@@ -4986,7 +4970,7 @@
     ],
     "pic": "D2",
     "previous_pic": "D3",
-    "implementation_state": "IN_REVIEW",
+    "implementation_state": "VERIFIED",
     "priority": "P0",
     "hard_dependencies": [
       "FG-12",
@@ -5007,19 +4991,15 @@
     "suggested_model": "mistral-5-0-flash",
     "reasoning_effort": "high",
     "acceptance": "REQ-SAL-004 terpenuhi bila USER dapat mencatat retur dan pengembalian dana dan hasilnya retur merujuk barang yang dipenuhi dan refund tidak melebihi pembayaran tertangkap. Bila barang belum dipenuhi atau refund melebihi nilai yang dibayar, kondisi sebelum operasi tetap utuh dan tidak ada efek ganda.",
-    "blockers": [
-      "FG-12",
-      "FG-13",
-      "FG-14"
-    ],
+    "blockers": [],
     "local_verification": {
-      "status": "PARTIAL",
+      "status": "VERIFIED",
       "tests": [
         "apps/api/tests/integration/test_commerce.py",
         "apps/web/src/features/operations/contracts.node.test.ts",
         "apps/web/e2e/business-operations.spec.ts"
       ],
-      "report": "11-engineering-loop/D2-EVIDENCE.md"
+      "report": "11-engineering-loop/ALL-PICS-ACCEPTANCE.md"
     }
   },
   {
@@ -5036,7 +5016,8 @@
     ],
     "plan": "04-features/FG-10-sales/IMPLEMENTATION-PLAN.md",
     "evidence": [
-      "11-engineering-loop/D2-EVIDENCE.md"
+      "11-engineering-loop/D2-EVIDENCE.md",
+      "11-engineering-loop/ALL-PICS-ACCEPTANCE.md"
     ],
     "dependencies": [
       "FG-12",
@@ -5051,7 +5032,7 @@
     ],
     "pic": "D2",
     "previous_pic": "D3",
-    "implementation_state": "IN_REVIEW",
+    "implementation_state": "VERIFIED",
     "priority": "P0",
     "hard_dependencies": [
       "FG-12",
@@ -5072,19 +5053,15 @@
     "suggested_model": "mistral-5-0-flash",
     "reasoning_effort": "high",
     "acceptance": "REQ-SAL-005 terpenuhi bila USER dapat mencatat pemenuhan dan pengiriman pesanan dan hasilnya status pemenuhan dan bukti pengiriman terhubung ke pesanan dan tenant yang sama. Bila pesanan belum dibayar sesuai syarat atau sudah selesai, kondisi sebelum operasi tetap utuh dan tidak ada efek ganda.",
-    "blockers": [
-      "FG-12",
-      "FG-13",
-      "FG-14"
-    ],
+    "blockers": [],
     "local_verification": {
-      "status": "PARTIAL",
+      "status": "VERIFIED",
       "tests": [
         "apps/api/tests/integration/test_commerce.py",
         "apps/web/src/features/operations/contracts.node.test.ts",
         "apps/web/e2e/business-operations.spec.ts"
       ],
-      "report": "11-engineering-loop/D2-EVIDENCE.md"
+      "report": "11-engineering-loop/ALL-PICS-ACCEPTANCE.md"
     }
   },
   {
@@ -5101,7 +5078,8 @@
     ],
     "plan": "04-features/FG-14-inventory/IMPLEMENTATION-PLAN.md",
     "evidence": [
-      "11-engineering-loop/D2-EVIDENCE.md"
+      "11-engineering-loop/D2-EVIDENCE.md",
+      "11-engineering-loop/ALL-PICS-ACCEPTANCE.md"
     ],
     "dependencies": [
       "FG-13"
@@ -5115,7 +5093,7 @@
     ],
     "pic": "D2",
     "previous_pic": "D2",
-    "implementation_state": "IN_REVIEW",
+    "implementation_state": "VERIFIED",
     "priority": "P0",
     "hard_dependencies": [
       "FG-13"
@@ -5133,17 +5111,15 @@
     "suggested_model": "mistral-5-0-flash",
     "reasoning_effort": "high",
     "acceptance": "REQ-INV-003 terpenuhi bila USER dapat memindahkan stok antar lokasi dan hasilnya mutasi keluar dan masuk seimbang dalam satu transaksi dan riwayat tetap utuh. Bila lokasi tujuan tidak aktif atau stok tersedia tidak cukup, kondisi sebelum operasi tetap utuh dan tidak ada efek ganda.",
-    "blockers": [
-      "FG-13"
-    ],
+    "blockers": [],
     "local_verification": {
-      "status": "PARTIAL",
+      "status": "VERIFIED",
       "tests": [
         "apps/api/tests/integration/test_commerce.py",
         "apps/web/src/features/operations/contracts.node.test.ts",
         "apps/web/e2e/business-operations.spec.ts"
       ],
-      "report": "11-engineering-loop/D2-EVIDENCE.md"
+      "report": "11-engineering-loop/ALL-PICS-ACCEPTANCE.md"
     }
   },
   {
@@ -5160,7 +5136,8 @@
     ],
     "plan": "04-features/FG-14-inventory/IMPLEMENTATION-PLAN.md",
     "evidence": [
-      "11-engineering-loop/D2-EVIDENCE.md"
+      "11-engineering-loop/D2-EVIDENCE.md",
+      "11-engineering-loop/ALL-PICS-ACCEPTANCE.md"
     ],
     "dependencies": [
       "FG-13"
@@ -5174,7 +5151,7 @@
     ],
     "pic": "D2",
     "previous_pic": "D2",
-    "implementation_state": "IN_REVIEW",
+    "implementation_state": "VERIFIED",
     "priority": "P0",
     "hard_dependencies": [
       "FG-13"
@@ -5192,17 +5169,15 @@
     "suggested_model": "mistral-5-0-flash",
     "reasoning_effort": "high",
     "acceptance": "REQ-INV-004 terpenuhi bila USER dapat merekonsiliasi jumlah fisik dengan saldo stok dan hasilnya selisih menghasilkan adjustment terlacak tanpa menghapus riwayat pergerakan. Bila hitung fisik belum disetujui atau saldo berubah sejak pembacaan, kondisi sebelum operasi tetap utuh dan tidak ada efek ganda.",
-    "blockers": [
-      "FG-13"
-    ],
+    "blockers": [],
     "local_verification": {
-      "status": "PARTIAL",
+      "status": "VERIFIED",
       "tests": [
         "apps/api/tests/integration/test_commerce.py",
         "apps/web/src/features/operations/contracts.node.test.ts",
         "apps/web/e2e/business-operations.spec.ts"
       ],
-      "report": "11-engineering-loop/D2-EVIDENCE.md"
+      "report": "11-engineering-loop/ALL-PICS-ACCEPTANCE.md"
     }
   },
   {
@@ -5220,7 +5195,8 @@
     "plan": "04-features/FG-02-authentication/IMPLEMENTATION-PLAN.md",
     "evidence": [
       "Docker checks on the shared TASK-AUT-001 working tree cover login for the demo user and rejection of pending accounts. See FG-02 TEST-PLAN.md. Separate story review pending.",
-      "11-engineering-loop/D1-EVIDENCE.md"
+      "11-engineering-loop/D1-EVIDENCE.md",
+      "11-engineering-loop/ALL-PICS-ACCEPTANCE.md"
     ],
     "dependencies": [],
     "sprint": "P1-06",
@@ -5232,7 +5208,7 @@
     ],
     "pic": "D1",
     "previous_pic": "D1",
-    "implementation_state": "IN_REVIEW",
+    "implementation_state": "VERIFIED",
     "priority": "P0",
     "hard_dependencies": [],
     "contract_dependencies": [],
@@ -5250,14 +5226,14 @@
     "acceptance": "REQ-AUT-006 terpenuhi bila USER dengan kredensial valid menerima sesi web untuk pengguna dan tenant aktif yang sama dan audit login tercatat. Kredensial salah atau akun/tenant tidak aktif menerima respons generik tanpa sesi dan tanpa petunjuk keberadaan akun.",
     "blockers": [],
     "local_verification": {
-      "status": "PARTIAL",
+      "status": "VERIFIED",
       "tests": [
         "apps/api/tests/integration/test_auth_lifecycle.py",
         "apps/api/tests/integration/test_auth_session_listing.py",
         "apps/web/e2e/authentication.spec.ts",
         "apps/web/e2e/account-security.spec.ts"
       ],
-      "report": "11-engineering-loop/D1-EVIDENCE.md"
+      "report": "11-engineering-loop/ALL-PICS-ACCEPTANCE.md"
     }
   },
   {
@@ -5274,11 +5250,12 @@
     ],
     "plan": "04-features/FG-02-authentication/IMPLEMENTATION-PLAN.md",
     "evidence": [
-      "11-engineering-loop/D1-EVIDENCE.md"
+      "11-engineering-loop/D1-EVIDENCE.md",
+      "11-engineering-loop/ALL-PICS-ACCEPTANCE.md"
     ],
     "sprint": "SaaS",
     "previous_pic": null,
-    "implementation_state": "IN_REVIEW",
+    "implementation_state": "VERIFIED",
     "priority": "P0",
     "dependencies": [],
     "hard_dependencies": [],
@@ -5297,14 +5274,14 @@
     "acceptance": "ADMIN hanya melalui provisioning internal, anggota lama tanpa kepemilikan dikarantina",
     "blockers": [],
     "local_verification": {
-      "status": "PARTIAL",
+      "status": "VERIFIED",
       "tests": [
         "apps/api/tests/integration/test_auth_lifecycle.py",
         "apps/api/tests/integration/test_auth_session_listing.py",
         "apps/web/e2e/authentication.spec.ts",
         "apps/web/e2e/account-security.spec.ts"
       ],
-      "report": "11-engineering-loop/D1-EVIDENCE.md"
+      "report": "11-engineering-loop/ALL-PICS-ACCEPTANCE.md"
     }
   },
   {
@@ -5321,11 +5298,12 @@
     ],
     "plan": "04-features/FG-02-authentication/IMPLEMENTATION-PLAN.md",
     "evidence": [
-      "11-engineering-loop/D1-EVIDENCE.md"
+      "11-engineering-loop/D1-EVIDENCE.md",
+      "11-engineering-loop/ALL-PICS-ACCEPTANCE.md"
     ],
     "sprint": "SaaS",
     "previous_pic": null,
-    "implementation_state": "IN_REVIEW",
+    "implementation_state": "VERIFIED",
     "priority": "P0",
     "dependencies": [],
     "hard_dependencies": [],
@@ -5344,14 +5322,14 @@
     "acceptance": "Token lama ditolak dan seed berulang tidak membuat bisnis tambahan",
     "blockers": [],
     "local_verification": {
-      "status": "PARTIAL",
+      "status": "VERIFIED",
       "tests": [
         "apps/api/tests/integration/test_auth_lifecycle.py",
         "apps/api/tests/integration/test_auth_session_listing.py",
         "apps/web/e2e/authentication.spec.ts",
         "apps/web/e2e/account-security.spec.ts"
       ],
-      "report": "11-engineering-loop/D1-EVIDENCE.md"
+      "report": "11-engineering-loop/ALL-PICS-ACCEPTANCE.md"
     }
   },
   {
@@ -5369,11 +5347,12 @@
     "plan": "04-features/FG-04-workspace/IMPLEMENTATION-PLAN.md",
     "evidence": [
       "Implemented on feat/fg04-task-biz-001-business: additive business_ownerships (UNIQUE owner_user_id), 20w unprovisioned HTTP race yields 1 business, cross-user same-tenant race returns 403, user.tenant_id synced, platform ADMIN rejected 403. Docker 81/81 pytest + 4/4 Playwright + 4/4 stakeholder APPROVE.",
-      "11-engineering-loop/D1-EVIDENCE.md"
+      "11-engineering-loop/D1-EVIDENCE.md",
+      "11-engineering-loop/ALL-PICS-ACCEPTANCE.md"
     ],
     "sprint": "SaaS",
     "previous_pic": null,
-    "implementation_state": "IN_REVIEW",
+    "implementation_state": "VERIFIED",
     "priority": "P0",
     "dependencies": [
       "FG-02"
@@ -5396,12 +5375,12 @@
     "acceptance": "Dua registrasi serentak menghasilkan satu bisnis, akses silang ditolak",
     "blockers": [],
     "local_verification": {
-      "status": "PARTIAL",
+      "status": "VERIFIED",
       "tests": [
         "apps/api/tests/integration/test_business_two_role.py",
         "apps/web/e2e/workspace.spec.ts"
       ],
-      "report": "11-engineering-loop/D1-EVIDENCE.md"
+      "report": "11-engineering-loop/ALL-PICS-ACCEPTANCE.md"
     }
   },
   {
@@ -5419,11 +5398,12 @@
     "plan": "04-features/FG-04-workspace/IMPLEMENTATION-PLAN.md",
     "evidence": [
       "Implemented on feat/fg04-task-biz-001-business: Bisnis Saya UI (no slug switcher, /workspaces/switch redirects, workspace-switch-page.tsx deleted), retired routes return 410, timezone synced to workspace_records(kind=settings), clearTenantCache() wipes stale cache, WCAG 2.2 AA contrast & Bahasa Indonesia copy. Docker 24/24 Vitest + 4/4 Playwright + 4/4 stakeholder APPROVE (UI/UX 8.89/10).",
-      "11-engineering-loop/D1-EVIDENCE.md"
+      "11-engineering-loop/D1-EVIDENCE.md",
+      "11-engineering-loop/ALL-PICS-ACCEPTANCE.md"
     ],
     "sprint": "SaaS",
     "previous_pic": null,
-    "implementation_state": "IN_REVIEW",
+    "implementation_state": "VERIFIED",
     "priority": "P0",
     "dependencies": [
       "FG-02"
@@ -5446,12 +5426,12 @@
     "acceptance": "Profil tersimpan tanpa pemilih slug, undangan dan rute ganti bisnis ditutup",
     "blockers": [],
     "local_verification": {
-      "status": "PARTIAL",
+      "status": "VERIFIED",
       "tests": [
         "apps/api/tests/integration/test_business_two_role.py",
         "apps/web/e2e/workspace.spec.ts"
       ],
-      "report": "11-engineering-loop/D1-EVIDENCE.md"
+      "report": "11-engineering-loop/ALL-PICS-ACCEPTANCE.md"
     }
   },
   {
@@ -5469,11 +5449,12 @@
     "plan": "04-features/FG-04-workspace/IMPLEMENTATION-PLAN.md",
     "evidence": [
       "Implemented on feat/fg04-task-biz-001-business: migration f6a8d3e21b40 linear head with symmetric downgrade, conflict quarantine preserves historical orders/transactions, classify_and_sync_ownership runs before idempotency replay on all mutating and audit endpoints, 17-table NOBYPASSRLS + WITH CHECK proof. Docker 81/81 pytest + 4/4 stakeholder APPROVE.",
-      "11-engineering-loop/D1-EVIDENCE.md"
+      "11-engineering-loop/D1-EVIDENCE.md",
+      "11-engineering-loop/ALL-PICS-ACCEPTANCE.md"
     ],
     "sprint": "SaaS",
     "previous_pic": null,
-    "implementation_state": "IN_REVIEW",
+    "implementation_state": "VERIFIED",
     "priority": "P0",
     "dependencies": [
       "FG-02"
@@ -5496,12 +5477,12 @@
     "acceptance": "Konflik multi-bisnis masuk karantina, transaksi lama utuh dan RLS menolak akun kedua",
     "blockers": [],
     "local_verification": {
-      "status": "PARTIAL",
+      "status": "VERIFIED",
       "tests": [
         "apps/api/tests/integration/test_business_two_role.py",
         "apps/web/e2e/workspace.spec.ts"
       ],
-      "report": "11-engineering-loop/D1-EVIDENCE.md"
+      "report": "11-engineering-loop/ALL-PICS-ACCEPTANCE.md"
     }
   },
   {
@@ -5519,11 +5500,12 @@
     "plan": "04-features/FG-37-billing/IMPLEMENTATION-PLAN.md",
     "evidence": [
       "04-features/FG-37-billing/TEST-PLAN.md#task-pln-001",
-      "11-engineering-loop/D3-EVIDENCE.md"
+      "11-engineering-loop/D3-EVIDENCE.md",
+      "11-engineering-loop/ALL-PICS-ACCEPTANCE.md"
     ],
     "sprint": "SaaS",
     "previous_pic": null,
-    "implementation_state": "IN_REVIEW",
+    "implementation_state": "VERIFIED",
     "priority": "P0",
     "dependencies": [
       "FG-04"
@@ -5546,12 +5528,12 @@
     "acceptance": "Versi harga lama tetap dapat diaudit dan paket tidak mengubah peran",
     "blockers": [],
     "local_verification": {
-      "status": "PARTIAL",
+      "status": "VERIFIED",
       "tests": [
         "apps/api/tests/integration/test_billing_plans.py",
         "apps/api/tests/unit/test_d3_access.py"
       ],
-      "report": "11-engineering-loop/D3-EVIDENCE.md"
+      "report": "11-engineering-loop/ALL-PICS-ACCEPTANCE.md"
     }
   },
   {
@@ -5572,11 +5554,12 @@
       "04-features/FG-37-billing/TEST-PLAN.md#task-sub-001",
       "API side implemented by PM per owner authorization: subscription periods with no-overlap invariant, idempotent trial provisioning, atomic usage reservations. The /billing page reads quota and starts trials through authenticated BFF routes. See docs/11-engineering-loop/PM-EVIDENCE-V4.md.",
       "API and web implemented by PM per owner authorization: subscription lifecycle, atomic usage reservations, /billing user page with quota and trial start; retired-flow integration suite aligned to the 410 contract. See docs/11-engineering-loop/PM-EVIDENCE-V4.md.",
-      "11-engineering-loop/D3-EVIDENCE.md"
+      "11-engineering-loop/D3-EVIDENCE.md",
+      "11-engineering-loop/ALL-PICS-ACCEPTANCE.md"
     ],
     "sprint": "SaaS",
     "previous_pic": null,
-    "implementation_state": "IN_REVIEW",
+    "implementation_state": "VERIFIED",
     "priority": "P0",
     "dependencies": [
       "FG-04"
@@ -5599,12 +5582,12 @@
     "acceptance": "Periode aktif tidak bertumpuk dan perubahan paket berlaku pada waktu efektif",
     "blockers": [],
     "local_verification": {
-      "status": "PARTIAL",
+      "status": "VERIFIED",
       "tests": [
         "apps/api/tests/integration/test_billing_subscriptions.py",
         "apps/api/tests/unit/test_d3_access.py"
       ],
-      "report": "11-engineering-loop/D3-EVIDENCE.md"
+      "report": "11-engineering-loop/ALL-PICS-ACCEPTANCE.md"
     }
   },
   {
@@ -5621,11 +5604,12 @@
     ],
     "plan": "04-features/FG-37-billing/IMPLEMENTATION-PLAN.md",
     "evidence": [
-      "11-engineering-loop/D3-EVIDENCE.md"
+      "11-engineering-loop/D3-EVIDENCE.md",
+      "11-engineering-loop/ALL-PICS-ACCEPTANCE.md"
     ],
     "sprint": "SaaS",
     "previous_pic": null,
-    "implementation_state": "IN_REVIEW",
+    "implementation_state": "VERIFIED",
     "priority": "P0",
     "dependencies": [
       "FG-04"
@@ -5646,16 +5630,14 @@
     "suggested_model": "mistral-large-4-0",
     "reasoning_effort": "high",
     "acceptance": "Callback sah ganda atau terlambat tidak menggandakan pembayaran",
-    "blockers": [
-      "FG-04"
-    ],
+    "blockers": [],
     "local_verification": {
-      "status": "PARTIAL",
+      "status": "VERIFIED",
       "tests": [
         "apps/api/tests/integration/test_billing_payments.py",
         "apps/api/tests/unit/test_d3_access.py"
       ],
-      "report": "11-engineering-loop/D3-EVIDENCE.md"
+      "report": "11-engineering-loop/ALL-PICS-ACCEPTANCE.md"
     }
   },
   {
@@ -5674,11 +5656,12 @@
     "evidence": [
       "API side implemented by PM per owner authorization: subscription periods with no-overlap invariant, idempotent trial provisioning, atomic usage reservations. The /billing page reads quota and starts trials through authenticated BFF routes. See docs/11-engineering-loop/PM-EVIDENCE-V4.md.",
       "API and web implemented by PM per owner authorization: subscription lifecycle, atomic usage reservations, /billing user page with quota and trial start; retired-flow integration suite aligned to the 410 contract. See docs/11-engineering-loop/PM-EVIDENCE-V4.md.",
-      "11-engineering-loop/D3-EVIDENCE.md"
+      "11-engineering-loop/D3-EVIDENCE.md",
+      "11-engineering-loop/ALL-PICS-ACCEPTANCE.md"
     ],
     "sprint": "SaaS",
     "previous_pic": null,
-    "implementation_state": "IN_REVIEW",
+    "implementation_state": "VERIFIED",
     "priority": "P0",
     "dependencies": [
       "FG-04"
@@ -5699,16 +5682,14 @@
     "suggested_model": "mistral-5-0-flash",
     "reasoning_effort": "high",
     "acceptance": "Permintaan serentak tidak melampaui batas dan retry dihitung sekali",
-    "blockers": [
-      "FG-04"
-    ],
+    "blockers": [],
     "local_verification": {
-      "status": "PARTIAL",
+      "status": "VERIFIED",
       "tests": [
         "apps/api/tests/integration/test_billing_usage.py",
         "apps/api/tests/unit/test_d3_access.py"
       ],
-      "report": "11-engineering-loop/D3-EVIDENCE.md"
+      "report": "11-engineering-loop/ALL-PICS-ACCEPTANCE.md"
     }
   },
   {
@@ -5725,11 +5706,12 @@
     ],
     "plan": "04-features/FG-39-administration/IMPLEMENTATION-PLAN.md",
     "evidence": [
-      "11-engineering-loop/D3-EVIDENCE.md"
+      "11-engineering-loop/D3-EVIDENCE.md",
+      "11-engineering-loop/ALL-PICS-ACCEPTANCE.md"
     ],
     "sprint": "SaaS",
     "previous_pic": null,
-    "implementation_state": "IN_REVIEW",
+    "implementation_state": "VERIFIED",
     "priority": "P0",
     "dependencies": [
       "FG-38"
@@ -5750,16 +5732,14 @@
     "suggested_model": "mistral-5-0-flash",
     "reasoning_effort": "high",
     "acceptance": "Suspensi mencabut sesi dan pemulihan tercatat tanpa akses isi bisnis",
-    "blockers": [
-      "FG-38"
-    ],
+    "blockers": [],
     "local_verification": {
-      "status": "PARTIAL",
+      "status": "VERIFIED",
       "tests": [
         "apps/api/tests/integration/test_administration_flow.py",
         "apps/api/tests/unit/test_d3_access.py"
       ],
-      "report": "11-engineering-loop/D3-EVIDENCE.md"
+      "report": "11-engineering-loop/ALL-PICS-ACCEPTANCE.md"
     }
   },
   {
@@ -5776,11 +5756,12 @@
     ],
     "plan": "04-features/FG-39-administration/IMPLEMENTATION-PLAN.md",
     "evidence": [
-      "11-engineering-loop/D3-EVIDENCE.md"
+      "11-engineering-loop/D3-EVIDENCE.md",
+      "11-engineering-loop/ALL-PICS-ACCEPTANCE.md"
     ],
     "sprint": "SaaS",
     "previous_pic": null,
-    "implementation_state": "IN_REVIEW",
+    "implementation_state": "VERIFIED",
     "priority": "P0",
     "dependencies": [
       "FG-38"
@@ -5801,16 +5782,14 @@
     "suggested_model": "mistral-5-0-flash",
     "reasoning_effort": "high",
     "acceptance": "Perubahan menyimpan alasan, nilai sebelum dan sesudah serta pelaku",
-    "blockers": [
-      "FG-38"
-    ],
+    "blockers": [],
     "local_verification": {
-      "status": "PARTIAL",
+      "status": "VERIFIED",
       "tests": [
         "apps/api/tests/integration/test_administration_flow.py",
         "apps/api/tests/unit/test_d3_access.py"
       ],
-      "report": "11-engineering-loop/D3-EVIDENCE.md"
+      "report": "11-engineering-loop/ALL-PICS-ACCEPTANCE.md"
     }
   },
   {
@@ -5827,11 +5806,12 @@
     ],
     "plan": "04-features/FG-38-support/IMPLEMENTATION-PLAN.md",
     "evidence": [
-      "11-engineering-loop/D3-EVIDENCE.md"
+      "11-engineering-loop/D3-EVIDENCE.md",
+      "11-engineering-loop/ALL-PICS-ACCEPTANCE.md"
     ],
     "sprint": "SaaS",
     "previous_pic": null,
-    "implementation_state": "IN_REVIEW",
+    "implementation_state": "VERIFIED",
     "priority": "P0",
     "dependencies": [
       "FG-36"
@@ -5852,16 +5832,14 @@
     "suggested_model": "mistral-5-0-flash",
     "reasoning_effort": "high",
     "acceptance": "Hanya pembuka tiket dapat membaca balasan dan lampiran telah disaring",
-    "blockers": [
-      "FG-36"
-    ],
+    "blockers": [],
     "local_verification": {
-      "status": "PARTIAL",
+      "status": "VERIFIED",
       "tests": [
         "apps/api/tests/integration/test_support_flow.py",
         "apps/api/tests/unit/test_d3_access.py"
       ],
-      "report": "11-engineering-loop/D3-EVIDENCE.md"
+      "report": "11-engineering-loop/ALL-PICS-ACCEPTANCE.md"
     }
   },
   {

@@ -66,6 +66,8 @@ async def test_connect_records_scope_and_consent_time() -> None:
             },
         )
         assert result["status"] == STATE_CONNECTED
+        assert result["secret_ref"] is None
+        assert result["consent"]["purpose"] == "catalog:read"
         assert result["scopes"] == ["catalog:read"]
         assert result["consent" if "consent" in result else "integration_id"]
         connection_id = result["integration_id"]
@@ -84,7 +86,7 @@ async def test_connect_records_scope_and_consent_time() -> None:
         assert record["scopes"] == ["catalog:read"]
         assert record["secret_ref"].startswith("vault://integrations/")
         assert record["connected_at"]
-        assert record["consent"]["purpose"] == "optional_product_telemetry"
+        assert record["consent"]["purpose"] == "catalog:read"
         assert record["consent"]["decision"] == "granted"
         assert record["consent"]["policy_version"]
         assert record["version"] == 1
@@ -121,6 +123,8 @@ async def test_connect_halts_pending_when_provider_demands_write() -> None:
             scopes=["catalog:read"],
         )
         assert result["status"] == STATE_PENDING
+        assert result["state"] == STATE_PENDING
+        assert result["secret_ref"] is None
         assert result["reason"] == "provider_requests_write_scope"
         assert "catalog:write" in result["detail"]
         record = await db.scalar(
@@ -220,6 +224,8 @@ async def test_disconnect_revokes_credential_and_stops_sync() -> None:
             expected_version=1,
         )
         assert result["status"] == STATE_DISCONNECTED
+        assert result["state"] == STATE_DISCONNECTED
+        assert result["secret_ref"] is None
         assert result["credential_revoked"] is True
         assert result["sync_status"] == SYNC_STOPPED
         assert result["version"] == 2

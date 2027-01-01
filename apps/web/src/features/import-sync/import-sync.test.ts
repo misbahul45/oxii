@@ -164,6 +164,15 @@ describe('import-sync api client', () => {
 })
 
 describe('import-sync formatters', () => {
+  it('keeps quoted commas and refuses ambiguous columns or truncated prices', () => {
+    expect(parseCsv('sku,name,price\nA,"Kopi, Susu","15,000"').rows).toEqual([
+      { sku: 'A', name: 'Kopi, Susu', price: '15,000' },
+    ])
+    expect(() => parseCsv('sku,name,price\nA,Kopi,15,000')).toThrow()
+    expect(() => parseCsv('sku,name,Name\nA,B,C')).toThrow()
+    expect(() => parseCsv('sku,name\nA,"Kopi')).toThrow()
+  })
+
   it('parses csv into columns and rows', () => {
     const parsed = parseCsv('sku,name,price\nSKU-1,Coffee,15000\nSKU-2,Tea, 12000')
     expect(parsed.columns).toEqual(['sku', 'name', 'price'])

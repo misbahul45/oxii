@@ -18,7 +18,7 @@ export async function POST(
         return errorResponse(401, 'UNAUTHENTICATED', 'Authentication required', requestId)
       }
       const result = await backendFetch<unknown>(
-        `/api/v1/approvals/${encodeURIComponent(actionId)}/revision`,
+        `/api/v1/workspace/approvals/${encodeURIComponent(actionId)}/revision`,
         {
           method: 'POST',
           body,

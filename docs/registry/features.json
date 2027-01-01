@@ -10,9 +10,9 @@
     "phase": 1,
     "owner_role": "Frontend Engineer",
     "specification_status": "DRAFT",
-    "implementation_status": "IN_REVIEW",
+    "implementation_status": "VERIFIED",
     "database_status": "NOT_REQUIRED",
-    "testing_status": "IMPLEMENTED",
+    "testing_status": "PASSING",
     "dependencies": [],
     "documents": [
       "04-features/FG-01-public-discovery/PRODUCT-SPEC.md",
@@ -67,7 +67,9 @@
       "feat/fg01-task-pub-002-view-public-help-and-privacy"
     ],
     "blockers": [],
-    "evidence": [],
+    "evidence": [
+      "11-engineering-loop/ALL-PICS-ACCEPTANCE.md"
+    ],
     "capabilities": [
       "CAP-PUB-001",
       "CAP-PUB-002",
@@ -107,9 +109,9 @@
     "phase": 1,
     "owner_role": "Backend Engineer",
     "specification_status": "DRAFT",
-    "implementation_status": "IN_REVIEW",
+    "implementation_status": "VERIFIED",
     "database_status": "MIGRATED",
-    "testing_status": "IMPLEMENTED",
+    "testing_status": "PASSING",
     "dependencies": [],
     "documents": [
       "04-features/FG-02-authentication/PRODUCT-SPEC.md",
@@ -238,7 +240,8 @@
     "evidence": [
       "Docker API suite passed 94 tests including 49 integration tests. OpenAPI verified across 20 paths. See TEST-PLAN.md for browser and performance coverage.",
       "Resend transport passed 17 mocked unit tests. Production DNS, live delivery and scheduled retries remain unverified. Pending commit.",
-      "11-engineering-loop/D1-EVIDENCE.md"
+      "11-engineering-loop/D1-EVIDENCE.md",
+      "11-engineering-loop/ALL-PICS-ACCEPTANCE.md"
     ],
     "capabilities": [
       "CAP-AUT-001",
@@ -299,9 +302,9 @@
     "phase": 1,
     "owner_role": "Backend Engineer",
     "specification_status": "DRAFT",
-    "implementation_status": "IN_REVIEW",
+    "implementation_status": "VERIFIED",
     "database_status": "PLANNED",
-    "testing_status": "IMPLEMENTED",
+    "testing_status": "PASSING",
     "dependencies": [
       "FG-04"
     ],
@@ -361,7 +364,8 @@
     ],
     "blockers": [],
     "evidence": [
-      "11-engineering-loop/D1-EVIDENCE.md"
+      "11-engineering-loop/D1-EVIDENCE.md",
+      "11-engineering-loop/ALL-PICS-ACCEPTANCE.md"
     ],
     "capabilities": [
       "CAP-ONB-001",
@@ -412,9 +416,9 @@
     "phase": 1,
     "owner_role": "Backend Engineer",
     "specification_status": "DRAFT",
-    "implementation_status": "IN_REVIEW",
+    "implementation_status": "VERIFIED",
     "database_status": "VERIFIED",
-    "testing_status": "IMPLEMENTED",
+    "testing_status": "PASSING",
     "dependencies": [
       "FG-02"
     ],
@@ -505,7 +509,8 @@
       "Migration c8e4a1f39b12 applied cleanly on top of c236ed9b7a01 with downgrade verified. See FG-04 TEST-PLAN.md.",
       "Re-verified against origin/master a54c04f. Pending owner commit and PM review.",
       "ADR-008 two-role cutover on feat/fg04-task-biz-001-business (base c737181): migration f6a8d3e21b40 (enabled_rls==17, round-trip verified), 81/81 pytest, 24/24 Vitest, 4/4 Docker Playwright (24-state DOM scan), OpenAPI 78/78 exact match, 4/4 independent stakeholder APPROVE (UI/UX 8.89/10). Pending owner commit and PM review. See 04-features/FG-04-workspace/TEST-PLAN.md.",
-      "11-engineering-loop/D1-EVIDENCE.md"
+      "11-engineering-loop/D1-EVIDENCE.md",
+      "11-engineering-loop/ALL-PICS-ACCEPTANCE.md"
     ],
     "capabilities": [
       "CAP-WSP-001",
@@ -555,9 +560,9 @@
     "phase": 3,
     "owner_role": "Backend Engineer",
     "specification_status": "DRAFT",
-    "implementation_status": "IN_REVIEW",
+    "implementation_status": "VERIFIED",
     "database_status": "PLANNED",
-    "testing_status": "IMPLEMENTED",
+    "testing_status": "PASSING",
     "dependencies": [
       "FG-17"
     ],
@@ -615,10 +620,10 @@
       "feat/fg05-task-cmd-001-command-center",
       "feat/fg05-task-cmd-002-save-a-preferred-summary-period"
     ],
-    "blockers": [
-      "FG-17"
+    "blockers": [],
+    "evidence": [
+      "11-engineering-loop/ALL-PICS-ACCEPTANCE.md"
     ],
-    "evidence": [],
     "capabilities": [
       "CAP-CMD-001",
       "CAP-CMD-002",
@@ -798,9 +803,9 @@
     "phase": 6,
     "owner_role": "Backend Engineer",
     "specification_status": "DRAFT",
-    "implementation_status": "IN_REVIEW",
+    "implementation_status": "VERIFIED",
     "database_status": "PLANNED",
-    "testing_status": "IMPLEMENTED",
+    "testing_status": "PASSING",
     "dependencies": [
       "FG-18"
     ],
@@ -858,10 +863,10 @@
       "feat/fg07-task-str-001-strategy",
       "feat/fg07-task-str-002-review-strategy-progress-against"
     ],
-    "blockers": [
-      "FG-18"
+    "blockers": [],
+    "evidence": [
+      "11-engineering-loop/ALL-PICS-ACCEPTANCE.md"
     ],
-    "evidence": [],
     "capabilities": [
       "CAP-STR-001",
       "CAP-STR-002",
@@ -902,9 +907,9 @@
     "phase": 6,
     "owner_role": "Backend Engineer",
     "specification_status": "DRAFT",
-    "implementation_status": "IN_REVIEW",
+    "implementation_status": "VERIFIED",
     "database_status": "PLANNED",
-    "testing_status": "IMPLEMENTED",
+    "testing_status": "PASSING",
     "dependencies": [
       "FG-04"
     ],
@@ -962,10 +967,10 @@
       "feat/fg08-task-mkt-001-market-intelligence",
       "feat/fg08-task-mkt-002-compare-competitor-price-observa"
     ],
-    "blockers": [
-      "FG-04"
+    "blockers": [],
+    "evidence": [
+      "11-engineering-loop/ALL-PICS-ACCEPTANCE.md"
     ],
-    "evidence": [],
     "capabilities": [
       "CAP-MKT-001",
       "CAP-MKT-002",
@@ -1003,9 +1008,9 @@
     "phase": 6,
     "owner_role": "Backend Engineer",
     "specification_status": "DRAFT",
-    "implementation_status": "IN_REVIEW",
+    "implementation_status": "VERIFIED",
     "database_status": "PLANNED",
-    "testing_status": "IMPLEMENTED",
+    "testing_status": "PASSING",
     "dependencies": [
       "FG-07"
     ],
@@ -1063,10 +1068,10 @@
       "feat/fg09-task-cam-001-marketing",
       "feat/fg09-task-cam-002-approve-campaign-before-scheduli"
     ],
-    "blockers": [
-      "FG-07"
+    "blockers": [],
+    "evidence": [
+      "11-engineering-loop/ALL-PICS-ACCEPTANCE.md"
     ],
-    "evidence": [],
     "capabilities": [
       "CAP-CAM-001",
       "CAP-CAM-002",
@@ -1111,9 +1116,9 @@
     "phase": 2,
     "owner_role": "Backend Engineer",
     "specification_status": "DRAFT",
-    "implementation_status": "IN_REVIEW",
+    "implementation_status": "VERIFIED",
     "database_status": "PLANNED",
-    "testing_status": "IMPLEMENTED",
+    "testing_status": "PASSING",
     "dependencies": [
       "FG-12",
       "FG-13"
@@ -1216,11 +1221,10 @@
       "feat/fg10-task-sal-004-return-refund",
       "feat/fg10-task-sal-005-order-fulfillment"
     ],
-    "blockers": [
-      "FG-12",
-      "FG-13"
+    "blockers": [],
+    "evidence": [
+      "11-engineering-loop/ALL-PICS-ACCEPTANCE.md"
     ],
-    "evidence": [],
     "capabilities": [
       "CAP-SAL-001",
       "CAP-SAL-002",
@@ -1281,9 +1285,9 @@
     "phase": 2,
     "owner_role": "Backend Engineer",
     "specification_status": "DRAFT",
-    "implementation_status": "IN_REVIEW",
+    "implementation_status": "VERIFIED",
     "database_status": "PLANNED",
-    "testing_status": "IMPLEMENTED",
+    "testing_status": "PASSING",
     "dependencies": [
       "FG-12"
     ],
@@ -1341,10 +1345,10 @@
       "feat/fg11-task-inb-001-inbox",
       "feat/fg11-task-inb-002-assign-a-lead-to-an-active-staff"
     ],
-    "blockers": [
-      "FG-12"
+    "blockers": [],
+    "evidence": [
+      "11-engineering-loop/ALL-PICS-ACCEPTANCE.md"
     ],
-    "evidence": [],
     "capabilities": [
       "CAP-INB-001",
       "CAP-INB-002",
@@ -1386,9 +1390,9 @@
     "phase": 2,
     "owner_role": "Backend Engineer",
     "specification_status": "DRAFT",
-    "implementation_status": "IN_REVIEW",
+    "implementation_status": "VERIFIED",
     "database_status": "PLANNED",
-    "testing_status": "IMPLEMENTED",
+    "testing_status": "PASSING",
     "dependencies": [
       "FG-04"
     ],
@@ -1446,10 +1450,10 @@
       "feat/fg12-task-cus-001-customers",
       "feat/fg12-task-cus-002-update-customer-contact-with-con"
     ],
-    "blockers": [
-      "FG-04"
+    "blockers": [],
+    "evidence": [
+      "11-engineering-loop/ALL-PICS-ACCEPTANCE.md"
     ],
-    "evidence": [],
     "capabilities": [
       "CAP-CUS-001",
       "CAP-CUS-002",
@@ -1491,9 +1495,9 @@
     "phase": 2,
     "owner_role": "Backend Engineer",
     "specification_status": "DRAFT",
-    "implementation_status": "IN_REVIEW",
+    "implementation_status": "VERIFIED",
     "database_status": "PLANNED",
-    "testing_status": "IMPLEMENTED",
+    "testing_status": "PASSING",
     "dependencies": [
       "FG-04"
     ],
@@ -1551,10 +1555,10 @@
       "feat/fg13-task-prd-001-catalog",
       "feat/fg13-task-prd-002-archive-product-without-deleting"
     ],
-    "blockers": [
-      "FG-04"
+    "blockers": [],
+    "evidence": [
+      "11-engineering-loop/ALL-PICS-ACCEPTANCE.md"
     ],
-    "evidence": [],
     "capabilities": [
       "CAP-PRD-001",
       "CAP-PRD-002",
@@ -1599,9 +1603,9 @@
     "phase": 2,
     "owner_role": "Backend Engineer",
     "specification_status": "DRAFT",
-    "implementation_status": "IN_REVIEW",
+    "implementation_status": "VERIFIED",
     "database_status": "PLANNED",
-    "testing_status": "IMPLEMENTED",
+    "testing_status": "PASSING",
     "dependencies": [
       "FG-13"
     ],
@@ -1682,10 +1686,10 @@
       "feat/fg14-task-inv-003-stock-transfer",
       "feat/fg14-task-inv-004-stock-reconciliation"
     ],
-    "blockers": [
-      "FG-13"
+    "blockers": [],
+    "evidence": [
+      "11-engineering-loop/ALL-PICS-ACCEPTANCE.md"
     ],
-    "evidence": [],
     "capabilities": [
       "CAP-INV-001",
       "CAP-INV-002",
@@ -1741,9 +1745,9 @@
     "phase": 2,
     "owner_role": "Backend Engineer",
     "specification_status": "DRAFT",
-    "implementation_status": "IN_REVIEW",
+    "implementation_status": "VERIFIED",
     "database_status": "PLANNED",
-    "testing_status": "IMPLEMENTED",
+    "testing_status": "PASSING",
     "dependencies": [
       "FG-13"
     ],
@@ -1801,10 +1805,10 @@
       "feat/fg15-task-pur-001-procurement",
       "feat/fg15-task-pur-002-record-partial-goods-receipt"
     ],
-    "blockers": [
-      "FG-13"
+    "blockers": [],
+    "evidence": [
+      "11-engineering-loop/ALL-PICS-ACCEPTANCE.md"
     ],
-    "evidence": [],
     "capabilities": [
       "CAP-PUR-001",
       "CAP-PUR-002",
@@ -1846,9 +1850,9 @@
     "phase": 2,
     "owner_role": "Backend Engineer",
     "specification_status": "DRAFT",
-    "implementation_status": "IN_REVIEW",
+    "implementation_status": "VERIFIED",
     "database_status": "PLANNED",
-    "testing_status": "IMPLEMENTED",
+    "testing_status": "PASSING",
     "dependencies": [
       "FG-04"
     ],
@@ -1907,10 +1911,10 @@
       "feat/fg16-task-fin-001-finance",
       "feat/fg16-task-fin-002-record-business-income"
     ],
-    "blockers": [
-      "FG-04"
+    "blockers": [],
+    "evidence": [
+      "11-engineering-loop/ALL-PICS-ACCEPTANCE.md"
     ],
-    "evidence": [],
     "capabilities": [
       "CAP-FIN-001",
       "CAP-FIN-002",
@@ -1962,9 +1966,9 @@
     "phase": 3,
     "owner_role": "Backend Engineer",
     "specification_status": "DRAFT",
-    "implementation_status": "IN_REVIEW",
+    "implementation_status": "VERIFIED",
     "database_status": "PLANNED",
-    "testing_status": "IMPLEMENTED",
+    "testing_status": "PASSING",
     "dependencies": [],
     "documents": [
       "04-features/FG-17-analytics/PRODUCT-SPEC.md",
@@ -2021,7 +2025,9 @@
       "feat/fg17-task-ana-002-compare-equivalent-periods"
     ],
     "blockers": [],
-    "evidence": [],
+    "evidence": [
+      "11-engineering-loop/ALL-PICS-ACCEPTANCE.md"
+    ],
     "capabilities": [
       "CAP-ANA-001",
       "CAP-ANA-002",
@@ -2068,9 +2074,9 @@
     "phase": 3,
     "owner_role": "Backend Engineer",
     "specification_status": "DRAFT",
-    "implementation_status": "IN_REVIEW",
+    "implementation_status": "VERIFIED",
     "database_status": "PLANNED",
-    "testing_status": "IMPLEMENTED",
+    "testing_status": "PASSING",
     "dependencies": [
       "FG-17"
     ],
@@ -2128,10 +2134,10 @@
       "feat/fg18-task-twn-001-digital-twin",
       "feat/fg18-task-twn-002-compare-deterministic-business-s"
     ],
-    "blockers": [
-      "FG-17"
+    "blockers": [],
+    "evidence": [
+      "11-engineering-loop/ALL-PICS-ACCEPTANCE.md"
     ],
-    "evidence": [],
     "capabilities": [
       "CAP-TWN-001",
       "CAP-TWN-002",
@@ -2167,9 +2173,9 @@
     "phase": 6,
     "owner_role": "Backend Engineer",
     "specification_status": "DRAFT",
-    "implementation_status": "IN_REVIEW",
+    "implementation_status": "VERIFIED",
     "database_status": "PLANNED",
-    "testing_status": "IMPLEMENTED",
+    "testing_status": "PASSING",
     "dependencies": [
       "FG-18"
     ],
@@ -2227,10 +2233,10 @@
       "feat/fg19-task-sim-001-sandbox",
       "feat/fg19-task-sim-002-compare-multiple-price-scenarios"
     ],
-    "blockers": [
-      "FG-18"
+    "blockers": [],
+    "evidence": [
+      "11-engineering-loop/ALL-PICS-ACCEPTANCE.md"
     ],
-    "evidence": [],
     "capabilities": [
       "CAP-SIM-001",
       "CAP-SIM-002",
@@ -2484,9 +2490,9 @@
     "phase": 5,
     "owner_role": "Backend Engineer",
     "specification_status": "DRAFT",
-    "implementation_status": "IN_REVIEW",
+    "implementation_status": "VERIFIED",
     "database_status": "PLANNED",
-    "testing_status": "IMPLEMENTED",
+    "testing_status": "PASSING",
     "dependencies": [
       "FG-21",
       "FG-34"
@@ -2552,7 +2558,8 @@
     ],
     "blockers": [],
     "evidence": [
-      "11-engineering-loop/D1-EVIDENCE.md"
+      "11-engineering-loop/D1-EVIDENCE.md",
+      "11-engineering-loop/ALL-PICS-ACCEPTANCE.md"
     ],
     "capabilities": [
       "CAP-APR-001",
@@ -2703,9 +2710,9 @@
     "phase": 5,
     "owner_role": "Backend Engineer",
     "specification_status": "DRAFT",
-    "implementation_status": "IN_REVIEW",
+    "implementation_status": "VERIFIED",
     "database_status": "PLANNED",
-    "testing_status": "IMPLEMENTED",
+    "testing_status": "PASSING",
     "dependencies": [
       "FG-23"
     ],
@@ -2763,10 +2770,10 @@
       "feat/fg24-task-out-001-outcome",
       "feat/fg24-task-out-002-record-feedback-on-measured-outc"
     ],
-    "blockers": [
-      "FG-23"
+    "blockers": [],
+    "evidence": [
+      "11-engineering-loop/ALL-PICS-ACCEPTANCE.md"
     ],
-    "evidence": [],
     "capabilities": [
       "CAP-OUT-001",
       "CAP-OUT-002",
@@ -2802,9 +2809,9 @@
     "phase": 4,
     "owner_role": "Backend Engineer",
     "specification_status": "DRAFT",
-    "implementation_status": "IN_REVIEW",
+    "implementation_status": "VERIFIED",
     "database_status": "PLANNED",
-    "testing_status": "IMPLEMENTED",
+    "testing_status": "PASSING",
     "dependencies": [
       "FG-04"
     ],
@@ -2862,10 +2869,10 @@
       "feat/fg25-task-med-001-multimodal",
       "feat/fg25-task-med-002-correct-extracted-receipt-data-b"
     ],
-    "blockers": [
-      "FG-04"
+    "blockers": [],
+    "evidence": [
+      "11-engineering-loop/ALL-PICS-ACCEPTANCE.md"
     ],
-    "evidence": [],
     "capabilities": [
       "CAP-MED-001",
       "CAP-MED-002",
@@ -3418,9 +3425,9 @@
     "phase": 7,
     "owner_role": "Backend Engineer",
     "specification_status": "DRAFT",
-    "implementation_status": "IN_REVIEW",
+    "implementation_status": "VERIFIED",
     "database_status": "PLANNED",
-    "testing_status": "IMPLEMENTED",
+    "testing_status": "PASSING",
     "dependencies": [
       "FG-36"
     ],
@@ -3478,10 +3485,10 @@
       "feat/fg31-task-int-001-integrations",
       "feat/fg31-task-int-002-disconnect-an-external-provider"
     ],
-    "blockers": [
-      "FG-36"
+    "blockers": [],
+    "evidence": [
+      "11-engineering-loop/ALL-PICS-ACCEPTANCE.md"
     ],
-    "evidence": [],
     "capabilities": [
       "CAP-INT-001",
       "CAP-INT-002",
@@ -3525,9 +3532,9 @@
     "phase": 7,
     "owner_role": "Backend Engineer",
     "specification_status": "DRAFT",
-    "implementation_status": "IN_REVIEW",
+    "implementation_status": "VERIFIED",
     "database_status": "PLANNED",
-    "testing_status": "IMPLEMENTED",
+    "testing_status": "PASSING",
     "dependencies": [
       "FG-13"
     ],
@@ -3586,10 +3593,10 @@
       "feat/fg32-task-syn-001-import-sync",
       "feat/fg32-task-syn-002-confirm-partial-import-after-pre"
     ],
-    "blockers": [
-      "FG-13"
+    "blockers": [],
+    "evidence": [
+      "11-engineering-loop/ALL-PICS-ACCEPTANCE.md"
     ],
-    "evidence": [],
     "capabilities": [
       "CAP-SYN-001",
       "CAP-SYN-002",
@@ -3740,9 +3747,9 @@
     "phase": 5,
     "owner_role": "Backend Engineer",
     "specification_status": "DRAFT",
-    "implementation_status": "IN_REVIEW",
+    "implementation_status": "VERIFIED",
     "database_status": "PLANNED",
-    "testing_status": "IMPLEMENTED",
+    "testing_status": "PASSING",
     "dependencies": [
       "FG-04"
     ],
@@ -3802,7 +3809,8 @@
     ],
     "blockers": [],
     "evidence": [
-      "11-engineering-loop/D1-EVIDENCE.md"
+      "11-engineering-loop/D1-EVIDENCE.md",
+      "11-engineering-loop/ALL-PICS-ACCEPTANCE.md"
     ],
     "capabilities": [
       "CAP-POL-001",
@@ -3840,9 +3848,9 @@
     "phase": 7,
     "owner_role": "Backend Engineer",
     "specification_status": "DRAFT",
-    "implementation_status": "IN_REVIEW",
+    "implementation_status": "VERIFIED",
     "database_status": "PLANNED",
-    "testing_status": "IMPLEMENTED",
+    "testing_status": "PASSING",
     "dependencies": [
       "FG-04"
     ],
@@ -3902,7 +3910,8 @@
     ],
     "blockers": [],
     "evidence": [
-      "11-engineering-loop/D1-EVIDENCE.md"
+      "11-engineering-loop/D1-EVIDENCE.md",
+      "11-engineering-loop/ALL-PICS-ACCEPTANCE.md"
     ],
     "capabilities": [
       "CAP-NTF-001",
@@ -3940,9 +3949,9 @@
     "phase": 1,
     "owner_role": "Backend Engineer",
     "specification_status": "DRAFT",
-    "implementation_status": "IN_REVIEW",
+    "implementation_status": "VERIFIED",
     "database_status": "PLANNED",
-    "testing_status": "IMPLEMENTED",
+    "testing_status": "PASSING",
     "dependencies": [
       "FG-04"
     ],
@@ -4002,7 +4011,8 @@
     ],
     "blockers": [],
     "evidence": [
-      "11-engineering-loop/D1-EVIDENCE.md"
+      "11-engineering-loop/D1-EVIDENCE.md",
+      "11-engineering-loop/ALL-PICS-ACCEPTANCE.md"
     ],
     "capabilities": [
       "CAP-SEC-001",
@@ -4049,9 +4059,9 @@
     "phase": 8,
     "owner_role": "Backend Engineer",
     "specification_status": "DRAFT",
-    "implementation_status": "IN_REVIEW",
+    "implementation_status": "VERIFIED",
     "database_status": "MIGRATED",
-    "testing_status": "IMPLEMENTED",
+    "testing_status": "PASSING",
     "dependencies": [
       "FG-04"
     ],
@@ -4145,10 +4155,10 @@
       "feat/fg37-task-pay-001-payments",
       "feat/fg37-task-mtr-001-usage"
     ],
-    "blockers": [
-      "FG-04"
+    "blockers": [],
+    "evidence": [
+      "11-engineering-loop/ALL-PICS-ACCEPTANCE.md"
     ],
-    "evidence": [],
     "capabilities": [
       "CAP-BIL-001",
       "CAP-BIL-002",
@@ -4200,9 +4210,9 @@
     "phase": 8,
     "owner_role": "Backend Engineer",
     "specification_status": "DRAFT",
-    "implementation_status": "IN_REVIEW",
+    "implementation_status": "VERIFIED",
     "database_status": "MIGRATED",
-    "testing_status": "IMPLEMENTED",
+    "testing_status": "PASSING",
     "dependencies": [
       "FG-36"
     ],
@@ -4269,10 +4279,10 @@
       "feat/fg38-task-sup-002-redact-secrets-from-a-support-ti",
       "feat/fg38-task-tkt-001-tickets"
     ],
-    "blockers": [
-      "FG-36"
+    "blockers": [],
+    "evidence": [
+      "11-engineering-loop/ALL-PICS-ACCEPTANCE.md"
     ],
-    "evidence": [],
     "capabilities": [
       "CAP-SUP-001",
       "CAP-SUP-002",
@@ -4309,9 +4319,9 @@
     "phase": 8,
     "owner_role": "Backend Engineer",
     "specification_status": "DRAFT",
-    "implementation_status": "IN_REVIEW",
+    "implementation_status": "VERIFIED",
     "database_status": "MIGRATED",
-    "testing_status": "IMPLEMENTED",
+    "testing_status": "PASSING",
     "dependencies": [
       "FG-38"
     ],
@@ -4387,10 +4397,10 @@
       "feat/fg39-task-acc-001-accounts",
       "feat/fg39-task-adj-001-adjustments"
     ],
-    "blockers": [
-      "FG-38"
+    "blockers": [],
+    "evidence": [
+      "11-engineering-loop/ALL-PICS-ACCEPTANCE.md"
     ],
-    "evidence": [],
     "capabilities": [
       "CAP-ADM-001",
       "CAP-ADM-002",

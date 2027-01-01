@@ -13,7 +13,7 @@ export async function POST(request: Request): Promise<Response> {
       if (!session) {
         return errorResponse(401, 'UNAUTHENTICATED', 'Authentication required', requestId)
       }
-      const result = await backendFetch<unknown>('/api/v1/automation-policy/requests', {
+      const result = await backendFetch<unknown>('/api/v1/workspace/automation-policy/requests', {
         method: 'POST',
         body,
         backendToken: session.token,

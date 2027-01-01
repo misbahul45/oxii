@@ -26,6 +26,7 @@ export function formatScopeLabel(scope: string): string {
 
 export function formatConsentPurpose(purpose: string): string {
   const labels: Record<string, string> = {
+    'catalog:read': 'Baca katalog',
     optional_analytics: 'Analitik opsional',
     optional_product_telemetry: 'Telemetri produk opsional',
     optional_marketing_insights: 'Wawasan pemasaran opsional',

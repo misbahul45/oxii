@@ -824,3 +824,83 @@ async def test_set_tenant_context_clears_on_pooled_commit_and_rollback(
             ) in (None, "")
     finally:
         await pooled.dispose()
+
+
+@pytest.mark.asyncio
+async def test_bdd_apr_001_version_changed_during_review_has_no_partial_effect(
+    apr_env: ApprovalEnv,
+) -> None:
+    tenant = await _create_tenant(apr_env)
+    owner = await _create_actor(apr_env, tenant.id)
+    req = await _seed_request(apr_env, tenant.id)
+    pending = await _seed_request(apr_env, tenant.id)
+
+    decide_body = {
+        "approval_id": str(req.id),
+        "decision": "approved",
+        "expected_version": 1,
+        "payload_version": 1,
+        "payload_hash": req.payload_hash,
+        "policy_version": "v1",
+    }
+    transport = ASGITransport(app=apr_env.app)
+    async with AsyncClient(transport=transport, base_url="http://test") as client:
+        ok_resp = await client.post(
+            "/api/v1/approval/requests",
+            headers=_headers(owner, idempotency_key=str(uuid.uuid4())),
+            json=decide_body,
+        )
+        assert ok_resp.status_code == 200, ok_resp.text
+        assert ok_resp.json()["data"]["status"] == "approved"
+
+        stale_resp = await client.post(
+            "/api/v1/approval/requests",
+            headers=_headers(owner, idempotency_key=str(uuid.uuid4())),
+            json=decide_body,
+        )
+        assert stale_resp.status_code == 409
+        assert stale_resp.json()["error"]["code"] == "VERSION_CONFLICT"
+
+        wrong_version_resp = await client.post(
+            "/api/v1/approval/requests",
+            headers=_headers(owner, idempotency_key=str(uuid.uuid4())),
+            json={
+                "approval_id": str(pending.id),
+                "decision": "approved",
+                "expected_version": 99,
+                "payload_version": 1,
+                "payload_hash": pending.payload_hash,
+                "policy_version": "v1",
+            },
+        )
+        assert wrong_version_resp.status_code == 409
+        assert wrong_version_resp.json()["error"]["code"] == "VERSION_CONFLICT"
+
+    assert (
+        apr_env.scalar(
+            "SELECT count(*) FROM approval_decisions WHERE tenant_id = :tid", tid=tenant.id
+        )
+        == 1
+    )
+    assert (
+        apr_env.scalar(
+            "SELECT status || ':' || version FROM approval_requests WHERE id = :rid",
+            rid=req.id,
+        )
+        == "approved:2"
+    )
+    assert (
+        apr_env.scalar(
+            "SELECT status || ':' || version FROM approval_requests WHERE id = :rid",
+            rid=pending.id,
+        )
+        == "pending:1"
+    )
+    assert (
+        apr_env.scalar(
+            "SELECT count(*) FROM audit_logs WHERE tenant_id = :tid AND action = :ev",
+            tid=tenant.id,
+            ev=APPROVAL_APPROVED_EVENT,
+        )
+        == 1
+    )

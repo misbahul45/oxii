@@ -16,6 +16,11 @@ export async function proxy(request: NextRequest): Promise<NextResponse> {
     role: session?.role,
   })
 
+  if (decision.action === 'notFound')
+    return new NextResponse(null, {
+      status: 404,
+      headers: { 'Cache-Control': 'private, no-store' },
+    })
   if (decision.action === 'allow') return NextResponse.next()
 
   const response = NextResponse.redirect(new URL(decision.destination, request.nextUrl.origin))

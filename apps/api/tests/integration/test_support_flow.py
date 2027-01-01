@@ -11,6 +11,7 @@ from tests.integration.support_case import (
     headers,
     key,
     make_admin,
+    make_second_admin,
     open_ticket,
     register_user,
     sent_emails,
@@ -350,3 +351,82 @@ def test_user_cannot_call_admin_routes(
     assert response.status_code == 403
     response = auth_env.client.get("/api/v1/admin/accounts", headers=bearer(token))
     assert response.status_code == 403
+
+
+def test_admin_reply_after_grant_revocation_is_denied_not_replayed(
+    auth_env: AuthEnv, sent_emails: list[dict[str, str]]
+) -> None:
+    from datetime import UTC, datetime, timedelta
+
+    _email, token, _session = register_user(auth_env, sent_emails)
+    opened = open_ticket(
+        auth_env.client,
+        token,
+        incident="INC-9001",
+        support_access_reason="Mohon admin memeriksa pesanan saya",
+    )
+    assert opened.status_code == 200, opened.text
+    ticket_id = opened.json()["data"]["ticket_id"]
+    grant_id = auth_env.scalar(
+        "SELECT id FROM support_grants WHERE status = 'requested' ORDER BY created_at DESC LIMIT 1"
+    )
+    request_id = auth_env.scalar(
+        "SELECT request_id FROM support_grants WHERE id = :id", id=grant_id
+    )
+    admin = make_admin(auth_env, "replay-admin@example.test")
+    review = auth_env.client.post(
+        "/api/v1/admin/requests",
+        json={
+            "grant_id": str(grant_id),
+            "reason": "Verifikasi pesanan",
+            "expires_at": (datetime.now(UTC) + timedelta(hours=1)).isoformat(),
+        },
+        headers=headers(admin, key=key()),
+    )
+    assert review.status_code == 200, review.text
+
+    idem = key()
+    reply = auth_env.client.post(
+        f"/api/v1/admin/tickets/{ticket_id}/replies",
+        json={"body": "Sedang kami periksa", "attachments": []},
+        headers=headers(admin, key=idem),
+    )
+    assert reply.status_code == 200, reply.text
+    assert reply.json()["data"]["replayed"] is False
+
+    second = make_second_admin(auth_env, "replay-admin2@example.test")
+    auth_env.execute(
+        "UPDATE auth_sessions SET revoked_at = :now, revoked_reason = 'test' "
+        "WHERE user_id = (SELECT support_actor_id FROM support_grants WHERE id = :id) "
+        "AND revoked_at IS NULL",
+        now=datetime.now(UTC),
+        id=grant_id,
+    )
+    revoked = auth_env.client.post(
+        f"/api/v1/admin/support-grants/{grant_id}/revoke",
+        json={"request_id": str(request_id)},
+        headers=headers(second, key=key()),
+    )
+    assert revoked.status_code == 200, revoked.text
+
+    replay = auth_env.client.post(
+        f"/api/v1/admin/tickets/{ticket_id}/replies",
+        json={"body": "Sedang kami periksa", "attachments": []},
+        headers=headers(second, key=idem),
+    )
+    assert replay.status_code == 403, replay.text
+    assert (
+        auth_env.scalar(
+            "SELECT count(*) FROM support_messages WHERE request_id = :id", id=ticket_id
+        )
+        == 1
+    )
+
+    read = auth_env.client.get(f"/api/v1/admin/tickets/{ticket_id}", headers=second)
+    assert read.status_code == 403
+    listing = auth_env.client.get("/api/v1/admin/tickets", headers=second)
+    assert listing.status_code == 200
+    assert listing.json()["data"]["total"] == 0
+
+    expired_read = auth_env.client.get(f"/api/v1/admin/tickets/{ticket_id}", headers=admin)
+    assert expired_read.status_code == 401

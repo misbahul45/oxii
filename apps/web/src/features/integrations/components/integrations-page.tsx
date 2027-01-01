@@ -17,7 +17,10 @@ import {
 } from '@/components/ui/dialog'
 import { Input } from '@/components/ui/input'
 import { Label } from '@/components/ui/label'
-import { useCurrentWorkspace, useIdempotencyKeyStore } from '@/features/workspace/hooks/use-workspace'
+import {
+  useCurrentWorkspace,
+  useIdempotencyKeyStore,
+} from '@/features/workspace/hooks/use-workspace'
 
 import {
   useConnectIntegration,
@@ -67,7 +70,12 @@ export function IntegrationsPage() {
 
   async function handleConnect() {
     if (!dialog || !slug) return
-    const signature = `connect:${dialog.provider.provider}`
+    const signature = JSON.stringify([
+      slug,
+      dialog.provider.provider,
+      accountRef.trim(),
+      dialog.provider.read_scopes,
+    ])
     const key = getKey(signature)
     setError(null)
     try {
@@ -82,14 +90,14 @@ export function IntegrationsPage() {
       clearKey(signature)
       setDialog(null)
     } catch (cause) {
-      clearKey(signature)
       setError(cause instanceof Error ? cause.message : 'Gagal menghubungkan penyedia.')
     }
   }
 
   async function handleDisconnect(integrationId: string, version: number) {
     if (!slug) return
-    const signature = `disconnect:${integrationId}`
+    const signature = `disconnect:${slug}:${integrationId}:${version}`
+    setError(null)
     const key = getKey(signature)
     try {
       await disconnectMutation.mutateAsync({
@@ -99,7 +107,7 @@ export function IntegrationsPage() {
       })
       clearKey(signature)
     } catch {
-      clearKey(signature)
+      setError('Koneksi belum diputus. Muat ulang status lalu coba lagi.')
     }
   }
 
@@ -110,6 +118,11 @@ export function IntegrationsPage() {
         description="Izinkan koneksi baca katalog dari penyedia eksternal. Koneksi mencatat cakupan dan waktu persetujuan, dan hanya meminta izin baca."
       />
 
+      {!dialog && error ? (
+        <p role="alert" className="text-destructive">
+          {error}
+        </p>
+      ) : null}
       <Card>
         <CardHeader>
           <CardTitle className="flex items-center gap-2 text-lg leading-none font-semibold tracking-tight">
@@ -117,8 +130,8 @@ export function IntegrationsPage() {
             Penyedia yang tersedia
           </CardTitle>
           <CardDescription>
-            Hubungkan katalog eksternal dengan izin baca-saja. Penyedia yang meminta izin tulis
-            akan ditahan pada status tertunda.
+            Hubungkan katalog eksternal dengan izin baca-saja. Penyedia yang meminta izin tulis akan
+            ditahan pada status tertunda.
           </CardDescription>
         </CardHeader>
         <CardContent>

@@ -4,7 +4,7 @@
     "feature": "FG-01",
     "api": "GET /",
     "event": "EVT-PUB-001",
-    "status": "IN_REVIEW",
+    "status": "IMPLEMENTED",
     "bdd": [
       "BDD-PUB-001",
       "BDD-PUB-002",
@@ -20,7 +20,7 @@
     "feature": "FG-02",
     "api": "POST /api/v1/authentication/requests",
     "event": "EVT-AUT-001",
-    "status": "IN_REVIEW",
+    "status": "IMPLEMENTED",
     "bdd": [
       "BDD-AUT-001",
       "BDD-AUT-002",
@@ -42,7 +42,7 @@
     "feature": "FG-03",
     "api": "POST /api/v1/onboarding/requests",
     "event": "EVT-ONB-001",
-    "status": "IN_REVIEW",
+    "status": "IMPLEMENTED",
     "bdd": [
       "BDD-ONB-001",
       "BDD-ONB-002",
@@ -76,7 +76,7 @@
     "feature": "FG-05",
     "api": "POST /api/v1/command-center/requests",
     "event": "EVT-CMD-001",
-    "status": "IN_REVIEW",
+    "status": "IMPLEMENTED",
     "bdd": [
       "BDD-CMD-001",
       "BDD-CMD-002",
@@ -92,7 +92,7 @@
     "feature": "FG-06",
     "api": "POST /api/v1/copilot/requests",
     "event": "EVT-COP-001",
-    "status": "PROPOSED",
+    "status": "IMPLEMENTED",
     "bdd": [
       "BDD-COP-001",
       "BDD-COP-002",
@@ -108,7 +108,7 @@
     "feature": "FG-07",
     "api": "POST /api/v1/strategy/requests",
     "event": "EVT-STR-001",
-    "status": "IN_REVIEW",
+    "status": "IMPLEMENTED",
     "bdd": [
       "BDD-STR-001",
       "BDD-STR-002",
@@ -124,7 +124,7 @@
     "feature": "FG-08",
     "api": "POST /api/v1/market-intelligence/requests",
     "event": "EVT-MKT-001",
-    "status": "IN_REVIEW",
+    "status": "IMPLEMENTED",
     "bdd": [
       "BDD-MKT-001",
       "BDD-MKT-002",
@@ -140,7 +140,7 @@
     "feature": "FG-09",
     "api": "POST /api/v1/marketing/requests",
     "event": "EVT-CAM-001",
-    "status": "IN_REVIEW",
+    "status": "IMPLEMENTED",
     "bdd": [
       "BDD-CAM-001",
       "BDD-CAM-002",
@@ -156,7 +156,7 @@
     "feature": "FG-10",
     "api": "POST /api/v1/sales/requests",
     "event": "EVT-SAL-001",
-    "status": "IN_REVIEW",
+    "status": "IMPLEMENTED",
     "bdd": [
       "BDD-SAL-005",
       "BDD-SAL-001",
@@ -179,7 +179,7 @@
     "feature": "FG-11",
     "api": "POST /api/v1/inbox/requests",
     "event": "EVT-INB-001",
-    "status": "IN_REVIEW",
+    "status": "IMPLEMENTED",
     "bdd": [
       "BDD-INB-001",
       "BDD-INB-002",
@@ -195,7 +195,7 @@
     "feature": "FG-12",
     "api": "POST /api/v1/customers/requests",
     "event": "EVT-CUS-001",
-    "status": "IN_REVIEW",
+    "status": "IMPLEMENTED",
     "bdd": [
       "BDD-CUS-001",
       "BDD-CUS-002",
@@ -211,7 +211,7 @@
     "feature": "FG-13",
     "api": "POST /api/v1/catalog/requests",
     "event": "EVT-PRD-001",
-    "status": "IN_REVIEW",
+    "status": "IMPLEMENTED",
     "bdd": [
       "BDD-PRD-001",
       "BDD-PRD-002",
@@ -227,7 +227,7 @@
     "feature": "FG-14",
     "api": "POST /api/v1/inventory/requests",
     "event": "EVT-INV-001",
-    "status": "IN_REVIEW",
+    "status": "IMPLEMENTED",
     "bdd": [
       "BDD-INV-005",
       "BDD-INV-001",
@@ -248,7 +248,7 @@
     "feature": "FG-15",
     "api": "POST /api/v1/procurement/requests",
     "event": "EVT-PUR-001",
-    "status": "IN_REVIEW",
+    "status": "IMPLEMENTED",
     "bdd": [
       "BDD-PUR-001",
       "BDD-PUR-002",
@@ -264,7 +264,7 @@
     "feature": "FG-16",
     "api": "POST /api/v1/finance/requests",
     "event": "EVT-FIN-001",
-    "status": "IN_REVIEW",
+    "status": "IMPLEMENTED",
     "bdd": [
       "BDD-FIN-005",
       "BDD-FIN-001",
@@ -281,7 +281,7 @@
     "feature": "FG-17",
     "api": "POST /api/v1/analytics/requests",
     "event": "EVT-ANA-001",
-    "status": "IN_REVIEW",
+    "status": "IMPLEMENTED",
     "bdd": [
       "BDD-ANA-001",
       "BDD-ANA-002",
@@ -297,7 +297,7 @@
     "feature": "FG-18",
     "api": "POST /api/v1/digital-twin/requests",
     "event": "EVT-TWN-001",
-    "status": "IN_REVIEW",
+    "status": "IMPLEMENTED",
     "bdd": [
       "BDD-TWN-001",
       "BDD-TWN-002",
@@ -313,7 +313,7 @@
     "feature": "FG-19",
     "api": "POST /api/v1/sandbox/requests",
     "event": "EVT-SIM-001",
-    "status": "IN_REVIEW",
+    "status": "IMPLEMENTED",
     "bdd": [
       "BDD-SIM-001",
       "BDD-SIM-002",
@@ -329,7 +329,7 @@
     "feature": "FG-20",
     "api": "POST /api/v1/proactive-intelligence/requests",
     "event": "EVT-SIG-001",
-    "status": "PROPOSED",
+    "status": "IMPLEMENTED",
     "bdd": [
       "BDD-SIG-001",
       "BDD-SIG-002",
@@ -345,7 +345,7 @@
     "feature": "FG-21",
     "api": "POST /api/v1/action-center/requests",
     "event": "EVT-ACT-001",
-    "status": "PROPOSED",
+    "status": "IMPLEMENTED",
     "bdd": [
       "BDD-ACT-001",
       "BDD-ACT-002",
@@ -361,7 +361,7 @@
     "feature": "FG-22",
     "api": "POST /api/v1/approval/requests",
     "event": "EVT-APR-001",
-    "status": "IN_REVIEW",
+    "status": "IMPLEMENTED",
     "bdd": [
       "BDD-APR-005",
       "BDD-APR-001",
@@ -395,7 +395,7 @@
     "feature": "FG-24",
     "api": "POST /api/v1/outcome/requests",
     "event": "EVT-OUT-001",
-    "status": "IN_REVIEW",
+    "status": "IMPLEMENTED",
     "bdd": [
       "BDD-OUT-001",
       "BDD-OUT-002",
@@ -411,7 +411,7 @@
     "feature": "FG-25",
     "api": "POST /api/v1/multimodal/requests",
     "event": "EVT-MED-001",
-    "status": "IN_REVIEW",
+    "status": "IMPLEMENTED",
     "bdd": [
       "BDD-MED-001",
       "BDD-MED-002",
@@ -427,7 +427,7 @@
     "feature": "FG-26",
     "api": "POST /api/v1/knowledge/requests",
     "event": "EVT-KNO-001",
-    "status": "PROPOSED",
+    "status": "IMPLEMENTED",
     "bdd": [
       "BDD-KNO-001",
       "BDD-KNO-002",
@@ -443,7 +443,7 @@
     "feature": "FG-27",
     "api": "POST /api/v1/knowledge-graph/requests",
     "event": "EVT-KGR-001",
-    "status": "PROPOSED",
+    "status": "IMPLEMENTED",
     "bdd": [
       "BDD-KGR-001",
       "BDD-KGR-002",
@@ -459,7 +459,7 @@
     "feature": "FG-28",
     "api": "POST /api/v1/memory/requests",
     "event": "EVT-MEM-001",
-    "status": "PROPOSED",
+    "status": "IMPLEMENTED",
     "bdd": [
       "BDD-MEM-001",
       "BDD-MEM-002",
@@ -475,7 +475,7 @@
     "feature": "FG-29",
     "api": "POST /api/v1/personalization/requests",
     "event": "EVT-PER-001",
-    "status": "PROPOSED",
+    "status": "IMPLEMENTED",
     "bdd": [
       "BDD-PER-001",
       "BDD-PER-002",
@@ -491,7 +491,7 @@
     "feature": "FG-30",
     "api": "POST /api/v1/learning/requests",
     "event": "EVT-LRN-001",
-    "status": "PROPOSED",
+    "status": "IMPLEMENTED",
     "bdd": [
       "BDD-LRN-001",
       "BDD-LRN-002",
@@ -507,7 +507,7 @@
     "feature": "FG-31",
     "api": "POST /api/v1/integrations/requests",
     "event": "EVT-INT-001",
-    "status": "IN_REVIEW",
+    "status": "IMPLEMENTED",
     "bdd": [
       "BDD-INT-001",
       "BDD-INT-002",
@@ -523,7 +523,7 @@
     "feature": "FG-32",
     "api": "POST /api/v1/import-sync/requests",
     "event": "EVT-SYN-001",
-    "status": "IN_REVIEW",
+    "status": "IMPLEMENTED",
     "bdd": [
       "BDD-SYN-005",
       "BDD-SYN-001",
@@ -558,7 +558,7 @@
     "feature": "FG-34",
     "api": "POST /api/v1/automation-policy/requests",
     "event": "EVT-POL-001",
-    "status": "IN_REVIEW",
+    "status": "IMPLEMENTED",
     "bdd": [
       "BDD-POL-001",
       "BDD-POL-002",
@@ -574,7 +574,7 @@
     "feature": "FG-35",
     "api": "POST /api/v1/notifications/requests",
     "event": "EVT-NTF-001",
-    "status": "IN_REVIEW",
+    "status": "IMPLEMENTED",
     "bdd": [
       "BDD-NTF-001",
       "BDD-NTF-002",
@@ -590,7 +590,7 @@
     "feature": "FG-36",
     "api": "POST /api/v1/settings-security/requests",
     "event": "EVT-SEC-001",
-    "status": "IN_REVIEW",
+    "status": "IMPLEMENTED",
     "bdd": [
       "BDD-SEC-001",
       "BDD-SEC-002",
@@ -606,7 +606,7 @@
     "feature": "FG-37",
     "api": "POST /api/v1/billing/requests",
     "event": "EVT-BIL-001",
-    "status": "IN_REVIEW",
+    "status": "IMPLEMENTED",
     "bdd": [
       "BDD-BIL-001",
       "BDD-BIL-002",
@@ -622,7 +622,7 @@
     "feature": "FG-38",
     "api": "POST /api/v1/support/requests",
     "event": "EVT-SUP-001",
-    "status": "IN_REVIEW",
+    "status": "IMPLEMENTED",
     "bdd": [
       "BDD-SUP-001",
       "BDD-SUP-002",
@@ -638,7 +638,7 @@
     "feature": "FG-39",
     "api": "POST /api/v1/administration/requests",
     "event": "EVT-ADM-001",
-    "status": "IN_REVIEW",
+    "status": "IMPLEMENTED",
     "bdd": [
       "BDD-ADM-001",
       "BDD-ADM-002",
@@ -654,7 +654,7 @@
     "feature": "FG-01",
     "api": "GET /api/v1/help",
     "event": "EVT-PUB-002",
-    "status": "IN_REVIEW",
+    "status": "IMPLEMENTED",
     "bdd": [
       "BDD-PUB-005",
       "BDD-PUB-006"
@@ -666,7 +666,7 @@
     "feature": "FG-02",
     "api": "POST /api/v1/auth/password/reset",
     "event": "EVT-AUT-002",
-    "status": "IN_REVIEW",
+    "status": "IMPLEMENTED",
     "bdd": [
       "BDD-AUT-005",
       "BDD-AUT-006"
@@ -678,7 +678,7 @@
     "feature": "FG-03",
     "api": "POST /api/v1/onboarding/profile",
     "event": "EVT-ONB-002",
-    "status": "IN_REVIEW",
+    "status": "IMPLEMENTED",
     "bdd": [
       "BDD-ONB-005",
       "BDD-ONB-006"
@@ -704,7 +704,7 @@
     "feature": "FG-05",
     "api": "POST /api/v1/command-center/period",
     "event": "EVT-CMD-002",
-    "status": "IN_REVIEW",
+    "status": "IMPLEMENTED",
     "bdd": [
       "BDD-CMD-005",
       "BDD-CMD-006"
@@ -716,7 +716,7 @@
     "feature": "FG-06",
     "api": "POST /api/v1/copilot/answers",
     "event": "EVT-COP-002",
-    "status": "PROPOSED",
+    "status": "IMPLEMENTED",
     "bdd": [
       "BDD-COP-005",
       "BDD-COP-006"
@@ -728,7 +728,7 @@
     "feature": "FG-07",
     "api": "POST /api/v1/strategy/reviews",
     "event": "EVT-STR-002",
-    "status": "IN_REVIEW",
+    "status": "IMPLEMENTED",
     "bdd": [
       "BDD-STR-005",
       "BDD-STR-006"
@@ -740,7 +740,7 @@
     "feature": "FG-08",
     "api": "POST /api/v1/market/compare",
     "event": "EVT-MKT-002",
-    "status": "IN_REVIEW",
+    "status": "IMPLEMENTED",
     "bdd": [
       "BDD-MKT-005",
       "BDD-MKT-006"
@@ -752,7 +752,7 @@
     "feature": "FG-09",
     "api": "POST /api/v1/campaigns/{campaign_id}/approval",
     "event": "EVT-CAM-002",
-    "status": "IN_REVIEW",
+    "status": "IMPLEMENTED",
     "bdd": [
       "BDD-CAM-005",
       "BDD-CAM-006"
@@ -764,7 +764,7 @@
     "feature": "FG-10",
     "api": "POST /api/v1/orders/{order_id}/cancel",
     "event": "EVT-SAL-002",
-    "status": "IN_REVIEW",
+    "status": "IMPLEMENTED",
     "bdd": [
       "BDD-SAL-006",
       "BDD-SAL-007"
@@ -790,7 +790,7 @@
     "feature": "FG-12",
     "api": "POST /api/v1/customers/{customer_id}/contact",
     "event": "EVT-CUS-002",
-    "status": "IN_REVIEW",
+    "status": "IMPLEMENTED",
     "bdd": [
       "BDD-CUS-005",
       "BDD-CUS-006"
@@ -802,7 +802,7 @@
     "feature": "FG-13",
     "api": "POST /api/v1/products/{product_id}/archive",
     "event": "EVT-PRD-002",
-    "status": "IN_REVIEW",
+    "status": "IMPLEMENTED",
     "bdd": [
       "BDD-PRD-005",
       "BDD-PRD-006"
@@ -814,7 +814,7 @@
     "feature": "FG-14",
     "api": "POST /api/v1/stock-reservations/{reservation_id}/release",
     "event": "EVT-INV-002",
-    "status": "IN_REVIEW",
+    "status": "IMPLEMENTED",
     "bdd": [
       "BDD-INV-006",
       "BDD-INV-007"
@@ -826,7 +826,7 @@
     "feature": "FG-15",
     "api": "POST /api/v1/purchase-orders/{order_id}/receipts",
     "event": "EVT-PUR-002",
-    "status": "IN_REVIEW",
+    "status": "IMPLEMENTED",
     "bdd": [
       "BDD-PUR-005",
       "BDD-PUR-006"
@@ -838,7 +838,7 @@
     "feature": "FG-16",
     "api": "POST /api/v1/finance/income",
     "event": "EVT-FIN-002",
-    "status": "IN_REVIEW",
+    "status": "IMPLEMENTED",
     "bdd": [
       "BDD-FIN-006",
       "BDD-FIN-007"
@@ -850,7 +850,7 @@
     "feature": "FG-17",
     "api": "POST /api/v1/analytics/period-comparison",
     "event": "EVT-ANA-002",
-    "status": "IN_REVIEW",
+    "status": "IMPLEMENTED",
     "bdd": [
       "BDD-ANA-005",
       "BDD-ANA-006"
@@ -862,7 +862,7 @@
     "feature": "FG-18",
     "api": "POST /api/v1/digital-twin/snapshots/compare",
     "event": "EVT-TWN-002",
-    "status": "IN_REVIEW",
+    "status": "IMPLEMENTED",
     "bdd": [
       "BDD-TWN-005",
       "BDD-TWN-006"
@@ -874,7 +874,7 @@
     "feature": "FG-19",
     "api": "POST /api/v1/sandbox/scenarios/compare",
     "event": "EVT-SIM-002",
-    "status": "IN_REVIEW",
+    "status": "IMPLEMENTED",
     "bdd": [
       "BDD-SIM-005",
       "BDD-SIM-006"
@@ -886,7 +886,7 @@
     "feature": "FG-20",
     "api": "POST /api/v1/alerts/{alert_id}/acknowledge",
     "event": "EVT-SIG-002",
-    "status": "PROPOSED",
+    "status": "IMPLEMENTED",
     "bdd": [
       "BDD-SIG-005",
       "BDD-SIG-006"
@@ -898,7 +898,7 @@
     "feature": "FG-21",
     "api": "POST /api/v1/actions/{action_id}/cancel",
     "event": "EVT-ACT-002",
-    "status": "PROPOSED",
+    "status": "IMPLEMENTED",
     "bdd": [
       "BDD-ACT-005",
       "BDD-ACT-006"
@@ -910,7 +910,7 @@
     "feature": "FG-22",
     "api": "POST /api/v1/approvals/{approval_id}/revision",
     "event": "EVT-APR-002",
-    "status": "IN_REVIEW",
+    "status": "IMPLEMENTED",
     "bdd": [
       "BDD-APR-006",
       "BDD-APR-007"
@@ -934,7 +934,7 @@
     "feature": "FG-24",
     "api": "POST /api/v1/outcomes/feedback",
     "event": "EVT-OUT-002",
-    "status": "IN_REVIEW",
+    "status": "IMPLEMENTED",
     "bdd": [
       "BDD-OUT-005",
       "BDD-OUT-006"
@@ -946,7 +946,7 @@
     "feature": "FG-25",
     "api": "POST /api/v1/documents/{document_id}/corrections",
     "event": "EVT-MED-002",
-    "status": "IN_REVIEW",
+    "status": "IMPLEMENTED",
     "bdd": [
       "BDD-MED-005",
       "BDD-MED-006"
@@ -958,7 +958,7 @@
     "feature": "FG-26",
     "api": "POST /api/v1/knowledge/documents/{document_id}/archive",
     "event": "EVT-KNO-002",
-    "status": "PROPOSED",
+    "status": "IMPLEMENTED",
     "bdd": [
       "BDD-KNO-005",
       "BDD-KNO-006"
@@ -970,7 +970,7 @@
     "feature": "FG-27",
     "api": "POST /api/v1/knowledge-graph/entities/resolve",
     "event": "EVT-KGR-002",
-    "status": "PROPOSED",
+    "status": "IMPLEMENTED",
     "bdd": [
       "BDD-KGR-005",
       "BDD-KGR-006"
@@ -982,7 +982,7 @@
     "feature": "FG-28",
     "api": "POST /api/v1/memory/{memory_id}/revoke",
     "event": "EVT-MEM-002",
-    "status": "PROPOSED",
+    "status": "IMPLEMENTED",
     "bdd": [
       "BDD-MEM-005",
       "BDD-MEM-006"
@@ -994,7 +994,7 @@
     "feature": "FG-29",
     "api": "POST /api/v1/personalization/reset",
     "event": "EVT-PER-002",
-    "status": "PROPOSED",
+    "status": "IMPLEMENTED",
     "bdd": [
       "BDD-PER-005",
       "BDD-PER-006"
@@ -1006,7 +1006,7 @@
     "feature": "FG-30",
     "api": "POST /api/v1/learning/hypotheses/{hypothesis_id}/review",
     "event": "EVT-LRN-002",
-    "status": "PROPOSED",
+    "status": "IMPLEMENTED",
     "bdd": [
       "BDD-LRN-005",
       "BDD-LRN-006"
@@ -1018,7 +1018,7 @@
     "feature": "FG-31",
     "api": "POST /api/v1/integrations/{integration_id}/disconnect",
     "event": "EVT-INT-002",
-    "status": "IN_REVIEW",
+    "status": "IMPLEMENTED",
     "bdd": [
       "BDD-INT-005",
       "BDD-INT-006"
@@ -1030,7 +1030,7 @@
     "feature": "FG-32",
     "api": "POST /api/v1/imports/{import_id}/confirm",
     "event": "EVT-SYN-002",
-    "status": "IN_REVIEW",
+    "status": "IMPLEMENTED",
     "bdd": [
       "BDD-SYN-006",
       "BDD-SYN-007"
@@ -1056,7 +1056,7 @@
     "feature": "FG-34",
     "api": "POST /api/v1/automation/policies/{policy_id}/activate",
     "event": "EVT-POL-002",
-    "status": "IN_REVIEW",
+    "status": "IMPLEMENTED",
     "bdd": [
       "BDD-POL-005",
       "BDD-POL-006"
@@ -1068,7 +1068,7 @@
     "feature": "FG-35",
     "api": "POST /api/v1/notifications/preferences",
     "event": "EVT-NTF-002",
-    "status": "IN_REVIEW",
+    "status": "IMPLEMENTED",
     "bdd": [
       "BDD-NTF-005",
       "BDD-NTF-006"
@@ -1080,7 +1080,7 @@
     "feature": "FG-36",
     "api": "POST /api/v1/settings/consent/revoke",
     "event": "EVT-SEC-002",
-    "status": "IN_REVIEW",
+    "status": "IMPLEMENTED",
     "bdd": [
       "BDD-SEC-005",
       "BDD-SEC-006"
@@ -1092,7 +1092,7 @@
     "feature": "FG-37",
     "api": "POST /api/v1/billing/limits",
     "event": "EVT-BIL-002",
-    "status": "IN_REVIEW",
+    "status": "IMPLEMENTED",
     "bdd": [
       "BDD-BIL-005",
       "BDD-BIL-006"
@@ -1104,7 +1104,7 @@
     "feature": "FG-38",
     "api": "POST /api/v1/support/tickets/{ticket_id}/redactions",
     "event": "EVT-SUP-002",
-    "status": "IN_REVIEW",
+    "status": "IMPLEMENTED",
     "bdd": [
       "BDD-SUP-005",
       "BDD-SUP-006"
@@ -1116,7 +1116,7 @@
     "feature": "FG-39",
     "api": "POST /api/v1/admin/support-grants/{grant_id}/revoke",
     "event": "EVT-ADM-002",
-    "status": "IN_REVIEW",
+    "status": "IMPLEMENTED",
     "bdd": [
       "BDD-ADM-005",
       "BDD-ADM-006"
@@ -1128,7 +1128,7 @@
     "feature": "FG-02",
     "api": "POST /api/v1/auth/email/verify",
     "event": "EVT-AUT-003",
-    "status": "IN_REVIEW",
+    "status": "IMPLEMENTED",
     "bdd": [
       "BDD-AUT-007",
       "BDD-AUT-008"
@@ -1140,7 +1140,7 @@
     "feature": "FG-02",
     "api": "POST /api/v1/auth/sessions/revoke",
     "event": "EVT-AUT-004",
-    "status": "IN_REVIEW",
+    "status": "IMPLEMENTED",
     "bdd": [
       "BDD-AUT-009",
       "BDD-AUT-010"
@@ -1152,7 +1152,7 @@
     "feature": "FG-02",
     "api": "POST /api/v1/auth/account/deactivate",
     "event": "EVT-AUT-005",
-    "status": "IN_REVIEW",
+    "status": "IMPLEMENTED",
     "bdd": [
       "BDD-AUT-011",
       "BDD-AUT-012"
@@ -1164,7 +1164,7 @@
     "feature": "FG-10",
     "api": "POST /api/v1/orders/{order_id}/payments",
     "event": "EVT-SAL-003",
-    "status": "IN_REVIEW",
+    "status": "IMPLEMENTED",
     "bdd": [
       "BDD-SAL-008",
       "BDD-SAL-009"
@@ -1176,7 +1176,7 @@
     "feature": "FG-10",
     "api": "POST /api/v1/orders/{order_id}/returns",
     "event": "EVT-SAL-004",
-    "status": "IN_REVIEW",
+    "status": "IMPLEMENTED",
     "bdd": [
       "BDD-SAL-010",
       "BDD-SAL-011"
@@ -1188,7 +1188,7 @@
     "feature": "FG-10",
     "api": "POST /api/v1/orders/{order_id}/fulfillment",
     "event": "EVT-SAL-005",
-    "status": "IN_REVIEW",
+    "status": "IMPLEMENTED",
     "bdd": [
       "BDD-SAL-012",
       "BDD-SAL-013"
@@ -1200,7 +1200,7 @@
     "feature": "FG-14",
     "api": "POST /api/v1/stock-transfers",
     "event": "EVT-INV-003",
-    "status": "IN_REVIEW",
+    "status": "IMPLEMENTED",
     "bdd": [
       "BDD-INV-008",
       "BDD-INV-009"
@@ -1212,7 +1212,7 @@
     "feature": "FG-14",
     "api": "POST /api/v1/stock-reconciliations",
     "event": "EVT-INV-004",
-    "status": "IN_REVIEW",
+    "status": "IMPLEMENTED",
     "bdd": [
       "BDD-INV-010",
       "BDD-INV-011"
@@ -1224,7 +1224,7 @@
     "feature": "FG-02",
     "api": "POST /api/v1/auth/login",
     "event": "EVT-AUT-006",
-    "status": "IN_REVIEW",
+    "status": "IMPLEMENTED",
     "bdd": [
       "BDD-AUT-013",
       "BDD-AUT-014",
@@ -1257,7 +1257,7 @@
     "feature": "FG-04",
     "api": "POST /api/v1/business",
     "event": "EVT-BIZ-001",
-    "status": "IN_REVIEW",
+    "status": "IMPLEMENTED",
     "bdd": [
       "BDD-BIZ-001"
     ]
@@ -1267,7 +1267,7 @@
     "feature": "FG-04",
     "api": "POST /api/v1/profile",
     "event": "EVT-PRF-001",
-    "status": "IN_REVIEW",
+    "status": "IMPLEMENTED",
     "bdd": [
       "BDD-PRF-001"
     ]
@@ -1277,7 +1277,7 @@
     "feature": "FG-04",
     "api": "POST /api/v1/isolation",
     "event": "EVT-ISO-001",
-    "status": "IN_REVIEW",
+    "status": "IMPLEMENTED",
     "bdd": [
       "BDD-ISO-001"
     ]
@@ -1287,7 +1287,7 @@
     "feature": "FG-37",
     "api": "POST /api/v1/plans",
     "event": "EVT-PLN-001",
-    "status": "IN_REVIEW",
+    "status": "IMPLEMENTED",
     "bdd": [
       "BDD-PLN-001"
     ]
@@ -1297,7 +1297,7 @@
     "feature": "FG-37",
     "api": "POST /api/v1/subscriptions",
     "event": "EVT-SUB-001",
-    "status": "IN_REVIEW",
+    "status": "IMPLEMENTED",
     "document": "04-features/FG-37-billing/CONTRACTS.md#api-sub-001",
     "request_schema": "04-features/FG-37-billing/subscription-command.schema.json",
     "bdd": [
@@ -1309,7 +1309,7 @@
     "feature": "FG-37",
     "api": "POST /api/v1/payments",
     "event": "EVT-PAY-001",
-    "status": "IN_REVIEW",
+    "status": "IMPLEMENTED",
     "bdd": [
       "BDD-PAY-001"
     ]
@@ -1319,7 +1319,7 @@
     "feature": "FG-37",
     "api": "POST /api/v1/usage",
     "event": "EVT-MTR-001",
-    "status": "IN_REVIEW",
+    "status": "IMPLEMENTED",
     "bdd": [
       "BDD-MTR-001"
     ]
@@ -1329,7 +1329,7 @@
     "feature": "FG-39",
     "api": "POST /api/v1/accounts",
     "event": "EVT-ACC-001",
-    "status": "IN_REVIEW",
+    "status": "IMPLEMENTED",
     "bdd": [
       "BDD-ACC-001"
     ]
@@ -1339,7 +1339,7 @@
     "feature": "FG-39",
     "api": "POST /api/v1/adjustments",
     "event": "EVT-ADJ-001",
-    "status": "IN_REVIEW",
+    "status": "IMPLEMENTED",
     "bdd": [
       "BDD-ADJ-001"
     ]
@@ -1349,7 +1349,7 @@
     "feature": "FG-38",
     "api": "POST /api/v1/tickets",
     "event": "EVT-TKT-001",
-    "status": "IN_REVIEW",
+    "status": "IMPLEMENTED",
     "bdd": [
       "BDD-TKT-001"
     ]

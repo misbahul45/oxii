@@ -61,6 +61,9 @@ def test_parse_price_accepts_rupiah_integers_only() -> None:
     assert parse_price("15000") == 15000
     assert parse_price(12000) == 12000
     assert parse_price("15,000") == 15000
+    for malformed in ("1,5", "1,,000", "1,00,000", "1_000"):
+        with pytest.raises(ValueError, match="price_invalid"):
+            parse_price(malformed)
     assert parse_price(None) is None
     assert parse_price("") is None
     with pytest.raises(ValueError):

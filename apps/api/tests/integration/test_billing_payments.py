@@ -460,3 +460,61 @@ def test_payments_are_tenant_scoped(seeded: AuthEnv, sent_emails: list[dict[str,
         json={"subscription_id": str(pending["subscription_id"])},
     )
     assert anonymous_checkout.status_code == 401
+
+
+def test_paid_invoice_ignores_late_and_duplicate_signed_events(
+    seeded: AuthEnv, sent_emails: list[dict[str, str]]
+) -> None:
+    actor = make_business(seeded, sent_emails)
+    start_trial(actor, seeded)
+    changed = change_plan(actor, seeded, expected_version=1)
+    pending = changed["subscription"]
+    created = checkout(seeded, actor, str(pending["subscription_id"]), str(uuid4()))
+    assert created.status_code == 200, created.json()
+    invoice = created.json()["data"]["invoice"]
+
+    applied = webhook(seeded, webhook_payload(invoice))
+    assert applied.status_code == 200, applied.json()
+    assert applied.json()["data"]["status"] == "applied"
+    assert seeded.scalar("SELECT count(*) FROM billing_payments") == 1
+    current = seeded.client.get("/api/v1/subscriptions/current", headers=actor["headers"])
+    assert current.json()["data"]["subscription"]["status"] == "ACTIVE"
+
+    late_success = webhook(
+        seeded,
+        webhook_payload(invoice, event_id=f"evt-{uuid4().hex}", payment_id=f"pay-{uuid4().hex}"),
+    )
+    assert late_success.status_code == 200, late_success.json()
+    assert late_success.json()["data"]["status"] == "duplicate"
+    assert seeded.scalar("SELECT count(*) FROM billing_payments") == 1
+
+    late_failure = webhook(
+        seeded,
+        webhook_payload(
+            invoice,
+            type="payment.failed",
+            event_id=f"evt-{uuid4().hex}",
+            payment_id=f"pay-{uuid4().hex}",
+        ),
+    )
+    assert late_failure.status_code == 200, late_failure.json()
+    assert late_failure.json()["data"]["status"] == "duplicate"
+    assert seeded.scalar("SELECT count(*) FROM billing_payments") == 1
+    assert (
+        seeded.scalar(
+            "SELECT status FROM billing_subscriptions WHERE id = :sid",
+            sid=pending["subscription_id"],
+        )
+        == "ACTIVE"
+    )
+    assert (
+        seeded.scalar(
+            "SELECT status FROM billing_invoices WHERE id = :iid", iid=invoice["invoice_id"]
+        )
+        == "PAID"
+    )
+    detail = seeded.client.get(
+        f"/api/v1/payments/invoices/{invoice['invoice_id']}", headers=actor["headers"]
+    )
+    assert detail.status_code == 200
+    assert len(detail.json()["data"]["payments"]) == 1

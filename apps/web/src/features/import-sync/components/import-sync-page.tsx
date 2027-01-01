@@ -11,7 +11,10 @@ import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/com
 import { Input } from '@/components/ui/input'
 import { Label } from '@/components/ui/label'
 import { Textarea } from '@/components/ui/textarea'
-import { useCurrentWorkspace, useIdempotencyKeyStore } from '@/features/workspace/hooks/use-workspace'
+import {
+  useCurrentWorkspace,
+  useIdempotencyKeyStore,
+} from '@/features/workspace/hooks/use-workspace'
 
 import { useImportList, usePreviewImport } from '../hooks/use-import-sync'
 import {
@@ -41,12 +44,19 @@ export function ImportSyncPage() {
 
   async function handlePreview() {
     if (!slug) return
-    const parsed = parseCsv(csv.trim() || SAMPLE_CSV)
+    setPreview(null)
+    let parsed
+    try {
+      parsed = parseCsv(csv.trim())
+    } catch (cause) {
+      setError(cause instanceof Error ? cause.message : 'CSV tidak valid.')
+      return
+    }
     if (parsed.rows.length === 0) {
       setError('Berkas CSV kosong atau tidak terbaca.')
       return
     }
-    const signature = `preview:${sourceName}:${csv.length}`
+    const signature = JSON.stringify([slug, sourceName, csv])
     const key = getKey(signature)
     setError(null)
     try {
@@ -61,7 +71,6 @@ export function ImportSyncPage() {
       clearKey(signature)
       setPreview(result)
     } catch (cause) {
-      clearKey(signature)
       setError(cause instanceof Error ? cause.message : 'Pratinjau gagal.')
     }
   }
@@ -90,7 +99,11 @@ export function ImportSyncPage() {
             <Input
               id="source-name"
               value={sourceName}
-              onChange={(event) => setSourceName(event.target.value)}
+              disabled={previewMutation.isPending}
+              onChange={(event) => {
+                setPreview(null)
+                setSourceName(event.target.value)
+              }}
               maxLength={200}
             />
           </div>
@@ -99,7 +112,11 @@ export function ImportSyncPage() {
             <Textarea
               id="csv-input"
               value={csv}
-              onChange={(event) => setCsv(event.target.value)}
+              disabled={previewMutation.isPending}
+              onChange={(event) => {
+                setPreview(null)
+                setCsv(event.target.value)
+              }}
               placeholder={SAMPLE_CSV}
               className="min-h-36 font-mono text-xs"
             />
@@ -150,7 +167,11 @@ export function ImportSyncPage() {
                         {formatRowError(code)}
                       </Badge>
                     ))}
-                    <Badge variant={row.state === 'valid' || row.state === 'applied' ? 'default' : 'secondary'}>
+                    <Badge
+                      variant={
+                        row.state === 'valid' || row.state === 'applied' ? 'default' : 'secondary'
+                      }
+                    >
                       {row.state}
                     </Badge>
                   </span>
@@ -159,7 +180,9 @@ export function ImportSyncPage() {
             </div>
             {preview.status === 'validated' ? (
               <Button asChild size="sm" className="h-9 rounded-lg px-4">
-                <Link href={`/imports/${preview.import_id}/confirm`}>Konfirmasi impor sebagian</Link>
+                <Link href={`/imports/${preview.import_id}/confirm`}>
+                  Konfirmasi impor sebagian
+                </Link>
               </Button>
             ) : null}
           </CardContent>
