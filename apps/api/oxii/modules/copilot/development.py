@@ -1,5 +1,6 @@
-from collections.abc import Awaitable, Callable
+from collections.abc import Awaitable, Callable, Iterable
 from dataclasses import dataclass
+from datetime import UTC, datetime
 from typing import Literal
 from uuid import UUID, uuid5
 
@@ -10,8 +11,11 @@ from oxii.core.errors import ForbiddenError
 from oxii.core.security import Identity
 from oxii.infrastructure.llm.base import ReasoningProvider
 from oxii.modules.accounts.models import Tenant, User
+from oxii.modules.billing import repository
+from oxii.modules.billing.schemas import PlanEntitlement, PlanRevision
 from oxii.modules.copilot.access import require_processing
 from oxii.modules.orchestration.context import (
+    AI_RUN_ACTION,
     AccountSnapshot,
     AgentExecutionContext,
     BusinessSnapshot,
@@ -25,11 +29,52 @@ from oxii.modules.orchestration.usage import Reservation, UsageOperation
 from oxii.modules.workspace.operations import Context
 
 
+@dataclass(frozen=True, slots=True)
+class PlanGrant:
+    feature_code: str
+    limit: int | None
+    window: str
+
+
+def resolve_entitlement(
+    revisions: Iterable[PlanRevision], plan_code: str, now: datetime
+) -> PlanEntitlement:
+    current = [
+        revision
+        for revision in revisions
+        if revision.plan.code == plan_code
+        and revision.plan.status == "ACTIVE"
+        and revision.plan.effective_at <= now
+    ]
+    if not current:
+        raise ForbiddenError()
+    for entitlement in max(current, key=lambda revision: revision.version).plan.entitlements:
+        if entitlement.feature_code == AI_RUN_ACTION and entitlement.enabled:
+            return entitlement
+    raise ForbiddenError()
+
+
+def usage_window(now: datetime, reset_policy: str) -> str:
+    utc_now = now.astimezone(UTC)
+    if reset_policy == "MONTHLY":
+        return f"{utc_now.year:04d}-{utc_now.month:02d}"
+    return utc_now.date().isoformat()
+
+
+def plan_grant(revisions: Iterable[PlanRevision], plan_code: str, now: datetime) -> PlanGrant:
+    entitlement = resolve_entitlement(revisions, plan_code, now)
+    return PlanGrant(
+        feature_code=entitlement.feature_code,
+        limit=int(entitlement.quota_limit) if entitlement.quota_limit is not None else None,
+        window=usage_window(now, entitlement.reset_policy),
+    )
+
+
 @dataclass(frozen=True)
 class DevelopmentMeter:
     factory: async_sessionmaker[AsyncSession]
     slug: str
-    daily_limit: int
+    plan_code: str
 
     async def scope(self, db: AsyncSession, tenant: UUID, account: UUID) -> Context:
         await db.execute(select(func.set_config("app.tenant_id", str(tenant), True)))
@@ -47,13 +92,16 @@ class DevelopmentMeter:
             )
             .with_for_update()
         )
-        if row is None or not self.slug or self.daily_limit <= 0:
+        if row is None or not self.slug:
             raise ForbiddenError()
         now = (await db.execute(select(func.clock_timestamp()))).scalar_one()
         return Context(db, Identity(account, tenant, row.email, row.role), now)
 
-    async def used(self, ctx: Context) -> int:
-        return len(await ctx.find("development_ai_usage", day=ctx.now.date().isoformat()))
+    async def grant(self, ctx: Context) -> PlanGrant:
+        return plan_grant(await repository.catalog(ctx.db, ctx.now), self.plan_code, ctx.now)
+
+    async def used(self, ctx: Context, window: str) -> int:
+        return len(await ctx.find("development_ai_usage", period=window))
 
     def resolver(
         self, provider: ReasoningProvider
@@ -62,6 +110,7 @@ class DevelopmentMeter:
             async with self.factory.begin() as db:
                 ctx = await self.scope(db, job.tenant_id, job.user_id)
                 await require_processing(ctx)
+                grant = await self.grant(ctx)
                 return await resolve_context(
                     provider=provider,
                     authenticated_user_id=job.user_id,
@@ -70,9 +119,9 @@ class DevelopmentMeter:
                     account=AccountSnapshot(job.user_id, "USER", "ACTIVE"),
                     business=BusinessSnapshot(job.tenant_id, job.tenant_id, job.user_id, self.slug),
                     subscription=SubscriptionSnapshot(job.tenant_id, "TRIALING"),
-                    entitlements=["ai.run"],
-                    quota=UsageQuota(await self.used(ctx), self.daily_limit),
-                    policy=ExecutionPolicy(frozenset({"ai.run"})),
+                    entitlements=[grant.feature_code],
+                    quota=UsageQuota(await self.used(ctx, grant.window), grant.limit),
+                    policy=ExecutionPolicy(frozenset({grant.feature_code})),
                     correlation_id=f"development:{job.job_id}",
                 )
 
@@ -83,9 +132,12 @@ class DevelopmentMeter:
         async with self.factory.begin() as db:
             ctx = await self.scope(db, operation.business_id, operation.account_id)
             await require_processing(ctx)
+            grant = await self.grant(ctx)
             if await ctx.lookup("development_ai_usage", key):
                 return Reservation(operation, key, "DUPLICATE")
-            if operation.quantity != 1 or await self.used(ctx) >= self.daily_limit:
+            if operation.quantity != 1 or (
+                grant.limit is not None and await self.used(ctx, grant.window) >= grant.limit
+            ):
                 return Reservation(operation, key, "REJECTED")
             await ctx.put(
                 "development_ai_usage",
@@ -93,6 +145,7 @@ class DevelopmentMeter:
                 {
                     "account": str(operation.account_id),
                     "day": ctx.now.date().isoformat(),
+                    "period": grant.window,
                     "status": "RESERVED",
                     "operation": operation.operation_id,
                 },

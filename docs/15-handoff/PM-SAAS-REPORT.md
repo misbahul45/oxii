@@ -33,11 +33,11 @@ Setiap nama uji di bawah merujuk ke `apps/api/tests/unit/test_<nama>.py`. Uji `b
 
 ## Handoff penyedia
 
-- D1, FG-02 dan FG-04. Kirim identitas terverifikasi, pemilik tunggal, status aktif dan pemetaan ID bisnis ke tenant fisik. `business_slug` hanya untuk adapter internal selama kompatibilitas. Hapus ketergantungan pada membership sebelum cutover. Verifikasi pemutusan sesi, RLS dua akun dan karantina konflik.
-- D3, FG-37. Sediakan keputusan entitlement `ai.run`, status langganan dan reservasi atomik per operasi. Snapshot kuota lokal tidak menggantikan reservasi produksi. Uji retry dan dua permintaan serentak.
+- D1, FG-02 dan FG-04. Terkirim: identitas terverifikasi, pemilik tunggal, sesi platform terisolasi (PR #5 dan #7 pada master). Fixture uji PM sudah mengikuti kontrak: akun ADMIN di tenant platform, skenario USER memakai membership dan kepemilikan terverifikasi. Regresi silang pada tes eksekusi harga diperbaiki di sisi tes tanpa melemahkan pemeriksaan.
+- D3, FG-37. Keputusan entitlement `ai.run` tersedia via katalog plan (PR #6). Status langganan dan reservasi atomik diimplementasikan PM atas izin owner (TASK-SUB-001, TASK-MTR-001): `billing_subscriptions` dan `billing_usage_records`, periode aktif tidak bertumpuk, retry dihitung sekali, konkurensi terbukti 1 RESERVED dari 8 permintaan paralel terhadap kuota 1. Sisa: sisi web billing, callback pembayaran (PAY-001), penjadwalan expire.
 - D2, FG-17 dan FG-24. Buktikan periode omzet, versi sumber dan outcome selesai sebelum menerima sinyal atau hipotesis.
 - D1, FG-22 dan FG-34. Sediakan keputusan USER terikat hash, versi payload, kebijakan dan autentikasi ulang sesuai risiko. Referensi pada job saja tidak mengizinkan efek. Gerbang eksekusi lama masih memerlukan penyetuju berbeda.
-- PM. JobService meneruskan resolver opsional ke LangGraph. Hubungkan implementasi penyedia ke konfigurasi aplikasi dan gateway setelah kontrak tersedia. Tanpa resolver, graph menolak model eksternal. Mock eksplisit hanya membuktikan jalur simulasi. Gateway menyiapkan perintah tanpa mengirim efek. API lama masih menggunakan slug dan verifikasi membership. Tidak ada fallback fixture produksi.
+- PM. Resolver produksi kini berbasis langganan: `SubscriptionMeter` membaca hak langganan, entitlement, dan agregat kuota dari modul billing; `UsageMeter` billing menjadi penyedia reservasi produksi. Jalur development tetap `DevelopmentMeter` berbasis plan dengan `DEVELOPMENT_AI_PLAN_CODE`. Embedding nyata `text-embedding-3-small` 1024 dimensi terverifikasi live untuk indexing dan retrieval hybrid. Rincian di [PM-EVIDENCE-V4](../11-engineering-loop/PM-EVIDENCE-V4.md).
 
 ## Bukti historis sebelum pemeriksaan V3
 

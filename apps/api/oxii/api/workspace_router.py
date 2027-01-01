@@ -79,11 +79,14 @@ class Operation:
         self.factory = factory
         self.key = key
         self.request_id = get_request_id(request.scope)
+        self.embedding_provider = getattr(request.app.state, "embedding_provider", None)
 
     async def run(self, command: Command) -> Response:
         try:
             async with self.factory.begin() as db:
-                result = await perform(db, self.actor, command, self.key)
+                result = await perform(
+                    db, self.actor, command, self.key, embedder=self.embedding_provider
+                )
         except ValueError as exc:
             raise AppError(ErrorCode.EXECUTION_CONFLICT, str(exc), 409) from exc
         except ProviderError as exc:

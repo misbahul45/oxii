@@ -1,21 +1,42 @@
 import hashlib
-from datetime import UTC, datetime
-from uuid import UUID
+from calendar import monthrange
+from dataclasses import dataclass
+from datetime import UTC, datetime, timedelta
+from typing import Literal
+from uuid import UUID, uuid4
 
 from sqlalchemy.ext.asyncio import AsyncSession, async_sessionmaker
 
-from oxii.core.errors import AppError, ErrorCode, IdempotencyConflictError, VersionConflictError
+from oxii.core.errors import (
+    AppError,
+    ConfigError,
+    ErrorCode,
+    IdempotencyConflictError,
+    NotFoundError,
+    VersionConflictError,
+)
 from oxii.core.security import Identity
 from oxii.modules.billing import repository
-from oxii.modules.billing.models import PlanRecord
+from oxii.modules.billing.models import PlanRecord, SubscriptionRecord, UsageRecord
 from oxii.modules.billing.schemas import (
+    CurrentSubscription,
+    FinishUsageRequest,
     Plan,
     PlanCatalog,
     PlanChange,
+    PlanEntitlement,
     PlanEntry,
     PlanHistory,
     PlanRevision,
+    QuotaView,
+    ReservationView,
+    SubscriptionRequest,
+    SubscriptionResult,
+    SubscriptionView,
+    UsageRecordView,
+    UsageRequest,
 )
+from oxii.modules.orchestration.usage import Reservation, UsageOperation
 
 
 def revise(plan: Plan, change: PlanChange, now: datetime) -> Plan:
@@ -92,3 +113,603 @@ class PlanService:
             )
             db.add(record)
             return repository.revision(record)
+
+
+SUBSCRIPTION_TRANSITIONS: dict[str, frozenset[str]] = {
+    "TRIALING": frozenset({"CANCELED", "EXPIRED"}),
+    "PENDING_PAYMENT": frozenset({"ACTIVE", "PAST_DUE", "CANCELED", "EXPIRED"}),
+    "ACTIVE": frozenset({"PAST_DUE", "CANCELED", "EXPIRED"}),
+    "PAST_DUE": frozenset({"ACTIVE", "CANCELED", "EXPIRED"}),
+    "CANCELED": frozenset({"EXPIRED"}),
+    "EXPIRED": frozenset(),
+}
+
+
+def can_transition(current: str, target: str) -> bool:
+    return target in SUBSCRIPTION_TRANSITIONS.get(current, frozenset())
+
+
+def overlaps(start_a: datetime, end_a: datetime, start_b: datetime, end_b: datetime) -> bool:
+    return start_a < end_b and start_b < end_a
+
+
+def month_window(now: datetime) -> tuple[datetime, datetime]:
+    if now.tzinfo is None or now.utcoffset() is None:
+        raise ValueError("The reset window requires an aware timestamp")
+    moment = now.astimezone(UTC)
+    start = moment.replace(day=1, hour=0, minute=0, second=0, microsecond=0)
+    if start.month == 12:
+        return start, start.replace(year=start.year + 1, month=1)
+    return start, start.replace(month=start.month + 1)
+
+
+def add_months(moment: datetime, months: int) -> datetime:
+    total = moment.year * 12 + (moment.month - 1) + months
+    year, month_index = divmod(total, 12)
+    month = month_index + 1
+    day = min(moment.day, monthrange(year, month)[1])
+    return moment.replace(year=year, month=month, day=day)
+
+
+def metering_window(
+    entitlement: PlanEntitlement, period_start: datetime, period_end: datetime, now: datetime
+) -> tuple[datetime, datetime] | None:
+    if entitlement.reset_policy == "MONTHLY":
+        return month_window(now)
+    if entitlement.quota_limit is None or entitlement.reset_policy == "BILLING_PERIOD":
+        return period_start, period_end
+    return None
+
+
+def remaining(limit: int | None, used: int) -> int | None:
+    if limit is None:
+        return None
+    return max(0, limit - used)
+
+
+def entitlement_for_metric(plan: Plan, metric_code: str) -> PlanEntitlement | None:
+    for entitlement in plan.entitlements:
+        if entitlement.metric_code == metric_code:
+            return entitlement
+    return None
+
+
+def subscription_view(record: SubscriptionRecord) -> SubscriptionView:
+    return SubscriptionView(
+        subscription_id=record.id,
+        status=record.status,
+        plan_id=record.plan_id,
+        plan_version=record.plan_version,
+        version=record.version,
+        period_start=record.period_start,
+        period_end=record.period_end,
+        reason=record.reason,
+        created_at=record.created_at,
+        updated_at=record.updated_at,
+    )
+
+
+async def ensure_trial(
+    db: AsyncSession,
+    business_id: UUID,
+    now: datetime,
+    *,
+    actor_account_id: UUID | None = None,
+    key_hash: str | None = None,
+    request_hash: str | None = None,
+    request_id: str = "system-provisioning",
+    reason: str = "Trial provisioned",
+) -> SubscriptionRecord:
+    latest = await repository.latest_subscription(db, business_id)
+    if latest is not None:
+        return latest
+    trial = await repository.current_plan_by_code(db, "TRIAL", now)
+    plan = Plan.model_validate(trial.snapshot)
+    if plan.trial_duration_days < 1:
+        raise ConfigError("The trial plan has no trial duration")
+    period_end = now + timedelta(days=plan.trial_duration_days)
+    conflicts = await repository.overlapping_active_subscriptions(db, business_id, now, period_end)
+    if conflicts:
+        raise VersionConflictError("The subscription period overlaps an active period")
+    record = SubscriptionRecord(
+        id=uuid4(),
+        business_id=business_id,
+        plan_id=plan.plan_id,
+        plan_version=trial.version,
+        status="TRIALING",
+        version=1,
+        period_start=now,
+        period_end=period_end,
+        actor_account_id=actor_account_id,
+        reason=reason,
+        request_id=request_id,
+        key_hash=key_hash,
+        request_hash=request_hash,
+    )
+    db.add(record)
+    return record
+
+
+async def ensure_trial_for_business(
+    factory: async_sessionmaker[AsyncSession], business_id: UUID
+) -> SubscriptionRecord:
+    async with factory.begin() as db:
+        now = datetime.now(UTC)
+        await repository.lock_business(db, business_id)
+        return await ensure_trial(db, business_id, now)
+
+
+async def _apply_transition(
+    db: AsyncSession,
+    business_id: UUID,
+    subscription_id: UUID,
+    expected_version: int,
+    target: str,
+    reason: str,
+    *,
+    period_must_be_current: bool = False,
+    period_must_have_ended: bool = False,
+) -> SubscriptionRecord:
+    await repository.lock_business(db, business_id)
+    row = await repository.subscription_by_id(db, business_id, subscription_id, lock=True)
+    if row is None:
+        raise NotFoundError()
+    now = datetime.now(UTC)
+    if row.status == target:
+        return row
+    if not can_transition(row.status, target):
+        raise VersionConflictError(f"The subscription cannot move from {row.status} to {target}")
+    if row.version != expected_version:
+        raise VersionConflictError(f"Reload the subscription at version {row.version}")
+    if period_must_be_current and row.period_end <= now:
+        raise VersionConflictError("The paid period has already ended")
+    if period_must_have_ended and row.period_end > now:
+        raise VersionConflictError("The period has not ended yet")
+    row.status = target
+    row.version += 1
+    row.reason = reason
+    return row
+
+
+async def verify_payment(
+    factory: async_sessionmaker[AsyncSession],
+    business_id: UUID,
+    subscription_id: UUID,
+    expected_version: int,
+) -> SubscriptionRecord:
+    async with factory.begin() as db:
+        return await _apply_transition(
+            db, business_id, subscription_id, expected_version, "ACTIVE", "Payment verified"
+        )
+
+
+async def fail_payment(
+    factory: async_sessionmaker[AsyncSession],
+    business_id: UUID,
+    subscription_id: UUID,
+    expected_version: int,
+) -> SubscriptionRecord:
+    async with factory.begin() as db:
+        return await _apply_transition(
+            db, business_id, subscription_id, expected_version, "PAST_DUE", "Payment failed"
+        )
+
+
+async def recover_payment(
+    factory: async_sessionmaker[AsyncSession],
+    business_id: UUID,
+    subscription_id: UUID,
+    expected_version: int,
+) -> SubscriptionRecord:
+    async with factory.begin() as db:
+        return await _apply_transition(
+            db,
+            business_id,
+            subscription_id,
+            expected_version,
+            "ACTIVE",
+            "Payment recovered",
+            period_must_be_current=True,
+        )
+
+
+async def cancel_subscription(
+    factory: async_sessionmaker[AsyncSession],
+    business_id: UUID,
+    subscription_id: UUID,
+    expected_version: int,
+) -> SubscriptionRecord:
+    async with factory.begin() as db:
+        return await _apply_transition(
+            db, business_id, subscription_id, expected_version, "CANCELED", "Cancellation"
+        )
+
+
+async def expire_subscription(
+    factory: async_sessionmaker[AsyncSession],
+    business_id: UUID,
+    subscription_id: UUID,
+    expected_version: int,
+) -> SubscriptionRecord:
+    async with factory.begin() as db:
+        return await _apply_transition(
+            db,
+            business_id,
+            subscription_id,
+            expected_version,
+            "EXPIRED",
+            "The period ended",
+            period_must_have_ended=True,
+        )
+
+
+class SubscriptionService:
+    def __init__(self, factory: async_sessionmaker[AsyncSession], actor: Identity) -> None:
+        self.factory = factory
+        self.actor = actor
+
+    async def _live_result(
+        self, db: AsyncSession, business_id: UUID, now: datetime
+    ) -> SubscriptionResult:
+        current = await repository.current_subscription(db, business_id, now)
+        row = current
+        if row is None:
+            row = await repository.latest_subscription(db, business_id)
+        if row is None:
+            raise NotFoundError()
+        scheduled = await repository.scheduled_subscription(db, business_id, now)
+        return SubscriptionResult(
+            subscription=subscription_view(row),
+            scheduled=subscription_view(scheduled) if scheduled is not None else None,
+        )
+
+    async def current(self) -> CurrentSubscription:
+        async with self.factory.begin() as db:
+            business_id = await repository.require_business(db, self.actor)
+            now = datetime.now(UTC)
+            row = await repository.current_subscription(db, business_id, now)
+            if row is None:
+                raise NotFoundError()
+            plan = await self._plan_for(db, row)
+            scheduled = await repository.scheduled_subscription(db, business_id, now)
+            quota = await self._quota_views(db, business_id, row, plan, now)
+            return CurrentSubscription(
+                subscription=subscription_view(row),
+                plan=plan,
+                quota=quota,
+                scheduled=subscription_view(scheduled) if scheduled is not None else None,
+            )
+
+    async def _plan_for(self, db: AsyncSession, row: SubscriptionRecord) -> Plan:
+        record = await repository.plan_revision(db, row.plan_id, row.plan_version)
+        return Plan.model_validate(record.snapshot)
+
+    async def _quota_views(
+        self,
+        db: AsyncSession,
+        business_id: UUID,
+        row: SubscriptionRecord,
+        plan: Plan,
+        now: datetime,
+    ) -> list[QuotaView]:
+        views: list[QuotaView] = []
+        for entitlement in plan.entitlements:
+            if entitlement.metric_code is None or not entitlement.enabled:
+                continue
+            window = metering_window(entitlement, row.period_start, row.period_end, now)
+            if window is None:
+                continue
+            used = await repository.usage_total(db, business_id, entitlement.metric_code, window[0])
+            limit = int(entitlement.quota_limit) if entitlement.quota_limit else None
+            views.append(
+                QuotaView(
+                    metric_code=entitlement.metric_code,
+                    used=used,
+                    limit=limit,
+                    remaining=remaining(limit, used),
+                    window_start=window[0],
+                    window_end=window[1],
+                )
+            )
+        return views
+
+    async def submit(
+        self, request: SubscriptionRequest, key: str, request_id: str
+    ) -> SubscriptionResult:
+        key_hash = hashlib.sha256(key.encode()).hexdigest()
+        request_hash = hashlib.sha256(request.model_dump_json().encode()).hexdigest()
+        async with self.factory.begin() as db:
+            business_id = await repository.require_business(db, self.actor)
+            saved = await repository.subscription_replay(db, self.actor.user_id, key_hash)
+            if saved is not None:
+                await repository.lock_live_session(db, self.actor)
+                if saved.request_hash != request_hash:
+                    raise IdempotencyConflictError()
+                now = datetime.now(UTC)
+                return await self._live_result(db, business_id, now)
+            now = datetime.now(UTC)
+            await repository.lock_business(db, business_id)
+            current = await repository.current_subscription(db, business_id, now)
+            scheduled = await repository.scheduled_subscription(db, business_id, now)
+            if request.plan_id is None:
+                await ensure_trial(
+                    db,
+                    business_id,
+                    now,
+                    actor_account_id=self.actor.user_id,
+                    key_hash=key_hash,
+                    request_hash=request_hash,
+                    request_id=request_id,
+                    reason="Trial started",
+                )
+            else:
+                plan_id = request.plan_id
+                plan_version = request.plan_version
+                expected_version = request.expected_version
+                if plan_version is None or expected_version is None:
+                    raise AppError(
+                        ErrorCode.VALIDATION_ERROR,
+                        "Provide plan_id, plan_version and expected_version together",
+                        422,
+                    )
+                if current is None:
+                    raise AppError(
+                        ErrorCode.VALIDATION_ERROR, "The business has no subscription", 422
+                    )
+                if current.version != expected_version:
+                    raise VersionConflictError(
+                        f"Reload the subscription at version {current.version}"
+                    )
+                record = await repository.plan_revision(db, plan_id, plan_version)
+                latest = await repository.current_plan_revision(db, plan_id, now)
+                if latest.version != plan_version or record.effective_at > now:
+                    raise VersionConflictError(f"Reload the plan at version {latest.version}")
+                plan = Plan.model_validate(record.snapshot)
+                if plan.code == "TRIAL":
+                    raise AppError(ErrorCode.VALIDATION_ERROR, "Choose a paid plan", 422)
+                if plan.status != "ACTIVE":
+                    raise AppError(ErrorCode.VALIDATION_ERROR, "Choose an active plan", 422)
+                months = 12 if plan.billing_interval == "YEARLY" else 1
+                if current.status == "TRIALING":
+                    if scheduled is not None:
+                        raise VersionConflictError("A plan change is already scheduled")
+                    conflicts = await repository.overlapping_active_subscriptions(
+                        db, business_id, now, add_months(now, months), exclude_id=current.id
+                    )
+                    if conflicts:
+                        raise VersionConflictError(
+                            "The subscription period overlaps an active period"
+                        )
+                    current.status = "EXPIRED"
+                    current.period_end = now
+                    current.version += 1
+                    current.reason = f"Checkout to {plan.code}"
+                    db.add(
+                        SubscriptionRecord(
+                            id=uuid4(),
+                            business_id=business_id,
+                            plan_id=plan.plan_id,
+                            plan_version=plan_version,
+                            status="PENDING_PAYMENT",
+                            version=1,
+                            period_start=now,
+                            period_end=add_months(now, months),
+                            actor_account_id=self.actor.user_id,
+                            reason=f"Checkout to {plan.code}",
+                            request_id=request_id,
+                            key_hash=key_hash,
+                            request_hash=request_hash,
+                        )
+                    )
+                elif current.status in ("ACTIVE", "PAST_DUE"):
+                    if scheduled is not None:
+                        raise VersionConflictError("A plan change is already scheduled")
+                    period_start = current.period_end
+                    conflicts = await repository.overlapping_active_subscriptions(
+                        db, business_id, period_start, add_months(period_start, months)
+                    )
+                    if conflicts:
+                        raise VersionConflictError(
+                            "The subscription period overlaps an active period"
+                        )
+                    db.add(
+                        SubscriptionRecord(
+                            id=uuid4(),
+                            business_id=business_id,
+                            plan_id=plan.plan_id,
+                            plan_version=plan_version,
+                            status="PENDING_PAYMENT",
+                            version=1,
+                            period_start=period_start,
+                            period_end=add_months(period_start, months),
+                            actor_account_id=self.actor.user_id,
+                            reason=f"Plan change to {plan.code}",
+                            request_id=request_id,
+                            key_hash=key_hash,
+                            request_hash=request_hash,
+                        )
+                    )
+                else:
+                    raise VersionConflictError(f"The subscription is {current.status}")
+            return await self._live_result(db, business_id, now)
+
+
+@dataclass(frozen=True, slots=True)
+class ReserveOutcome:
+    reservation: Reservation
+    reason: str
+    quota: QuotaView | None
+
+
+def _rejected(operation: UsageOperation, reason: str, quota: QuotaView | None) -> ReserveOutcome:
+    return ReserveOutcome(Reservation(operation, uuid4(), "REJECTED"), reason, quota)
+
+
+async def _reserve(
+    db: AsyncSession, operation: UsageOperation, *, request_hash: str | None = None
+) -> ReserveOutcome:
+    now = datetime.now(UTC)
+    rights = await repository.rights_subscription(db, operation.business_id, now, lock=True)
+    existing = await repository.usage_by_operation(
+        db, operation.business_id, operation.operation_id
+    )
+    if existing is not None:
+        if request_hash is not None and existing.request_hash != request_hash:
+            raise IdempotencyConflictError()
+        return ReserveOutcome(Reservation(operation, existing.id, "DUPLICATE"), "", None)
+    if rights is None:
+        return _rejected(operation, "NO_ACTIVE_SUBSCRIPTION", None)
+    user_active, tenant_active = await repository.usage_account_scope(
+        db, operation.business_id, operation.account_id
+    )
+    if not user_active or not tenant_active:
+        return _rejected(operation, "NO_ACTIVE_SUBSCRIPTION", None)
+    plan = Plan.model_validate(
+        (await repository.plan_revision(db, rights.plan_id, rights.plan_version)).snapshot
+    )
+    entitlement = entitlement_for_metric(plan, operation.metric_code)
+    if entitlement is None or not entitlement.enabled:
+        return _rejected(operation, "ENTITLEMENT_DISABLED", None)
+    window = metering_window(entitlement, rights.period_start, rights.period_end, now)
+    if window is None:
+        return _rejected(operation, "UNSUPPORTED_RESET_POLICY", None)
+    used = await repository.usage_total(db, operation.business_id, operation.metric_code, window[0])
+    limit = int(entitlement.quota_limit) if entitlement.quota_limit else None
+    quota = QuotaView(
+        metric_code=operation.metric_code,
+        used=used,
+        limit=limit,
+        remaining=remaining(limit, used),
+        window_start=window[0],
+        window_end=window[1],
+    )
+    if limit is not None and used + operation.quantity > limit:
+        return _rejected(operation, "QUOTA_EXHAUSTED", quota)
+    record = UsageRecord(
+        id=uuid4(),
+        business_id=operation.business_id,
+        account_id=operation.account_id,
+        metric_code=operation.metric_code,
+        operation_id=operation.operation_id,
+        quantity=operation.quantity,
+        status="RESERVED",
+        period_start=window[0],
+        request_hash=request_hash,
+    )
+    db.add(record)
+    booked = QuotaView(
+        metric_code=operation.metric_code,
+        used=used + operation.quantity,
+        limit=limit,
+        remaining=remaining(limit, used + operation.quantity),
+        window_start=window[0],
+        window_end=window[1],
+    )
+    return ReserveOutcome(Reservation(operation, record.id, "RESERVED"), "", booked)
+
+
+async def reserve_operation(
+    factory: async_sessionmaker[AsyncSession],
+    operation: UsageOperation,
+    *,
+    request_hash: str | None = None,
+) -> ReserveOutcome:
+    if operation.quantity < 1:
+        return _rejected(operation, "INVALID_QUANTITY", None)
+    if not operation.operation_id or len(operation.operation_id) > 200:
+        raise AppError(
+            ErrorCode.VALIDATION_ERROR, "The operation id must be 1 to 200 characters", 422
+        )
+    async with factory.begin() as db:
+        return await _reserve(db, operation, request_hash=request_hash)
+
+
+def _apply_finish(record: UsageRecord, outcome: Literal["COMMITTED", "FAILED"]) -> bool:
+    if record.status != "RESERVED":
+        return record.status == outcome
+    record.status = outcome
+    return True
+
+
+async def finish_operation(
+    factory: async_sessionmaker[AsyncSession],
+    reservation: Reservation,
+    outcome: Literal["COMMITTED", "FAILED"],
+) -> bool:
+    operation = reservation.operation
+    async with factory.begin() as db:
+        record = await repository.usage_by_reservation(
+            db, operation.business_id, reservation.reservation_id, lock=True
+        )
+        if (
+            record is None
+            or record.operation_id != operation.operation_id
+            or record.metric_code != operation.metric_code
+            or record.quantity != operation.quantity
+            or record.account_id != operation.account_id
+        ):
+            return False
+        return _apply_finish(record, outcome)
+
+
+class UsageMeter:
+    def __init__(self, factory: async_sessionmaker[AsyncSession]) -> None:
+        self.factory = factory
+
+    async def reserve(self, operation: UsageOperation) -> Reservation:
+        outcome = await reserve_operation(self.factory, operation)
+        return outcome.reservation
+
+    async def finish(
+        self, reservation: Reservation, outcome: Literal["COMMITTED", "FAILED"]
+    ) -> bool:
+        return await finish_operation(self.factory, reservation, outcome)
+
+
+class UsageService:
+    def __init__(self, factory: async_sessionmaker[AsyncSession], actor: Identity) -> None:
+        self.factory = factory
+        self.actor = actor
+
+    async def submit(self, request: UsageRequest, key: str, request_id: str) -> ReservationView:
+        request_hash = hashlib.sha256(request.model_dump_json().encode()).hexdigest()
+        async with self.factory.begin() as db:
+            business_id = await repository.require_business(db, self.actor)
+            operation = UsageOperation(
+                business_id=business_id,
+                account_id=self.actor.user_id,
+                operation_id=key,
+                correlation_id=request_id,
+                metric_code=request.metric_code,
+                quantity=request.quantity,
+            )
+            outcome = await _reserve(db, operation, request_hash=request_hash)
+        return ReservationView(
+            reservation_id=outcome.reservation.reservation_id,
+            status=outcome.reservation.status,
+            reason=outcome.reason,
+            operation_id=operation.operation_id,
+            metric_code=operation.metric_code,
+            quantity=operation.quantity,
+            quota=outcome.quota,
+        )
+
+    async def finish(self, reservation_id: UUID, request: FinishUsageRequest) -> UsageRecordView:
+        async with self.factory.begin() as db:
+            business_id = await repository.require_business(db, self.actor)
+            record = await repository.usage_by_reservation(
+                db, business_id, reservation_id, lock=True
+            )
+            if record is None:
+                raise NotFoundError()
+            if not _apply_finish(record, request.outcome):
+                raise AppError(
+                    ErrorCode.EXECUTION_CONFLICT,
+                    "The reservation is already finished with a different outcome",
+                    409,
+                )
+            return UsageRecordView(
+                reservation_id=record.id,
+                status=record.status,
+                recorded=True,
+            )

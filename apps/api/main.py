@@ -22,9 +22,11 @@ from oxii.api.settings_security_router import (
     settings_consent_router,
     settings_security_router,
 )
+from oxii.api.subscriptions_router import router as subscriptions_router
 from oxii.api.system_router import ready_check
 from oxii.api.system_router import router as system_router
 from oxii.api.team_router import router as team_router
+from oxii.api.usage_router import router as usage_router
 from oxii.api.workspaces_router import workspace_router as fg04_workspace_router
 from oxii.api.workspaces_router import workspaces_router
 from oxii.core.config import AppEnv, get_settings
@@ -48,22 +50,33 @@ async def lifespan(app: FastAPI) -> Any:
     # Configure structured logging
     configure_logging(settings)
 
-    if (
-        settings.app_env == AppEnv.DEVELOPMENT
-        and settings.development_ai_workspace
-        and settings.development_ai_daily_limit > 0
-        and settings.llm_provider.value == "openai"
-    ):
+    if settings.llm_provider.value == "openai":
         from oxii.core.database import create_engine, create_session_factory
-        from oxii.modules.copilot.development import DevelopmentMeter
 
-        meter = DevelopmentMeter(
-            create_session_factory(create_engine(settings)),
-            settings.development_ai_workspace,
-            settings.development_ai_daily_limit,
-        )
-        app.state.agent_context_factory = meter.resolver
-        app.state.ai_usage_provider = meter
+        ai_factory = create_session_factory(create_engine(settings))
+        if (
+            settings.app_env == AppEnv.DEVELOPMENT
+            and settings.development_ai_workspace
+            and settings.development_ai_plan_code
+        ):
+            from oxii.modules.copilot.development import DevelopmentMeter
+
+            meter = DevelopmentMeter(
+                ai_factory,
+                settings.development_ai_workspace,
+                settings.development_ai_plan_code,
+            )
+            app.state.agent_context_factory = meter.resolver
+            app.state.ai_usage_provider = meter
+        else:
+            from oxii.modules.billing.service import UsageMeter
+            from oxii.modules.copilot.subscription import SubscriptionMeter
+
+            app.state.agent_context_factory = SubscriptionMeter(ai_factory).resolver
+            app.state.ai_usage_provider = UsageMeter(ai_factory)
+    from oxii.infrastructure.llm.factory import create_embedding_provider
+
+    app.state.embedding_provider = create_embedding_provider(settings)
     logger.info("oxii_startup_complete")
     yield
     runner = getattr(app.state, "job_runner", None)
@@ -108,6 +121,8 @@ def create_app() -> FastAPI:
     app.include_router(chat_router, prefix="/api/v1")
     app.include_router(business_router, prefix="/api/v1")
     app.include_router(plans_router, prefix="/api/v1")
+    app.include_router(subscriptions_router, prefix="/api/v1")
+    app.include_router(usage_router, prefix="/api/v1")
     app.include_router(jobs_router, prefix="/api/v1/jobs", tags=["jobs"])
     app.include_router(internal_jobs_router, prefix="/internal/jobs")
     app.include_router(internal_jobs_router, prefix="/api/internal/jobs", include_in_schema=False)

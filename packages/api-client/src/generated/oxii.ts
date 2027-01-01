@@ -97,6 +97,180 @@ export interface AskReturns {
   workspace_slug: string;
 }
 
+export type PlanBillingInterval = typeof PlanBillingInterval[keyof typeof PlanBillingInterval];
+
+
+export const PlanBillingInterval = {
+  MONTHLY: 'MONTHLY',
+  YEARLY: 'YEARLY',
+} as const;
+
+export type PlanEntitlementResetPolicy = typeof PlanEntitlementResetPolicy[keyof typeof PlanEntitlementResetPolicy];
+
+
+export const PlanEntitlementResetPolicy = {
+  NEVER: 'NEVER',
+  BILLING_PERIOD: 'BILLING_PERIOD',
+  MONTHLY: 'MONTHLY',
+  YEARLY: 'YEARLY',
+} as const;
+
+export interface PlanEntitlement {
+  enabled: boolean;
+  /**
+     * @maxLength 80
+     * @pattern ^\S+$
+     */
+  feature_code: string;
+  metric_code: string | null;
+  quota_limit: string | null;
+  reset_policy: PlanEntitlementResetPolicy;
+}
+
+export interface PlanPrice {
+  /** @pattern ^(0|[1-9][0-9]{0,11})$ */
+  amount: string;
+  currency: 'IDR';
+}
+
+export type PlanStatus = typeof PlanStatus[keyof typeof PlanStatus];
+
+
+export const PlanStatus = {
+  ACTIVE: 'ACTIVE',
+  ARCHIVED: 'ARCHIVED',
+} as const;
+
+export interface Plan {
+  billing_interval: PlanBillingInterval;
+  /**
+     * @maxLength 80
+     * @pattern ^\S+$
+     */
+  code: string;
+  description: string;
+  effective_at: string;
+  entitlements: PlanEntitlement[];
+  name: string;
+  plan_id: string;
+  price: PlanPrice;
+  status: PlanStatus;
+  /** @minimum 0 */
+  trial_duration_days: number;
+}
+
+export interface QuotaView {
+  limit: number | null;
+  metric_code: string;
+  remaining: number | null;
+  used: number;
+  window_end: string;
+  window_start: string;
+}
+
+export type SubscriptionViewStatus = typeof SubscriptionViewStatus[keyof typeof SubscriptionViewStatus];
+
+
+export const SubscriptionViewStatus = {
+  TRIALING: 'TRIALING',
+  PENDING_PAYMENT: 'PENDING_PAYMENT',
+  ACTIVE: 'ACTIVE',
+  PAST_DUE: 'PAST_DUE',
+  CANCELED: 'CANCELED',
+  EXPIRED: 'EXPIRED',
+} as const;
+
+export interface SubscriptionView {
+  created_at: string;
+  period_end: string;
+  period_start: string;
+  plan_id: string;
+  plan_version: number;
+  reason: string;
+  status: SubscriptionViewStatus;
+  subscription_id: string;
+  updated_at: string;
+  version: number;
+}
+
+export interface CurrentSubscription {
+  plan: Plan;
+  quota: QuotaView[];
+  scheduled: SubscriptionView | null;
+  subscription: SubscriptionView;
+}
+
+export interface BillingResponseCurrentSubscription {
+  data: CurrentSubscription;
+  request_id: string;
+}
+
+export type ReservationViewReason = typeof ReservationViewReason[keyof typeof ReservationViewReason];
+
+
+export const ReservationViewReason = {
+  '': '',
+  NO_ACTIVE_SUBSCRIPTION: 'NO_ACTIVE_SUBSCRIPTION',
+  ENTITLEMENT_DISABLED: 'ENTITLEMENT_DISABLED',
+  UNSUPPORTED_RESET_POLICY: 'UNSUPPORTED_RESET_POLICY',
+  QUOTA_EXHAUSTED: 'QUOTA_EXHAUSTED',
+  INVALID_QUANTITY: 'INVALID_QUANTITY',
+} as const;
+
+export type ReservationViewStatus = typeof ReservationViewStatus[keyof typeof ReservationViewStatus];
+
+
+export const ReservationViewStatus = {
+  RESERVED: 'RESERVED',
+  DUPLICATE: 'DUPLICATE',
+  REJECTED: 'REJECTED',
+} as const;
+
+export interface ReservationView {
+  metric_code: string;
+  operation_id: string;
+  quantity: number;
+  quota: QuotaView | null;
+  reason: ReservationViewReason;
+  reservation_id: string;
+  status: ReservationViewStatus;
+}
+
+export interface BillingResponseReservationView {
+  data: ReservationView;
+  request_id: string;
+}
+
+export interface SubscriptionResult {
+  scheduled: SubscriptionView | null;
+  subscription: SubscriptionView;
+}
+
+export interface BillingResponseSubscriptionResult {
+  data: SubscriptionResult;
+  request_id: string;
+}
+
+export type UsageRecordViewStatus = typeof UsageRecordViewStatus[keyof typeof UsageRecordViewStatus];
+
+
+export const UsageRecordViewStatus = {
+  RESERVED: 'RESERVED',
+  COMMITTED: 'COMMITTED',
+  FAILED: 'FAILED',
+} as const;
+
+export interface UsageRecordView {
+  recorded: boolean;
+  reservation_id: string;
+  status: UsageRecordViewStatus;
+}
+
+export interface BillingResponseUsageRecordView {
+  data: UsageRecordView;
+  request_id: string;
+}
+
 export interface BodyUploadKnowledgeApiV1KnowledgeUploadsPost {
   document_id: string;
   file: Blob | File;
@@ -517,6 +691,18 @@ export interface FeedbackEdit {
   run_id: string;
 }
 
+export type FinishUsageRequestOutcome = typeof FinishUsageRequestOutcome[keyof typeof FinishUsageRequestOutcome];
+
+
+export const FinishUsageRequestOutcome = {
+  COMMITTED: 'COMMITTED',
+  FAILED: 'FAILED',
+} as const;
+
+export interface FinishUsageRequest {
+  outcome: FinishUsageRequestOutcome;
+}
+
 export interface GrantConsentRequest {
   /** @minimum 1 */
   expected_version: number;
@@ -826,68 +1012,6 @@ export interface PasswordResetResponse {
   request_id: string;
 }
 
-export type PlanBillingInterval = typeof PlanBillingInterval[keyof typeof PlanBillingInterval];
-
-
-export const PlanBillingInterval = {
-  MONTHLY: 'MONTHLY',
-  YEARLY: 'YEARLY',
-} as const;
-
-export type PlanStatus = typeof PlanStatus[keyof typeof PlanStatus];
-
-
-export const PlanStatus = {
-  ACTIVE: 'ACTIVE',
-  ARCHIVED: 'ARCHIVED',
-} as const;
-
-export type PlanEntitlementResetPolicy = typeof PlanEntitlementResetPolicy[keyof typeof PlanEntitlementResetPolicy];
-
-
-export const PlanEntitlementResetPolicy = {
-  NEVER: 'NEVER',
-  BILLING_PERIOD: 'BILLING_PERIOD',
-  MONTHLY: 'MONTHLY',
-  YEARLY: 'YEARLY',
-} as const;
-
-export interface PlanEntitlement {
-  enabled: boolean;
-  /**
-     * @maxLength 80
-     * @pattern ^\S+$
-     */
-  feature_code: string;
-  metric_code: string | null;
-  quota_limit: string | null;
-  reset_policy: PlanEntitlementResetPolicy;
-}
-
-export interface PlanPrice {
-  /** @pattern ^(0|[1-9][0-9]{0,11})$ */
-  amount: string;
-  currency: 'IDR';
-}
-
-export interface Plan {
-  billing_interval: PlanBillingInterval;
-  /**
-     * @maxLength 80
-     * @pattern ^\S+$
-     */
-  code: string;
-  description: string;
-  effective_at: string;
-  entitlements: PlanEntitlement[];
-  name: string;
-  plan_id: string;
-  price: PlanPrice;
-  status: PlanStatus;
-  /** @minimum 0 */
-  trial_duration_days: number;
-}
-
 export interface PlanRevision {
   actor_account_id: string | null;
   plan: Plan;
@@ -1159,6 +1283,12 @@ export interface SetPolicy {
   workspace_slug: string;
 }
 
+export interface SubscriptionRequest {
+  expected_version?: number | null;
+  plan_id?: string | null;
+  plan_version?: number | null;
+}
+
 export type TeamActivityItemDetails = { [key: string]: unknown } | null;
 
 export interface TeamActivityItem {
@@ -1390,6 +1520,15 @@ export interface TeamRoleUpdateRequest {
 export interface TeamRoleUpdateResponse {
   data: TeamRoleUpdateData;
   request_id: string;
+}
+
+export interface UsageRequest {
+  metric_code?: 'AI_REQUEST';
+  /**
+     * @minimum 1
+     * @maximum 1000000000
+     */
+  quantity?: number;
 }
 
 export interface WorkspaceArchiveData {
@@ -3191,6 +3330,53 @@ export const getRevokeAiConsentApiV1SettingsConsentRevokePostUrl = () => {
 }
 
 /**
+ * @summary Submit Subscription
+ */
+export const submitSubscriptionApiV1SubscriptionsPost = (
+    subscriptionRequest: SubscriptionRequest, options?: AxiosRequestConfig
+ ): Promise<AxiosResponse<BillingResponseSubscriptionResult>> => {
+    return axios.post(
+      `/api/v1/subscriptions`,
+      subscriptionRequest,options
+    );
+  }
+export const getSubmitSubscriptionApiV1SubscriptionsPostUrl = () => {
+
+  return axios.create({
+    baseURL: '',
+    params: null,
+  }).getUri({
+    url: `/api/v1/subscriptions`,
+    baseURL: '',
+
+
+  });
+}
+
+/**
+ * @summary Current Subscription
+ */
+export const currentSubscriptionApiV1SubscriptionsCurrentGet = (
+     options?: AxiosRequestConfig
+ ): Promise<AxiosResponse<BillingResponseCurrentSubscription>> => {
+    return axios.get(
+      `/api/v1/subscriptions/current`,options
+    );
+  }
+export const getCurrentSubscriptionApiV1SubscriptionsCurrentGetUrl = () => {
+
+  return axios.create({
+    baseURL: '',
+    params: null,
+  }).getUri({
+    url: `/api/v1/subscriptions/current`,
+    baseURL: '',
+
+
+  });
+}
+
+/**
  * Check if required infrastructure is ready.
  *
  * Verifies PostgreSQL and Redis connectivity.
@@ -3505,6 +3691,55 @@ export const getInviteMemberApiV1TeamRequestsPostUrl = () => {
     params: null,
   }).getUri({
     url: `/api/v1/team/requests`,
+    baseURL: '',
+
+
+  });
+}
+
+/**
+ * @summary Reserve Usage
+ */
+export const reserveUsageApiV1UsagePost = (
+    usageRequest: UsageRequest, options?: AxiosRequestConfig
+ ): Promise<AxiosResponse<BillingResponseReservationView>> => {
+    return axios.post(
+      `/api/v1/usage`,
+      usageRequest,options
+    );
+  }
+export const getReserveUsageApiV1UsagePostUrl = () => {
+
+  return axios.create({
+    baseURL: '',
+    params: null,
+  }).getUri({
+    url: `/api/v1/usage`,
+    baseURL: '',
+
+
+  });
+}
+
+/**
+ * @summary Finish Usage
+ */
+export const finishUsageApiV1UsageReservationIdFinishPost = (
+    reservationId: string,
+    finishUsageRequest: FinishUsageRequest, options?: AxiosRequestConfig
+ ): Promise<AxiosResponse<BillingResponseUsageRecordView>> => {
+    return axios.post(
+      `/api/v1/usage/${reservationId}/finish`,
+      finishUsageRequest,options
+    );
+  }
+export const getFinishUsageApiV1UsageReservationIdFinishPostUrl = (reservationId: string,) => {
+
+  return axios.create({
+    baseURL: '',
+    params: null,
+  }).getUri({
+    url: `/api/v1/usage/${reservationId}/finish`,
     baseURL: '',
 
 
@@ -3914,6 +4149,8 @@ export type GrantConsentApiV1SettingsSecurityConsentsPurposeGrantPostResult = Ax
 export type RevokeOptionalConsentApiV1SettingsSecurityRequestsPostResult = AxiosResponse<ConsentMutationResponse>
 export type LookupConsentRequestApiV1SettingsSecurityRequestsRequestIdGetResult = AxiosResponse<ConsentRequestLookupResponse>
 export type RevokeAiConsentApiV1SettingsConsentRevokePostResult = AxiosResponse<ConsentMutationResponse>
+export type SubmitSubscriptionApiV1SubscriptionsPostResult = AxiosResponse<BillingResponseSubscriptionResult>
+export type CurrentSubscriptionApiV1SubscriptionsCurrentGetResult = AxiosResponse<BillingResponseCurrentSubscription>
 export type ReadyCheckApiV1SystemReadyGetResult = AxiosResponse<unknown>
 export type SystemStatusApiV1SystemStatusGetResult = AxiosResponse<unknown>
 export type ListActivityApiV1TeamActivityGetResult = AxiosResponse<TeamActivityListResponse>
@@ -3927,6 +4164,8 @@ export type UpdateMemberRoleApiV1TeamMembersMemberIdRolePatchResult = AxiosRespo
 export type GetPermissionsApiV1TeamPermissionsGetResult = AxiosResponse<TeamPermissionsResponse>
 export type UpdatePermissionApiV1TeamPermissionsPatchResult = AxiosResponse<TeamPermissionsResponse>
 export type InviteMemberApiV1TeamRequestsPostResult = AxiosResponse<TeamInviteResponse>
+export type ReserveUsageApiV1UsagePostResult = AxiosResponse<BillingResponseReservationView>
+export type FinishUsageApiV1UsageReservationIdFinishPostResult = AxiosResponse<BillingResponseUsageRecordView>
 export type SelectWorkspaceApiV1WorkspaceRequestsPostResult = AxiosResponse<WorkspaceSessionResponse>
 export type ConfigureWorkspaceApiV1WorkspaceSettingsPostResult = AxiosResponse<Response>
 export type ListWorkspacesApiV1WorkspacesGetResult = AxiosResponse<WorkspaceListResponse>

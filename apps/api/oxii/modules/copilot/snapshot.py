@@ -7,6 +7,7 @@ from sqlalchemy import select
 from oxii.modules.analytics.metrics import read_revenue
 from oxii.modules.copilot.answer import Answer
 from oxii.modules.foundation.models import Product, ProductPrice
+from oxii.modules.knowledge.search import EmbeddingProvider
 from oxii.modules.workspace.models import WorkspaceRecord
 from oxii.modules.workspace.operations import Context, Data
 
@@ -43,7 +44,13 @@ def period(text: str, today: date) -> tuple[date, date]:
     return today, today
 
 
-async def business_snapshot(ctx: Context, question: str, previous: str = "") -> Data:
+async def business_snapshot(
+    ctx: Context,
+    question: str,
+    previous: str = "",
+    *,
+    embedder: EmbeddingProvider | None = None,
+) -> Data:
     ctx.require("owner")
     text = question.casefold()
     snapshot: Data = {"sources": [], "captured_at": ctx.now.isoformat(), "subject": ""}
@@ -91,7 +98,7 @@ async def business_snapshot(ctx: Context, question: str, previous: str = "") -> 
         try:
             result = await Answer(
                 workspace_slug="internal", subject=subject, question=f"Informasi {subject}"
-            ).apply(ctx)
+            ).apply(ctx, embedder=embedder)
         except ValueError:
             return snapshot
         snapshot.update(

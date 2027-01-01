@@ -202,6 +202,78 @@
         "title": "AskReturns",
         "type": "object"
       },
+      "BillingResponse_CurrentSubscription_": {
+        "additionalProperties": false,
+        "properties": {
+          "data": {
+            "$ref": "#/components/schemas/CurrentSubscription"
+          },
+          "request_id": {
+            "title": "Request Id",
+            "type": "string"
+          }
+        },
+        "required": [
+          "data",
+          "request_id"
+        ],
+        "title": "BillingResponse[CurrentSubscription]",
+        "type": "object"
+      },
+      "BillingResponse_ReservationView_": {
+        "additionalProperties": false,
+        "properties": {
+          "data": {
+            "$ref": "#/components/schemas/ReservationView"
+          },
+          "request_id": {
+            "title": "Request Id",
+            "type": "string"
+          }
+        },
+        "required": [
+          "data",
+          "request_id"
+        ],
+        "title": "BillingResponse[ReservationView]",
+        "type": "object"
+      },
+      "BillingResponse_SubscriptionResult_": {
+        "additionalProperties": false,
+        "properties": {
+          "data": {
+            "$ref": "#/components/schemas/SubscriptionResult"
+          },
+          "request_id": {
+            "title": "Request Id",
+            "type": "string"
+          }
+        },
+        "required": [
+          "data",
+          "request_id"
+        ],
+        "title": "BillingResponse[SubscriptionResult]",
+        "type": "object"
+      },
+      "BillingResponse_UsageRecordView_": {
+        "additionalProperties": false,
+        "properties": {
+          "data": {
+            "$ref": "#/components/schemas/UsageRecordView"
+          },
+          "request_id": {
+            "title": "Request Id",
+            "type": "string"
+          }
+        },
+        "required": [
+          "data",
+          "request_id"
+        ],
+        "title": "BillingResponse[UsageRecordView]",
+        "type": "object"
+      },
       "Body_upload_knowledge_api_v1_knowledge_uploads_post": {
         "properties": {
           "document_id": {
@@ -1326,6 +1398,42 @@
         "title": "ConversationEdit",
         "type": "object"
       },
+      "CurrentSubscription": {
+        "additionalProperties": false,
+        "properties": {
+          "plan": {
+            "$ref": "#/components/schemas/Plan"
+          },
+          "quota": {
+            "items": {
+              "$ref": "#/components/schemas/QuotaView"
+            },
+            "title": "Quota",
+            "type": "array"
+          },
+          "scheduled": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/SubscriptionView"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "subscription": {
+            "$ref": "#/components/schemas/SubscriptionView"
+          }
+        },
+        "required": [
+          "subscription",
+          "plan",
+          "quota",
+          "scheduled"
+        ],
+        "title": "CurrentSubscription",
+        "type": "object"
+      },
       "Data": {
         "additionalProperties": true,
         "type": "object"
@@ -1490,6 +1598,24 @@
           "feedback"
         ],
         "title": "FeedbackEdit",
+        "type": "object"
+      },
+      "FinishUsageRequest": {
+        "additionalProperties": false,
+        "properties": {
+          "outcome": {
+            "enum": [
+              "COMMITTED",
+              "FAILED"
+            ],
+            "title": "Outcome",
+            "type": "string"
+          }
+        },
+        "required": [
+          "outcome"
+        ],
+        "title": "FinishUsageRequest",
         "type": "object"
       },
       "GrantConsentRequest": {
@@ -2959,6 +3085,61 @@
         "title": "Publish",
         "type": "object"
       },
+      "QuotaView": {
+        "additionalProperties": false,
+        "properties": {
+          "limit": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Limit"
+          },
+          "metric_code": {
+            "title": "Metric Code",
+            "type": "string"
+          },
+          "remaining": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Remaining"
+          },
+          "used": {
+            "title": "Used",
+            "type": "integer"
+          },
+          "window_end": {
+            "format": "date-time",
+            "title": "Window End",
+            "type": "string"
+          },
+          "window_start": {
+            "format": "date-time",
+            "title": "Window Start",
+            "type": "string"
+          }
+        },
+        "required": [
+          "metric_code",
+          "used",
+          "limit",
+          "remaining",
+          "window_start",
+          "window_end"
+        ],
+        "title": "QuotaView",
+        "type": "object"
+      },
       "Rating": {
         "additionalProperties": false,
         "properties": {
@@ -3041,6 +3222,70 @@
           "request_id"
         ],
         "title": "RegistrationResponse",
+        "type": "object"
+      },
+      "ReservationView": {
+        "additionalProperties": false,
+        "properties": {
+          "metric_code": {
+            "title": "Metric Code",
+            "type": "string"
+          },
+          "operation_id": {
+            "title": "Operation Id",
+            "type": "string"
+          },
+          "quantity": {
+            "title": "Quantity",
+            "type": "integer"
+          },
+          "quota": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/QuotaView"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "reason": {
+            "enum": [
+              "",
+              "NO_ACTIVE_SUBSCRIPTION",
+              "ENTITLEMENT_DISABLED",
+              "UNSUPPORTED_RESET_POLICY",
+              "QUOTA_EXHAUSTED",
+              "INVALID_QUANTITY"
+            ],
+            "title": "Reason",
+            "type": "string"
+          },
+          "reservation_id": {
+            "format": "uuid",
+            "title": "Reservation Id",
+            "type": "string"
+          },
+          "status": {
+            "enum": [
+              "RESERVED",
+              "DUPLICATE",
+              "REJECTED"
+            ],
+            "title": "Status",
+            "type": "string"
+          }
+        },
+        "required": [
+          "reservation_id",
+          "status",
+          "reason",
+          "operation_id",
+          "metric_code",
+          "quantity",
+          "quota"
+        ],
+        "title": "ReservationView",
         "type": "object"
       },
       "ResetPreferencesInput": {
@@ -3479,6 +3724,148 @@
           "expected_version"
         ],
         "title": "SetPolicy",
+        "type": "object"
+      },
+      "SubscriptionRequest": {
+        "additionalProperties": false,
+        "properties": {
+          "expected_version": {
+            "anyOf": [
+              {
+                "maximum": 2147483646,
+                "minimum": 1,
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Expected Version"
+          },
+          "plan_id": {
+            "anyOf": [
+              {
+                "format": "uuid",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Plan Id"
+          },
+          "plan_version": {
+            "anyOf": [
+              {
+                "maximum": 2147483646,
+                "minimum": 1,
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Plan Version"
+          }
+        },
+        "title": "SubscriptionRequest",
+        "type": "object"
+      },
+      "SubscriptionResult": {
+        "additionalProperties": false,
+        "properties": {
+          "scheduled": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/SubscriptionView"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "subscription": {
+            "$ref": "#/components/schemas/SubscriptionView"
+          }
+        },
+        "required": [
+          "subscription",
+          "scheduled"
+        ],
+        "title": "SubscriptionResult",
+        "type": "object"
+      },
+      "SubscriptionView": {
+        "additionalProperties": false,
+        "properties": {
+          "created_at": {
+            "format": "date-time",
+            "title": "Created At",
+            "type": "string"
+          },
+          "period_end": {
+            "format": "date-time",
+            "title": "Period End",
+            "type": "string"
+          },
+          "period_start": {
+            "format": "date-time",
+            "title": "Period Start",
+            "type": "string"
+          },
+          "plan_id": {
+            "format": "uuid",
+            "title": "Plan Id",
+            "type": "string"
+          },
+          "plan_version": {
+            "title": "Plan Version",
+            "type": "integer"
+          },
+          "reason": {
+            "title": "Reason",
+            "type": "string"
+          },
+          "status": {
+            "enum": [
+              "TRIALING",
+              "PENDING_PAYMENT",
+              "ACTIVE",
+              "PAST_DUE",
+              "CANCELED",
+              "EXPIRED"
+            ],
+            "title": "Status",
+            "type": "string"
+          },
+          "subscription_id": {
+            "format": "uuid",
+            "title": "Subscription Id",
+            "type": "string"
+          },
+          "updated_at": {
+            "format": "date-time",
+            "title": "Updated At",
+            "type": "string"
+          },
+          "version": {
+            "title": "Version",
+            "type": "integer"
+          }
+        },
+        "required": [
+          "subscription_id",
+          "status",
+          "plan_id",
+          "plan_version",
+          "version",
+          "period_start",
+          "period_end",
+          "reason",
+          "created_at",
+          "updated_at"
+        ],
+        "title": "SubscriptionView",
         "type": "object"
       },
       "TeamActivityItem": {
@@ -4349,6 +4736,56 @@
           "request_id"
         ],
         "title": "TeamRoleUpdateResponse",
+        "type": "object"
+      },
+      "UsageRecordView": {
+        "additionalProperties": false,
+        "properties": {
+          "recorded": {
+            "title": "Recorded",
+            "type": "boolean"
+          },
+          "reservation_id": {
+            "format": "uuid",
+            "title": "Reservation Id",
+            "type": "string"
+          },
+          "status": {
+            "enum": [
+              "RESERVED",
+              "COMMITTED",
+              "FAILED"
+            ],
+            "title": "Status",
+            "type": "string"
+          }
+        },
+        "required": [
+          "reservation_id",
+          "status",
+          "recorded"
+        ],
+        "title": "UsageRecordView",
+        "type": "object"
+      },
+      "UsageRequest": {
+        "additionalProperties": false,
+        "properties": {
+          "metric_code": {
+            "const": "AI_REQUEST",
+            "default": "AI_REQUEST",
+            "title": "Metric Code",
+            "type": "string"
+          },
+          "quantity": {
+            "default": 1,
+            "maximum": 1000000000,
+            "minimum": 1,
+            "title": "Quantity",
+            "type": "integer"
+          }
+        },
+        "title": "UsageRequest",
         "type": "object"
       },
       "ValidationError": {
@@ -8213,6 +8650,80 @@
         ]
       }
     },
+    "/api/v1/subscriptions": {
+      "post": {
+        "operationId": "submit_subscription_api_v1_subscriptions_post",
+        "parameters": [
+          {
+            "in": "header",
+            "name": "Idempotency-Key",
+            "required": true,
+            "schema": {
+              "pattern": "^\\S{1,200}$",
+              "title": "Idempotency-Key",
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/SubscriptionRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/BillingResponse_SubscriptionResult_"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Submit Subscription",
+        "tags": [
+          "subscriptions"
+        ]
+      }
+    },
+    "/api/v1/subscriptions/current": {
+      "get": {
+        "operationId": "current_subscription_api_v1_subscriptions_current_get",
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/BillingResponse_CurrentSubscription_"
+                }
+              }
+            },
+            "description": "Successful Response"
+          }
+        },
+        "summary": "Current Subscription",
+        "tags": [
+          "subscriptions"
+        ]
+      }
+    },
     "/api/v1/system/ready": {
       "get": {
         "description": "Check if required infrastructure is ready.\n\nVerifies PostgreSQL and Redis connectivity.",
@@ -8867,6 +9378,112 @@
         "tags": [
           "team",
           "team"
+        ]
+      }
+    },
+    "/api/v1/usage": {
+      "post": {
+        "operationId": "reserve_usage_api_v1_usage_post",
+        "parameters": [
+          {
+            "in": "header",
+            "name": "Idempotency-Key",
+            "required": true,
+            "schema": {
+              "pattern": "^\\S{1,200}$",
+              "title": "Idempotency-Key",
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/UsageRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/BillingResponse_ReservationView_"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Reserve Usage",
+        "tags": [
+          "usage"
+        ]
+      }
+    },
+    "/api/v1/usage/{reservation_id}/finish": {
+      "post": {
+        "operationId": "finish_usage_api_v1_usage__reservation_id__finish_post",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "reservation_id",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "title": "Reservation Id",
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/FinishUsageRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/BillingResponse_UsageRecordView_"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Finish Usage",
+        "tags": [
+          "usage"
         ]
       }
     },

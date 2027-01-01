@@ -5,6 +5,7 @@ from uuid import uuid4
 import pytest
 from fastapi.encoders import jsonable_encoder
 from httpx import ASGITransport, AsyncClient
+from sqlalchemy import select
 from sqlalchemy.ext.asyncio import AsyncSession, async_sessionmaker
 
 from main import create_app
@@ -28,8 +29,20 @@ class Shop:
         if role not in self.actors:
             await self.db.flush()
             now = datetime.now(UTC)
+            if role == "ADMIN":
+                home = (
+                    await self.db.scalars(
+                        select(Tenant).where(Tenant.slug == "oxii-platform-internal")
+                    )
+                ).first()
+                if home is None:
+                    home = Tenant(name="OXII Platform", slug="oxii-platform-internal")
+                    self.db.add(home)
+                    await self.db.flush()
+            else:
+                home = self.tenant
             user = User(
-                tenant_id=self.tenant.id,
+                tenant_id=home.id,
                 email=f"{uuid4()}@example.test",
                 role=role,
                 password_hash="unused",
@@ -38,7 +51,7 @@ class Shop:
             self.db.add(user)
             await self.db.flush()
             login = AuthSession(
-                user_id=user.id, tenant_id=self.tenant.id, expires_at=now + timedelta(hours=1)
+                user_id=user.id, tenant_id=home.id, expires_at=now + timedelta(hours=1)
             )
             self.db.add(login)
             await self.db.flush()
