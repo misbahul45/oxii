@@ -1,5 +1,7 @@
 # Handoff PM untuk SaaS dua peran
 
+Status terkini dan hasil per tugas ada di [penerimaan V5](../11-engineering-loop/PM-EVIDENCE-V5.md). Laporan berikut merupakan arsip integrasi awal.
+
 Baseline lokal `99a221a`. Status **parsial**. Alokasi berpindah dari 87 menjadi 96 tugas aktif. Dari 101 ID, lima tersimpan untuk audit. Lihat [alokasi](../10-project-management/MASTER-TASK-ALLOCATION.md) dan [kontrak](../07-contracts/TWO-ROLE-PROVIDER-SCHEMAS.md).
 
 Dari 18 tugas historis PM dan dua tugas baru (CTX, EVL), 20 memiliki bukti lokal parsial dan 20 menunggu integrasi. Belum ada yang diterima penuh. Tidak ada tugas yang sepenuhnya terhenti tanpa pekerjaan lokal. D1 memegang 21 tugas, D2 memegang 36 dan D3 memegang 19. PIC menentukan akuntabilitas. Kolom owner teknis tidak mengubah penugasan.

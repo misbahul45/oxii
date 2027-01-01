@@ -17,34 +17,42 @@ pytestmark = pytest.mark.integration
 ORDER = ["sales", "overview", "inventory", "finance", "proactive", "learning"]
 
 
-async def test_preferences_are_user_scoped_and_resettable(shop_factory) -> None:
+@pytest.mark.parametrize("role", ["owner", "USER"])
+async def test_preferences_are_user_scoped_and_resettable(shop_factory, role) -> None:
     engine = create_engine(get_settings())
     try:
         async with AsyncSession(engine) as db:
             shop = shop_factory(db)
-            saved = await shop.run("owner", SavePreferences, card_order=ORDER, density="compact")
+            if role == "USER":
+                await shop.provision_user()
+            saved = await shop.run(role, SavePreferences, card_order=ORDER, density="compact")
             assert saved["card_order"] == ORDER
             assert saved["version"] == 1
             key = str(uuid4())
-            reset = await shop.run("owner", ResetPreferences, expected_version=1, key=key)
-            assert await shop.run("owner", ResetPreferences, expected_version=1, key=key) == reset
+            reset = await shop.run(role, ResetPreferences, expected_version=1, key=key)
+            assert await shop.run(role, ResetPreferences, expected_version=1, key=key) == reset
             assert reset["card_order"] != ORDER
             assert reset["density"] == "comfortable"
             assert reset["version"] == 2
             with pytest.raises(ValueError):
-                await shop.run("owner", ResetPreferences, expected_version=1)
-            await shop.run("owner", SavePreferences, card_order=ORDER, density="compact")
+                await shop.run(role, ResetPreferences, expected_version=1)
+            await shop.run(role, SavePreferences, card_order=ORDER, density="compact")
             with pytest.raises(ValueError):
-                await shop.run("owner", ResetPreferences, expected_version=1, key=key)
+                await shop.run(role, ResetPreferences, expected_version=1, key=key)
     finally:
         await engine.dispose()
 
 
-async def test_density_hint_is_revocable_and_manual_settings_take_priority(shop_factory) -> None:
+@pytest.mark.parametrize("role", ["owner", "USER"])
+async def test_density_hint_is_revocable_and_manual_settings_take_priority(
+    shop_factory, role
+) -> None:
     engine = create_engine(get_settings())
     try:
         async with AsyncSession(engine) as db:
             shop = shop_factory(db)
+            if role == "USER":
+                await shop.provision_user()
             doc = await shop.run(
                 "editor",
                 Publish,
@@ -53,16 +61,16 @@ async def test_density_hint_is_revocable_and_manual_settings_take_priority(shop_
                 content="compact",
                 version=1,
             )
-            ctx = await open_context(db, await shop.actor("owner"), shop.tenant.slug)
+            ctx = await open_context(db, await shop.actor(role), shop.tenant.slug)
             confirm = {"preference": "compact", "version_id": doc["version_id"]}
-            memory = await shop.run("owner", Confirm, **confirm)
+            memory = await shop.run(role, Confirm, **confirm)
             assert (await current_preferences(ctx))["density"] == "compact"
             await shop.run(
-                "owner", Revoke, memory_id=memory["id"], expected_version=1, correction="Batal"
+                role, Revoke, memory_id=memory["id"], expected_version=1, correction="Batal"
             )
             assert (await current_preferences(ctx))["density"] == "comfortable"
-            await shop.run("owner", Confirm, **confirm)
-            await shop.run("owner", SavePreferences, card_order=ORDER, density="comfortable")
+            await shop.run(role, Confirm, **confirm)
+            await shop.run(role, SavePreferences, card_order=ORDER, density="comfortable")
             assert (await current_preferences(ctx))["density"] == "comfortable"
     finally:
         await engine.dispose()

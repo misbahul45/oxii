@@ -3,14 +3,43 @@ from uuid import uuid4
 import pytest
 from sqlalchemy.ext.asyncio import AsyncSession
 
-from oxii.core.config import get_settings
+from oxii.core.config import AppEnv, get_settings
 from oxii.core.database import create_engine
+from oxii.core.errors import ForbiddenError
 from oxii.modules.copilot.answer import Answer
 from oxii.modules.knowledge.publish import Publish
 from oxii.modules.knowledge.withdraw import Archive
 from oxii.modules.workspaces.business_repository import BusinessOwnershipRepository
 from oxii.modules.workspaces.models import WorkspaceMembership
+from tests.integration.workspace_case import HttpShop
 from tests.integration.workspace_case import shop_factory as shop_factory
+
+
+@pytest.mark.integration
+@pytest.mark.parametrize("env", [AppEnv.PREVIEW, AppEnv.PRODUCTION])
+async def test_deployed_library_requires_verified_user(monkeypatch, env) -> None:
+    engine = create_engine(get_settings())
+    monkeypatch.setattr(get_settings(), "app_env", env)
+    try:
+        async with AsyncSession(engine) as db:
+            shop = HttpShop(db)
+            fields = dict(subject="retur", document_id=uuid4(), version=1, content="Nota asli")
+            actor = await shop.actor("USER")
+            db.add(
+                WorkspaceMembership(tenant_id=actor.tenant_id, user_id=actor.user_id, role="USER")
+            )
+            for role in ("owner", "editor", "ADMIN", "USER"):
+                with pytest.raises(ForbiddenError):
+                    await shop.run(role, Publish, **fields)
+            await BusinessOwnershipRepository().create_ownership(
+                db, tenant_id=actor.tenant_id, owner_user_id=actor.user_id
+            )
+            result = await shop.run("USER", Publish, **fields)
+            assert result["status"] == "published"
+            with pytest.raises(ForbiddenError):
+                await shop.run("USER", Publish, **fields, workspace_slug="foreign")
+    finally:
+        await engine.dispose()
 
 
 @pytest.mark.integration

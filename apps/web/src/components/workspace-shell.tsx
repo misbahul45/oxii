@@ -37,8 +37,8 @@ import {
 import { Dialog, DialogContent, DialogTitle } from '@/components/ui/dialog'
 import { Sheet, SheetContent, SheetTitle, SheetTrigger } from '@/components/ui/sheet'
 import { fetchSessionUser } from '@/features/auth/api/auth.api'
-import { canAccessKnowledge } from '@/features/knowledge/access'
 import { useCurrentWorkspace } from '@/features/workspace/hooks/use-workspace'
+import { canAccessWorkspaceLibrary } from '@/lib/workspace-access'
 
 type Section = { title: string; icon: LucideIcon; links: [string, string][] }
 
@@ -218,7 +218,7 @@ function WorkspaceFrame({ children, pathname }: { children: ReactNode; pathname:
     queryFn: fetchSessionUser,
     retry: false,
   })
-  const library = canAccessKnowledge(workspace)
+  const library = canAccessWorkspaceLibrary(workspace)
   const items = sections.map((section) => ({
     ...section,
     links: section.links.filter(([, url]) => url !== '/knowledge' || library),

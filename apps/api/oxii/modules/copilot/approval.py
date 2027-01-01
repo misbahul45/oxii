@@ -24,9 +24,9 @@ async def pending(ctx: Context) -> list[Data]:
     )
     cards = []
     for key, row in records:
-        if row["proposer_id"] == str(ctx.actor.user_id) or row[
+        if row["proposer_id"] == str(ctx.actor.user_id) or row.get(
             "payload_sha256"
-        ] != price_payload_digest(row):
+        ) != price_payload_digest(row):
             continue
         product = await ctx.get("product", UUID(row["product_id"]))
         cards.append(
@@ -64,7 +64,7 @@ async def accept(ctx: Context, run_id: UUID, action_id: UUID) -> Data:
         row["version"] != card["version"]
         or row["policy_version"] != card["policy_version"]
         or card["digest"] != price_payload_digest(row)
-        or card["digest"] != row["payload_sha256"]
+        or card["digest"] != row.get("payload_sha256")
     ):
         raise ForbiddenError()
     price = await ctx.get("product_price", UUID(row["product_id"]))

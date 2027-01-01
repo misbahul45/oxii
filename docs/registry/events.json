@@ -315,7 +315,7 @@
   {
     "id": "EVT-EXE-002",
     "feature": "FG-23",
-    "event": "execution.retry_requested.v1"
+    "event": "execution.verified.v1"
   },
   {
     "id": "EVT-OUT-002",
@@ -514,5 +514,10 @@
     "id": "EVT-EVL-001",
     "feature": "FG-06",
     "event": "ai.evaluation.verified.v1"
+  },
+  {
+    "id": "EVT-EXE-003",
+    "feature": "FG-23",
+    "event": "execution.verification_failed.v1"
   }
 ]

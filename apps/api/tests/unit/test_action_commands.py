@@ -146,7 +146,21 @@ async def test_approve_binds_separate_approver_version_and_policy() -> None:
     assert decision["proposal_id"] == action_id
     assert decision["decision"] == "approved"
     assert decision["actor_id"] == str(APPROVER.user_id)
+    assert decision["payload_sha256"] == ctx.store[("action_proposal", action_id)]["payload_sha256"]
     assert ctx.store[("action_proposal", action_id)]["status"] == "approved"
+
+
+@pytest.mark.parametrize("missing", [True, False])
+async def test_approval_rejects_a_changed_payload(missing: bool) -> None:
+    ctx = FakeContext(MANAGER)
+    action_id = await _propose(ctx)
+    ctx.store[("action_proposal", action_id)]["reason"] = "Changed"
+    if missing:
+        del ctx.store[("action_proposal", action_id)]["reason"]
+    with pytest.raises(ForbiddenError):
+        await Approve(workspace_slug="shop", action_id=action_id, expected_version=1).apply(
+            FakeContext(APPROVER, ctx.store)
+        )
 
 
 async def test_approve_rejects_self_approval_and_stale_version() -> None:

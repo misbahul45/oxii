@@ -16,6 +16,8 @@ from oxii.core.security import Identity, create_session_token
 from oxii.modules.accounts.models import Tenant, User
 from oxii.modules.auth.models import AuthSession
 from oxii.modules.workspace.operations import Command, perform
+from oxii.modules.workspaces.business_repository import BusinessOwnershipRepository
+from oxii.modules.workspaces.models import WorkspaceMembership
 
 
 class Shop:
@@ -59,6 +61,17 @@ class Shop:
                 user.id, user.tenant_id, user.email, role, "session", login.id
             )
         return self.actors[role]
+
+    async def provision_user(self) -> Identity:
+        user = await self.actor("USER")
+        self.db.add(
+            WorkspaceMembership(tenant_id=user.tenant_id, user_id=user.user_id, role="USER")
+        )
+        await BusinessOwnershipRepository().create_ownership(
+            self.db, tenant_id=user.tenant_id, owner_user_id=user.user_id
+        )
+        await self.db.flush()
+        return user
 
     async def run(
         self, role: str, cls: type[Command], *, key: str | None = None, **fields: Any

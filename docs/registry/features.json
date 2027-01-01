@@ -662,9 +662,9 @@
     "phase": 5,
     "owner_role": "AI Engineer",
     "specification_status": "DRAFT",
-    "implementation_status": "IN_PROGRESS",
+    "implementation_status": "VERIFIED",
     "database_status": "PLANNED",
-    "testing_status": "IMPLEMENTED",
+    "testing_status": "PASSING",
     "dependencies": [
       "FG-26"
     ],
@@ -740,10 +740,10 @@
       "feat/fg06-task-ctx-001-ai-context",
       "feat/fg06-task-evl-001-ai-evaluation"
     ],
-    "blockers": [
-      "FG-26"
+    "blockers": [],
+    "evidence": [
+      "11-engineering-loop/PM-EVIDENCE-V5.md"
     ],
-    "evidence": [],
     "capabilities": [
       "CAP-COP-001",
       "CAP-COP-002",
@@ -2272,9 +2272,9 @@
     "phase": 5,
     "owner_role": "AI Engineer",
     "specification_status": "DRAFT",
-    "implementation_status": "IN_PROGRESS",
+    "implementation_status": "VERIFIED",
     "database_status": "PLANNED",
-    "testing_status": "IMPLEMENTED",
+    "testing_status": "PASSING",
     "dependencies": [
       "FG-17"
     ],
@@ -2332,10 +2332,10 @@
       "feat/fg20-task-sig-001-proactive-intelligence",
       "feat/fg20-task-sig-002-acknowledge-a-reviewed-business"
     ],
-    "blockers": [
-      "FG-17"
+    "blockers": [],
+    "evidence": [
+      "11-engineering-loop/PM-EVIDENCE-V5.md"
     ],
-    "evidence": [],
     "capabilities": [
       "CAP-SIG-001",
       "CAP-SIG-002",
@@ -2375,9 +2375,9 @@
     "phase": 5,
     "owner_role": "Backend Engineer",
     "specification_status": "DRAFT",
-    "implementation_status": "IN_PROGRESS",
+    "implementation_status": "VERIFIED",
     "database_status": "PLANNED",
-    "testing_status": "IMPLEMENTED",
+    "testing_status": "PASSING",
     "dependencies": [
       "FG-04"
     ],
@@ -2435,10 +2435,10 @@
       "feat/fg21-task-act-001-action-center",
       "feat/fg21-task-act-002-cancel-an-unapproved-action-prop"
     ],
-    "blockers": [
-      "FG-04"
+    "blockers": [],
+    "evidence": [
+      "11-engineering-loop/PM-EVIDENCE-V5.md"
     ],
-    "evidence": [],
     "capabilities": [
       "CAP-ACT-001",
       "CAP-ACT-002",
@@ -2600,9 +2600,9 @@
     "phase": 5,
     "owner_role": "Backend Engineer",
     "specification_status": "DRAFT",
-    "implementation_status": "IN_PROGRESS",
+    "implementation_status": "VERIFIED",
     "database_status": "PLANNED",
-    "testing_status": "IMPLEMENTED",
+    "testing_status": "PASSING",
     "dependencies": [
       "FG-22"
     ],
@@ -2661,10 +2661,10 @@
       "feat/fg23-task-exe-001-execution",
       "feat/fg23-task-exe-002-retry-a-failed-workflow-step-saf"
     ],
-    "blockers": [
-      "FG-22"
+    "blockers": [],
+    "evidence": [
+      "11-engineering-loop/PM-EVIDENCE-V5.md"
     ],
-    "evidence": [],
     "capabilities": [
       "CAP-EXE-001",
       "CAP-EXE-002",
@@ -2907,9 +2907,9 @@
     "phase": 4,
     "owner_role": "AI Engineer",
     "specification_status": "DRAFT",
-    "implementation_status": "IN_PROGRESS",
+    "implementation_status": "VERIFIED",
     "database_status": "PLANNED",
-    "testing_status": "IMPLEMENTED",
+    "testing_status": "PASSING",
     "dependencies": [
       "FG-04"
     ],
@@ -2967,10 +2967,10 @@
       "feat/fg26-task-kno-001-knowledge",
       "feat/fg26-task-kno-002-archive-an-obsolete-knowledge-ve"
     ],
-    "blockers": [
-      "FG-04"
+    "blockers": [],
+    "evidence": [
+      "11-engineering-loop/PM-EVIDENCE-V5.md"
     ],
-    "evidence": [],
     "capabilities": [
       "CAP-KNO-001",
       "CAP-KNO-002",
@@ -3013,9 +3013,9 @@
     "phase": 4,
     "owner_role": "AI Engineer",
     "specification_status": "DRAFT",
-    "implementation_status": "IN_PROGRESS",
+    "implementation_status": "VERIFIED",
     "database_status": "PLANNED",
-    "testing_status": "IMPLEMENTED",
+    "testing_status": "PASSING",
     "dependencies": [
       "FG-26"
     ],
@@ -3073,10 +3073,10 @@
       "feat/fg27-task-kgr-001-knowledge-graph",
       "feat/fg27-task-kgr-002-resolve-an-ambiguous-product-ent"
     ],
-    "blockers": [
-      "FG-26"
+    "blockers": [],
+    "evidence": [
+      "11-engineering-loop/PM-EVIDENCE-V5.md"
     ],
-    "evidence": [],
     "capabilities": [
       "CAP-KGR-001",
       "CAP-KGR-002",
@@ -3109,9 +3109,9 @@
     "phase": 4,
     "owner_role": "AI Engineer",
     "specification_status": "DRAFT",
-    "implementation_status": "IN_PROGRESS",
+    "implementation_status": "VERIFIED",
     "database_status": "PLANNED",
-    "testing_status": "IMPLEMENTED",
+    "testing_status": "PASSING",
     "dependencies": [
       "FG-26"
     ],
@@ -3169,10 +3169,10 @@
       "feat/fg28-task-mem-001-memory",
       "feat/fg28-task-mem-002-revoke-a-confirmed-preference-me"
     ],
-    "blockers": [
-      "FG-26"
+    "blockers": [],
+    "evidence": [
+      "11-engineering-loop/PM-EVIDENCE-V5.md"
     ],
-    "evidence": [],
     "capabilities": [
       "CAP-MEM-001",
       "CAP-MEM-002",
@@ -3216,9 +3216,9 @@
     "phase": 8,
     "owner_role": "Backend Engineer",
     "specification_status": "DRAFT",
-    "implementation_status": "IN_PROGRESS",
+    "implementation_status": "VERIFIED",
     "database_status": "PLANNED",
-    "testing_status": "IMPLEMENTED",
+    "testing_status": "PASSING",
     "dependencies": [
       "FG-28"
     ],
@@ -3276,10 +3276,10 @@
       "feat/fg29-task-per-001-personalization",
       "feat/fg29-task-per-002-reset-personalization-to-default"
     ],
-    "blockers": [
-      "FG-28"
+    "blockers": [],
+    "evidence": [
+      "11-engineering-loop/PM-EVIDENCE-V5.md"
     ],
-    "evidence": [],
     "capabilities": [
       "CAP-PER-001",
       "CAP-PER-002",
@@ -3317,9 +3317,9 @@
     "phase": 8,
     "owner_role": "AI Engineer",
     "specification_status": "DRAFT",
-    "implementation_status": "IN_PROGRESS",
+    "implementation_status": "VERIFIED",
     "database_status": "PLANNED",
-    "testing_status": "IMPLEMENTED",
+    "testing_status": "PASSING",
     "dependencies": [
       "FG-24"
     ],
@@ -3377,10 +3377,10 @@
       "feat/fg30-task-lrn-001-learning",
       "feat/fg30-task-lrn-002-review-an-improvement-hypothesis"
     ],
-    "blockers": [
-      "FG-24"
+    "blockers": [],
+    "evidence": [
+      "11-engineering-loop/PM-EVIDENCE-V5.md"
     ],
-    "evidence": [],
     "capabilities": [
       "CAP-LRN-001",
       "CAP-LRN-002",

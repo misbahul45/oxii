@@ -15,6 +15,7 @@ from oxii.modules.billing.service import metering_window
 from oxii.modules.copilot.access import require_processing
 from oxii.modules.orchestration.context import (
     AI_RUN_ACTION,
+    VALID_SUBSCRIPTION_STATUSES,
     AccountSnapshot,
     AgentExecutionContext,
     BusinessSnapshot,
@@ -26,6 +27,39 @@ from oxii.modules.orchestration.context import (
 )
 from oxii.modules.workspace.operations import Context
 from oxii.modules.workspaces.models import BusinessOwnership
+
+
+async def ai_rights(ctx: Context) -> tuple[str, list[str], UsageQuota]:
+    db = ctx.db
+    await require_processing(ctx)
+    now = ctx.now
+    rights = await repository.rights_subscription(db, ctx.actor.tenant_id, now)
+    if rights is None:
+        raise ForbiddenError()
+    revision = await repository.plan_revision(db, rights.plan_id, rights.plan_version)
+    plan = Plan.model_validate(revision.snapshot)
+    entitlements = [item.feature_code for item in plan.entitlements if item.enabled]
+    grant = next(
+        (item for item in plan.entitlements if item.feature_code == AI_RUN_ACTION and item.enabled),
+        None,
+    )
+    if grant is None:
+        raise ForbiddenError()
+    if grant.metric_code is None:
+        quota = UsageQuota(0, None)
+    else:
+        window = metering_window(grant, rights.period_start, rights.period_end, now)
+        if window is None:
+            raise ForbiddenError()
+        used = await repository.usage_total(db, ctx.actor.tenant_id, grant.metric_code, window[0])
+        quota = UsageQuota(used, int(grant.quota_limit) if grant.quota_limit else None)
+    return rights.status, entitlements, quota
+
+
+async def require_embedding_access(ctx: Context) -> None:
+    status, _, quota = await ai_rights(ctx)
+    if status not in VALID_SUBSCRIPTION_STATUSES or quota.exhausted:
+        raise ForbiddenError()
 
 
 @dataclass(frozen=True)
@@ -79,34 +113,7 @@ class SubscriptionMeter:
             async with self.factory.begin() as db:
                 scoped = await self.scope(db, job.tenant_id, job.user_id)
                 ctx = scoped.ctx
-                await require_processing(ctx)
-                now = ctx.now
-                rights = await repository.rights_subscription(db, job.tenant_id, now)
-                if rights is None:
-                    raise ForbiddenError()
-                revision = await repository.plan_revision(db, rights.plan_id, rights.plan_version)
-                plan = Plan.model_validate(revision.snapshot)
-                entitlements = [item.feature_code for item in plan.entitlements if item.enabled]
-                grant = next(
-                    (
-                        item
-                        for item in plan.entitlements
-                        if item.feature_code == AI_RUN_ACTION and item.enabled
-                    ),
-                    None,
-                )
-                if grant is None:
-                    raise ForbiddenError()
-                if grant.metric_code is None:
-                    quota = UsageQuota(0, None)
-                else:
-                    window = metering_window(grant, rights.period_start, rights.period_end, now)
-                    if window is None:
-                        raise ForbiddenError()
-                    used = await repository.usage_total(
-                        db, job.tenant_id, grant.metric_code, window[0]
-                    )
-                    quota = UsageQuota(used, int(grant.quota_limit) if grant.quota_limit else None)
+                status, entitlements, quota = await ai_rights(ctx)
                 return await resolve_context(
                     provider=provider,
                     authenticated_user_id=job.user_id,
@@ -116,7 +123,7 @@ class SubscriptionMeter:
                     business=BusinessSnapshot(
                         job.tenant_id, job.tenant_id, job.user_id, scoped.slug
                     ),
-                    subscription=SubscriptionSnapshot(job.tenant_id, rights.status),
+                    subscription=SubscriptionSnapshot(job.tenant_id, status),
                     entitlements=entitlements,
                     quota=quota,
                     policy=ExecutionPolicy(frozenset(entitlements)),

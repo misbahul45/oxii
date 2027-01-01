@@ -6,6 +6,7 @@ import pytest
 
 from oxii.core.errors import ForbiddenError
 from oxii.core.security import Identity
+from oxii.modules.actions.propose import price_payload_digest
 from oxii.modules.execution.execute import Execute
 
 TENANT = uuid4()
@@ -84,6 +85,10 @@ class FakeContext:
                 found.append(dict(record))
         return found
 
+    async def verify_price(self, key: Any, amount: int, version: int) -> None:
+        latest = await self.get("product_price", key)
+        assert (latest["amount"], latest["version"]) == (amount, version)
+
     async def put(self, kind: str, key: Any, value: dict[str, Any]) -> None:
         self.store[(kind, str(key))] = {"tenant_id": str(self.actor.tenant_id), **value}
 
@@ -102,8 +107,25 @@ def default_store(decision: dict[str, Any] | None = None) -> dict[tuple[str, str
             "active": True,
         },
     }
+    proposal = store[("action_proposal", str(ACTION_ID))]
+    proposal["payload_sha256"] = price_payload_digest(proposal)
+    decision["payload_sha256"] = proposal["payload_sha256"]
     store[("approval_decision", str(DECISION_ID))] = decision
     return store
+
+
+@pytest.mark.parametrize("change", ["amount", "reason", "missing_digest"])
+async def test_execution_requires_the_payload_approved_by_the_user(change: str) -> None:
+    ctx = FakeContext(default_store())
+    proposal = ctx.store[("action_proposal", str(ACTION_ID))]
+    if change == "missing_digest":
+        del ctx.store[("approval_decision", str(DECISION_ID))]["payload_sha256"]
+    else:
+        proposal[change] = 10000 if change == "amount" else "Changed"
+        proposal["payload_sha256"] = price_payload_digest(proposal)
+    with pytest.raises(ForbiddenError):
+        await Execute(workspace_slug="shop", action_id=ACTION_ID).apply(ctx)
+    assert ctx.store[("product_price", str(PRODUCT_ID))]["amount"] == 18000
 
 
 async def test_execute_applies_price_and_records_execution_for_fg24() -> None:

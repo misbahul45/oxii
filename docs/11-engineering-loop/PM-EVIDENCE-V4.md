@@ -1,5 +1,7 @@
 # Matriks bukti PM V4
 
+Arsip sebelum [penerimaan V5](PM-EVIDENCE-V5.md). Batas rilis di bawah menggambarkan keadaan saat V4.
+
 Baseline master `299570c` dan perubahan lokal pada `fix/pm-subscription-readiness`. Sebanyak 18 tugas historis dan dua tambahan CTX serta EVL berstatus IN_REVIEW. Bukti di bawah mencakup skenario lokal. Penerimaan akhir dan pengujian produksi masih terbuka. [Matriks sebelumnya](PM-EVIDENCE-V3.md) mencatat cakupan awal.
 
 ## Bukti per kelompok tugas

@@ -103,9 +103,7 @@ def create_app() -> FastAPI:
     app.add_middleware(
         RequestContextMiddleware,
         max_body_bytes=settings.max_request_body_bytes,
-        body_limits={("POST", "/api/v1/knowledge/uploads"): MAX_INGEST_BYTES + 65536}
-        if settings.app_env in {AppEnv.DEVELOPMENT, AppEnv.TEST}
-        else {},
+        body_limits={("POST", "/api/v1/knowledge/uploads"): MAX_INGEST_BYTES + 65536},
     )
 
     # Register exception handlers
@@ -114,10 +112,12 @@ def create_app() -> FastAPI:
     register_exception_handlers(app)
 
     # Include API routers
-    if settings.app_env in {AppEnv.DEVELOPMENT, AppEnv.TEST}:
-        from oxii.api.workspace_router import router as workspace_router
+    from oxii.api.workspace_router import local_router
+    from oxii.api.workspace_router import router as workspace_router
 
-        app.include_router(workspace_router, prefix="/api/v1")
+    app.include_router(workspace_router, prefix="/api/v1")
+    if settings.app_env in {AppEnv.DEVELOPMENT, AppEnv.TEST}:
+        app.include_router(local_router, prefix="/api/v1")
     app.include_router(chat_router, prefix="/api/v1")
     app.include_router(business_router, prefix="/api/v1")
     app.include_router(plans_router, prefix="/api/v1")

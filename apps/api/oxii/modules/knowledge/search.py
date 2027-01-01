@@ -10,6 +10,8 @@ from sqlalchemy import String, and_, cast, func, literal_column, select
 from sqlalchemy.orm import aliased
 from sqlalchemy.sql import ColumnElement
 
+from oxii.core.config import get_settings
+from oxii.modules.copilot.subscription import require_embedding_access
 from oxii.modules.knowledge.publish import active_source
 from oxii.modules.knowledge.retrieval import RankedRevision, fuse_revisions
 from oxii.modules.workspace.models import WorkspaceRecord
@@ -96,6 +98,8 @@ async def store_revision_vectors(
         ]
     else:
         entries = [(sha256(row["content"].encode()).hexdigest(), 0, row["content"], row["digest"])]
+    if get_settings().is_production_like:
+        await require_embedding_access(ctx)
     vectors = validated_embeddings(
         await embedder.embed([text for _, _, text, _ in entries]), expected=len(entries)
     )
@@ -239,6 +243,8 @@ async def rank_active_subject_candidates(
     if not 1 <= limit <= MAX_RANK_LIMIT:
         raise ValueError("Ranking limit must be between 1 and 20")
     tenant = ctx.actor.tenant_id
+    if get_settings().is_production_like:
+        await require_embedding_access(ctx)
     query_vector = validated_embeddings(await embedder.embed([needle]), expected=1)[0]
     lexical, lexical_scores = await _lexical_ranking(ctx, normalized, needle)
     candidate_ids = await _active_subject_version_ids(ctx, normalized)

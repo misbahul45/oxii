@@ -9,8 +9,10 @@ from zoneinfo import ZoneInfo, ZoneInfoNotFoundError
 from pydantic import BaseModel, ConfigDict, Field
 from sqlalchemy import func, select
 from sqlalchemy.dialects.postgresql import insert
+from sqlalchemy.exc import DBAPIError
 from sqlalchemy.ext.asyncio import AsyncSession
 
+from oxii.core.config import get_settings
 from oxii.core.errors import ForbiddenError, IdempotencyConflictError
 from oxii.core.security import Identity
 from oxii.modules.accounts.models import Tenant
@@ -101,6 +103,17 @@ class Context:
         )
         return list(await self.db.scalars(statement.order_by(WorkspaceRecord.id)))
 
+    async def verify_price(self, key: UUID, amount: int, version: int) -> None:
+        try:
+            async with self.db.begin_nested():
+                latest = await self.get("product_price", key)
+        except DBAPIError as exc:
+            if exc.connection_invalidated or getattr(exc.orig, "sqlstate", None) != "57014":
+                raise
+            raise TimeoutError("Price verification interrupted") from exc
+        if not latest["active"] or latest["amount"] != amount or latest["version"] != version:
+            raise ValueError("Price update conflict")
+
     async def put(self, kind: str, key: UUID, value: Data) -> None:
         if kind == "product_price":
             self.db.add(
@@ -112,12 +125,11 @@ class Context:
                 )
             )
             await self.db.flush()
-            latest = await self.get(kind, key)
-            if latest["amount"] != value["amount"] or latest["version"] != value["version"]:
-                raise ValueError("Price update conflict")
             return
-        if kind == "execution" and value["status"] == "completed":
+        if kind == "execution" and value["status"] in {"completed", "failed"}:
             existing = await self.lookup(kind, key)
+            failed = value["status"] == "failed"
+            event = "execution.completed.v1"
             if existing is None:
                 self.db.add(
                     Job(
@@ -126,21 +138,35 @@ class Context:
                         user_id=self.actor.user_id,
                         task="Apply approved product price",
                         job_type="price_change",
-                        status="completed",
+                        status=value["status"],
                         attempt_count=1,
                         started_at=self.now,
-                        completed_at=self.now,
+                        completed_at=None if failed else self.now,
                         result=value["result"],
                     )
                 )
                 await self.db.flush()
+            elif not failed:
+                job = await self.db.scalar(
+                    select(Job)
+                    .where(
+                        Job.tenant_id == self.actor.tenant_id,
+                        Job.id == key,
+                        Job.job_type == "price_change",
+                    )
+                    .with_for_update()
+                )
+                if job is None:
+                    raise ValueError("Price job missing")
+                job.status = "completed"
+                job.attempt_count += 1
+                job.completed_at = self.now
+                event = "execution.verified.v1"
             await create_event(
                 self.db,
                 job_id=key,
                 tenant_id=self.actor.tenant_id,
-                event_type="execution.completed.v1"
-                if existing is None
-                else "execution.verified.v1",
+                event_type="execution.verification_failed.v1" if failed else event,
                 payload={"action_id": value["action_id"], "version": value["proposal_version"]},
             )
         statement = insert(WorkspaceRecord).values(
@@ -209,6 +235,8 @@ async def _session_context(db: AsyncSession, actor: Identity, slug: str) -> Cont
     await db.execute(select(func.set_config("app.tenant_id", str(actor.tenant_id), True)))
     await db.execute(select(Tenant.id).where(Tenant.id == actor.tenant_id).with_for_update())
     workspace = await resolve_workspace(db, actor, slug)
+    if get_settings().is_production_like and workspace.membership_role != "USER":
+        raise ForbiddenError()
     current = replace(actor, role=workspace.membership_role)
     now = (await db.execute(select(func.clock_timestamp()))).scalar_one()
     return Context(db, current, now)

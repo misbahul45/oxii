@@ -291,6 +291,22 @@ describe('KnowledgePage workspace role gate', () => {
     expect(useKnowledgeDocumentsMock).toHaveBeenCalledWith('toko-maju', expect.anything())
   })
 
+  it('allows the verified USER role to read documents and publish', () => {
+    workspaceOk('USER')
+    render(<KnowledgePage />)
+    expect(screen.getByText('panduan retur')).toBeTruthy()
+    expect(screen.getByRole('button', { name: /terbitkan revisi/i })).toBeTruthy()
+    expect(screen.getByRole('button', { name: /^cari$/i })).toBeTruthy()
+    expect(useKnowledgeDocumentsMock).toHaveBeenCalledWith('toko-maju', expect.anything())
+  })
+
+  it('allows the lowercase user role record to read documents', () => {
+    workspaceOk('user')
+    render(<KnowledgePage />)
+    expect(screen.getByText('panduan retur')).toBeTruthy()
+    expect(useKnowledgeDocumentsMock).toHaveBeenCalledWith('toko-maju', expect.anything())
+  })
+
   it('denies reads, search and the publish form for a viewer role', () => {
     workspaceOk('viewer')
     render(<KnowledgePage />)
@@ -329,8 +345,15 @@ describe('KnowledgePage workspace role gate', () => {
     expect(useKnowledgeDocumentsMock).toHaveBeenCalledWith(undefined, expect.anything())
   })
 
-  it('fails closed for a role outside owner and editor', () => {
+  it('fails closed for a lowercase admin role', () => {
     workspaceOk('admin')
+    render(<KnowledgePage />)
+    expect(screen.getByText('Akses pengetahuan tidak tersedia')).toBeTruthy()
+    expect(useKnowledgeDocumentsMock).toHaveBeenCalledWith(undefined, expect.anything())
+  })
+
+  it('fails closed for the uppercase ADMIN role', () => {
+    workspaceOk('ADMIN')
     render(<KnowledgePage />)
     expect(screen.getByText('Akses pengetahuan tidak tersedia')).toBeTruthy()
     expect(useKnowledgeDocumentsMock).toHaveBeenCalledWith(undefined, expect.anything())

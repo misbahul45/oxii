@@ -5,7 +5,7 @@ import pytest
 from sqlalchemy import select
 from sqlalchemy.ext.asyncio import AsyncSession
 
-from oxii.core.config import get_settings
+from oxii.core.config import AppEnv, get_settings
 from oxii.core.database import create_engine
 from oxii.core.errors import ForbiddenError
 from oxii.modules.actions.approve import Approve
@@ -103,15 +103,9 @@ async def test_approval_changes_price_only_once_and_retry_preserves_completed_ef
             job = await db.get(Job, execution)
             assert job and job.status == "completed" and job.tenant_id == tenant
             row = await ctx.get("execution", execution)
-            failed = {
-                "step_id": str(uuid4()),
-                "name": "verify_price",
-                "status": "failed",
-                "attempts": 1,
-                "max_attempts": 3,
-                "lease_until": None,
-            }
-            row["steps"].append(failed)
+            assert row["steps"][1]["name"] == "verify_price"
+            assert row["steps"][1]["status"] == "completed"
+            row["steps"][1].update(status="failed", failure_class="transient")
             row["status"] = "failed"
             await ctx.put("execution", execution, row)
             retry = await shop.run(executor, Retry, execution_id=execution)
@@ -121,6 +115,68 @@ async def test_approval_changes_price_only_once_and_retry_preserves_completed_ef
             prices = await db.scalars(
                 select(ProductPrice.amount)
                 .where(ProductPrice.product_id == product.id)
+                .order_by(ProductPrice.effective_at)
+            )
+            assert list(prices) == [18000, 15000]
+    finally:
+        await engine.dispose()
+
+
+async def test_verified_user_can_execute_only_an_independent_proposal(shop_factory, monkeypatch):
+    engine = create_engine(get_settings())
+    try:
+        async with AsyncSession(engine) as db:
+            shop = shop_factory(db)
+            actor = await shop.provision_user()
+            await shop.run("USER", SetPolicy, threshold=10000, expected_version=0)
+            product = Product(tenant_id=actor.tenant_id, sku="QA", name="Coffee")
+            db.add(product)
+            await db.flush()
+            now = datetime.now(UTC)
+            db.add(
+                ProductPrice(
+                    tenant_id=actor.tenant_id,
+                    product_id=product.id,
+                    amount=18000,
+                    effective_at=now - timedelta(days=1),
+                )
+            )
+            await db.flush()
+            args = dict(product_id=product.id, amount=15000, expected_version=1, reason="Promo")
+            independent = await shop.run("manager", Propose, **args)
+            monkeypatch.setattr(get_settings(), "app_env", AppEnv.PRODUCTION)
+            own = await shop.run("USER", Propose, **args)
+            with pytest.raises(ForbiddenError):
+                await shop.run("USER", Approve, action_id=own["action_id"], expected_version=1)
+            cancelled = await shop.run(
+                "USER", Cancel, action_id=own["action_id"], expected_version=1, reason="Withdraw"
+            )
+            assert cancelled["status"] == "cancelled"
+            action = independent["action_id"]
+            await shop.run("USER", Approve, action_id=action, expected_version=1)
+            key = str(uuid4())
+            from unittest.mock import AsyncMock
+
+            with monkeypatch.context() as fault:
+                fault.setattr(Context, "verify_price", AsyncMock(side_effect=TimeoutError))
+                result = await shop.run("USER", Execute, action_id=action, key=key)
+            assert result["status"] == "failed"
+            assert result["steps"][1]["status"] == "failed"
+            assert result == await shop.run("USER", Execute, action_id=action, key=key)
+            execution_id = UUID(result["execution_id"])
+            job = await db.get(Job, execution_id)
+            assert job and job.status == "failed"
+            retry = await shop.run("USER", Retry, execution_id=execution_id)
+            assert retry["steps"][0] == result["steps"][0]
+            assert retry["steps"][1]["status"] == "completed"
+            await db.refresh(job)
+            assert job.status == "completed"
+            assert job.attempt_count == 2
+            prices = await db.scalars(
+                select(ProductPrice.amount)
+                .where(
+                    ProductPrice.tenant_id == actor.tenant_id, ProductPrice.product_id == product.id
+                )
                 .order_by(ProductPrice.effective_at)
             )
             assert list(prices) == [18000, 15000]

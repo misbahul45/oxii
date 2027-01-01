@@ -19,6 +19,10 @@ Run `vercel dev --local` from the root with local development dependencies and c
 
 ## Release checks for AI and subscriptions
 
+Use a verified `USER` session to test business routes. Legacy workspace settings remain local. Check both `/api/health` and `/api/ready` after deployment. Confirm that an unauthenticated request to `/api/v1/knowledge/documents` requires authentication. The public health endpoint alone does not check database or Redis access.
+
+Price decisions issued without a payload digest cannot authorize price changes. Review the proposal again and issue a fresh decision. A failed `verify_price` step may follow a successful write. Use the existing execution ID for verification and never resubmit the change as a new proposal to retry verification.
+
 Set server-side `APP_ENV` to match `VERCEL_ENV` separately in Preview and Production. Set `LLM_PROVIDER=openai`, a live `LLM_MODEL`, and a server-only `OPENAI_API_KEY`. For Flaz set `OPENAI_API_BASE_URL=https://ai.flaz.id/v1` and verify model availability in each environment. Never expose credentials through public frontend variables.
 
 Use isolated preview databases, queues and credentials. Verify Alembic revision `c4f9a2d81e73` or a successor and the approved plan catalog before trial activation. The sample catalog loader only supports local development and test databases. Verify readiness, login, trial activation, usage reservation and reconciliation, and an authorized Copilot response in preview before promoting.

@@ -1,6 +1,6 @@
 # Status saat ini
 
-Pada baseline `299570c` beserta perubahan lokal, 20 tugas PM berada dalam `IN_REVIEW`. [Bukti V4](PM-EVIDENCE-V4.md) mencatat hasil lokal, dependensi D3, dan batas rilis.
+Sebanyak 20 tugas PM berstatus `VERIFIED`. [Bukti V5](PM-EVIDENCE-V5.md) mencatat cakupan pengujian, integrasi Flaz dan batas rilis. Status ini berlaku untuk kriteria tugas PM. Pekerjaan D1, D2 dan D3 mengikuti registri masing-masing.
 
 ## Prioritas SaaS dua peran
 
