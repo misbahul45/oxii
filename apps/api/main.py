@@ -12,6 +12,10 @@ from oxii.api.auth_router import router as auth_router
 from oxii.api.auth_sessions_router import router as auth_sessions_router
 from oxii.api.authentication_router import internal_router as internal_authentication_router
 from oxii.api.authentication_router import router as authentication_router
+from oxii.api.automation_policy_router import (
+    automation_policies_router,
+    automation_policy_router,
+)
 from oxii.api.business_router import business_router
 from oxii.api.chat_router import router as chat_router
 from oxii.api.decisions_router import router as decisions_router
@@ -148,6 +152,12 @@ def create_app() -> FastAPI:
     )
     app.include_router(
         settings_consent_router, prefix="/api/v1/settings/consent", tags=["settings-security"]
+    )
+    app.include_router(
+        automation_policy_router, prefix="/api/v1/automation-policy", tags=["automation-policy"]
+    )
+    app.include_router(
+        automation_policies_router, prefix="/api/v1/automation/policies", tags=["automation-policy"]
     )
 
     # Root health checks (no prefix)
