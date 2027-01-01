@@ -8,7 +8,7 @@
 2. Periksa spesifikasi, rencana implementasi, dependensi, kriteria penerimaan tiap alur inti, BDD, kontrak data dan ADR terkait. Baca AGENTS.md setempat dan playbook PStack sebelum mengubah berkas.
 3. Periksa Git dan Definition of Ready. Setiap cerita mandiri membutuhkan cabang khusus sesuai registri. Buat hanya saat aman dan diizinkan. Jangan mengubah pekerjaan lain.
 4. Tulis uji untuk setiap aturan deterministik sebelum implementasi. Jaga modul per fitur, kode bersih, shadcn/ui, isolasi tenant, otorisasi alat AI dan persetujuan tindakan kritis. Setiap perubahan skema wajib memakai Alembic. Bahas perubahan kontrak publik sebelum penerapan.
-5. Jalankan pemeriksaan Docker, sinkronkan dokumentasi dan rantai bukti, catat hasil serta risiko, lalu siapkan PR untuk ditinjau. Hanya Project Manager yang boleh menggabungkan PR. Dilarang menggabungkan PR sendiri.
+5. Jalankan pemeriksaan Docker, sinkronkan dokumentasi dan rantai bukti, catat hasil serta risiko, lalu siapkan PR untuk ditinjau. PM dapat menggabungkan PR. Agen utama dapat melakukan merge atas instruksi pemilik repositori sesuai bagian Autonomy.
 
 ## Pemicu penugasan PM, D1, D2, dan D3
 
@@ -24,7 +24,7 @@ Gunakan [alokasi tugas](docs/10-project-management/MASTER-TASK-ALLOCATION.md) un
 
 Gunakan pemicu saat pengguna menetapkan peran atau memberi instruksi kerja, misalnya `Lanjutkan pekerjaan orang 2` atau `D3 tinjau TASK-WSP-002`. Untuk permintaan pengerjaan tanpa ID tugas, pilih satu tugas PIC yang siap sesuai prioritas, bukti penyedia, dan Definition of Ready. Jika hasilnya tertahan, catat ID penyedia, PIC, dan bukti yang dibutuhkan. Untuk FG-02, FG-04, dan tugas AI yang sudah memiliki kode, tinjau baseline terlebih dahulu dan lengkapi selisih terhadap acceptance criteria.
 
-Gunakan satu branch dan satu PR per tugas. PM mengoordinasikan perubahan router global, Alembic head, klien API hasil generator, navigasi global, Docker Compose, registri, dan keputusan acceptance. Pemicu PIC mengikuti tahap pengerjaan saat ini serta aturan Git dalam bagian Autonomy.
+Gunakan satu branch dan satu PR per tugas kecuali pemilik repositori secara eksplisit meminta merge langsung. PM mengoordinasikan perubahan router global, Alembic head, klien API hasil generator, navigasi global, Docker Compose, registri, dan keputusan acceptance. Pemicu PIC mengikuti tahap pengerjaan saat ini serta aturan Git dalam bagian Autonomy.
 
 OXII (Orchestrated eXecution & Iterative Intelligence) is a polyglot monorepo. Write less code, of higher quality, proven to work.
 
@@ -87,7 +87,8 @@ Read the `principle-<kebab-title>` skill before applying it. Cite only the ones 
 
 ## Autonomy
 
-- **Only the repository owner may commit or push.** The owner must do both personally. No CLI agent or subagent may create or amend a Git commit or push to any remote, including force pushes. This applies to all branches and tools, including scripts and delegated actions. Owner approval and session overrides do not waive this rule.
+- **Git authorization.** The primary agent may commit, merge and push on the repository owner's explicit instructions, including directly to `master` when requested. One instruction covers all named operations for that task without repeated confirmation. Subagents must leave Git history and remotes unchanged.
+- **Git checks.** Verify the active GitHub account, Git author, remote and target branch. Review the staged diff and include only authorized changes. Run applicable checks before merging or pushing. Respect branch protections and required reviews. Never force-push, rewrite published history or bypass checks.
 - **Just do it.** Read, edit, test, lint, generate contracts, run local infra, run local dev/test migrations and seeds.
 - **Always ask first.** Vercel deployments, `db:reset`, any data deletion, anything using production credentials, messages to customers or third parties.
 - **Session override.** "Run until done" → keep going. All restrictions in this section still apply.
@@ -105,7 +106,7 @@ Playbooks live in `poteto-mode/playbooks/`. Apply the OXII gate on top of the pl
 | Restructure | `refactoring` | Behavior unchanged, existing tests green. |
 | Slowness | `perf-issue` | Measure a baseline before changing anything. |
 | Design fork | `prototype` | Throwaway. Never merged. |
-| Pull request | `opening-a-pr` | Suggest small, ordered commits for the owner. Use a Conventional Commits title. |
+| Pull request | `opening-a-pr` | Keep commits focused and follow Git authorization under Autonomy. Use a Conventional Commits title. |
 | Nothing fits | `figure-it-out` skill | Define checks before starting. |
 
 ## Cross-app order
