@@ -58,6 +58,7 @@ def sync_sqlalchemy_url(direct_url: str) -> str:
 def import_models() -> None:
     """Import model modules so SQLAlchemy metadata is complete."""
     from oxii.modules.accounts import models as accounts
+    from oxii.modules.approval import models as approval
     from oxii.modules.audit import models as audit
     from oxii.modules.auth import models as auth
     from oxii.modules.automation_policy import models as automation_policy
@@ -72,6 +73,7 @@ def import_models() -> None:
 
     _ = (
         accounts,
+        approval,
         audit,
         auth,
         automation_policy,

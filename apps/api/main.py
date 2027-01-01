@@ -8,6 +8,7 @@ from typing import Any
 from fastapi import FastAPI
 
 from oxii.api.agents_router import router as agents_router
+from oxii.api.approval_router import approval_router, approvals_router
 from oxii.api.auth_router import router as auth_router
 from oxii.api.auth_sessions_router import router as auth_sessions_router
 from oxii.api.authentication_router import internal_router as internal_authentication_router
@@ -161,6 +162,8 @@ def create_app() -> FastAPI:
         automation_policies_router, prefix="/api/v1/automation/policies", tags=["automation-policy"]
     )
     app.include_router(notifications_router, prefix="/api/v1/notifications", tags=["notifications"])
+    app.include_router(approval_router, prefix="/api/v1/approval", tags=["approval"])
+    app.include_router(approvals_router, prefix="/api/v1/approvals", tags=["approval"])
 
     # Root health checks (no prefix)
     health = app.get("/health")(lambda: {"status": "ok"})
