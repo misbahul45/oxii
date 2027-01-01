@@ -1,5 +1,7 @@
 # Papan proyek SaaS
 
+[Bukti D3](../11-engineering-loop/D3-EVIDENCE.md) mencakup 19 tugas aktif dalam peninjauan pada enam kelompok fitur.
+
 [D2](../11-engineering-loop/D2-EVIDENCE.md) memiliki 36 tugas aktif dalam peninjauan lokal. Penugasan prospek ke anggota tim tetap dipensiunkan.
 
 [D1](../11-engineering-loop/D1-EVIDENCE.md) memiliki 21 tugas aktif dalam peninjauan pada tujuh kelompok fitur. Dua tugas TEM tetap dipensiunkan.

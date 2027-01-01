@@ -2802,9 +2802,9 @@
     "phase": 4,
     "owner_role": "Backend Engineer",
     "specification_status": "DRAFT",
-    "implementation_status": "NOT_STARTED",
+    "implementation_status": "IN_REVIEW",
     "database_status": "PLANNED",
-    "testing_status": "SPECIFIED",
+    "testing_status": "IMPLEMENTED",
     "dependencies": [
       "FG-04"
     ],
@@ -3418,9 +3418,9 @@
     "phase": 7,
     "owner_role": "Backend Engineer",
     "specification_status": "DRAFT",
-    "implementation_status": "NOT_STARTED",
+    "implementation_status": "IN_REVIEW",
     "database_status": "PLANNED",
-    "testing_status": "SPECIFIED",
+    "testing_status": "IMPLEMENTED",
     "dependencies": [
       "FG-36"
     ],
@@ -3525,9 +3525,9 @@
     "phase": 7,
     "owner_role": "Backend Engineer",
     "specification_status": "DRAFT",
-    "implementation_status": "NOT_STARTED",
+    "implementation_status": "IN_REVIEW",
     "database_status": "PLANNED",
-    "testing_status": "SPECIFIED",
+    "testing_status": "IMPLEMENTED",
     "dependencies": [
       "FG-13"
     ],
@@ -4049,9 +4049,9 @@
     "phase": 8,
     "owner_role": "Backend Engineer",
     "specification_status": "DRAFT",
-    "implementation_status": "IN_PROGRESS",
-    "database_status": "PLANNED",
-    "testing_status": "SPECIFIED",
+    "implementation_status": "IN_REVIEW",
+    "database_status": "MIGRATED",
+    "testing_status": "IMPLEMENTED",
     "dependencies": [
       "FG-04"
     ],
@@ -4200,9 +4200,9 @@
     "phase": 8,
     "owner_role": "Backend Engineer",
     "specification_status": "DRAFT",
-    "implementation_status": "NOT_STARTED",
-    "database_status": "PLANNED",
-    "testing_status": "SPECIFIED",
+    "implementation_status": "IN_REVIEW",
+    "database_status": "MIGRATED",
+    "testing_status": "IMPLEMENTED",
     "dependencies": [
       "FG-36"
     ],
@@ -4309,9 +4309,9 @@
     "phase": 8,
     "owner_role": "Backend Engineer",
     "specification_status": "DRAFT",
-    "implementation_status": "NOT_STARTED",
-    "database_status": "PLANNED",
-    "testing_status": "SPECIFIED",
+    "implementation_status": "IN_REVIEW",
+    "database_status": "MIGRATED",
+    "testing_status": "IMPLEMENTED",
     "dependencies": [
       "FG-38"
     ],

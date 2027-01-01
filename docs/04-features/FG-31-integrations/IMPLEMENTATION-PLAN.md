@@ -8,8 +8,8 @@ USER mengelola satu bisnis. Server menetapkan business_id dari sesi aktif. Tolak
 ## Metadata fitur
 
 - CONNECTED ECOSYSTEM AND INTEGRATION HUB; domain INT; fase P07; P0; cakupan CORE.
-- Spesifikasi DRAFT; implementasi NOT_STARTED; database PLANNED; pengujian SPECIFIED. Peran pemilik: Backend Engineer.
-- Ini rencana pekerjaan mendatang, bukan bukti task dimulai atau feature selesai.
+- Spesifikasi DRAFT; implementasi IN_REVIEW; database PLANNED; pengujian IMPLEMENTED. Peran pemilik: Backend Engineer.
+- [Bukti pengujian dan batas integrasi D3](../../11-engineering-loop/D3-EVIDENCE.md).
 
 ## Tujuan, pengguna, masalah, dan nilai bisnis
 
@@ -67,7 +67,7 @@ Acceptance setiap task di bawah menunjukkan hasil teramati dan batas kegagalanny
 
 ### TASK-INT-001 — mengizinkan koneksi baca katalog
 
-**Metadata.** US-INT-001; P0; 5 poin relatif; Backend Engineer; NOT_STARTED; usulan sprint P7-31; target branch feat/fg31-task-int-001-integrations.
+**Metadata.** US-INT-001; P0; 5 poin relatif; Backend Engineer; IN_REVIEW; usulan sprint P7-31; target branch feat/fg31-task-int-001-integrations.
 **Tujuan/nilai bisnis.** mengizinkan koneksi baca katalog; koneksi mencatat cakupan dan waktu persetujuan.
 **Dependensi.** FG-36; contract-only edges tidak ada.
 **Spesifikasi terkait.** 04-features/FG-31-integrations/README.md; flow UF-INT-001; BDD BDD-INT-001, BDD-INT-002, BDD-INT-003, BDD-INT-004; rules BR-INT-001, BR-INT-002.
@@ -82,7 +82,7 @@ Acceptance setiap task di bawah menunjukkan hasil teramati dan batas kegagalanny
 
 ### TASK-INT-002 — memutus koneksi penyedia eksternal
 
-**Metadata.** US-INT-002; P0; 3 poin relatif; Backend Engineer; NOT_STARTED; usulan sprint P7-02; target branch feat/fg31-task-int-002-disconnect-an-external-provider.
+**Metadata.** US-INT-002; P0; 3 poin relatif; Backend Engineer; IN_REVIEW; usulan sprint P7-02; target branch feat/fg31-task-int-002-disconnect-an-external-provider.
 **Tujuan/nilai bisnis.** memutus koneksi penyedia eksternal; rujukan kredensial dicabut dan sinkronisasi berikutnya berhenti.
 **Dependensi.** FG-36; contract-only edges tidak ada.
 **Spesifikasi terkait.** 04-features/FG-31-integrations/USER-FLOWS.md; flow UF-INT-002; BDD BDD-INT-005, BDD-INT-006; rules BR-INT-001, BR-INT-002.

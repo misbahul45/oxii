@@ -11,6 +11,7 @@ import {
   ShieldCheck,
 } from 'lucide-react'
 import Image from 'next/image'
+import Link from 'next/link'
 import { ThemeSwitcher } from '@/components/shared/theme-switcher'
 import { Button } from '@/components/ui/button'
 import {
@@ -132,6 +133,24 @@ export function PlansPage({ email, accountId }: { email: string; accountId: stri
               <span className={`size-1.5 rounded-full ${page === id ? 'bg-primary' : ''}`} />
               {pages[id].name}
             </button>
+          ))}
+        </div>
+        <div className="mt-5 space-y-1 border-t border-sidebar-border pt-4">
+          {(
+            [
+              ['/admin/accounts', 'Akun pengguna'],
+              ['/admin/adjustments', 'Koreksi langganan'],
+              ['/admin/tickets', 'Tiket dukungan'],
+              ['/administration', 'Akses dukungan'],
+            ] as const
+          ).map(([href, label]) => (
+            <Link
+              key={href}
+              href={href}
+              className="flex min-h-11 items-center rounded-md px-3 text-sm hover:bg-sidebar-accent"
+            >
+              {label}
+            </Link>
           ))}
         </div>
       </nav>

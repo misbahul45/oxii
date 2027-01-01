@@ -1,4 +1,14 @@
 export const PROTECTED_PATHS = [
+  '/business',
+  '/admin',
+  '/multimodal',
+  '/documents',
+  '/integrations',
+  '/import-sync',
+  '/imports',
+  '/support',
+  '/administration',
+  '/payments',
   '/analytics',
   '/campaigns',
   '/catalog',
@@ -67,7 +77,17 @@ export function loginRedirectPath(pathname: string): string {
   return `/login?next=${encodeURIComponent(safeNextPath(pathname))}`
 }
 
-export function resolveRouteGuard(input: { pathname: string; hasSession: boolean }): RouteDecision {
-  if (input.hasSession || !isProtectedPath(input.pathname)) return { action: 'allow' }
+export function resolveRouteGuard(input: {
+  pathname: string
+  hasSession: boolean
+  role?: string
+}): RouteDecision {
+  if (!isProtectedPath(input.pathname)) return { action: 'allow' }
+  if (input.hasSession) {
+    const admin = /^\/(admin|administration)(\/|$)/.test(input.pathname)
+    if (admin && input.role !== 'ADMIN') return { action: 'redirect', destination: '/dashboard' }
+    if (!admin && input.role === 'ADMIN') return { action: 'redirect', destination: '/admin/plans' }
+    return { action: 'allow' }
+  }
   return { action: 'redirect', destination: loginRedirectPath(input.pathname) }
 }

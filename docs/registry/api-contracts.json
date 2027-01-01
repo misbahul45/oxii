@@ -411,7 +411,7 @@
     "feature": "FG-25",
     "api": "POST /api/v1/multimodal/requests",
     "event": "EVT-MED-001",
-    "status": "PROPOSED",
+    "status": "IN_REVIEW",
     "bdd": [
       "BDD-MED-001",
       "BDD-MED-002",
@@ -507,7 +507,7 @@
     "feature": "FG-31",
     "api": "POST /api/v1/integrations/requests",
     "event": "EVT-INT-001",
-    "status": "PROPOSED",
+    "status": "IN_REVIEW",
     "bdd": [
       "BDD-INT-001",
       "BDD-INT-002",
@@ -523,7 +523,7 @@
     "feature": "FG-32",
     "api": "POST /api/v1/import-sync/requests",
     "event": "EVT-SYN-001",
-    "status": "PROPOSED",
+    "status": "IN_REVIEW",
     "bdd": [
       "BDD-SYN-005",
       "BDD-SYN-001",
@@ -606,7 +606,7 @@
     "feature": "FG-37",
     "api": "POST /api/v1/billing/requests",
     "event": "EVT-BIL-001",
-    "status": "PROPOSED",
+    "status": "IN_REVIEW",
     "bdd": [
       "BDD-BIL-001",
       "BDD-BIL-002",
@@ -622,7 +622,7 @@
     "feature": "FG-38",
     "api": "POST /api/v1/support/requests",
     "event": "EVT-SUP-001",
-    "status": "PROPOSED",
+    "status": "IN_REVIEW",
     "bdd": [
       "BDD-SUP-001",
       "BDD-SUP-002",
@@ -638,7 +638,7 @@
     "feature": "FG-39",
     "api": "POST /api/v1/administration/requests",
     "event": "EVT-ADM-001",
-    "status": "PROPOSED",
+    "status": "IN_REVIEW",
     "bdd": [
       "BDD-ADM-001",
       "BDD-ADM-002",
@@ -946,7 +946,7 @@
     "feature": "FG-25",
     "api": "POST /api/v1/documents/{document_id}/corrections",
     "event": "EVT-MED-002",
-    "status": "PROPOSED",
+    "status": "IN_REVIEW",
     "bdd": [
       "BDD-MED-005",
       "BDD-MED-006"
@@ -1018,7 +1018,7 @@
     "feature": "FG-31",
     "api": "POST /api/v1/integrations/{integration_id}/disconnect",
     "event": "EVT-INT-002",
-    "status": "PROPOSED",
+    "status": "IN_REVIEW",
     "bdd": [
       "BDD-INT-005",
       "BDD-INT-006"
@@ -1030,7 +1030,7 @@
     "feature": "FG-32",
     "api": "POST /api/v1/imports/{import_id}/confirm",
     "event": "EVT-SYN-002",
-    "status": "PROPOSED",
+    "status": "IN_REVIEW",
     "bdd": [
       "BDD-SYN-006",
       "BDD-SYN-007"
@@ -1092,7 +1092,7 @@
     "feature": "FG-37",
     "api": "POST /api/v1/billing/limits",
     "event": "EVT-BIL-002",
-    "status": "PROPOSED",
+    "status": "IN_REVIEW",
     "bdd": [
       "BDD-BIL-005",
       "BDD-BIL-006"
@@ -1104,7 +1104,7 @@
     "feature": "FG-38",
     "api": "POST /api/v1/support/tickets/{ticket_id}/redactions",
     "event": "EVT-SUP-002",
-    "status": "PROPOSED",
+    "status": "IN_REVIEW",
     "bdd": [
       "BDD-SUP-005",
       "BDD-SUP-006"
@@ -1116,7 +1116,7 @@
     "feature": "FG-39",
     "api": "POST /api/v1/admin/support-grants/{grant_id}/revoke",
     "event": "EVT-ADM-002",
-    "status": "PROPOSED",
+    "status": "IN_REVIEW",
     "bdd": [
       "BDD-ADM-005",
       "BDD-ADM-006"
@@ -1309,7 +1309,7 @@
     "feature": "FG-37",
     "api": "POST /api/v1/payments",
     "event": "EVT-PAY-001",
-    "status": "PROPOSED",
+    "status": "IN_REVIEW",
     "bdd": [
       "BDD-PAY-001"
     ]
@@ -1319,7 +1319,7 @@
     "feature": "FG-37",
     "api": "POST /api/v1/usage",
     "event": "EVT-MTR-001",
-    "status": "PROPOSED",
+    "status": "IN_REVIEW",
     "bdd": [
       "BDD-MTR-001"
     ]
@@ -1329,7 +1329,7 @@
     "feature": "FG-39",
     "api": "POST /api/v1/accounts",
     "event": "EVT-ACC-001",
-    "status": "PROPOSED",
+    "status": "IN_REVIEW",
     "bdd": [
       "BDD-ACC-001"
     ]
@@ -1339,7 +1339,7 @@
     "feature": "FG-39",
     "api": "POST /api/v1/adjustments",
     "event": "EVT-ADJ-001",
-    "status": "PROPOSED",
+    "status": "IN_REVIEW",
     "bdd": [
       "BDD-ADJ-001"
     ]
@@ -1349,7 +1349,7 @@
     "feature": "FG-38",
     "api": "POST /api/v1/tickets",
     "event": "EVT-TKT-001",
-    "status": "PROPOSED",
+    "status": "IN_REVIEW",
     "bdd": [
       "BDD-TKT-001"
     ]

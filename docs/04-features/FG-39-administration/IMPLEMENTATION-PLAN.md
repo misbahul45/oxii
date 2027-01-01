@@ -10,8 +10,8 @@ ADMIN mengelola platform dengan audit. Isi bisnis memerlukan akses dukungan terb
 ## Metadata fitur
 
 - PLATFORM ADMINISTRATION; domain ADM; fase P08; P0; cakupan CORE.
-- Spesifikasi DRAFT; implementasi NOT_STARTED; database PLANNED; pengujian SPECIFIED. Peran pemilik: Backend Engineer.
-- Ini rencana pekerjaan mendatang, bukan bukti task dimulai atau feature selesai.
+- Spesifikasi DRAFT; implementasi IN_REVIEW; database PLANNED; pengujian IMPLEMENTED. Peran pemilik: Backend Engineer.
+- [Bukti pengujian dan batas integrasi D3](../../11-engineering-loop/D3-EVIDENCE.md).
 
 ## Tujuan, pengguna, masalah, dan nilai bisnis
 
@@ -69,7 +69,7 @@ Acceptance setiap task di bawah menunjukkan hasil teramati dan batas kegagalanny
 
 ### TASK-ADM-001 — meninjau permintaan akses dukungan terbatas
 
-**Metadata.** US-ADM-001; P0; 5 poin relatif; Backend Engineer; NOT_STARTED; usulan sprint P8-39; target branch feat/fg39-task-adm-001-administration.
+**Metadata.** US-ADM-001; P0; 5 poin relatif; Backend Engineer; IN_REVIEW; usulan sprint P8-39; target branch feat/fg39-task-adm-001-administration.
 **Tujuan/nilai bisnis.** meninjau permintaan akses dukungan terbatas; jejak audit memuat alasan dan masa berlaku akses.
 **Dependensi.** FG-38; contract-only edges tidak ada.
 **Spesifikasi terkait.** 04-features/FG-39-administration/README.md; flow UF-ADM-001; BDD BDD-ADM-001, BDD-ADM-002, BDD-ADM-003, BDD-ADM-004; rules BR-ADM-001, BR-ADM-002.
@@ -84,7 +84,7 @@ Acceptance setiap task di bawah menunjukkan hasil teramati dan batas kegagalanny
 
 ### TASK-ADM-002 — mencabut akses dukungan sementara
 
-**Metadata.** US-ADM-002; P0; 3 poin relatif; Backend Engineer; NOT_STARTED; usulan sprint P8-02; target branch feat/fg39-task-adm-002-revoke-temporary-support-access.
+**Metadata.** US-ADM-002; P0; 3 poin relatif; Backend Engineer; IN_REVIEW; usulan sprint P8-02; target branch feat/fg39-task-adm-002-revoke-temporary-support-access.
 **Tujuan/nilai bisnis.** mencabut akses dukungan sementara; akses berakhir dan setiap penggunaan dapat diaudit.
 **Dependensi.** FG-38; contract-only edges tidak ada.
 **Spesifikasi terkait.** 04-features/FG-39-administration/USER-FLOWS.md; flow UF-ADM-002; BDD BDD-ADM-005, BDD-ADM-006; rules BR-ADM-001, BR-ADM-002.

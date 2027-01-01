@@ -12,7 +12,7 @@ USER mengelola satu bisnis. Server menetapkan business_id dari sesi aktif. Tolak
 ## Metadata fitur
 
 - BILLING, SUBSCRIPTIONS AND RESOURCE MANAGEMENT; domain BIL; fase P08; P0; cakupan CORE.
-- Spesifikasi DRAFT; implementasi IN_PROGRESS; database PLANNED; pengujian SPECIFIED. Peran pemilik: Backend Engineer.
+- Spesifikasi DRAFT; implementasi IN_PROGRESS; database PLANNED; pengujian IMPLEMENTED. Peran pemilik: Backend Engineer.
 - Plans masuk `master` di `a7f9c33`. SUB dan MTR tersedia pada `a466884`. D3 melengkapi halaman `/billing`, [konteks FG-04](DEPENDENCIES.md#dep-bil-001) dan [kontrak](CONTRACTS.md#api-sub-001) tanpa mengganti integrasi kuota PM. Terapkan migrasi `d59a7314c8ef` setelah `c4f9a2d81e73` sebelum merilis API baru, kemudian rilis web.
 
 ## Tujuan, pengguna, masalah, dan nilai bisnis
@@ -71,7 +71,7 @@ Acceptance setiap task di bawah menunjukkan hasil teramati dan batas kegagalanny
 
 ### TASK-BIL-001 — memeriksa konsumsi kuota bulanan
 
-**Metadata.** US-BIL-001; P0; 5 poin relatif; Backend Engineer; NOT_STARTED; usulan sprint P8-37; target branch feat/fg37-task-bil-001-billing.
+**Metadata.** US-BIL-001; P0; 5 poin relatif; Backend Engineer; IN_REVIEW; usulan sprint P8-37; target branch feat/fg37-task-bil-001-billing.
 **Tujuan/nilai bisnis.** memeriksa konsumsi kuota bulanan; sisa kuota memakai hak paket periode aktif.
 **Dependensi.** FG-04; contract-only edges tidak ada.
 **Spesifikasi terkait.** 04-features/FG-37-billing/README.md; flow UF-BIL-001; BDD BDD-BIL-001, BDD-BIL-002, BDD-BIL-003, BDD-BIL-004; rules BR-BIL-001, BR-BIL-002.
@@ -86,7 +86,7 @@ Acceptance setiap task di bawah menunjukkan hasil teramati dan batas kegagalanny
 
 ### TASK-BIL-002 — menangani kuota paket yang telah tercapai
 
-**Metadata.** US-BIL-002; P0; 3 poin relatif; Backend Engineer; NOT_STARTED; usulan sprint P8-02; target branch feat/fg37-task-bil-002-handle-a-reached-plan-quota.
+**Metadata.** US-BIL-002; P0; 3 poin relatif; Backend Engineer; IN_REVIEW; usulan sprint P8-02; target branch feat/fg37-task-bil-002-handle-a-reached-plan-quota.
 **Tujuan/nilai bisnis.** menangani kuota paket yang telah tercapai; aksi di atas kuota ditolak dengan informasi pemakaian dan pilihan paket.
 **Dependensi.** FG-04; contract-only edges tidak ada.
 **Spesifikasi terkait.** 04-features/FG-37-billing/USER-FLOWS.md; flow UF-BIL-002; BDD BDD-BIL-005, BDD-BIL-006; rules BR-BIL-001, BR-BIL-002.

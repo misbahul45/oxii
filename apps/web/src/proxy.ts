@@ -10,7 +10,11 @@ export async function proxy(request: NextRequest): Promise<NextResponse> {
   const rawCookie = request.cookies.get(SESSION_COOKIE_NAME)?.value
   const secret = resolveSessionSecret()
   const session = rawCookie && secret ? await verifySessionToken(rawCookie, secret) : null
-  const decision = resolveRouteGuard({ pathname, hasSession: session !== null })
+  const decision = resolveRouteGuard({
+    pathname,
+    hasSession: session !== null,
+    role: session?.role,
+  })
 
   if (decision.action === 'allow') return NextResponse.next()
 
@@ -21,6 +25,16 @@ export async function proxy(request: NextRequest): Promise<NextResponse> {
 
 export const config = {
   matcher: [
+    '/business/:path*',
+    '/admin/:path*',
+    '/multimodal/:path*',
+    '/documents/:path*',
+    '/integrations/:path*',
+    '/import-sync/:path*',
+    '/imports/:path*',
+    '/support/:path*',
+    '/administration/:path*',
+    '/payments/:path*',
     '/analytics/:path*',
     '/campaigns/:path*',
     '/catalog/:path*',

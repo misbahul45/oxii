@@ -8,8 +8,8 @@ USER mengelola satu bisnis. Server menetapkan business_id dari sesi aktif. Tolak
 ## Metadata fitur
 
 - MULTIMODAL INPUT; domain MED; fase P04; P0; cakupan CORE.
-- Spesifikasi DRAFT; implementasi NOT_STARTED; database PLANNED; pengujian SPECIFIED. Peran pemilik: Backend Engineer.
-- Ini rencana pekerjaan mendatang, bukan bukti task dimulai atau feature selesai.
+- Spesifikasi DRAFT; implementasi IN_REVIEW; database PLANNED; pengujian IMPLEMENTED. Peran pemilik: Backend Engineer.
+- [Bukti pengujian dan batas integrasi D3](../../11-engineering-loop/D3-EVIDENCE.md).
 
 ## Tujuan, pengguna, masalah, dan nilai bisnis
 
@@ -67,7 +67,7 @@ Acceptance setiap task di bawah menunjukkan hasil teramati dan batas kegagalanny
 
 ### TASK-MED-001 — mengunggah foto nota
 
-**Metadata.** US-MED-001; P0; 5 poin relatif; Backend Engineer; NOT_STARTED; usulan sprint P4-25; target branch feat/fg25-task-med-001-multimodal.
+**Metadata.** US-MED-001; P0; 5 poin relatif; Backend Engineer; IN_REVIEW; usulan sprint P4-25; target branch feat/fg25-task-med-001-multimodal.
 **Tujuan/nilai bisnis.** mengunggah foto nota; pratinjau menunggu konfirmasi tanpa pembukuan.
 **Dependensi.** FG-04; contract-only edges tidak ada.
 **Spesifikasi terkait.** 04-features/FG-25-multimodal/README.md; flow UF-MED-001; BDD BDD-MED-001, BDD-MED-002, BDD-MED-003, BDD-MED-004; rules BR-MED-001, BR-MED-002.
@@ -82,7 +82,7 @@ Acceptance setiap task di bawah menunjukkan hasil teramati dan batas kegagalanny
 
 ### TASK-MED-002 — memperbaiki hasil ekstraksi nota sebelum konfirmasi
 
-**Metadata.** US-MED-002; P0; 3 poin relatif; Backend Engineer; NOT_STARTED; usulan sprint P4-02; target branch feat/fg25-task-med-002-correct-extracted-receipt-data-b.
+**Metadata.** US-MED-002; P0; 3 poin relatif; Backend Engineer; IN_REVIEW; usulan sprint P4-02; target branch feat/fg25-task-med-002-correct-extracted-receipt-data-b.
 **Tujuan/nilai bisnis.** memperbaiki hasil ekstraksi nota sebelum konfirmasi; koreksi tampil pada pratinjau sebelum disimpan.
 **Dependensi.** FG-04; contract-only edges tidak ada.
 **Spesifikasi terkait.** 04-features/FG-25-multimodal/USER-FLOWS.md; flow UF-MED-002; BDD BDD-MED-005, BDD-MED-006; rules BR-MED-001, BR-MED-002.
