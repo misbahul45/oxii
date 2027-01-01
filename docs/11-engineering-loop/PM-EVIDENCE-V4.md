@@ -1,6 +1,24 @@
 # Matriks bukti PM V4
 
-Baseline master `a7f9c33` (PR #5 identitas, #7 sesi, #6 paket). Putaran ini menutup integrasi kontrak yang menahan 20 tugas PM pada kolom Langganan, plus dua tugas D3 pemblokir yang dikerjakan langsung atas izin owner. V = VERIFIED, I = IMPLEMENTED_UNVERIFIED, P = PARTIAL, X = EXTERNAL_DEPENDENCY, N = NOT_APPLICABLE. Lihat [V3](PM-EVIDENCE-V3.md) untuk matriks per kolom sebelumnya dan [batas penyedia](../15-handoff/PM-SAAS-REPORT.md#handoff-penyedia).
+Baseline master `299570c` dan perubahan lokal pada `fix/pm-subscription-readiness`. Sebanyak 18 tugas historis dan dua tambahan CTX serta EVL berstatus IN_REVIEW. Bukti di bawah mencakup skenario lokal. Penerimaan akhir dan pengujian produksi masih terbuka. [Matriks sebelumnya](PM-EVIDENCE-V3.md) mencatat cakupan awal.
+
+## Bukti per kelompok tugas
+
+Nama berkas mengacu ke `apps/api/tests`. Untuk pasangan 001 dan 002, uji mencakup alur bersama. Uji browser berada di `apps/web/e2e/development.spec.ts`.
+
+| Tugas | Perilaku yang diuji | Berkas bukti | FG | Cakupan browser | Langkah berikutnya |
+|---|---|---|---|---|---|
+| TASK-CTX-001 | Penolakan sebelum model dan saat validasi ulang, tanpa reservasi kuota | test_graph_access.py, test_subscription_meter.py | FG-06 | Job demo di browser, penolakan lewat unit | Uji job berkuota lewat antrean Preview |
+| TASK-KNO-001 / TASK-KNO-002 | Publikasi, pencarian, arsip dan isolasi | test_knowledge_search.py, test_pm_evidence.py | FG-26 | Publikasi, unggah dan cari. Arsip diuji di API | Uji arsip dan pengindeksan pada penyedia Preview |
+| TASK-COP-001 / TASK-COP-002 | Akses, riwayat, streaming dan validasi ulang kutipan | test_chat_access.py, test_chat_ledger.py, test_chat_stream.py, test_evidence_flow.py | FG-06 | Kutipan dan jawaban tanpa bukti | Uji streaming bermeter dengan penyedia nyata |
+| TASK-ACT-001 / TASK-ACT-002 | Pengajuan, pembatalan dan validasi persetujuan | development.spec.ts, test_chat_approval.py | FG-21 | Ajukan dan batalkan | Verifikasi alur konfirmasi USER di Preview |
+| TASK-MEM-001 / TASK-MEM-002 | Konfirmasi dan pencabutan memori bersumber | development.spec.ts | FG-28 | Konfirmasi dan cabut | Periksa pencabutan lintas sesi di Preview |
+| TASK-EXE-001 / TASK-EXE-002 | Eksekusi setelah persetujuan dan pengulangan langkah gagal | test_price_execution.py | FG-23 | Belum diuji di browser | Uji perintah terisolasi setelah persetujuan dan retry |
+| TASK-SIG-001 / TASK-SIG-002 | Bukti pendapatan dan persistensi pengakuan | test_signal_flow.py | FG-20 | Tinjau dan akui | Verifikasi sumber metrik FG-17 di Preview |
+| TASK-LRN-001 / TASK-LRN-002 | Evaluasi hasil, hipotesis dan tinjauan | test_learning_flow.py | FG-30 | Belum diuji di browser | Uji evaluasi FG-24 dan tinjauan hipotesis di browser |
+| TASK-KGR-001 / TASK-KGR-002 | Tautan produk dengan bukti terbit | test_product_evidence.py | FG-27 | Pemilihan produk ambigu | Periksa sumber produk terverifikasi di Preview |
+| TASK-PER-001 / TASK-PER-002 | Simpan dan pulihkan preferensi | test_personalization_flow.py | FG-29 | Simpan, muat ulang dan reset | Uji preferensi dengan akun USER di Preview |
+| TASK-EVL-001 | Evaluasi agen dan percakapan | test_agent_evaluation.py, test_chat_evaluation.py | FG-06 | Uji otomatis tanpa UI khusus | Ulangi evaluasi dengan model yang dipilih |
 
 ## Perubahan kontrak yang dikonsumsi
 
@@ -16,24 +34,31 @@ Baseline master `a7f9c33` (PR #5 identitas, #7 sesi, #6 paket). Putaran ini menu
 
 Kolom berubah dari X (menunggu D3) menjadi terintegrasi lokal: keputusan entitlement `ai.run`, status langganan, dan reservasi atomik kini dibaca dari modul billing FG-37 di jalur produksi (`SubscriptionMeter` + `UsageMeter`) dan jalur pengembangan (`DevelopmentMeter` berbasis plan). Migrasi `c4f9a2d81e73` menegakkan periode aktif tidak bertumpuk (kunci baris + constraint eksklusi GiST). Langganan trial dimulai eksplisit dan idempoten lewat `POST /api/v1/subscriptions` (badan kosong); wiring otomatis di provisioning FG-04 dicoba lalu ditarik kembali karena bertentangan dengan kontrak `GET /subscriptions/current == 404` sebelum trial dan membuat provisioning bergantung pada katalog plan. Seam `ensure_trial_for_business` tetap tersedia untuk alur pembayaran.
 
-## Hasil pengujian putaran ini (dijalankan, bukan klaim)
+## Verifikasi lokal
 
 | Pemeriksaan | Hasil |
 |---|---|
-| Unit API penuh | Lulus (exit 0) |
-| Unit web | 404 lulus (59 berkas) |
-| Integrasi target meter, langganan, kuota, eksekusi harga | Lulus semua |
-| `bun run generate:api` + `--verify` | Sinkron, 84 path |
-| Typecheck web + lint | 0 error (2 warning pra-ada) |
-| ruff + mypy --strict berkas yang diubah | Bersih |
-| Migrasi `upgrade head` dua kali | Tanpa error |
-| Embedding live end-to-end | Terverifikasi |
-| Integrasi penuh | 13 kegagalan tersisa, seluruhnya alur pemilihan/perpindahan workspace dan tim lama yang sudah dipensiunkan (endpoint `/switch` 410); milik D1/D3, tidak menyentuh bukti PM |
+| `bun run check` | 731 unit API dan 416 unit web lulus, 84 path OpenAPI sinkron, typecheck dan build produksi lulus, dua peringatan lint |
+| `bun run format:check` | 307 file API dan pemeriksaan Prettier lulus |
+| Playwright `development.spec.ts` | 12 dari 12 lulus termasuk redirect login dari billing |
+| Integrasi Docker `bun run test:integration --force` | 186 lulus dengan satu peringatan Pydantic |
+| `bun run check:ci` setelah perapian format | Exit 0. Pemeriksaan format, lint, tipe, kontrak, build, unit, 186 integrasi dengan dua peringatan dan smoke lulus |
+| Playwright tambahan pada `/billing` | Akun lama `owner` ditolak 403. Akun USER lokal dengan email uji dan bisnis terverifikasi mendapat 404 sebelum trial, 200 saat memulai dan 200 setelah muat ulang. Kuota tetap terlihat |
+| Smoke terisolasi | Login, job dan event lulus setelah API siap. Percobaan pertama saat startup menerima 502 |
+| Playwright `plans.spec.ts` | Tiga skenario lulus untuk sesi, formulir login dan larangan perubahan katalog oleh USER. Mutasi ADMIN di luar pengujian ini |
+| Langganan | Periode kedaluwarsa dan pembayaran tertunda tidak menampilkan kuota. BFF menolak field tambahan dari upstream |
+| Akses USER | Pemilik terverifikasi dapat memakai bukti bisnis. Kepemilikan karantina dan bukti yang sudah diarsipkan ditolak |
 
-## Sisa yang belum selesai (jujur)
+## Catatan pelaksanaan
 
-- Sisi web `apps/web/src/features/billing` untuk SUB-001/MTR-001 (tampilan langganan dan kuota) belum dikerjakan.
-- Endpoint callback pembayaran (API-PAY-001, TASK-PAY-001) belum ada; transisi `verify_payment`/`fail_payment`/`recover_payment` sudah tersedia di service.
-- Penjadwalan `expire_subscription` (cron/QStash) belum terpasang.
-- 13 tes integrasi alur workspace/tim dipensiunkan masih gagal di master dan menunggu keputusan pensiun tes milik D1/D3.
-- Verifikasi pratinjau/produksi (deploy Vercel, katalog plan produksi, provider pembayaran) tetap di luar lingkup lokal.
+Fase regresi lintas tugas setelah TASK-CTX-001. Mistral 5 Flash menangani validasi BFF dan pemetaan penolakan LangGraph. Mistral Large 4 memeriksa meter serta isolasi. Perubahan utama ada di `workspace/operations.py`, `orchestration/graph.py`, `billing/service.py`, modul eksekusi, pembelajaran, graf produk, `core/config.py`, halaman dan BFF langganan, beserta uji terkait. Perbaikan format lintas modul mengikuti keluaran Ruff dan Prettier.
+
+Rantai akses dimulai dari identitas dan kepemilikan bisnis D1, hak paket dan kuota D3, lalu konteks agen PM. Langkah berikutnya adalah verifikasi Preview terisolasi setelah konfigurasi tersedia.
+
+## Batas rilis
+
+- Pengujian regresi menggunakan model uji terisolasi. Bukti embedding live pada tabel kontrak berasal dari putaran sebelumnya.
+- Router workspace lama hanya aktif dalam development dan test. Uji alur tersebut belum membuktikan akses di produksi.
+- Konfigurasi Preview belum tersedia saat pemeriksaan. Production belum memuat `LLM_MODEL`, `OPENAI_API_BASE_URL` dan `OPENAI_API_KEY` untuk Flaz. Ikuti [panduan rilis](../DEPLOYMENT.md) sebelum promosi.
+- Callback pembayaran TASK-PAY-001 dan penjadwalan kedaluwarsa belum terpasang. Pembacaan hak memeriksa periode tanpa menunggu scheduler.
+- TASK-SUB-001 dan TASK-MTR-001 tetap ber-PIC D3. PM mengerjakan dependensi ini atas izin pemilik. Keduanya menunggu tinjauan.

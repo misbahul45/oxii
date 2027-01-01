@@ -17,6 +17,12 @@ Vercel injects `OXII_API_INTERNAL_URL` into the Next.js service. The Web server 
 
 Run `vercel dev --local` from the root with local development dependencies and credentials. Set `WEB_BASE_URL` to the local Vercel listener origin and `API_BASE_URL` to that origin followed by `/api`. The Docker rehearsal served both services on a single origin and exercised login, job listing, a signed local callback, and job events. Both callback routes rejected requests without signatures, and the OpenAPI contract matched the existing snapshot.
 
+## Release checks for AI and subscriptions
+
+Set server-side `APP_ENV` to match `VERCEL_ENV` separately in Preview and Production. Set `LLM_PROVIDER=openai`, a live `LLM_MODEL`, and a server-only `OPENAI_API_KEY`. For Flaz set `OPENAI_API_BASE_URL=https://ai.flaz.id/v1` and verify model availability in each environment. Never expose credentials through public frontend variables.
+
+Use isolated preview databases, queues and credentials. Verify Alembic revision `c4f9a2d81e73` or a successor and the approved plan catalog before trial activation. The sample catalog loader only supports local development and test databases. Verify readiness, login, trial activation, usage reservation and reconciliation, and an authorized Copilot response in preview before promoting.
+
 ## Configure and verify a preview
 
 1. Create or select `oxii`, then run `vercel link --project oxii` from the repository root.

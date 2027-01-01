@@ -19,8 +19,7 @@ export function useAcknowledgeSignal() {
       alertId: string
       body: SignalAcknowledgeBody
       idempotencyKey?: string
-    }) =>
-      acknowledgeSignal(input.alertId, input.body, input.idempotencyKey ?? crypto.randomUUID()),
+    }) => acknowledgeSignal(input.alertId, input.body, input.idempotencyKey ?? crypto.randomUUID()),
     onSuccess: () => toast.success('Sinyal berhasil diakui.'),
   })
 }

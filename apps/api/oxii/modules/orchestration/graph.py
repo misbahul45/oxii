@@ -10,6 +10,7 @@ from langchain_core.runnables import RunnableConfig
 from langgraph.checkpoint.base import BaseCheckpointSaver
 from langgraph.graph import END, START, StateGraph
 
+from oxii.core.errors import ForbiddenError
 from oxii.infrastructure.llm.base import (
     ProviderError,
     ReasoningProvider,
@@ -115,6 +116,12 @@ def build_graph(
                             "context_source": "verified",
                         }
                     }
+            except ForbiddenError:
+                return {
+                    "business_context": {},
+                    "evaluation": {"status": "failed"},
+                    "errors": [authorization_failure("BUSINESS_CONTEXT_DENIED")],
+                }
             except ExecutionContextError as exc:
                 return {
                     "business_context": {},
@@ -179,7 +186,10 @@ def build_graph(
                     user_id=UUID(state["user_id"]),
                     tenant_id=UUID(state["tenant_id"]),
                 )
-                verified = await resolve(job)
+                try:
+                    verified = await resolve(job)
+                except ForbiddenError as exc:
+                    raise UsageDenied("BUSINESS_CONTEXT_DENIED") from exc
                 if (
                     verified.job_id != job.job_id
                     or verified.authenticated_user_id != job.user_id

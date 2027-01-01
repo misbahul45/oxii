@@ -153,6 +153,14 @@ def test_subscription_authorization_and_trial_lifecycle(
 
     trial_period_end = datetime.fromisoformat(data["subscription"]["period_end"])
     assert timedelta(days=13) < trial_period_end - now < timedelta(days=15)
+    seeded.execute(
+        "UPDATE billing_subscriptions SET period_start = now() - interval '15 days', "
+        "period_end = now() - interval '1 day' WHERE id = :subscription_id",
+        subscription_id=UUID(data["subscription"]["subscription_id"]),
+    )
+    expired = client.get(current, headers=headers).json()["data"]
+    assert expired["quota"] == []
+    assert expired["subscription"]["status"] == "EXPIRED"
 
 
 def test_two_businesses_keep_separate_subscriptions(
@@ -204,6 +212,7 @@ def test_checkout_closes_the_trial_and_opens_a_paid_period(
     assert paid.status_code == 200, paid.json()
     data = paid.json()["data"]
     assert data["subscription"]["status"] == "PENDING_PAYMENT"
+    assert seeded.client.get(current, headers=headers).json()["data"]["quota"] == []
     assert data["subscription"]["plan_id"] == starter_plan_id
     assert data["subscription"]["plan_version"] == 1
     assert data["subscription"]["version"] == 1

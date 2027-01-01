@@ -24,8 +24,10 @@ from tests.integration.workspace_case import shop_factory as shop_factory
 pytestmark = pytest.mark.integration
 
 
+@pytest.mark.parametrize("executor", ["owner", "operator"])
 async def test_approval_changes_price_only_once_and_retry_preserves_completed_effects(
     shop_factory,
+    executor,
 ) -> None:
     engine = create_engine(get_settings())
     try:
@@ -85,18 +87,18 @@ async def test_approval_changes_price_only_once_and_retry_preserves_completed_ef
             cancel = dict(action_id=cancelled["action_id"], expected_version=1, reason="Typo")
             assert (await shop.run("manager", Cancel, **cancel))["status"] == "cancelled"
             with pytest.raises(ValueError):
-                await shop.run("operator", Execute, action_id=cancelled["action_id"])
+                await shop.run(executor, Execute, action_id=cancelled["action_id"])
             proposal = await shop.run("manager", Propose, **args)
             action_id = proposal["action_id"]
             with pytest.raises(ForbiddenError):
                 await shop.run("manager", Approve, action_id=action_id, expected_version=1)
             await shop.run("approver", Approve, action_id=action_id, expected_version=1)
             key = str(uuid4())
-            result = await shop.run("operator", Execute, action_id=action_id, key=key)
-            assert result == await shop.run("operator", Execute, action_id=action_id, key=key)
+            result = await shop.run(executor, Execute, action_id=action_id, key=key)
+            assert result == await shop.run(executor, Execute, action_id=action_id, key=key)
             with pytest.raises(ValueError):
-                await shop.run("operator", Execute, action_id=action_id)
-            ctx = Context(db, await shop.actor("operator"), now)
+                await shop.run(executor, Execute, action_id=action_id)
+            ctx = Context(db, await shop.actor(executor), now)
             execution = UUID(result["execution_id"])
             job = await db.get(Job, execution)
             assert job and job.status == "completed" and job.tenant_id == tenant
@@ -112,7 +114,7 @@ async def test_approval_changes_price_only_once_and_retry_preserves_completed_ef
             row["steps"].append(failed)
             row["status"] = "failed"
             await ctx.put("execution", execution, row)
-            retry = await shop.run("operator", Retry, execution_id=execution)
+            retry = await shop.run(executor, Retry, execution_id=execution)
             assert retry["steps"][0] == result["steps"][0]
             assert retry["steps"][1]["status"] == "completed"
             assert retry["steps"][1]["attempts"] == 2

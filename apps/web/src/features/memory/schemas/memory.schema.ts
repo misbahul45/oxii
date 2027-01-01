@@ -45,11 +45,7 @@ export const memoryRevokeBodySchema = z
   .object({
     workspace_slug: knowledgeWorkspaceSlugSchema,
     expected_version: z.number().int().min(1, 'Versi memori minimal 1'),
-    correction: z
-      .string()
-      .trim()
-      .min(1, 'Koreksi wajib diisi')
-      .max(500, 'Maksimal 500 karakter'),
+    correction: z.string().trim().min(1, 'Koreksi wajib diisi').max(500, 'Maksimal 500 karakter'),
   })
   .strict()
 

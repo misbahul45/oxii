@@ -42,14 +42,11 @@ export async function revokePreference(
   idempotencyKey: string,
 ): Promise<MemoryRevokeResult> {
   const payload = memoryRevokeBodySchema.parse(body)
-  const data = await bffRequest<unknown>(
-    `/bff/memory/${encodeURIComponent(memoryId)}/revoke`,
-    {
-      method: 'POST',
-      body: payload,
-      headers: { 'Idempotency-Key': idempotencyKey },
-      redirectOnUnauthorized: true,
-    },
-  )
+  const data = await bffRequest<unknown>(`/bff/memory/${encodeURIComponent(memoryId)}/revoke`, {
+    method: 'POST',
+    body: payload,
+    headers: { 'Idempotency-Key': idempotencyKey },
+    redirectOnUnauthorized: true,
+  })
   return memoryRevokeResultSchema.parse(data)
 }

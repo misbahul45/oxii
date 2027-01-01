@@ -217,6 +217,75 @@ async def test_suspension_reason_reaches_job_without_reserving() -> None:
 
 
 @pytest.mark.unit
+async def test_resolver_forbidden_is_terminal_and_sanitized() -> None:
+    from oxii.core.errors import ForbiddenError
+    from tests.unit.test_agent_context import SpyProvider, make_job
+
+    job = make_job()
+    provider = SpyProvider()
+    resolver = AsyncMock(side_effect=ForbiddenError("sensitive resolver detail"))
+    usage = meter()
+    state = initial_state(
+        job_id=str(job.job_id),
+        tenant_id=str(job.tenant_id),
+        user_id=str(job.user_id),
+        thread_id="forbidden",
+        task="Show sales",
+    )
+    result = await build_graph(provider=provider, resolve=resolver, usage=usage).ainvoke(state)
+    error = result["errors"][0]
+    assert error["code"] == "BUSINESS_CONTEXT_DENIED"
+    assert error["terminal"] is True
+    assert "sensitive resolver detail" not in error["message"]
+    assert result["result"]["status"] == "failed"
+    assert result["iteration_count"] == 0
+    assert resolver.await_count == 1
+    assert provider.requests == []
+    usage.reserve.assert_not_awaited()
+
+
+@pytest.mark.unit
+async def test_resolver_forbidden_on_recheck_stops_before_model_or_retry() -> None:
+    from oxii.core.errors import ForbiddenError
+    from oxii.modules.orchestration.context import resolve_context
+    from oxii.modules.orchestration.usage import can_retry_job
+    from tests.unit.test_agent_context import SpyProvider, make_job, resolve_kwargs
+
+    provider = SpyProvider()
+    job = make_job()
+    context = await resolve_context(**resolve_kwargs(provider=provider))
+    calls = 0
+
+    async def resolve(identity):
+        nonlocal calls
+        calls += 1
+        assert identity == job
+        if calls > 1:
+            raise ForbiddenError("sensitive recheck detail")
+        return context
+
+    usage = meter()
+    state = initial_state(
+        job_id=str(job.job_id),
+        tenant_id=str(job.tenant_id),
+        user_id=str(job.user_id),
+        thread_id="forbidden-recheck",
+        task="Show sales",
+        max_iterations=3,
+    )
+    result = await build_graph(provider=provider, resolve=resolve, usage=usage).ainvoke(state)
+    error = result["errors"][0]
+    assert error["code"] == "BUSINESS_CONTEXT_DENIED"
+    assert error["terminal"] is True
+    assert not can_retry_job(error["code"])
+    assert "sensitive recheck detail" not in str(result)
+    assert result["iteration_count"] == 1
+    assert calls == 2
+    assert provider.requests == []
+    usage.reserve.assert_not_awaited()
+
+
+@pytest.mark.unit
 @pytest.mark.parametrize(
     "code",
     ["ACCOUNT_INACTIVE", "QUOTA_EXHAUSTED", "USAGE_RECONCILIATION_REQUIRED", "USAGE_DUPLICATE"],

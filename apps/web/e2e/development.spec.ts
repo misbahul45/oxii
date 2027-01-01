@@ -32,6 +32,8 @@ function credential(name: string): string {
 test('unauthenticated users are redirected to login', async ({ page }) => {
   await page.goto('/dashboard')
   await expect(page).toHaveURL(/\/login\?next=/)
+  await page.goto('/billing')
+  await expect(page).toHaveURL(/\/login\?next=%2Fbilling$/)
 })
 
 test('settings sends one private attachment after authentication', async ({ page }) => {

@@ -234,113 +234,51 @@ def _login(env: WorkspaceEnv, email: str) -> tuple[str, str]:
     return data["token"], data["session_id"]
 
 
-def test_bdd_wsp_001_select_workspace_by_slug_activates_and_isolates(
+def test_retired_workspace_select_returns_410_without_side_effects(
     workspace_env: WorkspaceEnv,
 ) -> None:
-    slug_a = _slug("toko-alpha")
-    slug_b = _slug("toko-beta")
-    tenant_a = _seed_workspace(
-        workspace_env, name="Toko Alpha", slug=slug_a, branch=("Alpha HQ", "ALP-01")
-    )
-    tenant_b = _seed_workspace(
-        workspace_env, name="Toko Beta", slug=slug_b, branch=("Beta HQ", "BET-01")
-    )
-    user_id, email = _seed_user(workspace_env, tenant_id=tenant_a, role="owner")
-    _seed_membership(workspace_env, tenant_id=tenant_b, user_id=user_id, role="owner")
-    old_token, old_session_id = _login(workspace_env, email)
-
-    response = workspace_env.client.post(
-        "/api/v1/workspace/requests",
-        json={"slug": slug_b.upper(), "expected_version": 1},
-        headers={**_bearer(old_token), "Idempotency-Key": _key()},
-    )
-
-    assert response.status_code == 200, response.json()
-    data = response.json()["data"]
-    assert data["status"] == "active"
-    assert data["event_type"] == "workspace.active.v1"
-    workspace = data["workspace"]
-    assert set(workspace.keys()) >= WORKSPACE_DETAIL_KEYS
-    assert workspace["id"] == str(tenant_b)
-    assert workspace["tenant_id"] == str(tenant_b)
-    assert workspace["slug"] == slug_b
-    assert workspace["workspace_slug"] == slug_b
-    assert [branch["code"] for branch in workspace["branches"]] == ["BET-01"]
-
-    new_token = data["token"]
-    new_session_id = data["session_id"]
-    assert new_token != old_token
-    assert new_session_id != old_session_id
-
-    old_row = workspace_env.rows(
-        "SELECT revoked_at, revoked_reason FROM auth_sessions WHERE id = :id",
-        id=old_session_id,
-    )[0]
-    assert old_row["revoked_at"] is not None
-    assert old_row["revoked_reason"] == "workspace_switched"
-
-    new_row = workspace_env.rows(
-        "SELECT tenant_id, revoked_at FROM auth_sessions WHERE id = :id",
-        id=new_session_id,
-    )[0]
-    assert str(new_row["tenant_id"]) == str(tenant_b)
-    assert new_row["revoked_at"] is None
-
-    assert (
-        workspace_env.client.get("/api/v1/auth/me", headers=_bearer(old_token)).status_code == 401
-    )
-    assert (
-        workspace_env.client.get(
-            "/api/v1/workspaces/current", headers=_bearer(old_token)
-        ).status_code
-        == 401
-    )
-
-    me = workspace_env.client.get("/api/v1/auth/me", headers=_bearer(new_token))
-    assert me.status_code == 200
-    assert me.json()["data"]["tenant_id"] == str(tenant_b)
-
-    current = workspace_env.client.get("/api/v1/workspaces/current", headers=_bearer(new_token))
-    assert current.status_code == 200
-    current_data = current.json()["data"]
-    assert current_data["id"] == str(tenant_b)
-    assert [branch["code"] for branch in current_data["branches"]] == ["BET-01"]
-    assert "ALP-01" not in str(current_data)
-    assert "Toko Alpha" not in str(current_data)
-
-    audits = workspace_env.rows(
-        "SELECT tenant_id, action, metadata FROM audit_logs WHERE action = 'workspace.active.v1'"
-    )
-    assert len(audits) == 1
-    assert str(audits[0]["tenant_id"]) == str(tenant_b)
-    assert new_token not in str(audits[0]["metadata"] or {})
-
-    stored = workspace_env.rows("SELECT response_payload FROM workspace_idempotency_records")
-    assert len(stored) == 1
-    assert new_token not in str(stored[0]["response_payload"])
-
-
-def test_bdd_wsp_002_revoked_membership_blocks_selection_without_side_effects(
-    workspace_env: WorkspaceEnv,
-) -> None:
-    slug_a = _slug("alpha")
-    slug_b = _slug("revoked")
-    tenant_a = _seed_workspace(workspace_env, name="Alpha", slug=slug_a)
-    tenant_b = _seed_workspace(workspace_env, name="Revoked", slug=slug_b)
-    user_id, email = _seed_user(workspace_env, tenant_id=tenant_a, role="owner")
+    slug_own = _slug("own-a")
+    slug_foreign = _slug("foreign-b")
+    slug_revoked = _slug("revoked-r")
+    slug_archived = _slug("archived-d")
+    tenant_own = _seed_workspace(workspace_env, name="Own Business", slug=slug_own)
+    tenant_foreign = _seed_workspace(workspace_env, name="Secret Other Corp", slug=slug_foreign)
+    tenant_revoked = _seed_workspace(workspace_env, name="Revoked Corp", slug=slug_revoked)
+    _seed_workspace(workspace_env, name="Archived", slug=slug_archived, status="archived")
+    user_id, email = _seed_user(workspace_env, tenant_id=tenant_own, role="owner")
     _seed_membership(
-        workspace_env, tenant_id=tenant_b, user_id=user_id, role="owner", status="revoked"
+        workspace_env, tenant_id=tenant_revoked, user_id=user_id, role="member", status="revoked"
     )
     token, session_id = _login(workspace_env, email)
 
-    response = workspace_env.client.post(
-        "/api/v1/workspace/requests",
-        json={"slug": slug_b},
-        headers={**_bearer(token), "Idempotency-Key": _key()},
-    )
+    select_cases = [
+        {"slug": slug_own.upper()},
+        {"slug": slug_own},
+        {"slug": slug_foreign},
+        {"slug": slug_revoked},
+        {"slug": slug_archived},
+        {"slug": _slug("missing")},
+    ]
+    responses = [
+        workspace_env.client.post(
+            "/api/v1/workspace/requests",
+            json=body,
+            headers={**_bearer(token), "Idempotency-Key": _key()},
+        )
+        for body in select_cases
+    ]
 
-    assert response.status_code == 403
-    assert response.json()["error"]["code"] == "WORKSPACE_UNAVAILABLE"
+    messages = set()
+    for response in responses:
+        assert response.status_code == 410, response.json()
+        assert response.json()["error"]["code"] == "WORKSPACE_UNAVAILABLE"
+        messages.add(response.json()["error"]["message"])
+    assert len(messages) == 1
+    message = messages.pop()
+    assert slug_foreign not in message
+    assert "Secret Other Corp" not in message
+    assert str(tenant_foreign) not in message
+
     assert workspace_env.scalar("SELECT count(*) FROM auth_sessions") == 1
     assert (
         workspace_env.scalar("SELECT revoked_at FROM auth_sessions WHERE id = :id", id=session_id)
@@ -350,236 +288,54 @@ def test_bdd_wsp_002_revoked_membership_blocks_selection_without_side_effects(
         workspace_env.scalar("SELECT count(*) FROM audit_logs WHERE action = 'workspace.active.v1'")
         == 0
     )
-    assert workspace_env.client.get("/api/v1/auth/me", headers=_bearer(token)).status_code == 200
+    assert workspace_env.scalar("SELECT count(*) FROM workspace_idempotency_records") == 0
 
-
-def test_bdd_wsp_003_non_member_and_unknown_slug_return_identical_generic_error(
-    workspace_env: WorkspaceEnv,
-) -> None:
-    slug_a = _slug("mine")
-    slug_b = _slug("foreign")
-    slug_r = _slug("revoked-msg")
-    unknown_slug = _slug("missing")
-    tenant_a = _seed_workspace(workspace_env, name="Mine", slug=slug_a)
-    tenant_b = _seed_workspace(workspace_env, name="Secret Other Corp", slug=slug_b)
-    tenant_r = _seed_workspace(workspace_env, name="Revoked Corp", slug=slug_r)
-    _seed_user(workspace_env, tenant_id=tenant_b, role="owner")
-    user_id, email = _seed_user(workspace_env, tenant_id=tenant_a, role="owner")
-    _seed_membership(
-        workspace_env, tenant_id=tenant_r, user_id=user_id, role="member", status="revoked"
-    )
-    token, _ = _login(workspace_env, email)
-
-    foreign_res = workspace_env.client.post(
-        "/api/v1/workspace/requests",
-        json={"slug": slug_b},
-        headers={**_bearer(token), "Idempotency-Key": _key()},
-    )
-    revoked_res = workspace_env.client.post(
-        "/api/v1/workspace/requests",
-        json={"slug": slug_r},
-        headers={**_bearer(token), "Idempotency-Key": _key()},
-    )
-    unknown_res = workspace_env.client.post(
-        "/api/v1/workspace/requests",
-        json={"slug": unknown_slug},
-        headers={**_bearer(token), "Idempotency-Key": _key()},
-    )
-
-    assert foreign_res.status_code == 403
-    assert revoked_res.status_code == 403
-    assert unknown_res.status_code == 403
-    assert foreign_res.json()["error"]["code"] == "WORKSPACE_UNAVAILABLE"
-    assert revoked_res.json()["error"]["code"] == "WORKSPACE_UNAVAILABLE"
-    assert unknown_res.json()["error"]["code"] == "WORKSPACE_UNAVAILABLE"
-    assert foreign_res.json()["error"]["message"] == unknown_res.json()["error"]["message"]
-    assert revoked_res.json()["error"]["message"] == unknown_res.json()["error"]["message"]
-    assert slug_b not in foreign_res.json()["error"]["message"]
-    assert "Secret Other Corp" not in foreign_res.json()["error"]["message"]
-    assert str(tenant_b) not in foreign_res.json()["error"]["message"]
-    assert workspace_env.scalar("SELECT count(*) FROM auth_sessions") == 1
-    assert (
-        workspace_env.scalar("SELECT count(*) FROM audit_logs WHERE action = 'workspace.active.v1'")
-        == 0
-    )
-
-
-def test_bdd_wsp_004_select_idempotency_replay_and_conflict_without_storing_jwt(
-    workspace_env: WorkspaceEnv,
-) -> None:
-    slug_a = _slug("orig")
-    slug_b = _slug("target")
-    slug_c = _slug("other")
-    tenant_a = _seed_workspace(workspace_env, name="Orig", slug=slug_a)
-    tenant_b = _seed_workspace(workspace_env, name="Target", slug=slug_b)
-    tenant_c = _seed_workspace(workspace_env, name="Other", slug=slug_c)
-    user_id, email = _seed_user(workspace_env, tenant_id=tenant_a, role="owner")
-    _seed_membership(workspace_env, tenant_id=tenant_b, user_id=user_id, role="owner")
-    _seed_membership(workspace_env, tenant_id=tenant_c, user_id=user_id, role="owner")
-    old_token, _ = _login(workspace_env, email)
-    key = _key()
-
-    first = workspace_env.client.post(
-        "/api/v1/workspace/requests",
-        json={"slug": slug_b},
-        headers={**_bearer(old_token), "Idempotency-Key": key, "x-request-id": "req-first"},
-    )
-    assert first.status_code == 200, first.json()
-    first_res = first.json()
-    first_data = first_res["data"]
-    rotated_token = first_data["token"]
-    assert UUID(first_res["request_id"])
-
-    stored_payloads = workspace_env.rows(
-        "SELECT response_payload FROM workspace_idempotency_records"
-    )
-    assert len(stored_payloads) == 1
-    serialized = str(stored_payloads[0]["response_payload"])
-    assert rotated_token not in serialized
-    assert old_token not in serialized
-
-    audit_rows = workspace_env.rows(
-        "SELECT metadata FROM audit_logs WHERE action = 'workspace.active.v1'"
-    )
-    assert len(audit_rows) == 1
-    audit_serialized = str(audit_rows[0]["metadata"] or {})
-    assert rotated_token not in audit_serialized
-    assert old_token not in audit_serialized
-
-    replay = workspace_env.client.post(
-        "/api/v1/workspace/requests",
-        json={"slug": slug_b},
-        headers={**_bearer(rotated_token), "Idempotency-Key": key, "x-request-id": "req-replay"},
-    )
-    assert replay.status_code == 200, replay.json()
-    replay_res = replay.json()
-    assert UUID(replay_res["request_id"])
-    assert first_res["request_id"] != replay_res["request_id"]
-    assert replay_res["data"]["session_id"] == first_data["session_id"]
-    assert workspace_env.scalar("SELECT count(*) FROM auth_sessions") == 2
-    assert (
-        workspace_env.scalar("SELECT count(*) FROM audit_logs WHERE action = 'workspace.active.v1'")
-        == 1
-    )
-
-    conflict = workspace_env.client.post(
-        "/api/v1/workspace/requests",
-        json={"slug": slug_c},
-        headers={**_bearer(rotated_token), "Idempotency-Key": key},
-    )
-    assert conflict.status_code == 409
-    assert conflict.json()["error"]["code"] == "IDEMPOTENCY_CONFLICT"
-
-
-def test_bdd_wsp_005_switch_active_workspace_rotates_session_and_isolates(
-    workspace_env: WorkspaceEnv,
-) -> None:
-    slug_a = _slug("one")
-    slug_b = _slug("two")
-    tenant_a = _seed_workspace(
-        workspace_env, name="Workspace One", slug=slug_a, branch=("One HQ", "ONE-01")
-    )
-    tenant_b = _seed_workspace(
-        workspace_env, name="Workspace Two", slug=slug_b, branch=("Two HQ", "TWO-01")
-    )
-    user_id, email = _seed_user(workspace_env, tenant_id=tenant_a, role="owner")
-    _seed_membership(workspace_env, tenant_id=tenant_b, user_id=user_id, role="admin")
-    old_token, old_session_id = _login(workspace_env, email)
-
-    response = workspace_env.client.post(
-        f"/api/v1/workspaces/{tenant_b}/switch",
-        json={"slug": slug_b, "expected_version": 1},
-        headers={**_bearer(old_token), "Idempotency-Key": _key()},
-    )
-
-    assert response.status_code == 200, response.json()
-    data = response.json()["data"]
-    assert data["status"] == "active"
-    assert data["event_type"] == "workspace.switched.v1"
-    assert data["workspace"]["id"] == str(tenant_b)
-    assert data["workspace"]["membership_role"] == "admin"
-    new_token = data["token"]
-    new_session_id = data["session_id"]
-    assert new_session_id != old_session_id
-
-    old_session = workspace_env.rows(
-        "SELECT revoked_at, revoked_reason FROM auth_sessions WHERE id = :id",
-        id=old_session_id,
-    )[0]
-    assert old_session["revoked_at"] is not None
-    assert old_session["revoked_reason"] == "workspace_switched"
-
-    assert (
-        workspace_env.client.get("/api/v1/auth/me", headers=_bearer(old_token)).status_code == 401
-    )
-    assert (
-        workspace_env.client.get(
-            "/api/v1/workspaces/current", headers=_bearer(old_token)
-        ).status_code
-        == 401
-    )
-
-    me = workspace_env.client.get("/api/v1/auth/me", headers=_bearer(new_token))
+    me = workspace_env.client.get("/api/v1/auth/me", headers=_bearer(token))
     assert me.status_code == 200
-    assert me.json()["data"]["tenant_id"] == str(tenant_b)
-    assert me.json()["data"]["role"] == "admin"
+    assert me.json()["data"]["tenant_id"] == str(tenant_own)
 
-    current = workspace_env.client.get("/api/v1/workspaces/current", headers=_bearer(new_token))
+    current = workspace_env.client.get("/api/v1/workspaces/current", headers=_bearer(token))
     assert current.status_code == 200
-    assert current.json()["data"]["id"] == str(tenant_b)
-    assert [branch["code"] for branch in current.json()["data"]["branches"]] == ["TWO-01"]
-    assert "ONE-01" not in str(current.json()["data"])
-
-    assert (
-        workspace_env.scalar(
-            "SELECT count(*) FROM audit_logs WHERE action = 'workspace.switched.v1'"
-        )
-        == 1
-    )
-    stored = workspace_env.rows("SELECT response_payload FROM workspace_idempotency_records")
-    assert len(stored) == 1
-    assert new_token not in str(stored[0]["response_payload"])
+    assert current.json()["data"]["id"] == str(tenant_own)
 
 
-def test_bdd_wsp_006_switch_invalid_target_leaves_previous_session_intact(
+def test_retired_workspace_switch_returns_410_without_side_effects(
     workspace_env: WorkspaceEnv,
 ) -> None:
-    tenant_a = _seed_workspace(workspace_env, name="Active A", slug=_slug("active-a"))
-    slug_b = _slug("active-b")
-    tenant_b = _seed_workspace(workspace_env, name="Active B", slug=slug_b)
-    tenant_c = _seed_workspace(workspace_env, name="Revoked C", slug=_slug("revoked-c"))
-    slug_d = _slug("arch-d")
-    tenant_d = _seed_workspace(workspace_env, name="Archived D", slug=slug_d, status="archived")
-    user_id, email = _seed_user(workspace_env, tenant_id=tenant_a, role="owner")
-    _seed_membership(workspace_env, tenant_id=tenant_b, user_id=user_id, role="owner")
-    _seed_membership(
-        workspace_env, tenant_id=tenant_c, user_id=user_id, role="owner", status="revoked"
+    slug_a = _slug("switch-a")
+    slug_b = _slug("switch-b")
+    slug_archived = _slug("switch-arch")
+    tenant_a = _seed_workspace(
+        workspace_env, name="Switch Alpha", slug=slug_a, branch=("Alpha HQ", "ALP-01")
     )
-    _seed_membership(workspace_env, tenant_id=tenant_d, user_id=user_id, role="owner")
+    tenant_b = _seed_workspace(workspace_env, name="Switch Beta", slug=slug_b)
+    tenant_revoked = _seed_workspace(workspace_env, name="Switch Revoked", slug=_slug("switch-r"))
+    tenant_archived = _seed_workspace(
+        workspace_env, name="Switch Archived", slug=slug_archived, status="archived"
+    )
+    user_id, email = _seed_user(workspace_env, tenant_id=tenant_a, role="owner")
+    _seed_membership(
+        workspace_env, tenant_id=tenant_revoked, user_id=user_id, role="owner", status="revoked"
+    )
+    _seed_membership(workspace_env, tenant_id=tenant_archived, user_id=user_id, role="owner")
     token, session_id = _login(workspace_env, email)
 
-    cases = [
-        (uuid4(), {}),
+    switch_cases = [
+        (tenant_a, {"slug": slug_a, "expected_version": 1}),
+        (tenant_b, {"slug": slug_b, "expected_version": 1}),
         (tenant_b, {"slug": "wrong-slug"}),
-        (tenant_c, {}),
-        (tenant_d, {}),
+        (tenant_revoked, {}),
+        (tenant_archived, {}),
+        (uuid4(), {}),
     ]
-    for target_id, body in cases:
+    for target_id, body in switch_cases:
         response = workspace_env.client.post(
             f"/api/v1/workspaces/{target_id}/switch",
             json=body,
             headers={**_bearer(token), "Idempotency-Key": _key()},
         )
-        assert response.status_code == 403
+        assert response.status_code == 410, response.json()
         assert response.json()["error"]["code"] == "WORKSPACE_UNAVAILABLE"
-
-    archived_select = workspace_env.client.post(
-        "/api/v1/workspace/requests",
-        json={"slug": slug_d},
-        headers={**_bearer(token), "Idempotency-Key": _key()},
-    )
-    assert archived_select.status_code == 403
-    assert archived_select.json()["error"]["code"] == "WORKSPACE_UNAVAILABLE"
 
     assert workspace_env.scalar("SELECT count(*) FROM auth_sessions") == 1
     assert (
@@ -592,9 +348,19 @@ def test_bdd_wsp_006_switch_invalid_target_leaves_previous_session_intact(
         )
         == 0
     )
+    assert workspace_env.scalar("SELECT count(*) FROM workspace_idempotency_records") == 0
+
     me = workspace_env.client.get("/api/v1/auth/me", headers=_bearer(token))
     assert me.status_code == 200
     assert me.json()["data"]["tenant_id"] == str(tenant_a)
+
+    current = workspace_env.client.get("/api/v1/workspaces/current", headers=_bearer(token))
+    assert current.status_code == 200
+    current_data = current.json()["data"]
+    assert set(current_data.keys()) >= WORKSPACE_DETAIL_KEYS
+    assert current_data["id"] == str(tenant_a)
+    assert [branch["code"] for branch in current_data["branches"]] == ["ALP-01"]
+    assert "Switch Beta" not in str(current_data)
 
 
 def test_mid_session_membership_revocation_returns_401(workspace_env: WorkspaceEnv) -> None:
@@ -614,33 +380,13 @@ def test_mid_session_membership_revocation_returns_401(workspace_env: WorkspaceE
 
 
 def test_optimistic_concurrency_version_conflict(workspace_env: WorkspaceEnv) -> None:
-    slug_a = _slug("ver-a")
-    slug_b = _slug("ver-b")
-    tenant_a = _seed_workspace(workspace_env, name="Ver A", slug=slug_a, version=2)
-    tenant_b = _seed_workspace(workspace_env, name="Ver B", slug=slug_b, version=3)
-    owner_id, owner_email = _seed_user(workspace_env, tenant_id=tenant_a, role="owner")
-    member_id, _ = _seed_user(workspace_env, tenant_id=tenant_a, role="member")
-    _seed_membership(workspace_env, tenant_id=tenant_b, user_id=owner_id, role="owner")
+    tenant_a = _seed_workspace(workspace_env, name="Ver A", slug=_slug("ver-a"), version=2)
+    _, owner_email = _seed_user(workspace_env, tenant_id=tenant_a, role="owner")
     token, _ = _login(workspace_env, owner_email)
 
-    select_res = workspace_env.client.post(
-        "/api/v1/workspace/requests",
-        json={"slug": slug_b, "expected_version": 1},
-        headers={**_bearer(token), "Idempotency-Key": _key()},
-    )
-    switch_res = workspace_env.client.post(
-        f"/api/v1/workspaces/{tenant_b}/switch",
-        json={"expected_version": 1},
-        headers={**_bearer(token), "Idempotency-Key": _key()},
-    )
     update_res = workspace_env.client.patch(
         "/api/v1/workspaces/current",
         json={"expected_version": 1, "name": "Stale"},
-        headers={**_bearer(token), "Idempotency-Key": _key()},
-    )
-    transfer_res = workspace_env.client.post(
-        "/api/v1/workspaces/current/ownership/transfer",
-        json={"new_owner_user_id": str(member_id), "expected_version": 1},
         headers={**_bearer(token), "Idempotency-Key": _key()},
     )
     archive_res = workspace_env.client.post(
@@ -648,13 +394,36 @@ def test_optimistic_concurrency_version_conflict(workspace_env: WorkspaceEnv) ->
         json={"expected_version": 1},
         headers={**_bearer(token), "Idempotency-Key": _key()},
     )
-
-    for response in (select_res, switch_res, update_res, transfer_res, archive_res):
+    for response in (update_res, archive_res):
         assert response.status_code == 409
         assert response.json()["error"]["code"] == "VERSION_CONFLICT"
 
+    select_res = workspace_env.client.post(
+        "/api/v1/workspace/requests",
+        json={"slug": _slug("ver-b"), "expected_version": 1},
+        headers={**_bearer(token), "Idempotency-Key": _key()},
+    )
+    switch_res = workspace_env.client.post(
+        f"/api/v1/workspaces/{tenant_a}/switch",
+        json={"expected_version": 1},
+        headers={**_bearer(token), "Idempotency-Key": _key()},
+    )
+    transfer_res = workspace_env.client.post(
+        "/api/v1/workspaces/current/ownership/transfer",
+        json={"new_owner_user_id": str(uuid4()), "expected_version": 1},
+        headers={**_bearer(token), "Idempotency-Key": _key()},
+    )
+    for response in (select_res, switch_res, transfer_res):
+        assert response.status_code == 410
+        assert response.json()["error"]["code"] == "WORKSPACE_UNAVAILABLE"
 
-def test_create_workspace_list_and_duplicate_slug_conflict(workspace_env: WorkspaceEnv) -> None:
+    assert workspace_env.scalar("SELECT version FROM tenants WHERE id = :t", t=tenant_a) == 2
+    assert workspace_env.scalar("SELECT name FROM tenants WHERE id = :t", t=tenant_a) == "Ver A"
+
+
+def test_workspace_create_retired_and_list_returns_single_business(
+    workspace_env: WorkspaceEnv,
+) -> None:
     tenant_a = _seed_workspace(workspace_env, name="Initial", slug=_slug("init"))
     _, email = _seed_user(workspace_env, tenant_id=tenant_a, role="owner")
     token, _ = _login(workspace_env, email)
@@ -671,32 +440,33 @@ def test_create_workspace_list_and_duplicate_slug_conflict(workspace_env: Worksp
         },
         headers={**_bearer(token), "Idempotency-Key": _key()},
     )
-    assert created.status_code == 201, created.json()
-    data = created.json()["data"]
-    assert set(data.keys()) >= WORKSPACE_DETAIL_KEYS
-    assert data["slug"] == new_slug
-    assert data["currency"] == "IDR"
-    assert data["membership_role"] == "owner"
+    assert created.status_code == 410
+    assert created.json()["error"]["code"] == "WORKSPACE_UNAVAILABLE"
 
     duplicate = workspace_env.client.post(
         "/api/v1/workspaces",
         json={"name": "Duplicate", "slug": new_slug},
         headers={**_bearer(token), "Idempotency-Key": _key()},
     )
-    assert duplicate.status_code == 409
-    assert duplicate.json()["error"]["code"] == "EXECUTION_CONFLICT"
+    assert duplicate.status_code == 410
+    assert duplicate.json()["error"]["code"] == "WORKSPACE_UNAVAILABLE"
+
+    assert workspace_env.scalar("SELECT count(*) FROM tenants") == 1
+    assert workspace_env.scalar("SELECT count(*) FROM workspace_idempotency_records") == 0
 
     listing = workspace_env.client.get(
         "/api/v1/workspaces?limit=20&offset=0", headers=_bearer(token)
     )
     assert listing.status_code == 200
     body = listing.json()["data"]
-    assert body["total"] == 2
+    assert body["total"] == 1
     assert body["limit"] == 20
     assert body["offset"] == 0
-    assert len(body["items"]) == 2
-    for item in body["items"]:
-        assert set(item.keys()) >= WORKSPACE_SUMMARY_KEYS
+    assert len(body["items"]) == 1
+    item = body["items"][0]
+    assert set(item.keys()) >= WORKSPACE_SUMMARY_KEYS
+    assert item["id"] == str(tenant_a)
+    assert item["membership_role"] == "owner"
 
 
 def test_update_workspace_identity_settings_rbac(workspace_env: WorkspaceEnv) -> None:
@@ -739,9 +509,14 @@ def test_update_workspace_identity_settings_rbac(workspace_env: WorkspaceEnv) ->
         json={"expected_version": 2, "name": "Toko Admin"},
         headers={**_bearer(admin_token), "Idempotency-Key": _key()},
     )
-    assert admin_update.status_code == 200, admin_update.json()
-    assert admin_update.json()["data"]["name"] == "Toko Admin"
-    assert admin_update.json()["data"]["version"] == 3
+    assert admin_update.status_code == 403
+    assert admin_update.json()["error"]["code"] == "FORBIDDEN"
+
+    current = workspace_env.client.get("/api/v1/workspaces/current", headers=_bearer(owner_token))
+    assert current.status_code == 200
+    current_data = current.json()["data"]
+    assert current_data["name"] == "Toko Baru"
+    assert current_data["version"] == 2
 
 
 def test_branch_crud_and_tenant_isolation(workspace_env: WorkspaceEnv) -> None:
@@ -817,60 +592,50 @@ def test_branch_crud_and_tenant_isolation(workspace_env: WorkspaceEnv) -> None:
     assert rows_b == []
 
 
-def test_list_members_paginated(workspace_env: WorkspaceEnv) -> None:
-    tenant_a = _seed_workspace(workspace_env, name="Team A", slug=_slug("mem-a"))
-    tenant_b = _seed_workspace(workspace_env, name="Team B", slug=_slug("mem-b"))
+def test_retired_workspace_membership_endpoints_return_410_without_side_effects(
+    workspace_env: WorkspaceEnv,
+) -> None:
+    tenant_a = _seed_workspace(workspace_env, name="Membership A", slug=_slug("mem-a"))
     _, owner_email = _seed_user(workspace_env, tenant_id=tenant_a, role="owner")
-    _seed_user(workspace_env, tenant_id=tenant_a, role="admin")
-    _seed_user(workspace_env, tenant_id=tenant_a, role="member")
-    _seed_user(workspace_env, tenant_id=tenant_b, role="owner")
-    token, _ = _login(workspace_env, owner_email)
-
-    page = workspace_env.client.get(
-        "/api/v1/workspaces/current/members?limit=2&offset=0",
-        headers=_bearer(token),
-    )
-    assert page.status_code == 200, page.json()
-    data = page.json()["data"]
-    assert data["total"] == 3
-    assert data["limit"] == 2
-    assert data["offset"] == 0
-    assert len(data["items"]) == 2
-
-
-def test_transfer_ownership_rbac(workspace_env: WorkspaceEnv) -> None:
-    tenant_a = _seed_workspace(workspace_env, name="Own A", slug=_slug("own-a"))
-    owner_id, owner_email = _seed_user(workspace_env, tenant_id=tenant_a, role="owner")
     _, admin_email = _seed_user(workspace_env, tenant_id=tenant_a, role="admin")
-    member_id, _ = _seed_user(workspace_env, tenant_id=tenant_a, role="member")
+    _, member_email = _seed_user(workspace_env, tenant_id=tenant_a, role="member")
     owner_token, _ = _login(workspace_env, owner_email)
     admin_token, _ = _login(workspace_env, admin_email)
+    member_token, _ = _login(workspace_env, member_email)
 
-    admin_attempt = workspace_env.client.post(
-        "/api/v1/workspaces/current/ownership/transfer",
-        json={"new_owner_user_id": str(member_id), "expected_version": 1},
-        headers={**_bearer(admin_token), "Idempotency-Key": _key()},
-    )
-    assert admin_attempt.status_code == 403
+    for token in (owner_token, admin_token, member_token):
+        members = workspace_env.client.get(
+            "/api/v1/workspaces/current/members", headers=_bearer(token)
+        )
+        assert members.status_code == 410, members.json()
+        assert members.json()["error"]["code"] == "WORKSPACE_UNAVAILABLE"
 
-    transfer = workspace_env.client.post(
-        "/api/v1/workspaces/current/ownership/transfer",
-        json={"new_owner_user_id": str(member_id), "expected_version": 1},
-        headers={**_bearer(owner_token), "Idempotency-Key": _key()},
-    )
-    assert transfer.status_code == 200, transfer.json()
-    data = transfer.json()["data"]
-    assert data["workspace_id"] == str(tenant_a)
-    assert data["previous_owner_user_id"] == str(owner_id)
-    assert data["new_owner_user_id"] == str(member_id)
-    assert data["version"] == 2
+    transfer_payload = {"new_owner_user_id": str(uuid4()), "expected_version": 1}
+    for token in (owner_token, admin_token):
+        transfer = workspace_env.client.post(
+            "/api/v1/workspaces/current/ownership/transfer",
+            json=transfer_payload,
+            headers={**_bearer(token), "Idempotency-Key": _key()},
+        )
+        assert transfer.status_code == 410, transfer.json()
+        assert transfer.json()["error"]["code"] == "WORKSPACE_UNAVAILABLE"
 
-    new_owner_role = workspace_env.scalar(
-        "SELECT role FROM workspace_memberships WHERE tenant_id = :t AND user_id = :u",
-        t=tenant_a,
-        u=member_id,
+    roles = sorted(
+        row["role"]
+        for row in workspace_env.rows(
+            "SELECT role FROM workspace_memberships WHERE tenant_id = :t",
+            t=tenant_a,
+        )
     )
-    assert new_owner_role == "owner"
+    assert roles == ["admin", "member", "owner"]
+    assert (
+        workspace_env.scalar(
+            "SELECT count(*) FROM audit_logs WHERE action = 'workspace.ownership_transferred.v1'"
+        )
+        == 0
+    )
+    assert workspace_env.scalar("SELECT count(*) FROM workspace_idempotency_records") == 0
+    assert workspace_env.scalar("SELECT version FROM tenants WHERE id = :t", t=tenant_a) == 1
 
 
 def test_archive_workspace_revokes_all_sessions(workspace_env: WorkspaceEnv) -> None:
@@ -981,65 +746,6 @@ def test_tenant_session_scope_rls_proof(workspace_env: WorkspaceEnv) -> None:
         )
         workspace_env.execute(f'REVOKE USAGE ON SCHEMA "{schema}" FROM "{role}"')
         workspace_env.execute(f'DROP ROLE "{role}"')
-
-
-def test_transfer_ownership_idempotent_replay_and_archived_owner_deactivation(
-    workspace_env: WorkspaceEnv,
-) -> None:
-    tenant_id = _seed_workspace(workspace_env, name="Transfer Co", slug=_slug("transfer-idem"))
-    owner_id, owner_email = _seed_user(workspace_env, tenant_id=tenant_id, role="owner")
-    member_id, _ = _seed_user(workspace_env, tenant_id=tenant_id, role="member")
-    owner_token, _ = _login(workspace_env, owner_email)
-
-    transfer_key = _key()
-    payload = {"new_owner_user_id": str(member_id), "expected_version": 1}
-    first = workspace_env.client.post(
-        "/api/v1/workspaces/current/ownership/transfer",
-        json=payload,
-        headers={**_bearer(owner_token), "Idempotency-Key": transfer_key},
-    )
-    assert first.status_code == 200, first.json()
-    replay = workspace_env.client.post(
-        "/api/v1/workspaces/current/ownership/transfer",
-        json=payload,
-        headers={**_bearer(owner_token), "Idempotency-Key": transfer_key},
-    )
-    assert replay.status_code == 200, replay.json()
-    assert replay.json()["data"] == first.json()["data"]
-    assert (
-        workspace_env.scalar(
-            "SELECT count(*) FROM audit_logs "
-            "WHERE tenant_id = :tenant_id AND action = 'workspace.ownership_transferred.v1'",
-            tenant_id=tenant_id,
-        )
-        == 1
-    )
-
-    solo_tenant = _seed_workspace(workspace_env, name="Archive Solo", slug=_slug("archive-solo"))
-    _, solo_email = _seed_user(workspace_env, tenant_id=solo_tenant, role="owner")
-    solo_token, _ = _login(workspace_env, solo_email)
-    archived = workspace_env.client.post(
-        "/api/v1/workspaces/current/archive",
-        json={"expected_version": 1},
-        headers={**_bearer(solo_token), "Idempotency-Key": _key()},
-    )
-    assert archived.status_code == 200, archived.json()
-
-    secondary_tenant = _seed_workspace(workspace_env, name="Secondary", slug=_slug("sec-active"))
-    second_owner_id, second_email = _seed_user(
-        workspace_env, tenant_id=secondary_tenant, role="owner"
-    )
-    _seed_membership(
-        workspace_env, tenant_id=solo_tenant, user_id=second_owner_id, role="owner", status="active"
-    )
-    _seed_user(workspace_env, tenant_id=secondary_tenant, role="owner")
-    second_token, _ = _login(workspace_env, second_email)
-    deactivated = workspace_env.client.post(
-        "/api/v1/auth/account/deactivate",
-        headers={**_bearer(second_token), "Idempotency-Key": _key()},
-    )
-    assert deactivated.status_code == 200, deactivated.json()
-    assert owner_id != member_id
 
 
 def test_non_mutating_patch_skips_version_bump_and_audit(

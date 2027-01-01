@@ -4,14 +4,15 @@ from uuid import UUID, uuid4
 
 from oxii.core.errors import ForbiddenError
 from oxii.modules.execution.approval_gate import Approval, Proposal, require_approval
-from oxii.modules.workspace.operations import Command, Context
+from oxii.modules.workspace.operations import BusinessCommand, Context
 
 
-class Execute(Command):
+class Execute(BusinessCommand):
+    legacy_role = "operator"
     action_id: UUID
 
     async def apply(self, ctx: Context) -> dict[str, Any]:
-        ctx.require("operator")
+        ctx.require("operator", "owner")
         record = await ctx.get("action_proposal", self.action_id)
         if record["status"] != "approved":
             raise ValueError("Only approved actions can be executed")

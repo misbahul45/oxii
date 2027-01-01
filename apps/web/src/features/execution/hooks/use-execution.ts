@@ -20,7 +20,8 @@ export function useRetryExecution() {
       executionId: string
       body: ExecutionRetryBody
       idempotencyKey?: string
-    }) => retryExecution(input.executionId, input.body, input.idempotencyKey ?? crypto.randomUUID()),
+    }) =>
+      retryExecution(input.executionId, input.body, input.idempotencyKey ?? crypto.randomUUID()),
     onSuccess: () => toast.success('Langkah gagal berhasil dilanjutkan.'),
   })
 }

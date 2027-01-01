@@ -12,4 +12,4 @@ Baseline awal `99a221a`. Reflog menunjukkan perpindahan eksternal dari `feat/fg0
 
 [Alokasi](../10-project-management/MASTER-TASK-ALLOCATION.md) dan [matriks 20 tugas PM](PM-EVIDENCE-V3.md) mengikuti ADR-008. Validator menerima 39 fitur, 2.603 rekaman dan 96 tugas aktif. FG-22 mengikat keputusan langsung ke USER. FG-33 menjadi arsip. Database pengembangan masih memakai skema lama, lihat [rencana migrasi](../06-database/TWO-ROLE-MIGRATION-SPEC.md).
 
-[Laporan PM](../15-handoff/PM-SAAS-REPORT.md) memisahkan bukti pengujian lokal dari kebutuhan integrasi. Seluruh tugas PM tetap INTEGRATION_PENDING. Verifikasi ulang dengan penyedia D1, D2 dan D3 saat tersedia. Jangan mengaktifkan fixture sebagai penyedia produksi.
+[Bukti PM V4](PM-EVIDENCE-V4.md) mencatat 20 tugas PM dalam IN_REVIEW. Verifikasi ulang dengan penyedia nyata sebelum rilis. Jangan mengaktifkan fixture sebagai penyedia produksi.

@@ -277,9 +277,9 @@ describe('settings-security Zod schemas and param patterns', () => {
         extra: 'blocked',
       }).success,
     ).toBe(false)
-    expect(
-      revokeConsentBodySchema.safeParse({ purpose: '   ', expected_version: 1 }).success,
-    ).toBe(false)
+    expect(revokeConsentBodySchema.safeParse({ purpose: '   ', expected_version: 1 }).success).toBe(
+      false,
+    )
     expect(
       revokeConsentBodySchema.safeParse({ purpose: 'optional_analytics', expected_version: 0 })
         .success,
@@ -458,10 +458,7 @@ describe('settings-security BFF route handlers', () => {
       [500, 'INTERNAL_ERROR'],
     ] as const) {
       fetchMock.mockResolvedValueOnce(
-        jsonRes(
-          { error: { code, message: `Upstream ${status}` }, request_id: REQUEST_ID },
-          status,
-        ),
+        jsonRes({ error: { code, message: `Upstream ${status}` }, request_id: REQUEST_ID }, status),
       )
       const upstreamErr = await revokeConsentRoute(
         postReq('/bff/settings-security/requests', {
@@ -501,7 +498,11 @@ describe('settings-security BFF route handlers', () => {
     expect(
       (
         await revokeAiConsentRoute(
-          postReq('/bff/settings/consent/revoke', { expected_version: 1 }, { 'idempotency-key': '' }),
+          postReq(
+            '/bff/settings/consent/revoke',
+            { expected_version: 1 },
+            { 'idempotency-key': '' },
+          ),
         )
       ).status,
     ).toBe(400)
@@ -749,10 +750,7 @@ describe('PrivacySecurityPage', () => {
             requestId: headers.get('x-request-id'),
             body: JSON.parse(String(init.body)),
           })
-          return jsonRes(
-            { error: { code: 'INTERNAL_ERROR', message: 'Temporary failure' } },
-            500,
-          )
+          return jsonRes({ error: { code: 'INTERNAL_ERROR', message: 'Temporary failure' } }, 500)
         }
         if (url.includes('/enforcement')) {
           return jsonRes({ data: makeEnforcement() })
@@ -997,10 +995,7 @@ describe('PrivacySecurityPage', () => {
           return jsonRes({ data: { found: false, record: null } })
         }
         if (url.includes('/requests/error-id-123456')) {
-          return jsonRes(
-            { error: { code: 'INTERNAL_ERROR', message: 'Lookup service down' } },
-            500,
-          )
+          return jsonRes({ error: { code: 'INTERNAL_ERROR', message: 'Lookup service down' } }, 500)
         }
         if (url.includes('/enforcement')) {
           return jsonRes({ data: makeEnforcement() })

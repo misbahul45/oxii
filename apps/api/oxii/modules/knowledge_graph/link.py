@@ -6,10 +6,11 @@ from uuid import UUID, uuid4
 
 from oxii.modules.knowledge.publish import active_source
 from oxii.modules.knowledge_graph.product_link import Product, Source, link_product
-from oxii.modules.workspace.operations import Command, Context
+from oxii.modules.workspace.operations import BusinessCommand, Context
 
 
-class Link(Command):
+class Link(BusinessCommand):
+    legacy_role = "editor"
     product_id: UUID
     version_id: UUID
 
@@ -20,7 +21,7 @@ class Link(Command):
             raise ValueError("Product no longer available")
 
     async def apply(self, ctx: Context) -> dict[str, Any]:
-        ctx.require("editor")
+        ctx.require("editor", "owner")
         tenant_id = ctx.actor.tenant_id
         await ctx.get("product", self.product_id)
         archived = await ctx.find("archived_product", product_id=str(self.product_id))

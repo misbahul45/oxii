@@ -101,7 +101,7 @@ async def test_link_verifies_relationship_with_openable_evidence() -> None:
     assert result["digest"] == DIGEST
     UUID(result["id"])
     json.dumps(result)
-    assert ctx.required == [("editor",)]
+    assert ctx.required == [("editor", "owner")]
     assert len(ctx.puts) == 1
     kind, key, value = ctx.puts[0]
     assert kind == "knowledge_relationship"

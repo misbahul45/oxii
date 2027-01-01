@@ -2,14 +2,12 @@ import { cleanup, render, screen, within } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 
-const { useCurrentWorkspaceMock, useCopilotAnswerMock, mutateMock, resetMock } = vi.hoisted(
-  () => ({
-    useCurrentWorkspaceMock: vi.fn(),
-    useCopilotAnswerMock: vi.fn(),
-    mutateMock: vi.fn(),
-    resetMock: vi.fn(),
-  }),
-)
+const { useCurrentWorkspaceMock, useCopilotAnswerMock, mutateMock, resetMock } = vi.hoisted(() => ({
+  useCurrentWorkspaceMock: vi.fn(),
+  useCopilotAnswerMock: vi.fn(),
+  mutateMock: vi.fn(),
+  resetMock: vi.fn(),
+}))
 
 vi.mock('@/features/workspace/hooks/use-workspace', () => ({
   useCurrentWorkspace: useCurrentWorkspaceMock,
@@ -129,9 +127,7 @@ describe('CopilotAnswer', () => {
     await user.click(screen.getByRole('button', { name: /tanya copilot/i }))
     expect(screen.getByText('Percakapan terakhir')).toBeTruthy()
     const historyRegion = screen.getByRole('complementary', { name: /percakapan terakhir/i })
-    expect(
-      within(historyRegion).getByText('Apa kebijakan retur barang?'),
-    ).toBeTruthy()
+    expect(within(historyRegion).getByText('Apa kebijakan retur barang?')).toBeTruthy()
   })
 
   it('does not show Percakapan terakhir before any question is asked', () => {

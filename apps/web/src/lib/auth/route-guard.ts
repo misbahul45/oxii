@@ -1,5 +1,6 @@
 export const PROTECTED_PATHS = [
   '/account',
+  '/billing',
   '/copilot',
   '/dashboard',
   '/jobs',

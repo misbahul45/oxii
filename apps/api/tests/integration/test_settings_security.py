@@ -198,9 +198,7 @@ def _counts(env: ConsentEnv, tenant_id: uuid.UUID | None = None) -> dict[str, in
             "records": int(env.scalar("SELECT COUNT(*) FROM consent_records")),
             "idempotency": int(env.scalar("SELECT COUNT(*) FROM consent_idempotency_records")),
             "audits": int(
-                env.scalar(
-                    "SELECT COUNT(*) FROM audit_logs WHERE resource_type = 'consent_record'"
-                )
+                env.scalar("SELECT COUNT(*) FROM audit_logs WHERE resource_type = 'consent_record'")
             ),
         }
     return {

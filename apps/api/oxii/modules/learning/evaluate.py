@@ -4,16 +4,17 @@ from zoneinfo import ZoneInfo
 
 from pydantic import Field
 
-from oxii.modules.workspace.operations import Command, Context, Data
+from oxii.modules.workspace.operations import BusinessCommand, Context, Data
 
 
-class Evaluate(Command):
+class Evaluate(BusinessCommand):
+    legacy_role = "analyst"
     execution_id: UUID
     metric_id: UUID
     target: int = Field(ge=0, strict=True)
 
     async def apply(self, ctx: Context) -> Data:
-        ctx.require("analyst")
+        ctx.require("analyst", "owner")
         execution = await ctx.get("execution", self.execution_id)
         metric = await ctx.get("metric_snapshots", self.metric_id)
         if execution["status"] != "completed":

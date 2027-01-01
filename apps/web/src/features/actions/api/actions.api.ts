@@ -31,14 +31,11 @@ export async function cancelAction(
   idempotencyKey: string,
 ): Promise<ActionCancelResult> {
   const payload = actionCancelBodySchema.parse(body)
-  const data = await bffRequest<unknown>(
-    `/bff/actions/${encodeURIComponent(actionId)}/cancel`,
-    {
-      method: 'POST',
-      body: payload,
-      headers: { 'Idempotency-Key': idempotencyKey },
-      redirectOnUnauthorized: true,
-    },
-  )
+  const data = await bffRequest<unknown>(`/bff/actions/${encodeURIComponent(actionId)}/cancel`, {
+    method: 'POST',
+    body: payload,
+    headers: { 'Idempotency-Key': idempotencyKey },
+    redirectOnUnauthorized: true,
+  })
   return actionCancelResultSchema.parse(data)
 }

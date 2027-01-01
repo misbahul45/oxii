@@ -9,9 +9,7 @@ import {
   type PersonalizationSaveBody,
 } from '../schemas/personalization.schema'
 
-export async function getPreferences(
-  workspaceSlug: string,
-): Promise<PersonalizationPreferences> {
+export async function getPreferences(workspaceSlug: string): Promise<PersonalizationPreferences> {
   const search = new URLSearchParams({ workspace_slug: workspaceSlug })
   const data = await bffRequest<unknown>(`/bff/personalization?${search.toString()}`, {
     method: 'GET',

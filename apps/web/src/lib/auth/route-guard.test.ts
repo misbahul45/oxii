@@ -23,6 +23,8 @@ describe('route guard', () => {
   })
 
   it('identifies protected routes', () => {
+    expect(isProtectedPath('/billing')).toBe(true)
+    expect(isProtectedPath('/billing/usage')).toBe(true)
     expect(isProtectedPath('/dashboard')).toBe(true)
     expect(isProtectedPath('/jobs/abc')).toBe(true)
     expect(isProtectedPath('/knowledge')).toBe(true)
@@ -95,6 +97,7 @@ describe('route guard', () => {
   it('exposes every protected root for the proxy matcher', () => {
     expect([...PROTECTED_PATHS].sort()).toEqual([
       '/account',
+      '/billing',
       '/copilot',
       '/dashboard',
       '/jobs',

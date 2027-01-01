@@ -30,7 +30,9 @@ def draft_hypothesis(
     text: str,
     expected_version: int,
 ) -> HypothesisDraft:
-    if actor.role != "analyst" or (evaluation and evaluation.tenant_id != actor.tenant_id):
+    if actor.role not in {"analyst", "owner"} or (
+        evaluation and evaluation.tenant_id != actor.tenant_id
+    ):
         raise ForbiddenError("Analyst access denied")
     if (
         evaluation is None

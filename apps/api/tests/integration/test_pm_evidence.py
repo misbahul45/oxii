@@ -8,7 +8,38 @@ from oxii.core.database import create_engine
 from oxii.modules.copilot.answer import Answer
 from oxii.modules.knowledge.publish import Publish
 from oxii.modules.knowledge.withdraw import Archive
+from oxii.modules.workspaces.business_repository import BusinessOwnershipRepository
+from oxii.modules.workspaces.models import WorkspaceMembership
 from tests.integration.workspace_case import shop_factory as shop_factory
+
+
+@pytest.mark.integration
+async def test_verified_user_can_publish_and_recheck_copilot_sources(shop_factory) -> None:
+    engine = create_engine(get_settings())
+    try:
+        async with AsyncSession(engine) as db:
+            shop = shop_factory(db)
+            actor = await shop.actor("USER")
+            db.add(
+                WorkspaceMembership(tenant_id=actor.tenant_id, user_id=actor.user_id, role="USER")
+            )
+            await BusinessOwnershipRepository().create_ownership(
+                db, tenant_id=actor.tenant_id, owner_user_id=actor.user_id
+            )
+            fields = {"subject": "retur", "document_id": uuid4()}
+            await shop.run("USER", Publish, **fields, version=1, content="Nota asli")
+            latest = await shop.run("USER", Publish, **fields, version=2, content="Nota digital")
+            query = {"subject": "retur", "question": "Syarat retur?", "key": str(uuid4())}
+            answer = await shop.run("USER", Answer, **query)
+            assert answer["sources"] == [latest["version_id"]]
+            assert await shop.run("USER", Answer, **query) == answer
+            await shop.run(
+                "USER", Archive, document_id=fields["document_id"], version_id=latest["version_id"]
+            )
+            with pytest.raises(ValueError, match="Sources changed"):
+                await shop.run("USER", Answer, **query)
+    finally:
+        await engine.dispose()
 
 
 @pytest.mark.integration

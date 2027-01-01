@@ -49,10 +49,7 @@ export function useKnowledgeSource(versionId: string | null, workspaceSlug: stri
   })
 }
 
-export function useKnowledgeVersions(
-  documentId: string | null,
-  workspaceSlug: string | undefined,
-) {
+export function useKnowledgeVersions(documentId: string | null, workspaceSlug: string | undefined) {
   return useQuery({
     queryKey: [...KNOWLEDGE_VERSIONS_QUERY_KEY, documentId ?? '', workspaceSlug ?? ''] as const,
     queryFn: () => listKnowledgeVersions(documentId as string, workspaceSlug as string),

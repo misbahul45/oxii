@@ -263,9 +263,7 @@ async def test_http_requires_live_session_bound_to_workspace_and_rechecks_replay
         await engine.dispose()
 
 
-async def _publish_via_http(
-    client: AsyncClient, slug: str, subject: str, content: str
-) -> None:
+async def _publish_via_http(client: AsyncClient, slug: str, subject: str, content: str) -> None:
     response = await client.post(
         "/api/v1/knowledge/requests",
         json={
@@ -317,9 +315,7 @@ async def test_http_subject_search_treats_percent_and_underscore_literally(
     library_http: LibrarySetup,
 ) -> None:
     app, _, _, slug, token, _ = library_http
-    async with AsyncClient(
-        transport=ASGITransport(app=app), base_url="http://test"
-    ) as client:
+    async with AsyncClient(transport=ASGITransport(app=app), base_url="http://test") as client:
         client.headers["Authorization"] = f"Bearer {token}"
         documents = {
             "a_b": "kata unik satu",
@@ -352,17 +348,13 @@ async def test_http_library_listing_query_count_and_integrity_checks(
 
     event.listen(engine.sync_engine, "before_cursor_execute", count_statement)
     try:
-        async with AsyncClient(
-            transport=ASGITransport(app=app), base_url="http://test"
-        ) as client:
+        async with AsyncClient(transport=ASGITransport(app=app), base_url="http://test") as client:
             client.headers["Authorization"] = f"Bearer {token}"
             for subject in ("alpha", "beta"):
                 client.headers["Idempotency-Key"] = str(uuid4())
                 await _publish_via_http(client, slug, subject, f"isi {subject} unik")
             statements["count"] = 0
-            first = await client.get(
-                "/api/v1/knowledge/documents", params={"workspace_slug": slug}
-            )
+            first = await client.get("/api/v1/knowledge/documents", params={"workspace_slug": slug})
             assert first.status_code == 200
             assert len(first.json()["data"]["items"]) == 2
             baseline = statements["count"]
