@@ -47,9 +47,14 @@ class Retry(RetryInput, BusinessCommand):
         if selected.get("failure_class", "transient") != "transient":
             raise ValueError("Only transient verification errors are retryable")
         price = await ctx.get("product_price", UUID(record["result"]["product_id"]))
-        if not price["active"] or price["amount"] != record["result"]["to_amount"]:
+        if (
+            not price["active"]
+            or price["amount"] != record["result"]["to_amount"]
+            or ("price_version" in record and price["version"] != record["price_version"])
+        ):
             raise ValueError("Price verification failed")
         selected.update(status="completed", lease_until=None)
+        selected.pop("failure_class", None)
         await ctx.put(
             "execution",
             self.execution_id,

@@ -1,4 +1,4 @@
-import { describe, expect, it } from 'vitest'
+import { describe, expect, it, vi } from 'vitest'
 
 import type { WorkspaceDetail } from '@/features/workspace/schemas/workspace.schema'
 import { canAccessWorkspaceLibrary } from './workspace-access'
@@ -25,6 +25,18 @@ function makeWorkspace(overrides: Partial<WorkspaceDetail> = {}): WorkspaceDetai
 }
 
 describe('canAccessWorkspaceLibrary', () => {
+  it('requires a canonical USER in a deployed build', () => {
+    vi.stubEnv('NODE_ENV', 'production')
+    try {
+      expect(canAccessWorkspaceLibrary(makeWorkspace({ membership_role: 'USER' }))).toBe(true)
+      for (const role of ['owner', 'editor', 'user', 'ADMIN']) {
+        expect(canAccessWorkspaceLibrary(makeWorkspace({ membership_role: role }))).toBe(false)
+      }
+    } finally {
+      vi.unstubAllEnvs()
+    }
+  })
+
   it('admits the canonical verified USER role and its lowercase record', () => {
     expect(canAccessWorkspaceLibrary(makeWorkspace({ membership_role: 'USER' }))).toBe(true)
     expect(canAccessWorkspaceLibrary(makeWorkspace({ membership_role: 'user' }))).toBe(true)

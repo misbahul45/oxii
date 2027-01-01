@@ -378,7 +378,7 @@
     "feature": "FG-23",
     "api": "POST /api/v1/execution/requests",
     "event": "EVT-EXE-001",
-    "status": "PROPOSED",
+    "status": "IMPLEMENTED",
     "bdd": [
       "BDD-EXE-005",
       "BDD-EXE-001",
@@ -922,7 +922,7 @@
     "feature": "FG-23",
     "api": "POST /api/v1/executions/{execution_id}/retry",
     "event": "EVT-EXE-002",
-    "status": "PROPOSED",
+    "status": "IMPLEMENTED",
     "bdd": [
       "BDD-EXE-006",
       "BDD-EXE-007"

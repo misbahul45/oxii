@@ -108,6 +108,14 @@ async def test_retry_resumes_only_the_failed_step() -> None:
     assert stored["steps"] == result["steps"]
 
 
+async def test_retry_rejects_replaced_price_even_when_amount_matches() -> None:
+    store = default_store([step_row(DONE_ID, "completed"), step_row(FAILED_ID, "failed")])
+    store[("execution", str(EXECUTION_ID))]["price_version"] = 2
+    store[("product_price", str(PRODUCT_ID))]["version"] = 4
+    with pytest.raises(ValueError, match="Price verification failed"):
+        await Retry(workspace_slug="shop", execution_id=EXECUTION_ID).apply(FakeContext(store))
+
+
 async def test_retry_rejects_ambiguous_lease_or_unauthorized_actor() -> None:
     two_failed = default_store([step_row(FAILED_ID, "failed"), step_row(uuid4(), "failed")])
     with pytest.raises(ValueError):

@@ -67,7 +67,8 @@ Tabel di bawah adalah baseline historis untuk 87 event berversi. [Registry machi
 | EVT-SIG-002 | FG-20 | intelligence.signal_acknowledged.v1 |
 | EVT-ACT-002 | FG-21 | action.proposal_cancelled.v1 |
 | EVT-APR-002 | FG-22 | approval.revision_requested.v1 |
-| EVT-EXE-002 | FG-23 | execution.retry_requested.v1 |
+| EVT-EXE-002 | FG-23 | execution.verified.v1 |
+| EVT-EXE-003 | FG-23 | execution.verification_failed.v1 |
 | EVT-OUT-002 | FG-24 | outcome.feedback_recorded.v1 |
 | EVT-MED-002 | FG-25 | multimodal.extraction_corrected.v1 |
 | EVT-KNO-002 | FG-26 | knowledge.version_archived.v1 |

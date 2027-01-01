@@ -52,6 +52,7 @@ from oxii.modules.workspace.operations import (
     perform,
 )
 
+local_router = APIRouter(tags=["workspace"])
 router = APIRouter(
     tags=["workspace"],
     responses={
@@ -346,6 +347,6 @@ async def reset_personalization(body: ResetPreferencesInput, op: OperationDep) -
     return await op.run(ResetPreferences.model_validate(body.model_dump()))
 
 
-@router.post("/workspace/settings")
+@local_router.post("/workspace/settings", responses=router.responses)
 async def configure_workspace(body: ConfigureWorkspace, op: OperationDep) -> Response:
     return await op.run(body)

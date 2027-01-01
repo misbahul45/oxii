@@ -5,12 +5,15 @@ from uuid import UUID, uuid4
 
 from pydantic import Field
 
+from oxii.core.errors import ForbiddenError
 from oxii.modules.actions.price_proposal import ProductPrice, WorkspaceGrant, propose_price
 from oxii.modules.workspace.operations import BusinessCommand, Context
 
 
 def price_payload_digest(record: dict[str, Any]) -> str:
     keys = ("kind", "product_id", "amount", "reason", "original_amount", "original_version")
+    if any(key not in record for key in keys):
+        raise ForbiddenError("Incomplete proposal payload")
     payload = json.dumps(
         {key: record[key] for key in keys},
         sort_keys=True,

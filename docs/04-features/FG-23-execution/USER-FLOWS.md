@@ -8,4 +8,4 @@ Jika batal, kembali ke queued. Jika hasil belum diketahui, cari berdasarkan requ
 
 ## UF-EXE-002 · mencoba ulang langkah alur kerja yang gagal dengan aman
 
-USER menggunakan `/execution/retry` untuk mencoba ulang langkah alur kerja yang gagal dengan aman. Hasil berhasil: **langkah gagal dilanjutkan tanpa mengulang langkah yang sudah selesai**. Jika lease dimiliki worker lain atau batas percobaan tercapai, operasi tidak menghasilkan efek parsial. Request/correlation ID melacak percobaan; `Idempotency-Key` mencegah efek ganda.
+Pada halaman `/execution`, USER memilih **Coba lagi langkah gagal** untuk mengulang verifikasi harga. Langkah perubahan harga yang selesai tidak diulang. Lease aktif, batas percobaan, atau versi harga yang berubah menghentikan proses. Server mengenali permintaan ulang melalui `Idempotency-Key`.

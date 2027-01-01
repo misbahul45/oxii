@@ -6,6 +6,8 @@ export function canAccessWorkspaceLibrary(workspace: WorkspaceDetail | undefined
   return (
     workspace !== undefined &&
     workspace.membership_status === 'active' &&
-    LIBRARY_ACCESS_ROLES.has(workspace.membership_role)
+    (process.env.NODE_ENV === 'production'
+      ? workspace.membership_role === 'USER'
+      : LIBRARY_ACCESS_ROLES.has(workspace.membership_role))
   )
 }

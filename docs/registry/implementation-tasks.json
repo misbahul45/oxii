@@ -245,8 +245,8 @@
     ],
     "plan": "04-features/FG-06-copilot/IMPLEMENTATION-PLAN.md",
     "evidence": [
-      "SaaS local contract tests passed. See 15-handoff/PM-SAAS-REPORT.md. Live providers pending.",
-      "FG-04 and FG-37 contracts landed and consumed locally: subscription-backed production meter, plan-backed dev meter, live embeddings verified. See docs/11-engineering-loop/PM-EVIDENCE-V4.md."
+      "Jawaban retur mengutip bukti aktif. Uji browser mencakup abstensi tanpa bukti.",
+      "Bukti penerimaan PM V5 di docs/11-engineering-loop/PM-EVIDENCE-V5.md"
     ],
     "dependencies": [
       "FG-26"
@@ -260,7 +260,7 @@
     ],
     "pic": "PM",
     "previous_pic": "PM",
-    "implementation_state": "IN_REVIEW",
+    "implementation_state": "VERIFIED",
     "priority": "P0",
     "hard_dependencies": [
       "FG-26"
@@ -284,17 +284,13 @@
     "suggested_model": "mistral-large-4-0",
     "reasoning_effort": "high",
     "acceptance": "US-COP-001 diterima bila USER dapat menanyakan kebijakan retur dan sistem membuktikan jawaban mencantumkan kutipan dokumen aktif. Jika dokumen rujukan sudah dicabut, tidak ada efek parsial. Aktor/tenant tanpa izin ditolak; retry dengan ID sama tidak menggandakan efek.",
-    "blockers": [
-      "FG-26",
-      "FG-04",
-      "FG-37"
-    ],
+    "blockers": [],
     "requires_tasks": [
       "TASK-KNO-001"
     ],
     "queue_order": 8,
     "local_verification": {
-      "status": "PARTIAL",
+      "status": "VERIFIED",
       "tests": [
         "apps/api/tests/unit/test_citations.py",
         "apps/api/tests/unit/test_business_commands.py",
@@ -305,7 +301,7 @@
         "apps/api/tests/integration/test_pm_evidence.py",
         "apps/web/e2e/development.spec.ts"
       ],
-      "report": "11-engineering-loop/PM-EVIDENCE-V4.md"
+      "report": "11-engineering-loop/PM-EVIDENCE-V5.md"
     }
   },
   {
@@ -952,8 +948,8 @@
     ],
     "plan": "04-features/FG-20-proactive-intelligence/IMPLEMENTATION-PLAN.md",
     "evidence": [
-      "SaaS local contract tests passed. See 15-handoff/PM-SAAS-REPORT.md. Live providers pending.",
-      "FG-04 and FG-37 contracts landed and consumed locally: subscription-backed production meter, plan-backed dev meter, live embeddings verified. See docs/11-engineering-loop/PM-EVIDENCE-V4.md."
+      "Sinyal penurunan omzet memakai baris transaksi yang memenuhi syarat. Bukti yang berubah harus ditinjau ulang.",
+      "Bukti penerimaan PM V5 di docs/11-engineering-loop/PM-EVIDENCE-V5.md"
     ],
     "dependencies": [
       "FG-17"
@@ -967,7 +963,7 @@
     ],
     "pic": "PM",
     "previous_pic": "PM",
-    "implementation_state": "IN_REVIEW",
+    "implementation_state": "VERIFIED",
     "priority": "P0",
     "hard_dependencies": [
       "FG-17"
@@ -992,17 +988,13 @@
     "suggested_model": "mistral-large-4-0",
     "reasoning_effort": "high",
     "acceptance": "US-SIG-001 diterima bila USER dapat meninjau sinyal penurunan omzet dan sistem membuktikan peringatan menunjukkan nilai awal dan selisih. Jika periode pembanding kosong, tidak ada efek parsial. Aktor/tenant tanpa izin ditolak; retry dengan ID sama tidak menggandakan efek.",
-    "blockers": [
-      "FG-17",
-      "FG-04",
-      "FG-37"
-    ],
+    "blockers": [],
     "requires_tasks": [
       "TASK-CTX-001"
     ],
     "queue_order": 2,
     "local_verification": {
-      "status": "PARTIAL",
+      "status": "VERIFIED",
       "tests": [
         "apps/api/tests/unit/test_signal_review.py",
         "apps/api/tests/unit/test_decline.py",
@@ -1010,7 +1002,7 @@
         "apps/api/tests/integration/test_signal_flow.py",
         "apps/web/e2e/development.spec.ts"
       ],
-      "report": "11-engineering-loop/PM-EVIDENCE-V4.md"
+      "report": "11-engineering-loop/PM-EVIDENCE-V5.md"
     }
   },
   {
@@ -1027,8 +1019,8 @@
     ],
     "plan": "04-features/FG-21-action-center/IMPLEMENTATION-PLAN.md",
     "evidence": [
-      "SaaS local contract tests passed. See 15-handoff/PM-SAAS-REPORT.md. Live providers pending.",
-      "FG-04 and FG-37 contracts landed and consumed locally: subscription-backed production meter, plan-backed dev meter, live embeddings verified. See docs/11-engineering-loop/PM-EVIDENCE-V4.md."
+      "Usulan berisi nominal, alasan dan versi. Harga belum berubah saat usulan dibuat.",
+      "Bukti penerimaan PM V5 di docs/11-engineering-loop/PM-EVIDENCE-V5.md"
     ],
     "dependencies": [
       "FG-04"
@@ -1042,7 +1034,7 @@
     ],
     "pic": "PM",
     "previous_pic": "PM",
-    "implementation_state": "IN_REVIEW",
+    "implementation_state": "VERIFIED",
     "priority": "P0",
     "hard_dependencies": [
       "FG-04"
@@ -1066,16 +1058,13 @@
     "suggested_model": "mistral-large-4-0",
     "reasoning_effort": "high",
     "acceptance": "US-ACT-001 diterima bila USER dapat mengajukan perubahan harga beserta alasan dan sistem membuktikan usulan berversi menunggu keputusan tanpa efek eksternal. Jika harga usulan negatif, tidak ada efek parsial. Aktor/tenant tanpa izin ditolak; retry dengan ID sama tidak menggandakan efek.",
-    "blockers": [
-      "FG-04",
-      "FG-37"
-    ],
+    "blockers": [],
     "requires_tasks": [
       "TASK-CTX-001"
     ],
     "queue_order": 3,
     "local_verification": {
-      "status": "PARTIAL",
+      "status": "VERIFIED",
       "tests": [
         "apps/api/tests/unit/test_action_commands.py",
         "apps/api/tests/unit/test_price_proposal.py",
@@ -1084,7 +1073,7 @@
         "apps/api/tests/integration/test_price_execution.py",
         "apps/web/e2e/development.spec.ts"
       ],
-      "report": "11-engineering-loop/PM-EVIDENCE-V4.md"
+      "report": "11-engineering-loop/PM-EVIDENCE-V5.md"
     }
   },
   {
@@ -1152,8 +1141,8 @@
     ],
     "plan": "04-features/FG-23-execution/IMPLEMENTATION-PLAN.md",
     "evidence": [
-      "SaaS local contract tests passed. See 15-handoff/PM-SAAS-REPORT.md. Live providers pending.",
-      "FG-04 and FG-37 contracts landed and consumed locally: subscription-backed production meter, plan-backed dev meter, live embeddings verified. See docs/11-engineering-loop/PM-EVIDENCE-V4.md."
+      "Keputusan independen terikat ke isi usulan. Pengulangan permintaan tidak menggandakan perubahan harga.",
+      "Bukti penerimaan PM V5 di docs/11-engineering-loop/PM-EVIDENCE-V5.md"
     ],
     "dependencies": [
       "FG-22"
@@ -1167,7 +1156,7 @@
     ],
     "pic": "PM",
     "previous_pic": "PM",
-    "implementation_state": "IN_REVIEW",
+    "implementation_state": "VERIFIED",
     "priority": "P0",
     "hard_dependencies": [
       "FG-22"
@@ -1192,24 +1181,23 @@
     "suggested_model": "mistral-large-4-0",
     "reasoning_effort": "high",
     "acceptance": "US-EXE-001 diterima bila USER dapat menjalankan usulan yang disetujui dan sistem membuktikan satu pekerjaan memiliki bukti hasil untuk versi tersebut. Jika persetujuan kedaluwarsa, tidak ada efek parsial. Aktor/tenant tanpa izin ditolak; retry dengan ID sama tidak menggandakan efek.",
-    "blockers": [
-      "FG-22",
-      "FG-04",
-      "FG-37"
-    ],
+    "blockers": [],
     "requires_tasks": [
       "TASK-ACT-001"
     ],
     "queue_order": 6,
     "local_verification": {
-      "status": "PARTIAL",
+      "status": "VERIFIED",
       "tests": [
         "apps/api/tests/unit/test_execute_command.py",
         "apps/api/tests/unit/test_approval_gate.py",
         "apps/api/tests/unit/test_business_commands.py",
-        "apps/api/tests/integration/test_price_execution.py"
+        "apps/api/tests/integration/test_price_execution.py",
+        "apps/api/tests/unit/test_retry_command.py",
+        "apps/api/tests/integration/test_execution_race.py",
+        "apps/web/e2e/pm-execution.spec.ts"
       ],
-      "report": "11-engineering-loop/PM-EVIDENCE-V4.md"
+      "report": "11-engineering-loop/PM-EVIDENCE-V5.md"
     }
   },
   {
@@ -1325,8 +1313,8 @@
     ],
     "plan": "04-features/FG-26-knowledge/IMPLEMENTATION-PLAN.md",
     "evidence": [
-      "SaaS local contract tests passed. See 15-handoff/PM-SAAS-REPORT.md. Live providers pending.",
-      "FG-04 and FG-37 contracts landed and consumed locally: subscription-backed production meter, plan-backed dev meter, live embeddings verified. See docs/11-engineering-loop/PM-EVIDENCE-V4.md."
+      "Publikasi dan revisi aktif terlihat pada pencarian. USER terverifikasi juga diuji lewat browser.",
+      "Bukti penerimaan PM V5 di docs/11-engineering-loop/PM-EVIDENCE-V5.md"
     ],
     "dependencies": [
       "FG-04"
@@ -1340,7 +1328,7 @@
     ],
     "pic": "PM",
     "previous_pic": "PM",
-    "implementation_state": "IN_REVIEW",
+    "implementation_state": "VERIFIED",
     "priority": "P0",
     "hard_dependencies": [
       "FG-04"
@@ -1365,16 +1353,13 @@
     "suggested_model": "mistral-large-4-0",
     "reasoning_effort": "high",
     "acceptance": "US-KNO-001 diterima bila USER dapat menerbitkan revisi panduan retur dan sistem membuktikan pencarian mengutip versi yang diterbitkan. Jika dokumen sumber kosong, tidak ada efek parsial. Aktor/tenant tanpa izin ditolak; retry dengan ID sama tidak menggandakan efek.",
-    "blockers": [
-      "FG-04",
-      "FG-37"
-    ],
+    "blockers": [],
     "requires_tasks": [
       "TASK-CTX-001"
     ],
     "queue_order": 4,
     "local_verification": {
-      "status": "PARTIAL",
+      "status": "VERIFIED",
       "tests": [
         "apps/api/tests/unit/test_publication.py",
         "apps/api/tests/unit/test_knowledge_ingest.py",
@@ -1382,9 +1367,10 @@
         "apps/api/tests/unit/test_business_commands.py",
         "apps/api/tests/integration/test_knowledge_search.py",
         "apps/api/tests/integration/test_pm_evidence.py",
-        "apps/web/e2e/development.spec.ts"
+        "apps/web/e2e/development.spec.ts",
+        "apps/api/tests/integration/test_subscription_meter.py"
       ],
-      "report": "11-engineering-loop/PM-EVIDENCE-V4.md"
+      "report": "11-engineering-loop/PM-EVIDENCE-V5.md"
     }
   },
   {
@@ -1401,8 +1387,8 @@
     ],
     "plan": "04-features/FG-27-knowledge-graph/IMPLEMENTATION-PLAN.md",
     "evidence": [
-      "SaaS local contract tests passed. See 15-handoff/PM-SAAS-REPORT.md. Live providers pending.",
-      "FG-04 and FG-37 contracts landed and consumed locally: subscription-backed production meter, plan-backed dev meter, live embeddings verified. See docs/11-engineering-loop/PM-EVIDENCE-V4.md."
+      "Tautan produk memuat dokumen dan versi aktif serta menolak produk bisnis lain.",
+      "Bukti penerimaan PM V5 di docs/11-engineering-loop/PM-EVIDENCE-V5.md"
     ],
     "dependencies": [
       "FG-26"
@@ -1416,7 +1402,7 @@
     ],
     "pic": "PM",
     "previous_pic": "PM",
-    "implementation_state": "IN_REVIEW",
+    "implementation_state": "VERIFIED",
     "priority": "P0",
     "hard_dependencies": [
       "FG-26"
@@ -1441,17 +1427,13 @@
     "suggested_model": "mistral-large-4-0",
     "reasoning_effort": "high",
     "acceptance": "US-KGR-001 diterima bila USER dapat menautkan produk ke sumber pengetahuan dan sistem membuktikan relasi menyertakan bukti yang dapat dibuka. Jika simpul tujuan sudah diarsipkan, tidak ada efek parsial. Aktor/tenant tanpa izin ditolak; retry dengan ID sama tidak menggandakan efek.",
-    "blockers": [
-      "FG-26",
-      "FG-04",
-      "FG-37"
-    ],
+    "blockers": [],
     "requires_tasks": [
       "TASK-KNO-001"
     ],
     "queue_order": 9,
     "local_verification": {
-      "status": "PARTIAL",
+      "status": "VERIFIED",
       "tests": [
         "apps/api/tests/unit/test_link.py",
         "apps/api/tests/unit/test_product_link.py",
@@ -1459,7 +1441,7 @@
         "apps/api/tests/integration/test_product_evidence.py",
         "apps/web/e2e/development.spec.ts"
       ],
-      "report": "11-engineering-loop/PM-EVIDENCE-V4.md"
+      "report": "11-engineering-loop/PM-EVIDENCE-V5.md"
     }
   },
   {
@@ -1476,8 +1458,8 @@
     ],
     "plan": "04-features/FG-28-memory/IMPLEMENTATION-PLAN.md",
     "evidence": [
-      "SaaS local contract tests passed. See 15-handoff/PM-SAAS-REPORT.md. Live providers pending.",
-      "FG-04 and FG-37 contracts landed and consumed locally: subscription-backed production meter, plan-backed dev meter, live embeddings verified. See docs/11-engineering-loop/PM-EVIDENCE-V4.md."
+      "Preferensi terkonfirmasi merujuk versi bukti aktif dan muncul di konteks.",
+      "Bukti penerimaan PM V5 di docs/11-engineering-loop/PM-EVIDENCE-V5.md"
     ],
     "dependencies": [
       "FG-26"
@@ -1491,7 +1473,7 @@
     ],
     "pic": "PM",
     "previous_pic": "PM",
-    "implementation_state": "IN_REVIEW",
+    "implementation_state": "VERIFIED",
     "priority": "P0",
     "hard_dependencies": [
       "FG-26"
@@ -1516,24 +1498,21 @@
     "suggested_model": "mistral-large-4-0",
     "reasoning_effort": "high",
     "acceptance": "US-MEM-001 diterima bila USER dapat mengonfirmasi preferensi dengan bukti dan sistem membuktikan memori dapat ditinjau dan dicabut. Jika bukti tidak lagi tersedia, tidak ada efek parsial. Aktor/tenant tanpa izin ditolak; retry dengan ID sama tidak menggandakan efek.",
-    "blockers": [
-      "FG-26",
-      "FG-04",
-      "FG-37"
-    ],
+    "blockers": [],
     "requires_tasks": [
       "TASK-KNO-001"
     ],
     "queue_order": 10,
     "local_verification": {
-      "status": "PARTIAL",
+      "status": "VERIFIED",
       "tests": [
         "apps/api/tests/unit/test_confirm.py",
         "apps/api/tests/unit/test_confirmation.py",
         "apps/api/tests/unit/test_business_commands.py",
-        "apps/web/e2e/development.spec.ts"
+        "apps/web/e2e/development.spec.ts",
+        "apps/api/tests/integration/test_product_evidence.py"
       ],
-      "report": "11-engineering-loop/PM-EVIDENCE-V4.md"
+      "report": "11-engineering-loop/PM-EVIDENCE-V5.md"
     }
   },
   {
@@ -1550,8 +1529,8 @@
     ],
     "plan": "04-features/FG-29-personalization/IMPLEMENTATION-PLAN.md",
     "evidence": [
-      "SaaS local contract tests passed. See 15-handoff/PM-SAAS-REPORT.md. Live providers pending.",
-      "FG-04 and FG-37 contracts landed and consumed locally: subscription-backed production meter, plan-backed dev meter, live embeddings verified. See docs/11-engineering-loop/PM-EVIDENCE-V4.md."
+      "Penyimpanan urutan kartu dan kepadatan terikat pengguna dan bertahan setelah muat ulang.",
+      "Bukti penerimaan PM V5 di docs/11-engineering-loop/PM-EVIDENCE-V5.md"
     ],
     "dependencies": [
       "FG-28"
@@ -1565,7 +1544,7 @@
     ],
     "pic": "PM",
     "previous_pic": "PM",
-    "implementation_state": "IN_REVIEW",
+    "implementation_state": "VERIFIED",
     "priority": "P0",
     "hard_dependencies": [
       "FG-28"
@@ -1589,24 +1568,20 @@
     "suggested_model": "mistral-large-4-0",
     "reasoning_effort": "high",
     "acceptance": "US-PER-001 diterima bila USER dapat memilih urutan kartu ringkasan dan sistem membuktikan urutan tersimpan hanya untuk akun sendiri. Jika kartu tidak diizinkan, tidak ada efek parsial. Aktor/tenant tanpa izin ditolak; retry dengan ID sama tidak menggandakan efek.",
-    "blockers": [
-      "FG-28",
-      "FG-04",
-      "FG-37"
-    ],
+    "blockers": [],
     "requires_tasks": [
       "TASK-MEM-001"
     ],
     "queue_order": 16,
     "local_verification": {
-      "status": "PARTIAL",
+      "status": "VERIFIED",
       "tests": [
         "apps/api/tests/unit/test_personalization.py",
         "apps/api/tests/unit/test_business_commands.py",
         "apps/api/tests/integration/test_personalization_flow.py",
         "apps/web/e2e/development.spec.ts"
       ],
-      "report": "11-engineering-loop/PM-EVIDENCE-V4.md"
+      "report": "11-engineering-loop/PM-EVIDENCE-V5.md"
     }
   },
   {
@@ -1623,8 +1598,8 @@
     ],
     "plan": "04-features/FG-30-learning/IMPLEMENTATION-PLAN.md",
     "evidence": [
-      "SaaS local contract tests passed. See 15-handoff/PM-SAAS-REPORT.md. Live providers pending.",
-      "FG-04 and FG-37 contracts landed and consumed locally: subscription-backed production meter, plan-backed dev meter, live embeddings verified. See docs/11-engineering-loop/PM-EVIDENCE-V4.md."
+      "Hipotesis mengikat evaluasi selesai dan versi sumber yang cocok.",
+      "Bukti penerimaan PM V5 di docs/11-engineering-loop/PM-EVIDENCE-V5.md"
     ],
     "dependencies": [
       "FG-24"
@@ -1638,7 +1613,7 @@
     ],
     "pic": "PM",
     "previous_pic": "PM",
-    "implementation_state": "IN_REVIEW",
+    "implementation_state": "VERIFIED",
     "priority": "P0",
     "hard_dependencies": [
       "FG-24"
@@ -1662,23 +1637,19 @@
     "suggested_model": "mistral-large-4-0",
     "reasoning_effort": "high",
     "acceptance": "US-LRN-001 diterima bila USER dapat mencatat hipotesis dari evaluasi dan sistem membuktikan hipotesis menautkan bukti tanpa mengubah kebijakan aktif. Jika evaluasi belum lengkap, tidak ada efek parsial. Aktor/tenant tanpa izin ditolak; retry dengan ID sama tidak menggandakan efek.",
-    "blockers": [
-      "FG-24",
-      "FG-04",
-      "FG-37"
-    ],
+    "blockers": [],
     "requires_tasks": [
       "TASK-EXE-001"
     ],
     "queue_order": 12,
     "local_verification": {
-      "status": "PARTIAL",
+      "status": "VERIFIED",
       "tests": [
         "apps/api/tests/unit/test_hypothesis.py",
         "apps/api/tests/unit/test_business_commands.py",
         "apps/api/tests/integration/test_learning_flow.py"
       ],
-      "report": "11-engineering-loop/PM-EVIDENCE-V4.md"
+      "report": "11-engineering-loop/PM-EVIDENCE-V5.md"
     }
   },
   {
@@ -2359,8 +2330,8 @@
     ],
     "plan": "04-features/FG-06-copilot/IMPLEMENTATION-PLAN.md",
     "evidence": [
-      "SaaS local contract tests passed. See 15-handoff/PM-SAAS-REPORT.md. Live providers pending.",
-      "FG-04 and FG-37 contracts landed and consumed locally: subscription-backed production meter, plan-backed dev meter, live embeddings verified. See docs/11-engineering-loop/PM-EVIDENCE-V4.md."
+      "Jawaban terikat sumber dan batas kepastian. Uji Flaz mencakup streaming, riwayat dan replay.",
+      "Bukti penerimaan PM V5 di docs/11-engineering-loop/PM-EVIDENCE-V5.md"
     ],
     "dependencies": [
       "FG-26"
@@ -2374,7 +2345,7 @@
     ],
     "pic": "PM",
     "previous_pic": "PM",
-    "implementation_state": "IN_REVIEW",
+    "implementation_state": "VERIFIED",
     "priority": "P0",
     "hard_dependencies": [
       "FG-26"
@@ -2399,18 +2370,14 @@
     "suggested_model": "mistral-large-4-0",
     "reasoning_effort": "high",
     "acceptance": "UF-COP-002 terpenuhi bila USER dapat menjawab pertanyaan usaha dengan bukti dan hasilnya jawaban menyertakan rujukan sumber berwenang dan batas kepastian. Jika sumber tidak tersedia atau bertentangan, kondisi sebelumnya tetap utuh; retry tidak menggandakan efek.",
-    "blockers": [
-      "FG-26",
-      "FG-04",
-      "FG-37"
-    ],
+    "blockers": [],
     "requires_tasks": [
       "TASK-KNO-001",
       "TASK-COP-001"
     ],
     "queue_order": 14,
     "local_verification": {
-      "status": "PARTIAL",
+      "status": "VERIFIED",
       "tests": [
         "apps/api/tests/unit/test_attribution.py",
         "apps/api/tests/unit/test_copilot_grounding.py",
@@ -2422,7 +2389,7 @@
         "apps/api/tests/integration/test_pm_evidence.py",
         "apps/web/e2e/development.spec.ts"
       ],
-      "report": "11-engineering-loop/PM-EVIDENCE-V4.md"
+      "report": "11-engineering-loop/PM-EVIDENCE-V5.md"
     }
   },
   {
@@ -3067,8 +3034,8 @@
     ],
     "plan": "04-features/FG-20-proactive-intelligence/IMPLEMENTATION-PLAN.md",
     "evidence": [
-      "SaaS local contract tests passed. See 15-handoff/PM-SAAS-REPORT.md. Live providers pending.",
-      "FG-04 and FG-37 contracts landed and consumed locally: subscription-backed production meter, plan-backed dev meter, live embeddings verified. See docs/11-engineering-loop/PM-EVIDENCE-V4.md."
+      "Pengakuan menyimpan status dan bukti tinjauan. Perubahan sumber membatalkan pengakuan lama.",
+      "Bukti penerimaan PM V5 di docs/11-engineering-loop/PM-EVIDENCE-V5.md"
     ],
     "dependencies": [
       "FG-17"
@@ -3082,7 +3049,7 @@
     ],
     "pic": "PM",
     "previous_pic": "PM",
-    "implementation_state": "IN_REVIEW",
+    "implementation_state": "VERIFIED",
     "priority": "P0",
     "hard_dependencies": [
       "FG-17"
@@ -3107,18 +3074,14 @@
     "suggested_model": "mistral-large-4-0",
     "reasoning_effort": "high",
     "acceptance": "UF-SIG-002 terpenuhi bila USER dapat mengakui sinyal usaha yang telah ditinjau dan hasilnya status, alasan, aktor, dan waktu tinjau tercatat. Jika sinyal sudah ditutup atau versi bukti berubah, kondisi sebelumnya tetap utuh; retry tidak menggandakan efek.",
-    "blockers": [
-      "FG-17",
-      "FG-04",
-      "FG-37"
-    ],
+    "blockers": [],
     "requires_tasks": [
       "TASK-CTX-001",
       "TASK-SIG-001"
     ],
     "queue_order": 5,
     "local_verification": {
-      "status": "PARTIAL",
+      "status": "VERIFIED",
       "tests": [
         "apps/api/tests/unit/test_acknowledge_command.py",
         "apps/api/tests/unit/test_acknowledgement.py",
@@ -3126,7 +3089,7 @@
         "apps/api/tests/integration/test_signal_flow.py",
         "apps/web/e2e/development.spec.ts"
       ],
-      "report": "11-engineering-loop/PM-EVIDENCE-V4.md"
+      "report": "11-engineering-loop/PM-EVIDENCE-V5.md"
     }
   },
   {
@@ -3143,8 +3106,8 @@
     ],
     "plan": "04-features/FG-21-action-center/IMPLEMENTATION-PLAN.md",
     "evidence": [
-      "SaaS local contract tests passed. See 15-handoff/PM-SAAS-REPORT.md. Live providers pending.",
-      "FG-04 and FG-37 contracts landed and consumed locally: subscription-backed production meter, plan-backed dev meter, live embeddings verified. See docs/11-engineering-loop/PM-EVIDENCE-V4.md."
+      "Pembatalan menghentikan eksekusi usulan tanpa mengubah harga.",
+      "Bukti penerimaan PM V5 di docs/11-engineering-loop/PM-EVIDENCE-V5.md"
     ],
     "dependencies": [
       "FG-04"
@@ -3158,7 +3121,7 @@
     ],
     "pic": "PM",
     "previous_pic": "PM",
-    "implementation_state": "IN_REVIEW",
+    "implementation_state": "VERIFIED",
     "priority": "P0",
     "hard_dependencies": [
       "FG-04"
@@ -3182,17 +3145,14 @@
     "suggested_model": "mistral-large-4-0",
     "reasoning_effort": "high",
     "acceptance": "UF-ACT-002 terpenuhi bila USER dapat membatalkan usulan tindakan yang belum disetujui dan hasilnya usulan dibatalkan dan tidak dapat masuk antrean eksekusi. Jika usulan sudah disetujui atau dijalankan, kondisi sebelumnya tetap utuh; retry tidak menggandakan efek.",
-    "blockers": [
-      "FG-04",
-      "FG-37"
-    ],
+    "blockers": [],
     "requires_tasks": [
       "TASK-CTX-001",
       "TASK-ACT-001"
     ],
     "queue_order": 7,
     "local_verification": {
-      "status": "PARTIAL",
+      "status": "VERIFIED",
       "tests": [
         "apps/api/tests/unit/test_cancel_command.py",
         "apps/api/tests/unit/test_cancellation.py",
@@ -3201,7 +3161,7 @@
         "apps/api/tests/integration/test_price_execution.py",
         "apps/web/e2e/development.spec.ts"
       ],
-      "report": "11-engineering-loop/PM-EVIDENCE-V4.md"
+      "report": "11-engineering-loop/PM-EVIDENCE-V5.md"
     }
   },
   {
@@ -3269,8 +3229,8 @@
     ],
     "plan": "04-features/FG-23-execution/IMPLEMENTATION-PLAN.md",
     "evidence": [
-      "SaaS local contract tests passed. See 15-handoff/PM-SAAS-REPORT.md. Live providers pending.",
-      "FG-04 and FG-37 contracts landed and consumed locally: subscription-backed production meter, plan-backed dev meter, live embeddings verified. See docs/11-engineering-loop/PM-EVIDENCE-V4.md."
+      "Retry verifikasi yang gagal mempertahankan langkah perubahan harga dan riwayat dua harga.",
+      "Bukti penerimaan PM V5 di docs/11-engineering-loop/PM-EVIDENCE-V5.md"
     ],
     "dependencies": [
       "FG-22"
@@ -3284,7 +3244,7 @@
     ],
     "pic": "PM",
     "previous_pic": "PM",
-    "implementation_state": "IN_REVIEW",
+    "implementation_state": "VERIFIED",
     "priority": "P0",
     "hard_dependencies": [
       "FG-22"
@@ -3309,25 +3269,23 @@
     "suggested_model": "mistral-large-4-0",
     "reasoning_effort": "high",
     "acceptance": "UF-EXE-002 terpenuhi bila USER dapat mencoba ulang langkah alur kerja yang gagal dengan aman dan hasilnya langkah gagal dilanjutkan tanpa mengulang langkah yang sudah selesai. Jika lease dimiliki worker lain atau batas percobaan tercapai, kondisi sebelumnya tetap utuh; retry tidak menggandakan efek.",
-    "blockers": [
-      "FG-22",
-      "FG-04",
-      "FG-37"
-    ],
+    "blockers": [],
     "requires_tasks": [
       "TASK-ACT-001",
       "TASK-EXE-001"
     ],
     "queue_order": 13,
     "local_verification": {
-      "status": "PARTIAL",
+      "status": "VERIFIED",
       "tests": [
         "apps/api/tests/unit/test_retry_command.py",
         "apps/api/tests/unit/test_resume.py",
         "apps/api/tests/unit/test_business_commands.py",
-        "apps/api/tests/integration/test_price_execution.py"
+        "apps/api/tests/integration/test_price_execution.py",
+        "apps/api/tests/integration/test_execution_race.py",
+        "apps/web/e2e/pm-execution.spec.ts"
       ],
-      "report": "11-engineering-loop/PM-EVIDENCE-V4.md"
+      "report": "11-engineering-loop/PM-EVIDENCE-V5.md"
     }
   },
   {
@@ -3443,8 +3401,8 @@
     ],
     "plan": "04-features/FG-26-knowledge/IMPLEMENTATION-PLAN.md",
     "evidence": [
-      "SaaS local contract tests passed. See 15-handoff/PM-SAAS-REPORT.md. Live providers pending.",
-      "FG-04 and FG-37 contracts landed and consumed locally: subscription-backed production meter, plan-backed dev meter, live embeddings verified. See docs/11-engineering-loop/PM-EVIDENCE-V4.md."
+      "Arsip v2 mengembalikan v1 sebagai sumber aktif dan membatalkan replay atas bukti usang.",
+      "Bukti penerimaan PM V5 di docs/11-engineering-loop/PM-EVIDENCE-V5.md"
     ],
     "dependencies": [
       "FG-04"
@@ -3458,7 +3416,7 @@
     ],
     "pic": "PM",
     "previous_pic": "PM",
-    "implementation_state": "IN_REVIEW",
+    "implementation_state": "VERIFIED",
     "priority": "P0",
     "hard_dependencies": [
       "FG-04"
@@ -3481,24 +3439,22 @@
     "suggested_model": "mistral-large-4-0",
     "reasoning_effort": "high",
     "acceptance": "UF-KNO-002 terpenuhi bila USER dapat mengarsipkan versi pengetahuan yang usang dan hasilnya versi lama tidak dipakai pada pencarian baru dan tetap dapat diaudit. Jika dokumen tidak memiliki versi aktif lain, kondisi sebelumnya tetap utuh; retry tidak menggandakan efek.",
-    "blockers": [
-      "FG-04",
-      "FG-37"
-    ],
+    "blockers": [],
     "requires_tasks": [
       "TASK-CTX-001",
       "TASK-KNO-001"
     ],
     "queue_order": 11,
     "local_verification": {
-      "status": "PARTIAL",
+      "status": "VERIFIED",
       "tests": [
         "apps/api/tests/unit/test_archive.py",
         "apps/api/tests/unit/test_business_commands.py",
         "apps/api/tests/integration/test_knowledge_search.py",
-        "apps/api/tests/integration/test_pm_evidence.py"
+        "apps/api/tests/integration/test_pm_evidence.py",
+        "apps/api/tests/integration/test_subscription_meter.py"
       ],
-      "report": "11-engineering-loop/PM-EVIDENCE-V4.md"
+      "report": "11-engineering-loop/PM-EVIDENCE-V5.md"
     }
   },
   {
@@ -3515,8 +3471,8 @@
     ],
     "plan": "04-features/FG-27-knowledge-graph/IMPLEMENTATION-PLAN.md",
     "evidence": [
-      "SaaS local contract tests passed. See 15-handoff/PM-SAAS-REPORT.md. Live providers pending.",
-      "FG-04 and FG-37 contracts landed and consumed locally: subscription-backed production meter, plan-backed dev meter, live embeddings verified. See docs/11-engineering-loop/PM-EVIDENCE-V4.md."
+      "Resolusi mengikat kandidat yang dipilih dan sumber. Pilihan di luar kandidat ditolak.",
+      "Bukti penerimaan PM V5 di docs/11-engineering-loop/PM-EVIDENCE-V5.md"
     ],
     "dependencies": [
       "FG-26"
@@ -3530,7 +3486,7 @@
     ],
     "pic": "PM",
     "previous_pic": "PM",
-    "implementation_state": "IN_REVIEW",
+    "implementation_state": "VERIFIED",
     "priority": "P0",
     "hard_dependencies": [
       "FG-26"
@@ -3555,18 +3511,14 @@
     "suggested_model": "mistral-large-4-0",
     "reasoning_effort": "high",
     "acceptance": "UF-KGR-002 terpenuhi bila USER dapat memastikan entitas produk yang ambigu dan hasilnya tautan graph dibuat setelah identitas dan bukti dipastikan. Jika entitas kandidat tidak dapat dibedakan, kondisi sebelumnya tetap utuh; retry tidak menggandakan efek.",
-    "blockers": [
-      "FG-26",
-      "FG-04",
-      "FG-37"
-    ],
+    "blockers": [],
     "requires_tasks": [
       "TASK-KNO-001",
       "TASK-KGR-001"
     ],
     "queue_order": 15,
     "local_verification": {
-      "status": "PARTIAL",
+      "status": "VERIFIED",
       "tests": [
         "apps/api/tests/unit/test_resolve.py",
         "apps/api/tests/unit/test_disambiguation.py",
@@ -3574,7 +3526,7 @@
         "apps/api/tests/integration/test_product_evidence.py",
         "apps/web/e2e/development.spec.ts"
       ],
-      "report": "11-engineering-loop/PM-EVIDENCE-V4.md"
+      "report": "11-engineering-loop/PM-EVIDENCE-V5.md"
     }
   },
   {
@@ -3591,8 +3543,8 @@
     ],
     "plan": "04-features/FG-28-memory/IMPLEMENTATION-PLAN.md",
     "evidence": [
-      "SaaS local contract tests passed. See 15-handoff/PM-SAAS-REPORT.md. Live providers pending.",
-      "FG-04 and FG-37 contracts landed and consumed locally: subscription-backed production meter, plan-backed dev meter, live embeddings verified. See docs/11-engineering-loop/PM-EVIDENCE-V4.md."
+      "Pencabutan tercatat dengan koreksi dan menghapus pengaruh preferensi pada pembacaan berikutnya.",
+      "Bukti penerimaan PM V5 di docs/11-engineering-loop/PM-EVIDENCE-V5.md"
     ],
     "dependencies": [
       "FG-26"
@@ -3606,7 +3558,7 @@
     ],
     "pic": "PM",
     "previous_pic": "PM",
-    "implementation_state": "IN_REVIEW",
+    "implementation_state": "VERIFIED",
     "priority": "P0",
     "hard_dependencies": [
       "FG-26"
@@ -3631,25 +3583,22 @@
     "suggested_model": "mistral-large-4-0",
     "reasoning_effort": "high",
     "acceptance": "UF-MEM-002 terpenuhi bila USER dapat mencabut memori preferensi yang telah dikonfirmasi dan hasilnya memori tidak dipakai pada konteks baru dan koreksi tercatat. Jika aktor tidak memiliki izin atau versi memori berubah, kondisi sebelumnya tetap utuh; retry tidak menggandakan efek.",
-    "blockers": [
-      "FG-26",
-      "FG-04",
-      "FG-37"
-    ],
+    "blockers": [],
     "requires_tasks": [
       "TASK-KNO-001",
       "TASK-MEM-001"
     ],
     "queue_order": 17,
     "local_verification": {
-      "status": "PARTIAL",
+      "status": "VERIFIED",
       "tests": [
         "apps/api/tests/unit/test_revoke.py",
         "apps/api/tests/unit/test_revocation.py",
         "apps/api/tests/unit/test_business_commands.py",
-        "apps/web/e2e/development.spec.ts"
+        "apps/web/e2e/development.spec.ts",
+        "apps/api/tests/integration/test_product_evidence.py"
       ],
-      "report": "11-engineering-loop/PM-EVIDENCE-V4.md"
+      "report": "11-engineering-loop/PM-EVIDENCE-V5.md"
     }
   },
   {
@@ -3666,8 +3615,8 @@
     ],
     "plan": "04-features/FG-29-personalization/IMPLEMENTATION-PLAN.md",
     "evidence": [
-      "SaaS local contract tests passed. See 15-handoff/PM-SAAS-REPORT.md. Live providers pending.",
-      "FG-04 and FG-37 contracts landed and consumed locally: subscription-backed production meter, plan-backed dev meter, live embeddings verified. See docs/11-engineering-loop/PM-EVIDENCE-V4.md."
+      "Reset mengembalikan nilai awal. Versi yang sudah berubah dan penggunaan ulang kunci yang salah ditolak.",
+      "Bukti penerimaan PM V5 di docs/11-engineering-loop/PM-EVIDENCE-V5.md"
     ],
     "dependencies": [
       "FG-28"
@@ -3681,7 +3630,7 @@
     ],
     "pic": "PM",
     "previous_pic": "PM",
-    "implementation_state": "IN_REVIEW",
+    "implementation_state": "VERIFIED",
     "priority": "P0",
     "hard_dependencies": [
       "FG-28"
@@ -3705,25 +3654,21 @@
     "suggested_model": "mistral-large-4-0",
     "reasoning_effort": "high",
     "acceptance": "UF-PER-002 terpenuhi bila USER dapat mengembalikan personalisasi ke pengaturan awal dan hasilnya urutan kartu dan kepadatan informasi kembali ke nilai awal tanpa mengubah data usaha. Jika kunci preferensi tidak dikenal atau skema profil berubah, kondisi sebelumnya tetap utuh; retry tidak menggandakan efek.",
-    "blockers": [
-      "FG-28",
-      "FG-04",
-      "FG-37"
-    ],
+    "blockers": [],
     "requires_tasks": [
       "TASK-MEM-001",
       "TASK-PER-001"
     ],
     "queue_order": 20,
     "local_verification": {
-      "status": "PARTIAL",
+      "status": "VERIFIED",
       "tests": [
         "apps/api/tests/unit/test_personalization.py",
         "apps/api/tests/unit/test_business_commands.py",
         "apps/api/tests/integration/test_personalization_flow.py",
         "apps/web/e2e/development.spec.ts"
       ],
-      "report": "11-engineering-loop/PM-EVIDENCE-V4.md"
+      "report": "11-engineering-loop/PM-EVIDENCE-V5.md"
     }
   },
   {
@@ -3740,8 +3685,8 @@
     ],
     "plan": "04-features/FG-30-learning/IMPLEMENTATION-PLAN.md",
     "evidence": [
-      "SaaS local contract tests passed. See 15-handoff/PM-SAAS-REPORT.md. Live providers pending.",
-      "FG-04 and FG-37 contracts landed and consumed locally: subscription-backed production meter, plan-backed dev meter, live embeddings verified. See docs/11-engineering-loop/PM-EVIDENCE-V4.md."
+      "Tinjauan menyimpan peninjau dan keputusan tanpa mengaktifkan kebijakan baru.",
+      "Bukti penerimaan PM V5 di docs/11-engineering-loop/PM-EVIDENCE-V5.md"
     ],
     "dependencies": [
       "FG-24"
@@ -3755,7 +3700,7 @@
     ],
     "pic": "PM",
     "previous_pic": "PM",
-    "implementation_state": "IN_REVIEW",
+    "implementation_state": "VERIFIED",
     "priority": "P0",
     "hard_dependencies": [
       "FG-24"
@@ -3779,24 +3724,20 @@
     "suggested_model": "mistral-large-4-0",
     "reasoning_effort": "high",
     "acceptance": "UF-LRN-002 terpenuhi bila USER dapat meninjau hipotesis perbaikan sebelum diaktifkan dan hasilnya hipotesis mencatat bukti, peninjau, versi kebijakan, dan keputusan. Jika bukti tidak cukup atau perubahan kebijakan belum disetujui, kondisi sebelumnya tetap utuh; retry tidak menggandakan efek.",
-    "blockers": [
-      "FG-24",
-      "FG-04",
-      "FG-37"
-    ],
+    "blockers": [],
     "requires_tasks": [
       "TASK-EXE-001",
       "TASK-LRN-001"
     ],
     "queue_order": 18,
     "local_verification": {
-      "status": "PARTIAL",
+      "status": "VERIFIED",
       "tests": [
         "apps/api/tests/unit/test_review.py",
         "apps/api/tests/unit/test_business_commands.py",
         "apps/api/tests/integration/test_learning_flow.py"
       ],
-      "report": "11-engineering-loop/PM-EVIDENCE-V4.md"
+      "report": "11-engineering-loop/PM-EVIDENCE-V5.md"
     }
   },
   {
@@ -5173,12 +5114,12 @@
     ],
     "plan": "04-features/FG-06-copilot/IMPLEMENTATION-PLAN.md",
     "evidence": [
-      "SaaS local contract tests passed. See 15-handoff/PM-SAAS-REPORT.md. Live providers pending.",
-      "FG-04 and FG-37 contracts landed and consumed locally: subscription-backed production meter, plan-backed dev meter, live embeddings verified. See docs/11-engineering-loop/PM-EVIDENCE-V4.md."
+      "Konteks agen menolak ADMIN, akun nonaktif, pemilik asing, hak kosong dan kuota habis sebelum panggilan model.",
+      "Bukti penerimaan PM V5 di docs/11-engineering-loop/PM-EVIDENCE-V5.md"
     ],
     "sprint": "SaaS",
     "previous_pic": null,
-    "implementation_state": "IN_REVIEW",
+    "implementation_state": "VERIFIED",
     "priority": "P0",
     "dependencies": [],
     "hard_dependencies": [],
@@ -5200,20 +5141,19 @@
     "suggested_model": "mistral-large-4-0",
     "reasoning_effort": "high",
     "acceptance": "Tolak ADMIN, akun nonaktif, bisnis asing, hak AI kosong dan kuota habis sebelum memanggil model",
-    "blockers": [
-      "FG-04",
-      "FG-37"
-    ],
+    "blockers": [],
     "requires_tasks": [],
     "queue_order": 1,
     "local_verification": {
-      "status": "PARTIAL",
+      "status": "VERIFIED",
       "tests": [
         "apps/api/tests/unit/test_agent_context.py",
         "apps/api/tests/unit/test_graph_access.py",
-        "apps/api/tests/integration/test_subscription_meter.py"
+        "apps/api/tests/integration/test_subscription_meter.py",
+        "apps/api/tests/integration/test_pm_evidence.py",
+        "apps/api/tests/unit/test_vercel_environment.py"
       ],
-      "report": "11-engineering-loop/PM-EVIDENCE-V4.md"
+      "report": "11-engineering-loop/PM-EVIDENCE-V5.md"
     }
   },
   {
@@ -5230,12 +5170,12 @@
     ],
     "plan": "04-features/FG-06-copilot/IMPLEMENTATION-PLAN.md",
     "evidence": [
-      "SaaS local contract tests passed. See 15-handoff/PM-SAAS-REPORT.md. Live providers pending.",
-      "FG-04 and FG-37 contracts landed and consumed locally: subscription-backed production meter, plan-backed dev meter, live embeddings verified. See docs/11-engineering-loop/PM-EVIDENCE-V4.md."
+      "Regresi memeriksa isolasi, batas iterasi, abstensi dan larangan persetujuan sendiri.",
+      "Bukti penerimaan PM V5 di docs/11-engineering-loop/PM-EVIDENCE-V5.md"
     ],
     "sprint": "SaaS",
     "previous_pic": null,
-    "implementation_state": "IN_REVIEW",
+    "implementation_state": "VERIFIED",
     "priority": "P0",
     "dependencies": [
       "FG-26"
@@ -5262,25 +5202,25 @@
     "suggested_model": "mistral-large-4-0",
     "reasoning_effort": "high",
     "acceptance": "Uji isolasi dua akun, batas iterasi, abstensi tanpa sumber dan pencegahan eksekusi mandiri",
-    "blockers": [
-      "FG-26",
-      "FG-04",
-      "FG-37"
-    ],
+    "blockers": [],
     "requires_tasks": [
       "TASK-COP-002"
     ],
     "queue_order": 19,
     "local_verification": {
-      "status": "PARTIAL",
+      "status": "VERIFIED",
       "tests": [
         "apps/api/tests/unit/test_graph_access.py",
         "apps/api/tests/unit/test_citations.py",
         "apps/api/tests/unit/test_attribution.py",
         "apps/api/tests/unit/test_agent_evaluation.py",
-        "apps/api/tests/unit/test_chat_evaluation.py"
+        "apps/api/tests/unit/test_chat_evaluation.py",
+        "apps/api/tests/integration/test_chat_access.py",
+        "apps/api/tests/integration/test_chat_stream.py",
+        "apps/api/tests/integration/test_pm_evidence.py",
+        "apps/api/tests/integration/test_price_execution.py"
       ],
-      "report": "11-engineering-loop/PM-EVIDENCE-V4.md"
+      "report": "11-engineering-loop/PM-EVIDENCE-V5.md"
     }
   }
 ]

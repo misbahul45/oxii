@@ -26,7 +26,7 @@ Tabel di bawah adalah baseline historis untuk 87 kontrak API usulan. [Registry m
 | API-SIG-001 | FG-20 | POST /api/v1/proactive-intelligence/requests | EVT-SIG-001 | PROPOSED |
 | API-ACT-001 | FG-21 | POST /api/v1/action-center/requests | EVT-ACT-001 | PROPOSED |
 | API-APR-001 | FG-22 | POST /api/v1/approval/requests | EVT-APR-001 | PROPOSED |
-| API-EXE-001 | FG-23 | POST /api/v1/execution/requests | EVT-EXE-001 | PROPOSED |
+| API-EXE-001 | FG-23 | POST /api/v1/execution/requests | EVT-EXE-001 | IMPLEMENTED |
 | API-OUT-001 | FG-24 | POST /api/v1/outcome/requests | EVT-OUT-001 | PROPOSED |
 | API-MED-001 | FG-25 | POST /api/v1/multimodal/requests | EVT-MED-001 | PROPOSED |
 | API-KNO-001 | FG-26 | POST /api/v1/knowledge/requests | EVT-KNO-001 | PROPOSED |
@@ -65,7 +65,7 @@ Tabel di bawah adalah baseline historis untuk 87 kontrak API usulan. [Registry m
 | API-SIG-002 | FG-20 | POST /api/v1/alerts/{alert_id}/acknowledge | EVT-SIG-002 | PROPOSED |
 | API-ACT-002 | FG-21 | POST /api/v1/actions/{action_id}/cancel | EVT-ACT-002 | PROPOSED |
 | API-APR-002 | FG-22 | POST /api/v1/approvals/{approval_id}/revision | EVT-APR-002 | PROPOSED |
-| API-EXE-002 | FG-23 | POST /api/v1/executions/{execution_id}/retry | EVT-EXE-002 | PROPOSED |
+| API-EXE-002 | FG-23 | POST /api/v1/executions/{execution_id}/retry | EVT-EXE-002 | IMPLEMENTED |
 | API-OUT-002 | FG-24 | POST /api/v1/outcomes/feedback | EVT-OUT-002 | PROPOSED |
 | API-MED-002 | FG-25 | POST /api/v1/documents/{document_id}/corrections | EVT-MED-002 | PROPOSED |
 | API-KNO-002 | FG-26 | POST /api/v1/knowledge/documents/{document_id}/archive | EVT-KNO-002 | PROPOSED |

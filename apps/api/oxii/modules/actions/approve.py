@@ -5,6 +5,7 @@ from uuid import UUID, uuid4
 from pydantic import Field
 
 from oxii.core.errors import ForbiddenError
+from oxii.modules.actions.propose import price_payload_digest
 from oxii.modules.workspace.operations import Command, Context
 
 
@@ -22,6 +23,9 @@ class Approve(Command):
             raise ValueError("Only proposed actions can be approved")
         if UUID(str(record["proposer_id"])) == ctx.actor.user_id:
             raise ForbiddenError("The proposer cannot approve their own action")
+        digest = price_payload_digest(record)
+        if record.get("payload_sha256") != digest:
+            raise ForbiddenError("Proposal payload changed before approval")
         policy = await ctx.get("policy", ctx.actor.tenant_id)
         if policy["status"] != "active":
             raise ValueError("Active policy required")
@@ -41,6 +45,7 @@ class Approve(Command):
             "proposer_id": str(record["proposer_id"]),
             "actor_id": str(ctx.actor.user_id),
             "decision": "approved",
+            "payload_sha256": digest,
             "expires_at": expires_at.isoformat(),
             "recorded_at": ctx.now.isoformat(),
         }
