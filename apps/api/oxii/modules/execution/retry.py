@@ -3,7 +3,7 @@ from typing import Any
 from uuid import UUID
 
 from oxii.modules.execution.resume import Step, retry_step
-from oxii.modules.workspace.operations import Command, Context, WorkspaceInput
+from oxii.modules.workspace.operations import BusinessCommand, Context, WorkspaceInput
 
 
 def _parse(value: str | None) -> datetime | None:
@@ -14,11 +14,12 @@ class RetryInput(WorkspaceInput):
     pass
 
 
-class Retry(RetryInput, Command):
+class Retry(RetryInput, BusinessCommand):
+    legacy_role = "operator"
     execution_id: UUID
 
     async def apply(self, ctx: Context) -> dict[str, Any]:
-        ctx.require("operator")
+        ctx.require("operator", "owner")
         record = await ctx.get("execution", self.execution_id)
         steps = tuple(
             Step(

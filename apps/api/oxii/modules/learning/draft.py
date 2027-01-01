@@ -4,7 +4,7 @@ from uuid import UUID, uuid4
 from pydantic import Field
 
 from oxii.modules.learning.hypothesis import Evaluation, draft_hypothesis
-from oxii.modules.workspace.operations import Command, Context, Data
+from oxii.modules.workspace.operations import BusinessCommand, Context, Data
 
 
 async def current_evaluation(ctx: Context, outcome_id: UUID) -> Evaluation:
@@ -23,13 +23,14 @@ async def current_evaluation(ctx: Context, outcome_id: UUID) -> Evaluation:
     )
 
 
-class DraftHypothesis(Command):
+class DraftHypothesis(BusinessCommand):
+    legacy_role = "analyst"
     outcome_id: UUID
     expected_version: int = Field(ge=1)
     text: str = Field(min_length=1, max_length=2000)
 
     async def apply(self, ctx: Context) -> Data:
-        ctx.require("analyst")
+        ctx.require("analyst", "owner")
         evaluation = await current_evaluation(ctx, self.outcome_id)
         draft = draft_hypothesis(evaluation, ctx.actor, self.text, self.expected_version)
         policy = await ctx.get("policy", ctx.actor.tenant_id)

@@ -53,6 +53,7 @@ class Settings(BaseSettings):
 
     app_name: str = "OXII"
     app_env: AppEnv = AppEnv.DEVELOPMENT
+    vercel_env: str = ""
     app_version: str = "0.1.0"
     log_level: str = "INFO"
 
@@ -221,6 +222,14 @@ class Settings(BaseSettings):
 
     @model_validator(mode="after")
     def _validate_operational_invariants(self) -> Settings:
+        if self.vercel_env in {"preview", "production"} and self.app_env.value != self.vercel_env:
+            raise ValueError("APP_ENV must match VERCEL_ENV on deployed services")
+        if self.is_production_like and (
+            self.llm_provider is not LLMProvider.OPENAI
+            or not self.llm_model.strip()
+            or self.llm_model.strip().lower().startswith("mock")
+        ):
+            raise ValueError("Preview and production require a live LLM provider and model")
         if self.job_lease_seconds <= self.job_timeout_seconds:
             raise ValueError(
                 "JOB_LEASE_SECONDS must be greater than JOB_TIMEOUT_SECONDS so a lease "

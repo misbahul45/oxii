@@ -247,7 +247,16 @@ describe('FG-04 two-role Zod schemas', () => {
       }).success,
     ).toBe(true)
     expect(businessProfileUpdateBodySchema.safeParse({ expected_version: 0 }).success).toBe(false)
-    for (const badRevenue of ['-1', '12.345', '1e5', '+100', '1_000', 'abc', 'NaN', '9'.repeat(65)]) {
+    for (const badRevenue of [
+      '-1',
+      '12.345',
+      '1e5',
+      '+100',
+      '1_000',
+      'abc',
+      'NaN',
+      '9'.repeat(65),
+    ]) {
       expect(
         businessProfileUpdateBodySchema.safeParse({
           expected_version: 1,
@@ -337,9 +346,11 @@ describe('FG-04 BFF route handlers', () => {
 
     it(`${route.name} GET forwards Authorization, request-id, and upstream 403 with no-store`, async () => {
       await authenticatedStore(true)
-      const fetchMock = vi.fn().mockResolvedValueOnce(
-        jsonRes({ data: route.responseData, request_id: REQUEST_ID }, 200, REQUEST_ID),
-      )
+      const fetchMock = vi
+        .fn()
+        .mockResolvedValueOnce(
+          jsonRes({ data: route.responseData, request_id: REQUEST_ID }, 200, REQUEST_ID),
+        )
       vi.stubGlobal('fetch', fetchMock)
 
       const res = await route.get(getReq(route.path))
@@ -417,9 +428,11 @@ describe('FG-04 BFF route handlers', () => {
 
     it(`${route.name} POST forwards Authorization, Idempotency-Key, x-request-id, and upstream 409`, async () => {
       await authenticatedStore(true)
-      const fetchMock = vi.fn().mockResolvedValueOnce(
-        jsonRes({ data: route.responseData, request_id: REQUEST_ID }, 200, REQUEST_ID),
-      )
+      const fetchMock = vi
+        .fn()
+        .mockResolvedValueOnce(
+          jsonRes({ data: route.responseData, request_id: REQUEST_ID }, 200, REQUEST_ID),
+        )
       vi.stubGlobal('fetch', fetchMock)
 
       const res = await route.post(postReq(route.path, route.validBody))
@@ -607,10 +620,7 @@ describe('WorkspacePage two-role single-business UI', () => {
       if (url.endsWith('/bff/isolation')) return jsonRes({ data: makeIsolation() })
       if (url.endsWith('/bff/profile') && method === 'POST') {
         keys.push(new Headers(init?.headers).get('idempotency-key'))
-        return jsonRes(
-          { error: { code: 'UPSTREAM_UNAVAILABLE', message: 'Coba lagi nanti' } },
-          503,
-        )
+        return jsonRes({ error: { code: 'UPSTREAM_UNAVAILABLE', message: 'Coba lagi nanti' } }, 503)
       }
       return jsonRes({ error: { code: 'NOT_FOUND', message: 'Not found' } }, 404)
     })
@@ -779,16 +789,10 @@ describe('WorkspacePage two-role single-business UI', () => {
         return jsonRes({ data: makeIsolation() })
       }
       if (url.endsWith('/bff/isolation') && method === 'POST') {
-        return jsonRes(
-          { error: { code: 'INTERNAL_ERROR', message: 'Audit sementara gagal' } },
-          500,
-        )
+        return jsonRes({ error: { code: 'INTERNAL_ERROR', message: 'Audit sementara gagal' } }, 500)
       }
       if (url.includes('/bff/workspaces/current/branches/') && method === 'PATCH') {
-        return jsonRes(
-          { error: { code: 'CONFLICT', message: 'Kode cabang sudah digunakan' } },
-          409,
-        )
+        return jsonRes({ error: { code: 'CONFLICT', message: 'Kode cabang sudah digunakan' } }, 409)
       }
       return jsonRes({ error: { code: 'NOT_FOUND', message: 'Not found' } }, 404)
     })

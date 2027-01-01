@@ -19,6 +19,7 @@ from oxii.core.security import Identity
 from oxii.modules.billing import repository
 from oxii.modules.billing.models import PlanRecord, SubscriptionRecord, UsageRecord
 from oxii.modules.billing.schemas import (
+    QUOTA_RIGHTS_STATUSES,
     CurrentSubscription,
     FinishUsageRequest,
     Plan,
@@ -372,9 +373,16 @@ class SubscriptionService:
                 raise NotFoundError()
             plan = await self._plan_for(db, row)
             scheduled = await repository.scheduled_subscription(db, business_id, now)
-            quota = await self._quota_views(db, business_id, row, plan, now)
+            view = subscription_view(row)
+            if row.period_end <= now:
+                view = view.model_copy(update={"status": "EXPIRED"})
+            quota = (
+                await self._quota_views(db, business_id, row, plan, now)
+                if view.status in QUOTA_RIGHTS_STATUSES
+                else []
+            )
             return CurrentSubscription(
-                subscription=subscription_view(row),
+                subscription=view,
                 plan=plan,
                 quota=quota,
                 scheduled=subscription_view(scheduled) if scheduled is not None else None,

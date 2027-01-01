@@ -168,7 +168,9 @@ export function PrivacySecurityPage() {
     setLookupError(null)
     if (!REQUEST_ID_FORMAT.test(trimmed)) {
       setLookupResult({ searched: false, found: false, record: null })
-      setLookupError('Enter a valid request ID (8 to 128 letters, numbers, dashes, or underscores).')
+      setLookupError(
+        'Enter a valid request ID (8 to 128 letters, numbers, dashes, or underscores).',
+      )
       return
     }
     setLookupPending(true)
@@ -342,8 +344,9 @@ export function PrivacySecurityPage() {
                 <AlertTriangle className="size-4" aria-hidden="true" />
                 <AlertTitle>Read-only access</AlertTitle>
                 <AlertDescription>
-                  Your workspace role is <span className="font-semibold">{overview?.actor_role}</span>.
-                  Only an active workspace owner or admin can revoke or restore consent.
+                  Your workspace role is{' '}
+                  <span className="font-semibold">{overview?.actor_role}</span>. Only an active
+                  workspace owner or admin can revoke or restore consent.
                 </AlertDescription>
               </Alert>
             )}
@@ -416,7 +419,7 @@ export function PrivacySecurityPage() {
               onValueChange={(value) => setActiveTab(value as 'controls' | 'history')}
               className="space-y-4"
             >
-              <TabsList className="grid w-full grid-cols-2 rounded-xl p-1 sm:inline-flex sm:w-auto group-data-horizontal/tabs:h-auto">
+              <TabsList className="grid w-full grid-cols-2 rounded-xl p-1 group-data-horizontal/tabs:h-auto sm:inline-flex sm:w-auto">
                 <TabsTrigger
                   value="controls"
                   className="h-9 rounded-lg px-4 after:hidden data-[state=active]:bg-background data-[state=active]:text-foreground data-[state=active]:shadow-sm"
@@ -524,8 +527,8 @@ export function PrivacySecurityPage() {
                         <AlertDescription className="space-y-1 text-xs">
                           <p>
                             {lookupResult.record.purpose_label} set to{' '}
-                            <span className="font-semibold">{lookupResult.record.decision}</span>{' '}
-                            (v{lookupResult.record.version}, policy{' '}
+                            <span className="font-semibold">{lookupResult.record.decision}</span> (v
+                            {lookupResult.record.version}, policy{' '}
                             {lookupResult.record.policy_version}).
                           </p>
                           <p className="font-mono break-all">
@@ -591,7 +594,7 @@ export function PrivacySecurityPage() {
                             </div>
 
                             {entry.reason && (
-                              <p className="text-sm text-muted-foreground break-words">
+                              <p className="text-sm break-words text-muted-foreground">
                                 Reason: {entry.reason}
                               </p>
                             )}
@@ -671,7 +674,10 @@ export function PrivacySecurityPage() {
 
                 {dialogError && (
                   <Alert className="border-red-700/40 bg-red-50 text-red-800 dark:border-red-500/50 dark:bg-red-950/50 dark:text-red-200">
-                    <AlertTriangle className="size-4 text-red-700 dark:text-red-300" aria-hidden="true" />
+                    <AlertTriangle
+                      className="size-4 text-red-700 dark:text-red-300"
+                      aria-hidden="true"
+                    />
                     <AlertTitle>
                       {dialogError instanceof ConsentApiError ? dialogError.code : 'Action failed'}
                     </AlertTitle>
@@ -717,7 +723,9 @@ export function PrivacySecurityPage() {
                   onClick={() => void handleConfirm()}
                   disabled={isMutating}
                 >
-                  {isMutating && <Loader2 aria-hidden="true" className="mr-2 size-4 animate-spin" />}
+                  {isMutating && (
+                    <Loader2 aria-hidden="true" className="mr-2 size-4 animate-spin" />
+                  )}
                   {dialog.mode === 'revoke' ? 'Confirm revocation' : 'Confirm grant'}
                 </Button>
               </DialogFooter>

@@ -297,9 +297,15 @@
       "status": "PARTIAL",
       "tests": [
         "apps/api/tests/unit/test_citations.py",
-        "apps/api/tests/unit/test_business_commands.py"
+        "apps/api/tests/unit/test_business_commands.py",
+        "apps/api/tests/integration/test_chat_access.py",
+        "apps/api/tests/integration/test_chat_stream.py",
+        "apps/api/tests/integration/test_chat_ledger.py",
+        "apps/api/tests/integration/test_evidence_flow.py",
+        "apps/api/tests/integration/test_pm_evidence.py",
+        "apps/web/e2e/development.spec.ts"
       ],
-      "report": "15-handoff/PM-SAAS-REPORT.md"
+      "report": "11-engineering-loop/PM-EVIDENCE-V4.md"
     }
   },
   {
@@ -1000,9 +1006,11 @@
       "tests": [
         "apps/api/tests/unit/test_signal_review.py",
         "apps/api/tests/unit/test_decline.py",
-        "apps/api/tests/unit/test_business_commands.py"
+        "apps/api/tests/unit/test_business_commands.py",
+        "apps/api/tests/integration/test_signal_flow.py",
+        "apps/web/e2e/development.spec.ts"
       ],
-      "report": "15-handoff/PM-SAAS-REPORT.md"
+      "report": "11-engineering-loop/PM-EVIDENCE-V4.md"
     }
   },
   {
@@ -1071,9 +1079,12 @@
       "tests": [
         "apps/api/tests/unit/test_action_commands.py",
         "apps/api/tests/unit/test_price_proposal.py",
-        "apps/api/tests/unit/test_business_commands.py"
+        "apps/api/tests/unit/test_business_commands.py",
+        "apps/api/tests/integration/test_chat_approval.py",
+        "apps/api/tests/integration/test_price_execution.py",
+        "apps/web/e2e/development.spec.ts"
       ],
-      "report": "15-handoff/PM-SAAS-REPORT.md"
+      "report": "11-engineering-loop/PM-EVIDENCE-V4.md"
     }
   },
   {
@@ -1195,9 +1206,10 @@
       "tests": [
         "apps/api/tests/unit/test_execute_command.py",
         "apps/api/tests/unit/test_approval_gate.py",
-        "apps/api/tests/unit/test_business_commands.py"
+        "apps/api/tests/unit/test_business_commands.py",
+        "apps/api/tests/integration/test_price_execution.py"
       ],
-      "report": "15-handoff/PM-SAAS-REPORT.md"
+      "report": "11-engineering-loop/PM-EVIDENCE-V4.md"
     }
   },
   {
@@ -1367,9 +1379,12 @@
         "apps/api/tests/unit/test_publication.py",
         "apps/api/tests/unit/test_knowledge_ingest.py",
         "apps/api/tests/unit/test_hybrid_retrieval.py",
-        "apps/api/tests/unit/test_business_commands.py"
+        "apps/api/tests/unit/test_business_commands.py",
+        "apps/api/tests/integration/test_knowledge_search.py",
+        "apps/api/tests/integration/test_pm_evidence.py",
+        "apps/web/e2e/development.spec.ts"
       ],
-      "report": "15-handoff/PM-SAAS-REPORT.md"
+      "report": "11-engineering-loop/PM-EVIDENCE-V4.md"
     }
   },
   {
@@ -1440,9 +1455,11 @@
       "tests": [
         "apps/api/tests/unit/test_link.py",
         "apps/api/tests/unit/test_product_link.py",
-        "apps/api/tests/unit/test_business_commands.py"
+        "apps/api/tests/unit/test_business_commands.py",
+        "apps/api/tests/integration/test_product_evidence.py",
+        "apps/web/e2e/development.spec.ts"
       ],
-      "report": "15-handoff/PM-SAAS-REPORT.md"
+      "report": "11-engineering-loop/PM-EVIDENCE-V4.md"
     }
   },
   {
@@ -1513,9 +1530,10 @@
       "tests": [
         "apps/api/tests/unit/test_confirm.py",
         "apps/api/tests/unit/test_confirmation.py",
-        "apps/api/tests/unit/test_business_commands.py"
+        "apps/api/tests/unit/test_business_commands.py",
+        "apps/web/e2e/development.spec.ts"
       ],
-      "report": "15-handoff/PM-SAAS-REPORT.md"
+      "report": "11-engineering-loop/PM-EVIDENCE-V4.md"
     }
   },
   {
@@ -1584,9 +1602,11 @@
       "status": "PARTIAL",
       "tests": [
         "apps/api/tests/unit/test_personalization.py",
-        "apps/api/tests/unit/test_business_commands.py"
+        "apps/api/tests/unit/test_business_commands.py",
+        "apps/api/tests/integration/test_personalization_flow.py",
+        "apps/web/e2e/development.spec.ts"
       ],
-      "report": "15-handoff/PM-SAAS-REPORT.md"
+      "report": "11-engineering-loop/PM-EVIDENCE-V4.md"
     }
   },
   {
@@ -1655,9 +1675,10 @@
       "status": "PARTIAL",
       "tests": [
         "apps/api/tests/unit/test_hypothesis.py",
-        "apps/api/tests/unit/test_business_commands.py"
+        "apps/api/tests/unit/test_business_commands.py",
+        "apps/api/tests/integration/test_learning_flow.py"
       ],
-      "report": "15-handoff/PM-SAAS-REPORT.md"
+      "report": "11-engineering-loop/PM-EVIDENCE-V4.md"
     }
   },
   {
@@ -2393,9 +2414,15 @@
       "tests": [
         "apps/api/tests/unit/test_attribution.py",
         "apps/api/tests/unit/test_copilot_grounding.py",
-        "apps/api/tests/unit/test_business_commands.py"
+        "apps/api/tests/unit/test_business_commands.py",
+        "apps/api/tests/integration/test_chat_access.py",
+        "apps/api/tests/integration/test_chat_stream.py",
+        "apps/api/tests/integration/test_chat_ledger.py",
+        "apps/api/tests/integration/test_evidence_flow.py",
+        "apps/api/tests/integration/test_pm_evidence.py",
+        "apps/web/e2e/development.spec.ts"
       ],
-      "report": "15-handoff/PM-SAAS-REPORT.md"
+      "report": "11-engineering-loop/PM-EVIDENCE-V4.md"
     }
   },
   {
@@ -3095,9 +3122,11 @@
       "tests": [
         "apps/api/tests/unit/test_acknowledge_command.py",
         "apps/api/tests/unit/test_acknowledgement.py",
-        "apps/api/tests/unit/test_business_commands.py"
+        "apps/api/tests/unit/test_business_commands.py",
+        "apps/api/tests/integration/test_signal_flow.py",
+        "apps/web/e2e/development.spec.ts"
       ],
-      "report": "15-handoff/PM-SAAS-REPORT.md"
+      "report": "11-engineering-loop/PM-EVIDENCE-V4.md"
     }
   },
   {
@@ -3167,9 +3196,12 @@
       "tests": [
         "apps/api/tests/unit/test_cancel_command.py",
         "apps/api/tests/unit/test_cancellation.py",
-        "apps/api/tests/unit/test_business_commands.py"
+        "apps/api/tests/unit/test_business_commands.py",
+        "apps/api/tests/integration/test_chat_approval.py",
+        "apps/api/tests/integration/test_price_execution.py",
+        "apps/web/e2e/development.spec.ts"
       ],
-      "report": "15-handoff/PM-SAAS-REPORT.md"
+      "report": "11-engineering-loop/PM-EVIDENCE-V4.md"
     }
   },
   {
@@ -3292,9 +3324,10 @@
       "tests": [
         "apps/api/tests/unit/test_retry_command.py",
         "apps/api/tests/unit/test_resume.py",
-        "apps/api/tests/unit/test_business_commands.py"
+        "apps/api/tests/unit/test_business_commands.py",
+        "apps/api/tests/integration/test_price_execution.py"
       ],
-      "report": "15-handoff/PM-SAAS-REPORT.md"
+      "report": "11-engineering-loop/PM-EVIDENCE-V4.md"
     }
   },
   {
@@ -3461,9 +3494,11 @@
       "status": "PARTIAL",
       "tests": [
         "apps/api/tests/unit/test_archive.py",
-        "apps/api/tests/unit/test_business_commands.py"
+        "apps/api/tests/unit/test_business_commands.py",
+        "apps/api/tests/integration/test_knowledge_search.py",
+        "apps/api/tests/integration/test_pm_evidence.py"
       ],
-      "report": "15-handoff/PM-SAAS-REPORT.md"
+      "report": "11-engineering-loop/PM-EVIDENCE-V4.md"
     }
   },
   {
@@ -3535,9 +3570,11 @@
       "tests": [
         "apps/api/tests/unit/test_resolve.py",
         "apps/api/tests/unit/test_disambiguation.py",
-        "apps/api/tests/unit/test_business_commands.py"
+        "apps/api/tests/unit/test_business_commands.py",
+        "apps/api/tests/integration/test_product_evidence.py",
+        "apps/web/e2e/development.spec.ts"
       ],
-      "report": "15-handoff/PM-SAAS-REPORT.md"
+      "report": "11-engineering-loop/PM-EVIDENCE-V4.md"
     }
   },
   {
@@ -3609,9 +3646,10 @@
       "tests": [
         "apps/api/tests/unit/test_revoke.py",
         "apps/api/tests/unit/test_revocation.py",
-        "apps/api/tests/unit/test_business_commands.py"
+        "apps/api/tests/unit/test_business_commands.py",
+        "apps/web/e2e/development.spec.ts"
       ],
-      "report": "15-handoff/PM-SAAS-REPORT.md"
+      "report": "11-engineering-loop/PM-EVIDENCE-V4.md"
     }
   },
   {
@@ -3681,9 +3719,11 @@
       "status": "PARTIAL",
       "tests": [
         "apps/api/tests/unit/test_personalization.py",
-        "apps/api/tests/unit/test_business_commands.py"
+        "apps/api/tests/unit/test_business_commands.py",
+        "apps/api/tests/integration/test_personalization_flow.py",
+        "apps/web/e2e/development.spec.ts"
       ],
-      "report": "15-handoff/PM-SAAS-REPORT.md"
+      "report": "11-engineering-loop/PM-EVIDENCE-V4.md"
     }
   },
   {
@@ -3753,9 +3793,10 @@
       "status": "PARTIAL",
       "tests": [
         "apps/api/tests/unit/test_review.py",
-        "apps/api/tests/unit/test_business_commands.py"
+        "apps/api/tests/unit/test_business_commands.py",
+        "apps/api/tests/integration/test_learning_flow.py"
       ],
-      "report": "15-handoff/PM-SAAS-REPORT.md"
+      "report": "11-engineering-loop/PM-EVIDENCE-V4.md"
     }
   },
   {
@@ -4880,11 +4921,12 @@
     ],
     "plan": "04-features/FG-37-billing/IMPLEMENTATION-PLAN.md",
     "evidence": [
-      "API side implemented by PM per owner authorization: subscription periods with no-overlap invariant, idempotent trial provisioning, atomic usage reservations. Web side pending. See docs/11-engineering-loop/PM-EVIDENCE-V4.md."
+      "API side implemented by PM per owner authorization: subscription periods with no-overlap invariant, idempotent trial provisioning, atomic usage reservations. The /billing page reads quota and starts trials through authenticated BFF routes. See docs/11-engineering-loop/PM-EVIDENCE-V4.md.",
+      "API and web implemented by PM per owner authorization: subscription lifecycle, atomic usage reservations, /billing user page with quota and trial start; retired-flow integration suite aligned to the 410 contract. See docs/11-engineering-loop/PM-EVIDENCE-V4.md."
     ],
     "sprint": "SaaS",
     "previous_pic": null,
-    "implementation_state": "IN_PROGRESS",
+    "implementation_state": "IN_REVIEW",
     "priority": "P0",
     "dependencies": [
       "FG-04"
@@ -4964,11 +5006,12 @@
     ],
     "plan": "04-features/FG-37-billing/IMPLEMENTATION-PLAN.md",
     "evidence": [
-      "API side implemented by PM per owner authorization: subscription periods with no-overlap invariant, idempotent trial provisioning, atomic usage reservations. Web side pending. See docs/11-engineering-loop/PM-EVIDENCE-V4.md."
+      "API side implemented by PM per owner authorization: subscription periods with no-overlap invariant, idempotent trial provisioning, atomic usage reservations. The /billing page reads quota and starts trials through authenticated BFF routes. See docs/11-engineering-loop/PM-EVIDENCE-V4.md.",
+      "API and web implemented by PM per owner authorization: subscription lifecycle, atomic usage reservations, /billing user page with quota and trial start; retired-flow integration suite aligned to the 410 contract. See docs/11-engineering-loop/PM-EVIDENCE-V4.md."
     ],
     "sprint": "SaaS",
     "previous_pic": null,
-    "implementation_state": "IN_PROGRESS",
+    "implementation_state": "IN_REVIEW",
     "priority": "P0",
     "dependencies": [
       "FG-04"
@@ -5167,9 +5210,10 @@
       "status": "PARTIAL",
       "tests": [
         "apps/api/tests/unit/test_agent_context.py",
-        "apps/api/tests/unit/test_graph_access.py"
+        "apps/api/tests/unit/test_graph_access.py",
+        "apps/api/tests/integration/test_subscription_meter.py"
       ],
-      "report": "15-handoff/PM-SAAS-REPORT.md"
+      "report": "11-engineering-loop/PM-EVIDENCE-V4.md"
     }
   },
   {
@@ -5232,9 +5276,11 @@
       "tests": [
         "apps/api/tests/unit/test_graph_access.py",
         "apps/api/tests/unit/test_citations.py",
-        "apps/api/tests/unit/test_attribution.py"
+        "apps/api/tests/unit/test_attribution.py",
+        "apps/api/tests/unit/test_agent_evaluation.py",
+        "apps/api/tests/unit/test_chat_evaluation.py"
       ],
-      "report": "15-handoff/PM-SAAS-REPORT.md"
+      "report": "11-engineering-loop/PM-EVIDENCE-V4.md"
     }
   }
 ]

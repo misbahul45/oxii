@@ -28,7 +28,7 @@ class Review:
 def review_hypothesis(
     item: ReviewInput, actor: Identity, current_policy: str, decision: str, now: datetime
 ) -> Review:
-    if actor.tenant_id != item.tenant_id or actor.role != "analyst":
+    if actor.tenant_id != item.tenant_id or actor.role not in {"analyst", "owner"}:
         raise ForbiddenError("Hypothesis review denied")
     if (
         not item.sufficient

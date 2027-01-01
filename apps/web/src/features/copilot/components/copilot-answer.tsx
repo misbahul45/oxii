@@ -69,9 +69,7 @@ export function CopilotAnswer() {
     setHistory((prev) =>
       [
         { id: crypto.randomUUID(), question: nextQuestion, subject: nextSubject },
-        ...prev.filter(
-          (entry) => entry.question !== nextQuestion || entry.subject !== nextSubject,
-        ),
+        ...prev.filter((entry) => entry.question !== nextQuestion || entry.subject !== nextSubject),
       ].slice(0, HISTORY_LIMIT),
     )
     answerMutation.mutate({ body: parsed.data, idempotencyKey: crypto.randomUUID() })

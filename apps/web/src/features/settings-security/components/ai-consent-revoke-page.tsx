@@ -212,9 +212,7 @@ export function AiConsentRevokePage() {
                       <SelectValue />
                     </SelectTrigger>
                     <SelectContent>
-                      <SelectItem value="optional_ai_processing">
-                        Optional AI processing
-                      </SelectItem>
+                      <SelectItem value="optional_ai_processing">Optional AI processing</SelectItem>
                       <SelectItem value="optional_ai_training">
                         Optional AI model improvement
                       </SelectItem>
@@ -231,7 +229,9 @@ export function AiConsentRevokePage() {
                   </div>
                   <div>
                     <p className="text-xs text-muted-foreground">Record version</p>
-                    <p className="font-mono font-semibold text-foreground">v{currentItem.version}</p>
+                    <p className="font-mono font-semibold text-foreground">
+                      v{currentItem.version}
+                    </p>
                   </div>
                   <div>
                     <p className="text-xs text-muted-foreground">Policy version</p>
@@ -321,7 +321,9 @@ export function AiConsentRevokePage() {
                       disabled={!canManage || isBusy}
                       onClick={() => void handleRestore()}
                     >
-                      {isBusy && <Loader2 aria-hidden="true" className="mr-2 size-4 animate-spin" />}
+                      {isBusy && (
+                        <Loader2 aria-hidden="true" className="mr-2 size-4 animate-spin" />
+                      )}
                       Restore AI consent
                     </Button>
                   ) : (
@@ -331,7 +333,9 @@ export function AiConsentRevokePage() {
                       disabled={!canManage || isBusy}
                       onClick={() => void handleRevoke()}
                     >
-                      {isBusy && <Loader2 aria-hidden="true" className="mr-2 size-4 animate-spin" />}
+                      {isBusy && (
+                        <Loader2 aria-hidden="true" className="mr-2 size-4 animate-spin" />
+                      )}
                       Revoke AI consent
                     </Button>
                   )}

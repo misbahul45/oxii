@@ -34,7 +34,7 @@ export default function AuthLayout({ children }: { children: ReactNode }) {
       />
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute -right-40 -top-40 -z-10 size-[500px] rounded-full bg-brand-orange/10 blur-[130px]"
+        className="pointer-events-none absolute -top-40 -right-40 -z-10 size-[500px] rounded-full bg-brand-orange/10 blur-[130px]"
       />
       <div
         aria-hidden="true"
@@ -61,7 +61,7 @@ export default function AuthLayout({ children }: { children: ReactNode }) {
 
       <main className="flex flex-1 px-0 sm:px-5 lg:px-8">
         <div className="mx-auto grid w-full grid-cols-1 border-y border-border/60 lg:grid-cols-2">
-          <section className="order-2 flex min-w-0 flex-col items-center justify-center border-t border-border/60 px-4 py-8 sm:px-8 lg:order-1 lg:border-r lg:border-t-0 lg:py-6">
+          <section className="order-2 flex min-w-0 flex-col items-center justify-center border-t border-border/60 px-4 py-8 sm:px-8 lg:order-1 lg:border-t-0 lg:border-r lg:py-6">
             <div className="mb-4 text-center">
               <h2 className="text-xl font-bold sm:text-2xl">Bagaimana OXII membantumu?</h2>
               <p className="mt-1 text-sm text-muted-foreground">

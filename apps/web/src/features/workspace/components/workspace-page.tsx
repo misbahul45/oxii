@@ -156,8 +156,8 @@ function BusinessProfileForm({
       <CardHeader>
         <CardTitle className="text-lg">Profil Bisnis Saya</CardTitle>
         <CardDescription>
-          Bisnis ditentukan otomatis dari sesi akun Anda. Perubahan zona waktu disinkronkan
-          langsung ke Copilot.
+          Bisnis ditentukan otomatis dari sesi akun Anda. Perubahan zona waktu disinkronkan langsung
+          ke Copilot.
         </CardDescription>
       </CardHeader>
       <CardContent>
@@ -265,7 +265,10 @@ function BusinessProfileForm({
               role="alert"
               className="flex items-start gap-2.5 rounded-lg bg-red-50 px-4 py-3 text-sm text-red-900 dark:bg-red-950/50 dark:text-red-100"
             >
-              <AlertTriangle aria-hidden="true" className="mt-0.5 size-4 shrink-0 text-red-700 dark:text-red-300" />
+              <AlertTriangle
+                aria-hidden="true"
+                className="mt-0.5 size-4 shrink-0 text-red-700 dark:text-red-300"
+              />
               <div className="space-y-2">
                 <p className="font-medium">Gagal menyimpan profil</p>
                 <p>{formError}</p>
@@ -402,7 +405,10 @@ function BranchesTab({ branches }: { branches: WorkspaceBranchSummary[] }) {
               role="alert"
               className="mt-4 flex items-center gap-2 rounded-lg bg-red-50 px-4 py-3 text-sm text-red-900 dark:bg-red-950/50 dark:text-red-100"
             >
-              <AlertTriangle aria-hidden="true" className="size-4 shrink-0 text-red-700 dark:text-red-300" />
+              <AlertTriangle
+                aria-hidden="true"
+                className="size-4 shrink-0 text-red-700 dark:text-red-300"
+              />
               <span>{branchError}</span>
             </div>
           )}
@@ -499,7 +505,10 @@ function BranchesTab({ branches }: { branches: WorkspaceBranchSummary[] }) {
                 role="alert"
                 className="flex items-center gap-2 rounded-lg bg-red-50 px-3 py-2.5 text-sm text-red-900 dark:bg-red-950/50 dark:text-red-100"
               >
-                <AlertTriangle aria-hidden="true" className="size-4 shrink-0 text-red-700 dark:text-red-300" />
+                <AlertTriangle
+                  aria-hidden="true"
+                  className="size-4 shrink-0 text-red-700 dark:text-red-300"
+                />
                 <span>{editBranchError}</span>
               </div>
             )}
@@ -544,11 +553,7 @@ export function WorkspacePage() {
 
   async function reloadAll() {
     setAuditError(null)
-    await Promise.all([
-      workspaceQuery.refetch(),
-      profileQuery.refetch(),
-      isolationQuery.refetch(),
-    ])
+    await Promise.all([workspaceQuery.refetch(), profileQuery.refetch(), isolationQuery.refetch()])
   }
 
   async function handleRunAudit() {
@@ -666,13 +671,16 @@ export function WorkspacePage() {
           onValueChange={(value) => setActiveTab(value as 'profile' | 'branches' | 'isolation')}
           className="space-y-4"
         >
-          <TabsList className="grid w-full grid-cols-3 rounded-lg bg-muted p-1 sm:inline-flex sm:w-auto sm:self-start sm:overflow-visible group-data-horizontal/tabs:h-auto">
+          <TabsList className="grid w-full grid-cols-3 rounded-lg bg-muted p-1 group-data-horizontal/tabs:h-auto sm:inline-flex sm:w-auto sm:self-start sm:overflow-visible">
             <TabsTrigger
               value="profile"
               data-testid="tab-profile"
-              className="h-9 min-w-0 flex-none rounded-md px-2 text-xs whitespace-nowrap text-muted-foreground after:hidden sm:px-3.5 sm:text-sm data-[state=active]:bg-background data-[state=active]:text-foreground data-[state=active]:shadow-sm"
+              className="h-9 min-w-0 flex-none rounded-md px-2 text-xs whitespace-nowrap text-muted-foreground after:hidden data-[state=active]:bg-background data-[state=active]:text-foreground data-[state=active]:shadow-sm sm:px-3.5 sm:text-sm"
             >
-              <Building2 aria-hidden="true" className="mr-1 size-3.5 shrink-0 sm:mr-1.5 sm:size-4" />
+              <Building2
+                aria-hidden="true"
+                className="mr-1 size-3.5 shrink-0 sm:mr-1.5 sm:size-4"
+              />
               <span>
                 Profil<span className="hidden sm:inline"> Bisnis</span>
               </span>
@@ -680,7 +688,7 @@ export function WorkspacePage() {
             <TabsTrigger
               value="branches"
               data-testid="tab-branches"
-              className="h-9 min-w-0 flex-none rounded-md px-2 text-xs whitespace-nowrap text-muted-foreground after:hidden sm:px-3.5 sm:text-sm data-[state=active]:bg-background data-[state=active]:text-foreground data-[state=active]:shadow-sm"
+              className="h-9 min-w-0 flex-none rounded-md px-2 text-xs whitespace-nowrap text-muted-foreground after:hidden data-[state=active]:bg-background data-[state=active]:text-foreground data-[state=active]:shadow-sm sm:px-3.5 sm:text-sm"
             >
               <Store aria-hidden="true" className="mr-1 size-3.5 shrink-0 sm:mr-1.5 sm:size-4" />
               <span>Cabang</span>
@@ -688,9 +696,12 @@ export function WorkspacePage() {
             <TabsTrigger
               value="isolation"
               data-testid="tab-isolation"
-              className="h-9 min-w-0 flex-none rounded-md px-2 text-xs whitespace-nowrap text-muted-foreground after:hidden sm:px-3.5 sm:text-sm data-[state=active]:bg-background data-[state=active]:text-foreground data-[state=active]:shadow-sm"
+              className="h-9 min-w-0 flex-none rounded-md px-2 text-xs whitespace-nowrap text-muted-foreground after:hidden data-[state=active]:bg-background data-[state=active]:text-foreground data-[state=active]:shadow-sm sm:px-3.5 sm:text-sm"
             >
-              <ShieldCheck aria-hidden="true" className="mr-1 size-3.5 shrink-0 sm:mr-1.5 sm:size-4" />
+              <ShieldCheck
+                aria-hidden="true"
+                className="mr-1 size-3.5 shrink-0 sm:mr-1.5 sm:size-4"
+              />
               <span>
                 Isolasi<span className="hidden sm:inline"> & Keamanan</span>
               </span>
@@ -786,7 +797,7 @@ export function WorkspacePage() {
                       <div className="lg:pr-6">
                         <dt className="text-xs text-muted-foreground">Status kepemilikan</dt>
                         <dd
-                          className="mt-1 font-sans text-lg font-semibold tabular-nums text-foreground"
+                          className="mt-1 font-sans text-lg font-semibold text-foreground tabular-nums"
                           data-testid="isolation-ownership-status"
                         >
                           {isolation.ownership_status === 'verified'
@@ -799,7 +810,7 @@ export function WorkspacePage() {
                       <div className="lg:px-6">
                         <dt className="text-xs text-muted-foreground">Lapisan isolasi aktif</dt>
                         <dd
-                          className="mt-1 font-sans text-lg font-semibold tabular-nums text-foreground"
+                          className="mt-1 font-sans text-lg font-semibold text-foreground tabular-nums"
                           data-testid="isolation-rls-count"
                         >
                           {isolation.rls_tables_active}
@@ -808,7 +819,7 @@ export function WorkspacePage() {
                       <div className="lg:px-6">
                         <dt className="text-xs text-muted-foreground">Pesanan tersimpan</dt>
                         <dd
-                          className="mt-1 font-sans text-lg font-semibold tabular-nums text-foreground"
+                          className="mt-1 font-sans text-lg font-semibold text-foreground tabular-nums"
                           data-testid="isolation-orders-count"
                         >
                           {isolation.historical_orders_count}
@@ -817,7 +828,7 @@ export function WorkspacePage() {
                       <div className="lg:pl-6">
                         <dt className="text-xs text-muted-foreground">Transaksi keuangan</dt>
                         <dd
-                          className="mt-1 font-sans text-lg font-semibold tabular-nums text-foreground"
+                          className="mt-1 font-sans text-lg font-semibold text-foreground tabular-nums"
                           data-testid="isolation-transactions-count"
                         >
                           {isolation.historical_transactions_count}

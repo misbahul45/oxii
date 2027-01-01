@@ -12,20 +12,31 @@ from oxii.modules.learning.draft import DraftHypothesis
 from oxii.modules.learning.evaluate import Evaluate
 from oxii.modules.learning.verdict import ReviewHypothesis
 from oxii.modules.workspace.operations import Context
+from oxii.modules.workspaces.business_repository import BusinessOwnershipRepository
+from oxii.modules.workspaces.models import WorkspaceMembership
 from tests.integration.workspace_case import shop_factory as shop_factory
 
 pytestmark = pytest.mark.integration
 
 
+@pytest.mark.parametrize("role", ["analyst", "USER"])
 async def test_learning_requires_completed_evidence_and_does_not_activate_policy(
     shop_factory,
+    role,
 ) -> None:
     engine = create_engine(get_settings())
     try:
         async with AsyncSession(engine) as db:
             shop = shop_factory(db)
             now = datetime.now(UTC)
-            actor = await shop.actor("analyst")
+            actor = await shop.actor(role)
+            if role == "USER":
+                db.add(
+                    WorkspaceMembership(tenant_id=actor.tenant_id, user_id=actor.user_id, role=role)
+                )
+                await BusinessOwnershipRepository().create_ownership(
+                    db, tenant_id=actor.tenant_id, owner_user_id=actor.user_id
+                )
             ctx = Context(db, actor, now)
             execution, metric = uuid4(), uuid4()
             await ctx.put(
@@ -54,11 +65,11 @@ async def test_learning_requires_completed_evidence_and_does_not_activate_policy
             args = {"execution_id": execution, "metric_id": metric, "target": 45000}
             with pytest.raises(ForbiddenError):
                 await shop.run("member", Evaluate, **args)
-            result = await shop.run("analyst", Evaluate, **args)
+            result = await shop.run(role, Evaluate, **args)
             assert result["delta"] == -2000
             policy = await ctx.get("policy", actor.tenant_id)
             draft = await shop.run(
-                "analyst",
+                role,
                 DraftHypothesis,
                 outcome_id=result["outcome_id"],
                 expected_version=1,
@@ -71,8 +82,8 @@ async def test_learning_requires_completed_evidence_and_does_not_activate_policy
             with pytest.raises(ForbiddenError):
                 await shop.run("owner", ReviewHypothesis, **review)
             key = str(uuid4())
-            decision = await shop.run("analyst", ReviewHypothesis, key=key, **review)
-            assert await shop.run("analyst", ReviewHypothesis, key=key, **review) == decision
+            decision = await shop.run(role, ReviewHypothesis, key=key, **review)
+            assert await shop.run(role, ReviewHypothesis, key=key, **review) == decision
             assert decision["reviewer_id"] == str(actor.user_id)
             audit = await ctx.get("hypothesis_review", UUID(draft["hypothesis_id"]))
             assert audit["decision"] == "accept"
@@ -81,6 +92,6 @@ async def test_learning_requires_completed_evidence_and_does_not_activate_policy
             assert audit["reviewer_id"] == str(actor.user_id)
             assert await ctx.get("policy", actor.tenant_id) == policy
             with pytest.raises(ValueError):
-                await shop.run("analyst", ReviewHypothesis, **review)
+                await shop.run(role, ReviewHypothesis, **review)
     finally:
         await engine.dispose()

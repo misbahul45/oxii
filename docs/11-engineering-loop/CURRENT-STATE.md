@@ -1,5 +1,7 @@
 # Status saat ini
 
+Pada baseline `299570c` beserta perubahan lokal, 20 tugas PM berada dalam `IN_REVIEW`. [Bukti V4](PM-EVIDENCE-V4.md) mencatat hasil lokal, dependensi D3, dan batas rilis.
+
 ## Prioritas SaaS dua peran
 
 Ikuti [alokasi aktif](../10-project-management/MASTER-TASK-ALLOCATION.md) dan [papan proyek](../10-project-management/PROJECT-BOARD.md). D1 menyiapkan identitas, bisnis dan konfirmasi USER. D3 menyiapkan langganan dan ADMIN. D2 menangani operasi bisnis. PM memvalidasi konteks agen lalu mengintegrasikan fitur AI setelah kontrak tersedia. Pensiunkan pemilihan workspace dan kolaborasi tim.

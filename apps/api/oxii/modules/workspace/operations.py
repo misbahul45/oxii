@@ -166,26 +166,30 @@ class Command(WorkspaceInput, ABC):
         return None
 
 
+async def verified_owner_context(ctx: Context) -> Context:
+    ctx.require("owner", "USER")
+    classification = await BusinessOwnershipRepository().classify_and_sync_ownership(
+        ctx.db, user_id=ctx.actor.user_id, persist=False
+    )
+    ownership = classification.ownership
+    if (
+        classification.status != "verified"
+        or ownership is None
+        or ownership.ownership_status != "verified"
+        or ownership.owner_user_id != ctx.actor.user_id
+        or ownership.tenant_id != ctx.actor.tenant_id
+    ):
+        raise ForbiddenError()
+    return replace(ctx, actor=replace(ctx.actor, role="owner"))
+
+
 class BusinessCommand(Command):
     legacy_role: ClassVar[str]
 
     async def authorized_context(self, ctx: Context) -> Context:
         if ctx.actor.role == self.legacy_role:
             return ctx
-        ctx.require("owner", "USER")
-        classification = await BusinessOwnershipRepository().classify_and_sync_ownership(
-            ctx.db, user_id=ctx.actor.user_id, persist=False
-        )
-        ownership = classification.ownership
-        if (
-            classification.status != "verified"
-            or ownership is None
-            or ownership.ownership_status != "verified"
-            or ownership.owner_user_id != ctx.actor.user_id
-            or ownership.tenant_id != ctx.actor.tenant_id
-        ):
-            raise ForbiddenError()
-        return replace(ctx, actor=replace(ctx.actor, role="owner"))
+        return await verified_owner_context(ctx)
 
 
 class ConfigureWorkspace(Command):
@@ -201,13 +205,18 @@ class ConfigureWorkspace(Command):
         return await ctx.get("settings", ctx.actor.tenant_id)
 
 
-async def open_context(db: AsyncSession, actor: Identity, slug: str) -> Context:
+async def _session_context(db: AsyncSession, actor: Identity, slug: str) -> Context:
     await db.execute(select(func.set_config("app.tenant_id", str(actor.tenant_id), True)))
     await db.execute(select(Tenant.id).where(Tenant.id == actor.tenant_id).with_for_update())
     workspace = await resolve_workspace(db, actor, slug)
     current = replace(actor, role=workspace.membership_role)
     now = (await db.execute(select(func.clock_timestamp()))).scalar_one()
     return Context(db, current, now)
+
+
+async def open_context(db: AsyncSession, actor: Identity, slug: str) -> Context:
+    ctx = await _session_context(db, actor, slug)
+    return await verified_owner_context(ctx) if ctx.actor.role == "USER" else ctx
 
 
 async def perform(
@@ -221,11 +230,14 @@ async def perform(
     receipt_id = uuid5(actor.user_id, normalize_key(key))
     operation = type(command).__name__
     digest = sha256(command.model_dump_json().encode()).hexdigest()
-    ctx = await open_context(db, actor, command.workspace_slug)
+    ctx = await _session_context(db, actor, command.workspace_slug)
     current = ctx.actor
-    authorized = (
-        await command.authorized_context(ctx) if isinstance(command, BusinessCommand) else ctx
-    )
+    if isinstance(command, BusinessCommand):
+        authorized = await command.authorized_context(ctx)
+    elif current.role == "USER":
+        authorized = await verified_owner_context(ctx)
+    else:
+        authorized = ctx
     receipt = await ctx.lookup("receipt", receipt_id)
     if receipt is not None:
         ctx.require(receipt["role"])

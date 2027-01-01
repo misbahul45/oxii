@@ -76,8 +76,7 @@ PURPOSE_CATALOG: dict[ConsentPurpose, PurposeSpec] = {
         category=ConsentCategory.OPTIONAL_AI,
         revoke_event=REVOKE_AI_EVENT,
         consequence=(
-            "Subsequent optional AI processing requests are blocked "
-            "until consent is granted again."
+            "Subsequent optional AI processing requests are blocked until consent is granted again."
         ),
     ),
     ConsentPurpose.OPTIONAL_AI_TRAINING: PurposeSpec(

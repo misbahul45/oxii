@@ -3,18 +3,19 @@ from uuid import UUID
 
 from oxii.modules.learning.draft import current_evaluation
 from oxii.modules.learning.review import ReviewInput, review_hypothesis
-from oxii.modules.workspace.operations import Command, Context, Data, WorkspaceInput
+from oxii.modules.workspace.operations import BusinessCommand, Context, Data, WorkspaceInput
 
 
 class ReviewHypothesisInput(WorkspaceInput):
     decision: Literal["accept", "reject"]
 
 
-class ReviewHypothesis(ReviewHypothesisInput, Command):
+class ReviewHypothesis(ReviewHypothesisInput, BusinessCommand):
+    legacy_role = "analyst"
     hypothesis_id: UUID
 
     async def apply(self, ctx: Context) -> Data:
-        ctx.require("analyst")
+        ctx.require("analyst", "owner")
         row = await ctx.get("hypothesis", self.hypothesis_id)
         if row["status"] != "proposed":
             raise ValueError("Hypothesis already reviewed")

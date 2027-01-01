@@ -8,7 +8,7 @@ Baseline 99a221a. Dari 87 tugas, lima dipensiunkan dan 14 ditambahkan. 96 aktif.
 | feature | FG-01 × 2, FG-02 × 6, FG-03 × 2, FG-04 × 2, FG-05 × 2, FG-06 × 2, FG-07 × 2, FG-08 × 2, FG-09 × 2, FG-10 × 5, FG-11 × 2, FG-12 × 2, FG-13 × 2, FG-14 × 4, FG-15 × 2, FG-16 × 2, FG-17 × 2, FG-18 × 2, FG-19 × 2, FG-20 × 2, FG-21 × 2, FG-22 × 2, FG-23 × 2, FG-24 × 2, FG-25 × 2, FG-26 × 2, FG-27 × 2, FG-28 × 2, FG-29 × 2, FG-30 × 2, FG-31 × 2, FG-32 × 2, FG-33 × 2, FG-34 × 2, FG-35 × 2, FG-36 × 2, FG-37 × 2, FG-38 × 2, FG-39 × 2 | FG-01 × 2, FG-02 × 8, FG-03 × 2, FG-04 × 3, FG-05 × 2, FG-06 × 4, FG-07 × 2, FG-08 × 2, FG-09 × 2, FG-10 × 5, FG-11 × 1, FG-12 × 2, FG-13 × 2, FG-14 × 4, FG-15 × 2, FG-16 × 2, FG-17 × 2, FG-18 × 2, FG-19 × 2, FG-20 × 2, FG-21 × 2, FG-22 × 2, FG-23 × 2, FG-24 × 2, FG-25 × 2, FG-26 × 2, FG-27 × 2, FG-28 × 2, FG-29 × 2, FG-30 × 2, FG-31 × 2, FG-32 × 2, FG-34 × 2, FG-35 × 2, FG-36 × 2, FG-37 × 6, FG-38 × 3, FG-39 × 4 |
 | priority | P0 × 87 | P0 × 96 |
 | complexity | belum dipetakan | L × 38, M × 58 |
-| implementation_state | belum dipetakan | BASELINE_REVIEW × 6, PLANNED × 70, INTEGRATION_PENDING × 20 |
-| readiness | belum dipetakan | mandiri × 10, menunggu × 86 |
+| implementation_state | belum dipetakan | BASELINE_REVIEW × 6, PLANNED × 64, IN_PROGRESS × 1, IN_REVIEW × 25 |
+| readiness awal | mandiri × 10, menunggu × 86 | [Bukti PM dan dependensi](../11-engineering-loop/PM-EVIDENCE-V4.md) |
 
 [Bukti dan batas verifikasi PM](../15-handoff/PM-SAAS-REPORT.md).

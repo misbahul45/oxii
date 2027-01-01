@@ -31,14 +31,11 @@ export async function acknowledgeSignal(
   idempotencyKey: string,
 ): Promise<SignalAcknowledgeResult> {
   const payload = signalAcknowledgeBodySchema.parse(body)
-  const data = await bffRequest<unknown>(
-    `/bff/alerts/${encodeURIComponent(alertId)}/acknowledge`,
-    {
-      method: 'POST',
-      body: payload,
-      headers: { 'Idempotency-Key': idempotencyKey },
-      redirectOnUnauthorized: true,
-    },
-  )
+  const data = await bffRequest<unknown>(`/bff/alerts/${encodeURIComponent(alertId)}/acknowledge`, {
+    method: 'POST',
+    body: payload,
+    headers: { 'Idempotency-Key': idempotencyKey },
+    redirectOnUnauthorized: true,
+  })
   return signalAcknowledgeResultSchema.parse(data)
 }

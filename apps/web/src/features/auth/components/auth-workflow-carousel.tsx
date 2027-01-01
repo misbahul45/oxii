@@ -2,8 +2,22 @@
 
 import { useEffect, useRef, useState, useSyncExternalStore, type PointerEvent } from 'react'
 import {
-  BarChart3, BookOpen, Bot, Check, FileText, LoaderCircle, Pause, Play, Search, Send,
-  ShieldCheck, Sparkles, Target, TrendingUp, Zap, type LucideIcon,
+  BarChart3,
+  BookOpen,
+  Bot,
+  Check,
+  FileText,
+  LoaderCircle,
+  Pause,
+  Play,
+  Search,
+  Send,
+  ShieldCheck,
+  Sparkles,
+  Target,
+  TrendingUp,
+  Zap,
+  type LucideIcon,
 } from 'lucide-react'
 
 type NodeState = 'idle' | 'running' | 'done'
@@ -32,23 +46,44 @@ const scenarios: Scenario[] = [
     answer: 'Rencananya sudah jadi. Cek dulu, ya. Belum ada yang dikirim ke pelanggan.',
     agents: [
       {
-        name: 'Pengamat Pasar', role: 'Melihat harga dan peluang', icon: TrendingUp,
+        name: 'Pengamat Pasar',
+        role: 'Melihat harga dan peluang',
+        icon: TrendingUp,
         steps: [
           ['cari', 'Catatan pasar', 'Mengumpulkan informasi pasar', 'Asal dan tanggalnya dicatat'],
-          ['cari', 'Harga toko lain', 'Membandingkan dengan hargamu', 'Posisi hargamu sudah terlihat'],
-          ['olah', 'Peluang terbaik', 'Memilih yang paling bagus', 'Paket hemat paling menjanjikan'],
+          [
+            'cari',
+            'Harga toko lain',
+            'Membandingkan dengan hargamu',
+            'Posisi hargamu sudah terlihat',
+          ],
+          [
+            'olah',
+            'Peluang terbaik',
+            'Memilih yang paling bagus',
+            'Paket hemat paling menjanjikan',
+          ],
         ],
       },
       {
-        name: 'Penyusun Rencana', role: 'Mengatur promo dan jadwal', icon: Target,
+        name: 'Penyusun Rencana',
+        role: 'Mengatur promo dan jadwal',
+        icon: Target,
         steps: [
           ['cari', 'Barang paling laku', 'Mencari dari penjualanmu', 'Barang utama sudah dipilih'],
-          ['olah', 'Hitung diskon', 'Menghitung untung tiap pilihan', 'Semua pilihan sudah dibandingkan'],
+          [
+            'olah',
+            'Hitung diskon',
+            'Menghitung untung tiap pilihan',
+            'Semua pilihan sudah dibandingkan',
+          ],
           ['olah', 'Jadwal promosi', 'Membagi waktu promosi', 'Jadwal dua minggu siap'],
         ],
       },
       {
-        name: 'Penulis Laporan', role: 'Merapikan jadi dokumen', icon: FileText,
+        name: 'Penulis Laporan',
+        role: 'Merapikan jadi dokumen',
+        icon: FileText,
         steps: [
           ['olah', 'Kalimat promosi', 'Menulis pesan untuk pelanggan', 'Contoh pesan sudah dibuat'],
           ['cari', 'Cek uang promosi', 'Melihat apakah dananya cukup', 'Perlu persetujuanmu'],
@@ -73,7 +108,9 @@ const scenarios: Scenario[] = [
       'Pelanggan perlu memberi nomor pesanan [1] dan foto barang [2]. Batas harinya belum tertulis, jadi aku tidak mengarang.',
     agents: [
       {
-        name: 'Pencari Dokumen', role: 'Membuka catatan usahamu', icon: BookOpen,
+        name: 'Pencari Dokumen',
+        role: 'Membuka catatan usahamu',
+        icon: BookOpen,
         steps: [
           ['cari', 'Aturan retur', 'Mencari di dokumenmu', 'Ketemu tiga dokumen'],
           ['cari', 'Aturan terbaru', 'Membaca yang masih berlaku', 'Aturan lama tidak dipakai'],
@@ -81,7 +118,9 @@ const scenarios: Scenario[] = [
         ],
       },
       {
-        name: 'Pemeriksa Jawaban', role: 'Memastikan isinya benar', icon: ShieldCheck,
+        name: 'Pemeriksa Jawaban',
+        role: 'Memastikan isinya benar',
+        icon: ShieldCheck,
         steps: [
           ['cari', 'Cocokkan isi', 'Membandingkan dengan dokumen', 'Jawaban sesuai dokumen'],
           ['cari', 'Izin membuka', 'Memastikan kamu boleh melihat', 'Kamu boleh membukanya'],
@@ -137,7 +176,8 @@ const shimmer = 'bg-size-[200%_100%] animate-[oxii-shimmer_1.6s_linear_infinite]
 
 const cardStyles: Record<NodeState, string> = {
   idle: 'border-border shadow-[0_5px_0_var(--border)]',
-  running: 'border-primary shadow-[0_5px_0_var(--primary),0_22px_34px_-10px_color-mix(in_oklab,var(--primary)_55%,transparent)]',
+  running:
+    'border-primary shadow-[0_5px_0_var(--primary),0_22px_34px_-10px_color-mix(in_oklab,var(--primary)_55%,transparent)]',
   done: 'border-success shadow-[0_5px_0_var(--success)]',
 }
 
@@ -196,7 +236,10 @@ function useDirector() {
 function Answer({ text }: { text: string }) {
   return text.split(/(\[\d\])/).map((part, i) =>
     /^\[\d\]$/.test(part) ? (
-      <sup key={i} className={`mx-0.5 inline-block rounded-full bg-primary px-1.5 text-[10px] font-bold leading-4 text-primary-foreground ${pop}`}>
+      <sup
+        key={i}
+        className={`mx-0.5 inline-block rounded-full bg-primary px-1.5 text-[10px] leading-4 font-bold text-primary-foreground ${pop}`}
+      >
         {part[1]}
       </sup>
     ) : (
@@ -205,7 +248,13 @@ function Answer({ text }: { text: string }) {
   )
 }
 
-function ChatPanel({ scene, tick, time, active, onSelect }: ViewProps & { active: number; onSelect: (i: number) => void }) {
+function ChatPanel({
+  scene,
+  tick,
+  time,
+  active,
+  onSelect,
+}: ViewProps & { active: number; onSelect: (i: number) => void }) {
   const { index, detail, step, doneCount, end, answerAt, docAt } = time
   const feed = useRef<HTMLDivElement>(null)
   const agent = scene.agents[index]
@@ -229,7 +278,9 @@ function ChatPanel({ scene, tick, time, active, onSelect }: ViewProps & { active
   }, [tick, scene])
 
   return (
-    <div className={`flex h-[520px] flex-col @[680px]:h-[540px] @[680px]:w-[44%] @[680px]:shrink-0 ${panel}`}>
+    <div
+      className={`flex h-[520px] flex-col @[680px]:h-[540px] @[680px]:w-[44%] @[680px]:shrink-0 ${panel}`}
+    >
       <header className="px-4 pt-4">
         <h3 className="font-heading text-lg font-semibold">OXII Chat</h3>
         <div role="group" aria-label="Pilih contoh" className="mt-2 flex flex-wrap gap-1.5">
@@ -240,7 +291,9 @@ function ChatPanel({ scene, tick, time, active, onSelect }: ViewProps & { active
               aria-pressed={i === active}
               onClick={() => onSelect(i)}
               className={`min-h-9 rounded-full border px-2.5 text-xs font-semibold transition-colors focus-visible:ring-2 focus-visible:ring-ring ${
-                i === active ? 'border-primary bg-primary text-primary-foreground' : 'border-border text-muted-foreground hover:border-primary'
+                i === active
+                  ? 'border-primary bg-primary text-primary-foreground'
+                  : 'border-border text-muted-foreground hover:border-primary'
               }`}
             >
               {item.tab}
@@ -252,7 +305,9 @@ function ChatPanel({ scene, tick, time, active, onSelect }: ViewProps & { active
       <div ref={feed} className="mt-2 min-h-0 flex-1 overflow-y-auto px-4">
         <div key={scene.tab} className="flex min-h-full flex-col justify-end gap-2.5 pb-1">
           {tick >= SENT && (
-            <p className={`ml-auto max-w-[90%] shrink-0 rounded-3xl rounded-br-md bg-primary px-4 py-2.5 text-[13px] leading-5 text-primary-foreground ${up}`}>
+            <p
+              className={`ml-auto max-w-[90%] shrink-0 rounded-3xl rounded-br-md bg-primary px-4 py-2.5 text-[13px] leading-5 text-primary-foreground ${up}`}
+            >
               {scene.prompt}
             </p>
           )}
@@ -275,7 +330,9 @@ function ChatPanel({ scene, tick, time, active, onSelect }: ViewProps & { active
                 {status}
               </span>
               {answering && scene.agents.length > 0 && (
-                <span className="ml-auto text-[11px] text-muted-foreground">{scene.agents.length} asisten</span>
+                <span className="ml-auto text-[11px] text-muted-foreground">
+                  {scene.agents.length} asisten
+                </span>
               )}
             </div>
           )}
@@ -329,8 +386,13 @@ function ChatPanel({ scene, tick, time, active, onSelect }: ViewProps & { active
             <ul className="shrink-0 space-y-1.5">
               {scene.sources.map((source, i) =>
                 tick >= docAt + i * 5 ? (
-                  <li key={source.title} className={`flex gap-2.5 rounded-xl border border-border px-2.5 py-1.5 text-[11px] leading-4 ${up} ${source.archived ? 'opacity-55' : ''}`}>
-                    <span className={`flex size-5 shrink-0 items-center justify-center rounded-full text-[10px] font-bold ${iconStyles[source.archived ? 'idle' : 'running']}`}>
+                  <li
+                    key={source.title}
+                    className={`flex gap-2.5 rounded-xl border border-border px-2.5 py-1.5 text-[11px] leading-4 ${up} ${source.archived ? 'opacity-55' : ''}`}
+                  >
+                    <span
+                      className={`flex size-5 shrink-0 items-center justify-center rounded-full text-[10px] font-bold ${iconStyles[source.archived ? 'idle' : 'running']}`}
+                    >
                       {source.archived ? '–' : i + 1}
                     </span>
                     <span>
@@ -356,7 +418,10 @@ function ChatPanel({ scene, tick, time, active, onSelect }: ViewProps & { active
             <span className="text-muted-foreground">Tulis pertanyaanmu</span>
           )}
         </p>
-        <span aria-hidden="true" className="flex size-8 shrink-0 items-center justify-center rounded-full bg-primary text-primary-foreground">
+        <span
+          aria-hidden="true"
+          className="flex size-8 shrink-0 items-center justify-center rounded-full bg-primary text-primary-foreground"
+        >
           <Send className="size-4" />
         </span>
       </div>
@@ -364,23 +429,47 @@ function ChatPanel({ scene, tick, time, active, onSelect }: ViewProps & { active
   )
 }
 
-function Node({ title, note, icon: Icon, state, badge, x, y, w }: {
-  title: string; note?: string; icon: LucideIcon; state: NodeState; badge?: string; x: number; y: number; w: number
+function Node({
+  title,
+  note,
+  icon: Icon,
+  state,
+  badge,
+  x,
+  y,
+  w,
+}: {
+  title: string
+  note?: string
+  icon: LucideIcon
+  state: NodeState
+  badge?: string
+  x: number
+  y: number
+  w: number
 }) {
   const lift = state === 'running' ? 50 : state === 'done' ? 26 : 14
 
   return (
-    <div className="absolute transition-transform duration-500" style={{ left: x - w / 2, top: y, width: w, transform: `translateZ(${lift}px)` }}>
+    <div
+      className="absolute transition-transform duration-500"
+      style={{ left: x - w / 2, top: y, width: w, transform: `translateZ(${lift}px)` }}
+    >
       {badge && (
-        <span key={badge} className={`absolute -top-3 right-0 z-10 rounded-full px-2 py-0.5 text-[10px] font-semibold ${iconStyles[state]} ${pop}`}>
+        <span
+          key={badge}
+          className={`absolute -top-3 right-0 z-10 rounded-full px-2 py-0.5 text-[10px] font-semibold ${iconStyles[state]} ${pop}`}
+        >
           {badge}
         </span>
       )}
-      <div className={`flex min-h-24 flex-col items-center justify-center gap-1 rounded-2xl border-2 bg-card p-2 text-center ${cardStyles[state]}`}>
+      <div
+        className={`flex min-h-24 flex-col items-center justify-center gap-1 rounded-2xl border-2 bg-card p-2 text-center ${cardStyles[state]}`}
+      >
         <span className={`flex size-8 items-center justify-center rounded-xl ${iconStyles[state]}`}>
           <Icon className="size-4" />
         </span>
-        <span className="font-heading text-xs font-semibold leading-tight">{title}</span>
+        <span className="font-heading text-xs leading-tight font-semibold">{title}</span>
         {note && <span className="text-[10px] leading-3.5 text-muted-foreground">{note}</span>}
       </div>
     </div>
@@ -390,7 +479,11 @@ function Node({ title, note, icon: Icon, state, badge, x, y, w }: {
 function FlowLink({ d, state }: { d: string; state: NodeState }) {
   return (
     <g fill="none" strokeWidth="3" strokeLinecap="round">
-      <path d={d} stroke={state === 'idle' ? 'var(--border)' : 'var(--primary)'} strokeDasharray={state === 'running' ? '8 8' : undefined} />
+      <path
+        d={d}
+        stroke={state === 'idle' ? 'var(--border)' : 'var(--primary)'}
+        strokeDasharray={state === 'running' ? '8 8' : undefined}
+      />
       {state === 'running' && (
         <circle r="5" fill="var(--primary)">
           <animateMotion dur="1.1s" repeatCount="indefinite" path={d} />
@@ -422,32 +515,63 @@ function GraphView({ scene, tick, time }: ViewProps) {
   const column = width / (count || 1)
   const nodeWidth = Math.max(Math.min(column - 8, 180), 0)
   const positions = scene.agents.map((_, i) => column * (i + 0.5))
-  const output: NodeState = finished ? 'done' : tick >= (count ? end : answerAt) ? 'running' : 'idle'
+  const output: NodeState = finished
+    ? 'done'
+    : tick >= (count ? end : answerAt)
+      ? 'running'
+      : 'idle'
 
   const tilt = (x: number, y: number) => {
-    if (stage.current) stage.current.style.transform = `rotateX(${10 - y * 8}deg) rotateY(${x * 12}deg)`
+    if (stage.current)
+      stage.current.style.transform = `rotateX(${10 - y * 8}deg) rotateY(${x * 12}deg)`
   }
   const handleMove = (event: PointerEvent<HTMLDivElement>) => {
     if (event.pointerType !== 'mouse') return
     const rect = event.currentTarget.getBoundingClientRect()
-    tilt((event.clientX - rect.left) / rect.width - 0.5, (event.clientY - rect.top) / rect.height - 0.5)
+    tilt(
+      (event.clientX - rect.left) / rect.width - 0.5,
+      (event.clientY - rect.top) / rect.height - 0.5,
+    )
   }
 
   return (
-    <div ref={box} onPointerMove={handleMove} onPointerLeave={() => tilt(0, 0)} className="flex size-full justify-center px-3 pt-12 perspective-[1300px]">
+    <div
+      ref={box}
+      onPointerMove={handleMove}
+      onPointerLeave={() => tilt(0, 0)}
+      className="flex size-full justify-center px-3 pt-12 perspective-[1300px]"
+    >
       {width > 0 && (
-        <div ref={stage} className="relative h-[400px] shrink-0 transition-transform duration-200 transform-3d" style={{ width, transform: 'rotateX(10deg)' }}>
+        <div
+          ref={stage}
+          className="relative h-[400px] shrink-0 transition-transform duration-200 transform-3d"
+          style={{ width, transform: 'rotateX(10deg)' }}
+        >
           <svg viewBox={`0 0 ${width} 400`} className="absolute inset-0 size-full overflow-visible">
             {count === 0 && <FlowLink d={`M${middle} 96V304`} state={output} />}
             {positions.map((x, i) => (
               <g key={x}>
-                <FlowLink d={`M${middle} 96C${middle} 130 ${x} 116 ${x} 152`} state={i < doneCount ? 'done' : i === index ? 'running' : 'idle'} />
-                <FlowLink d={`M${x} 248C${x} 288 ${middle} 266 ${middle} 304`} state={finished ? 'done' : i < doneCount ? 'running' : 'idle'} />
+                <FlowLink
+                  d={`M${middle} 96C${middle} 130 ${x} 116 ${x} 152`}
+                  state={i < doneCount ? 'done' : i === index ? 'running' : 'idle'}
+                />
+                <FlowLink
+                  d={`M${x} 248C${x} 288 ${middle} 266 ${middle} 304`}
+                  state={finished ? 'done' : i < doneCount ? 'running' : 'idle'}
+                />
               </g>
             ))}
           </svg>
 
-          <Node title="OXII" note="Memahami dan membagi tugas" icon={Bot} state={finished ? 'done' : tick >= SENT ? 'running' : 'idle'} x={middle} y={0} w={Math.min(width, 250)} />
+          <Node
+            title="OXII"
+            note="Memahami dan membagi tugas"
+            icon={Bot}
+            state={finished ? 'done' : tick >= SENT ? 'running' : 'idle'}
+            x={middle}
+            y={0}
+            w={Math.min(width, 250)}
+          />
 
           {scene.agents.map((agent, i) => (
             <Node
@@ -457,16 +581,30 @@ function GraphView({ scene, tick, time }: ViewProps) {
               icon={agent.icon}
               state={i < doneCount ? 'done' : i === index ? 'running' : 'idle'}
               badge={i < doneCount ? 'Selesai' : i === index ? 'Bekerja' : undefined}
-              x={positions[i] ?? 0} y={152} w={nodeWidth}
+              x={positions[i] ?? 0}
+              y={152}
+              w={nodeWidth}
             />
           ))}
 
           <Node
-            title={count === 0 ? 'Jawaban langsung' : scene.doc ? 'Dokumen rencana' : 'Jawaban dan sumbernya'}
-            note={count === 0 ? 'Tidak perlu bantuan asisten' : `${doneCount} dari ${count} asisten selesai`}
+            title={
+              count === 0
+                ? 'Jawaban langsung'
+                : scene.doc
+                  ? 'Dokumen rencana'
+                  : 'Jawaban dan sumbernya'
+            }
+            note={
+              count === 0
+                ? 'Tidak perlu bantuan asisten'
+                : `${doneCount} dari ${count} asisten selesai`
+            }
             icon={scene.doc ? FileText : scene.sources ? BookOpen : count ? BarChart3 : Sparkles}
             state={output}
-            x={middle} y={304} w={Math.min(width, 270)}
+            x={middle}
+            y={304}
+            w={Math.min(width, 270)}
           />
         </div>
       )}
@@ -480,15 +618,22 @@ function AgentDetail({ agent, step }: { agent: Agent; step: number }) {
 
   return (
     <div key={agent.name} className="mx-auto flex max-w-[600px] flex-col gap-3 px-4 pt-12">
-      <div className={`flex items-center gap-3 rounded-3xl border-2 bg-card p-3.5 ${up} ${cardStyles[finished ? 'done' : 'running']}`}>
-        <span className={`flex size-12 shrink-0 animate-[oxii-float_3s_ease-in-out_infinite] items-center justify-center rounded-2xl ${iconStyles[finished ? 'done' : 'running']}`}>
+      <div
+        className={`flex items-center gap-3 rounded-3xl border-2 bg-card p-3.5 ${up} ${cardStyles[finished ? 'done' : 'running']}`}
+      >
+        <span
+          className={`flex size-12 shrink-0 animate-[oxii-float_3s_ease-in-out_infinite] items-center justify-center rounded-2xl ${iconStyles[finished ? 'done' : 'running']}`}
+        >
           <Icon className="size-6" />
         </span>
         <div className="min-w-0 flex-1">
-          <h4 className="font-heading text-[15px] font-semibold leading-tight">{agent.name}</h4>
+          <h4 className="font-heading text-[15px] leading-tight font-semibold">{agent.name}</h4>
           <p className="text-xs text-muted-foreground">{agent.role}</p>
           <div className="mt-2 h-1.5 overflow-hidden rounded-full bg-border">
-            <div className="h-full origin-left bg-primary transition-transform duration-700" style={{ transform: `scaleX(${Math.max(step, 0) / 3})` }} />
+            <div
+              className="h-full origin-left bg-primary transition-transform duration-700"
+              style={{ transform: `scaleX(${Math.max(step, 0) / 3})` }}
+            />
           </div>
         </div>
       </div>
@@ -499,15 +644,25 @@ function AgentDetail({ agent, step }: { agent: Agent; step: number }) {
         const badge = state === 'done' ? 'Selesai' : state === 'idle' ? 'Antre' : 'Proses'
 
         return (
-          <div key={title} className={`flex min-h-[72px] items-center gap-2.5 rounded-2xl border-2 bg-card px-3 py-2 transition-all duration-500 ${cardStyles[state]} ${state === 'running' ? 'scale-[1.02]' : state === 'idle' ? 'opacity-55' : ''}`}>
-            <span className={`flex size-9 shrink-0 items-center justify-center rounded-xl ${iconStyles[state]}`}>
+          <div
+            key={title}
+            className={`flex min-h-[72px] items-center gap-2.5 rounded-2xl border-2 bg-card px-3 py-2 transition-all duration-500 ${cardStyles[state]} ${state === 'running' ? 'scale-[1.02]' : state === 'idle' ? 'opacity-55' : ''}`}
+          >
+            <span
+              className={`flex size-9 shrink-0 items-center justify-center rounded-xl ${iconStyles[state]}`}
+            >
               <KindIcon className="size-4" />
             </span>
             <div className="min-w-0 flex-1">
-              <p className="text-[13px] font-semibold leading-tight">{title}</p>
-              <p className="mt-0.5 text-[11px] leading-4 text-muted-foreground">{state === 'done' ? result : doing}</p>
+              <p className="text-[13px] leading-tight font-semibold">{title}</p>
+              <p className="mt-0.5 text-[11px] leading-4 text-muted-foreground">
+                {state === 'done' ? result : doing}
+              </p>
             </div>
-            <span key={badge} className={`flex shrink-0 items-center gap-1 rounded-full px-2 py-1 text-[10px] font-semibold ${iconStyles[state]} ${pop}`}>
+            <span
+              key={badge}
+              className={`flex shrink-0 items-center gap-1 rounded-full px-2 py-1 text-[10px] font-semibold ${iconStyles[state]} ${pop}`}
+            >
               {state === 'running' && <LoaderCircle className="size-3 animate-spin" />}
               {state === 'done' && <Check className="size-3" />}
               {badge}
@@ -526,30 +681,44 @@ function WorkflowStage({ scene, tick, time }: ViewProps) {
   // Tahan asisten sebelumnya saat kembali ke grafik agar transisi mulus
   const shown = scene.agents[tick >= end ? count - 1 : detail ? index : Math.max(index - 1, 0)]
   const toast =
-    tick < SENT ? null
-    : tick >= docAt ? 'Semua sudah selesai'
-    : tick >= answerAt ? 'Mengirim jawaban ke chat'
-    : !count ? 'Pertanyaan mudah, dijawab langsung'
-    : tick >= end ? 'OXII menyatukan hasilnya'
-    : !agent ? 'Pertanyaan diterima'
-    : detail ? `${agent.name} bekerja`
-    : `Tugas diberikan ke ${agent.name}`
+    tick < SENT
+      ? null
+      : tick >= docAt
+        ? 'Semua sudah selesai'
+        : tick >= answerAt
+          ? 'Mengirim jawaban ke chat'
+          : !count
+            ? 'Pertanyaan mudah, dijawab langsung'
+            : tick >= end
+              ? 'OXII menyatukan hasilnya'
+              : !agent
+                ? 'Pertanyaan diterima'
+                : detail
+                  ? `${agent.name} bekerja`
+                  : `Tugas diberikan ke ${agent.name}`
   const view = 'absolute inset-0 transition-all duration-500'
 
   return (
     <div className="relative min-h-0 flex-1 overflow-hidden">
       {toast && (
         <div className="absolute inset-x-0 top-2 z-20 flex justify-center px-3">
-          <span key={toast} className={`truncate rounded-full border border-primary bg-card px-3 py-1 text-[11px] font-semibold shadow-lg ${pop}`}>
+          <span
+            key={toast}
+            className={`truncate rounded-full border border-primary bg-card px-3 py-1 text-[11px] font-semibold shadow-lg ${pop}`}
+          >
             {toast}
           </span>
         </div>
       )}
-      <div className={`${view} ${detail ? 'pointer-events-none invisible scale-125 opacity-0' : ''}`}>
+      <div
+        className={`${view} ${detail ? 'pointer-events-none invisible scale-125 opacity-0' : ''}`}
+      >
         <GraphView scene={scene} tick={tick} time={time} />
       </div>
       {shown && (
-        <div className={`${view} ${detail ? '' : 'pointer-events-none invisible scale-75 opacity-0'}`}>
+        <div
+          className={`${view} ${detail ? '' : 'pointer-events-none invisible scale-75 opacity-0'}`}
+        >
           <AgentDetail agent={shown} step={detail ? step : 3} />
         </div>
       )}
@@ -563,18 +732,26 @@ export function AuthWorkflowCarousel() {
   const time = getTimeline(scene, tick)
 
   return (
-    <section data-oxii aria-label="Contoh cara OXII bekerja" className="@container w-full max-w-[1100px]">
+    <section
+      data-oxii
+      aria-label="Contoh cara OXII bekerja"
+      className="@container w-full max-w-[1100px]"
+    >
       <style>{styles}</style>
 
       {/* Berdampingan kalau kolomnya lebar, bertumpuk kalau sempit */}
       <div className="flex flex-col gap-3 @[680px]:flex-row">
         <ChatPanel scene={scene} tick={tick} time={time} active={active} onSelect={select} />
 
-        <div className={`flex h-[520px] flex-col overflow-hidden @[680px]:h-[540px] @[680px]:flex-1 ${panel}`}>
+        <div
+          className={`flex h-[520px] flex-col overflow-hidden @[680px]:h-[540px] @[680px]:flex-1 ${panel}`}
+        >
           <header className="flex items-start justify-between gap-2 px-4 pt-4">
             <div>
               <h3 className="font-heading text-lg font-semibold">Cara OXII Bekerja</h3>
-              <p className="mt-0.5 text-xs text-muted-foreground">Asisten dipanggil sesuai kebutuhan</p>
+              <p className="mt-0.5 text-xs text-muted-foreground">
+                Asisten dipanggil sesuai kebutuhan
+              </p>
             </div>
             {!reduced && (
               <button
@@ -591,7 +768,9 @@ export function AuthWorkflowCarousel() {
         </div>
       </div>
 
-      <p className="mt-2 text-center text-[11px] text-muted-foreground">Ini hanya contoh tampilan, bukan data usahamu.</p>
+      <p className="mt-2 text-center text-[11px] text-muted-foreground">
+        Ini hanya contoh tampilan, bukan data usahamu.
+      </p>
     </section>
   )
 }

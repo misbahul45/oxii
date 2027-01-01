@@ -87,6 +87,7 @@ const sections: Section[] = [
     links: [
       ['Preferensi', '/personalization'],
       ['Ruang usaha', '/workspace'],
+      ['Langganan', '/billing'],
       ['Pengaturan akun', '/settings'],
       ['Keamanan', '/account/security'],
     ],

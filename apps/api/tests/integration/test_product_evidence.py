@@ -49,6 +49,8 @@ async def test_graph_and_memory_follow_product_and_source_access(shop_factory) -
             await BusinessOwnershipRepository().create_ownership(
                 db, tenant_id=shop.tenant.id, owner_user_id=(await shop.actor("owner")).user_id
             )
+            owned_link = await shop.run("owner", Link, product_id=b.id, version_id=v)
+            assert owned_link["product_id"] == str(b.id)
             resolved = await shop.run("owner", Resolve, selected_id=a.id, key=owner_key, **args)
             assert resolved["product_id"] == str(a.id)
             assert resolved == await shop.run(

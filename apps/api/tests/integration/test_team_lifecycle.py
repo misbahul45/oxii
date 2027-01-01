@@ -1468,7 +1468,7 @@ def test_concurrent_mutual_co_owner_removal_never_leaves_zero_owners(
     assert active_owners == 1
 
 
-def test_multi_tenant_removal_preserves_other_workspace_session(
+def test_switch_retired_while_removal_still_scopes_to_that_workspace(
     team_env: TeamEnv,
 ) -> None:
     tenant_a = _seed_workspace(team_env, name="WS A")
@@ -1482,31 +1482,34 @@ def test_multi_tenant_removal_preserves_other_workspace_session(
     )
 
     owner_a_token, _ = _login(team_env, owner_a_email)
-    session_a_token, _ = _login(team_env, member_email)
+    member_token, _ = _login(team_env, member_email)
+
     switch_res = team_env.client.post(
         f"/api/v1/workspaces/{tenant_b}/switch",
         json={"expected_version": 1},
-        headers={**_bearer(session_a_token), "Idempotency-Key": _key("sw-b")},
+        headers={**_bearer(member_token), "Idempotency-Key": _key("sw-b")},
     )
-    assert switch_res.status_code == 200
-    session_b_token = switch_res.json()["data"]["token"]
-
-    fresh_a_token, _ = _login(team_env, member_email)
+    assert switch_res.status_code == 410
+    assert switch_res.json()["error"]["code"] == "WORKSPACE_UNAVAILABLE"
+    assert team_env.scalar("SELECT count(*) FROM auth_sessions") == 2
+    assert team_env.client.get("/api/v1/auth/me", headers=_bearer(member_token)).status_code == 200
 
     removed = team_env.client.post(
         f"/api/v1/team/members/{member_a_id}/remove",
         json={"expected_version": 1},
         headers={**_bearer(owner_a_token), "Idempotency-Key": _key("rem-multi")},
     )
-    assert removed.status_code == 200
-
-    assert team_env.client.get("/api/v1/auth/me", headers=_bearer(fresh_a_token)).status_code == 401
-    me_b = team_env.client.get("/api/v1/auth/me", headers=_bearer(session_b_token))
-    assert me_b.status_code == 200
-    assert me_b.json()["data"]["tenant_id"] == str(tenant_b)
-    ws_b = team_env.client.get("/api/v1/workspaces/current", headers=_bearer(session_b_token))
-    assert ws_b.status_code == 200
-    assert ws_b.json()["data"]["id"] == str(tenant_b)
+    assert removed.status_code == 200, removed.json()
+    assert removed.json()["data"]["status"] == "revoked"
+    assert team_env.client.get("/api/v1/auth/me", headers=_bearer(member_token)).status_code == 401
+    assert (
+        team_env.scalar(
+            "SELECT status FROM workspace_memberships WHERE tenant_id = :t AND user_id = :u",
+            t=tenant_b,
+            u=member_user_id,
+        )
+        == "active"
+    )
 
 
 def test_admin_cannot_invite_or_promote_to_admin(team_env: TeamEnv) -> None:
