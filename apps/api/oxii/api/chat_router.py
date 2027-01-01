@@ -164,7 +164,12 @@ async def respond(
                         await require_processing(active)
                         if source == "catalog":
                             return await catalog_snapshot(active)
-                        return await business_snapshot(active, resolved, subject)
+                        return await business_snapshot(
+                            active,
+                            resolved,
+                            subject,
+                            embedder=getattr(request.app.state, "embedding_provider", None),
+                        )
 
                 snapshot: Data = {}
                 if body.revision_of:

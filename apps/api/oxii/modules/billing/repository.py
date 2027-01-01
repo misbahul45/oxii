@@ -8,8 +8,13 @@ from oxii.core.errors import ForbiddenError, NotFoundError, UnauthorizedError
 from oxii.core.security import Identity
 from oxii.modules.accounts.models import Tenant, User
 from oxii.modules.auth.models import AuthSession
-from oxii.modules.billing.models import PlanRecord
-from oxii.modules.billing.schemas import Plan, PlanRevision
+from oxii.modules.billing.models import PlanRecord, SubscriptionRecord, UsageRecord
+from oxii.modules.billing.schemas import (
+    ACTIVE_PERIOD_STATUSES,
+    QUOTA_RIGHTS_STATUSES,
+    Plan,
+    PlanRevision,
+)
 from oxii.modules.workspaces.models import BusinessOwnership, WorkspaceMembership
 
 
@@ -103,3 +108,242 @@ async def catalog(db: AsyncSession, now: datetime) -> list[PlanRevision]:
         .order_by(PlanRecord.plan_id, active.desc(), PlanRecord.version.desc())
     )
     return [revision(row) for row in rows]
+
+
+async def require_business(db: AsyncSession, actor: Identity) -> UUID:
+    if actor.role != "USER" or actor.session_id is None:
+        raise ForbiddenError()
+    business_id = await db.scalar(
+        select(BusinessOwnership.tenant_id)
+        .join(Tenant, BusinessOwnership.tenant_id == Tenant.id)
+        .join(User, User.id == BusinessOwnership.owner_user_id)
+        .join(AuthSession, AuthSession.user_id == User.id)
+        .where(
+            BusinessOwnership.owner_user_id == actor.user_id,
+            BusinessOwnership.ownership_status == "verified",
+            BusinessOwnership.tenant_id == actor.tenant_id,
+            Tenant.id == actor.tenant_id,
+            Tenant.status == "active",
+            User.id == actor.user_id,
+            User.status == "active",
+            User.email_verified_at.is_not(None),
+            AuthSession.id == actor.session_id,
+            AuthSession.tenant_id == actor.tenant_id,
+            AuthSession.revoked_at.is_(None),
+            AuthSession.expires_at > func.clock_timestamp(),
+        )
+    )
+    if business_id is None:
+        raise ForbiddenError()
+    return business_id
+
+
+async def lock_business(db: AsyncSession, business_id: UUID) -> None:
+    await db.execute(select(Tenant.id).where(Tenant.id == business_id).with_for_update())
+
+
+async def current_subscription(
+    db: AsyncSession, business_id: UUID, now: datetime, *, lock: bool = False
+) -> SubscriptionRecord | None:
+    statement = (
+        select(SubscriptionRecord)
+        .where(
+            SubscriptionRecord.business_id == business_id,
+            SubscriptionRecord.status.in_(ACTIVE_PERIOD_STATUSES),
+            SubscriptionRecord.period_start <= now,
+        )
+        .order_by(SubscriptionRecord.period_start.desc())
+        .limit(1)
+    )
+    if lock:
+        statement = statement.with_for_update()
+    return await db.scalar(statement)
+
+
+async def scheduled_subscription(
+    db: AsyncSession, business_id: UUID, now: datetime, *, lock: bool = False
+) -> SubscriptionRecord | None:
+    statement = (
+        select(SubscriptionRecord)
+        .where(
+            SubscriptionRecord.business_id == business_id,
+            SubscriptionRecord.status.in_(ACTIVE_PERIOD_STATUSES),
+            SubscriptionRecord.period_start > now,
+        )
+        .order_by(SubscriptionRecord.period_start.desc())
+        .limit(1)
+    )
+    if lock:
+        statement = statement.with_for_update()
+    return await db.scalar(statement)
+
+
+async def rights_subscription(
+    db: AsyncSession, business_id: UUID, now: datetime, *, lock: bool = False
+) -> SubscriptionRecord | None:
+    statement = (
+        select(SubscriptionRecord)
+        .where(
+            SubscriptionRecord.business_id == business_id,
+            SubscriptionRecord.status.in_(QUOTA_RIGHTS_STATUSES),
+            SubscriptionRecord.period_start <= now,
+            SubscriptionRecord.period_end > now,
+        )
+        .order_by(SubscriptionRecord.period_start.desc())
+        .limit(1)
+    )
+    if lock:
+        statement = statement.with_for_update()
+    return await db.scalar(statement)
+
+
+async def latest_subscription(db: AsyncSession, business_id: UUID) -> SubscriptionRecord | None:
+    return await db.scalar(
+        select(SubscriptionRecord)
+        .where(SubscriptionRecord.business_id == business_id)
+        .order_by(SubscriptionRecord.period_start.desc(), SubscriptionRecord.created_at.desc())
+        .limit(1)
+    )
+
+
+async def overlapping_active_subscriptions(
+    db: AsyncSession,
+    business_id: UUID,
+    start: datetime,
+    end: datetime,
+    *,
+    exclude_id: UUID | None = None,
+) -> list[SubscriptionRecord]:
+    statement = select(SubscriptionRecord).where(
+        SubscriptionRecord.business_id == business_id,
+        SubscriptionRecord.status.in_(ACTIVE_PERIOD_STATUSES),
+        SubscriptionRecord.period_start < end,
+        SubscriptionRecord.period_end > start,
+    )
+    if exclude_id is not None:
+        statement = statement.where(SubscriptionRecord.id != exclude_id)
+    rows = await db.scalars(statement)
+    return list(rows)
+
+
+async def subscription_by_id(
+    db: AsyncSession, business_id: UUID, subscription_id: UUID, *, lock: bool = False
+) -> SubscriptionRecord | None:
+    statement = select(SubscriptionRecord).where(
+        SubscriptionRecord.business_id == business_id,
+        SubscriptionRecord.id == subscription_id,
+    )
+    if lock:
+        statement = statement.with_for_update()
+    return await db.scalar(statement)
+
+
+async def subscription_replay(
+    db: AsyncSession, actor: UUID, key_hash: str
+) -> SubscriptionRecord | None:
+    return await db.scalar(
+        select(SubscriptionRecord).where(
+            SubscriptionRecord.actor_account_id == actor,
+            SubscriptionRecord.key_hash == key_hash,
+        )
+    )
+
+
+async def plan_revision(db: AsyncSession, plan_id: UUID, version: int) -> PlanRecord:
+    record = await db.scalar(
+        select(PlanRecord).where(PlanRecord.plan_id == plan_id, PlanRecord.version == version)
+    )
+    if record is None:
+        raise NotFoundError()
+    return record
+
+
+async def current_plan_revision(db: AsyncSession, plan_id: UUID, now: datetime) -> PlanRecord:
+    record = await db.scalar(
+        select(PlanRecord)
+        .where(PlanRecord.plan_id == plan_id, PlanRecord.effective_at <= now)
+        .order_by(PlanRecord.version.desc())
+        .limit(1)
+    )
+    if record is None:
+        raise NotFoundError()
+    return record
+
+
+async def current_plan_by_code(db: AsyncSession, code: str, now: datetime) -> PlanRecord:
+    active = PlanRecord.effective_at <= now
+    latest = (
+        select(PlanRecord.plan_id, func.max(PlanRecord.version).label("latest_version"))
+        .where(active)
+        .group_by(PlanRecord.plan_id)
+        .subquery()
+    )
+    record = await db.scalar(
+        select(PlanRecord)
+        .join(
+            latest,
+            (PlanRecord.plan_id == latest.c.plan_id)
+            & (PlanRecord.version == latest.c.latest_version),
+        )
+        .where(PlanRecord.snapshot["code"].astext == code)
+        .limit(1)
+    )
+    if record is None:
+        raise NotFoundError()
+    return record
+
+
+async def usage_by_operation(
+    db: AsyncSession, business_id: UUID, operation_id: str, *, lock: bool = False
+) -> UsageRecord | None:
+    statement = select(UsageRecord).where(
+        UsageRecord.business_id == business_id,
+        UsageRecord.operation_id == operation_id,
+    )
+    if lock:
+        statement = statement.with_for_update()
+    return await db.scalar(statement)
+
+
+async def usage_by_reservation(
+    db: AsyncSession, business_id: UUID, reservation_id: UUID, *, lock: bool = False
+) -> UsageRecord | None:
+    statement = select(UsageRecord).where(
+        UsageRecord.business_id == business_id,
+        UsageRecord.id == reservation_id,
+    )
+    if lock:
+        statement = statement.with_for_update()
+    return await db.scalar(statement)
+
+
+async def usage_total(
+    db: AsyncSession, business_id: UUID, metric_code: str, window_start: datetime
+) -> int:
+    total = await db.scalar(
+        select(func.coalesce(func.sum(UsageRecord.quantity), 0)).where(
+            UsageRecord.business_id == business_id,
+            UsageRecord.metric_code == metric_code,
+            UsageRecord.period_start == window_start,
+            UsageRecord.status.in_(("RESERVED", "COMMITTED")),
+        )
+    )
+    return int(total or 0)
+
+
+async def usage_account_scope(
+    db: AsyncSession, business_id: UUID, account_id: UUID
+) -> tuple[bool, bool]:
+    row = (
+        await db.execute(
+            select(User.tenant_id, User.status, Tenant.status)
+            .join(Tenant, User.tenant_id == Tenant.id)
+            .where(User.id == account_id)
+        )
+    ).one_or_none()
+    if row is None:
+        raise ForbiddenError()
+    user_tenant_id, user_status, tenant_status = tuple(row)
+    if user_tenant_id != business_id:
+        raise ForbiddenError()
+    return user_status == "active", tenant_status == "active"

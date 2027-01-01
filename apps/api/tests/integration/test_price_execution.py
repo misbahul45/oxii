@@ -18,6 +18,7 @@ from oxii.modules.foundation.models import Product, ProductPrice
 from oxii.modules.jobs.models import Job
 from oxii.modules.workspace.operations import Context
 from oxii.modules.workspaces.business_repository import BusinessOwnershipRepository
+from oxii.modules.workspaces.models import WorkspaceMembership
 from tests.integration.workspace_case import shop_factory as shop_factory
 
 pytestmark = pytest.mark.integration
@@ -50,10 +51,15 @@ async def test_approval_changes_price_only_once_and_retry_preserves_completed_ef
                 await shop.run("ADMIN", Propose, **args)
             ownership = BusinessOwnershipRepository()
             user = await shop.actor("USER")
-            with pytest.raises(ForbiddenError):
-                await shop.run("USER", Propose, **args)
+            async with db.begin_nested() as unowned:
+                db.add(WorkspaceMembership(tenant_id=tenant, user_id=user.user_id, role="USER"))
+                await db.flush()
+                with pytest.raises(ForbiddenError):
+                    await shop.run("USER", Propose, **args)
+                await unowned.rollback()
             async with db.begin_nested() as transaction:
                 await ownership.create_ownership(db, tenant_id=tenant, owner_user_id=user.user_id)
+                db.add(WorkspaceMembership(tenant_id=tenant, user_id=user.user_id, role="USER"))
                 user_key = str(uuid4())
                 user_proposal = await shop.run("USER", Propose, key=user_key, **args)
                 assert user_proposal == await shop.run("USER", Propose, key=user_key, **args)
@@ -62,8 +68,12 @@ async def test_approval_changes_price_only_once_and_retry_preserves_completed_ef
             await ownership.create_ownership(
                 db, tenant_id=tenant, owner_user_id=(await shop.actor("owner")).user_id
             )
-            with pytest.raises(ForbiddenError):
-                await shop.run("USER", Propose, **args)
+            async with db.begin_nested() as foreign:
+                db.add(WorkspaceMembership(tenant_id=tenant, user_id=user.user_id, role="USER"))
+                await db.flush()
+                with pytest.raises(ForbiddenError):
+                    await shop.run("USER", Propose, **args)
+                await foreign.rollback()
             own = await shop.run("owner", Propose, **args)
             with pytest.raises(ForbiddenError):
                 await shop.run("owner", Approve, action_id=own["action_id"], expected_version=1)

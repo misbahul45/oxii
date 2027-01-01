@@ -2,7 +2,7 @@ from abc import ABC, abstractmethod
 from dataclasses import dataclass, replace
 from datetime import datetime
 from hashlib import sha256
-from typing import Any, ClassVar
+from typing import TYPE_CHECKING, Any, ClassVar, Protocol, runtime_checkable
 from uuid import UUID, uuid5
 from zoneinfo import ZoneInfo, ZoneInfoNotFoundError
 
@@ -23,7 +23,17 @@ from oxii.modules.workspace.models import WorkspaceRecord
 from oxii.modules.workspace.repository import resolve_workspace
 from oxii.modules.workspaces.business_repository import BusinessOwnershipRepository
 
+if TYPE_CHECKING:
+    from oxii.modules.knowledge.search import EmbeddingProvider
+
 type Data = dict[str, Any]
+
+
+@runtime_checkable
+class VectorIndexedCommand(Protocol):
+    async def apply_with_vectors(
+        self, ctx: "Context", *, embedder: "EmbeddingProvider"
+    ) -> "Data": ...
 
 
 @dataclass(frozen=True, slots=True)
@@ -200,7 +210,14 @@ async def open_context(db: AsyncSession, actor: Identity, slug: str) -> Context:
     return Context(db, current, now)
 
 
-async def perform(db: AsyncSession, actor: Identity, command: Command, key: str) -> Data:
+async def perform(
+    db: AsyncSession,
+    actor: Identity,
+    command: Command,
+    key: str,
+    *,
+    embedder: "EmbeddingProvider | None" = None,
+) -> Data:
     receipt_id = uuid5(actor.user_id, normalize_key(key))
     operation = type(command).__name__
     digest = sha256(command.model_dump_json().encode()).hexdigest()
@@ -217,7 +234,10 @@ async def perform(db: AsyncSession, actor: Identity, command: Command, key: str)
         result: Data = receipt["result"]
         await command.validate_replay(authorized, result)
         return result
-    result = await command.apply(authorized)
+    if embedder is not None and isinstance(command, VectorIndexedCommand):
+        result = await command.apply_with_vectors(authorized, embedder=embedder)
+    else:
+        result = await command.apply(authorized)
     await db.flush()
     if (await resolve_workspace(db, actor, command.workspace_slug)).membership_role != current.role:
         raise ForbiddenError()

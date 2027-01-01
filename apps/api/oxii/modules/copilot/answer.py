@@ -38,8 +38,8 @@ class Answer(Command):
         if [str(item.document_version_id) for item in current] != result["sources"]:
             raise ValueError("Sources changed, repeat the search with a new key")
 
-    async def apply(self, ctx: Context) -> Data:
-        return await self.answer_with_evidence(ctx, embedder=None)
+    async def apply(self, ctx: Context, *, embedder: EmbeddingProvider | None = None) -> Data:
+        return await self.answer_with_evidence(ctx, embedder=embedder)
 
     async def answer_with_evidence(
         self, ctx: Context, *, embedder: EmbeddingProvider | None

@@ -245,7 +245,8 @@
     ],
     "plan": "04-features/FG-06-copilot/IMPLEMENTATION-PLAN.md",
     "evidence": [
-      "SaaS local contract tests passed. See 15-handoff/PM-SAAS-REPORT.md. Live providers pending."
+      "SaaS local contract tests passed. See 15-handoff/PM-SAAS-REPORT.md. Live providers pending.",
+      "FG-04 and FG-37 contracts landed and consumed locally: subscription-backed production meter, plan-backed dev meter, live embeddings verified. See docs/11-engineering-loop/PM-EVIDENCE-V4.md."
     ],
     "dependencies": [
       "FG-26"
@@ -259,7 +260,7 @@
     ],
     "pic": "PM",
     "previous_pic": "PM",
-    "implementation_state": "INTEGRATION_PENDING",
+    "implementation_state": "IN_REVIEW",
     "priority": "P0",
     "hard_dependencies": [
       "FG-26"
@@ -945,7 +946,8 @@
     ],
     "plan": "04-features/FG-20-proactive-intelligence/IMPLEMENTATION-PLAN.md",
     "evidence": [
-      "SaaS local contract tests passed. See 15-handoff/PM-SAAS-REPORT.md. Live providers pending."
+      "SaaS local contract tests passed. See 15-handoff/PM-SAAS-REPORT.md. Live providers pending.",
+      "FG-04 and FG-37 contracts landed and consumed locally: subscription-backed production meter, plan-backed dev meter, live embeddings verified. See docs/11-engineering-loop/PM-EVIDENCE-V4.md."
     ],
     "dependencies": [
       "FG-17"
@@ -959,7 +961,7 @@
     ],
     "pic": "PM",
     "previous_pic": "PM",
-    "implementation_state": "INTEGRATION_PENDING",
+    "implementation_state": "IN_REVIEW",
     "priority": "P0",
     "hard_dependencies": [
       "FG-17"
@@ -1017,7 +1019,8 @@
     ],
     "plan": "04-features/FG-21-action-center/IMPLEMENTATION-PLAN.md",
     "evidence": [
-      "SaaS local contract tests passed. See 15-handoff/PM-SAAS-REPORT.md. Live providers pending."
+      "SaaS local contract tests passed. See 15-handoff/PM-SAAS-REPORT.md. Live providers pending.",
+      "FG-04 and FG-37 contracts landed and consumed locally: subscription-backed production meter, plan-backed dev meter, live embeddings verified. See docs/11-engineering-loop/PM-EVIDENCE-V4.md."
     ],
     "dependencies": [
       "FG-04"
@@ -1031,7 +1034,7 @@
     ],
     "pic": "PM",
     "previous_pic": "PM",
-    "implementation_state": "INTEGRATION_PENDING",
+    "implementation_state": "IN_REVIEW",
     "priority": "P0",
     "hard_dependencies": [
       "FG-04"
@@ -1138,7 +1141,8 @@
     ],
     "plan": "04-features/FG-23-execution/IMPLEMENTATION-PLAN.md",
     "evidence": [
-      "SaaS local contract tests passed. See 15-handoff/PM-SAAS-REPORT.md. Live providers pending."
+      "SaaS local contract tests passed. See 15-handoff/PM-SAAS-REPORT.md. Live providers pending.",
+      "FG-04 and FG-37 contracts landed and consumed locally: subscription-backed production meter, plan-backed dev meter, live embeddings verified. See docs/11-engineering-loop/PM-EVIDENCE-V4.md."
     ],
     "dependencies": [
       "FG-22"
@@ -1152,7 +1156,7 @@
     ],
     "pic": "PM",
     "previous_pic": "PM",
-    "implementation_state": "INTEGRATION_PENDING",
+    "implementation_state": "IN_REVIEW",
     "priority": "P0",
     "hard_dependencies": [
       "FG-22"
@@ -1309,7 +1313,8 @@
     ],
     "plan": "04-features/FG-26-knowledge/IMPLEMENTATION-PLAN.md",
     "evidence": [
-      "SaaS local contract tests passed. See 15-handoff/PM-SAAS-REPORT.md. Live providers pending."
+      "SaaS local contract tests passed. See 15-handoff/PM-SAAS-REPORT.md. Live providers pending.",
+      "FG-04 and FG-37 contracts landed and consumed locally: subscription-backed production meter, plan-backed dev meter, live embeddings verified. See docs/11-engineering-loop/PM-EVIDENCE-V4.md."
     ],
     "dependencies": [
       "FG-04"
@@ -1323,7 +1328,7 @@
     ],
     "pic": "PM",
     "previous_pic": "PM",
-    "implementation_state": "INTEGRATION_PENDING",
+    "implementation_state": "IN_REVIEW",
     "priority": "P0",
     "hard_dependencies": [
       "FG-04"
@@ -1381,7 +1386,8 @@
     ],
     "plan": "04-features/FG-27-knowledge-graph/IMPLEMENTATION-PLAN.md",
     "evidence": [
-      "SaaS local contract tests passed. See 15-handoff/PM-SAAS-REPORT.md. Live providers pending."
+      "SaaS local contract tests passed. See 15-handoff/PM-SAAS-REPORT.md. Live providers pending.",
+      "FG-04 and FG-37 contracts landed and consumed locally: subscription-backed production meter, plan-backed dev meter, live embeddings verified. See docs/11-engineering-loop/PM-EVIDENCE-V4.md."
     ],
     "dependencies": [
       "FG-26"
@@ -1395,7 +1401,7 @@
     ],
     "pic": "PM",
     "previous_pic": "PM",
-    "implementation_state": "INTEGRATION_PENDING",
+    "implementation_state": "IN_REVIEW",
     "priority": "P0",
     "hard_dependencies": [
       "FG-26"
@@ -1453,7 +1459,8 @@
     ],
     "plan": "04-features/FG-28-memory/IMPLEMENTATION-PLAN.md",
     "evidence": [
-      "SaaS local contract tests passed. See 15-handoff/PM-SAAS-REPORT.md. Live providers pending."
+      "SaaS local contract tests passed. See 15-handoff/PM-SAAS-REPORT.md. Live providers pending.",
+      "FG-04 and FG-37 contracts landed and consumed locally: subscription-backed production meter, plan-backed dev meter, live embeddings verified. See docs/11-engineering-loop/PM-EVIDENCE-V4.md."
     ],
     "dependencies": [
       "FG-26"
@@ -1467,7 +1474,7 @@
     ],
     "pic": "PM",
     "previous_pic": "PM",
-    "implementation_state": "INTEGRATION_PENDING",
+    "implementation_state": "IN_REVIEW",
     "priority": "P0",
     "hard_dependencies": [
       "FG-26"
@@ -1525,7 +1532,8 @@
     ],
     "plan": "04-features/FG-29-personalization/IMPLEMENTATION-PLAN.md",
     "evidence": [
-      "SaaS local contract tests passed. See 15-handoff/PM-SAAS-REPORT.md. Live providers pending."
+      "SaaS local contract tests passed. See 15-handoff/PM-SAAS-REPORT.md. Live providers pending.",
+      "FG-04 and FG-37 contracts landed and consumed locally: subscription-backed production meter, plan-backed dev meter, live embeddings verified. See docs/11-engineering-loop/PM-EVIDENCE-V4.md."
     ],
     "dependencies": [
       "FG-28"
@@ -1539,7 +1547,7 @@
     ],
     "pic": "PM",
     "previous_pic": "PM",
-    "implementation_state": "INTEGRATION_PENDING",
+    "implementation_state": "IN_REVIEW",
     "priority": "P0",
     "hard_dependencies": [
       "FG-28"
@@ -1595,7 +1603,8 @@
     ],
     "plan": "04-features/FG-30-learning/IMPLEMENTATION-PLAN.md",
     "evidence": [
-      "SaaS local contract tests passed. See 15-handoff/PM-SAAS-REPORT.md. Live providers pending."
+      "SaaS local contract tests passed. See 15-handoff/PM-SAAS-REPORT.md. Live providers pending.",
+      "FG-04 and FG-37 contracts landed and consumed locally: subscription-backed production meter, plan-backed dev meter, live embeddings verified. See docs/11-engineering-loop/PM-EVIDENCE-V4.md."
     ],
     "dependencies": [
       "FG-24"
@@ -1609,7 +1618,7 @@
     ],
     "pic": "PM",
     "previous_pic": "PM",
-    "implementation_state": "INTEGRATION_PENDING",
+    "implementation_state": "IN_REVIEW",
     "priority": "P0",
     "hard_dependencies": [
       "FG-24"
@@ -2329,7 +2338,8 @@
     ],
     "plan": "04-features/FG-06-copilot/IMPLEMENTATION-PLAN.md",
     "evidence": [
-      "SaaS local contract tests passed. See 15-handoff/PM-SAAS-REPORT.md. Live providers pending."
+      "SaaS local contract tests passed. See 15-handoff/PM-SAAS-REPORT.md. Live providers pending.",
+      "FG-04 and FG-37 contracts landed and consumed locally: subscription-backed production meter, plan-backed dev meter, live embeddings verified. See docs/11-engineering-loop/PM-EVIDENCE-V4.md."
     ],
     "dependencies": [
       "FG-26"
@@ -2343,7 +2353,7 @@
     ],
     "pic": "PM",
     "previous_pic": "PM",
-    "implementation_state": "INTEGRATION_PENDING",
+    "implementation_state": "IN_REVIEW",
     "priority": "P0",
     "hard_dependencies": [
       "FG-26"
@@ -3030,7 +3040,8 @@
     ],
     "plan": "04-features/FG-20-proactive-intelligence/IMPLEMENTATION-PLAN.md",
     "evidence": [
-      "SaaS local contract tests passed. See 15-handoff/PM-SAAS-REPORT.md. Live providers pending."
+      "SaaS local contract tests passed. See 15-handoff/PM-SAAS-REPORT.md. Live providers pending.",
+      "FG-04 and FG-37 contracts landed and consumed locally: subscription-backed production meter, plan-backed dev meter, live embeddings verified. See docs/11-engineering-loop/PM-EVIDENCE-V4.md."
     ],
     "dependencies": [
       "FG-17"
@@ -3044,7 +3055,7 @@
     ],
     "pic": "PM",
     "previous_pic": "PM",
-    "implementation_state": "INTEGRATION_PENDING",
+    "implementation_state": "IN_REVIEW",
     "priority": "P0",
     "hard_dependencies": [
       "FG-17"
@@ -3103,7 +3114,8 @@
     ],
     "plan": "04-features/FG-21-action-center/IMPLEMENTATION-PLAN.md",
     "evidence": [
-      "SaaS local contract tests passed. See 15-handoff/PM-SAAS-REPORT.md. Live providers pending."
+      "SaaS local contract tests passed. See 15-handoff/PM-SAAS-REPORT.md. Live providers pending.",
+      "FG-04 and FG-37 contracts landed and consumed locally: subscription-backed production meter, plan-backed dev meter, live embeddings verified. See docs/11-engineering-loop/PM-EVIDENCE-V4.md."
     ],
     "dependencies": [
       "FG-04"
@@ -3117,7 +3129,7 @@
     ],
     "pic": "PM",
     "previous_pic": "PM",
-    "implementation_state": "INTEGRATION_PENDING",
+    "implementation_state": "IN_REVIEW",
     "priority": "P0",
     "hard_dependencies": [
       "FG-04"
@@ -3225,7 +3237,8 @@
     ],
     "plan": "04-features/FG-23-execution/IMPLEMENTATION-PLAN.md",
     "evidence": [
-      "SaaS local contract tests passed. See 15-handoff/PM-SAAS-REPORT.md. Live providers pending."
+      "SaaS local contract tests passed. See 15-handoff/PM-SAAS-REPORT.md. Live providers pending.",
+      "FG-04 and FG-37 contracts landed and consumed locally: subscription-backed production meter, plan-backed dev meter, live embeddings verified. See docs/11-engineering-loop/PM-EVIDENCE-V4.md."
     ],
     "dependencies": [
       "FG-22"
@@ -3239,7 +3252,7 @@
     ],
     "pic": "PM",
     "previous_pic": "PM",
-    "implementation_state": "INTEGRATION_PENDING",
+    "implementation_state": "IN_REVIEW",
     "priority": "P0",
     "hard_dependencies": [
       "FG-22"
@@ -3397,7 +3410,8 @@
     ],
     "plan": "04-features/FG-26-knowledge/IMPLEMENTATION-PLAN.md",
     "evidence": [
-      "SaaS local contract tests passed. See 15-handoff/PM-SAAS-REPORT.md. Live providers pending."
+      "SaaS local contract tests passed. See 15-handoff/PM-SAAS-REPORT.md. Live providers pending.",
+      "FG-04 and FG-37 contracts landed and consumed locally: subscription-backed production meter, plan-backed dev meter, live embeddings verified. See docs/11-engineering-loop/PM-EVIDENCE-V4.md."
     ],
     "dependencies": [
       "FG-04"
@@ -3411,7 +3425,7 @@
     ],
     "pic": "PM",
     "previous_pic": "PM",
-    "implementation_state": "INTEGRATION_PENDING",
+    "implementation_state": "IN_REVIEW",
     "priority": "P0",
     "hard_dependencies": [
       "FG-04"
@@ -3466,7 +3480,8 @@
     ],
     "plan": "04-features/FG-27-knowledge-graph/IMPLEMENTATION-PLAN.md",
     "evidence": [
-      "SaaS local contract tests passed. See 15-handoff/PM-SAAS-REPORT.md. Live providers pending."
+      "SaaS local contract tests passed. See 15-handoff/PM-SAAS-REPORT.md. Live providers pending.",
+      "FG-04 and FG-37 contracts landed and consumed locally: subscription-backed production meter, plan-backed dev meter, live embeddings verified. See docs/11-engineering-loop/PM-EVIDENCE-V4.md."
     ],
     "dependencies": [
       "FG-26"
@@ -3480,7 +3495,7 @@
     ],
     "pic": "PM",
     "previous_pic": "PM",
-    "implementation_state": "INTEGRATION_PENDING",
+    "implementation_state": "IN_REVIEW",
     "priority": "P0",
     "hard_dependencies": [
       "FG-26"
@@ -3539,7 +3554,8 @@
     ],
     "plan": "04-features/FG-28-memory/IMPLEMENTATION-PLAN.md",
     "evidence": [
-      "SaaS local contract tests passed. See 15-handoff/PM-SAAS-REPORT.md. Live providers pending."
+      "SaaS local contract tests passed. See 15-handoff/PM-SAAS-REPORT.md. Live providers pending.",
+      "FG-04 and FG-37 contracts landed and consumed locally: subscription-backed production meter, plan-backed dev meter, live embeddings verified. See docs/11-engineering-loop/PM-EVIDENCE-V4.md."
     ],
     "dependencies": [
       "FG-26"
@@ -3553,7 +3569,7 @@
     ],
     "pic": "PM",
     "previous_pic": "PM",
-    "implementation_state": "INTEGRATION_PENDING",
+    "implementation_state": "IN_REVIEW",
     "priority": "P0",
     "hard_dependencies": [
       "FG-26"
@@ -3612,7 +3628,8 @@
     ],
     "plan": "04-features/FG-29-personalization/IMPLEMENTATION-PLAN.md",
     "evidence": [
-      "SaaS local contract tests passed. See 15-handoff/PM-SAAS-REPORT.md. Live providers pending."
+      "SaaS local contract tests passed. See 15-handoff/PM-SAAS-REPORT.md. Live providers pending.",
+      "FG-04 and FG-37 contracts landed and consumed locally: subscription-backed production meter, plan-backed dev meter, live embeddings verified. See docs/11-engineering-loop/PM-EVIDENCE-V4.md."
     ],
     "dependencies": [
       "FG-28"
@@ -3626,7 +3643,7 @@
     ],
     "pic": "PM",
     "previous_pic": "PM",
-    "implementation_state": "INTEGRATION_PENDING",
+    "implementation_state": "IN_REVIEW",
     "priority": "P0",
     "hard_dependencies": [
       "FG-28"
@@ -3683,7 +3700,8 @@
     ],
     "plan": "04-features/FG-30-learning/IMPLEMENTATION-PLAN.md",
     "evidence": [
-      "SaaS local contract tests passed. See 15-handoff/PM-SAAS-REPORT.md. Live providers pending."
+      "SaaS local contract tests passed. See 15-handoff/PM-SAAS-REPORT.md. Live providers pending.",
+      "FG-04 and FG-37 contracts landed and consumed locally: subscription-backed production meter, plan-backed dev meter, live embeddings verified. See docs/11-engineering-loop/PM-EVIDENCE-V4.md."
     ],
     "dependencies": [
       "FG-24"
@@ -3697,7 +3715,7 @@
     ],
     "pic": "PM",
     "previous_pic": "PM",
-    "implementation_state": "INTEGRATION_PENDING",
+    "implementation_state": "IN_REVIEW",
     "priority": "P0",
     "hard_dependencies": [
       "FG-24"
@@ -4820,7 +4838,9 @@
       "E2E-PLN-001"
     ],
     "plan": "04-features/FG-37-billing/IMPLEMENTATION-PLAN.md",
-    "evidence": ["04-features/FG-37-billing/TEST-PLAN.md#task-pln-001"],
+    "evidence": [
+      "04-features/FG-37-billing/TEST-PLAN.md#task-pln-001"
+    ],
     "sprint": "SaaS",
     "previous_pic": null,
     "implementation_state": "IN_PROGRESS",
@@ -4859,10 +4879,12 @@
       "E2E-SUB-001"
     ],
     "plan": "04-features/FG-37-billing/IMPLEMENTATION-PLAN.md",
-    "evidence": [],
+    "evidence": [
+      "API side implemented by PM per owner authorization: subscription periods with no-overlap invariant, idempotent trial provisioning, atomic usage reservations. Web side pending. See docs/11-engineering-loop/PM-EVIDENCE-V4.md."
+    ],
     "sprint": "SaaS",
     "previous_pic": null,
-    "implementation_state": "PLANNED",
+    "implementation_state": "IN_PROGRESS",
     "priority": "P0",
     "dependencies": [
       "FG-04"
@@ -4941,10 +4963,12 @@
       "E2E-MTR-001"
     ],
     "plan": "04-features/FG-37-billing/IMPLEMENTATION-PLAN.md",
-    "evidence": [],
+    "evidence": [
+      "API side implemented by PM per owner authorization: subscription periods with no-overlap invariant, idempotent trial provisioning, atomic usage reservations. Web side pending. See docs/11-engineering-loop/PM-EVIDENCE-V4.md."
+    ],
     "sprint": "SaaS",
     "previous_pic": null,
-    "implementation_state": "PLANNED",
+    "implementation_state": "IN_PROGRESS",
     "priority": "P0",
     "dependencies": [
       "FG-04"
@@ -5106,11 +5130,12 @@
     ],
     "plan": "04-features/FG-06-copilot/IMPLEMENTATION-PLAN.md",
     "evidence": [
-      "SaaS local contract tests passed. See 15-handoff/PM-SAAS-REPORT.md. Live providers pending."
+      "SaaS local contract tests passed. See 15-handoff/PM-SAAS-REPORT.md. Live providers pending.",
+      "FG-04 and FG-37 contracts landed and consumed locally: subscription-backed production meter, plan-backed dev meter, live embeddings verified. See docs/11-engineering-loop/PM-EVIDENCE-V4.md."
     ],
     "sprint": "SaaS",
     "previous_pic": null,
-    "implementation_state": "INTEGRATION_PENDING",
+    "implementation_state": "IN_REVIEW",
     "priority": "P0",
     "dependencies": [],
     "hard_dependencies": [],
@@ -5161,11 +5186,12 @@
     ],
     "plan": "04-features/FG-06-copilot/IMPLEMENTATION-PLAN.md",
     "evidence": [
-      "SaaS local contract tests passed. See 15-handoff/PM-SAAS-REPORT.md. Live providers pending."
+      "SaaS local contract tests passed. See 15-handoff/PM-SAAS-REPORT.md. Live providers pending.",
+      "FG-04 and FG-37 contracts landed and consumed locally: subscription-backed production meter, plan-backed dev meter, live embeddings verified. See docs/11-engineering-loop/PM-EVIDENCE-V4.md."
     ],
     "sprint": "SaaS",
     "previous_pic": null,
-    "implementation_state": "INTEGRATION_PENDING",
+    "implementation_state": "IN_REVIEW",
     "priority": "P0",
     "dependencies": [
       "FG-26"

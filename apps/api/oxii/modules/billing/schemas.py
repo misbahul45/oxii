@@ -112,3 +112,107 @@ class PlanHistory(BillingModel):
 class PlanResponse[T](BillingModel):
     data: T
     request_id: str
+
+
+SubscriptionStatus = Literal[
+    "TRIALING", "PENDING_PAYMENT", "ACTIVE", "PAST_DUE", "CANCELED", "EXPIRED"
+]
+
+ACTIVE_PERIOD_STATUSES: tuple[str, ...] = (
+    "TRIALING",
+    "PENDING_PAYMENT",
+    "ACTIVE",
+    "PAST_DUE",
+)
+QUOTA_RIGHTS_STATUSES: tuple[str, ...] = ("TRIALING", "ACTIVE", "PAST_DUE", "CANCELED")
+
+
+class SubscriptionRequest(BillingModel):
+    plan_id: UUID | None = None
+    plan_version: StrictInt | None = Field(default=None, ge=1, le=2147483646)
+    expected_version: StrictInt | None = Field(default=None, ge=1, le=2147483646)
+
+    @model_validator(mode="after")
+    def check_pairing(self) -> Self:
+        missing = (
+            self.plan_id is None,
+            self.plan_version is None,
+            self.expected_version is None,
+        )
+        if len(set(missing)) != 1:
+            raise ValueError("Provide plan_id, plan_version and expected_version together")
+        return self
+
+
+class SubscriptionView(BillingModel):
+    subscription_id: UUID
+    status: SubscriptionStatus
+    plan_id: UUID
+    plan_version: int
+    version: int
+    period_start: AwareDatetime
+    period_end: AwareDatetime
+    reason: str
+    created_at: datetime
+    updated_at: datetime
+
+
+class SubscriptionResult(BillingModel):
+    subscription: SubscriptionView
+    scheduled: SubscriptionView | None
+
+
+class QuotaView(BillingModel):
+    metric_code: str
+    used: int
+    limit: int | None
+    remaining: int | None
+    window_start: AwareDatetime
+    window_end: AwareDatetime
+
+
+class CurrentSubscription(BillingModel):
+    subscription: SubscriptionView
+    plan: Plan
+    quota: list[QuotaView]
+    scheduled: SubscriptionView | None
+
+
+class UsageRequest(BillingModel):
+    metric_code: Literal["AI_REQUEST"] = "AI_REQUEST"
+    quantity: StrictInt = Field(default=1, ge=1, le=1000000000)
+
+
+RejectionReason = Literal[
+    "",
+    "NO_ACTIVE_SUBSCRIPTION",
+    "ENTITLEMENT_DISABLED",
+    "UNSUPPORTED_RESET_POLICY",
+    "QUOTA_EXHAUSTED",
+    "INVALID_QUANTITY",
+]
+
+
+class ReservationView(BillingModel):
+    reservation_id: UUID
+    status: Literal["RESERVED", "DUPLICATE", "REJECTED"]
+    reason: RejectionReason
+    operation_id: str
+    metric_code: str
+    quantity: int
+    quota: QuotaView | None
+
+
+class FinishUsageRequest(BillingModel):
+    outcome: Literal["COMMITTED", "FAILED"]
+
+
+class UsageRecordView(BillingModel):
+    reservation_id: UUID
+    status: Literal["RESERVED", "COMMITTED", "FAILED"]
+    recorded: bool
+
+
+class BillingResponse[T](BillingModel):
+    data: T
+    request_id: str

@@ -97,7 +97,7 @@ class Settings(BaseSettings):
     openai_api_key: SecretStr = SecretStr("")
     llm_request_timeout: float = 20.0
     development_ai_workspace: str = ""
-    development_ai_daily_limit: int = 0
+    development_ai_plan_code: str = "TRIAL"
 
     langfuse_public_key: SecretStr = SecretStr("")
     langfuse_secret_key: SecretStr = SecretStr("")

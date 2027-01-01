@@ -1,5 +1,6 @@
 from datetime import datetime
 from hashlib import sha256
+from typing import TYPE_CHECKING
 from uuid import UUID, uuid4
 
 from pydantic import Field
@@ -8,6 +9,9 @@ from sqlalchemy.ext.asyncio import AsyncSession
 from oxii.core.security import Identity
 from oxii.modules.knowledge.publication import Draft, Publication, publish
 from oxii.modules.workspace.operations import Command, Context, Data, open_context
+
+if TYPE_CHECKING:
+    from oxii.modules.knowledge.search import EmbeddingProvider
 
 
 def publication(ctx: Context, row: Data) -> Publication:
@@ -74,3 +78,10 @@ class Publish(Command):
         await ctx.put("document", self.document_id, {**header, "latest_id": str(version_id)})
         await active_source(ctx, version_id)
         return {**header, "status": "published"}
+
+    async def apply_with_vectors(self, ctx: Context, *, embedder: "EmbeddingProvider") -> Data:
+        from oxii.modules.knowledge.search import store_revision_vectors
+
+        result = await self.apply(ctx)
+        indexed = await store_revision_vectors(ctx, UUID(result["version_id"]), embedder=embedder)
+        return {**result, "indexed_vectors": indexed}
