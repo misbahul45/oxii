@@ -1,6 +1,124 @@
 {
   "components": {
     "schemas": {
+      "AccessRequestBody": {
+        "properties": {
+          "reason": {
+            "maxLength": 500,
+            "minLength": 1,
+            "title": "Reason",
+            "type": "string"
+          },
+          "ticket_id": {
+            "title": "Ticket Id",
+            "type": "string"
+          }
+        },
+        "required": [
+          "ticket_id",
+          "reason"
+        ],
+        "title": "AccessRequestBody",
+        "type": "object"
+      },
+      "AccessRequestData": {
+        "properties": {
+          "event": {
+            "title": "Event",
+            "type": "string"
+          },
+          "grant_id": {
+            "title": "Grant Id",
+            "type": "string"
+          },
+          "owner_approved": {
+            "title": "Owner Approved",
+            "type": "boolean"
+          },
+          "reason": {
+            "title": "Reason",
+            "type": "string"
+          },
+          "replayed": {
+            "default": false,
+            "title": "Replayed",
+            "type": "boolean"
+          },
+          "request_id": {
+            "title": "Request Id",
+            "type": "string"
+          },
+          "status": {
+            "title": "Status",
+            "type": "string"
+          },
+          "ticket_id": {
+            "title": "Ticket Id",
+            "type": "string"
+          }
+        },
+        "required": [
+          "grant_id",
+          "request_id",
+          "ticket_id",
+          "status",
+          "reason",
+          "owner_approved",
+          "event"
+        ],
+        "title": "AccessRequestData",
+        "type": "object"
+      },
+      "AccessReviewData": {
+        "properties": {
+          "event": {
+            "title": "Event",
+            "type": "string"
+          },
+          "expires_at": {
+            "format": "date-time",
+            "title": "Expires At",
+            "type": "string"
+          },
+          "grant_id": {
+            "title": "Grant Id",
+            "type": "string"
+          },
+          "grant_status": {
+            "title": "Grant Status",
+            "type": "string"
+          },
+          "reason": {
+            "title": "Reason",
+            "type": "string"
+          },
+          "replayed": {
+            "default": false,
+            "title": "Replayed",
+            "type": "boolean"
+          },
+          "request_id": {
+            "title": "Request Id",
+            "type": "string"
+          },
+          "status": {
+            "const": "reviewed",
+            "title": "Status",
+            "type": "string"
+          }
+        },
+        "required": [
+          "request_id",
+          "grant_id",
+          "status",
+          "grant_status",
+          "reason",
+          "expires_at",
+          "event"
+        ],
+        "title": "AccessReviewData",
+        "type": "object"
+      },
       "AccountDeactivateData": {
         "properties": {
           "retention_days": {
@@ -35,6 +153,127 @@
           "request_id"
         ],
         "title": "AccountDeactivateResponse",
+        "type": "object"
+      },
+      "AccountListData": {
+        "properties": {
+          "items": {
+            "items": {
+              "$ref": "#/components/schemas/AccountListItem"
+            },
+            "title": "Items",
+            "type": "array"
+          },
+          "total": {
+            "title": "Total",
+            "type": "integer"
+          }
+        },
+        "required": [
+          "items",
+          "total"
+        ],
+        "title": "AccountListData",
+        "type": "object"
+      },
+      "AccountListItem": {
+        "properties": {
+          "created_at": {
+            "format": "date-time",
+            "title": "Created At",
+            "type": "string"
+          },
+          "email": {
+            "title": "Email",
+            "type": "string"
+          },
+          "email_verified_at": {
+            "anyOf": [
+              {
+                "format": "date-time",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Email Verified At"
+          },
+          "role": {
+            "title": "Role",
+            "type": "string"
+          },
+          "status": {
+            "title": "Status",
+            "type": "string"
+          },
+          "tenant_slug": {
+            "title": "Tenant Slug",
+            "type": "string"
+          },
+          "user_id": {
+            "title": "User Id",
+            "type": "string"
+          }
+        },
+        "required": [
+          "user_id",
+          "email",
+          "role",
+          "status",
+          "tenant_slug",
+          "email_verified_at",
+          "created_at"
+        ],
+        "title": "AccountListItem",
+        "type": "object"
+      },
+      "AccountMutationBody": {
+        "properties": {
+          "reason": {
+            "maxLength": 500,
+            "minLength": 1,
+            "title": "Reason",
+            "type": "string"
+          }
+        },
+        "required": [
+          "reason"
+        ],
+        "title": "AccountMutationBody",
+        "type": "object"
+      },
+      "AccountMutationData": {
+        "properties": {
+          "event": {
+            "title": "Event",
+            "type": "string"
+          },
+          "replayed": {
+            "default": false,
+            "title": "Replayed",
+            "type": "boolean"
+          },
+          "sessions_revoked": {
+            "title": "Sessions Revoked",
+            "type": "integer"
+          },
+          "status": {
+            "title": "Status",
+            "type": "string"
+          },
+          "user_id": {
+            "title": "User Id",
+            "type": "string"
+          }
+        },
+        "required": [
+          "user_id",
+          "status",
+          "sessions_revoked",
+          "event"
+        ],
+        "title": "AccountMutationData",
         "type": "object"
       },
       "AcknowledgeInput": {
@@ -82,6 +321,525 @@
           "expected_version"
         ],
         "title": "ActivatePolicyInput",
+        "type": "object"
+      },
+      "ActivatePolicyRevisionRequest": {
+        "additionalProperties": false,
+        "properties": {
+          "expected_version": {
+            "minimum": 1,
+            "title": "Expected Version",
+            "type": "integer"
+          },
+          "reason": {
+            "anyOf": [
+              {
+                "maxLength": 500,
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Reason"
+          },
+          "revision_id": {
+            "format": "uuid",
+            "title": "Revision Id",
+            "type": "string"
+          }
+        },
+        "required": [
+          "revision_id",
+          "expected_version"
+        ],
+        "title": "ActivatePolicyRevisionRequest",
+        "type": "object"
+      },
+      "AdjustmentBody": {
+        "properties": {
+          "expected_before": {
+            "maxLength": 500,
+            "minLength": 1,
+            "title": "Expected Before",
+            "type": "string"
+          },
+          "field": {
+            "enum": [
+              "status",
+              "period_end"
+            ],
+            "title": "Field",
+            "type": "string"
+          },
+          "new_value": {
+            "maxLength": 500,
+            "minLength": 1,
+            "title": "New Value",
+            "type": "string"
+          },
+          "reason": {
+            "maxLength": 500,
+            "minLength": 1,
+            "title": "Reason",
+            "type": "string"
+          },
+          "target_id": {
+            "maxLength": 64,
+            "minLength": 1,
+            "title": "Target Id",
+            "type": "string"
+          },
+          "target_type": {
+            "$ref": "#/components/schemas/AdjustmentTarget"
+          }
+        },
+        "required": [
+          "target_type",
+          "target_id",
+          "field",
+          "expected_before",
+          "new_value",
+          "reason"
+        ],
+        "title": "AdjustmentBody",
+        "type": "object"
+      },
+      "AdjustmentData": {
+        "properties": {
+          "action_id": {
+            "title": "Action Id",
+            "type": "string"
+          },
+          "actor_user_id": {
+            "title": "Actor User Id",
+            "type": "string"
+          },
+          "after": {
+            "title": "After",
+            "type": "string"
+          },
+          "before": {
+            "title": "Before",
+            "type": "string"
+          },
+          "event": {
+            "title": "Event",
+            "type": "string"
+          },
+          "field": {
+            "title": "Field",
+            "type": "string"
+          },
+          "reason": {
+            "title": "Reason",
+            "type": "string"
+          },
+          "replayed": {
+            "default": false,
+            "title": "Replayed",
+            "type": "boolean"
+          },
+          "target_id": {
+            "title": "Target Id",
+            "type": "string"
+          },
+          "target_type": {
+            "title": "Target Type",
+            "type": "string"
+          }
+        },
+        "required": [
+          "action_id",
+          "target_type",
+          "target_id",
+          "field",
+          "before",
+          "after",
+          "reason",
+          "actor_user_id",
+          "event"
+        ],
+        "title": "AdjustmentData",
+        "type": "object"
+      },
+      "AdjustmentListData": {
+        "properties": {
+          "items": {
+            "items": {
+              "$ref": "#/components/schemas/AdjustmentListItem"
+            },
+            "title": "Items",
+            "type": "array"
+          },
+          "total": {
+            "title": "Total",
+            "type": "integer"
+          }
+        },
+        "required": [
+          "items",
+          "total"
+        ],
+        "title": "AdjustmentListData",
+        "type": "object"
+      },
+      "AdjustmentListItem": {
+        "properties": {
+          "action_id": {
+            "title": "Action Id",
+            "type": "string"
+          },
+          "actor_user_id": {
+            "title": "Actor User Id",
+            "type": "string"
+          },
+          "details": {
+            "anyOf": [
+              {
+                "additionalProperties": true,
+                "type": "object"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Details"
+          },
+          "occurred_at": {
+            "format": "date-time",
+            "title": "Occurred At",
+            "type": "string"
+          },
+          "reason": {
+            "title": "Reason",
+            "type": "string"
+          },
+          "target_id": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Target Id"
+          },
+          "target_type": {
+            "title": "Target Type",
+            "type": "string"
+          }
+        },
+        "required": [
+          "action_id",
+          "target_type",
+          "target_id",
+          "reason",
+          "actor_user_id",
+          "details",
+          "occurred_at"
+        ],
+        "title": "AdjustmentListItem",
+        "type": "object"
+      },
+      "AdjustmentTarget": {
+        "enum": [
+          "subscription"
+        ],
+        "title": "AdjustmentTarget",
+        "type": "string"
+      },
+      "AdminActionListData": {
+        "properties": {
+          "items": {
+            "items": {
+              "$ref": "#/components/schemas/AdminActionListItem"
+            },
+            "title": "Items",
+            "type": "array"
+          },
+          "total": {
+            "title": "Total",
+            "type": "integer"
+          }
+        },
+        "required": [
+          "items",
+          "total"
+        ],
+        "title": "AdminActionListData",
+        "type": "object"
+      },
+      "AdminActionListItem": {
+        "properties": {
+          "action": {
+            "title": "Action",
+            "type": "string"
+          },
+          "action_id": {
+            "title": "Action Id",
+            "type": "string"
+          },
+          "actor_user_id": {
+            "title": "Actor User Id",
+            "type": "string"
+          },
+          "details": {
+            "anyOf": [
+              {
+                "additionalProperties": true,
+                "type": "object"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Details"
+          },
+          "occurred_at": {
+            "format": "date-time",
+            "title": "Occurred At",
+            "type": "string"
+          },
+          "reason": {
+            "title": "Reason",
+            "type": "string"
+          },
+          "request_id": {
+            "title": "Request Id",
+            "type": "string"
+          },
+          "target_id": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Target Id"
+          },
+          "target_type": {
+            "title": "Target Type",
+            "type": "string"
+          }
+        },
+        "required": [
+          "action_id",
+          "action",
+          "target_type",
+          "target_id",
+          "reason",
+          "actor_user_id",
+          "request_id",
+          "details",
+          "occurred_at"
+        ],
+        "title": "AdminActionListItem",
+        "type": "object"
+      },
+      "AdminTicketDetailData": {
+        "properties": {
+          "category": {
+            "title": "Category",
+            "type": "string"
+          },
+          "closed_at": {
+            "anyOf": [
+              {
+                "format": "date-time",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Closed At"
+          },
+          "created_at": {
+            "format": "date-time",
+            "title": "Created At",
+            "type": "string"
+          },
+          "description": {
+            "title": "Description",
+            "type": "string"
+          },
+          "incident_code": {
+            "title": "Incident Code",
+            "type": "string"
+          },
+          "messages": {
+            "items": {
+              "$ref": "#/components/schemas/SupportMessageData"
+            },
+            "title": "Messages",
+            "type": "array"
+          },
+          "opened_at": {
+            "anyOf": [
+              {
+                "format": "date-time",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Opened At"
+          },
+          "redacted_summary": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Redacted Summary"
+          },
+          "request_id": {
+            "title": "Request Id",
+            "type": "string"
+          },
+          "requester_user_id": {
+            "title": "Requester User Id",
+            "type": "string"
+          },
+          "status": {
+            "title": "Status",
+            "type": "string"
+          },
+          "subject": {
+            "title": "Subject",
+            "type": "string"
+          },
+          "tenant_id": {
+            "title": "Tenant Id",
+            "type": "string"
+          },
+          "ticket_id": {
+            "title": "Ticket Id",
+            "type": "string"
+          },
+          "tracking_number": {
+            "title": "Tracking Number",
+            "type": "string"
+          },
+          "version": {
+            "title": "Version",
+            "type": "integer"
+          }
+        },
+        "required": [
+          "request_id",
+          "ticket_id",
+          "tracking_number",
+          "incident_code",
+          "category",
+          "status",
+          "subject",
+          "description",
+          "redacted_summary",
+          "version",
+          "opened_at",
+          "closed_at",
+          "created_at",
+          "messages",
+          "tenant_id",
+          "requester_user_id"
+        ],
+        "title": "AdminTicketDetailData",
+        "type": "object"
+      },
+      "AdminTicketListData": {
+        "properties": {
+          "items": {
+            "items": {
+              "$ref": "#/components/schemas/AdminTicketListItem"
+            },
+            "title": "Items",
+            "type": "array"
+          },
+          "total": {
+            "title": "Total",
+            "type": "integer"
+          }
+        },
+        "required": [
+          "items",
+          "total"
+        ],
+        "title": "AdminTicketListData",
+        "type": "object"
+      },
+      "AdminTicketListItem": {
+        "properties": {
+          "category": {
+            "title": "Category",
+            "type": "string"
+          },
+          "incident_code": {
+            "title": "Incident Code",
+            "type": "string"
+          },
+          "message_count": {
+            "title": "Message Count",
+            "type": "integer"
+          },
+          "opened_at": {
+            "anyOf": [
+              {
+                "format": "date-time",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Opened At"
+          },
+          "request_id": {
+            "title": "Request Id",
+            "type": "string"
+          },
+          "status": {
+            "title": "Status",
+            "type": "string"
+          },
+          "subject": {
+            "title": "Subject",
+            "type": "string"
+          },
+          "tenant_id": {
+            "title": "Tenant Id",
+            "type": "string"
+          },
+          "ticket_id": {
+            "title": "Ticket Id",
+            "type": "string"
+          },
+          "tracking_number": {
+            "title": "Tracking Number",
+            "type": "string"
+          }
+        },
+        "required": [
+          "request_id",
+          "ticket_id",
+          "tracking_number",
+          "incident_code",
+          "tenant_id",
+          "category",
+          "status",
+          "subject",
+          "opened_at",
+          "message_count"
+        ],
+        "title": "AdminTicketListItem",
         "type": "object"
       },
       "Answer": {
@@ -379,6 +1137,67 @@
           "request_id"
         ],
         "title": "ApprovalLookupResponse",
+        "type": "object"
+      },
+      "ApprovalMutationData": {
+        "properties": {
+          "correlation_id": {
+            "title": "Correlation Id",
+            "type": "string"
+          },
+          "decision": {
+            "$ref": "#/components/schemas/ApprovalDecisionData"
+          },
+          "event_name": {
+            "title": "Event Name",
+            "type": "string"
+          },
+          "replayed": {
+            "default": false,
+            "title": "Replayed",
+            "type": "boolean"
+          },
+          "request": {
+            "$ref": "#/components/schemas/ApprovalRequestData"
+          },
+          "status": {
+            "enum": [
+              "pending",
+              "approved",
+              "rejected",
+              "revision_requested",
+              "canceled",
+              "expired"
+            ],
+            "title": "Status",
+            "type": "string"
+          }
+        },
+        "required": [
+          "request",
+          "decision",
+          "status",
+          "event_name",
+          "correlation_id"
+        ],
+        "title": "ApprovalMutationData",
+        "type": "object"
+      },
+      "ApprovalMutationResponse": {
+        "properties": {
+          "data": {
+            "$ref": "#/components/schemas/ApprovalMutationData"
+          },
+          "request_id": {
+            "title": "Request Id",
+            "type": "string"
+          }
+        },
+        "required": [
+          "data",
+          "request_id"
+        ],
+        "title": "ApprovalMutationResponse",
         "type": "object"
       },
       "ApprovalRequestData": {
@@ -720,6 +1539,28 @@
         "title": "AskReturns",
         "type": "object"
       },
+      "AttachmentInput": {
+        "properties": {
+          "content": {
+            "maxLength": 20000,
+            "minLength": 1,
+            "title": "Content",
+            "type": "string"
+          },
+          "name": {
+            "maxLength": 120,
+            "minLength": 1,
+            "title": "Name",
+            "type": "string"
+          }
+        },
+        "required": [
+          "name",
+          "content"
+        ],
+        "title": "AttachmentInput",
+        "type": "object"
+      },
       "AutomationPolicyOverviewData": {
         "properties": {
           "active_version": {
@@ -806,6 +1647,42 @@
         "title": "AutomationPolicyOverviewResponse",
         "type": "object"
       },
+      "BillingResponse_CalculatedRequest_": {
+        "additionalProperties": false,
+        "properties": {
+          "data": {
+            "$ref": "#/components/schemas/CalculatedRequest"
+          },
+          "request_id": {
+            "title": "Request Id",
+            "type": "string"
+          }
+        },
+        "required": [
+          "data",
+          "request_id"
+        ],
+        "title": "BillingResponse[CalculatedRequest]",
+        "type": "object"
+      },
+      "BillingResponse_CheckoutResult_": {
+        "additionalProperties": false,
+        "properties": {
+          "data": {
+            "$ref": "#/components/schemas/CheckoutResult"
+          },
+          "request_id": {
+            "title": "Request Id",
+            "type": "string"
+          }
+        },
+        "required": [
+          "data",
+          "request_id"
+        ],
+        "title": "BillingResponse[CheckoutResult]",
+        "type": "object"
+      },
       "BillingResponse_CurrentSubscription_": {
         "additionalProperties": false,
         "properties": {
@@ -822,6 +1699,96 @@
           "request_id"
         ],
         "title": "BillingResponse[CurrentSubscription]",
+        "type": "object"
+      },
+      "BillingResponse_InvoiceDetail_": {
+        "additionalProperties": false,
+        "properties": {
+          "data": {
+            "$ref": "#/components/schemas/InvoiceDetail"
+          },
+          "request_id": {
+            "title": "Request Id",
+            "type": "string"
+          }
+        },
+        "required": [
+          "data",
+          "request_id"
+        ],
+        "title": "BillingResponse[InvoiceDetail]",
+        "type": "object"
+      },
+      "BillingResponse_InvoiceList_": {
+        "additionalProperties": false,
+        "properties": {
+          "data": {
+            "$ref": "#/components/schemas/InvoiceList"
+          },
+          "request_id": {
+            "title": "Request Id",
+            "type": "string"
+          }
+        },
+        "required": [
+          "data",
+          "request_id"
+        ],
+        "title": "BillingResponse[InvoiceList]",
+        "type": "object"
+      },
+      "BillingResponse_LimitDecision_": {
+        "additionalProperties": false,
+        "properties": {
+          "data": {
+            "$ref": "#/components/schemas/LimitDecision"
+          },
+          "request_id": {
+            "title": "Request Id",
+            "type": "string"
+          }
+        },
+        "required": [
+          "data",
+          "request_id"
+        ],
+        "title": "BillingResponse[LimitDecision]",
+        "type": "object"
+      },
+      "BillingResponse_PaymentList_": {
+        "additionalProperties": false,
+        "properties": {
+          "data": {
+            "$ref": "#/components/schemas/PaymentList"
+          },
+          "request_id": {
+            "title": "Request Id",
+            "type": "string"
+          }
+        },
+        "required": [
+          "data",
+          "request_id"
+        ],
+        "title": "BillingResponse[PaymentList]",
+        "type": "object"
+      },
+      "BillingResponse_QuotaOverview_": {
+        "additionalProperties": false,
+        "properties": {
+          "data": {
+            "$ref": "#/components/schemas/QuotaOverview"
+          },
+          "request_id": {
+            "title": "Request Id",
+            "type": "string"
+          }
+        },
+        "required": [
+          "data",
+          "request_id"
+        ],
+        "title": "BillingResponse[QuotaOverview]",
         "type": "object"
       },
       "BillingResponse_ReservationView_": {
@@ -894,6 +1861,46 @@
           "request_id"
         ],
         "title": "BillingResponse[UsageRecordView]",
+        "type": "object"
+      },
+      "BillingResponse_WebhookResult_": {
+        "additionalProperties": false,
+        "properties": {
+          "data": {
+            "$ref": "#/components/schemas/WebhookResult"
+          },
+          "request_id": {
+            "title": "Request Id",
+            "type": "string"
+          }
+        },
+        "required": [
+          "data",
+          "request_id"
+        ],
+        "title": "BillingResponse[WebhookResult]",
+        "type": "object"
+      },
+      "Body_preview_receipt_api_v1_multimodal_requests_post": {
+        "properties": {
+          "file": {
+            "contentMediaType": "application/octet-stream",
+            "format": "binary",
+            "title": "File",
+            "type": "string"
+          },
+          "workspace_slug": {
+            "maxLength": 100,
+            "minLength": 1,
+            "title": "Workspace Slug",
+            "type": "string"
+          }
+        },
+        "required": [
+          "file",
+          "workspace_slug"
+        ],
+        "title": "Body_preview_receipt_api_v1_multimodal_requests_post",
         "type": "object"
       },
       "Body_upload_knowledge_api_v1_knowledge_uploads_post": {
@@ -1393,6 +2400,40 @@
         "title": "BusinessProvisionResponse",
         "type": "object"
       },
+      "CalculatedRequest": {
+        "additionalProperties": false,
+        "properties": {
+          "quota": {
+            "items": {
+              "$ref": "#/components/schemas/QuotaView"
+            },
+            "title": "Quota",
+            "type": "array"
+          },
+          "status": {
+            "const": "calculated",
+            "title": "Status",
+            "type": "string"
+          },
+          "subscription": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/SubscriptionView"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          }
+        },
+        "required": [
+          "status",
+          "subscription",
+          "quota"
+        ],
+        "title": "CalculatedRequest",
+        "type": "object"
+      },
       "CancelAtPeriodEnd": {
         "additionalProperties": false,
         "properties": {
@@ -1542,6 +2583,63 @@
           "question"
         ],
         "title": "ChatRequest",
+        "type": "object"
+      },
+      "CheckoutPending": {
+        "additionalProperties": false,
+        "properties": {
+          "provider": {
+            "title": "Provider",
+            "type": "string"
+          },
+          "provider_invoice_id": {
+            "title": "Provider Invoice Id",
+            "type": "string"
+          },
+          "status": {
+            "const": "PENDING",
+            "title": "Status",
+            "type": "string"
+          }
+        },
+        "required": [
+          "provider",
+          "provider_invoice_id",
+          "status"
+        ],
+        "title": "CheckoutPending",
+        "type": "object"
+      },
+      "CheckoutRequest": {
+        "additionalProperties": false,
+        "properties": {
+          "subscription_id": {
+            "format": "uuid",
+            "title": "Subscription Id",
+            "type": "string"
+          }
+        },
+        "required": [
+          "subscription_id"
+        ],
+        "title": "CheckoutRequest",
+        "type": "object"
+      },
+      "CheckoutResult": {
+        "additionalProperties": false,
+        "properties": {
+          "checkout": {
+            "$ref": "#/components/schemas/CheckoutPending"
+          },
+          "invoice": {
+            "$ref": "#/components/schemas/InvoiceView"
+          }
+        },
+        "required": [
+          "invoice",
+          "checkout"
+        ],
+        "title": "CheckoutResult",
         "type": "object"
       },
       "CompareMarketObservations": {
@@ -1738,6 +2836,54 @@
         "title": "Confirm",
         "type": "object"
       },
+      "ConfirmImportInput": {
+        "additionalProperties": false,
+        "properties": {
+          "correlation_id": {
+            "anyOf": [
+              {
+                "maxLength": 128,
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Correlation Id"
+          },
+          "expected_version": {
+            "minimum": 1,
+            "title": "Expected Version",
+            "type": "integer"
+          },
+          "mapping": {
+            "anyOf": [
+              {
+                "additionalProperties": {
+                  "type": "string"
+                },
+                "type": "object"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Mapping"
+          },
+          "workspace_slug": {
+            "maxLength": 100,
+            "minLength": 1,
+            "title": "Workspace Slug",
+            "type": "string"
+          }
+        },
+        "required": [
+          "workspace_slug",
+          "expected_version"
+        ],
+        "title": "ConfirmImportInput",
+        "type": "object"
+      },
       "ConfirmOrder": {
         "additionalProperties": false,
         "properties": {
@@ -1775,6 +2921,68 @@
           "items"
         ],
         "title": "ConfirmOrder",
+        "type": "object"
+      },
+      "ConnectIntegration": {
+        "additionalProperties": false,
+        "properties": {
+          "correlation_id": {
+            "anyOf": [
+              {
+                "maxLength": 128,
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Correlation Id"
+          },
+          "expected_version": {
+            "anyOf": [
+              {
+                "minimum": 1,
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Expected Version"
+          },
+          "external_account_ref": {
+            "maxLength": 200,
+            "minLength": 1,
+            "title": "External Account Ref",
+            "type": "string"
+          },
+          "provider": {
+            "maxLength": 64,
+            "minLength": 1,
+            "title": "Provider",
+            "type": "string"
+          },
+          "scopes": {
+            "items": {
+              "type": "string"
+            },
+            "maxItems": 16,
+            "title": "Scopes",
+            "type": "array"
+          },
+          "workspace_slug": {
+            "maxLength": 100,
+            "minLength": 1,
+            "title": "Workspace Slug",
+            "type": "string"
+          }
+        },
+        "required": [
+          "workspace_slug",
+          "provider",
+          "external_account_ref"
+        ],
+        "title": "ConnectIntegration",
         "type": "object"
       },
       "ConsentEnforcementData": {
@@ -2272,6 +3480,42 @@
         "title": "ConversationEdit",
         "type": "object"
       },
+      "CorrectionInput": {
+        "additionalProperties": false,
+        "properties": {
+          "expected_version": {
+            "minimum": 1,
+            "title": "Expected Version",
+            "type": "integer"
+          },
+          "merchant": {
+            "maxLength": 150,
+            "minLength": 1,
+            "title": "Merchant",
+            "type": "string"
+          },
+          "total": {
+            "exclusiveMinimum": 0,
+            "maximum": 999999999999,
+            "title": "Total",
+            "type": "integer"
+          },
+          "workspace_slug": {
+            "maxLength": 100,
+            "minLength": 1,
+            "title": "Workspace Slug",
+            "type": "string"
+          }
+        },
+        "required": [
+          "workspace_slug",
+          "merchant",
+          "total",
+          "expected_version"
+        ],
+        "title": "CorrectionInput",
+        "type": "object"
+      },
       "CreateFinancialAccount": {
         "additionalProperties": false,
         "properties": {
@@ -2299,6 +3543,101 @@
           "name"
         ],
         "title": "CreateFinancialAccount",
+        "type": "object"
+      },
+      "CreatePolicyRequest": {
+        "additionalProperties": false,
+        "properties": {
+          "activate_immediately": {
+            "default": true,
+            "title": "Activate Immediately",
+            "type": "boolean"
+          },
+          "currency": {
+            "default": "IDR",
+            "maxLength": 8,
+            "minLength": 3,
+            "title": "Currency",
+            "type": "string"
+          },
+          "emergency_stop": {
+            "default": false,
+            "title": "Emergency Stop",
+            "type": "boolean"
+          },
+          "expected_version": {
+            "anyOf": [
+              {
+                "minimum": 1,
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Expected Version"
+          },
+          "max_actions_per_day": {
+            "default": 20,
+            "maximum": 10000,
+            "minimum": 1,
+            "title": "Max Actions Per Day",
+            "type": "integer"
+          },
+          "name": {
+            "default": "Batas Persetujuan Pengeluaran",
+            "maxLength": 120,
+            "minLength": 1,
+            "title": "Name",
+            "type": "string"
+          },
+          "policy_key": {
+            "default": "spending_approval_limit",
+            "maxLength": 64,
+            "minLength": 1,
+            "title": "Policy Key",
+            "type": "string"
+          },
+          "reason": {
+            "anyOf": [
+              {
+                "maxLength": 500,
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Reason"
+          },
+          "requires_approval_above": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "string"
+              }
+            ],
+            "title": "Requires Approval Above"
+          },
+          "spending_limit_amount": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "string"
+              }
+            ],
+            "title": "Spending Limit Amount"
+          }
+        },
+        "required": [
+          "spending_limit_amount",
+          "requires_approval_above"
+        ],
+        "title": "CreatePolicyRequest",
         "type": "object"
       },
       "CreatePurchaseOrder": {
@@ -2384,6 +3723,102 @@
       },
       "Data": {
         "additionalProperties": true,
+        "type": "object"
+      },
+      "DecideApprovalRequest": {
+        "additionalProperties": false,
+        "properties": {
+          "approval_id": {
+            "format": "uuid",
+            "title": "Approval Id",
+            "type": "string"
+          },
+          "decision": {
+            "enum": [
+              "approved",
+              "rejected"
+            ],
+            "title": "Decision",
+            "type": "string"
+          },
+          "expected_version": {
+            "minimum": 1,
+            "title": "Expected Version",
+            "type": "integer"
+          },
+          "payload_hash": {
+            "maxLength": 64,
+            "minLength": 64,
+            "title": "Payload Hash",
+            "type": "string"
+          },
+          "payload_version": {
+            "minimum": 1,
+            "title": "Payload Version",
+            "type": "integer"
+          },
+          "policy_version": {
+            "maxLength": 64,
+            "minLength": 1,
+            "title": "Policy Version",
+            "type": "string"
+          },
+          "reason": {
+            "anyOf": [
+              {
+                "maxLength": 500,
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Reason"
+          }
+        },
+        "required": [
+          "approval_id",
+          "decision",
+          "expected_version",
+          "payload_version",
+          "payload_hash",
+          "policy_version"
+        ],
+        "title": "DecideApprovalRequest",
+        "type": "object"
+      },
+      "DisconnectIntegrationInput": {
+        "additionalProperties": false,
+        "properties": {
+          "correlation_id": {
+            "anyOf": [
+              {
+                "maxLength": 128,
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Correlation Id"
+          },
+          "expected_version": {
+            "minimum": 1,
+            "title": "Expected Version",
+            "type": "integer"
+          },
+          "workspace_slug": {
+            "maxLength": 100,
+            "minLength": 1,
+            "title": "Workspace Slug",
+            "type": "string"
+          }
+        },
+        "required": [
+          "workspace_slug",
+          "expected_version"
+        ],
+        "title": "DisconnectIntegrationInput",
         "type": "object"
       },
       "DraftCampaign": {
@@ -2515,6 +3950,295 @@
           "request_id"
         ],
         "title": "EmailVerifyResponse",
+        "type": "object"
+      },
+      "Envelope_AccessRequestData_": {
+        "properties": {
+          "data": {
+            "$ref": "#/components/schemas/AccessRequestData"
+          },
+          "request_id": {
+            "title": "Request Id",
+            "type": "string"
+          }
+        },
+        "required": [
+          "data",
+          "request_id"
+        ],
+        "title": "Envelope[AccessRequestData]",
+        "type": "object"
+      },
+      "Envelope_AccessReviewData_": {
+        "properties": {
+          "data": {
+            "$ref": "#/components/schemas/AccessReviewData"
+          },
+          "request_id": {
+            "title": "Request Id",
+            "type": "string"
+          }
+        },
+        "required": [
+          "data",
+          "request_id"
+        ],
+        "title": "Envelope[AccessReviewData]",
+        "type": "object"
+      },
+      "Envelope_AccountListData_": {
+        "properties": {
+          "data": {
+            "$ref": "#/components/schemas/AccountListData"
+          },
+          "request_id": {
+            "title": "Request Id",
+            "type": "string"
+          }
+        },
+        "required": [
+          "data",
+          "request_id"
+        ],
+        "title": "Envelope[AccountListData]",
+        "type": "object"
+      },
+      "Envelope_AccountMutationData_": {
+        "properties": {
+          "data": {
+            "$ref": "#/components/schemas/AccountMutationData"
+          },
+          "request_id": {
+            "title": "Request Id",
+            "type": "string"
+          }
+        },
+        "required": [
+          "data",
+          "request_id"
+        ],
+        "title": "Envelope[AccountMutationData]",
+        "type": "object"
+      },
+      "Envelope_AdjustmentData_": {
+        "properties": {
+          "data": {
+            "$ref": "#/components/schemas/AdjustmentData"
+          },
+          "request_id": {
+            "title": "Request Id",
+            "type": "string"
+          }
+        },
+        "required": [
+          "data",
+          "request_id"
+        ],
+        "title": "Envelope[AdjustmentData]",
+        "type": "object"
+      },
+      "Envelope_AdjustmentListData_": {
+        "properties": {
+          "data": {
+            "$ref": "#/components/schemas/AdjustmentListData"
+          },
+          "request_id": {
+            "title": "Request Id",
+            "type": "string"
+          }
+        },
+        "required": [
+          "data",
+          "request_id"
+        ],
+        "title": "Envelope[AdjustmentListData]",
+        "type": "object"
+      },
+      "Envelope_AdminActionListData_": {
+        "properties": {
+          "data": {
+            "$ref": "#/components/schemas/AdminActionListData"
+          },
+          "request_id": {
+            "title": "Request Id",
+            "type": "string"
+          }
+        },
+        "required": [
+          "data",
+          "request_id"
+        ],
+        "title": "Envelope[AdminActionListData]",
+        "type": "object"
+      },
+      "Envelope_AdminTicketDetailData_": {
+        "properties": {
+          "data": {
+            "$ref": "#/components/schemas/AdminTicketDetailData"
+          },
+          "request_id": {
+            "title": "Request Id",
+            "type": "string"
+          }
+        },
+        "required": [
+          "data",
+          "request_id"
+        ],
+        "title": "Envelope[AdminTicketDetailData]",
+        "type": "object"
+      },
+      "Envelope_AdminTicketListData_": {
+        "properties": {
+          "data": {
+            "$ref": "#/components/schemas/AdminTicketListData"
+          },
+          "request_id": {
+            "title": "Request Id",
+            "type": "string"
+          }
+        },
+        "required": [
+          "data",
+          "request_id"
+        ],
+        "title": "Envelope[AdminTicketListData]",
+        "type": "object"
+      },
+      "Envelope_GrantListData_": {
+        "properties": {
+          "data": {
+            "$ref": "#/components/schemas/GrantListData"
+          },
+          "request_id": {
+            "title": "Request Id",
+            "type": "string"
+          }
+        },
+        "required": [
+          "data",
+          "request_id"
+        ],
+        "title": "Envelope[GrantListData]",
+        "type": "object"
+      },
+      "Envelope_NewAccessRequestData_": {
+        "properties": {
+          "data": {
+            "$ref": "#/components/schemas/NewAccessRequestData"
+          },
+          "request_id": {
+            "title": "Request Id",
+            "type": "string"
+          }
+        },
+        "required": [
+          "data",
+          "request_id"
+        ],
+        "title": "Envelope[NewAccessRequestData]",
+        "type": "object"
+      },
+      "Envelope_RedactionData_": {
+        "properties": {
+          "data": {
+            "$ref": "#/components/schemas/RedactionData"
+          },
+          "request_id": {
+            "title": "Request Id",
+            "type": "string"
+          }
+        },
+        "required": [
+          "data",
+          "request_id"
+        ],
+        "title": "Envelope[RedactionData]",
+        "type": "object"
+      },
+      "Envelope_RevokeGrantData_": {
+        "properties": {
+          "data": {
+            "$ref": "#/components/schemas/RevokeGrantData"
+          },
+          "request_id": {
+            "title": "Request Id",
+            "type": "string"
+          }
+        },
+        "required": [
+          "data",
+          "request_id"
+        ],
+        "title": "Envelope[RevokeGrantData]",
+        "type": "object"
+      },
+      "Envelope_SupportRequestData_": {
+        "properties": {
+          "data": {
+            "$ref": "#/components/schemas/SupportRequestData"
+          },
+          "request_id": {
+            "title": "Request Id",
+            "type": "string"
+          }
+        },
+        "required": [
+          "data",
+          "request_id"
+        ],
+        "title": "Envelope[SupportRequestData]",
+        "type": "object"
+      },
+      "Envelope_SupportRequestListData_": {
+        "properties": {
+          "data": {
+            "$ref": "#/components/schemas/SupportRequestListData"
+          },
+          "request_id": {
+            "title": "Request Id",
+            "type": "string"
+          }
+        },
+        "required": [
+          "data",
+          "request_id"
+        ],
+        "title": "Envelope[SupportRequestListData]",
+        "type": "object"
+      },
+      "Envelope_SupportTicketDetailData_": {
+        "properties": {
+          "data": {
+            "$ref": "#/components/schemas/SupportTicketDetailData"
+          },
+          "request_id": {
+            "title": "Request Id",
+            "type": "string"
+          }
+        },
+        "required": [
+          "data",
+          "request_id"
+        ],
+        "title": "Envelope[SupportTicketDetailData]",
+        "type": "object"
+      },
+      "Envelope_TicketReplyData_": {
+        "properties": {
+          "data": {
+            "$ref": "#/components/schemas/TicketReplyData"
+          },
+          "request_id": {
+            "title": "Request Id",
+            "type": "string"
+          }
+        },
+        "required": [
+          "data",
+          "request_id"
+        ],
+        "title": "Envelope[TicketReplyData]",
         "type": "object"
       },
       "Evaluate": {
@@ -2702,6 +4426,120 @@
         "title": "GrantConsentRequest",
         "type": "object"
       },
+      "GrantListData": {
+        "properties": {
+          "items": {
+            "items": {
+              "$ref": "#/components/schemas/GrantListItem"
+            },
+            "title": "Items",
+            "type": "array"
+          },
+          "total": {
+            "title": "Total",
+            "type": "integer"
+          }
+        },
+        "required": [
+          "items",
+          "total"
+        ],
+        "title": "GrantListData",
+        "type": "object"
+      },
+      "GrantListItem": {
+        "properties": {
+          "created_at": {
+            "format": "date-time",
+            "title": "Created At",
+            "type": "string"
+          },
+          "expires_at": {
+            "anyOf": [
+              {
+                "format": "date-time",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Expires At"
+          },
+          "grant_id": {
+            "title": "Grant Id",
+            "type": "string"
+          },
+          "owner_approved": {
+            "title": "Owner Approved",
+            "type": "boolean"
+          },
+          "reason": {
+            "title": "Reason",
+            "type": "string"
+          },
+          "request_id": {
+            "title": "Request Id",
+            "type": "string"
+          },
+          "revoked_at": {
+            "anyOf": [
+              {
+                "format": "date-time",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Revoked At"
+          },
+          "scope": {
+            "additionalProperties": true,
+            "title": "Scope",
+            "type": "object"
+          },
+          "status": {
+            "title": "Status",
+            "type": "string"
+          },
+          "subject_user_id": {
+            "title": "Subject User Id",
+            "type": "string"
+          },
+          "support_actor_id": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Support Actor Id"
+          },
+          "tenant_id": {
+            "title": "Tenant Id",
+            "type": "string"
+          }
+        },
+        "required": [
+          "grant_id",
+          "request_id",
+          "tenant_id",
+          "support_actor_id",
+          "subject_user_id",
+          "scope",
+          "reason",
+          "status",
+          "owner_approved",
+          "expires_at",
+          "revoked_at",
+          "created_at"
+        ],
+        "title": "GrantListItem",
+        "type": "object"
+      },
       "HTTPValidationError": {
         "properties": {
           "detail": {
@@ -2731,6 +4569,219 @@
           "privacy"
         ],
         "title": "HelpLinks",
+        "type": "object"
+      },
+      "InvoiceDetail": {
+        "additionalProperties": false,
+        "properties": {
+          "amount": {
+            "title": "Amount",
+            "type": "string"
+          },
+          "currency": {
+            "const": "IDR",
+            "title": "Currency",
+            "type": "string"
+          },
+          "invoice_id": {
+            "format": "uuid",
+            "title": "Invoice Id",
+            "type": "string"
+          },
+          "issued_at": {
+            "format": "date-time",
+            "title": "Issued At",
+            "type": "string"
+          },
+          "paid_at": {
+            "anyOf": [
+              {
+                "format": "date-time",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Paid At"
+          },
+          "payments": {
+            "items": {
+              "$ref": "#/components/schemas/PaymentView"
+            },
+            "title": "Payments",
+            "type": "array"
+          },
+          "period_end": {
+            "format": "date-time",
+            "title": "Period End",
+            "type": "string"
+          },
+          "period_start": {
+            "format": "date-time",
+            "title": "Period Start",
+            "type": "string"
+          },
+          "plan_id": {
+            "format": "uuid",
+            "title": "Plan Id",
+            "type": "string"
+          },
+          "plan_version": {
+            "title": "Plan Version",
+            "type": "integer"
+          },
+          "provider": {
+            "title": "Provider",
+            "type": "string"
+          },
+          "provider_invoice_id": {
+            "title": "Provider Invoice Id",
+            "type": "string"
+          },
+          "status": {
+            "enum": [
+              "OPEN",
+              "PAID",
+              "VOID"
+            ],
+            "title": "Status",
+            "type": "string"
+          },
+          "subscription_id": {
+            "format": "uuid",
+            "title": "Subscription Id",
+            "type": "string"
+          }
+        },
+        "required": [
+          "invoice_id",
+          "subscription_id",
+          "provider",
+          "provider_invoice_id",
+          "amount",
+          "currency",
+          "status",
+          "plan_id",
+          "plan_version",
+          "period_start",
+          "period_end",
+          "issued_at",
+          "paid_at",
+          "payments"
+        ],
+        "title": "InvoiceDetail",
+        "type": "object"
+      },
+      "InvoiceList": {
+        "additionalProperties": false,
+        "properties": {
+          "items": {
+            "items": {
+              "$ref": "#/components/schemas/InvoiceView"
+            },
+            "title": "Items",
+            "type": "array"
+          }
+        },
+        "required": [
+          "items"
+        ],
+        "title": "InvoiceList",
+        "type": "object"
+      },
+      "InvoiceView": {
+        "additionalProperties": false,
+        "properties": {
+          "amount": {
+            "title": "Amount",
+            "type": "string"
+          },
+          "currency": {
+            "const": "IDR",
+            "title": "Currency",
+            "type": "string"
+          },
+          "invoice_id": {
+            "format": "uuid",
+            "title": "Invoice Id",
+            "type": "string"
+          },
+          "issued_at": {
+            "format": "date-time",
+            "title": "Issued At",
+            "type": "string"
+          },
+          "paid_at": {
+            "anyOf": [
+              {
+                "format": "date-time",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Paid At"
+          },
+          "period_end": {
+            "format": "date-time",
+            "title": "Period End",
+            "type": "string"
+          },
+          "period_start": {
+            "format": "date-time",
+            "title": "Period Start",
+            "type": "string"
+          },
+          "plan_id": {
+            "format": "uuid",
+            "title": "Plan Id",
+            "type": "string"
+          },
+          "plan_version": {
+            "title": "Plan Version",
+            "type": "integer"
+          },
+          "provider": {
+            "title": "Provider",
+            "type": "string"
+          },
+          "provider_invoice_id": {
+            "title": "Provider Invoice Id",
+            "type": "string"
+          },
+          "status": {
+            "enum": [
+              "OPEN",
+              "PAID",
+              "VOID"
+            ],
+            "title": "Status",
+            "type": "string"
+          },
+          "subscription_id": {
+            "format": "uuid",
+            "title": "Subscription Id",
+            "type": "string"
+          }
+        },
+        "required": [
+          "invoice_id",
+          "subscription_id",
+          "provider",
+          "provider_invoice_id",
+          "amount",
+          "currency",
+          "status",
+          "plan_id",
+          "plan_version",
+          "period_start",
+          "period_end",
+          "issued_at",
+          "paid_at"
+        ],
+        "title": "InvoiceView",
         "type": "object"
       },
       "IsolationAuditRequest": {
@@ -3314,6 +5365,76 @@
         "title": "JobTimingInfo",
         "type": "object"
       },
+      "LimitCheckRequest": {
+        "additionalProperties": false,
+        "properties": {
+          "metric_code": {
+            "const": "AI_REQUEST",
+            "default": "AI_REQUEST",
+            "title": "Metric Code",
+            "type": "string"
+          },
+          "quantity": {
+            "default": 1,
+            "maximum": 1000000000,
+            "minimum": 1,
+            "title": "Quantity",
+            "type": "integer"
+          }
+        },
+        "title": "LimitCheckRequest",
+        "type": "object"
+      },
+      "LimitDecision": {
+        "additionalProperties": false,
+        "properties": {
+          "decision": {
+            "enum": [
+              "ALLOWED",
+              "REJECTED"
+            ],
+            "title": "Decision",
+            "type": "string"
+          },
+          "plans": {
+            "items": {
+              "$ref": "#/components/schemas/SubscriptionOffer"
+            },
+            "title": "Plans",
+            "type": "array"
+          },
+          "quota": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/QuotaView"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "reason": {
+            "enum": [
+              "",
+              "NO_ACTIVE_SUBSCRIPTION",
+              "ENTITLEMENT_DISABLED",
+              "UNSUPPORTED_RESET_POLICY",
+              "QUOTA_EXHAUSTED",
+              "INVALID_QUANTITY"
+            ],
+            "title": "Reason",
+            "type": "string"
+          }
+        },
+        "required": [
+          "decision",
+          "reason",
+          "quota",
+          "plans"
+        ],
+        "title": "LimitDecision",
+        "type": "object"
+      },
       "Link": {
         "additionalProperties": false,
         "properties": {
@@ -3459,6 +5580,27 @@
         "title": "LoginResponse",
         "type": "object"
       },
+      "MarkNotificationReadRequest": {
+        "additionalProperties": false,
+        "properties": {
+          "expected_version": {
+            "minimum": 1,
+            "title": "Expected Version",
+            "type": "integer"
+          },
+          "notification_id": {
+            "format": "uuid",
+            "title": "Notification Id",
+            "type": "string"
+          }
+        },
+        "required": [
+          "notification_id",
+          "expected_version"
+        ],
+        "title": "MarkNotificationReadRequest",
+        "type": "object"
+      },
       "MeResponse": {
         "properties": {
           "data": {
@@ -3474,6 +5616,75 @@
           "request_id"
         ],
         "title": "MeResponse",
+        "type": "object"
+      },
+      "NewAccessRequestBody": {
+        "properties": {
+          "reason": {
+            "maxLength": 500,
+            "minLength": 1,
+            "title": "Reason",
+            "type": "string"
+          },
+          "subject_user_id": {
+            "maxLength": 64,
+            "minLength": 1,
+            "title": "Subject User Id",
+            "type": "string"
+          },
+          "tenant_id": {
+            "maxLength": 64,
+            "minLength": 1,
+            "title": "Tenant Id",
+            "type": "string"
+          },
+          "ticket_id": {
+            "maxLength": 64,
+            "minLength": 1,
+            "title": "Ticket Id",
+            "type": "string"
+          }
+        },
+        "required": [
+          "tenant_id",
+          "subject_user_id",
+          "ticket_id",
+          "reason"
+        ],
+        "title": "NewAccessRequestBody",
+        "type": "object"
+      },
+      "NewAccessRequestData": {
+        "properties": {
+          "grant_id": {
+            "title": "Grant Id",
+            "type": "string"
+          },
+          "owner_approved": {
+            "title": "Owner Approved",
+            "type": "boolean"
+          },
+          "replayed": {
+            "default": false,
+            "title": "Replayed",
+            "type": "boolean"
+          },
+          "request_id": {
+            "title": "Request Id",
+            "type": "string"
+          },
+          "status": {
+            "title": "Status",
+            "type": "string"
+          }
+        },
+        "required": [
+          "grant_id",
+          "request_id",
+          "status",
+          "owner_approved"
+        ],
+        "title": "NewAccessRequestData",
         "type": "object"
       },
       "NotificationItemData": {
@@ -3578,6 +5789,65 @@
         "title": "NotificationItemData",
         "type": "object"
       },
+      "NotificationListData": {
+        "properties": {
+          "items": {
+            "items": {
+              "$ref": "#/components/schemas/NotificationItemData"
+            },
+            "title": "Items",
+            "type": "array"
+          },
+          "limit": {
+            "title": "Limit",
+            "type": "integer"
+          },
+          "offset": {
+            "title": "Offset",
+            "type": "integer"
+          },
+          "tenant_id": {
+            "format": "uuid",
+            "title": "Tenant Id",
+            "type": "string"
+          },
+          "total": {
+            "title": "Total",
+            "type": "integer"
+          },
+          "unread_count": {
+            "title": "Unread Count",
+            "type": "integer"
+          }
+        },
+        "required": [
+          "tenant_id",
+          "items",
+          "total",
+          "unread_count",
+          "limit",
+          "offset"
+        ],
+        "title": "NotificationListData",
+        "type": "object"
+      },
+      "NotificationListResponse": {
+        "properties": {
+          "data": {
+            "$ref": "#/components/schemas/NotificationListData"
+          },
+          "request_id": {
+            "title": "Request Id",
+            "type": "string"
+          }
+        },
+        "required": [
+          "data",
+          "request_id"
+        ],
+        "title": "NotificationListResponse",
+        "type": "object"
+      },
       "NotificationPreferenceItemData": {
         "properties": {
           "category": {
@@ -3617,6 +5887,34 @@
           "updated_at"
         ],
         "title": "NotificationPreferenceItemData",
+        "type": "object"
+      },
+      "NotificationPreferenceItemInput": {
+        "additionalProperties": false,
+        "properties": {
+          "category": {
+            "maxLength": 48,
+            "minLength": 1,
+            "title": "Category",
+            "type": "string"
+          },
+          "channel": {
+            "maxLength": 32,
+            "minLength": 1,
+            "title": "Channel",
+            "type": "string"
+          },
+          "enabled": {
+            "title": "Enabled",
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "category",
+          "channel",
+          "enabled"
+        ],
+        "title": "NotificationPreferenceItemInput",
         "type": "object"
       },
       "NotificationPreferencesData": {
@@ -3702,6 +6000,69 @@
           "request_id"
         ],
         "title": "NotificationPreferencesResponse",
+        "type": "object"
+      },
+      "NotificationReadData": {
+        "properties": {
+          "changed": {
+            "title": "Changed",
+            "type": "boolean"
+          },
+          "correlation_id": {
+            "title": "Correlation Id",
+            "type": "string"
+          },
+          "event_name": {
+            "title": "Event Name",
+            "type": "string"
+          },
+          "notification": {
+            "$ref": "#/components/schemas/NotificationItemData"
+          },
+          "replayed": {
+            "default": false,
+            "title": "Replayed",
+            "type": "boolean"
+          },
+          "status": {
+            "enum": [
+              "unread",
+              "read"
+            ],
+            "title": "Status",
+            "type": "string"
+          },
+          "unread_count": {
+            "title": "Unread Count",
+            "type": "integer"
+          }
+        },
+        "required": [
+          "notification",
+          "unread_count",
+          "status",
+          "event_name",
+          "correlation_id",
+          "changed"
+        ],
+        "title": "NotificationReadData",
+        "type": "object"
+      },
+      "NotificationReadResponse": {
+        "properties": {
+          "data": {
+            "$ref": "#/components/schemas/NotificationReadData"
+          },
+          "request_id": {
+            "title": "Request Id",
+            "type": "string"
+          }
+        },
+        "required": [
+          "data",
+          "request_id"
+        ],
+        "title": "NotificationReadResponse",
         "type": "object"
       },
       "NotificationRequestLookupData": {
@@ -3841,6 +6202,59 @@
           "request_id"
         ],
         "title": "OnboardingResponse",
+        "type": "object"
+      },
+      "OpenSupportRequestBody": {
+        "properties": {
+          "attachments": {
+            "items": {
+              "$ref": "#/components/schemas/AttachmentInput"
+            },
+            "maxItems": 5,
+            "title": "Attachments",
+            "type": "array"
+          },
+          "category": {
+            "$ref": "#/components/schemas/SupportCategory"
+          },
+          "description": {
+            "maxLength": 5000,
+            "minLength": 1,
+            "title": "Description",
+            "type": "string"
+          },
+          "incident_code": {
+            "maxLength": 64,
+            "minLength": 4,
+            "title": "Incident Code",
+            "type": "string"
+          },
+          "subject": {
+            "maxLength": 200,
+            "minLength": 1,
+            "title": "Subject",
+            "type": "string"
+          },
+          "support_access_reason": {
+            "anyOf": [
+              {
+                "maxLength": 500,
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Support Access Reason"
+          }
+        },
+        "required": [
+          "incident_code",
+          "category",
+          "subject",
+          "description"
+        ],
+        "title": "OpenSupportRequestBody",
         "type": "object"
       },
       "OwnershipConflictItem": {
@@ -4082,6 +6496,80 @@
           "request_id"
         ],
         "title": "PasswordResetResponse",
+        "type": "object"
+      },
+      "PaymentList": {
+        "additionalProperties": false,
+        "properties": {
+          "items": {
+            "items": {
+              "$ref": "#/components/schemas/PaymentView"
+            },
+            "title": "Items",
+            "type": "array"
+          }
+        },
+        "required": [
+          "items"
+        ],
+        "title": "PaymentList",
+        "type": "object"
+      },
+      "PaymentView": {
+        "additionalProperties": false,
+        "properties": {
+          "amount": {
+            "title": "Amount",
+            "type": "string"
+          },
+          "currency": {
+            "const": "IDR",
+            "title": "Currency",
+            "type": "string"
+          },
+          "invoice_id": {
+            "format": "uuid",
+            "title": "Invoice Id",
+            "type": "string"
+          },
+          "payment_id": {
+            "format": "uuid",
+            "title": "Payment Id",
+            "type": "string"
+          },
+          "provider": {
+            "title": "Provider",
+            "type": "string"
+          },
+          "provider_payment_id": {
+            "title": "Provider Payment Id",
+            "type": "string"
+          },
+          "recorded_at": {
+            "format": "date-time",
+            "title": "Recorded At",
+            "type": "string"
+          },
+          "status": {
+            "enum": [
+              "VERIFIED",
+              "REJECTED"
+            ],
+            "title": "Status",
+            "type": "string"
+          }
+        },
+        "required": [
+          "payment_id",
+          "invoice_id",
+          "provider",
+          "provider_payment_id",
+          "amount",
+          "currency",
+          "status",
+          "recorded_at"
+        ],
+        "title": "PaymentView",
         "type": "object"
       },
       "Plan": {
@@ -4501,6 +6989,67 @@
         "title": "PlanStrategy",
         "type": "object"
       },
+      "PolicyMutationData": {
+        "properties": {
+          "correlation_id": {
+            "title": "Correlation Id",
+            "type": "string"
+          },
+          "event_name": {
+            "title": "Event Name",
+            "type": "string"
+          },
+          "policy": {
+            "$ref": "#/components/schemas/PolicySummaryData"
+          },
+          "previous_active_version_id": {
+            "anyOf": [
+              {
+                "format": "uuid",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Previous Active Version Id"
+          },
+          "replayed": {
+            "default": false,
+            "title": "Replayed",
+            "type": "boolean"
+          },
+          "revision": {
+            "$ref": "#/components/schemas/PolicyVersionData"
+          }
+        },
+        "required": [
+          "policy",
+          "revision",
+          "previous_active_version_id",
+          "event_name",
+          "correlation_id"
+        ],
+        "title": "PolicyMutationData",
+        "type": "object"
+      },
+      "PolicyMutationResponse": {
+        "properties": {
+          "data": {
+            "$ref": "#/components/schemas/PolicyMutationData"
+          },
+          "request_id": {
+            "title": "Request Id",
+            "type": "string"
+          }
+        },
+        "required": [
+          "data",
+          "request_id"
+        ],
+        "title": "PolicyMutationResponse",
+        "type": "object"
+      },
       "PolicyRequestLookupData": {
         "properties": {
           "found": {
@@ -4799,6 +7348,85 @@
         "title": "PostExpense",
         "type": "object"
       },
+      "PreviewImport": {
+        "additionalProperties": false,
+        "properties": {
+          "connection_id": {
+            "anyOf": [
+              {
+                "format": "uuid",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Connection Id"
+          },
+          "correlation_id": {
+            "anyOf": [
+              {
+                "maxLength": 128,
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Correlation Id"
+          },
+          "expected_version": {
+            "anyOf": [
+              {
+                "minimum": 1,
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Expected Version"
+          },
+          "mapping": {
+            "additionalProperties": {
+              "type": "string"
+            },
+            "minProperties": 1,
+            "title": "Mapping",
+            "type": "object"
+          },
+          "rows": {
+            "items": {
+              "additionalProperties": true,
+              "type": "object"
+            },
+            "maxItems": 1000,
+            "minItems": 1,
+            "title": "Rows",
+            "type": "array"
+          },
+          "source_name": {
+            "maxLength": 200,
+            "minLength": 1,
+            "title": "Source Name",
+            "type": "string"
+          },
+          "workspace_slug": {
+            "maxLength": 100,
+            "minLength": 1,
+            "title": "Workspace Slug",
+            "type": "string"
+          }
+        },
+        "required": [
+          "workspace_slug",
+          "source_name",
+          "mapping",
+          "rows"
+        ],
+        "title": "PreviewImport",
+        "type": "object"
+      },
       "Propose": {
         "additionalProperties": false,
         "properties": {
@@ -4956,6 +7584,62 @@
           "unit_price"
         ],
         "title": "PurchaseItemInput",
+        "type": "object"
+      },
+      "QuotaOverview": {
+        "additionalProperties": false,
+        "properties": {
+          "calculated_at": {
+            "format": "date-time",
+            "title": "Calculated At",
+            "type": "string"
+          },
+          "plan": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/Plan"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "quota": {
+            "items": {
+              "$ref": "#/components/schemas/QuotaView"
+            },
+            "title": "Quota",
+            "type": "array"
+          },
+          "scheduled": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/SubscriptionView"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "subscription": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/SubscriptionView"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          }
+        },
+        "required": [
+          "subscription",
+          "plan",
+          "quota",
+          "scheduled",
+          "calculated_at"
+        ],
+        "title": "QuotaOverview",
         "type": "object"
       },
       "QuotaView": {
@@ -5413,6 +8097,83 @@
         "title": "RecordReturnInput",
         "type": "object"
       },
+      "RedactTicketBody": {
+        "properties": {
+          "redacted_summary": {
+            "maxLength": 5000,
+            "minLength": 1,
+            "title": "Redacted Summary",
+            "type": "string"
+          },
+          "targets": {
+            "default": [
+              "description",
+              "attachments"
+            ],
+            "items": {
+              "enum": [
+                "description",
+                "attachments"
+              ],
+              "type": "string"
+            },
+            "minItems": 1,
+            "title": "Targets",
+            "type": "array"
+          }
+        },
+        "required": [
+          "redacted_summary"
+        ],
+        "title": "RedactTicketBody",
+        "type": "object"
+      },
+      "RedactionData": {
+        "properties": {
+          "event": {
+            "title": "Event",
+            "type": "string"
+          },
+          "redacted_summary": {
+            "title": "Redacted Summary",
+            "type": "string"
+          },
+          "replayed": {
+            "default": false,
+            "title": "Replayed",
+            "type": "boolean"
+          },
+          "status": {
+            "title": "Status",
+            "type": "string"
+          },
+          "targets": {
+            "items": {
+              "type": "string"
+            },
+            "title": "Targets",
+            "type": "array"
+          },
+          "ticket_id": {
+            "title": "Ticket Id",
+            "type": "string"
+          },
+          "version": {
+            "title": "Version",
+            "type": "integer"
+          }
+        },
+        "required": [
+          "ticket_id",
+          "status",
+          "version",
+          "redacted_summary",
+          "targets",
+          "event"
+        ],
+        "title": "RedactionData",
+        "type": "object"
+      },
       "RegisterCustomer": {
         "additionalProperties": false,
         "properties": {
@@ -5558,6 +8319,41 @@
           "workspace_slug"
         ],
         "title": "ReleaseReservationInput",
+        "type": "object"
+      },
+      "RequestRevisionInput": {
+        "additionalProperties": false,
+        "properties": {
+          "expected_version": {
+            "minimum": 1,
+            "title": "Expected Version",
+            "type": "integer"
+          },
+          "payload_hash": {
+            "maxLength": 64,
+            "minLength": 64,
+            "title": "Payload Hash",
+            "type": "string"
+          },
+          "payload_version": {
+            "minimum": 1,
+            "title": "Payload Version",
+            "type": "integer"
+          },
+          "reason": {
+            "maxLength": 500,
+            "minLength": 3,
+            "title": "Reason",
+            "type": "string"
+          }
+        },
+        "required": [
+          "expected_version",
+          "payload_version",
+          "payload_hash",
+          "reason"
+        ],
+        "title": "RequestRevisionInput",
         "type": "object"
       },
       "ReservationView": {
@@ -5794,6 +8590,34 @@
         "title": "ReturnItemInput",
         "type": "object"
       },
+      "ReviewAccessRequestBody": {
+        "properties": {
+          "expires_at": {
+            "format": "date-time",
+            "title": "Expires At",
+            "type": "string"
+          },
+          "grant_id": {
+            "maxLength": 64,
+            "minLength": 1,
+            "title": "Grant Id",
+            "type": "string"
+          },
+          "reason": {
+            "maxLength": 500,
+            "minLength": 1,
+            "title": "Reason",
+            "type": "string"
+          }
+        },
+        "required": [
+          "grant_id",
+          "reason",
+          "expires_at"
+        ],
+        "title": "ReviewAccessRequestBody",
+        "type": "object"
+      },
       "ReviewHypothesisInput": {
         "additionalProperties": false,
         "properties": {
@@ -6026,6 +8850,56 @@
           "expected_version"
         ],
         "title": "RevokeConsentRequest",
+        "type": "object"
+      },
+      "RevokeGrantBody": {
+        "properties": {
+          "request_id": {
+            "maxLength": 64,
+            "minLength": 1,
+            "title": "Request Id",
+            "type": "string"
+          }
+        },
+        "required": [
+          "request_id"
+        ],
+        "title": "RevokeGrantBody",
+        "type": "object"
+      },
+      "RevokeGrantData": {
+        "properties": {
+          "event": {
+            "title": "Event",
+            "type": "string"
+          },
+          "grant_id": {
+            "title": "Grant Id",
+            "type": "string"
+          },
+          "replayed": {
+            "default": false,
+            "title": "Replayed",
+            "type": "boolean"
+          },
+          "revoked_at": {
+            "format": "date-time",
+            "title": "Revoked At",
+            "type": "string"
+          },
+          "status": {
+            "const": "revoked",
+            "title": "Status",
+            "type": "string"
+          }
+        },
+        "required": [
+          "grant_id",
+          "status",
+          "revoked_at",
+          "event"
+        ],
+        "title": "RevokeGrantData",
         "type": "object"
       },
       "RevokeInput": {
@@ -6754,6 +9628,343 @@
           "updated_at"
         ],
         "title": "SubscriptionView",
+        "type": "object"
+      },
+      "SupportCategory": {
+        "enum": [
+          "account",
+          "billing",
+          "bug",
+          "data",
+          "other"
+        ],
+        "title": "SupportCategory",
+        "type": "string"
+      },
+      "SupportMessageData": {
+        "properties": {
+          "attachments": {
+            "items": {
+              "type": "string"
+            },
+            "title": "Attachments",
+            "type": "array"
+          },
+          "author_role": {
+            "enum": [
+              "USER",
+              "ADMIN"
+            ],
+            "title": "Author Role",
+            "type": "string"
+          },
+          "author_user_id": {
+            "title": "Author User Id",
+            "type": "string"
+          },
+          "body": {
+            "title": "Body",
+            "type": "string"
+          },
+          "created_at": {
+            "format": "date-time",
+            "title": "Created At",
+            "type": "string"
+          },
+          "message_id": {
+            "title": "Message Id",
+            "type": "string"
+          }
+        },
+        "required": [
+          "message_id",
+          "author_role",
+          "author_user_id",
+          "body",
+          "attachments",
+          "created_at"
+        ],
+        "title": "SupportMessageData",
+        "type": "object"
+      },
+      "SupportRequestData": {
+        "properties": {
+          "category": {
+            "title": "Category",
+            "type": "string"
+          },
+          "created_at": {
+            "format": "date-time",
+            "title": "Created At",
+            "type": "string"
+          },
+          "event": {
+            "title": "Event",
+            "type": "string"
+          },
+          "incident_code": {
+            "title": "Incident Code",
+            "type": "string"
+          },
+          "opened_at": {
+            "anyOf": [
+              {
+                "format": "date-time",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Opened At"
+          },
+          "replayed": {
+            "default": false,
+            "title": "Replayed",
+            "type": "boolean"
+          },
+          "request_id": {
+            "title": "Request Id",
+            "type": "string"
+          },
+          "status": {
+            "title": "Status",
+            "type": "string"
+          },
+          "subject": {
+            "title": "Subject",
+            "type": "string"
+          },
+          "ticket_id": {
+            "title": "Ticket Id",
+            "type": "string"
+          },
+          "tracking_number": {
+            "title": "Tracking Number",
+            "type": "string"
+          },
+          "version": {
+            "title": "Version",
+            "type": "integer"
+          }
+        },
+        "required": [
+          "request_id",
+          "ticket_id",
+          "tracking_number",
+          "incident_code",
+          "category",
+          "status",
+          "subject",
+          "version",
+          "opened_at",
+          "created_at",
+          "event"
+        ],
+        "title": "SupportRequestData",
+        "type": "object"
+      },
+      "SupportRequestListData": {
+        "properties": {
+          "items": {
+            "items": {
+              "$ref": "#/components/schemas/SupportRequestListItem"
+            },
+            "title": "Items",
+            "type": "array"
+          },
+          "total": {
+            "title": "Total",
+            "type": "integer"
+          }
+        },
+        "required": [
+          "items",
+          "total"
+        ],
+        "title": "SupportRequestListData",
+        "type": "object"
+      },
+      "SupportRequestListItem": {
+        "properties": {
+          "category": {
+            "title": "Category",
+            "type": "string"
+          },
+          "created_at": {
+            "format": "date-time",
+            "title": "Created At",
+            "type": "string"
+          },
+          "incident_code": {
+            "title": "Incident Code",
+            "type": "string"
+          },
+          "message_count": {
+            "title": "Message Count",
+            "type": "integer"
+          },
+          "opened_at": {
+            "anyOf": [
+              {
+                "format": "date-time",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Opened At"
+          },
+          "redacted": {
+            "title": "Redacted",
+            "type": "boolean"
+          },
+          "request_id": {
+            "title": "Request Id",
+            "type": "string"
+          },
+          "status": {
+            "title": "Status",
+            "type": "string"
+          },
+          "subject": {
+            "title": "Subject",
+            "type": "string"
+          },
+          "ticket_id": {
+            "title": "Ticket Id",
+            "type": "string"
+          },
+          "tracking_number": {
+            "title": "Tracking Number",
+            "type": "string"
+          },
+          "version": {
+            "title": "Version",
+            "type": "integer"
+          }
+        },
+        "required": [
+          "request_id",
+          "ticket_id",
+          "tracking_number",
+          "incident_code",
+          "category",
+          "status",
+          "subject",
+          "version",
+          "opened_at",
+          "created_at",
+          "message_count",
+          "redacted"
+        ],
+        "title": "SupportRequestListItem",
+        "type": "object"
+      },
+      "SupportTicketDetailData": {
+        "properties": {
+          "category": {
+            "title": "Category",
+            "type": "string"
+          },
+          "closed_at": {
+            "anyOf": [
+              {
+                "format": "date-time",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Closed At"
+          },
+          "created_at": {
+            "format": "date-time",
+            "title": "Created At",
+            "type": "string"
+          },
+          "description": {
+            "title": "Description",
+            "type": "string"
+          },
+          "incident_code": {
+            "title": "Incident Code",
+            "type": "string"
+          },
+          "messages": {
+            "items": {
+              "$ref": "#/components/schemas/SupportMessageData"
+            },
+            "title": "Messages",
+            "type": "array"
+          },
+          "opened_at": {
+            "anyOf": [
+              {
+                "format": "date-time",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Opened At"
+          },
+          "redacted_summary": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Redacted Summary"
+          },
+          "request_id": {
+            "title": "Request Id",
+            "type": "string"
+          },
+          "status": {
+            "title": "Status",
+            "type": "string"
+          },
+          "subject": {
+            "title": "Subject",
+            "type": "string"
+          },
+          "ticket_id": {
+            "title": "Ticket Id",
+            "type": "string"
+          },
+          "tracking_number": {
+            "title": "Tracking Number",
+            "type": "string"
+          },
+          "version": {
+            "title": "Version",
+            "type": "integer"
+          }
+        },
+        "required": [
+          "request_id",
+          "ticket_id",
+          "tracking_number",
+          "incident_code",
+          "category",
+          "status",
+          "subject",
+          "description",
+          "redacted_summary",
+          "version",
+          "opened_at",
+          "closed_at",
+          "created_at",
+          "messages"
+        ],
+        "title": "SupportTicketDetailData",
         "type": "object"
       },
       "TeamActivityItem": {
@@ -7626,6 +10837,72 @@
         "title": "TeamRoleUpdateResponse",
         "type": "object"
       },
+      "TicketReplyBody": {
+        "properties": {
+          "attachments": {
+            "items": {
+              "$ref": "#/components/schemas/AttachmentInput"
+            },
+            "maxItems": 5,
+            "title": "Attachments",
+            "type": "array"
+          },
+          "body": {
+            "maxLength": 5000,
+            "minLength": 1,
+            "title": "Body",
+            "type": "string"
+          }
+        },
+        "required": [
+          "body"
+        ],
+        "title": "TicketReplyBody",
+        "type": "object"
+      },
+      "TicketReplyData": {
+        "properties": {
+          "author_role": {
+            "title": "Author Role",
+            "type": "string"
+          },
+          "event": {
+            "title": "Event",
+            "type": "string"
+          },
+          "message_id": {
+            "title": "Message Id",
+            "type": "string"
+          },
+          "replayed": {
+            "default": false,
+            "title": "Replayed",
+            "type": "boolean"
+          },
+          "status": {
+            "title": "Status",
+            "type": "string"
+          },
+          "ticket_id": {
+            "title": "Ticket Id",
+            "type": "string"
+          },
+          "version": {
+            "title": "Version",
+            "type": "integer"
+          }
+        },
+        "required": [
+          "ticket_id",
+          "message_id",
+          "author_role",
+          "status",
+          "version",
+          "event"
+        ],
+        "title": "TicketReplyData",
+        "type": "object"
+      },
       "TransferStock": {
         "additionalProperties": false,
         "properties": {
@@ -7738,6 +11015,37 @@
         "title": "UpdateCustomerContactInput",
         "type": "object"
       },
+      "UpdateNotificationPreferencesRequest": {
+        "additionalProperties": false,
+        "properties": {
+          "expected_version": {
+            "anyOf": [
+              {
+                "minimum": 1,
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Expected Version"
+          },
+          "preferences": {
+            "items": {
+              "$ref": "#/components/schemas/NotificationPreferenceItemInput"
+            },
+            "maxItems": 20,
+            "minItems": 1,
+            "title": "Preferences",
+            "type": "array"
+          }
+        },
+        "required": [
+          "preferences"
+        ],
+        "title": "UpdateNotificationPreferencesRequest",
+        "type": "object"
+      },
       "UsageRecordView": {
         "additionalProperties": false,
         "properties": {
@@ -7826,6 +11134,25 @@
           "type"
         ],
         "title": "ValidationError",
+        "type": "object"
+      },
+      "WebhookResult": {
+        "additionalProperties": false,
+        "properties": {
+          "status": {
+            "enum": [
+              "applied",
+              "duplicate",
+              "ignored"
+            ],
+            "title": "Status",
+            "type": "string"
+          }
+        },
+        "required": [
+          "status"
+        ],
+        "title": "WebhookResult",
         "type": "object"
       },
       "WorkspaceArchiveData": {
@@ -8399,6 +11726,81 @@
   },
   "openapi": "3.1.0",
   "paths": {
+    "/api/v1/accounts": {
+      "post": {
+        "operationId": "change_account_api_v1_accounts_post",
+        "parameters": [
+          {
+            "in": "query",
+            "name": "user_id",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "title": "User Id",
+              "type": "string"
+            }
+          },
+          {
+            "in": "query",
+            "name": "action",
+            "required": true,
+            "schema": {
+              "enum": [
+                "suspend",
+                "restore"
+              ],
+              "title": "Action",
+              "type": "string"
+            }
+          },
+          {
+            "in": "header",
+            "name": "Idempotency-Key",
+            "required": true,
+            "schema": {
+              "title": "Idempotency-Key",
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/AccountMutationBody"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Envelope_AccountMutationData_"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Change Account",
+        "tags": [
+          "platform commands"
+        ]
+      }
+    },
     "/api/v1/action-center/requests": {
       "post": {
         "operationId": "propose_api_v1_action_center_requests_post",
@@ -8528,6 +11930,901 @@
         "summary": "Cancel",
         "tags": [
           "workspace"
+        ]
+      }
+    },
+    "/api/v1/adjustments": {
+      "post": {
+        "operationId": "create_adjustment_api_v1_adjustments_post",
+        "parameters": [
+          {
+            "in": "header",
+            "name": "Idempotency-Key",
+            "required": true,
+            "schema": {
+              "title": "Idempotency-Key",
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/AdjustmentBody"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Envelope_AdjustmentData_"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Create Adjustment",
+        "tags": [
+          "platform commands"
+        ]
+      }
+    },
+    "/api/v1/admin/accounts": {
+      "get": {
+        "operationId": "list_accounts_api_v1_admin_accounts_get",
+        "parameters": [
+          {
+            "in": "query",
+            "name": "limit",
+            "required": false,
+            "schema": {
+              "default": 50,
+              "maximum": 100,
+              "minimum": 1,
+              "title": "Limit",
+              "type": "integer"
+            }
+          },
+          {
+            "in": "query",
+            "name": "offset",
+            "required": false,
+            "schema": {
+              "default": 0,
+              "minimum": 0,
+              "title": "Offset",
+              "type": "integer"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Envelope_AccountListData_"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Daftar akun platform tanpa isi bisnis",
+        "tags": [
+          "administration"
+        ]
+      }
+    },
+    "/api/v1/admin/accounts/{user_id}/restore": {
+      "post": {
+        "operationId": "restore_account_api_v1_admin_accounts__user_id__restore_post",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "user_id",
+            "required": true,
+            "schema": {
+              "title": "User Id",
+              "type": "string"
+            }
+          },
+          {
+            "in": "header",
+            "name": "Idempotency-Key",
+            "required": true,
+            "schema": {
+              "title": "Idempotency-Key",
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/AccountMutationBody"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Envelope_AccountMutationData_"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Pulihkan akun yang ditangguhkan; pemulihan tercatat",
+        "tags": [
+          "administration"
+        ]
+      }
+    },
+    "/api/v1/admin/accounts/{user_id}/suspend": {
+      "post": {
+        "operationId": "suspend_account_api_v1_admin_accounts__user_id__suspend_post",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "user_id",
+            "required": true,
+            "schema": {
+              "title": "User Id",
+              "type": "string"
+            }
+          },
+          {
+            "in": "header",
+            "name": "Idempotency-Key",
+            "required": true,
+            "schema": {
+              "title": "Idempotency-Key",
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/AccountMutationBody"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Envelope_AccountMutationData_"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Tangguhkan akun; sesi dicabut dan tercatat tanpa akses isi bisnis",
+        "tags": [
+          "administration"
+        ]
+      }
+    },
+    "/api/v1/admin/actions": {
+      "get": {
+        "operationId": "list_admin_actions_api_v1_admin_actions_get",
+        "parameters": [
+          {
+            "in": "query",
+            "name": "limit",
+            "required": false,
+            "schema": {
+              "default": 50,
+              "maximum": 100,
+              "minimum": 1,
+              "title": "Limit",
+              "type": "integer"
+            }
+          },
+          {
+            "in": "query",
+            "name": "offset",
+            "required": false,
+            "schema": {
+              "default": 0,
+              "minimum": 0,
+              "title": "Offset",
+              "type": "integer"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Envelope_AdminActionListData_"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Jejak audit tindakan administratif",
+        "tags": [
+          "administration"
+        ]
+      }
+    },
+    "/api/v1/admin/adjustments": {
+      "get": {
+        "operationId": "list_adjustments_api_v1_admin_adjustments_get",
+        "parameters": [
+          {
+            "in": "query",
+            "name": "limit",
+            "required": false,
+            "schema": {
+              "default": 50,
+              "maximum": 100,
+              "minimum": 1,
+              "title": "Limit",
+              "type": "integer"
+            }
+          },
+          {
+            "in": "query",
+            "name": "offset",
+            "required": false,
+            "schema": {
+              "default": 0,
+              "minimum": 0,
+              "title": "Offset",
+              "type": "integer"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Envelope_AdjustmentListData_"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Daftar koreksi langganan yang tercatat",
+        "tags": [
+          "administration"
+        ]
+      },
+      "post": {
+        "operationId": "create_adjustment_api_v1_admin_adjustments_post",
+        "parameters": [
+          {
+            "in": "header",
+            "name": "Idempotency-Key",
+            "required": true,
+            "schema": {
+              "title": "Idempotency-Key",
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/AdjustmentBody"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Envelope_AdjustmentData_"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Koreksi langganan; menyimpan alasan, nilai sebelum dan sesudah serta pelaku",
+        "tags": [
+          "administration"
+        ]
+      }
+    },
+    "/api/v1/admin/requests": {
+      "get": {
+        "operationId": "list_access_requests_api_v1_admin_requests_get",
+        "parameters": [
+          {
+            "in": "query",
+            "name": "status",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "maxLength": 16,
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Status"
+            }
+          },
+          {
+            "in": "query",
+            "name": "limit",
+            "required": false,
+            "schema": {
+              "default": 50,
+              "maximum": 100,
+              "minimum": 1,
+              "title": "Limit",
+              "type": "integer"
+            }
+          },
+          {
+            "in": "query",
+            "name": "offset",
+            "required": false,
+            "schema": {
+              "default": 0,
+              "minimum": 0,
+              "title": "Offset",
+              "type": "integer"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Envelope_GrantListData_"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Daftar permintaan akses dukungan terbatas",
+        "tags": [
+          "administration"
+        ]
+      },
+      "post": {
+        "operationId": "review_access_request_api_v1_admin_requests_post",
+        "parameters": [
+          {
+            "in": "header",
+            "name": "Idempotency-Key",
+            "required": true,
+            "schema": {
+              "title": "Idempotency-Key",
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ReviewAccessRequestBody"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Envelope_AccessReviewData_"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Tinjau permintaan akses dukungan terbatas; audit memuat alasan dan masa berlaku",
+        "tags": [
+          "administration"
+        ]
+      }
+    },
+    "/api/v1/admin/requests/new": {
+      "post": {
+        "operationId": "create_access_request_api_v1_admin_requests_new_post",
+        "parameters": [
+          {
+            "in": "header",
+            "name": "Idempotency-Key",
+            "required": true,
+            "schema": {
+              "title": "Idempotency-Key",
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/NewAccessRequestBody"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Envelope_NewAccessRequestData_"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Catat permintaan akses dukungan terbatas baru tanpa persetujuan pemilik",
+        "tags": [
+          "administration"
+        ]
+      }
+    },
+    "/api/v1/admin/support-grants": {
+      "get": {
+        "operationId": "list_active_support_grants_api_v1_admin_support_grants_get",
+        "parameters": [
+          {
+            "in": "query",
+            "name": "limit",
+            "required": false,
+            "schema": {
+              "default": 50,
+              "maximum": 100,
+              "minimum": 1,
+              "title": "Limit",
+              "type": "integer"
+            }
+          },
+          {
+            "in": "query",
+            "name": "offset",
+            "required": false,
+            "schema": {
+              "default": 0,
+              "minimum": 0,
+              "title": "Offset",
+              "type": "integer"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Envelope_GrantListData_"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Daftar grant aktif milik ADMIN yang sedang berjalan",
+        "tags": [
+          "administration"
+        ]
+      }
+    },
+    "/api/v1/admin/support-grants/{grant_id}/revoke": {
+      "post": {
+        "operationId": "revoke_support_grant_api_v1_admin_support_grants__grant_id__revoke_post",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "grant_id",
+            "required": true,
+            "schema": {
+              "title": "Grant Id",
+              "type": "string"
+            }
+          },
+          {
+            "in": "header",
+            "name": "Idempotency-Key",
+            "required": true,
+            "schema": {
+              "title": "Idempotency-Key",
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/RevokeGrantBody"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Envelope_RevokeGrantData_"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Cabut akses dukungan sementara; setiap penggunaan dapat diaudit",
+        "tags": [
+          "administration"
+        ]
+      }
+    },
+    "/api/v1/admin/tickets": {
+      "get": {
+        "operationId": "admin_list_tickets_api_v1_admin_tickets_get",
+        "parameters": [
+          {
+            "in": "query",
+            "name": "limit",
+            "required": false,
+            "schema": {
+              "default": 50,
+              "maximum": 100,
+              "minimum": 1,
+              "title": "Limit",
+              "type": "integer"
+            }
+          },
+          {
+            "in": "query",
+            "name": "offset",
+            "required": false,
+            "schema": {
+              "default": 0,
+              "minimum": 0,
+              "title": "Offset",
+              "type": "integer"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Envelope_AdminTicketListData_"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Daftar tiket pada tenant dengan grant aktif untuk ADMIN",
+        "tags": [
+          "support"
+        ]
+      }
+    },
+    "/api/v1/admin/tickets/{ticket_id}": {
+      "get": {
+        "operationId": "admin_get_ticket_api_v1_admin_tickets__ticket_id__get",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "ticket_id",
+            "required": true,
+            "schema": {
+              "title": "Ticket Id",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Envelope_AdminTicketDetailData_"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Rincian tiket sebagai ADMIN melalui akses terbatas",
+        "tags": [
+          "support"
+        ]
+      }
+    },
+    "/api/v1/admin/tickets/{ticket_id}/replies": {
+      "post": {
+        "operationId": "admin_reply_ticket_api_v1_admin_tickets__ticket_id__replies_post",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "ticket_id",
+            "required": true,
+            "schema": {
+              "title": "Ticket Id",
+              "type": "string"
+            }
+          },
+          {
+            "in": "header",
+            "name": "Idempotency-Key",
+            "required": true,
+            "schema": {
+              "title": "Idempotency-Key",
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/TicketReplyBody"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Envelope_TicketReplyData_"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Balas tiket USER sebagai ADMIN; lampiran disaring dari rahasia",
+        "tags": [
+          "support"
+        ]
+      }
+    },
+    "/api/v1/administration/requests": {
+      "post": {
+        "operationId": "review_access_request_api_v1_administration_requests_post",
+        "parameters": [
+          {
+            "in": "header",
+            "name": "Idempotency-Key",
+            "required": true,
+            "schema": {
+              "title": "Idempotency-Key",
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ReviewAccessRequestBody"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Envelope_AccessReviewData_"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Review Access Request",
+        "tags": [
+          "platform commands"
         ]
       }
     },
@@ -8852,7 +13149,7 @@
     },
     "/api/v1/approval/requests": {
       "post": {
-        "operationId": "approve_api_v1_approval_requests_post",
+        "operationId": "decide_approval_api_v1_approval_requests_post",
         "parameters": [
           {
             "in": "header",
@@ -8868,7 +13165,7 @@
           "content": {
             "application/json": {
               "schema": {
-                "$ref": "#/components/schemas/ApproveDecision"
+                "$ref": "#/components/schemas/DecideApprovalRequest"
               }
             }
           },
@@ -8879,20 +13176,11 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "$ref": "#/components/schemas/Response"
+                  "$ref": "#/components/schemas/ApprovalMutationResponse"
                 }
               }
             },
             "description": "Successful Response"
-          },
-          "401": {
-            "description": "Sign in with a live session"
-          },
-          "403": {
-            "description": "Workspace or object access denied"
-          },
-          "409": {
-            "description": "Stale evidence, invalid transition or idempotency conflict"
           },
           "422": {
             "content": {
@@ -8905,9 +13193,10 @@
             "description": "Validation Error"
           }
         },
-        "summary": "Approve",
+        "summary": "Confirm or reject a proposed action bound to payload hash and version",
         "tags": [
-          "workspace"
+          "approval",
+          "approval"
         ]
       }
     },
@@ -8956,7 +13245,7 @@
     },
     "/api/v1/approvals/{approval_id}/revision": {
       "post": {
-        "operationId": "revise_api_v1_approvals__approval_id__revision_post",
+        "operationId": "request_approval_revision_api_v1_approvals__approval_id__revision_post",
         "parameters": [
           {
             "in": "path",
@@ -8982,7 +13271,7 @@
           "content": {
             "application/json": {
               "schema": {
-                "$ref": "#/components/schemas/RevisionInput"
+                "$ref": "#/components/schemas/RequestRevisionInput"
               }
             }
           },
@@ -8993,20 +13282,11 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "$ref": "#/components/schemas/Response"
+                  "$ref": "#/components/schemas/ApprovalMutationResponse"
                 }
               }
             },
             "description": "Successful Response"
-          },
-          "401": {
-            "description": "Sign in with a live session"
-          },
-          "403": {
-            "description": "Workspace or object access denied"
-          },
-          "409": {
-            "description": "Stale evidence, invalid transition or idempotency conflict"
           },
           "422": {
             "content": {
@@ -9019,9 +13299,10 @@
             "description": "Validation Error"
           }
         },
-        "summary": "Revise",
+        "summary": "Request revision for an unsuitable approval proposal without execution",
         "tags": [
-          "decisions"
+          "approval",
+          "approval"
         ]
       }
     },
@@ -9521,7 +13802,7 @@
     },
     "/api/v1/automation-policy/requests": {
       "post": {
-        "operationId": "set_policy_api_v1_automation_policy_requests_post",
+        "operationId": "create_policy_request_api_v1_automation_policy_requests_post",
         "parameters": [
           {
             "in": "header",
@@ -9537,7 +13818,7 @@
           "content": {
             "application/json": {
               "schema": {
-                "$ref": "#/components/schemas/SetPolicy"
+                "$ref": "#/components/schemas/CreatePolicyRequest"
               }
             }
           },
@@ -9548,20 +13829,11 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "$ref": "#/components/schemas/Response"
+                  "$ref": "#/components/schemas/PolicyMutationResponse"
                 }
               }
             },
             "description": "Successful Response"
-          },
-          "401": {
-            "description": "Sign in with a live session"
-          },
-          "403": {
-            "description": "Workspace or object access denied"
-          },
-          "409": {
-            "description": "Stale evidence, invalid transition or idempotency conflict"
           },
           "422": {
             "content": {
@@ -9574,9 +13846,10 @@
             "description": "Validation Error"
           }
         },
-        "summary": "Set Policy",
+        "summary": "Create a spending approval limit policy revision",
         "tags": [
-          "workspace"
+          "automation-policy",
+          "automation-policy"
         ]
       }
     },
@@ -9676,7 +13949,7 @@
     },
     "/api/v1/automation/policies/{policy_id}/activate": {
       "post": {
-        "operationId": "activate_policy_api_v1_automation_policies__policy_id__activate_post",
+        "operationId": "activate_policy_revision_api_v1_automation_policies__policy_id__activate_post",
         "parameters": [
           {
             "in": "path",
@@ -9702,7 +13975,7 @@
           "content": {
             "application/json": {
               "schema": {
-                "$ref": "#/components/schemas/ActivatePolicyInput"
+                "$ref": "#/components/schemas/ActivatePolicyRevisionRequest"
               }
             }
           },
@@ -9713,20 +13986,11 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "$ref": "#/components/schemas/Response"
+                  "$ref": "#/components/schemas/PolicyMutationResponse"
                 }
               }
             },
             "description": "Successful Response"
-          },
-          "401": {
-            "description": "Sign in with a live session"
-          },
-          "403": {
-            "description": "Workspace or object access denied"
-          },
-          "409": {
-            "description": "Stale evidence, invalid transition or idempotency conflict"
           },
           "422": {
             "content": {
@@ -9739,9 +14003,134 @@
             "description": "Validation Error"
           }
         },
-        "summary": "Activate Policy",
+        "summary": "Activate an existing draft or paused automation policy revision",
         "tags": [
-          "decisions"
+          "automation-policy",
+          "automation-policy"
+        ]
+      }
+    },
+    "/api/v1/billing/limits": {
+      "post": {
+        "operationId": "billing_limits_api_v1_billing_limits_post",
+        "parameters": [
+          {
+            "in": "header",
+            "name": "Idempotency-Key",
+            "required": true,
+            "schema": {
+              "pattern": "^\\S{1,200}$",
+              "title": "Idempotency-Key",
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/LimitCheckRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/BillingResponse_LimitDecision_"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Billing Limits",
+        "tags": [
+          "billing"
+        ]
+      }
+    },
+    "/api/v1/billing/quota": {
+      "get": {
+        "operationId": "billing_quota_api_v1_billing_quota_get",
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/BillingResponse_QuotaOverview_"
+                }
+              }
+            },
+            "description": "Successful Response"
+          }
+        },
+        "summary": "Billing Quota",
+        "tags": [
+          "billing"
+        ]
+      }
+    },
+    "/api/v1/billing/requests": {
+      "post": {
+        "operationId": "billing_request_api_v1_billing_requests_post",
+        "parameters": [
+          {
+            "in": "header",
+            "name": "Idempotency-Key",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "pattern": "^\\S{1,200}$",
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Idempotency-Key"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/BillingResponse_CalculatedRequest_"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Billing Request",
+        "tags": [
+          "billing"
         ]
       }
     },
@@ -10846,6 +15235,68 @@
         ]
       }
     },
+    "/api/v1/documents/{document_id}/corrections": {
+      "post": {
+        "operationId": "correct_receipt_api_v1_documents__document_id__corrections_post",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "document_id",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "title": "Document Id",
+              "type": "string"
+            }
+          },
+          {
+            "in": "header",
+            "name": "Idempotency-Key",
+            "required": true,
+            "schema": {
+              "title": "Idempotency-Key",
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/CorrectionInput"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Response"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Correct Receipt",
+        "tags": [
+          "multimodal"
+        ]
+      }
+    },
     "/api/v1/execution/requests": {
       "post": {
         "operationId": "execute_api_v1_execution_requests_post",
@@ -11224,6 +15675,316 @@
         ]
       }
     },
+    "/api/v1/import-sync": {
+      "get": {
+        "operationId": "imports_api_v1_import_sync_get",
+        "parameters": [
+          {
+            "in": "query",
+            "name": "workspace_slug",
+            "required": true,
+            "schema": {
+              "title": "Workspace Slug",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Response"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "401": {
+            "description": "Sign in with a live session"
+          },
+          "403": {
+            "description": "Workspace or object access denied"
+          },
+          "409": {
+            "description": "Stale evidence, invalid transition or idempotency conflict"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Imports",
+        "tags": [
+          "import-sync",
+          "import-sync"
+        ]
+      }
+    },
+    "/api/v1/import-sync/requests": {
+      "post": {
+        "operationId": "preview_api_v1_import_sync_requests_post",
+        "parameters": [
+          {
+            "in": "header",
+            "name": "Idempotency-Key",
+            "required": true,
+            "schema": {
+              "title": "Idempotency-Key",
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/PreviewImport"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Response"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "401": {
+            "description": "Sign in with a live session"
+          },
+          "403": {
+            "description": "Workspace or object access denied"
+          },
+          "409": {
+            "description": "Stale evidence, invalid transition or idempotency conflict"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Preview",
+        "tags": [
+          "import-sync",
+          "import-sync"
+        ]
+      }
+    },
+    "/api/v1/import-sync/requests/{import_id}": {
+      "get": {
+        "operationId": "import_preview_api_v1_import_sync_requests__import_id__get",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "import_id",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "title": "Import Id",
+              "type": "string"
+            }
+          },
+          {
+            "in": "query",
+            "name": "workspace_slug",
+            "required": true,
+            "schema": {
+              "title": "Workspace Slug",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Response"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "401": {
+            "description": "Sign in with a live session"
+          },
+          "403": {
+            "description": "Workspace or object access denied"
+          },
+          "409": {
+            "description": "Stale evidence, invalid transition or idempotency conflict"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Import Preview",
+        "tags": [
+          "import-sync",
+          "import-sync"
+        ]
+      }
+    },
+    "/api/v1/imports/{import_id}": {
+      "get": {
+        "operationId": "import_detail_api_v1_imports__import_id__get",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "import_id",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "title": "Import Id",
+              "type": "string"
+            }
+          },
+          {
+            "in": "query",
+            "name": "workspace_slug",
+            "required": true,
+            "schema": {
+              "title": "Workspace Slug",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Response"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "401": {
+            "description": "Sign in with a live session"
+          },
+          "403": {
+            "description": "Workspace or object access denied"
+          },
+          "409": {
+            "description": "Stale evidence, invalid transition or idempotency conflict"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Import Detail",
+        "tags": [
+          "import-sync",
+          "import-sync"
+        ]
+      }
+    },
+    "/api/v1/imports/{import_id}/confirm": {
+      "post": {
+        "operationId": "confirm_api_v1_imports__import_id__confirm_post",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "import_id",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "title": "Import Id",
+              "type": "string"
+            }
+          },
+          {
+            "in": "header",
+            "name": "Idempotency-Key",
+            "required": true,
+            "schema": {
+              "title": "Idempotency-Key",
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ConfirmImportInput"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Response"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "401": {
+            "description": "Sign in with a live session"
+          },
+          "403": {
+            "description": "Workspace or object access denied"
+          },
+          "409": {
+            "description": "Stale evidence, invalid transition or idempotency conflict"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Confirm",
+        "tags": [
+          "import-sync",
+          "import-sync"
+        ]
+      }
+    },
     "/api/v1/inbox/requests": {
       "post": {
         "operationId": "link_conversation_api_v1_inbox_requests_post",
@@ -11333,6 +16094,346 @@
         "summary": "Get Insights",
         "tags": [
           "insights"
+        ]
+      }
+    },
+    "/api/v1/integrations": {
+      "get": {
+        "operationId": "connections_api_v1_integrations_get",
+        "parameters": [
+          {
+            "in": "query",
+            "name": "workspace_slug",
+            "required": true,
+            "schema": {
+              "title": "Workspace Slug",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Response"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "401": {
+            "description": "Sign in with a live session"
+          },
+          "403": {
+            "description": "Workspace or object access denied"
+          },
+          "409": {
+            "description": "Stale evidence, invalid transition or idempotency conflict"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Connections",
+        "tags": [
+          "integrations",
+          "integrations"
+        ]
+      }
+    },
+    "/api/v1/integrations/providers": {
+      "get": {
+        "operationId": "providers_api_v1_integrations_providers_get",
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Response"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "401": {
+            "description": "Sign in with a live session"
+          },
+          "403": {
+            "description": "Workspace or object access denied"
+          },
+          "409": {
+            "description": "Stale evidence, invalid transition or idempotency conflict"
+          }
+        },
+        "summary": "Providers",
+        "tags": [
+          "integrations",
+          "integrations"
+        ]
+      }
+    },
+    "/api/v1/integrations/requests": {
+      "post": {
+        "operationId": "connect_api_v1_integrations_requests_post",
+        "parameters": [
+          {
+            "in": "header",
+            "name": "Idempotency-Key",
+            "required": true,
+            "schema": {
+              "title": "Idempotency-Key",
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ConnectIntegration"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Response"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "401": {
+            "description": "Sign in with a live session"
+          },
+          "403": {
+            "description": "Workspace or object access denied"
+          },
+          "409": {
+            "description": "Stale evidence, invalid transition or idempotency conflict"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Connect",
+        "tags": [
+          "integrations",
+          "integrations"
+        ]
+      }
+    },
+    "/api/v1/integrations/requests/{request_id}": {
+      "get": {
+        "operationId": "request_lookup_api_v1_integrations_requests__request_id__get",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "request_id",
+            "required": true,
+            "schema": {
+              "title": "Request Id",
+              "type": "string"
+            }
+          },
+          {
+            "in": "query",
+            "name": "workspace_slug",
+            "required": true,
+            "schema": {
+              "title": "Workspace Slug",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Response"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "401": {
+            "description": "Sign in with a live session"
+          },
+          "403": {
+            "description": "Workspace or object access denied"
+          },
+          "409": {
+            "description": "Stale evidence, invalid transition or idempotency conflict"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Request Lookup",
+        "tags": [
+          "integrations",
+          "integrations"
+        ]
+      }
+    },
+    "/api/v1/integrations/{integration_id}": {
+      "get": {
+        "operationId": "connection_detail_api_v1_integrations__integration_id__get",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "integration_id",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "title": "Integration Id",
+              "type": "string"
+            }
+          },
+          {
+            "in": "query",
+            "name": "workspace_slug",
+            "required": true,
+            "schema": {
+              "title": "Workspace Slug",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Response"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "401": {
+            "description": "Sign in with a live session"
+          },
+          "403": {
+            "description": "Workspace or object access denied"
+          },
+          "409": {
+            "description": "Stale evidence, invalid transition or idempotency conflict"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Connection Detail",
+        "tags": [
+          "integrations",
+          "integrations"
+        ]
+      }
+    },
+    "/api/v1/integrations/{integration_id}/disconnect": {
+      "post": {
+        "operationId": "disconnect_api_v1_integrations__integration_id__disconnect_post",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "integration_id",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "title": "Integration Id",
+              "type": "string"
+            }
+          },
+          {
+            "in": "header",
+            "name": "Idempotency-Key",
+            "required": true,
+            "schema": {
+              "title": "Idempotency-Key",
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/DisconnectIntegrationInput"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Response"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "401": {
+            "description": "Sign in with a live session"
+          },
+          "403": {
+            "description": "Workspace or object access denied"
+          },
+          "409": {
+            "description": "Stale evidence, invalid transition or idempotency conflict"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Disconnect",
+        "tags": [
+          "integrations",
+          "integrations"
         ]
       }
     },
@@ -12745,9 +17846,9 @@
         ]
       }
     },
-    "/api/v1/notifications": {
+    "/api/v1/multimodal": {
       "get": {
-        "operationId": "list_notifications_api_v1_notifications_get",
+        "operationId": "recent_receipts_api_v1_multimodal_get",
         "parameters": [
           {
             "in": "query",
@@ -12770,14 +17871,57 @@
             },
             "description": "Successful Response"
           },
-          "401": {
-            "description": "Sign in with a live session"
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Recent Receipts",
+        "tags": [
+          "multimodal"
+        ]
+      }
+    },
+    "/api/v1/multimodal/requests": {
+      "post": {
+        "operationId": "preview_receipt_api_v1_multimodal_requests_post",
+        "parameters": [
+          {
+            "in": "header",
+            "name": "Idempotency-Key",
+            "required": true,
+            "schema": {
+              "title": "Idempotency-Key",
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "multipart/form-data": {
+              "schema": {
+                "$ref": "#/components/schemas/Body_preview_receipt_api_v1_multimodal_requests_post"
+              }
+            }
           },
-          "403": {
-            "description": "Workspace or object access denied"
-          },
-          "409": {
-            "description": "Stale evidence, invalid transition or idempotency conflict"
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Response"
+                }
+              }
+            },
+            "description": "Successful Response"
           },
           "422": {
             "content": {
@@ -12790,9 +17934,100 @@
             "description": "Validation Error"
           }
         },
-        "summary": "List Notifications",
+        "summary": "Preview Receipt",
         "tags": [
-          "workspace"
+          "multimodal"
+        ]
+      }
+    },
+    "/api/v1/notifications": {
+      "get": {
+        "operationId": "list_notifications_api_v1_notifications_get",
+        "parameters": [
+          {
+            "in": "query",
+            "name": "status",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "maxLength": 16,
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Status"
+            }
+          },
+          {
+            "in": "query",
+            "name": "category",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "maxLength": 48,
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Category"
+            }
+          },
+          {
+            "in": "query",
+            "name": "limit",
+            "required": false,
+            "schema": {
+              "default": 20,
+              "maximum": 100,
+              "minimum": 1,
+              "title": "Limit",
+              "type": "integer"
+            }
+          },
+          {
+            "in": "query",
+            "name": "offset",
+            "required": false,
+            "schema": {
+              "default": 0,
+              "minimum": 0,
+              "title": "Offset",
+              "type": "integer"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/NotificationListResponse"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "List paginated notifications for the active account",
+        "tags": [
+          "notifications",
+          "notifications"
         ]
       }
     },
@@ -12818,7 +18053,7 @@
         ]
       },
       "post": {
-        "operationId": "save_notification_preferences_api_v1_notifications_preferences_post",
+        "operationId": "update_notification_preferences_api_v1_notifications_preferences_post",
         "parameters": [
           {
             "in": "header",
@@ -12834,7 +18069,7 @@
           "content": {
             "application/json": {
               "schema": {
-                "$ref": "#/components/schemas/SetNoticePreferences"
+                "$ref": "#/components/schemas/UpdateNotificationPreferencesRequest"
               }
             }
           },
@@ -12845,20 +18080,11 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "$ref": "#/components/schemas/Response"
+                  "$ref": "#/components/schemas/NotificationPreferencesResponse"
                 }
               }
             },
             "description": "Successful Response"
-          },
-          "401": {
-            "description": "Sign in with a live session"
-          },
-          "403": {
-            "description": "Workspace or object access denied"
-          },
-          "409": {
-            "description": "Stale evidence, invalid transition or idempotency conflict"
           },
           "422": {
             "content": {
@@ -12871,15 +18097,16 @@
             "description": "Validation Error"
           }
         },
-        "summary": "Save Notification Preferences",
+        "summary": "Update per-user notification preferences per category and channel",
         "tags": [
-          "workspace"
+          "notifications",
+          "notifications"
         ]
       }
     },
     "/api/v1/notifications/requests": {
       "post": {
-        "operationId": "mark_notification_api_v1_notifications_requests_post",
+        "operationId": "mark_notification_read_api_v1_notifications_requests_post",
         "parameters": [
           {
             "in": "header",
@@ -12895,7 +18122,7 @@
           "content": {
             "application/json": {
               "schema": {
-                "$ref": "#/components/schemas/ReadNotice"
+                "$ref": "#/components/schemas/MarkNotificationReadRequest"
               }
             }
           },
@@ -12906,20 +18133,11 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "$ref": "#/components/schemas/Response"
+                  "$ref": "#/components/schemas/NotificationReadResponse"
                 }
               }
             },
             "description": "Successful Response"
-          },
-          "401": {
-            "description": "Sign in with a live session"
-          },
-          "403": {
-            "description": "Workspace or object access denied"
-          },
-          "409": {
-            "description": "Stale evidence, invalid transition or idempotency conflict"
           },
           "422": {
             "content": {
@@ -12932,9 +18150,10 @@
             "description": "Validation Error"
           }
         },
-        "summary": "Mark Notification",
+        "summary": "Mark a notification owned by the active account as read",
         "tags": [
-          "workspace"
+          "notifications",
+          "notifications"
         ]
       }
     },
@@ -13569,6 +18788,216 @@
         "summary": "Record Outcome Feedback",
         "tags": [
           "insights"
+        ]
+      }
+    },
+    "/api/v1/payments": {
+      "get": {
+        "operationId": "list_payments_api_v1_payments_get",
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/BillingResponse_PaymentList_"
+                }
+              }
+            },
+            "description": "Successful Response"
+          }
+        },
+        "summary": "List Payments",
+        "tags": [
+          "payments"
+        ]
+      },
+      "post": {
+        "operationId": "checkout_api_v1_payments_post",
+        "parameters": [
+          {
+            "in": "header",
+            "name": "Idempotency-Key",
+            "required": true,
+            "schema": {
+              "pattern": "^\\S{1,200}$",
+              "title": "Idempotency-Key",
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/CheckoutRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/BillingResponse_CheckoutResult_"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Checkout",
+        "tags": [
+          "platform commands"
+        ]
+      }
+    },
+    "/api/v1/payments/checkout": {
+      "post": {
+        "operationId": "checkout_api_v1_payments_checkout_post",
+        "parameters": [
+          {
+            "in": "header",
+            "name": "Idempotency-Key",
+            "required": true,
+            "schema": {
+              "pattern": "^\\S{1,200}$",
+              "title": "Idempotency-Key",
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/CheckoutRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/BillingResponse_CheckoutResult_"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Checkout",
+        "tags": [
+          "payments"
+        ]
+      }
+    },
+    "/api/v1/payments/invoices": {
+      "get": {
+        "operationId": "list_invoices_api_v1_payments_invoices_get",
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/BillingResponse_InvoiceList_"
+                }
+              }
+            },
+            "description": "Successful Response"
+          }
+        },
+        "summary": "List Invoices",
+        "tags": [
+          "payments"
+        ]
+      }
+    },
+    "/api/v1/payments/invoices/{invoice_id}": {
+      "get": {
+        "operationId": "invoice_detail_api_v1_payments_invoices__invoice_id__get",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "invoice_id",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "title": "Invoice Id",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/BillingResponse_InvoiceDetail_"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Invoice Detail",
+        "tags": [
+          "payments"
+        ]
+      }
+    },
+    "/api/v1/payments/webhook": {
+      "post": {
+        "operationId": "payment_webhook_api_v1_payments_webhook_post",
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/BillingResponse_WebhookResult_"
+                }
+              }
+            },
+            "description": "Successful Response"
+          }
+        },
+        "summary": "Payment Webhook",
+        "tags": [
+          "payments"
         ]
       }
     },
@@ -15170,6 +20599,267 @@
         ]
       }
     },
+    "/api/v1/support/access-requests": {
+      "post": {
+        "operationId": "create_access_request_api_v1_support_access_requests_post",
+        "parameters": [
+          {
+            "in": "header",
+            "name": "Idempotency-Key",
+            "required": true,
+            "schema": {
+              "title": "Idempotency-Key",
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/AccessRequestBody"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Envelope_AccessRequestData_"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Ajukan permintaan akses dukungan terbatas untuk tiket sendiri",
+        "tags": [
+          "support"
+        ]
+      }
+    },
+    "/api/v1/support/requests": {
+      "get": {
+        "operationId": "list_support_requests_api_v1_support_requests_get",
+        "parameters": [
+          {
+            "in": "query",
+            "name": "limit",
+            "required": false,
+            "schema": {
+              "default": 50,
+              "maximum": 100,
+              "minimum": 1,
+              "title": "Limit",
+              "type": "integer"
+            }
+          },
+          {
+            "in": "query",
+            "name": "offset",
+            "required": false,
+            "schema": {
+              "default": 0,
+              "minimum": 0,
+              "title": "Offset",
+              "type": "integer"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Envelope_SupportRequestListData_"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Daftar tiket dukungan milik USER",
+        "tags": [
+          "support"
+        ]
+      },
+      "post": {
+        "operationId": "open_support_request_api_v1_support_requests_post",
+        "parameters": [
+          {
+            "in": "header",
+            "name": "Idempotency-Key",
+            "required": true,
+            "schema": {
+              "title": "Idempotency-Key",
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/OpenSupportRequestBody"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Envelope_SupportRequestData_"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Buka tiket dukungan dengan kode insiden",
+        "tags": [
+          "support"
+        ]
+      }
+    },
+    "/api/v1/support/requests/{request_id}": {
+      "get": {
+        "operationId": "get_support_request_api_v1_support_requests__request_id__get",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "request_id",
+            "required": true,
+            "schema": {
+              "title": "Request Id",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Envelope_SupportTicketDetailData_"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Rincian tiket dan balasan; hanya pembuka tiket yang dapat membaca",
+        "tags": [
+          "support"
+        ]
+      }
+    },
+    "/api/v1/support/tickets/{ticket_id}/redactions": {
+      "post": {
+        "operationId": "redact_support_ticket_api_v1_support_tickets__ticket_id__redactions_post",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "ticket_id",
+            "required": true,
+            "schema": {
+              "title": "Ticket Id",
+              "type": "string"
+            }
+          },
+          {
+            "in": "header",
+            "name": "Idempotency-Key",
+            "required": true,
+            "schema": {
+              "title": "Idempotency-Key",
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/RedactTicketBody"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Envelope_RedactionData_"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Simpan ringkasan tersunting tanpa kredensial atau token",
+        "tags": [
+          "support"
+        ]
+      }
+    },
     "/api/v1/system/ready": {
       "get": {
         "description": "Check if required infrastructure is ready.\n\nVerifies PostgreSQL and Redis connectivity.",
@@ -15827,6 +21517,68 @@
         ]
       }
     },
+    "/api/v1/tickets": {
+      "post": {
+        "operationId": "reply_to_ticket_api_v1_tickets_post",
+        "parameters": [
+          {
+            "in": "query",
+            "name": "ticket_id",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "title": "Ticket Id",
+              "type": "string"
+            }
+          },
+          {
+            "in": "header",
+            "name": "Idempotency-Key",
+            "required": true,
+            "schema": {
+              "title": "Idempotency-Key",
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/TicketReplyBody"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Envelope_TicketReplyData_"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Reply To Ticket",
+        "tags": [
+          "platform commands"
+        ]
+      }
+    },
     "/api/v1/usage": {
       "post": {
         "operationId": "reserve_usage_api_v1_usage_post",
@@ -15930,6 +21682,443 @@
         "summary": "Finish Usage",
         "tags": [
           "usage"
+        ]
+      }
+    },
+    "/api/v1/workspace/approval/requests": {
+      "post": {
+        "operationId": "approve_api_v1_workspace_approval_requests_post",
+        "parameters": [
+          {
+            "in": "header",
+            "name": "Idempotency-Key",
+            "required": true,
+            "schema": {
+              "title": "Idempotency-Key",
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ApproveDecision"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Response"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "401": {
+            "description": "Sign in with a live session"
+          },
+          "403": {
+            "description": "Workspace or object access denied"
+          },
+          "409": {
+            "description": "Stale evidence, invalid transition or idempotency conflict"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Approve",
+        "tags": [
+          "workspace"
+        ]
+      }
+    },
+    "/api/v1/workspace/approvals/{approval_id}/revision": {
+      "post": {
+        "operationId": "revise_api_v1_workspace_approvals__approval_id__revision_post",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "approval_id",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "title": "Approval Id",
+              "type": "string"
+            }
+          },
+          {
+            "in": "header",
+            "name": "Idempotency-Key",
+            "required": true,
+            "schema": {
+              "title": "Idempotency-Key",
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/RevisionInput"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Response"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "401": {
+            "description": "Sign in with a live session"
+          },
+          "403": {
+            "description": "Workspace or object access denied"
+          },
+          "409": {
+            "description": "Stale evidence, invalid transition or idempotency conflict"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Revise",
+        "tags": [
+          "decisions"
+        ]
+      }
+    },
+    "/api/v1/workspace/automation-policy/requests": {
+      "post": {
+        "operationId": "set_policy_api_v1_workspace_automation_policy_requests_post",
+        "parameters": [
+          {
+            "in": "header",
+            "name": "Idempotency-Key",
+            "required": true,
+            "schema": {
+              "title": "Idempotency-Key",
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/SetPolicy"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Response"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "401": {
+            "description": "Sign in with a live session"
+          },
+          "403": {
+            "description": "Workspace or object access denied"
+          },
+          "409": {
+            "description": "Stale evidence, invalid transition or idempotency conflict"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Set Policy",
+        "tags": [
+          "workspace"
+        ]
+      }
+    },
+    "/api/v1/workspace/automation/policies/{policy_id}/activate": {
+      "post": {
+        "operationId": "activate_policy_api_v1_workspace_automation_policies__policy_id__activate_post",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "policy_id",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "title": "Policy Id",
+              "type": "string"
+            }
+          },
+          {
+            "in": "header",
+            "name": "Idempotency-Key",
+            "required": true,
+            "schema": {
+              "title": "Idempotency-Key",
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ActivatePolicyInput"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Response"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "401": {
+            "description": "Sign in with a live session"
+          },
+          "403": {
+            "description": "Workspace or object access denied"
+          },
+          "409": {
+            "description": "Stale evidence, invalid transition or idempotency conflict"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Activate Policy",
+        "tags": [
+          "decisions"
+        ]
+      }
+    },
+    "/api/v1/workspace/notifications": {
+      "get": {
+        "operationId": "list_notifications_api_v1_workspace_notifications_get",
+        "parameters": [
+          {
+            "in": "query",
+            "name": "workspace_slug",
+            "required": true,
+            "schema": {
+              "title": "Workspace Slug",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Response"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "401": {
+            "description": "Sign in with a live session"
+          },
+          "403": {
+            "description": "Workspace or object access denied"
+          },
+          "409": {
+            "description": "Stale evidence, invalid transition or idempotency conflict"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "List Notifications",
+        "tags": [
+          "workspace"
+        ]
+      }
+    },
+    "/api/v1/workspace/notifications/preferences": {
+      "post": {
+        "operationId": "save_notification_preferences_api_v1_workspace_notifications_preferences_post",
+        "parameters": [
+          {
+            "in": "header",
+            "name": "Idempotency-Key",
+            "required": true,
+            "schema": {
+              "title": "Idempotency-Key",
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/SetNoticePreferences"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Response"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "401": {
+            "description": "Sign in with a live session"
+          },
+          "403": {
+            "description": "Workspace or object access denied"
+          },
+          "409": {
+            "description": "Stale evidence, invalid transition or idempotency conflict"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Save Notification Preferences",
+        "tags": [
+          "workspace"
+        ]
+      }
+    },
+    "/api/v1/workspace/notifications/requests": {
+      "post": {
+        "operationId": "mark_notification_api_v1_workspace_notifications_requests_post",
+        "parameters": [
+          {
+            "in": "header",
+            "name": "Idempotency-Key",
+            "required": true,
+            "schema": {
+              "title": "Idempotency-Key",
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ReadNotice"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Response"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "401": {
+            "description": "Sign in with a live session"
+          },
+          "403": {
+            "description": "Workspace or object access denied"
+          },
+          "409": {
+            "description": "Stale evidence, invalid transition or idempotency conflict"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Mark Notification",
+        "tags": [
+          "workspace"
         ]
       }
     },

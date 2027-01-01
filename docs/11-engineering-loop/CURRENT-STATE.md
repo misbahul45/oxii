@@ -1,5 +1,7 @@
 # Status saat ini
 
+[Bukti D3](D3-EVIDENCE.md) mencakup 19 tugas aktif dalam peninjauan pada enam kelompok fitur.
+
 [Bukti D2](D2-EVIDENCE.md) mencakup 36 tugas aktif dalam peninjauan pada 16 kelompok fitur. TASK-INB-002 tetap dipensiunkan.
 
 Seluruh 21 tugas aktif D1 berada dalam peninjauan. [Bukti lokal D1](D1-EVIDENCE.md) merinci pengujian dan batas penerimaan.

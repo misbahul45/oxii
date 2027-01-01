@@ -1463,7 +1463,9 @@
       "K6-MED-001"
     ],
     "plan": "04-features/FG-25-multimodal/IMPLEMENTATION-PLAN.md",
-    "evidence": [],
+    "evidence": [
+      "11-engineering-loop/D3-EVIDENCE.md"
+    ],
     "dependencies": [
       "FG-04"
     ],
@@ -1476,7 +1478,7 @@
     ],
     "pic": "D3",
     "previous_pic": "D3",
-    "implementation_state": "PLANNED",
+    "implementation_state": "IN_REVIEW",
     "priority": "P0",
     "hard_dependencies": [
       "FG-04"
@@ -1496,7 +1498,15 @@
     "acceptance": "US-MED-001 diterima bila USER dapat mengunggah foto nota dan sistem membuktikan pratinjau menunggu konfirmasi tanpa pembukuan. Jika isi berkas berbeda dari tipe deklarasi, tidak ada efek parsial. Aktor/tenant tanpa izin ditolak; retry dengan ID sama tidak menggandakan efek.",
     "blockers": [
       "FG-04"
-    ]
+    ],
+    "local_verification": {
+      "status": "PARTIAL",
+      "tests": [
+        "apps/api/tests/integration/test_receipts.py",
+        "apps/api/tests/unit/test_d3_access.py"
+      ],
+      "report": "11-engineering-loop/D3-EVIDENCE.md"
+    }
   },
   {
     "id": "TASK-KNO-001",
@@ -1864,7 +1874,9 @@
       "K6-INT-001"
     ],
     "plan": "04-features/FG-31-integrations/IMPLEMENTATION-PLAN.md",
-    "evidence": [],
+    "evidence": [
+      "11-engineering-loop/D3-EVIDENCE.md"
+    ],
     "dependencies": [
       "FG-36"
     ],
@@ -1877,7 +1889,7 @@
     ],
     "pic": "D3",
     "previous_pic": "D1",
-    "implementation_state": "PLANNED",
+    "implementation_state": "IN_REVIEW",
     "priority": "P0",
     "hard_dependencies": [
       "FG-36"
@@ -1897,7 +1909,15 @@
     "acceptance": "US-INT-001 diterima bila USER dapat mengizinkan koneksi baca katalog dan sistem membuktikan koneksi mencatat cakupan dan waktu persetujuan. Jika penyedia meminta izin tulis, tidak ada efek parsial. Aktor/tenant tanpa izin ditolak; retry dengan ID sama tidak menggandakan efek.",
     "blockers": [
       "FG-36"
-    ]
+    ],
+    "local_verification": {
+      "status": "PARTIAL",
+      "tests": [
+        "apps/api/tests/integration/test_integrations.py",
+        "apps/api/tests/unit/test_d3_access.py"
+      ],
+      "report": "11-engineering-loop/D3-EVIDENCE.md"
+    }
   },
   {
     "id": "TASK-SYN-001",
@@ -1912,7 +1932,9 @@
       "K6-SYN-001"
     ],
     "plan": "04-features/FG-32-import-sync/IMPLEMENTATION-PLAN.md",
-    "evidence": [],
+    "evidence": [
+      "11-engineering-loop/D3-EVIDENCE.md"
+    ],
     "dependencies": [
       "FG-13"
     ],
@@ -1925,7 +1947,7 @@
     ],
     "pic": "D3",
     "previous_pic": "D1",
-    "implementation_state": "PLANNED",
+    "implementation_state": "IN_REVIEW",
     "priority": "P0",
     "hard_dependencies": [
       "FG-13"
@@ -1945,7 +1967,15 @@
     "acceptance": "US-SYN-001 diterima bila USER dapat memeriksa baris impor SKU dan sistem membuktikan pratinjau memisahkan konflik sebelum penerapan. Jika kolom SKU hilang, tidak ada efek parsial. Aktor/tenant tanpa izin ditolak; retry dengan ID sama tidak menggandakan efek.",
     "blockers": [
       "FG-13"
-    ]
+    ],
+    "local_verification": {
+      "status": "PARTIAL",
+      "tests": [
+        "apps/api/tests/integration/test_import_sync.py",
+        "apps/api/tests/unit/test_d3_access.py"
+      ],
+      "report": "11-engineering-loop/D3-EVIDENCE.md"
+    }
   },
   {
     "id": "TASK-TEM-001",
@@ -2177,7 +2207,9 @@
       "K6-BIL-001"
     ],
     "plan": "04-features/FG-37-billing/IMPLEMENTATION-PLAN.md",
-    "evidence": [],
+    "evidence": [
+      "11-engineering-loop/D3-EVIDENCE.md"
+    ],
     "dependencies": [
       "FG-04"
     ],
@@ -2190,7 +2222,7 @@
     ],
     "pic": "D3",
     "previous_pic": "D2",
-    "implementation_state": "PLANNED",
+    "implementation_state": "IN_REVIEW",
     "priority": "P0",
     "hard_dependencies": [
       "FG-04"
@@ -2210,7 +2242,15 @@
     "acceptance": "US-BIL-001 diterima bila USER dapat memeriksa konsumsi kuota bulanan dan sistem membuktikan sisa kuota memakai hak paket periode aktif. Jika periode langganan tumpang tindih, tidak ada efek parsial. Aktor/tenant tanpa izin ditolak; retry dengan ID sama tidak menggandakan efek.",
     "blockers": [
       "FG-04"
-    ]
+    ],
+    "local_verification": {
+      "status": "PARTIAL",
+      "tests": [
+        "apps/api/tests/integration/test_billing_payments.py",
+        "apps/api/tests/unit/test_d3_access.py"
+      ],
+      "report": "11-engineering-loop/D3-EVIDENCE.md"
+    }
   },
   {
     "id": "TASK-SUP-001",
@@ -2225,7 +2265,9 @@
       "K6-SUP-001"
     ],
     "plan": "04-features/FG-38-support/IMPLEMENTATION-PLAN.md",
-    "evidence": [],
+    "evidence": [
+      "11-engineering-loop/D3-EVIDENCE.md"
+    ],
     "dependencies": [
       "FG-36"
     ],
@@ -2238,7 +2280,7 @@
     ],
     "pic": "D3",
     "previous_pic": "D3",
-    "implementation_state": "PLANNED",
+    "implementation_state": "IN_REVIEW",
     "priority": "P0",
     "hard_dependencies": [
       "FG-36"
@@ -2258,7 +2300,15 @@
     "acceptance": "US-SUP-001 diterima bila USER dapat membuka tiket dengan kode insiden dan sistem membuktikan tiket memiliki nomor pelacakan tanpa akses otomatis ke data. Jika lampiran mengandung rahasia, tidak ada efek parsial. Aktor/tenant tanpa izin ditolak; retry dengan ID sama tidak menggandakan efek.",
     "blockers": [
       "FG-36"
-    ]
+    ],
+    "local_verification": {
+      "status": "PARTIAL",
+      "tests": [
+        "apps/api/tests/integration/test_support_flow.py",
+        "apps/api/tests/unit/test_d3_access.py"
+      ],
+      "report": "11-engineering-loop/D3-EVIDENCE.md"
+    }
   },
   {
     "id": "TASK-ADM-001",
@@ -2273,7 +2323,9 @@
       "K6-ADM-001"
     ],
     "plan": "04-features/FG-39-administration/IMPLEMENTATION-PLAN.md",
-    "evidence": [],
+    "evidence": [
+      "11-engineering-loop/D3-EVIDENCE.md"
+    ],
     "dependencies": [
       "FG-38"
     ],
@@ -2286,7 +2338,7 @@
     ],
     "pic": "D3",
     "previous_pic": "D3",
-    "implementation_state": "PLANNED",
+    "implementation_state": "IN_REVIEW",
     "priority": "P0",
     "hard_dependencies": [
       "FG-38"
@@ -2306,7 +2358,15 @@
     "acceptance": "US-ADM-001 diterima bila ADMIN dapat meninjau permintaan akses dukungan terbatas dan sistem membuktikan jejak audit memuat alasan dan masa berlaku akses. Jika persetujuan pemilik tidak ada, tidak ada efek parsial. Aktor/tenant tanpa izin ditolak; retry dengan ID sama tidak menggandakan efek.",
     "blockers": [
       "FG-38"
-    ]
+    ],
+    "local_verification": {
+      "status": "PARTIAL",
+      "tests": [
+        "apps/api/tests/integration/test_administration_flow.py",
+        "apps/api/tests/unit/test_d3_access.py"
+      ],
+      "report": "11-engineering-loop/D3-EVIDENCE.md"
+    }
   },
   {
     "id": "TASK-PUB-002",
@@ -3762,7 +3822,9 @@
       "K6-MED-002"
     ],
     "plan": "04-features/FG-25-multimodal/IMPLEMENTATION-PLAN.md",
-    "evidence": [],
+    "evidence": [
+      "11-engineering-loop/D3-EVIDENCE.md"
+    ],
     "dependencies": [
       "FG-04"
     ],
@@ -3775,7 +3837,7 @@
     ],
     "pic": "D3",
     "previous_pic": "D3",
-    "implementation_state": "PLANNED",
+    "implementation_state": "IN_REVIEW",
     "priority": "P0",
     "hard_dependencies": [
       "FG-04"
@@ -3795,7 +3857,15 @@
     "acceptance": "UF-MED-002 terpenuhi bila USER dapat memperbaiki hasil ekstraksi nota sebelum konfirmasi dan hasilnya koreksi tampil pada pratinjau sebelum disimpan. Jika berkas tidak terbaca atau keyakinan di bawah ambang, kondisi sebelumnya tetap utuh; retry tidak menggandakan efek.",
     "blockers": [
       "FG-04"
-    ]
+    ],
+    "local_verification": {
+      "status": "PARTIAL",
+      "tests": [
+        "apps/api/tests/integration/test_receipts.py",
+        "apps/api/tests/unit/test_d3_access.py"
+      ],
+      "report": "11-engineering-loop/D3-EVIDENCE.md"
+    }
   },
   {
     "id": "TASK-KNO-002",
@@ -4163,7 +4233,9 @@
       "K6-INT-002"
     ],
     "plan": "04-features/FG-31-integrations/IMPLEMENTATION-PLAN.md",
-    "evidence": [],
+    "evidence": [
+      "11-engineering-loop/D3-EVIDENCE.md"
+    ],
     "dependencies": [
       "FG-36"
     ],
@@ -4176,7 +4248,7 @@
     ],
     "pic": "D3",
     "previous_pic": "D1",
-    "implementation_state": "PLANNED",
+    "implementation_state": "IN_REVIEW",
     "priority": "P0",
     "hard_dependencies": [
       "FG-36"
@@ -4196,7 +4268,15 @@
     "acceptance": "UF-INT-002 terpenuhi bila USER dapat memutus koneksi penyedia eksternal dan hasilnya rujukan kredensial dicabut dan sinkronisasi berikutnya berhenti. Jika sinkronisasi aktif belum berhenti dengan aman, kondisi sebelumnya tetap utuh; retry tidak menggandakan efek.",
     "blockers": [
       "FG-36"
-    ]
+    ],
+    "local_verification": {
+      "status": "PARTIAL",
+      "tests": [
+        "apps/api/tests/integration/test_integrations.py",
+        "apps/api/tests/unit/test_d3_access.py"
+      ],
+      "report": "11-engineering-loop/D3-EVIDENCE.md"
+    }
   },
   {
     "id": "TASK-SYN-002",
@@ -4211,7 +4291,9 @@
       "K6-SYN-002"
     ],
     "plan": "04-features/FG-32-import-sync/IMPLEMENTATION-PLAN.md",
-    "evidence": [],
+    "evidence": [
+      "11-engineering-loop/D3-EVIDENCE.md"
+    ],
     "dependencies": [
       "FG-13"
     ],
@@ -4224,7 +4306,7 @@
     ],
     "pic": "D3",
     "previous_pic": "D1",
-    "implementation_state": "PLANNED",
+    "implementation_state": "IN_REVIEW",
     "priority": "P0",
     "hard_dependencies": [
       "FG-13"
@@ -4244,7 +4326,15 @@
     "acceptance": "UF-SYN-002 terpenuhi bila USER dapat mengonfirmasi impor sebagian setelah pratinjau dan hasilnya baris valid diterapkan dan baris gagal tetap tersedia untuk diperbaiki. Jika pemetaan berubah setelah pratinjau atau ada konflik duplikat, kondisi sebelumnya tetap utuh; retry tidak menggandakan efek.",
     "blockers": [
       "FG-13"
-    ]
+    ],
+    "local_verification": {
+      "status": "PARTIAL",
+      "tests": [
+        "apps/api/tests/integration/test_import_sync.py",
+        "apps/api/tests/unit/test_d3_access.py"
+      ],
+      "report": "11-engineering-loop/D3-EVIDENCE.md"
+    }
   },
   {
     "id": "TASK-TEM-002",
@@ -4476,7 +4566,9 @@
       "K6-BIL-002"
     ],
     "plan": "04-features/FG-37-billing/IMPLEMENTATION-PLAN.md",
-    "evidence": [],
+    "evidence": [
+      "11-engineering-loop/D3-EVIDENCE.md"
+    ],
     "dependencies": [
       "FG-04"
     ],
@@ -4489,7 +4581,7 @@
     ],
     "pic": "D3",
     "previous_pic": "D2",
-    "implementation_state": "PLANNED",
+    "implementation_state": "IN_REVIEW",
     "priority": "P0",
     "hard_dependencies": [
       "FG-04"
@@ -4509,7 +4601,15 @@
     "acceptance": "UF-BIL-002 terpenuhi bila USER dapat menangani kuota paket yang telah tercapai dan hasilnya aksi di atas kuota ditolak dengan informasi pemakaian dan pilihan paket. Jika meter periode atau hak paket tidak tersedia, kondisi sebelumnya tetap utuh; retry tidak menggandakan efek.",
     "blockers": [
       "FG-04"
-    ]
+    ],
+    "local_verification": {
+      "status": "PARTIAL",
+      "tests": [
+        "apps/api/tests/integration/test_billing_payments.py",
+        "apps/api/tests/unit/test_d3_access.py"
+      ],
+      "report": "11-engineering-loop/D3-EVIDENCE.md"
+    }
   },
   {
     "id": "TASK-SUP-002",
@@ -4524,7 +4624,9 @@
       "K6-SUP-002"
     ],
     "plan": "04-features/FG-38-support/IMPLEMENTATION-PLAN.md",
-    "evidence": [],
+    "evidence": [
+      "11-engineering-loop/D3-EVIDENCE.md"
+    ],
     "dependencies": [
       "FG-36"
     ],
@@ -4537,7 +4639,7 @@
     ],
     "pic": "D3",
     "previous_pic": "D3",
-    "implementation_state": "PLANNED",
+    "implementation_state": "IN_REVIEW",
     "priority": "P0",
     "hard_dependencies": [
       "FG-36"
@@ -4557,7 +4659,15 @@
     "acceptance": "UF-SUP-002 terpenuhi bila USER dapat menyunting rahasia dari tiket dukungan dan hasilnya tiket menyimpan ringkasan tersunting tanpa kredensial atau token. Jika rahasia masih ada di lampiran atau isi tiket, kondisi sebelumnya tetap utuh; retry tidak menggandakan efek.",
     "blockers": [
       "FG-36"
-    ]
+    ],
+    "local_verification": {
+      "status": "PARTIAL",
+      "tests": [
+        "apps/api/tests/integration/test_support_flow.py",
+        "apps/api/tests/unit/test_d3_access.py"
+      ],
+      "report": "11-engineering-loop/D3-EVIDENCE.md"
+    }
   },
   {
     "id": "TASK-ADM-002",
@@ -4572,7 +4682,9 @@
       "K6-ADM-002"
     ],
     "plan": "04-features/FG-39-administration/IMPLEMENTATION-PLAN.md",
-    "evidence": [],
+    "evidence": [
+      "11-engineering-loop/D3-EVIDENCE.md"
+    ],
     "dependencies": [
       "FG-38"
     ],
@@ -4585,7 +4697,7 @@
     ],
     "pic": "D3",
     "previous_pic": "D3",
-    "implementation_state": "PLANNED",
+    "implementation_state": "IN_REVIEW",
     "priority": "P0",
     "hard_dependencies": [
       "FG-38"
@@ -4605,7 +4717,15 @@
     "acceptance": "UF-ADM-002 terpenuhi bila ADMIN dapat mencabut akses dukungan sementara dan hasilnya akses berakhir dan setiap penggunaan dapat diaudit. Jika grant tidak cocok dengan permintaan atau sesi operator masih aktif, kondisi sebelumnya tetap utuh; retry tidak menggandakan efek.",
     "blockers": [
       "FG-38"
-    ]
+    ],
+    "local_verification": {
+      "status": "PARTIAL",
+      "tests": [
+        "apps/api/tests/integration/test_administration_flow.py",
+        "apps/api/tests/unit/test_d3_access.py"
+      ],
+      "report": "11-engineering-loop/D3-EVIDENCE.md"
+    }
   },
   {
     "id": "TASK-AUT-003",
@@ -5398,11 +5518,12 @@
     ],
     "plan": "04-features/FG-37-billing/IMPLEMENTATION-PLAN.md",
     "evidence": [
-      "04-features/FG-37-billing/TEST-PLAN.md#task-pln-001"
+      "04-features/FG-37-billing/TEST-PLAN.md#task-pln-001",
+      "11-engineering-loop/D3-EVIDENCE.md"
     ],
     "sprint": "SaaS",
     "previous_pic": null,
-    "implementation_state": "IN_PROGRESS",
+    "implementation_state": "IN_REVIEW",
     "priority": "P0",
     "dependencies": [
       "FG-04"
@@ -5423,7 +5544,15 @@
     "suggested_model": "mistral-5-0-flash",
     "reasoning_effort": "high",
     "acceptance": "Versi harga lama tetap dapat diaudit dan paket tidak mengubah peran",
-    "blockers": []
+    "blockers": [],
+    "local_verification": {
+      "status": "PARTIAL",
+      "tests": [
+        "apps/api/tests/integration/test_billing_plans.py",
+        "apps/api/tests/unit/test_d3_access.py"
+      ],
+      "report": "11-engineering-loop/D3-EVIDENCE.md"
+    }
   },
   {
     "id": "TASK-SUB-001",
@@ -5442,7 +5571,8 @@
       "04-features/FG-37-billing/DEPENDENCIES.md#dep-bil-001",
       "04-features/FG-37-billing/TEST-PLAN.md#task-sub-001",
       "API side implemented by PM per owner authorization: subscription periods with no-overlap invariant, idempotent trial provisioning, atomic usage reservations. The /billing page reads quota and starts trials through authenticated BFF routes. See docs/11-engineering-loop/PM-EVIDENCE-V4.md.",
-      "API and web implemented by PM per owner authorization: subscription lifecycle, atomic usage reservations, /billing user page with quota and trial start; retired-flow integration suite aligned to the 410 contract. See docs/11-engineering-loop/PM-EVIDENCE-V4.md."
+      "API and web implemented by PM per owner authorization: subscription lifecycle, atomic usage reservations, /billing user page with quota and trial start; retired-flow integration suite aligned to the 410 contract. See docs/11-engineering-loop/PM-EVIDENCE-V4.md.",
+      "11-engineering-loop/D3-EVIDENCE.md"
     ],
     "sprint": "SaaS",
     "previous_pic": null,
@@ -5467,7 +5597,15 @@
     "suggested_model": "mistral-large-4-0",
     "reasoning_effort": "high",
     "acceptance": "Periode aktif tidak bertumpuk dan perubahan paket berlaku pada waktu efektif",
-    "blockers": []
+    "blockers": [],
+    "local_verification": {
+      "status": "PARTIAL",
+      "tests": [
+        "apps/api/tests/integration/test_billing_subscriptions.py",
+        "apps/api/tests/unit/test_d3_access.py"
+      ],
+      "report": "11-engineering-loop/D3-EVIDENCE.md"
+    }
   },
   {
     "id": "TASK-PAY-001",
@@ -5482,10 +5620,12 @@
       "E2E-PAY-001"
     ],
     "plan": "04-features/FG-37-billing/IMPLEMENTATION-PLAN.md",
-    "evidence": [],
+    "evidence": [
+      "11-engineering-loop/D3-EVIDENCE.md"
+    ],
     "sprint": "SaaS",
     "previous_pic": null,
-    "implementation_state": "PLANNED",
+    "implementation_state": "IN_REVIEW",
     "priority": "P0",
     "dependencies": [
       "FG-04"
@@ -5508,7 +5648,15 @@
     "acceptance": "Callback sah ganda atau terlambat tidak menggandakan pembayaran",
     "blockers": [
       "FG-04"
-    ]
+    ],
+    "local_verification": {
+      "status": "PARTIAL",
+      "tests": [
+        "apps/api/tests/integration/test_billing_payments.py",
+        "apps/api/tests/unit/test_d3_access.py"
+      ],
+      "report": "11-engineering-loop/D3-EVIDENCE.md"
+    }
   },
   {
     "id": "TASK-MTR-001",
@@ -5525,7 +5673,8 @@
     "plan": "04-features/FG-37-billing/IMPLEMENTATION-PLAN.md",
     "evidence": [
       "API side implemented by PM per owner authorization: subscription periods with no-overlap invariant, idempotent trial provisioning, atomic usage reservations. The /billing page reads quota and starts trials through authenticated BFF routes. See docs/11-engineering-loop/PM-EVIDENCE-V4.md.",
-      "API and web implemented by PM per owner authorization: subscription lifecycle, atomic usage reservations, /billing user page with quota and trial start; retired-flow integration suite aligned to the 410 contract. See docs/11-engineering-loop/PM-EVIDENCE-V4.md."
+      "API and web implemented by PM per owner authorization: subscription lifecycle, atomic usage reservations, /billing user page with quota and trial start; retired-flow integration suite aligned to the 410 contract. See docs/11-engineering-loop/PM-EVIDENCE-V4.md.",
+      "11-engineering-loop/D3-EVIDENCE.md"
     ],
     "sprint": "SaaS",
     "previous_pic": null,
@@ -5552,7 +5701,15 @@
     "acceptance": "Permintaan serentak tidak melampaui batas dan retry dihitung sekali",
     "blockers": [
       "FG-04"
-    ]
+    ],
+    "local_verification": {
+      "status": "PARTIAL",
+      "tests": [
+        "apps/api/tests/integration/test_billing_usage.py",
+        "apps/api/tests/unit/test_d3_access.py"
+      ],
+      "report": "11-engineering-loop/D3-EVIDENCE.md"
+    }
   },
   {
     "id": "TASK-ACC-001",
@@ -5567,10 +5724,12 @@
       "E2E-ACC-001"
     ],
     "plan": "04-features/FG-39-administration/IMPLEMENTATION-PLAN.md",
-    "evidence": [],
+    "evidence": [
+      "11-engineering-loop/D3-EVIDENCE.md"
+    ],
     "sprint": "SaaS",
     "previous_pic": null,
-    "implementation_state": "PLANNED",
+    "implementation_state": "IN_REVIEW",
     "priority": "P0",
     "dependencies": [
       "FG-38"
@@ -5593,7 +5752,15 @@
     "acceptance": "Suspensi mencabut sesi dan pemulihan tercatat tanpa akses isi bisnis",
     "blockers": [
       "FG-38"
-    ]
+    ],
+    "local_verification": {
+      "status": "PARTIAL",
+      "tests": [
+        "apps/api/tests/integration/test_administration_flow.py",
+        "apps/api/tests/unit/test_d3_access.py"
+      ],
+      "report": "11-engineering-loop/D3-EVIDENCE.md"
+    }
   },
   {
     "id": "TASK-ADJ-001",
@@ -5608,10 +5775,12 @@
       "E2E-ADJ-001"
     ],
     "plan": "04-features/FG-39-administration/IMPLEMENTATION-PLAN.md",
-    "evidence": [],
+    "evidence": [
+      "11-engineering-loop/D3-EVIDENCE.md"
+    ],
     "sprint": "SaaS",
     "previous_pic": null,
-    "implementation_state": "PLANNED",
+    "implementation_state": "IN_REVIEW",
     "priority": "P0",
     "dependencies": [
       "FG-38"
@@ -5634,7 +5803,15 @@
     "acceptance": "Perubahan menyimpan alasan, nilai sebelum dan sesudah serta pelaku",
     "blockers": [
       "FG-38"
-    ]
+    ],
+    "local_verification": {
+      "status": "PARTIAL",
+      "tests": [
+        "apps/api/tests/integration/test_administration_flow.py",
+        "apps/api/tests/unit/test_d3_access.py"
+      ],
+      "report": "11-engineering-loop/D3-EVIDENCE.md"
+    }
   },
   {
     "id": "TASK-TKT-001",
@@ -5649,10 +5826,12 @@
       "E2E-TKT-001"
     ],
     "plan": "04-features/FG-38-support/IMPLEMENTATION-PLAN.md",
-    "evidence": [],
+    "evidence": [
+      "11-engineering-loop/D3-EVIDENCE.md"
+    ],
     "sprint": "SaaS",
     "previous_pic": null,
-    "implementation_state": "PLANNED",
+    "implementation_state": "IN_REVIEW",
     "priority": "P0",
     "dependencies": [
       "FG-36"
@@ -5675,7 +5854,15 @@
     "acceptance": "Hanya pembuka tiket dapat membaca balasan dan lampiran telah disaring",
     "blockers": [
       "FG-36"
-    ]
+    ],
+    "local_verification": {
+      "status": "PARTIAL",
+      "tests": [
+        "apps/api/tests/integration/test_support_flow.py",
+        "apps/api/tests/unit/test_d3_access.py"
+      ],
+      "report": "11-engineering-loop/D3-EVIDENCE.md"
+    }
   },
   {
     "id": "TASK-CTX-001",

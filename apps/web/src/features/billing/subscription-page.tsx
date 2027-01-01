@@ -2,6 +2,7 @@
 
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query'
 import { CalendarRange, Clock3, Gauge } from 'lucide-react'
+import Link from 'next/link'
 import { useRef, useState, type ReactNode } from 'react'
 
 import { ErrorState } from '@/components/shared/error-state'
@@ -189,6 +190,11 @@ export function SubscriptionPage() {
       <PageHeader
         title="Subscription"
         description="Manage your plan and track usage for this business."
+        actions={
+          <Button variant="outline" asChild>
+            <Link href="/billing/payments">Invoices and payments</Link>
+          </Button>
+        }
       />
       {!review && failure}
       {subscription.isPending ? (

@@ -49,6 +49,21 @@ describe('route guard', () => {
     expect(isProtectedPath('/')).toBe(false)
   })
 
+  it('separates the platform shell from the customer workspace', () => {
+    expect(
+      resolveRouteGuard({ pathname: '/admin/accounts', hasSession: true, role: 'USER' }),
+    ).toEqual({ action: 'redirect', destination: '/dashboard' })
+    expect(
+      resolveRouteGuard({ pathname: '/admin/plans', hasSession: true, role: 'ADMIN' }),
+    ).toEqual({ action: 'allow' })
+    expect(
+      resolveRouteGuard({ pathname: '/administration', hasSession: true, role: 'ADMIN' }),
+    ).toEqual({ action: 'allow' })
+    expect(resolveRouteGuard({ pathname: '/multimodal', hasSession: true, role: 'ADMIN' })).toEqual(
+      { action: 'redirect', destination: '/admin/plans' },
+    )
+  })
+
   it('only allows internal next paths', () => {
     expect(safeNextPath('/jobs/123')).toBe('/jobs/123')
     expect(safeNextPath('https://evil.example')).toBe('/dashboard')
@@ -103,6 +118,16 @@ describe('route guard', () => {
   it('exposes every protected root for the proxy matcher', () => {
     expect([...PROTECTED_PATHS].sort()).toEqual(
       [
+        '/business',
+        '/admin',
+        '/multimodal',
+        '/documents',
+        '/integrations',
+        '/import-sync',
+        '/imports',
+        '/support',
+        '/administration',
+        '/payments',
         '/account',
         '/billing',
         '/copilot',

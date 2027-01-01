@@ -148,7 +148,14 @@ describe('notifications BFF auth-first guards', () => {
     vi.spyOn(globalThis, 'fetch').mockResolvedValue(
       new Response(
         JSON.stringify({
-          data: { items: [], total: 0, unread_count: 0 },
+          data: {
+            tenant_id: TENANT_ID,
+            items: [],
+            total: 0,
+            unread_count: 0,
+            limit: 20,
+            offset: 0,
+          },
           request_id: 'req-12345678',
         }),
         { status: 200, headers: { 'x-request-id': 'req-12345678' } },

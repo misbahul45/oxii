@@ -58,6 +58,7 @@ def sync_sqlalchemy_url(direct_url: str) -> str:
 def import_models() -> None:
     """Import model modules so SQLAlchemy metadata is complete."""
     from oxii.modules.accounts import models as accounts
+    from oxii.modules.administration import models as administration
     from oxii.modules.approval import models as approval
     from oxii.modules.audit import models as audit
     from oxii.modules.auth import models as auth
@@ -67,12 +68,14 @@ def import_models() -> None:
     from oxii.modules.jobs import models as jobs
     from oxii.modules.notification_governance import models as notifications
     from oxii.modules.settings_security import models as settings_security
+    from oxii.modules.support import models as support
     from oxii.modules.team import models as team
     from oxii.modules.workspace import models as workspace
     from oxii.modules.workspaces import models as workspaces
 
     _ = (
         accounts,
+        administration,
         approval,
         audit,
         auth,
@@ -82,6 +85,7 @@ def import_models() -> None:
         jobs,
         notifications,
         settings_security,
+        support,
         team,
         workspace,
         workspaces,

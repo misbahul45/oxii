@@ -82,7 +82,6 @@ Service = Annotated[NotificationsService, Depends(get_notifications_service)]
     "",
     response_model=NotificationListResponse,
     summary="List paginated notifications for the active account",
-    include_in_schema=False,
 )
 @notifications_router.get(
     "/",
@@ -114,7 +113,6 @@ async def list_notifications(
     "/requests",
     response_model=NotificationReadResponse,
     summary="Mark a notification owned by the active account as read",
-    include_in_schema=False,
 )
 async def mark_notification_read(
     *,
@@ -171,7 +169,6 @@ async def get_notification_preferences(
     "/preferences",
     response_model=NotificationPreferencesResponse,
     summary="Update per-user notification preferences per category and channel",
-    include_in_schema=False,
 )
 async def update_notification_preferences(
     *,

@@ -2,12 +2,14 @@
 
 from __future__ import annotations
 
+import re
 import time
 import uuid
 from typing import Any
 
 import orjson
 import structlog
+from starlette.datastructures import QueryParams
 from starlette.types import ASGIApp, Message, Receive, Scope, Send
 
 from oxii.core.errors import ErrorCode, PayloadTooLargeError
@@ -30,6 +32,50 @@ def _header_value(scope: Scope, name: bytes) -> bytes | None:
         if key.lower() == name:
             return bytes(value)
     return None
+
+
+WORKSPACE_COMMAND = re.compile(
+    r"/api/v1/(?:notifications/(?:requests|preferences)|approval/requests|automation-policy/requests"
+    r"|approvals/[^/]+/revision|automation/policies/[^/]+/activate)"
+)
+
+
+async def resolve_workspace_route(scope: Scope, receive: Receive) -> tuple[Scope, Receive]:
+    path = scope["path"]
+    if scope["method"] == "GET" and path == "/api/v1/notifications":
+        legacy = "workspace_slug" in QueryParams(scope.get("query_string", b""))
+    elif scope["method"] == "POST" and WORKSPACE_COMMAND.fullmatch(path):
+        chunks = bytearray()
+        while True:
+            message = await receive()
+            if message["type"] == "http.disconnect":
+                return scope, receive
+            chunks.extend(message.get("body", b""))
+            if not message.get("more_body"):
+                break
+        body = bytes(chunks)
+        try:
+            data = orjson.loads(body)
+        except orjson.JSONDecodeError:
+            data = None
+        legacy = isinstance(data, dict) and "workspace_slug" in data
+        sent = False
+        original = receive
+
+        async def replay() -> Message:
+            nonlocal sent
+            if sent:
+                return await original()
+            sent = True
+            return {"type": "http.request", "body": body, "more_body": False}
+
+        receive = replay
+    else:
+        return scope, receive
+    if legacy:
+        target = path.replace("/api/v1/", "/api/v1/workspace/", 1)
+        scope = {**scope, "path": target, "raw_path": target.encode()}
+    return scope, receive
 
 
 class RequestContextMiddleware:
@@ -103,7 +149,13 @@ class RequestContextMiddleware:
                 return message
 
             try:
-                await self._app(scope, limited_receive, send_wrapper)
+                try:
+                    routed, reader = await resolve_workspace_route(scope, limited_receive)
+                except PayloadTooLargeError:
+                    await self._send_too_large(send_wrapper, request_id)
+                    self._log(method, path, 413, started, request_id)
+                    return
+                await self._app(routed, reader, send_wrapper)
             except Exception:
                 if status_code is None:
                     status_code = 500

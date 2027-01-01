@@ -195,12 +195,12 @@ def test_rls_blocks_cross_tenant_crud_and_missing_context(
             ),
             {"schema": schema},
         )
-        assert enabled_rls == 18
+        assert enabled_rls == 27
         policies = connection.scalar(
             sa.text("SELECT count(*) FROM pg_policies WHERE schemaname = :schema"),
             {"schema": schema},
         )
-        assert policies == 18
+        assert policies == 27
         commands = Base.metadata.tables["billing_subscription_commands"]
         command = commands.insert().values(
             actor_account_id=uuid4(),

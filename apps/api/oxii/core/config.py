@@ -76,6 +76,8 @@ class Settings(BaseSettings):
 
     internal_api_secret: SecretStr = SecretStr("")
     session_secret: SecretStr = SecretStr("")
+    payments_provider: str = "sandbox"
+    payments_webhook_secret: SecretStr = SecretStr("")
     session_ttl_seconds: int = 60 * 60 * 8
     auth_verification_ttl_seconds: int = 60 * 60 * 24
     auth_reset_ttl_seconds: int = 60 * 60
@@ -316,6 +318,10 @@ class Settings(BaseSettings):
     @property
     def session_secret_value(self) -> str:
         return self.session_secret.get_secret_value()
+
+    @property
+    def payments_webhook_secret_value(self) -> str:
+        return self.payments_webhook_secret.get_secret_value()
 
     @property
     def demo_password_hash_value(self) -> str:

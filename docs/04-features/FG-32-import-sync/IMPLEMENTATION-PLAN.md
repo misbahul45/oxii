@@ -8,8 +8,8 @@ USER mengelola satu bisnis. Server menetapkan business_id dari sesi aktif. Tolak
 ## Metadata fitur
 
 - IMPORT, SYNCHRONIZATION AND RECONCILIATION; domain SYN; fase P07; P0; cakupan CORE.
-- Spesifikasi DRAFT; implementasi NOT_STARTED; database PLANNED; pengujian SPECIFIED. Peran pemilik: Backend Engineer.
-- Ini rencana pekerjaan mendatang, bukan bukti task dimulai atau feature selesai.
+- Spesifikasi DRAFT; implementasi IN_REVIEW; database PLANNED; pengujian IMPLEMENTED. Peran pemilik: Backend Engineer.
+- [Bukti pengujian dan batas integrasi D3](../../11-engineering-loop/D3-EVIDENCE.md).
 
 ## Tujuan, pengguna, masalah, dan nilai bisnis
 
@@ -67,7 +67,7 @@ Acceptance setiap task di bawah menunjukkan hasil teramati dan batas kegagalanny
 
 ### TASK-SYN-001 — memeriksa baris impor SKU
 
-**Metadata.** US-SYN-001; P0; 5 poin relatif; Backend Engineer; NOT_STARTED; usulan sprint P7-32; target branch feat/fg32-task-syn-001-import-sync.
+**Metadata.** US-SYN-001; P0; 5 poin relatif; Backend Engineer; IN_REVIEW; usulan sprint P7-32; target branch feat/fg32-task-syn-001-import-sync.
 **Tujuan/nilai bisnis.** memeriksa baris impor SKU; pratinjau memisahkan konflik sebelum penerapan.
 **Dependensi.** FG-13; contract-only edges tidak ada.
 **Spesifikasi terkait.** 04-features/FG-32-import-sync/README.md; flow UF-SYN-001; BDD BDD-SYN-005, BDD-SYN-001, BDD-SYN-002, BDD-SYN-003, BDD-SYN-004; rules BR-SYN-001, BR-SYN-002.
@@ -82,7 +82,7 @@ Acceptance setiap task di bawah menunjukkan hasil teramati dan batas kegagalanny
 
 ### TASK-SYN-002 — mengonfirmasi impor sebagian setelah pratinjau
 
-**Metadata.** US-SYN-002; P0; 3 poin relatif; Backend Engineer; NOT_STARTED; usulan sprint P7-02; target branch feat/fg32-task-syn-002-confirm-partial-import-after-pre.
+**Metadata.** US-SYN-002; P0; 3 poin relatif; Backend Engineer; IN_REVIEW; usulan sprint P7-02; target branch feat/fg32-task-syn-002-confirm-partial-import-after-pre.
 **Tujuan/nilai bisnis.** mengonfirmasi impor sebagian setelah pratinjau; baris valid diterapkan dan baris gagal tetap tersedia untuk diperbaiki.
 **Dependensi.** FG-13; contract-only edges tidak ada.
 **Spesifikasi terkait.** 04-features/FG-32-import-sync/USER-FLOWS.md; flow UF-SYN-002; BDD BDD-SYN-006, BDD-SYN-007; rules BR-SYN-001, BR-SYN-002.

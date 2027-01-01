@@ -9,8 +9,8 @@ USER membuka tiket sendiri. ADMIN membalas melalui akses terbatas.
 ## Metadata fitur
 
 - HELP, SUPPORT AND ERROR RECOVERY; domain SUP; fase P08; P0; cakupan CORE.
-- Spesifikasi DRAFT; implementasi NOT_STARTED; database PLANNED; pengujian SPECIFIED. Peran pemilik: Backend Engineer.
-- Ini rencana pekerjaan mendatang, bukan bukti task dimulai atau feature selesai.
+- Spesifikasi DRAFT; implementasi IN_REVIEW; database PLANNED; pengujian IMPLEMENTED. Peran pemilik: Backend Engineer.
+- [Bukti pengujian dan batas integrasi D3](../../11-engineering-loop/D3-EVIDENCE.md).
 
 ## Tujuan, pengguna, masalah, dan nilai bisnis
 
@@ -68,7 +68,7 @@ Acceptance setiap task di bawah menunjukkan hasil teramati dan batas kegagalanny
 
 ### TASK-SUP-001 — membuka tiket dengan kode insiden
 
-**Metadata.** US-SUP-001; P0; 5 poin relatif; Backend Engineer; NOT_STARTED; usulan sprint P8-38; target branch feat/fg38-task-sup-001-support.
+**Metadata.** US-SUP-001; P0; 5 poin relatif; Backend Engineer; IN_REVIEW; usulan sprint P8-38; target branch feat/fg38-task-sup-001-support.
 **Tujuan/nilai bisnis.** membuka tiket dengan kode insiden; tiket memiliki nomor pelacakan tanpa akses otomatis ke data.
 **Dependensi.** FG-36; contract-only edges tidak ada.
 **Spesifikasi terkait.** 04-features/FG-38-support/README.md; flow UF-SUP-001; BDD BDD-SUP-001, BDD-SUP-002, BDD-SUP-003, BDD-SUP-004; rules BR-SUP-001, BR-SUP-002.
@@ -83,7 +83,7 @@ Acceptance setiap task di bawah menunjukkan hasil teramati dan batas kegagalanny
 
 ### TASK-SUP-002 — menyunting rahasia dari tiket dukungan
 
-**Metadata.** US-SUP-002; P0; 3 poin relatif; Backend Engineer; NOT_STARTED; usulan sprint P8-02; target branch feat/fg38-task-sup-002-redact-secrets-from-a-support-ti.
+**Metadata.** US-SUP-002; P0; 3 poin relatif; Backend Engineer; IN_REVIEW; usulan sprint P8-02; target branch feat/fg38-task-sup-002-redact-secrets-from-a-support-ti.
 **Tujuan/nilai bisnis.** menyunting rahasia dari tiket dukungan; tiket menyimpan ringkasan tersunting tanpa kredensial atau token.
 **Dependensi.** FG-36; contract-only edges tidak ada.
 **Spesifikasi terkait.** 04-features/FG-38-support/USER-FLOWS.md; flow UF-SUP-002; BDD BDD-SUP-005, BDD-SUP-006; rules BR-SUP-001, BR-SUP-002.

@@ -25,10 +25,13 @@ from oxii.modules.billing.models import (
 )
 from oxii.modules.billing.schemas import (
     QUOTA_RIGHTS_STATUSES,
+    CalculatedRequest,
     CancelAtPeriodEnd,
     ConfirmedCommand,
     CurrentSubscription,
     FinishUsageRequest,
+    LimitCheckRequest,
+    LimitDecision,
     Plan,
     PlanCatalog,
     PlanChange,
@@ -36,6 +39,7 @@ from oxii.modules.billing.schemas import (
     PlanEntry,
     PlanHistory,
     PlanRevision,
+    QuotaOverview,
     QuotaView,
     ReservationView,
     StartTrial,
@@ -186,6 +190,35 @@ def entitlement_for_metric(plan: Plan, metric_code: str) -> PlanEntitlement | No
     return None
 
 
+async def quota_views(
+    db: AsyncSession,
+    business_id: UUID,
+    row: SubscriptionRecord,
+    plan: Plan,
+    now: datetime,
+) -> list[QuotaView]:
+    views: list[QuotaView] = []
+    for entitlement in plan.entitlements:
+        if entitlement.metric_code is None or not entitlement.enabled:
+            continue
+        window = metering_window(entitlement, row.period_start, row.period_end, now)
+        if window is None:
+            continue
+        used = await repository.usage_total(db, business_id, entitlement.metric_code, window[0])
+        limit = int(entitlement.quota_limit) if entitlement.quota_limit else None
+        views.append(
+            QuotaView(
+                metric_code=entitlement.metric_code,
+                used=used,
+                limit=limit,
+                remaining=remaining(limit, used),
+                window_start=window[0],
+                window_end=window[1],
+            )
+        )
+    return views
+
+
 def subscription_view(record: SubscriptionRecord) -> SubscriptionView:
     return SubscriptionView(
         subscription_id=record.id,
@@ -251,7 +284,7 @@ async def ensure_trial_for_business(
         return await ensure_trial(db, business_id, now)
 
 
-async def _apply_transition(
+async def _transition(
     db: AsyncSession,
     business_id: UUID,
     subscription_id: UUID,
@@ -283,6 +316,29 @@ async def _apply_transition(
     row.version += 1
     row.reason = reason
     return row
+
+
+async def _apply_transition(
+    db: AsyncSession,
+    business_id: UUID,
+    subscription_id: UUID,
+    expected_version: int,
+    target: str,
+    reason: str,
+    *,
+    period_must_be_current: bool = False,
+    period_must_have_ended: bool = False,
+) -> SubscriptionRecord:
+    return await _transition(
+        db,
+        business_id,
+        subscription_id,
+        expected_version,
+        target,
+        reason,
+        period_must_be_current=period_must_be_current,
+        period_must_have_ended=period_must_have_ended,
+    )
 
 
 async def verify_payment(
@@ -464,26 +520,7 @@ class SubscriptionService:
         plan: Plan,
         now: datetime,
     ) -> list[QuotaView]:
-        views: list[QuotaView] = []
-        for entitlement in plan.entitlements:
-            if entitlement.metric_code is None or not entitlement.enabled:
-                continue
-            window = metering_window(entitlement, row.period_start, row.period_end, now)
-            if window is None:
-                continue
-            used = await repository.usage_total(db, business_id, entitlement.metric_code, window[0])
-            limit = int(entitlement.quota_limit) if entitlement.quota_limit else None
-            views.append(
-                QuotaView(
-                    metric_code=entitlement.metric_code,
-                    used=used,
-                    limit=limit,
-                    remaining=remaining(limit, used),
-                    window_start=window[0],
-                    window_end=window[1],
-                )
-            )
-        return views
+        return await quota_views(db, business_id, row, plan, now)
 
     async def submit(
         self, request: SubscriptionInput, key: str, request_id: str
@@ -812,3 +849,128 @@ class UsageService:
                 status=record.status,
                 recorded=True,
             )
+
+
+class BillingService:
+    def __init__(self, factory: async_sessionmaker[AsyncSession], actor: Identity) -> None:
+        self.factory = factory
+        self.actor = actor
+
+    async def _reject_overlap(self, db: AsyncSession, business_id: UUID) -> None:
+        rows = await repository.active_subscriptions(db, business_id)
+        for index, left in enumerate(rows):
+            for right in rows[index + 1 :]:
+                if overlaps(
+                    left.period_start, left.period_end, right.period_start, right.period_end
+                ):
+                    raise VersionConflictError("The subscription period overlaps an active period")
+
+    async def _offers(self, db: AsyncSession, now: datetime) -> list[SubscriptionOffer]:
+        return [
+            SubscriptionOffer(plan=r.plan, version=r.version)
+            for r in await repository.catalog(db, now)
+            if r.plan.effective_at <= now and r.plan.status == "ACTIVE"
+        ]
+
+    async def _overview(
+        self, db: AsyncSession, business_id: UUID, now: datetime
+    ) -> tuple[SubscriptionView | None, Plan | None, list[QuotaView], SubscriptionView | None]:
+        await self._reject_overlap(db, business_id)
+        rights = await repository.rights_subscription(db, business_id, now)
+        row = await repository.current_subscription(db, business_id, now)
+        if row is None:
+            row = await repository.latest_subscription(db, business_id)
+        view = subscription_view(row) if row is not None else None
+        if view is not None and row is not None and row.period_end <= now:
+            view = view.model_copy(update={"status": "EXPIRED"})
+        plan: Plan | None = None
+        views: list[QuotaView] = []
+        if row is not None:
+            plan = Plan.model_validate(
+                (await repository.plan_revision(db, row.plan_id, row.plan_version)).snapshot
+            )
+        if rights is not None and plan is not None:
+            views = await quota_views(db, business_id, rights, plan, now)
+        scheduled = await repository.scheduled_subscription(db, business_id, now)
+        return (
+            view,
+            plan,
+            views,
+            subscription_view(scheduled) if scheduled is not None else None,
+        )
+
+    async def quota(self) -> QuotaOverview:
+        async with self.factory.begin() as db:
+            business_id = await repository.require_business(db, self.actor)
+            now = datetime.now(UTC)
+            view, plan, views, scheduled = await self._overview(db, business_id, now)
+            return QuotaOverview(
+                subscription=view,
+                plan=plan,
+                quota=views,
+                scheduled=scheduled,
+                calculated_at=now,
+            )
+
+    async def calculated(self) -> CalculatedRequest:
+        async with self.factory.begin() as db:
+            business_id = await repository.require_business(db, self.actor)
+            now = datetime.now(UTC)
+            view, _plan, views, _scheduled = await self._overview(db, business_id, now)
+            return CalculatedRequest(status="calculated", subscription=view, quota=views)
+
+    async def check_limit(self, request: LimitCheckRequest) -> LimitDecision:
+        async with self.factory.begin() as db:
+            business_id = await repository.require_business(db, self.actor)
+            now = datetime.now(UTC)
+            offers = await self._offers(db, now)
+            await self._reject_overlap(db, business_id)
+            if request.quantity < 1:
+                return LimitDecision(
+                    decision="REJECTED", reason="INVALID_QUANTITY", quota=None, plans=offers
+                )
+            rights = await repository.rights_subscription(db, business_id, now, lock=True)
+            if rights is None:
+                return LimitDecision(
+                    decision="REJECTED",
+                    reason="NO_ACTIVE_SUBSCRIPTION",
+                    quota=None,
+                    plans=offers,
+                )
+            plan = Plan.model_validate(
+                (await repository.plan_revision(db, rights.plan_id, rights.plan_version)).snapshot
+            )
+            entitlement = entitlement_for_metric(plan, request.metric_code)
+            if entitlement is None or not entitlement.enabled:
+                return LimitDecision(
+                    decision="REJECTED",
+                    reason="ENTITLEMENT_DISABLED",
+                    quota=None,
+                    plans=offers,
+                )
+            window = metering_window(entitlement, rights.period_start, rights.period_end, now)
+            if window is None:
+                return LimitDecision(
+                    decision="REJECTED",
+                    reason="UNSUPPORTED_RESET_POLICY",
+                    quota=None,
+                    plans=offers,
+                )
+            used = await repository.usage_total(db, business_id, request.metric_code, window[0])
+            limit = int(entitlement.quota_limit) if entitlement.quota_limit else None
+            quota = QuotaView(
+                metric_code=request.metric_code,
+                used=used,
+                limit=limit,
+                remaining=remaining(limit, used),
+                window_start=window[0],
+                window_end=window[1],
+            )
+            if limit is not None and used + request.quantity > limit:
+                return LimitDecision(
+                    decision="REJECTED",
+                    reason="QUOTA_EXHAUSTED",
+                    quota=quota,
+                    plans=offers,
+                )
+            return LimitDecision(decision="ALLOWED", reason="", quota=quota, plans=offers)
