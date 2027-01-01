@@ -23,4 +23,7 @@ Sumber skenario: [core.feature](bdd/core.feature). Hasil runtime belum tersedia.
 | E2E-SEC-002 | E2E | US-SEC-002 | UF-SEC-002 | planned |
 | K6-SEC-002 | K6 | US-SEC-002 | UF-SEC-002 | planned |
 
-Semua baris adalah rancangan uji. Bukti runtime belum tersedia. Ambang performa ditetapkan setelah baseline terukur.
+## Verifikasi eksekusi Docker (`feat/fg36-sec-adr008-consent`, 2027-01-01)
+
+- Bukti runtime diperbarui pada cabang `feat/fg36-sec-adr008-consent` untuk `UT-SEC-001`, `IT-SEC-001`, `E2E-SEC-001`, `UT-SEC-002`, `IT-SEC-002`, dan `E2E-SEC-002`. `K6-SEC-001` dan `K6-SEC-002` tetap menunggu baseline performa.
+- Hasil verifikasi final dicatat pada laporan eksekusi Docker setelah perbaikan blocker tinjauan selesai.

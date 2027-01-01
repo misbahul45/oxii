@@ -258,6 +258,67 @@ async function assertNoDomAnomalies(page: Page, context: string): Promise<void> 
     const main = document.querySelector('main')
     if (main && isVisible(main)) {
       checkOverlaps(main, 'main')
+      const mainText = main instanceof HTMLElement ? main.innerText : (main.textContent ?? '')
+      const forbiddenLeaks = [
+        'optional_analytics',
+        'optional_product_telemetry',
+        'optional_marketing_insights',
+        'optional_ai_processing',
+        'optional_ai_training',
+        'settings_security.revoked.v1',
+        'privacy.ai_consent_revoked.v1',
+        'settings_security.granted.v1',
+        'VERSION_CONFLICT',
+        'IDEMPOTENCY_CONFLICT',
+        'local_test',
+        'development',
+      ]
+      for (const leak of forbiddenLeaks) {
+        if (mainText.includes(leak)) {
+          issues.push(`raw backend token leaked in main text: ${leak}`)
+        }
+      }
+      for (const control of main.querySelectorAll('button, a')) {
+        if (!isVisible(control)) continue
+        const rect = control.getBoundingClientRect()
+        if (rect.width < 24 || rect.height < 24) {
+          issues.push(
+            `target size below 24px (${Math.round(rect.width)}x${Math.round(rect.height)}): "${control.textContent?.trim() || control.getAttribute('aria-label') || 'unnamed'}"`,
+          )
+        }
+      }
+    }
+
+    const isDarkMode = document.documentElement.classList.contains('dark')
+    if (!isDarkMode) {
+      for (const el of document.querySelectorAll('body *')) {
+        if (!isVisible(el)) continue
+        const rawBg = window.getComputedStyle(el).backgroundColor
+        const rgba = toRgba(rawBg)
+        if (rgba[3] > 0 && rgba[0] === 255 && rgba[1] === 252 && rgba[2] === 200) {
+          issues.push(
+            `disallowed #fffcc8 background in light mode on <${el.tagName.toLowerCase()}> "${el.textContent?.trim().slice(0, 32)}"`,
+          )
+        }
+      }
+    }
+
+    for (const surface of document.querySelectorAll(
+      '[data-slot="card"], main section, main article, [role="dialog"], header, aside',
+    )) {
+      if (!isVisible(surface)) continue
+      const style = window.getComputedStyle(surface)
+      const backdrop = style.backdropFilter || style.getPropertyValue('-webkit-backdrop-filter')
+      if (backdrop && backdrop.includes('blur(')) {
+        issues.push(
+          `disallowed backdrop-filter blur on <${surface.tagName.toLowerCase()}>: ${backdrop}`,
+        )
+      }
+    }
+
+    for (const nested of document.querySelectorAll('[data-slot="card"] [data-slot="card"]')) {
+      if (!isVisible(nested)) continue
+      issues.push('nested card detected: [data-slot="card"] [data-slot="card"]')
     }
 
     const dialog = document.querySelector('[role="dialog"]')
@@ -293,7 +354,8 @@ async function assertNoDomAnomalies(page: Page, context: string): Promise<void> 
       }
     }
 
-    const contrastSelector = 'main h1, main h2, [data-slot="badge"], main button, header nav a'
+    const contrastSelector =
+      'main h1, main h2, [data-slot="badge"], main button, main a, [role="tab"], [role="dialog"] button, [role="dialog"] a, [data-testid^="consent-status-"], [data-testid="ai-gate-badge"], header nav a'
     for (const el of document.querySelectorAll(contrastSelector)) {
       if (!isVisible(el)) continue
       if (el instanceof HTMLButtonElement && el.disabled) continue
@@ -344,14 +406,14 @@ test('settings-security redirects authenticated user and settings hub links gove
     await expect(page).toHaveURL(/\/settings\/privacy/)
 
     await page.goto('/settings')
-    await expect(page.getByRole('heading', { name: 'Settings', level: 1 })).toBeVisible()
-    await expect(page.getByText('Environment', { exact: true })).toBeVisible()
-    await expect(page.getByText('Privacy & Consent Governance')).toBeVisible()
-    await expect(page.getByRole('link', { name: /manage privacy consents/i })).toHaveAttribute(
+    await expect(page.getByRole('heading', { name: 'Pengaturan', level: 1 })).toBeVisible()
+    await expect(page.getByText('Lingkungan', { exact: true })).toBeVisible()
+    await expect(page.getByText('Privasi & Persetujuan Data')).toBeVisible()
+    await expect(page.getByRole('link', { name: /kelola persetujuan privasi/i })).toHaveAttribute(
       'href',
       '/settings/privacy',
     )
-    await expect(page.getByRole('link', { name: /revoke ai consent/i })).toHaveAttribute(
+    await expect(page.getByRole('link', { name: /cabut izin ai/i })).toHaveAttribute(
       'href',
       '/settings/consent/revoke',
     )
@@ -373,16 +435,20 @@ test('live TASK-SEC-001 revoke, persistence, audit history lookup, and restore',
   try {
     await signIn(page)
     await page.goto('/settings/privacy')
+    await expect(
+      page.getByRole('heading', { name: 'Privasi & Persetujuan Data', level: 1 }),
+    ).toBeVisible()
 
     const row = page.getByTestId('consent-row-optional_analytics')
+    await expect(row).toContainText('Analitik opsional')
     const statusBadge = page.getByTestId('consent-status-optional_analytics')
     const versionBadge = page.getByTestId('consent-version-optional_analytics')
     await expect(statusBadge).toBeVisible()
 
-    if ((await statusBadge.textContent())?.trim() === 'Revoked') {
-      await row.getByRole('button', { name: 'Restore consent' }).click()
-      await page.getByRole('button', { name: 'Confirm grant' }).click()
-      await expect(statusBadge).toHaveText('Granted')
+    if ((await statusBadge.textContent())?.trim() === 'Dicabut') {
+      await row.getByRole('button', { name: 'Pulihkan izin', exact: true }).click()
+      await page.getByRole('button', { name: 'Konfirmasi izin', exact: true }).click()
+      await expect(statusBadge).toHaveText('Diizinkan')
     }
 
     const rawVersion = (await versionBadge.textContent())?.trim() ?? ''
@@ -391,45 +457,45 @@ test('live TASK-SEC-001 revoke, persistence, audit history lookup, and restore',
     const reasonNote = `e2e-sec-001-${Date.now()}`
 
     try {
-      await row.getByRole('button', { name: 'Revoke consent' }).click()
-      await page.getByLabel('Reason (optional)').fill(reasonNote)
-      await page.getByRole('button', { name: 'Confirm revocation' }).click()
+      await row.getByRole('button', { name: 'Cabut izin', exact: true }).click()
+      await page.getByLabel('Alasan (opsional)').fill(reasonNote)
+      await page.getByRole('button', { name: 'Konfirmasi pencabutan', exact: true }).click()
 
-      await expect(statusBadge).toHaveText('Revoked')
+      await expect(statusBadge).toHaveText('Dicabut')
       await expect(versionBadge).toHaveText(`v${versionBefore + 1}`)
 
       await page.reload()
-      await expect(page.getByTestId('consent-status-optional_analytics')).toHaveText('Revoked')
+      await expect(page.getByTestId('consent-status-optional_analytics')).toHaveText('Dicabut')
       await expect(page.getByTestId('consent-version-optional_analytics')).toHaveText(
         `v${versionBefore + 1}`,
       )
 
-      await page.getByRole('tab', { name: /audit history/i }).click()
+      await page.getByRole('tab', { name: /riwayat audit/i }).click()
       const entry = page
         .getByTestId('consent-history-entry')
         .filter({ hasText: reasonNote })
-        .filter({ hasText: 'settings_security.revoked.v1' })
+        .filter({ hasText: 'Pencabutan izin opsional' })
         .first()
       await expect(entry).toBeVisible()
 
       const correlationId = (await entry.getAttribute('data-correlation-id')) ?? ''
       expect(correlationId.length).toBeGreaterThanOrEqual(8)
 
-      await page.getByLabel('Request ID', { exact: true }).fill(correlationId)
-      await page.getByRole('button', { name: /verify id/i }).click()
-      await expect(page.getByText('Committed record found')).toBeVisible()
+      await page.getByLabel('ID permintaan', { exact: true }).fill(correlationId)
+      await page.getByRole('button', { name: /periksa id/i }).click()
+      await expect(page.getByText('Catatan ditemukan')).toBeVisible()
     } finally {
       await page.goto('/settings/privacy')
       const restoreBadge = page.getByTestId('consent-status-optional_analytics')
       if (await restoreBadge.isVisible()) {
         const currentStatus = (await restoreBadge.textContent())?.trim()
-        if (currentStatus === 'Revoked') {
+        if (currentStatus === 'Dicabut') {
           await page
             .getByTestId('consent-row-optional_analytics')
-            .getByRole('button', { name: 'Restore consent' })
+            .getByRole('button', { name: 'Pulihkan izin', exact: true })
             .click()
-          await page.getByRole('button', { name: 'Confirm grant' }).click()
-          await expect(restoreBadge).toHaveText('Granted')
+          await page.getByRole('button', { name: 'Konfirmasi izin', exact: true }).click()
+          await expect(restoreBadge).toHaveText('Diizinkan')
         }
       }
     }
@@ -448,49 +514,49 @@ test('live TASK-SEC-002 AI consent revoke, gate check, history verification, and
 
     const badge = page.getByTestId('ai-gate-badge')
     await expect(badge).toBeVisible()
-    if ((await badge.textContent())?.trim() === 'Blocked (Revoked)') {
-      await page.getByRole('button', { name: 'Restore AI consent' }).click()
-      await expect(badge).toHaveText('Allowed (Granted)')
+    if ((await badge.textContent())?.trim() === 'Diblokir (Dicabut)') {
+      await page.getByRole('button', { name: 'Pulihkan izin AI', exact: true }).click()
+      await expect(badge).toHaveText('Diizinkan')
     }
 
     const aiReason = `e2e-sec-002-${Date.now()}`
     try {
-      await page.getByLabel('Reason (optional)').fill(aiReason)
-      await page.getByRole('button', { name: 'Revoke AI consent' }).click()
+      await page.getByLabel('Alasan (opsional)').fill(aiReason)
+      await page.getByRole('button', { name: 'Cabut izin AI', exact: true }).click()
 
       const receipt = page.getByTestId('ai-consent-receipt')
       await expect(receipt).toBeVisible()
-      await expect(receipt).toContainText('privacy.ai_consent_revoked.v1')
+      await expect(receipt).toContainText('Pencabutan izin pemrosesan AI')
       const correlationLine = page.getByTestId('ai-receipt-correlation-id')
       const aiCorrelationId = (await correlationLine.getAttribute('data-correlation-id')) ?? ''
       expect(aiCorrelationId.length).toBeGreaterThanOrEqual(8)
-      await expect(badge).toHaveText('Blocked (Revoked)')
+      await expect(badge).toHaveText('Diblokir (Dicabut)')
 
       await page.reload()
-      await expect(page.getByTestId('ai-gate-badge')).toHaveText('Blocked (Revoked)')
+      await expect(page.getByTestId('ai-gate-badge')).toHaveText('Diblokir (Dicabut)')
 
       await page.goto('/settings/privacy')
       const aiGateKpi = page.getByTestId('ai-gate-kpi')
-      await expect(aiGateKpi).toContainText('Blocked')
+      await expect(aiGateKpi).toContainText('Diblokir')
 
-      await page.getByRole('tab', { name: /audit history/i }).click()
+      await page.getByRole('tab', { name: /riwayat audit/i }).click()
       const historyEntry = page.locator(
         `[data-testid="consent-history-entry"][data-correlation-id="${aiCorrelationId}"]`,
       )
       await expect(historyEntry).toBeVisible()
       await expect(historyEntry).toContainText(aiReason)
-      await expect(historyEntry).toContainText('privacy.ai_consent_revoked.v1')
+      await expect(historyEntry).toContainText('Pencabutan izin pemrosesan AI')
 
-      await page.getByLabel('Request ID', { exact: true }).fill(aiCorrelationId)
-      await page.getByRole('button', { name: /verify id/i }).click()
-      await expect(page.getByText('Committed record found')).toBeVisible()
+      await page.getByLabel('ID permintaan', { exact: true }).fill(aiCorrelationId)
+      await page.getByRole('button', { name: /periksa id/i }).click()
+      await expect(page.getByText('Catatan ditemukan')).toBeVisible()
     } finally {
       await page.goto('/settings/consent/revoke')
       const restoreBadge = page.getByTestId('ai-gate-badge')
       if (await restoreBadge.isVisible()) {
-        if ((await restoreBadge.textContent())?.trim() === 'Blocked (Revoked)') {
-          await page.getByRole('button', { name: 'Restore AI consent' }).click()
-          await expect(restoreBadge).toHaveText('Allowed (Granted)')
+        if ((await restoreBadge.textContent())?.trim() === 'Diblokir (Dicabut)') {
+          await page.getByRole('button', { name: 'Pulihkan izin AI', exact: true }).click()
+          await expect(restoreBadge).toHaveText('Diizinkan')
         }
       }
     }
@@ -521,6 +587,13 @@ test('settings and FG-36 pages have zero DOM anomalies across viewports, themes,
         await page.goto(path, { waitUntil: 'domcontentloaded' })
         await expect(page.locator('main h1')).toBeVisible()
         const bg = await setTheme(page, theme)
+        if (path === '/settings') {
+          await expect(page.getByRole('link', { name: /keamanan akun/i })).toBeVisible()
+        } else if (path === '/settings/privacy') {
+          await expect(page.getByTestId('consent-row-optional_analytics')).toBeVisible()
+        } else {
+          await expect(page.getByTestId('ai-gate-badge')).toBeVisible()
+        }
         pageBackgrounds[path] = { ...pageBackgrounds[path], [theme]: bg }
 
         for (const viewport of viewports) {
@@ -528,7 +601,7 @@ test('settings and FG-36 pages have zero DOM anomalies across viewports, themes,
           await assertNoDomAnomalies(page, `${path} ${theme} ${viewport.width}x${viewport.height}`)
 
           if (viewport.width === 390 || viewport.width === 640) {
-            await page.getByRole('button', { name: 'Open navigation' }).click()
+            await page.getByRole('button', { name: 'Buka navigasi' }).click()
             const sheet = page.getByRole('dialog')
             await expect(sheet).toBeVisible()
             await sheet.evaluate(async (el) => {
@@ -543,13 +616,13 @@ test('settings and FG-36 pages have zero DOM anomalies across viewports, themes,
           }
 
           if (path === '/settings/privacy') {
-            await page.getByRole('tab', { name: /audit history/i }).click()
-            await expect(page.getByLabel('Request ID', { exact: true })).toBeVisible()
+            await page.getByRole('tab', { name: /riwayat audit/i }).click()
+            await expect(page.getByLabel('ID permintaan', { exact: true })).toBeVisible()
             await assertNoDomAnomalies(
               page,
               `${path} history ${theme} ${viewport.width}x${viewport.height}`,
             )
-            await page.getByRole('tab', { name: /consent controls/i }).click()
+            await page.getByRole('tab', { name: /kontrol izin/i }).click()
             await expect(page.getByTestId('consent-row-optional_analytics')).toBeVisible()
           }
         }
@@ -557,12 +630,13 @@ test('settings and FG-36 pages have zero DOM anomalies across viewports, themes,
         if (path === '/settings/privacy') {
           await page.setViewportSize({ width: 1440, height: 900 })
           const row = page.getByTestId('consent-row-optional_analytics')
-          const revokeButton = row.getByRole('button', { name: 'Revoke consent' })
-          if (await revokeButton.isVisible()) {
-            await revokeButton.click()
+          const status = page.getByTestId('consent-status-optional_analytics')
+          await expect(status).toBeVisible()
+          if ((await status.textContent())?.trim() === 'Diizinkan') {
+            await row.getByRole('button', { name: 'Cabut izin', exact: true }).click()
             await expect(page.getByRole('dialog')).toBeVisible()
             await assertNoDomAnomalies(page, `/settings/privacy dialog ${theme} 1440x900`)
-            await page.getByRole('button', { name: 'Cancel' }).click()
+            await page.getByRole('button', { name: 'Batal', exact: true }).click()
             await expect(page.getByRole('dialog')).toBeHidden()
           }
         }

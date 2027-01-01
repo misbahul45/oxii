@@ -12,8 +12,6 @@ import {
 } from 'lucide-react'
 import { toast } from 'sonner'
 
-import { Alert, AlertDescription, AlertTitle } from '@/components/ui/alert'
-import { Badge } from '@/components/ui/badge'
 import { Button } from '@/components/ui/button'
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card'
 import { Label } from '@/components/ui/label'
@@ -34,20 +32,17 @@ import {
   useIdempotencyKeyStore,
   useRevokeAiConsent,
 } from '../hooks/use-settings-security'
+import {
+  formatActorRole,
+  formatConsentError,
+  formatConsentTimestamp,
+  formatEventLabel,
+  formatPurposeCopy,
+} from '../lib/consent-format'
 import type { ConsentMutation } from '../schemas/settings-security.schema'
 import { SettingsHeader } from './settings-header'
 
 type AiPurpose = 'optional_ai_processing' | 'optional_ai_training'
-
-function formatTimestamp(value: string | null): string {
-  if (!value) return 'Not withdrawn'
-  const date = new Date(value)
-  if (Number.isNaN(date.getTime())) return value
-  return new Intl.DateTimeFormat('en-US', {
-    dateStyle: 'medium',
-    timeStyle: 'short',
-  }).format(date)
-}
 
 export function AiConsentRevokePage() {
   const [selectedPurpose, setSelectedPurpose] = useState<AiPurpose>('optional_ai_processing')
@@ -63,17 +58,25 @@ export function AiConsentRevokePage() {
 
   const overview = overviewQuery.data
   const currentItem = overview?.items.find((item) => item.purpose === selectedPurpose)
+  const currentCopy = currentItem
+    ? formatPurposeCopy(currentItem.purpose, {
+        label: currentItem.label,
+        description: currentItem.description,
+        consequence: currentItem.consequence,
+      })
+    : null
   const enforcement = enforcementQuery.data
   const canManage = overview?.can_manage_consent ?? false
   const isBusy = revokeAiMutation.isPending || grantMutation.isPending
   const isRevoked = enforcement?.decision === 'revoked' || currentItem?.decision === 'revoked'
+  const formattedSubmitError = submitError ? formatConsentError(submitError) : null
 
   async function refreshState() {
     await Promise.all([overviewQuery.refetch(), enforcementQuery.refetch()])
   }
 
   async function handleRevoke() {
-    if (!currentItem) return
+    if (!currentItem || !currentCopy) return
     setSubmitError(null)
     const trimmed = reason.trim()
     const payloadReason = trimmed.length > 0 ? trimmed : null
@@ -100,14 +103,14 @@ export function AiConsentRevokePage() {
       setReceipt(response.data)
       setReason('')
       await refreshState()
-      toast.success('Optional AI processing consent revoked')
+      toast.success(`Izin ${currentCopy.label} dicabut`)
     } catch (error) {
-      setSubmitError(error instanceof Error ? error : new Error('Failed to revoke AI consent'))
+      setSubmitError(error instanceof Error ? error : new Error('Gagal mencabut izin AI.'))
     }
   }
 
   async function handleRestore() {
-    if (!currentItem) return
+    if (!currentItem || !currentCopy) return
     setSubmitError(null)
     const signature = JSON.stringify([
       'ai_grant',
@@ -129,78 +132,109 @@ export function AiConsentRevokePage() {
       clearKey(signature)
       setReceipt(response.data)
       await refreshState()
-      toast.success('Optional AI processing consent restored')
+      toast.success(`Izin ${currentCopy.label} dipulihkan`)
     } catch (error) {
-      setSubmitError(error instanceof Error ? error : new Error('Failed to restore AI consent'))
+      setSubmitError(error instanceof Error ? error : new Error('Gagal memulihkan izin AI.'))
     }
   }
 
   return (
-    <div className="flex min-h-screen flex-col bg-background">
+    <div className="oxii-shell flex min-h-screen flex-col bg-background">
       <SettingsHeader />
 
       <main className="mx-auto flex w-full max-w-3xl flex-1 flex-col gap-6 px-4 py-8 sm:px-6">
         <div className="space-y-2 border-b border-border pb-6">
           <Link
             href="/settings/privacy"
-            className="inline-flex items-center gap-1.5 text-sm font-medium text-muted-foreground transition-colors hover:text-foreground"
+            className="inline-flex min-h-7 items-center gap-1.5 rounded-md py-1 text-sm font-medium text-muted-foreground transition-colors hover:text-foreground"
           >
             <ArrowLeft className="size-4" aria-hidden="true" />
-            Back to Privacy & Consent Controls
+            Kembali ke Privasi & Persetujuan Data
           </Link>
-          <h1 className="font-heading text-3xl font-semibold tracking-tight text-foreground">
-            Revoke Optional AI Processing
-          </h1>
+          <h1 className="type-page-heading">Cabut Izin Pemrosesan AI Opsional</h1>
           <p className="text-sm text-muted-foreground">
-            Stop subsequent optional AI processing for this workspace and confirm the updated
-            enforcement status immediately.
+            Hentikan pemrosesan AI opsional berikutnya untuk bisnis ini dan verifikasi status
+            terbaru secara langsung.
           </p>
         </div>
 
         {overviewQuery.isLoading || enforcementQuery.isLoading ? (
-          <div className="flex flex-col items-center justify-center gap-3 py-16">
+          <div role="status" className="flex flex-col items-center justify-center gap-3 py-16">
             <Loader2 className="size-6 animate-spin text-muted-foreground" aria-hidden="true" />
-            <p className="text-sm text-muted-foreground">Checking AI consent status...</p>
+            <p className="text-sm text-muted-foreground">Memeriksa status izin AI…</p>
           </div>
-        ) : overviewQuery.isError || !currentItem ? (
-          <Alert className="border-red-700/40 bg-red-50 text-red-800 dark:border-red-500/50 dark:bg-red-950/50 dark:text-red-200">
-            <ShieldAlert className="size-4 text-red-700 dark:text-red-300" aria-hidden="true" />
-            <AlertTitle>Unable to load AI consent state</AlertTitle>
-            <AlertDescription>
-              {overviewQuery.error instanceof Error
-                ? overviewQuery.error.message
-                : 'Consent state is currently unavailable.'}
-            </AlertDescription>
-          </Alert>
+        ) : overviewQuery.isError ||
+          enforcementQuery.isError ||
+          !currentItem ||
+          !currentCopy ||
+          !enforcement ? (
+          <div
+            role="alert"
+            className="flex flex-col gap-3 rounded-lg bg-red-50 px-5 py-4 text-sm text-red-900 sm:flex-row sm:items-center sm:justify-between dark:bg-red-950/50 dark:text-red-100"
+          >
+            <div className="flex items-start gap-2.5">
+              <ShieldAlert
+                className="mt-0.5 size-4 shrink-0 text-red-700 dark:text-red-300"
+                aria-hidden="true"
+              />
+              <div>
+                <p className="font-medium">Gagal memuat status izin AI</p>
+                <p className="mt-0.5">
+                  {overviewQuery.isError
+                    ? formatConsentError(overviewQuery.error).message
+                    : enforcementQuery.isError
+                      ? formatConsentError(enforcementQuery.error).message
+                      : 'Status izin saat ini tidak tersedia.'}
+                </p>
+              </div>
+            </div>
+            <Button
+              type="button"
+              variant="outline"
+              size="sm"
+              className="h-9 shrink-0 rounded-lg"
+              onClick={() => void refreshState()}
+            >
+              Coba lagi
+            </Button>
+          </div>
         ) : (
           <>
             <Card>
               <CardHeader>
                 <div className="flex flex-wrap items-center justify-between gap-2">
-                  <CardTitle className="text-lg">Live enforcement status</CardTitle>
-                  <Badge
-                    variant="outline"
+                  <CardTitle className="text-lg">Status penegakan langsung</CardTitle>
+                  <span
                     data-testid="ai-gate-badge"
                     className={
-                      enforcement?.allowed === false
-                        ? 'border-red-700/30 bg-red-50 text-red-700 dark:border-red-500/40 dark:bg-red-950/60 dark:text-red-300'
-                        : 'border-emerald-700/30 bg-emerald-50 text-emerald-800 dark:border-emerald-500/40 dark:bg-emerald-950/60 dark:text-emerald-300'
+                      enforcement.allowed === false
+                        ? 'inline-flex items-center gap-1.5 text-sm font-medium text-red-700 dark:text-red-300'
+                        : 'inline-flex items-center gap-1.5 text-sm font-medium text-emerald-800 dark:text-emerald-300'
                     }
                   >
-                    {enforcement?.allowed === false ? 'Blocked (Revoked)' : 'Allowed (Granted)'}
-                  </Badge>
+                    <span
+                      aria-hidden="true"
+                      className={
+                        enforcement.allowed === false
+                          ? 'size-2 rounded-full bg-red-600 dark:bg-red-400'
+                          : 'size-2 rounded-full bg-emerald-600 dark:bg-emerald-400'
+                      }
+                    />
+                    {enforcement.allowed === false ? 'Diblokir (Dicabut)' : 'Diizinkan'}
+                  </span>
                 </div>
                 <CardDescription>
-                  Read synchronously from PostgreSQL for tenant {overview?.tenant_id}.
+                  Dibaca langsung dari basis data untuk bisnis aktif Anda.
                 </CardDescription>
               </CardHeader>
               <CardContent className="space-y-4">
                 <div className="space-y-1.5">
-                  <Label htmlFor="ai-purpose-select">AI processing purpose</Label>
+                  <Label htmlFor="ai-purpose-select">Tujuan pemrosesan AI</Label>
                   <Select
                     value={selectedPurpose}
                     onValueChange={(value) => {
                       setSelectedPurpose(value as AiPurpose)
+                      setReason('')
                       setSubmitError(null)
                       setReceipt(null)
                     }}
@@ -211,38 +245,38 @@ export function AiConsentRevokePage() {
                     >
                       <SelectValue />
                     </SelectTrigger>
-                    <SelectContent>
-                      <SelectItem value="optional_ai_processing">Optional AI processing</SelectItem>
+                    <SelectContent className="oxii-shell">
+                      <SelectItem value="optional_ai_processing">Pemrosesan AI opsional</SelectItem>
                       <SelectItem value="optional_ai_training">
-                        Optional AI model improvement
+                        Peningkatan model AI opsional
                       </SelectItem>
                     </SelectContent>
                   </Select>
                 </div>
 
-                <div className="grid grid-cols-1 gap-3 rounded-xl border border-border bg-muted/40 p-4 text-sm sm:grid-cols-3">
-                  <div>
-                    <p className="text-xs text-muted-foreground">Current decision</p>
-                    <p className="font-semibold text-foreground capitalize">
-                      {currentItem.decision}
-                    </p>
+                <dl className="grid grid-cols-1 gap-4 border-y border-border py-4 text-sm sm:grid-cols-3 sm:divide-x sm:divide-border">
+                  <div className="sm:pr-4">
+                    <dt className="text-xs text-muted-foreground">Keputusan saat ini</dt>
+                    <dd className="mt-0.5 font-semibold text-foreground">
+                      {currentItem.decision === 'revoked' ? 'Dicabut' : 'Diizinkan'}
+                    </dd>
                   </div>
-                  <div>
-                    <p className="text-xs text-muted-foreground">Record version</p>
-                    <p className="font-mono font-semibold text-foreground">
+                  <div className="sm:px-4">
+                    <dt className="text-xs text-muted-foreground">Versi catatan</dt>
+                    <dd className="mt-0.5 font-mono font-semibold text-foreground tabular-nums">
                       v{currentItem.version}
-                    </p>
+                    </dd>
                   </div>
-                  <div>
-                    <p className="text-xs text-muted-foreground">Policy version</p>
-                    <p className="font-mono font-semibold text-foreground">
+                  <div className="sm:pl-4">
+                    <dt className="text-xs text-muted-foreground">Versi kebijakan</dt>
+                    <dd className="mt-0.5 font-mono font-semibold text-foreground">
                       {currentItem.policy_version}
-                    </p>
+                    </dd>
                   </div>
-                </div>
+                </dl>
 
-                <div className="flex items-start gap-2.5 rounded-xl border border-border p-4 text-sm text-muted-foreground">
-                  {enforcement?.allowed === false ? (
+                <div className="flex items-start gap-2.5 text-sm text-muted-foreground">
+                  {enforcement.allowed === false ? (
                     <ShieldAlert
                       aria-hidden="true"
                       className="mt-0.5 size-4 shrink-0 text-red-700 dark:text-red-300"
@@ -254,49 +288,52 @@ export function AiConsentRevokePage() {
                     />
                   )}
                   <p>
-                    {enforcement?.allowed === false
-                      ? `Optional processing is halted (withdrawn ${formatTimestamp(enforcement.withdrawn_at)}).`
-                      : currentItem.consequence}
+                    {enforcement.allowed === false
+                      ? `Pemrosesan opsional dihentikan (${formatConsentTimestamp(enforcement.withdrawn_at, 'Belum dicabut')}).`
+                      : currentCopy.consequence}
                   </p>
                 </div>
 
                 {!canManage && (
-                  <Alert>
-                    <AlertTriangle className="size-4" aria-hidden="true" />
-                    <AlertTitle>Read-only access</AlertTitle>
-                    <AlertDescription>
-                      Your role ({overview?.actor_role}) cannot revoke optional AI processing
-                      consent.
-                    </AlertDescription>
-                  </Alert>
+                  <div
+                    role="status"
+                    className="flex items-start gap-2.5 rounded-lg bg-muted px-4 py-3 text-sm text-foreground"
+                  >
+                    <AlertTriangle className="mt-0.5 size-4 shrink-0" aria-hidden="true" />
+                    <p>
+                      Akses baca-saja. Peran Anda ({formatActorRole(overview?.actor_role)}) tidak
+                      dapat mencabut izin pemrosesan AI opsional.
+                    </p>
+                  </div>
                 )}
 
                 {!isRevoked && (
                   <div className="space-y-1.5">
-                    <Label htmlFor="ai-revoke-reason">Reason (optional)</Label>
+                    <Label htmlFor="ai-revoke-reason">Alasan (opsional)</Label>
                     <Textarea
                       id="ai-revoke-reason"
                       value={reason}
                       onChange={(event) => setReason(event.target.value)}
-                      placeholder="Optional note recorded in the consent ledger"
+                      placeholder="Catatan opsional yang disimpan dalam riwayat persetujuan"
                       maxLength={500}
                       rows={3}
                     />
-                    <p className="text-xs text-muted-foreground">{reason.length}/500 characters</p>
+                    <p className="text-xs text-muted-foreground">{reason.length}/500 karakter</p>
                   </div>
                 )}
 
-                {submitError && (
-                  <Alert className="border-red-700/40 bg-red-50 text-red-800 dark:border-red-500/50 dark:bg-red-950/50 dark:text-red-200">
+                {formattedSubmitError && (
+                  <div
+                    role="alert"
+                    className="flex items-start gap-2.5 rounded-lg bg-red-50 px-4 py-3 text-sm text-red-900 dark:bg-red-950/50 dark:text-red-100"
+                  >
                     <AlertTriangle
                       aria-hidden="true"
-                      className="size-4 text-red-700 dark:text-red-300"
+                      className="mt-0.5 size-4 shrink-0 text-red-700 dark:text-red-300"
                     />
-                    <AlertTitle>
-                      {submitError instanceof ConsentApiError ? submitError.code : 'Action failed'}
-                    </AlertTitle>
-                    <AlertDescription className="space-y-2">
-                      <p>{submitError.message}</p>
+                    <div className="space-y-2">
+                      <p className="font-medium">{formattedSubmitError.title}</p>
+                      <p>{formattedSubmitError.message}</p>
                       <Button
                         type="button"
                         variant="outline"
@@ -304,39 +341,39 @@ export function AiConsentRevokePage() {
                         className="h-8 rounded-lg"
                         onClick={() => void refreshState()}
                       >
-                        Reload state
+                        Muat ulang status
                       </Button>
-                    </AlertDescription>
-                  </Alert>
+                    </div>
+                  </div>
                 )}
 
                 <div className="flex flex-wrap items-center justify-end gap-2.5 pt-2">
-                  <Button asChild variant="outline" className="h-9 rounded-xl">
-                    <Link href="/settings/privacy">Cancel</Link>
+                  <Button asChild variant="outline" className="h-9 rounded-lg">
+                    <Link href="/settings/privacy">Batal</Link>
                   </Button>
                   {isRevoked ? (
                     <Button
                       type="button"
-                      className="h-9 rounded-xl"
+                      className="h-9 rounded-lg"
                       disabled={!canManage || isBusy}
                       onClick={() => void handleRestore()}
                     >
                       {isBusy && (
                         <Loader2 aria-hidden="true" className="mr-2 size-4 animate-spin" />
                       )}
-                      Restore AI consent
+                      Pulihkan izin AI
                     </Button>
                   ) : (
                     <Button
                       type="button"
-                      className="h-9 rounded-xl bg-red-700 text-white hover:bg-red-800 dark:bg-red-600 dark:hover:bg-red-700"
+                      className="h-9 rounded-lg bg-red-700 text-white hover:bg-red-800 dark:bg-red-600 dark:hover:bg-red-700"
                       disabled={!canManage || isBusy}
                       onClick={() => void handleRevoke()}
                     >
                       {isBusy && (
                         <Loader2 aria-hidden="true" className="mr-2 size-4 animate-spin" />
                       )}
-                      Revoke AI consent
+                      Cabut izin AI
                     </Button>
                   )}
                 </div>
@@ -344,29 +381,34 @@ export function AiConsentRevokePage() {
             </Card>
 
             {receipt && (
-              <Alert
+              <div
                 data-testid="ai-consent-receipt"
-                className="border-emerald-700/30 bg-emerald-50 text-emerald-900 dark:border-emerald-500/40 dark:bg-emerald-950/50 dark:text-emerald-200"
+                className="flex items-start gap-2.5 rounded-lg bg-emerald-50 px-5 py-4 text-sm text-emerald-950 dark:bg-emerald-950/40 dark:text-emerald-100"
               >
-                <CheckCircle2 aria-hidden="true" className="size-4" />
-                <AlertTitle>Decision committed and verified</AlertTitle>
-                <AlertDescription className="space-y-1 text-xs">
+                <CheckCircle2
+                  aria-hidden="true"
+                  className="mt-0.5 size-4 shrink-0 text-emerald-700 dark:text-emerald-300"
+                />
+                <div className="space-y-1 text-xs">
+                  <p className="text-sm font-medium">Keputusan tersimpan dan terverifikasi</p>
                   <p>
-                    Status: <span className="font-semibold">{receipt.decision}</span> | Version:{' '}
-                    <span className="font-mono">v{receipt.version}</span> | Policy:{' '}
+                    Status:{' '}
+                    <span className="font-semibold">
+                      {receipt.decision === 'revoked' ? 'Dicabut' : 'Diizinkan'}
+                    </span>{' '}
+                    · Versi <span className="font-mono">v{receipt.version}</span> · Kebijakan{' '}
                     <span className="font-mono">{receipt.policy_version}</span>
                   </p>
-                  <p className="font-mono break-all">Event: {receipt.event_name}</p>
+                  <p>{formatEventLabel(receipt.event_name)}</p>
                   <p
                     className="font-mono break-all"
                     data-testid="ai-receipt-correlation-id"
                     data-correlation-id={receipt.correlation_id}
                   >
-                    Correlation ID: {receipt.correlation_id}
+                    ID korelasi: {receipt.correlation_id}
                   </p>
-                  <p className="font-mono break-all">Consent ID: {receipt.consent_id}</p>
-                </AlertDescription>
-              </Alert>
+                </div>
+              </div>
             )}
           </>
         )}

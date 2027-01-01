@@ -18,6 +18,7 @@ from oxii.core.errors import (
     VersionConflictError,
 )
 from oxii.core.security import Identity
+from oxii.modules.accounts.models import Tenant, User
 from oxii.modules.audit.repository import create_audit_log
 from oxii.modules.settings_security.domain import (
     DEFAULT_POLICY_VERSION,
@@ -109,55 +110,96 @@ class SettingsSecurityService:
         session_factory: async_sessionmaker[AsyncSession],
         repo: SettingsSecurityRepository | None = None,
         enforcement_gate: ConsentEnforcementPort | None = None,
+        ownership_repo: BusinessOwnershipRepository | None = None,
     ) -> None:
         self._session_factory = session_factory
         self._repo = repo or SettingsSecurityRepository()
         self._gate: ConsentEnforcementPort = enforcement_gate or SqlConsentEnforcementGate()
+        self._ownership = ownership_repo or BusinessOwnershipRepository()
 
-    async def _require_active_member(
+    async def _resolve_verified_business(
         self,
         session: AsyncSession,
         *,
         identity: Identity,
-    ) -> str:
+        persist: bool,
+    ) -> tuple[uuid.UUID, str]:
+        if identity.role.strip() == "ADMIN":
+            raise ForbiddenError(OWNER_DENIED_MESSAGE)
+        classified = await self._ownership.classify_and_sync_ownership(
+            session, user_id=identity.user_id, persist=persist
+        )
+        if classified.status != "verified" or not classified.candidate_tenant_ids:
+            raise ForbiddenError(OWNER_DENIED_MESSAGE)
+        if classified.ownership is not None and (
+            classified.ownership.ownership_status != "verified"
+            or classified.ownership.owner_user_id != identity.user_id
+        ):
+            raise ForbiddenError(OWNER_DENIED_MESSAGE)
+        target_tenant_id = (
+            classified.ownership.tenant_id
+            if classified.ownership is not None
+            else uuid.UUID(classified.candidate_tenant_ids[0])
+        )
+        if target_tenant_id != identity.tenant_id:
+            raise ForbiddenError(OWNER_DENIED_MESSAGE)
+        tenant = await session.get(Tenant, target_tenant_id)
+        if tenant is None or tenant.status != "active":
+            raise ForbiddenError(OWNER_DENIED_MESSAGE)
+        await self._ownership.set_tenant_context(session, target_tenant_id)
         membership = await self._repo.get_membership(
             session,
-            tenant_id=identity.tenant_id,
+            tenant_id=target_tenant_id,
             user_id=identity.user_id,
         )
-        if membership is None or membership.status != "active":
-            raise ForbiddenError(OWNER_DENIED_MESSAGE)
-        if identity.role == "ADMIN" or membership.role == "ADMIN":
-            raise ForbiddenError(OWNER_DENIED_MESSAGE)
-        if "USER" in {identity.role, membership.role}:
-            if identity.role != membership.role:
+        if membership is not None:
+            if membership.status != "active":
                 raise ForbiddenError(OWNER_DENIED_MESSAGE)
-            classification = await BusinessOwnershipRepository().classify_and_sync_ownership(
-                session, user_id=identity.user_id, persist=False
-            )
-            ownership = classification.ownership
-            if (
-                classification.status != "verified"
-                or ownership is None
-                or ownership.ownership_status != "verified"
-                or ownership.owner_user_id != identity.user_id
-                or ownership.tenant_id != identity.tenant_id
-            ):
+            role = membership.role
+        else:
+            user = await session.get(User, identity.user_id)
+            if user is None or user.status != "active" or user.tenant_id != target_tenant_id:
                 raise ForbiddenError(OWNER_DENIED_MESSAGE)
-        elif get_settings().is_production_like:
+            if user.role.strip() == "ADMIN":
+                raise ForbiddenError(OWNER_DENIED_MESSAGE)
+            role = user.role
+        if role != "USER" and get_settings().is_production_like:
             raise ForbiddenError(OWNER_DENIED_MESSAGE)
-        return membership.role
+        return target_tenant_id, role
 
     async def _require_authorized_owner(
         self,
         session: AsyncSession,
         *,
         identity: Identity,
-    ) -> str:
-        role = await self._require_active_member(session, identity=identity)
-        if role != "USER" and not is_authorized_consent_role(role):
+        persist: bool,
+    ) -> tuple[uuid.UUID, str]:
+        target_tenant_id, role = await self._resolve_verified_business(
+            session, identity=identity, persist=persist
+        )
+        if not is_authorized_consent_role(role):
             raise ForbiddenError(OWNER_DENIED_MESSAGE)
-        return role
+        return target_tenant_id, role
+
+    async def _classify_and_commit_ownership(self, *, identity: Identity) -> uuid.UUID:
+        if identity.role.strip() == "ADMIN":
+            raise ForbiddenError(OWNER_DENIED_MESSAGE)
+        async with self._session_factory() as session, session.begin():
+            classified = await self._ownership.classify_and_sync_ownership(
+                session, user_id=identity.user_id, persist=True
+            )
+        if classified.status != "verified" or not classified.candidate_tenant_ids:
+            raise ForbiddenError(OWNER_DENIED_MESSAGE)
+        if classified.ownership is not None and (
+            classified.ownership.ownership_status != "verified"
+            or classified.ownership.owner_user_id != identity.user_id
+        ):
+            raise ForbiddenError(OWNER_DENIED_MESSAGE)
+        return (
+            classified.ownership.tenant_id
+            if classified.ownership is not None
+            else uuid.UUID(classified.candidate_tenant_ids[0])
+        )
 
     async def get_overview(
         self,
@@ -166,11 +208,13 @@ class SettingsSecurityService:
         history_limit: int = 50,
     ) -> ConsentOverviewData:
         bounded_limit = max(1, min(history_limit, 100))
-        async with self._session_factory() as session:
-            role = await self._require_active_member(session, identity=identity)
-            states = await self._repo.list_states(session, tenant_id=identity.tenant_id)
+        async with self._session_factory() as session, session.begin():
+            target_tenant_id, role = await self._require_authorized_owner(
+                session, identity=identity, persist=False
+            )
+            states = await self._repo.list_states(session, tenant_id=target_tenant_id)
             records = await self._repo.list_records(
-                session, tenant_id=identity.tenant_id, limit=bounded_limit
+                session, tenant_id=target_tenant_id, limit=bounded_limit
             )
         state_map = {state.purpose: state for state in states}
         items: list[ConsentItemData] = []
@@ -179,7 +223,7 @@ class SettingsSecurityService:
             if state is None:
                 items.append(
                     ConsentItemData(
-                        tenant_id=identity.tenant_id,
+                        tenant_id=target_tenant_id,
                         consent_id=None,
                         purpose=spec.purpose.value,
                         label=spec.label,
@@ -211,9 +255,9 @@ class SettingsSecurityService:
                     )
                 )
         return ConsentOverviewData(
-            tenant_id=identity.tenant_id,
+            tenant_id=target_tenant_id,
             actor_role=role,
-            can_manage_consent=role == "USER" or is_authorized_consent_role(role),
+            can_manage_consent=is_authorized_consent_role(role),
             policy_version=DEFAULT_POLICY_VERSION,
             items=items,
             history=[_to_history_item(record) for record in records],
@@ -226,11 +270,13 @@ class SettingsSecurityService:
         purpose_raw: str,
     ) -> ConsentEnforcementData:
         spec = resolve_purpose(purpose_raw)
-        async with self._session_factory() as session:
-            await self._require_active_member(session, identity=identity)
+        async with self._session_factory() as session, session.begin():
+            target_tenant_id, _ = await self._require_authorized_owner(
+                session, identity=identity, persist=False
+            )
             gate = await self._gate.check_consent(
                 session,
-                tenant_id=identity.tenant_id,
+                tenant_id=target_tenant_id,
                 purpose=spec.purpose,
             )
         return ConsentEnforcementData(
@@ -252,11 +298,13 @@ class SettingsSecurityService:
         cleaned = request_id.strip()
         if not cleaned or len(cleaned) > 128:
             raise AppError(ErrorCode.VALIDATION_ERROR, "Request ID must be non-empty", 422)
-        async with self._session_factory() as session:
-            await self._require_active_member(session, identity=identity)
+        async with self._session_factory() as session, session.begin():
+            target_tenant_id, _ = await self._require_authorized_owner(
+                session, identity=identity, persist=False
+            )
             record = await self._repo.get_record_by_correlation(
                 session,
-                tenant_id=identity.tenant_id,
+                tenant_id=target_tenant_id,
                 correlation_id=cleaned,
             )
         if record is None:
@@ -357,20 +405,26 @@ class SettingsSecurityService:
             cleaned_reason,
         )
 
+        await self._classify_and_commit_ownership(identity=identity)
+
         record_id: uuid.UUID | None = None
+        resolved_tenant_id: uuid.UUID | None = None
         try:
             async with self._session_factory() as session, session.begin():
-                role = await self._require_authorized_owner(session, identity=identity)
+                target_tenant_id, role = await self._require_authorized_owner(
+                    session, identity=identity, persist=False
+                )
+                resolved_tenant_id = target_tenant_id
                 now = datetime.now(UTC)
                 state = await self._repo.get_or_create_locked_state(
                     session,
-                    tenant_id=identity.tenant_id,
+                    tenant_id=target_tenant_id,
                     purpose=spec.purpose.value,
                     now=now,
                 )
                 existing = await self._repo.get_idempotency(
                     session,
-                    tenant_id=identity.tenant_id,
+                    tenant_id=target_tenant_id,
                     operation=operation,
                     idempotency_key=key,
                 )
@@ -395,7 +449,7 @@ class SettingsSecurityService:
                 withdrawn_at = now if target_decision is ConsentDecision.REVOKED else None
                 record = await self._repo.append_record(
                     session,
-                    tenant_id=identity.tenant_id,
+                    tenant_id=target_tenant_id,
                     user_id=identity.user_id,
                     purpose=spec.purpose.value,
                     policy_version=cleaned_policy,
@@ -418,7 +472,7 @@ class SettingsSecurityService:
 
                 await create_audit_log(
                     session,
-                    tenant_id=identity.tenant_id,
+                    tenant_id=target_tenant_id,
                     user_id=identity.user_id,
                     action=event_name,
                     resource_type="consent_record",
@@ -448,7 +502,7 @@ class SettingsSecurityService:
                 )
                 await self._repo.save_idempotency(
                     session,
-                    tenant_id=identity.tenant_id,
+                    tenant_id=target_tenant_id,
                     operation=operation,
                     idempotency_key=key,
                     request_hash=digest,
@@ -458,11 +512,14 @@ class SettingsSecurityService:
                 )
                 record_id = record.id
         except IntegrityError as exc:
-            async with self._session_factory() as session:
-                await self._require_authorized_owner(session, identity=identity)
+            async with self._session_factory() as session, session.begin():
+                target_tenant_id, _ = await self._require_authorized_owner(
+                    session, identity=identity, persist=False
+                )
+                resolved_tenant_id = target_tenant_id
                 existing = await self._repo.get_idempotency(
                     session,
-                    tenant_id=identity.tenant_id,
+                    tenant_id=target_tenant_id,
                     operation=operation,
                     idempotency_key=key,
                 )
@@ -475,12 +532,13 @@ class SettingsSecurityService:
                 "Consent was updated by another request; reload and retry"
             ) from exc
 
-        if record_id is None:
+        if record_id is None or resolved_tenant_id is None:
             raise AppError(ErrorCode.INTERNAL_ERROR, "Failed to persist consent record", 500)
-        async with self._session_factory() as session:
+        async with self._session_factory() as session, session.begin():
+            await self._ownership.set_tenant_context(session, resolved_tenant_id)
             persisted = await self._repo.get_record_by_id(
                 session,
-                tenant_id=identity.tenant_id,
+                tenant_id=resolved_tenant_id,
                 record_id=record_id,
             )
         if persisted is None:
