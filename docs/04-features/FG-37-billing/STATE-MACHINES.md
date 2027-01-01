@@ -18,9 +18,11 @@ Status ini menggambarkan alur pengguna. Nilai kolom penyimpanan mengikuti kontra
 
 ## SM-SUB-001 · Langganan
 
-Masa uji TRIALING beralih ke PENDING_PAYMENT saat checkout. Verifikasi pembayaran yang cocok dengan faktur, jumlah, mata uang, dan periode mengaktifkan ACTIVE. Pembaruan gagal menjadi PAST_DUE. Paket menentukan GRACE_PERIOD dan batas EXPIRED. Pembayaran yang terverifikasi sebelum batas memulihkan ACTIVE. CANCELED menghentikan perpanjangan, lalu EXPIRED mengakhiri hak pada akhir periode yang telah dibayar.
+Masa uji TRIALING beralih ke PENDING_PAYMENT saat checkout. Verifikasi pembayaran yang cocok dengan faktur, jumlah, mata uang, dan periode mengaktifkan ACTIVE. Pembaruan gagal menjadi PAST_DUE. Paket menentukan GRACE_PERIOD dan batas EXPIRED. Pembayaran yang terverifikasi sebelum batas memulihkan ACTIVE.
 
-Upgrade berlaku setelah pelunasan selisih. Downgrade berlaku pada awal periode berikut. Kunci baris langganan dan cek versi sebelum menulis riwayat. Abaikan callback duplikat atau periode lama. Periode yang kedaluwarsa tidak dapat diaktifkan kembali oleh callback terlambat. Lihat [graf transisi](../../registry/state-machines.json).
+Untuk pembatalan pada akhir periode, simpan `cancel_at_period_end=true` dan waktu permintaan di riwayat. Pertahankan `ACTIVE` atau `TRIALING` selama `start <= now < end`. Tolak perubahan yang berbenturan. Sejak `end`, pembacaan menampilkan `EXPIRED` dan pemeriksaan hak menolak akses tanpa menunggu pekerjaan latar. Permintaan pembatalan USER tidak memanggil transisi internal `CANCELED`.
+
+Implementasi PM menjadwalkan pergantian paket aktif pada awal periode berikutnya. Aktivasi memerlukan pembayaran terverifikasi. Checkout yang belum dibayar tidak boleh memperoleh hak melalui `PAST_DUE` atau `CANCELED`. Periode kedaluwarsa tidak dapat diaktifkan kembali oleh pembayaran terlambat. Upgrade langsung dengan pelunasan selisih dan `GRACE_PERIOD` pada [graf sasaran](../../registry/state-machines.json) masih memerlukan kebijakan PAY.
 
 - SM-PAY-001 · requested → verified jika Callback sah ganda atau terlambat tidak menggandakan pembayaran. Jika gagal, tolak tanpa efek.
 

@@ -5047,6 +5047,8 @@
     ],
     "plan": "04-features/FG-37-billing/IMPLEMENTATION-PLAN.md",
     "evidence": [
+      "04-features/FG-37-billing/DEPENDENCIES.md#dep-bil-001",
+      "04-features/FG-37-billing/TEST-PLAN.md#task-sub-001",
       "API side implemented by PM per owner authorization: subscription periods with no-overlap invariant, idempotent trial provisioning, atomic usage reservations. The /billing page reads quota and starts trials through authenticated BFF routes. See docs/11-engineering-loop/PM-EVIDENCE-V4.md.",
       "API and web implemented by PM per owner authorization: subscription lifecycle, atomic usage reservations, /billing user page with quota and trial start; retired-flow integration suite aligned to the 410 contract. See docs/11-engineering-loop/PM-EVIDENCE-V4.md."
     ],
@@ -5073,9 +5075,7 @@
     "suggested_model": "mistral-large-4-0",
     "reasoning_effort": "high",
     "acceptance": "Periode aktif tidak bertumpuk dan perubahan paket berlaku pada waktu efektif",
-    "blockers": [
-      "FG-04"
-    ]
+    "blockers": []
   },
   {
     "id": "TASK-PAY-001",

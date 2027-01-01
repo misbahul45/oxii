@@ -1,4 +1,5 @@
 import asyncio
+from concurrent.futures import ThreadPoolExecutor
 from datetime import UTC, datetime, timedelta
 from typing import Any
 from uuid import UUID, uuid4
@@ -413,6 +414,125 @@ def test_service_transitions_follow_the_state_machine(
         asyncio.run(call(service.recover_payment, 6))
 
 
+def test_confirmed_commands_and_history(
+    seeded: AuthEnv, sent_emails: list[dict[str, str]], admin: dict[str, str]
+) -> None:
+    client = seeded.client
+    assert client.get(path, headers=admin).status_code == 403
+    actor = business(seeded, sent_emails)
+    headers = actor["headers"]
+    other = business(seeded, sent_emails)["headers"]
+    trial = {"action": "START_TRIAL", "confirm": True, "expected_version": 0}
+    keys = [str(uuid4()), str(uuid4())]
+
+    def start(key: str) -> int:
+        response = client.post(path, headers={**headers, "Idempotency-Key": key}, json=trial)
+        return response.status_code
+
+    with ThreadPoolExecutor(2) as pool:
+        assert sorted(pool.map(start, keys)) == [200, 409]
+    overview = client.get(path, headers=headers).json()["data"]
+    assert overview["current"]["subscription"]["status"] == "TRIALING"
+    assert len(overview["plans"]) == 4
+    assert len(overview["history"]) == 1
+    assert client.get(path, headers=other).json()["data"]["history"] == []
+    cancel = {"action": "CANCEL_AT_PERIOD_END", "expected_version": 1, "confirm": True}
+    request = {**headers, "Idempotency-Key": str(uuid4())}
+    for bad in ({"confirm": 1}, {"confirm": False}, {"status": "ACTIVE"}, {"plan_version": 1}):
+        assert client.post(path, headers=request, json=cancel | bad).status_code == 422
+    saved = client.post(path, headers=request, json=cancel)
+    assert saved.status_code == 200
+    assert client.post(path, headers=request, json=cancel).json()["data"] == saved.json()["data"]
+    assert (
+        client.post(path, headers=request, json=trial).json()["error"]["code"]
+        == "IDEMPOTENCY_CONFLICT"
+    )
+    result = client.get(path, headers=headers).json()["data"]
+    assert result["cancel_at_period_end"]
+    assert result["current"]["quota"] == overview["current"]["quota"]
+    assert len(result["history"]) == 2
+    with pytest.raises(DBAPIError, match="append-only"):
+        seeded.execute("DELETE FROM billing_subscription_commands")
+
+
+def test_confirmed_change_requires_payment(
+    seeded: AuthEnv, sent_emails: list[dict[str, str]]
+) -> None:
+    actor = business(seeded, sent_emails)
+    start_trial(seeded, actor)
+    headers = {**actor["headers"], "Idempotency-Key": str(uuid4())}
+    change = {
+        "action": "CHANGE_PLAN",
+        "plan_id": starter_plan_id,
+        "plan_version": 1,
+        "expected_version": 1,
+        "confirm": True,
+    }
+    result = seeded.client.post(path, headers=headers, json=change)
+    assert result.status_code == 200
+    assert result.json()["data"]["subscription"]["status"] == "PENDING_PAYMENT"
+    assert seeded.client.get(current, headers=headers).json()["data"]["quota"] == []
+    subscription_id = UUID(result.json()["data"]["subscription"]["subscription_id"])
+    for operation in (service.fail_payment, service.cancel_subscription):
+        with pytest.raises(service.VersionConflictError):
+            asyncio.run(
+                operation(seeded.session_factory, UUID(actor["business_id"]), subscription_id, 1)
+            )
+    assert seeded.client.get(current, headers=headers).json()["data"]["quota"] == []
+    seeded.execute(
+        "UPDATE billing_subscriptions SET period_start=now()-interval '2 days', "
+        "period_end=now()-interval '1 day' WHERE status='PENDING_PAYMENT'"
+    )
+    with pytest.raises(service.VersionConflictError):
+        asyncio.run(
+            service.verify_payment(
+                seeded.session_factory,
+                UUID(actor["business_id"]),
+                UUID(result.json()["data"]["subscription"]["subscription_id"]),
+                1,
+            )
+        )
+
+
+def test_cancel_preserves_paid_quota_only_until_end(
+    seeded: AuthEnv, sent_emails: list[dict[str, str]]
+) -> None:
+    actor = business(seeded, sent_emails)
+    start_trial(seeded, actor)
+    headers = {**actor["headers"], "Idempotency-Key": str(uuid4())}
+    change = {
+        "action": "CHANGE_PLAN",
+        "plan_id": starter_plan_id,
+        "plan_version": 1,
+        "expected_version": 1,
+        "confirm": True,
+    }
+    client = seeded.client
+    pending = client.post(path, headers=headers, json=change).json()["data"]
+    subscription_id = UUID(pending["subscription"]["subscription_id"])
+    asyncio.run(
+        service.verify_payment(
+            seeded.session_factory, UUID(actor["business_id"]), subscription_id, 1
+        )
+    )
+    cancel = {"action": "CANCEL_AT_PERIOD_END", "confirm": True, "expected_version": 2}
+    key = {**actor["headers"], "Idempotency-Key": str(uuid4())}
+    assert client.post(path, headers=key, json=cancel).status_code == 200
+    active = client.get(path, headers=headers).json()["data"]
+    assert active["current"]["subscription"]["status"] == "ACTIVE"
+    assert active["current"]["quota"][0]["limit"] == 500
+    assert client.post(path, headers=headers, json=change).json()["data"] == pending
+    seeded.execute(
+        "UPDATE billing_subscriptions SET period_start=now()-interval '1 day', "
+        "period_end=now() WHERE id=:sid",
+        sid=subscription_id,
+    )
+    ended = client.get(path, headers=headers).json()["data"]
+    assert not ended["cancel_at_period_end"]
+    assert ended["current"]["subscription"]["status"] == "EXPIRED"
+    assert ended["current"]["quota"] == []
+
+
 def test_subscription_migration_double_upgrade_and_round_trip(seeded: AuthEnv) -> None:
     with seeded.engine.begin() as db:
         config = Config("alembic.ini")
@@ -423,3 +543,4 @@ def test_subscription_migration_double_upgrade_and_round_trip(seeded: AuthEnv) -
         command.upgrade(config, "head")
     assert seeded.scalar("SELECT count(*) FROM billing_subscriptions") == 0
     assert seeded.scalar("SELECT count(*) FROM billing_usage_records") == 0
+    assert seeded.scalar("SELECT count(*) FROM billing_subscription_commands") == 0

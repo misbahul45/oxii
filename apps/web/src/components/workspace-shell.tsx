@@ -97,7 +97,7 @@ const sections: Section[] = [
       ['Ruang usaha', '/workspace'],
       ['Profil usaha', '/onboarding'],
       ['Kebijakan', '/policy'],
-      ['Langganan', '/billing'],
+      ['Subscription', '/billing'],
       ['Pengaturan akun', '/settings'],
       ['Keamanan', '/account/security'],
     ],

@@ -303,6 +303,24 @@
         "title": "BillingResponse[ReservationView]",
         "type": "object"
       },
+      "BillingResponse_SubscriptionOverview_": {
+        "additionalProperties": false,
+        "properties": {
+          "data": {
+            "$ref": "#/components/schemas/SubscriptionOverview"
+          },
+          "request_id": {
+            "title": "Request Id",
+            "type": "string"
+          }
+        },
+        "required": [
+          "data",
+          "request_id"
+        ],
+        "title": "BillingResponse[SubscriptionOverview]",
+        "type": "object"
+      },
       "BillingResponse_SubscriptionResult_": {
         "additionalProperties": false,
         "properties": {
@@ -836,6 +854,34 @@
         "title": "BusinessProvisionResponse",
         "type": "object"
       },
+      "CancelAtPeriodEnd": {
+        "additionalProperties": false,
+        "properties": {
+          "action": {
+            "const": "CANCEL_AT_PERIOD_END",
+            "title": "Action",
+            "type": "string"
+          },
+          "confirm": {
+            "const": true,
+            "title": "Confirm",
+            "type": "boolean"
+          },
+          "expected_version": {
+            "maximum": 2147483646,
+            "minimum": 1,
+            "title": "Expected Version",
+            "type": "integer"
+          }
+        },
+        "required": [
+          "confirm",
+          "action",
+          "expected_version"
+        ],
+        "title": "CancelAtPeriodEnd",
+        "type": "object"
+      },
       "CancelInput": {
         "additionalProperties": false,
         "properties": {
@@ -860,6 +906,47 @@
           "reason"
         ],
         "title": "CancelInput",
+        "type": "object"
+      },
+      "ChangeSubscriptionPlan": {
+        "additionalProperties": false,
+        "properties": {
+          "action": {
+            "const": "CHANGE_PLAN",
+            "title": "Action",
+            "type": "string"
+          },
+          "confirm": {
+            "const": true,
+            "title": "Confirm",
+            "type": "boolean"
+          },
+          "expected_version": {
+            "maximum": 2147483646,
+            "minimum": 1,
+            "title": "Expected Version",
+            "type": "integer"
+          },
+          "plan_id": {
+            "format": "uuid",
+            "title": "Plan Id",
+            "type": "string"
+          },
+          "plan_version": {
+            "maximum": 2147483646,
+            "minimum": 1,
+            "title": "Plan Version",
+            "type": "integer"
+          }
+        },
+        "required": [
+          "confirm",
+          "action",
+          "expected_version",
+          "plan_id",
+          "plan_version"
+        ],
+        "title": "ChangeSubscriptionPlan",
         "type": "object"
       },
       "ChatRequest": {
@@ -4002,6 +4089,137 @@
           "expected_version"
         ],
         "title": "SetPolicy",
+        "type": "object"
+      },
+      "StartTrial": {
+        "additionalProperties": false,
+        "properties": {
+          "action": {
+            "const": "START_TRIAL",
+            "title": "Action",
+            "type": "string"
+          },
+          "confirm": {
+            "const": true,
+            "title": "Confirm",
+            "type": "boolean"
+          },
+          "expected_version": {
+            "maximum": 0,
+            "minimum": 0,
+            "title": "Expected Version",
+            "type": "integer"
+          }
+        },
+        "required": [
+          "confirm",
+          "action",
+          "expected_version"
+        ],
+        "title": "StartTrial",
+        "type": "object"
+      },
+      "SubscriptionActivity": {
+        "additionalProperties": false,
+        "properties": {
+          "action": {
+            "title": "Action",
+            "type": "string"
+          },
+          "plan_id": {
+            "format": "uuid",
+            "title": "Plan Id",
+            "type": "string"
+          },
+          "plan_version": {
+            "title": "Plan Version",
+            "type": "integer"
+          },
+          "recorded_at": {
+            "format": "date-time",
+            "title": "Recorded At",
+            "type": "string"
+          },
+          "status": {
+            "enum": [
+              "TRIALING",
+              "PENDING_PAYMENT",
+              "ACTIVE",
+              "PAST_DUE",
+              "CANCELED",
+              "EXPIRED"
+            ],
+            "title": "Status",
+            "type": "string"
+          }
+        },
+        "required": [
+          "action",
+          "recorded_at",
+          "plan_id",
+          "plan_version",
+          "status"
+        ],
+        "title": "SubscriptionActivity",
+        "type": "object"
+      },
+      "SubscriptionOffer": {
+        "additionalProperties": false,
+        "properties": {
+          "plan": {
+            "$ref": "#/components/schemas/Plan"
+          },
+          "version": {
+            "title": "Version",
+            "type": "integer"
+          }
+        },
+        "required": [
+          "plan",
+          "version"
+        ],
+        "title": "SubscriptionOffer",
+        "type": "object"
+      },
+      "SubscriptionOverview": {
+        "additionalProperties": false,
+        "properties": {
+          "cancel_at_period_end": {
+            "title": "Cancel At Period End",
+            "type": "boolean"
+          },
+          "current": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/CurrentSubscription"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "history": {
+            "items": {
+              "$ref": "#/components/schemas/SubscriptionActivity"
+            },
+            "title": "History",
+            "type": "array"
+          },
+          "plans": {
+            "items": {
+              "$ref": "#/components/schemas/SubscriptionOffer"
+            },
+            "title": "Plans",
+            "type": "array"
+          }
+        },
+        "required": [
+          "current",
+          "cancel_at_period_end",
+          "plans",
+          "history"
+        ],
+        "title": "SubscriptionOverview",
         "type": "object"
       },
       "SubscriptionRequest": {
@@ -9591,6 +9809,25 @@
       }
     },
     "/api/v1/subscriptions": {
+      "get": {
+        "operationId": "subscription_overview_api_v1_subscriptions_get",
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/BillingResponse_SubscriptionOverview_"
+                }
+              }
+            },
+            "description": "Successful Response"
+          }
+        },
+        "summary": "Subscription Overview",
+        "tags": [
+          "subscriptions"
+        ]
+      },
       "post": {
         "operationId": "submit_subscription_api_v1_subscriptions_post",
         "parameters": [
@@ -9609,7 +9846,21 @@
           "content": {
             "application/json": {
               "schema": {
-                "$ref": "#/components/schemas/SubscriptionRequest"
+                "anyOf": [
+                  {
+                    "$ref": "#/components/schemas/SubscriptionRequest"
+                  },
+                  {
+                    "$ref": "#/components/schemas/StartTrial"
+                  },
+                  {
+                    "$ref": "#/components/schemas/ChangeSubscriptionPlan"
+                  },
+                  {
+                    "$ref": "#/components/schemas/CancelAtPeriodEnd"
+                  }
+                ],
+                "title": "Body"
               }
             }
           },

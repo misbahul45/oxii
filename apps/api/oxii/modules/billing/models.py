@@ -67,6 +67,7 @@ class SubscriptionRecord(Base):
     version: Mapped[int] = mapped_column(Integer, default=1, server_default=text("1"))
     period_start: Mapped[datetime] = mapped_column(DateTime(timezone=True))
     period_end: Mapped[datetime] = mapped_column(DateTime(timezone=True))
+    cancel_at_period_end: Mapped[bool] = mapped_column(server_default=text("false"))
     actor_account_id: Mapped[UUID | None]
     reason: Mapped[str] = mapped_column(String(180))
     request_id: Mapped[str] = mapped_column(String(128))
@@ -78,6 +79,20 @@ class SubscriptionRecord(Base):
     updated_at: Mapped[datetime] = mapped_column(
         DateTime(timezone=True), default=utcnow, onupdate=utcnow, server_default=func.now()
     )
+
+
+class SubscriptionCommandRecord(Base):
+    __tablename__ = "billing_subscription_commands"
+    __table_args__ = (Index("ix_billing_commands_recent", "business_id", "recorded_at"),)
+
+    business_id: Mapped[UUID] = mapped_column(ForeignKey("tenants.id"), primary_key=True)
+    actor_account_id: Mapped[UUID] = mapped_column(primary_key=True)
+    key_hash: Mapped[str] = mapped_column(String(64), primary_key=True)
+    request_hash: Mapped[str] = mapped_column(String(64))
+    request_id: Mapped[str] = mapped_column(String(128))
+    action: Mapped[str] = mapped_column(String(32))
+    recorded_at: Mapped[datetime] = mapped_column(DateTime(timezone=True))
+    response: Mapped[dict[str, Any]] = mapped_column(JSONB)
 
 
 class UsageRecord(Base):

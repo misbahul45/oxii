@@ -1297,7 +1297,9 @@
     "feature": "FG-37",
     "api": "POST /api/v1/subscriptions",
     "event": "EVT-SUB-001",
-    "status": "PROPOSED",
+    "status": "IN_REVIEW",
+    "document": "04-features/FG-37-billing/CONTRACTS.md#api-sub-001",
+    "request_schema": "04-features/FG-37-billing/subscription-command.schema.json",
     "bdd": [
       "BDD-SUB-001"
     ]

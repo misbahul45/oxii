@@ -8,7 +8,12 @@ from oxii.core.errors import ForbiddenError, NotFoundError, UnauthorizedError
 from oxii.core.security import Identity
 from oxii.modules.accounts.models import Tenant, User
 from oxii.modules.auth.models import AuthSession
-from oxii.modules.billing.models import PlanRecord, SubscriptionRecord, UsageRecord
+from oxii.modules.billing.models import (
+    PlanRecord,
+    SubscriptionCommandRecord,
+    SubscriptionRecord,
+    UsageRecord,
+)
 from oxii.modules.billing.schemas import (
     ACTIVE_PERIOD_STATUSES,
     QUOTA_RIGHTS_STATUSES,
@@ -125,6 +130,8 @@ async def require_business(db: AsyncSession, actor: Identity) -> UUID:
             Tenant.id == actor.tenant_id,
             Tenant.status == "active",
             User.id == actor.user_id,
+            User.role == "USER",
+            User.tenant_id == actor.tenant_id,
             User.status == "active",
             User.email_verified_at.is_not(None),
             AuthSession.id == actor.session_id,
@@ -135,7 +142,18 @@ async def require_business(db: AsyncSession, actor: Identity) -> UUID:
     )
     if business_id is None:
         raise ForbiddenError()
+    await db.execute(select(func.set_config("app.tenant_id", str(business_id), True)))
     return business_id
+
+
+async def command_history(db: AsyncSession, business_id: UUID) -> list[SubscriptionCommandRecord]:
+    rows = await db.scalars(
+        select(SubscriptionCommandRecord)
+        .where(SubscriptionCommandRecord.business_id == business_id)
+        .order_by(SubscriptionCommandRecord.recorded_at.desc())
+        .limit(20)
+    )
+    return list(rows)
 
 
 async def lock_business(db: AsyncSession, business_id: UUID) -> None:

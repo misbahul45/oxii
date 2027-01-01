@@ -1,0 +1,43 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "SubscriptionCommand",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["action", "expected_version", "confirm"],
+  "properties": {
+    "action": { "enum": ["START_TRIAL", "CHANGE_PLAN", "CANCEL_AT_PERIOD_END"] },
+    "expected_version": { "type": "integer", "minimum": 0, "maximum": 2147483646 },
+    "confirm": { "const": true },
+    "plan_id": {
+      "type": "string",
+      "format": "uuid",
+      "pattern": "^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12}$"
+    },
+    "plan_version": { "type": "integer", "minimum": 1, "maximum": 2147483646 }
+  },
+  "oneOf": [
+    {
+      "properties": {
+        "action": { "const": "START_TRIAL" },
+        "expected_version": { "const": 0 }
+      }
+    },
+    {
+      "required": ["plan_id", "plan_version"],
+      "properties": {
+        "action": { "const": "CHANGE_PLAN" },
+        "expected_version": { "minimum": 1 }
+      }
+    },
+    {
+      "properties": {
+        "action": { "const": "CANCEL_AT_PERIOD_END" },
+        "expected_version": { "minimum": 1 }
+      }
+    }
+  ],
+  "dependentSchemas": {
+    "plan_id": { "properties": { "action": { "const": "CHANGE_PLAN" } } },
+    "plan_version": { "properties": { "action": { "const": "CHANGE_PLAN" } } }
+  }
+}

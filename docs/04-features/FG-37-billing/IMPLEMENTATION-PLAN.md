@@ -12,8 +12,8 @@ USER mengelola satu bisnis. Server menetapkan business_id dari sesi aktif. Tolak
 ## Metadata fitur
 
 - BILLING, SUBSCRIPTIONS AND RESOURCE MANAGEMENT; domain BIL; fase P08; P0; cakupan CORE.
-- Spesifikasi DRAFT; implementasi NOT_STARTED; database PLANNED; pengujian SPECIFIED. Peran pemilik: Backend Engineer.
-- Ini rencana pekerjaan mendatang, bukan bukti task dimulai atau feature selesai.
+- Spesifikasi DRAFT; implementasi IN_PROGRESS; database PLANNED; pengujian SPECIFIED. Peran pemilik: Backend Engineer.
+- Plans masuk `master` di `a7f9c33`. SUB dan MTR tersedia pada `a466884`. D3 melengkapi halaman `/billing`, [konteks FG-04](DEPENDENCIES.md#dep-bil-001) dan [kontrak](CONTRACTS.md#api-sub-001) tanpa mengganti integrasi kuota PM. Terapkan migrasi `d59a7314c8ef` setelah `c4f9a2d81e73` sebelum merilis API baru, kemudian rilis web.
 
 ## Tujuan, pengguna, masalah, dan nilai bisnis
 

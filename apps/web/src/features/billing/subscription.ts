@@ -80,14 +80,51 @@ export const subscriptionResultSchema = z.strictObject({
 export type SubscriptionResult = z.infer<typeof subscriptionResultSchema>
 
 export const trialRequestSchema = z.strictObject({})
+const version = z.number().int().positive().max(2147483646)
+export const subscriptionCommandSchema = z.discriminatedUnion('action', [
+  z.strictObject({
+    action: z.literal('START_TRIAL'),
+    confirm: z.literal(true),
+    expected_version: z.literal(0),
+  }),
+  z.strictObject({
+    action: z.literal('CHANGE_PLAN'),
+    confirm: z.literal(true),
+    expected_version: version,
+    plan_id: z.uuid(),
+    plan_version: version,
+  }),
+  z.strictObject({
+    action: z.literal('CANCEL_AT_PERIOD_END'),
+    confirm: z.literal(true),
+    expected_version: version,
+  }),
+])
+export type SubscriptionCommand = z.infer<typeof subscriptionCommandSchema>
+export const overviewSchema = z.strictObject({
+  current: currentSubscriptionSchema.nullable(),
+  cancel_at_period_end: z.boolean(),
+  plans: z.array(z.strictObject({ plan: planSnapshotSchema, version })),
+  history: z
+    .array(
+      z.strictObject({
+        action: z.enum(['START_TRIAL', 'CHANGE_PLAN', 'CANCEL_AT_PERIOD_END']),
+        recorded_at: moment,
+        plan_id: z.uuid(),
+        plan_version: version,
+        status: subscriptionStatusSchema,
+      }),
+    )
+    .max(20),
+})
 
 const STATUS_LABELS: Record<SubscriptionStatus, string> = {
-  TRIALING: 'Masa uji',
-  PENDING_PAYMENT: 'Menunggu pembayaran',
-  ACTIVE: 'Aktif',
-  PAST_DUE: 'Pembayaran tertunggak',
-  CANCELED: 'Dibatalkan',
-  EXPIRED: 'Berakhir',
+  TRIALING: 'Trial',
+  PENDING_PAYMENT: 'Pending payment',
+  ACTIVE: 'Active',
+  PAST_DUE: 'Past due',
+  CANCELED: 'Canceled',
+  EXPIRED: 'Expired',
 }
 
 export function statusLabel(status: SubscriptionStatus) {
@@ -95,10 +132,10 @@ export function statusLabel(status: SubscriptionStatus) {
 }
 
 const METRIC_LABELS: Record<string, string> = {
-  AI_REQUEST: 'Permintaan AI',
-  OCR: 'Pemindaian struk',
-  IMPORT_ROW: 'Baris impor',
-  SYNC_RUN: 'Sinkronisasi katalog',
+  AI_REQUEST: 'AI requests',
+  OCR: 'Receipt scans',
+  IMPORT_ROW: 'Imported rows',
+  SYNC_RUN: 'Catalog syncs',
 }
 
 export function metricLabel(code: string) {

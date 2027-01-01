@@ -17,9 +17,16 @@ from oxii.core.errors import (
 )
 from oxii.core.security import Identity
 from oxii.modules.billing import repository
-from oxii.modules.billing.models import PlanRecord, SubscriptionRecord, UsageRecord
+from oxii.modules.billing.models import (
+    PlanRecord,
+    SubscriptionCommandRecord,
+    SubscriptionRecord,
+    UsageRecord,
+)
 from oxii.modules.billing.schemas import (
     QUOTA_RIGHTS_STATUSES,
+    CancelAtPeriodEnd,
+    ConfirmedCommand,
     CurrentSubscription,
     FinishUsageRequest,
     Plan,
@@ -31,7 +38,11 @@ from oxii.modules.billing.schemas import (
     PlanRevision,
     QuotaView,
     ReservationView,
-    SubscriptionRequest,
+    StartTrial,
+    SubscriptionActivity,
+    SubscriptionInput,
+    SubscriptionOffer,
+    SubscriptionOverview,
     SubscriptionResult,
     SubscriptionView,
     UsageRecordView,
@@ -206,7 +217,7 @@ async def ensure_trial(
         return latest
     trial = await repository.current_plan_by_code(db, "TRIAL", now)
     plan = Plan.model_validate(trial.snapshot)
-    if plan.trial_duration_days < 1:
+    if plan.status != "ACTIVE" or plan.price.amount != "0" or plan.trial_duration_days < 1:
         raise ConfigError("The trial plan has no trial duration")
     period_end = now + timedelta(days=plan.trial_duration_days)
     conflicts = await repository.overlapping_active_subscriptions(db, business_id, now, period_end)
@@ -260,6 +271,8 @@ async def _apply_transition(
         return row
     if not can_transition(row.status, target):
         raise VersionConflictError(f"The subscription cannot move from {row.status} to {target}")
+    if row.status == "PENDING_PAYMENT" and target in ("PAST_DUE", "CANCELED"):
+        raise VersionConflictError("An unpaid checkout cannot retain paid access")
     if row.version != expected_version:
         raise VersionConflictError(f"Reload the subscription at version {row.version}")
     if period_must_be_current and row.period_end <= now:
@@ -280,7 +293,13 @@ async def verify_payment(
 ) -> SubscriptionRecord:
     async with factory.begin() as db:
         return await _apply_transition(
-            db, business_id, subscription_id, expected_version, "ACTIVE", "Payment verified"
+            db,
+            business_id,
+            subscription_id,
+            expected_version,
+            "ACTIVE",
+            "Payment verified",
+            period_must_be_current=True,
         )
 
 
@@ -371,21 +390,66 @@ class SubscriptionService:
             row = await repository.current_subscription(db, business_id, now)
             if row is None:
                 raise NotFoundError()
-            plan = await self._plan_for(db, row)
-            scheduled = await repository.scheduled_subscription(db, business_id, now)
-            view = subscription_view(row)
-            if row.period_end <= now:
-                view = view.model_copy(update={"status": "EXPIRED"})
-            quota = (
-                await self._quota_views(db, business_id, row, plan, now)
-                if view.status in QUOTA_RIGHTS_STATUSES
-                else []
-            )
-            return CurrentSubscription(
-                subscription=view,
-                plan=plan,
-                quota=quota,
-                scheduled=subscription_view(scheduled) if scheduled is not None else None,
+            return await self._details(db, row, now)
+
+    async def _details(
+        self, db: AsyncSession, row: SubscriptionRecord, now: datetime
+    ) -> CurrentSubscription:
+        plan = await self._plan_for(db, row)
+        scheduled = await repository.scheduled_subscription(db, row.business_id, now)
+        view = subscription_view(row)
+        if row.period_end <= now:
+            view = view.model_copy(update={"status": "EXPIRED"})
+        quota = (
+            await self._quota_views(db, row.business_id, row, plan, now)
+            if view.status in QUOTA_RIGHTS_STATUSES
+            else []
+        )
+        return CurrentSubscription(
+            subscription=view,
+            plan=plan,
+            quota=quota,
+            scheduled=subscription_view(scheduled) if scheduled is not None else None,
+        )
+
+    async def overview(self) -> SubscriptionOverview:
+        async with self.factory.begin() as db:
+            business_id = await repository.require_business(db, self.actor)
+            await repository.lock_business(db, business_id)
+            await repository.lock_live_session(db, self.actor)
+            await repository.require_business(db, self.actor)
+            now = datetime.now(UTC)
+            row = await repository.current_subscription(db, business_id, now)
+            if row is None:
+                row = await repository.latest_subscription(db, business_id)
+            history = []
+            for entry in await repository.command_history(db, business_id):
+                result = SubscriptionResult.model_validate(entry.response)
+                target = (
+                    result.scheduled
+                    if entry.action == "CHANGE_PLAN" and result.scheduled
+                    else result.subscription
+                )
+                history.append(
+                    SubscriptionActivity(
+                        action=entry.action,
+                        recorded_at=entry.recorded_at,
+                        plan_id=target.plan_id,
+                        plan_version=target.plan_version,
+                        status=target.status,
+                    )
+                )
+            return SubscriptionOverview(
+                current=await self._details(db, row, now) if row else None,
+                cancel_at_period_end=bool(
+                    row and row.cancel_at_period_end and row.period_end > now
+                ),
+                plans=[
+                    SubscriptionOffer(plan=r.plan, version=r.version)
+                    for r in await repository.catalog(db, now)
+                    if r.plan.effective_at <= now and r.plan.status == "ACTIVE"
+                ],
+                history=history,
             )
 
     async def _plan_for(self, db: AsyncSession, row: SubscriptionRecord) -> Plan:
@@ -422,24 +486,58 @@ class SubscriptionService:
         return views
 
     async def submit(
-        self, request: SubscriptionRequest, key: str, request_id: str
+        self, request: SubscriptionInput, key: str, request_id: str
     ) -> SubscriptionResult:
+        if isinstance(request, ConfirmedCommand):
+            try:
+                key = str(UUID(key))
+            except ValueError as exc:
+                raise AppError(
+                    ErrorCode.VALIDATION_ERROR, "Use a UUID idempotency key", 422
+                ) from exc
         key_hash = hashlib.sha256(key.encode()).hexdigest()
         request_hash = hashlib.sha256(request.model_dump_json().encode()).hexdigest()
         async with self.factory.begin() as db:
             business_id = await repository.require_business(db, self.actor)
+            await repository.lock_business(db, business_id)
+            await repository.lock_live_session(db, self.actor)
+            await repository.require_business(db, self.actor)
+            receipt = await db.get(
+                SubscriptionCommandRecord, (business_id, self.actor.user_id, key_hash)
+            )
+            if receipt:
+                if receipt.request_hash != request_hash:
+                    raise IdempotencyConflictError()
+                return SubscriptionResult.model_validate(receipt.response)
             saved = await repository.subscription_replay(db, self.actor.user_id, key_hash)
             if saved is not None:
-                await repository.lock_live_session(db, self.actor)
-                if saved.request_hash != request_hash:
+                if saved.business_id != business_id or saved.request_hash != request_hash:
                     raise IdempotencyConflictError()
                 now = datetime.now(UTC)
                 return await self._live_result(db, business_id, now)
             now = datetime.now(UTC)
-            await repository.lock_business(db, business_id)
-            current = await repository.current_subscription(db, business_id, now)
+            current = await repository.current_subscription(db, business_id, now, lock=True)
             scheduled = await repository.scheduled_subscription(db, business_id, now)
-            if request.plan_id is None:
+            if isinstance(request, CancelAtPeriodEnd):
+                if (
+                    not current
+                    or current.status not in ("TRIALING", "ACTIVE")
+                    or current.version != request.expected_version
+                    or current.period_end <= now
+                    or current.cancel_at_period_end
+                    or scheduled
+                ):
+                    raise VersionConflictError("Reload the subscription before canceling")
+                current.cancel_at_period_end = True
+                current.version += 1
+                current.reason = "Cancellation at period end"
+                action: str = request.action
+            elif isinstance(request, StartTrial) or request.plan_id is None:
+                if await repository.latest_subscription(db, business_id):
+                    if isinstance(request, StartTrial):
+                        raise VersionConflictError("The trial has already been used")
+                    return await self._live_result(db, business_id, now)
+                action = "START_TRIAL"
                 await ensure_trial(
                     db,
                     business_id,
@@ -451,6 +549,7 @@ class SubscriptionService:
                     reason="Trial started",
                 )
             else:
+                action = "CHANGE_PLAN"
                 plan_id = request.plan_id
                 plan_version = request.plan_version
                 expected_version = request.expected_version
@@ -461,85 +560,77 @@ class SubscriptionService:
                         422,
                     )
                 if current is None:
+                    current = await repository.latest_subscription(db, business_id)
+                if current is None:
                     raise AppError(
                         ErrorCode.VALIDATION_ERROR, "The business has no subscription", 422
                     )
-                if current.version != expected_version:
+                if current.version != expected_version or (
+                    current.cancel_at_period_end and current.period_end > now
+                ):
                     raise VersionConflictError(
                         f"Reload the subscription at version {current.version}"
                     )
-                record = await repository.plan_revision(db, plan_id, plan_version)
                 latest = await repository.current_plan_revision(db, plan_id, now)
-                if latest.version != plan_version or record.effective_at > now:
+                if latest.version != plan_version:
                     raise VersionConflictError(f"Reload the plan at version {latest.version}")
-                plan = Plan.model_validate(record.snapshot)
+                plan = Plan.model_validate(latest.snapshot)
                 if plan.code == "TRIAL":
                     raise AppError(ErrorCode.VALIDATION_ERROR, "Choose a paid plan", 422)
                 if plan.status != "ACTIVE":
                     raise AppError(ErrorCode.VALIDATION_ERROR, "Choose an active plan", 422)
                 months = 12 if plan.billing_interval == "YEARLY" else 1
-                if current.status == "TRIALING":
-                    if scheduled is not None:
-                        raise VersionConflictError("A plan change is already scheduled")
-                    conflicts = await repository.overlapping_active_subscriptions(
-                        db, business_id, now, add_months(now, months), exclude_id=current.id
-                    )
-                    if conflicts:
-                        raise VersionConflictError(
-                            "The subscription period overlaps an active period"
-                        )
+                if scheduled is not None:
+                    raise VersionConflictError("A plan change is already scheduled")
+                if current.status == "TRIALING" or current.period_end <= now:
+                    period_start = now
+                    reason = f"Checkout to {plan.code}"
                     current.status = "EXPIRED"
-                    current.period_end = now
+                    current.period_end = min(current.period_end, now)
                     current.version += 1
-                    current.reason = f"Checkout to {plan.code}"
-                    db.add(
-                        SubscriptionRecord(
-                            id=uuid4(),
-                            business_id=business_id,
-                            plan_id=plan.plan_id,
-                            plan_version=plan_version,
-                            status="PENDING_PAYMENT",
-                            version=1,
-                            period_start=now,
-                            period_end=add_months(now, months),
-                            actor_account_id=self.actor.user_id,
-                            reason=f"Checkout to {plan.code}",
-                            request_id=request_id,
-                            key_hash=key_hash,
-                            request_hash=request_hash,
-                        )
-                    )
+                    current.reason = reason
+                    await db.flush()
                 elif current.status in ("ACTIVE", "PAST_DUE"):
-                    if scheduled is not None:
-                        raise VersionConflictError("A plan change is already scheduled")
                     period_start = current.period_end
-                    conflicts = await repository.overlapping_active_subscriptions(
-                        db, business_id, period_start, add_months(period_start, months)
-                    )
-                    if conflicts:
-                        raise VersionConflictError(
-                            "The subscription period overlaps an active period"
-                        )
-                    db.add(
-                        SubscriptionRecord(
-                            id=uuid4(),
-                            business_id=business_id,
-                            plan_id=plan.plan_id,
-                            plan_version=plan_version,
-                            status="PENDING_PAYMENT",
-                            version=1,
-                            period_start=period_start,
-                            period_end=add_months(period_start, months),
-                            actor_account_id=self.actor.user_id,
-                            reason=f"Plan change to {plan.code}",
-                            request_id=request_id,
-                            key_hash=key_hash,
-                            request_hash=request_hash,
-                        )
-                    )
+                    reason = f"Plan change to {plan.code}"
                 else:
                     raise VersionConflictError(f"The subscription is {current.status}")
-            return await self._live_result(db, business_id, now)
+                period_end = add_months(period_start, months)
+                if await repository.overlapping_active_subscriptions(
+                    db, business_id, period_start, period_end
+                ):
+                    raise VersionConflictError("The subscription period overlaps an active period")
+                db.add(
+                    SubscriptionRecord(
+                        id=uuid4(),
+                        business_id=business_id,
+                        plan_id=plan.plan_id,
+                        plan_version=plan_version,
+                        status="PENDING_PAYMENT",
+                        version=1,
+                        period_start=period_start,
+                        period_end=period_end,
+                        actor_account_id=self.actor.user_id,
+                        reason=reason,
+                        request_id=request_id,
+                        key_hash=key_hash,
+                        request_hash=request_hash,
+                    )
+                )
+            result = await self._live_result(db, business_id, now)
+            db.add(
+                SubscriptionCommandRecord(
+                    business_id=business_id,
+                    actor_account_id=self.actor.user_id,
+                    action=action,
+                    request_id=request_id,
+                    key_hash=key_hash,
+                    request_hash=request_hash,
+                    recorded_at=now,
+                    response=result.model_dump(mode="json"),
+                )
+            )
+            return result
 
 
 @dataclass(frozen=True, slots=True)
