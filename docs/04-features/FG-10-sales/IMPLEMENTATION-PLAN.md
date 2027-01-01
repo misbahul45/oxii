@@ -1,5 +1,7 @@
 # FG-10 · Rencana implementasi
 
+[Bukti D2](../../11-engineering-loop/D2-EVIDENCE.md) mencatat implementasi lokal, pengujian dan batas penerimaan.
+
 USER mengelola satu bisnis. Server menetapkan business_id dari sesi aktif. Tolak akses lintas bisnis sebelum membaca atau menulis.
 
 - TASK-SAL-001 · D2 · pesanan menyimpan harga saat konfirmasi dan reservasi dua unit
@@ -11,7 +13,7 @@ USER mengelola satu bisnis. Server menetapkan business_id dari sesi aktif. Tolak
 ## Metadata fitur
 
 - SALES AND ORDER MANAGEMENT; domain SAL; fase P02; P0; cakupan CORE.
-- Spesifikasi DRAFT; implementasi NOT_STARTED; database PLANNED; pengujian SPECIFIED. Peran pemilik: Backend Engineer.
+- Spesifikasi DRAFT; implementasi IN_REVIEW; database PLANNED; pengujian IMPLEMENTED. Peran pemilik: Backend Engineer.
 - Ini rencana pekerjaan mendatang, bukan bukti task dimulai atau feature selesai.
 
 ## Tujuan, pengguna, masalah, dan nilai bisnis
@@ -70,7 +72,7 @@ Acceptance setiap task di bawah menunjukkan hasil teramati dan batas kegagalanny
 
 ### TASK-SAL-001 — mengonfirmasi dua unit produk dalam pesanan
 
-**Metadata.** US-SAL-001; P0; 5 poin relatif; Backend Engineer; NOT_STARTED; usulan sprint P2-10; target branch feat/fg10-task-sal-001-sales.
+**Metadata.** US-SAL-001; P0; 5 poin relatif; Backend Engineer; IN_REVIEW; usulan sprint P2-10; target branch feat/fg10-task-sal-001-sales.
 **Tujuan/nilai bisnis.** mengonfirmasi dua unit produk dalam pesanan; pesanan menyimpan harga saat konfirmasi dan reservasi dua unit.
 **Dependensi.** FG-12, FG-13; contract-only edges FG-14 stock reservation receipt.
 **Spesifikasi terkait.** 04-features/FG-10-sales/README.md; flow UF-SAL-001; BDD BDD-SAL-005, BDD-SAL-001, BDD-SAL-002, BDD-SAL-003, BDD-SAL-004; rules BR-SAL-001, BR-SAL-002, BR-SAL-003, BR-SAL-004, BR-SAL-005.
@@ -85,7 +87,7 @@ Acceptance setiap task di bawah menunjukkan hasil teramati dan batas kegagalanny
 
 ### TASK-SAL-002 — membatalkan pesanan sebelum pemenuhan
 
-**Metadata.** US-SAL-002; P0; 3 poin relatif; Backend Engineer; NOT_STARTED; usulan sprint P2-02; target branch feat/fg10-task-sal-002-cancel-an-order-before-fulfillme.
+**Metadata.** US-SAL-002; P0; 3 poin relatif; Backend Engineer; IN_REVIEW; usulan sprint P2-02; target branch feat/fg10-task-sal-002-cancel-an-order-before-fulfillme.
 **Tujuan/nilai bisnis.** membatalkan pesanan sebelum pemenuhan; pesanan dibatalkan dan reservasi stok dilepas satu kali.
 **Dependensi.** FG-12, FG-13; contract-only edges FG-14 stock reservation receipt.
 **Spesifikasi terkait.** 04-features/FG-10-sales/USER-FLOWS.md; flow UF-SAL-002; BDD BDD-SAL-006, BDD-SAL-007; rules BR-SAL-001, BR-SAL-002, BR-SAL-003, BR-SAL-004, BR-SAL-005.
@@ -100,7 +102,7 @@ Acceptance setiap task di bawah menunjukkan hasil teramati dan batas kegagalanny
 
 ### TASK-SAL-003 — mencatat pembayaran pesanan
 
-**Metadata.** US-SAL-003; P0; 3 poin relatif; Backend Engineer; NOT_STARTED; usulan sprint P2-03; target branch feat/fg10-task-sal-003-order-payment.
+**Metadata.** US-SAL-003; P0; 3 poin relatif; Backend Engineer; IN_REVIEW; usulan sprint P2-03; target branch feat/fg10-task-sal-003-order-payment.
 **Tujuan/nilai bisnis.** mencatat pembayaran pesanan; pembayaran, mata uang, waktu, dan status terhubung ke pesanan yang benar.
 **Dependensi.** FG-12, FG-13; contract-only edges FG-14 stock reservation receipt.
 **Spesifikasi terkait.** 04-features/FG-10-sales/USER-FLOWS.md; flow UF-SAL-003; BDD BDD-SAL-008, BDD-SAL-009; rules BR-SAL-001, BR-SAL-002, BR-SAL-003, BR-SAL-004, BR-SAL-005.
@@ -115,7 +117,7 @@ Acceptance setiap task di bawah menunjukkan hasil teramati dan batas kegagalanny
 
 ### TASK-SAL-004 — mencatat retur dan pengembalian dana
 
-**Metadata.** US-SAL-004; P0; 3 poin relatif; Backend Engineer; NOT_STARTED; usulan sprint P2-04; target branch feat/fg10-task-sal-004-return-refund.
+**Metadata.** US-SAL-004; P0; 3 poin relatif; Backend Engineer; IN_REVIEW; usulan sprint P2-04; target branch feat/fg10-task-sal-004-return-refund.
 **Tujuan/nilai bisnis.** mencatat retur dan pengembalian dana; retur merujuk barang yang dipenuhi dan refund tidak melebihi pembayaran tertangkap.
 **Dependensi.** FG-12, FG-13; contract-only edges FG-14 stock reservation receipt.
 **Spesifikasi terkait.** 04-features/FG-10-sales/USER-FLOWS.md; flow UF-SAL-004; BDD BDD-SAL-010, BDD-SAL-011; rules BR-SAL-001, BR-SAL-002, BR-SAL-003, BR-SAL-004, BR-SAL-005.
@@ -130,7 +132,7 @@ Acceptance setiap task di bawah menunjukkan hasil teramati dan batas kegagalanny
 
 ### TASK-SAL-005 — mencatat pemenuhan dan pengiriman pesanan
 
-**Metadata.** US-SAL-005; P0; 3 poin relatif; Backend Engineer; NOT_STARTED; usulan sprint P2-05; target branch feat/fg10-task-sal-005-order-fulfillment.
+**Metadata.** US-SAL-005; P0; 3 poin relatif; Backend Engineer; IN_REVIEW; usulan sprint P2-05; target branch feat/fg10-task-sal-005-order-fulfillment.
 **Tujuan/nilai bisnis.** mencatat pemenuhan dan pengiriman pesanan; status pemenuhan dan bukti pengiriman terhubung ke pesanan dan tenant yang sama.
 **Dependensi.** FG-12, FG-13; contract-only edges FG-14 stock reservation receipt.
 **Spesifikasi terkait.** 04-features/FG-10-sales/USER-FLOWS.md; flow UF-SAL-005; BDD BDD-SAL-012, BDD-SAL-013; rules BR-SAL-001, BR-SAL-002, BR-SAL-003, BR-SAL-004, BR-SAL-005.

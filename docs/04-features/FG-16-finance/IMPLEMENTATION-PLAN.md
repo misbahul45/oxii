@@ -1,5 +1,7 @@
 # FG-16 · Rencana implementasi
 
+[Bukti D2](../../11-engineering-loop/D2-EVIDENCE.md) mencatat implementasi lokal, pengujian dan batas penerimaan.
+
 USER mengelola satu bisnis. Server menetapkan business_id dari sesi aktif. Tolak akses lintas bisnis sebelum membaca atau menulis.
 
 - TASK-FIN-001 · D2 · saldo akun berkurang tepat Rp25000
@@ -8,7 +10,7 @@ USER mengelola satu bisnis. Server menetapkan business_id dari sesi aktif. Tolak
 ## Metadata fitur
 
 - FINANCE AND PRICING; domain FIN; fase P02; P0; cakupan CORE.
-- Spesifikasi DRAFT; implementasi NOT_STARTED; database PLANNED; pengujian SPECIFIED. Peran pemilik: Backend Engineer.
+- Spesifikasi DRAFT; implementasi IN_REVIEW; database PLANNED; pengujian IMPLEMENTED. Peran pemilik: Backend Engineer.
 - Ini rencana pekerjaan mendatang, bukan bukti task dimulai atau feature selesai.
 
 ## Tujuan, pengguna, masalah, dan nilai bisnis
@@ -67,7 +69,7 @@ Acceptance setiap task di bawah menunjukkan hasil teramati dan batas kegagalanny
 
 ### TASK-FIN-001 — membukukan pengeluaran Rp25000
 
-**Metadata.** US-FIN-001; P0; 5 poin relatif; Backend Engineer; NOT_STARTED; usulan sprint P2-16; target branch feat/fg16-task-fin-001-finance.
+**Metadata.** US-FIN-001; P0; 5 poin relatif; Backend Engineer; IN_REVIEW; usulan sprint P2-16; target branch feat/fg16-task-fin-001-finance.
 **Tujuan/nilai bisnis.** membukukan pengeluaran Rp25000; saldo akun berkurang tepat Rp25000.
 **Dependensi.** FG-04; contract-only edges tidak ada.
 **Spesifikasi terkait.** 04-features/FG-16-finance/README.md; flow UF-FIN-001; BDD BDD-FIN-005, BDD-FIN-001, BDD-FIN-002, BDD-FIN-003, BDD-FIN-004; rules BR-FIN-001, BR-FIN-002.
@@ -82,7 +84,7 @@ Acceptance setiap task di bawah menunjukkan hasil teramati dan batas kegagalanny
 
 ### TASK-FIN-002 — mencatat pemasukan usaha
 
-**Metadata.** US-FIN-002; P0; 3 poin relatif; Backend Engineer; NOT_STARTED; usulan sprint P2-02; target branch feat/fg16-task-fin-002-record-business-income.
+**Metadata.** US-FIN-002; P0; 3 poin relatif; Backend Engineer; IN_REVIEW; usulan sprint P2-02; target branch feat/fg16-task-fin-002-record-business-income.
 **Tujuan/nilai bisnis.** mencatat pemasukan usaha; akun, nilai, mata uang, tanggal efektif, dan kategori tercatat di ledger.
 **Dependensi.** FG-04; contract-only edges tidak ada.
 **Spesifikasi terkait.** 04-features/FG-16-finance/USER-FLOWS.md; flow UF-FIN-002; BDD BDD-FIN-006, BDD-FIN-007; rules BR-FIN-001, BR-FIN-002.

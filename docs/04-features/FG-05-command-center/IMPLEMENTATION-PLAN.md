@@ -1,5 +1,7 @@
 # FG-05 · Rencana implementasi
 
+[Bukti D2](../../11-engineering-loop/D2-EVIDENCE.md) mencatat implementasi lokal, pengujian dan batas penerimaan.
+
 USER mengelola satu bisnis. Server menetapkan business_id dari sesi aktif. Tolak akses lintas bisnis sebelum membaca atau menulis.
 
 - TASK-CMD-001 · D2 · kartu omzet menyertakan periode dan sumber
@@ -8,7 +10,7 @@ USER mengelola satu bisnis. Server menetapkan business_id dari sesi aktif. Tolak
 ## Metadata fitur
 
 - ADAPTIVE BUSINESS COMMAND CENTER; domain CMD; fase P03; P0; cakupan CORE.
-- Spesifikasi DRAFT; implementasi NOT_STARTED; database PLANNED; pengujian SPECIFIED. Peran pemilik: Backend Engineer.
+- Spesifikasi DRAFT; implementasi IN_REVIEW; database PLANNED; pengujian IMPLEMENTED. Peran pemilik: Backend Engineer.
 - Ini rencana pekerjaan mendatang, bukan bukti task dimulai atau feature selesai.
 
 ## Tujuan, pengguna, masalah, dan nilai bisnis
@@ -67,7 +69,7 @@ Acceptance setiap task di bawah menunjukkan hasil teramati dan batas kegagalanny
 
 ### TASK-CMD-001 — memilih periode ringkasan penjualan
 
-**Metadata.** US-CMD-001; P0; 5 poin relatif; Backend Engineer; NOT_STARTED; usulan sprint P3-05; target branch feat/fg05-task-cmd-001-command-center.
+**Metadata.** US-CMD-001; P0; 5 poin relatif; Backend Engineer; IN_REVIEW; usulan sprint P3-05; target branch feat/fg05-task-cmd-001-command-center.
 **Tujuan/nilai bisnis.** memilih periode ringkasan penjualan; kartu omzet menyertakan periode dan sumber.
 **Dependensi.** FG-17; contract-only edges tidak ada.
 **Spesifikasi terkait.** 04-features/FG-05-command-center/README.md; flow UF-CMD-001; BDD BDD-CMD-001, BDD-CMD-002, BDD-CMD-003, BDD-CMD-004; rules BR-CMD-001, BR-CMD-002.
@@ -82,7 +84,7 @@ Acceptance setiap task di bawah menunjukkan hasil teramati dan batas kegagalanny
 
 ### TASK-CMD-002 — menyimpan periode ringkasan pilihan
 
-**Metadata.** US-CMD-002; P0; 3 poin relatif; Backend Engineer; NOT_STARTED; usulan sprint P3-02; target branch feat/fg05-task-cmd-002-save-a-preferred-summary-period.
+**Metadata.** US-CMD-002; P0; 3 poin relatif; Backend Engineer; IN_REVIEW; usulan sprint P3-02; target branch feat/fg05-task-cmd-002-save-a-preferred-summary-period.
 **Tujuan/nilai bisnis.** menyimpan periode ringkasan pilihan; ringkasan menampilkan periode, zona waktu, dan sumber metrik yang dipilih.
 **Dependensi.** FG-17; contract-only edges tidak ada.
 **Spesifikasi terkait.** 04-features/FG-05-command-center/USER-FLOWS.md; flow UF-CMD-002; BDD BDD-CMD-005, BDD-CMD-006; rules BR-CMD-001, BR-CMD-002.

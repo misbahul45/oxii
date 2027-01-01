@@ -1,5 +1,7 @@
 # FG-11 · Rencana implementasi
 
+[Bukti D2](../../11-engineering-loop/D2-EVIDENCE.md) mencatat implementasi lokal, pengujian dan batas penerimaan.
+
 USER mengelola satu bisnis. Server menetapkan business_id dari sesi aktif. Tolak akses lintas bisnis sebelum membaca atau menulis.
 
 - TASK-INB-001 · D2 · riwayat tampil pada satu pelanggan yang dipilih
@@ -7,7 +9,7 @@ USER mengelola satu bisnis. Server menetapkan business_id dari sesi aktif. Tolak
 ## Metadata fitur
 
 - LEADS AND UNIFIED INBOX; domain INB; fase P02; P0; cakupan CORE.
-- Spesifikasi DRAFT; implementasi NOT_STARTED; database PLANNED; pengujian SPECIFIED. Peran pemilik: Backend Engineer.
+- Spesifikasi DRAFT; implementasi IN_REVIEW; database PLANNED; pengujian IMPLEMENTED. Peran pemilik: Backend Engineer.
 - Ini rencana pekerjaan mendatang, bukan bukti task dimulai atau feature selesai.
 
 ## Tujuan, pengguna, masalah, dan nilai bisnis
@@ -66,7 +68,7 @@ Acceptance setiap task di bawah menunjukkan hasil teramati dan batas kegagalanny
 
 ### TASK-INB-001 — menautkan percakapan ke pelanggan
 
-**Metadata.** US-INB-001; P0; 5 poin relatif; Backend Engineer; NOT_STARTED; usulan sprint P2-11; target branch feat/fg11-task-inb-001-inbox.
+**Metadata.** US-INB-001; P0; 5 poin relatif; Backend Engineer; IN_REVIEW; usulan sprint P2-11; target branch feat/fg11-task-inb-001-inbox.
 **Tujuan/nilai bisnis.** menautkan percakapan ke pelanggan; riwayat tampil pada satu pelanggan yang dipilih.
 **Dependensi.** FG-12; contract-only edges tidak ada.
 **Spesifikasi terkait.** 04-features/FG-11-inbox/README.md; flow UF-INB-001; BDD BDD-INB-001, BDD-INB-002, BDD-INB-003, BDD-INB-004; rules BR-INB-001, BR-INB-002.
@@ -81,7 +83,7 @@ Acceptance setiap task di bawah menunjukkan hasil teramati dan batas kegagalanny
 
 ### Arsip · TASK-INB-002 — menetapkan prospek kepada staf aktif
 
-**Metadata.** US-INB-002; P0; 3 poin relatif; Backend Engineer; NOT_STARTED; usulan sprint P2-02; target branch feat/fg11-task-inb-002-assign-a-lead-to-an-active-staff.
+**Metadata.** US-INB-002; P0; 3 poin relatif; Backend Engineer; RETIRED; usulan sprint P2-02; target branch feat/fg11-task-inb-002-assign-a-lead-to-an-active-staff.
 **Tujuan/nilai bisnis.** menetapkan prospek kepada staf aktif; penugasan dan riwayat perubahan tercatat.
 **Dependensi.** FG-12; contract-only edges tidak ada.
 **Spesifikasi terkait.** 04-features/FG-11-inbox/USER-FLOWS.md; flow UF-INB-002; BDD BDD-INB-005, BDD-INB-006; rules BR-INB-001, BR-INB-002.

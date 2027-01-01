@@ -1,5 +1,7 @@
 # FG-08 · Rencana implementasi
 
+[Bukti D2](../../11-engineering-loop/D2-EVIDENCE.md) mencatat implementasi lokal, pengujian dan batas penerimaan.
+
 USER mengelola satu bisnis. Server menetapkan business_id dari sesi aktif. Tolak akses lintas bisnis sebelum membaca atau menulis.
 
 - TASK-MKT-001 · D2 · observasi menampilkan tanggal dan asal harga
@@ -8,7 +10,7 @@ USER mengelola satu bisnis. Server menetapkan business_id dari sesi aktif. Tolak
 ## Metadata fitur
 
 - MARKET INTELLIGENCE; domain MKT; fase P06; P0; cakupan CORE.
-- Spesifikasi DRAFT; implementasi NOT_STARTED; database PLANNED; pengujian SPECIFIED. Peran pemilik: Backend Engineer.
+- Spesifikasi DRAFT; implementasi IN_REVIEW; database PLANNED; pengujian IMPLEMENTED. Peran pemilik: Backend Engineer.
 - Ini rencana pekerjaan mendatang, bukan bukti task dimulai atau feature selesai.
 
 ## Tujuan, pengguna, masalah, dan nilai bisnis
@@ -67,7 +69,7 @@ Acceptance setiap task di bawah menunjukkan hasil teramati dan batas kegagalanny
 
 ### TASK-MKT-001 — mencatat harga pesaing beserta sumber
 
-**Metadata.** US-MKT-001; P0; 5 poin relatif; Backend Engineer; NOT_STARTED; usulan sprint P6-08; target branch feat/fg08-task-mkt-001-market-intelligence.
+**Metadata.** US-MKT-001; P0; 5 poin relatif; Backend Engineer; IN_REVIEW; usulan sprint P6-08; target branch feat/fg08-task-mkt-001-market-intelligence.
 **Tujuan/nilai bisnis.** mencatat harga pesaing beserta sumber; observasi menampilkan tanggal dan asal harga.
 **Dependensi.** FG-04; contract-only edges tidak ada.
 **Spesifikasi terkait.** 04-features/FG-08-market-intelligence/README.md; flow UF-MKT-001; BDD BDD-MKT-001, BDD-MKT-002, BDD-MKT-003, BDD-MKT-004; rules BR-MKT-001, BR-MKT-002.
@@ -82,7 +84,7 @@ Acceptance setiap task di bawah menunjukkan hasil teramati dan batas kegagalanny
 
 ### TASK-MKT-002 — membandingkan observasi harga pesaing
 
-**Metadata.** US-MKT-002; P0; 3 poin relatif; Backend Engineer; NOT_STARTED; usulan sprint P6-02; target branch feat/fg08-task-mkt-002-compare-competitor-price-observa.
+**Metadata.** US-MKT-002; P0; 3 poin relatif; Backend Engineer; IN_REVIEW; usulan sprint P6-02; target branch feat/fg08-task-mkt-002-compare-competitor-price-observa.
 **Tujuan/nilai bisnis.** membandingkan observasi harga pesaing; perbandingan menunjukkan produk, harga, sumber, dan waktu observasi.
 **Dependensi.** FG-04; contract-only edges tidak ada.
 **Spesifikasi terkait.** 04-features/FG-08-market-intelligence/USER-FLOWS.md; flow UF-MKT-002; BDD BDD-MKT-005, BDD-MKT-006; rules BR-MKT-001, BR-MKT-002.

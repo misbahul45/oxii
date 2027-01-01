@@ -135,6 +135,33 @@
         "title": "ApprovalEdit",
         "type": "object"
       },
+      "ApproveCampaignInput": {
+        "additionalProperties": false,
+        "properties": {
+          "content_reviewed": {
+            "title": "Content Reviewed",
+            "type": "boolean"
+          },
+          "expected_version": {
+            "minimum": 1,
+            "title": "Expected Version",
+            "type": "integer"
+          },
+          "workspace_slug": {
+            "maxLength": 100,
+            "minLength": 1,
+            "title": "Workspace Slug",
+            "type": "string"
+          }
+        },
+        "required": [
+          "workspace_slug",
+          "expected_version",
+          "content_reviewed"
+        ],
+        "title": "ApproveCampaignInput",
+        "type": "object"
+      },
       "ApproveDecision": {
         "additionalProperties": false,
         "properties": {
@@ -236,6 +263,28 @@
           "version_id"
         ],
         "title": "ArchiveInput",
+        "type": "object"
+      },
+      "ArchiveProductInput": {
+        "additionalProperties": false,
+        "properties": {
+          "reason": {
+            "default": "",
+            "maxLength": 500,
+            "title": "Reason",
+            "type": "string"
+          },
+          "workspace_slug": {
+            "maxLength": 100,
+            "minLength": 1,
+            "title": "Workspace Slug",
+            "type": "string"
+          }
+        },
+        "required": [
+          "workspace_slug"
+        ],
+        "title": "ArchiveProductInput",
         "type": "object"
       },
       "AskReturns": {
@@ -862,6 +911,28 @@
         "title": "CancelInput",
         "type": "object"
       },
+      "CancelOrderInput": {
+        "additionalProperties": false,
+        "properties": {
+          "reason": {
+            "default": "",
+            "maxLength": 500,
+            "title": "Reason",
+            "type": "string"
+          },
+          "workspace_slug": {
+            "maxLength": 100,
+            "minLength": 1,
+            "title": "Workspace Slug",
+            "type": "string"
+          }
+        },
+        "required": [
+          "workspace_slug"
+        ],
+        "title": "CancelOrderInput",
+        "type": "object"
+      },
       "ChatRequest": {
         "additionalProperties": false,
         "properties": {
@@ -894,6 +965,128 @@
           "question"
         ],
         "title": "ChatRequest",
+        "type": "object"
+      },
+      "CompareMarketObservations": {
+        "additionalProperties": false,
+        "properties": {
+          "observation_ids": {
+            "items": {
+              "format": "uuid",
+              "type": "string"
+            },
+            "maxItems": 20,
+            "minItems": 2,
+            "title": "Observation Ids",
+            "type": "array"
+          },
+          "workspace_slug": {
+            "maxLength": 100,
+            "minLength": 1,
+            "title": "Workspace Slug",
+            "type": "string"
+          }
+        },
+        "required": [
+          "workspace_slug",
+          "observation_ids"
+        ],
+        "title": "CompareMarketObservations",
+        "type": "object"
+      },
+      "ComparePeriods": {
+        "additionalProperties": false,
+        "properties": {
+          "baseline_end": {
+            "format": "date",
+            "title": "Baseline End",
+            "type": "string"
+          },
+          "baseline_start": {
+            "format": "date",
+            "title": "Baseline Start",
+            "type": "string"
+          },
+          "current_end": {
+            "format": "date",
+            "title": "Current End",
+            "type": "string"
+          },
+          "current_start": {
+            "format": "date",
+            "title": "Current Start",
+            "type": "string"
+          },
+          "workspace_slug": {
+            "maxLength": 100,
+            "minLength": 1,
+            "title": "Workspace Slug",
+            "type": "string"
+          }
+        },
+        "required": [
+          "workspace_slug",
+          "baseline_start",
+          "baseline_end",
+          "current_start",
+          "current_end"
+        ],
+        "title": "ComparePeriods",
+        "type": "object"
+      },
+      "CompareScenarios": {
+        "additionalProperties": false,
+        "properties": {
+          "scenario_ids": {
+            "items": {
+              "format": "uuid",
+              "type": "string"
+            },
+            "maxItems": 20,
+            "minItems": 2,
+            "title": "Scenario Ids",
+            "type": "array"
+          },
+          "workspace_slug": {
+            "maxLength": 100,
+            "minLength": 1,
+            "title": "Workspace Slug",
+            "type": "string"
+          }
+        },
+        "required": [
+          "workspace_slug",
+          "scenario_ids"
+        ],
+        "title": "CompareScenarios",
+        "type": "object"
+      },
+      "CompareSnapshots": {
+        "additionalProperties": false,
+        "properties": {
+          "baseline_id": {
+            "format": "uuid",
+            "title": "Baseline Id",
+            "type": "string"
+          },
+          "current_id": {
+            "format": "uuid",
+            "title": "Current Id",
+            "type": "string"
+          },
+          "workspace_slug": {
+            "maxLength": 100,
+            "minLength": 1,
+            "title": "Workspace Slug",
+            "type": "string"
+          }
+        },
+        "required": [
+          "workspace_slug",
+          "baseline_id",
+          "current_id"
+        ],
+        "title": "CompareSnapshots",
         "type": "object"
       },
       "ComputeMetric": {
@@ -966,6 +1159,45 @@
           "version_id"
         ],
         "title": "Confirm",
+        "type": "object"
+      },
+      "ConfirmOrder": {
+        "additionalProperties": false,
+        "properties": {
+          "customer_id": {
+            "format": "uuid",
+            "title": "Customer Id",
+            "type": "string"
+          },
+          "items": {
+            "items": {
+              "$ref": "#/components/schemas/SalesItemInput"
+            },
+            "maxItems": 100,
+            "minItems": 1,
+            "title": "Items",
+            "type": "array"
+          },
+          "reference": {
+            "maxLength": 200,
+            "minLength": 1,
+            "title": "Reference",
+            "type": "string"
+          },
+          "workspace_slug": {
+            "maxLength": 100,
+            "minLength": 1,
+            "title": "Workspace Slug",
+            "type": "string"
+          }
+        },
+        "required": [
+          "workspace_slug",
+          "customer_id",
+          "reference",
+          "items"
+        ],
+        "title": "ConfirmOrder",
         "type": "object"
       },
       "ConsentEnforcementData": {
@@ -1463,6 +1695,80 @@
         "title": "ConversationEdit",
         "type": "object"
       },
+      "CreateFinancialAccount": {
+        "additionalProperties": false,
+        "properties": {
+          "code": {
+            "pattern": "^[a-zA-Z0-9][a-zA-Z0-9_-]{0,39}$",
+            "title": "Code",
+            "type": "string"
+          },
+          "name": {
+            "maxLength": 200,
+            "minLength": 1,
+            "title": "Name",
+            "type": "string"
+          },
+          "workspace_slug": {
+            "maxLength": 100,
+            "minLength": 1,
+            "title": "Workspace Slug",
+            "type": "string"
+          }
+        },
+        "required": [
+          "workspace_slug",
+          "code",
+          "name"
+        ],
+        "title": "CreateFinancialAccount",
+        "type": "object"
+      },
+      "CreatePurchaseOrder": {
+        "additionalProperties": false,
+        "properties": {
+          "items": {
+            "items": {
+              "$ref": "#/components/schemas/PurchaseItemInput"
+            },
+            "maxItems": 100,
+            "minItems": 1,
+            "title": "Items",
+            "type": "array"
+          },
+          "reference": {
+            "anyOf": [
+              {
+                "maxLength": 200,
+                "minLength": 1,
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Reference"
+          },
+          "supplier_id": {
+            "format": "uuid",
+            "title": "Supplier Id",
+            "type": "string"
+          },
+          "workspace_slug": {
+            "maxLength": 100,
+            "minLength": 1,
+            "title": "Workspace Slug",
+            "type": "string"
+          }
+        },
+        "required": [
+          "workspace_slug",
+          "supplier_id",
+          "items"
+        ],
+        "title": "CreatePurchaseOrder",
+        "type": "object"
+      },
       "CurrentSubscription": {
         "additionalProperties": false,
         "properties": {
@@ -1501,6 +1807,57 @@
       },
       "Data": {
         "additionalProperties": true,
+        "type": "object"
+      },
+      "DraftCampaign": {
+        "additionalProperties": false,
+        "properties": {
+          "budget_cap": {
+            "exclusiveMaximum": 1000000000000000,
+            "minimum": 0,
+            "title": "Budget Cap",
+            "type": "integer"
+          },
+          "cost": {
+            "exclusiveMaximum": 1000000000000000,
+            "minimum": 0,
+            "title": "Cost",
+            "type": "integer"
+          },
+          "name": {
+            "maxLength": 200,
+            "minLength": 1,
+            "title": "Name",
+            "type": "string"
+          },
+          "objective": {
+            "maxLength": 500,
+            "minLength": 1,
+            "title": "Objective",
+            "type": "string"
+          },
+          "target_audience": {
+            "maxLength": 500,
+            "minLength": 1,
+            "title": "Target Audience",
+            "type": "string"
+          },
+          "workspace_slug": {
+            "maxLength": 100,
+            "minLength": 1,
+            "title": "Workspace Slug",
+            "type": "string"
+          }
+        },
+        "required": [
+          "workspace_slug",
+          "name",
+          "objective",
+          "target_audience",
+          "budget_cap",
+          "cost"
+        ],
+        "title": "DraftCampaign",
         "type": "object"
       },
       "DraftHypothesis": {
@@ -1683,6 +2040,57 @@
         "title": "FinishUsageRequest",
         "type": "object"
       },
+      "FreezeBusinessSnapshot": {
+        "additionalProperties": false,
+        "properties": {
+          "day": {
+            "format": "date",
+            "title": "Day",
+            "type": "string"
+          },
+          "workspace_slug": {
+            "maxLength": 100,
+            "minLength": 1,
+            "title": "Workspace Slug",
+            "type": "string"
+          }
+        },
+        "required": [
+          "workspace_slug",
+          "day"
+        ],
+        "title": "FreezeBusinessSnapshot",
+        "type": "object"
+      },
+      "FulfillOrderInput": {
+        "additionalProperties": false,
+        "properties": {
+          "carrier": {
+            "default": "",
+            "maxLength": 100,
+            "title": "Carrier",
+            "type": "string"
+          },
+          "proof": {
+            "maxLength": 1000,
+            "minLength": 1,
+            "title": "Proof",
+            "type": "string"
+          },
+          "workspace_slug": {
+            "maxLength": 100,
+            "minLength": 1,
+            "title": "Workspace Slug",
+            "type": "string"
+          }
+        },
+        "required": [
+          "workspace_slug",
+          "proof"
+        ],
+        "title": "FulfillOrderInput",
+        "type": "object"
+      },
       "GrantConsentRequest": {
         "additionalProperties": false,
         "properties": {
@@ -1728,6 +2136,24 @@
           }
         },
         "title": "HTTPValidationError",
+        "type": "object"
+      },
+      "HelpLinks": {
+        "properties": {
+          "guide": {
+            "title": "Guide",
+            "type": "string"
+          },
+          "privacy": {
+            "title": "Privacy",
+            "type": "string"
+          }
+        },
+        "required": [
+          "guide",
+          "privacy"
+        ],
+        "title": "HelpLinks",
         "type": "object"
       },
       "IsolationAuditRequest": {
@@ -2337,6 +2763,60 @@
           "version_id"
         ],
         "title": "Link",
+        "type": "object"
+      },
+      "LinkConversation": {
+        "additionalProperties": false,
+        "properties": {
+          "channel": {
+            "maxLength": 50,
+            "minLength": 1,
+            "title": "Channel",
+            "type": "string"
+          },
+          "counterparty_number": {
+            "maxLength": 64,
+            "minLength": 1,
+            "title": "Counterparty Number",
+            "type": "string"
+          },
+          "customer_id": {
+            "anyOf": [
+              {
+                "format": "uuid",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Customer Id"
+          },
+          "summary": {
+            "anyOf": [
+              {
+                "maxLength": 2000,
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Summary"
+          },
+          "workspace_slug": {
+            "maxLength": 100,
+            "minLength": 1,
+            "title": "Workspace Slug",
+            "type": "string"
+          }
+        },
+        "required": [
+          "workspace_slug",
+          "channel",
+          "counterparty_number"
+        ],
+        "title": "LinkConversation",
         "type": "object"
       },
       "LoginData": {
@@ -3139,6 +3619,77 @@
         "title": "PlanRevision",
         "type": "object"
       },
+      "PlanStrategy": {
+        "additionalProperties": false,
+        "properties": {
+          "baseline_margin": {
+            "maximum": 100,
+            "minimum": 0,
+            "title": "Baseline Margin",
+            "type": "number"
+          },
+          "deadline": {
+            "format": "date-time",
+            "title": "Deadline",
+            "type": "string"
+          },
+          "target_margin": {
+            "maximum": 100,
+            "minimum": 0,
+            "title": "Target Margin",
+            "type": "number"
+          },
+          "workspace_slug": {
+            "maxLength": 100,
+            "minLength": 1,
+            "title": "Workspace Slug",
+            "type": "string"
+          }
+        },
+        "required": [
+          "workspace_slug",
+          "baseline_margin",
+          "target_margin",
+          "deadline"
+        ],
+        "title": "PlanStrategy",
+        "type": "object"
+      },
+      "PostExpense": {
+        "additionalProperties": false,
+        "properties": {
+          "account_id": {
+            "format": "uuid",
+            "title": "Account Id",
+            "type": "string"
+          },
+          "amount": {
+            "exclusiveMinimum": 0,
+            "title": "Amount",
+            "type": "integer"
+          },
+          "reference": {
+            "maxLength": 200,
+            "minLength": 1,
+            "title": "Reference",
+            "type": "string"
+          },
+          "workspace_slug": {
+            "maxLength": 100,
+            "minLength": 1,
+            "title": "Workspace Slug",
+            "type": "string"
+          }
+        },
+        "required": [
+          "workspace_slug",
+          "account_id",
+          "reference",
+          "amount"
+        ],
+        "title": "PostExpense",
+        "type": "object"
+      },
       "Propose": {
         "additionalProperties": false,
         "properties": {
@@ -3174,6 +3725,23 @@
           "expected_version"
         ],
         "title": "Propose",
+        "type": "object"
+      },
+      "PublicHelp": {
+        "properties": {
+          "data": {
+            "$ref": "#/components/schemas/HelpLinks"
+          },
+          "request_id": {
+            "title": "Request Id",
+            "type": "string"
+          }
+        },
+        "required": [
+          "data",
+          "request_id"
+        ],
+        "title": "PublicHelp",
         "type": "object"
       },
       "PublicUser": {
@@ -3246,6 +3814,39 @@
           "content"
         ],
         "title": "Publish",
+        "type": "object"
+      },
+      "PurchaseItemInput": {
+        "additionalProperties": false,
+        "properties": {
+          "product_id": {
+            "format": "uuid",
+            "title": "Product Id",
+            "type": "string"
+          },
+          "quantity": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "string"
+              }
+            ],
+            "title": "Quantity"
+          },
+          "unit_price": {
+            "minimum": 0,
+            "title": "Unit Price",
+            "type": "integer"
+          }
+        },
+        "required": [
+          "product_id",
+          "quantity",
+          "unit_price"
+        ],
+        "title": "PurchaseItemInput",
         "type": "object"
       },
       "QuotaView": {
@@ -3384,6 +3985,396 @@
         "title": "Reauthenticate",
         "type": "object"
       },
+      "ReceiptItemInput": {
+        "additionalProperties": false,
+        "properties": {
+          "product_id": {
+            "format": "uuid",
+            "title": "Product Id",
+            "type": "string"
+          },
+          "received_quantity": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "string"
+              }
+            ],
+            "title": "Received Quantity"
+          }
+        },
+        "required": [
+          "product_id",
+          "received_quantity"
+        ],
+        "title": "ReceiptItemInput",
+        "type": "object"
+      },
+      "ReconcileStock": {
+        "additionalProperties": false,
+        "properties": {
+          "approved": {
+            "title": "Approved",
+            "type": "boolean"
+          },
+          "expected_quantity": {
+            "anyOf": [
+              {
+                "minimum": 0,
+                "type": "number"
+              },
+              {
+                "type": "string"
+              }
+            ],
+            "title": "Expected Quantity"
+          },
+          "physical_count": {
+            "anyOf": [
+              {
+                "minimum": 0,
+                "type": "number"
+              },
+              {
+                "type": "string"
+              }
+            ],
+            "title": "Physical Count"
+          },
+          "product_id": {
+            "format": "uuid",
+            "title": "Product Id",
+            "type": "string"
+          },
+          "workspace_slug": {
+            "maxLength": 100,
+            "minLength": 1,
+            "title": "Workspace Slug",
+            "type": "string"
+          }
+        },
+        "required": [
+          "workspace_slug",
+          "product_id",
+          "physical_count",
+          "expected_quantity",
+          "approved"
+        ],
+        "title": "ReconcileStock",
+        "type": "object"
+      },
+      "RecordIncome": {
+        "additionalProperties": false,
+        "properties": {
+          "account_id": {
+            "format": "uuid",
+            "title": "Account Id",
+            "type": "string"
+          },
+          "amount": {
+            "exclusiveMinimum": 0,
+            "title": "Amount",
+            "type": "integer"
+          },
+          "category": {
+            "maxLength": 100,
+            "minLength": 1,
+            "title": "Category",
+            "type": "string"
+          },
+          "currency": {
+            "default": "IDR",
+            "maxLength": 8,
+            "minLength": 3,
+            "title": "Currency",
+            "type": "string"
+          },
+          "effective_at": {
+            "format": "date",
+            "title": "Effective At",
+            "type": "string"
+          },
+          "reference": {
+            "maxLength": 200,
+            "minLength": 1,
+            "title": "Reference",
+            "type": "string"
+          },
+          "workspace_slug": {
+            "maxLength": 100,
+            "minLength": 1,
+            "title": "Workspace Slug",
+            "type": "string"
+          }
+        },
+        "required": [
+          "workspace_slug",
+          "account_id",
+          "reference",
+          "amount",
+          "effective_at",
+          "category"
+        ],
+        "title": "RecordIncome",
+        "type": "object"
+      },
+      "RecordMarketObservation": {
+        "additionalProperties": false,
+        "properties": {
+          "competitor": {
+            "maxLength": 200,
+            "minLength": 1,
+            "title": "Competitor",
+            "type": "string"
+          },
+          "price": {
+            "exclusiveMaximum": 1000000000000000,
+            "minimum": 0,
+            "title": "Price",
+            "type": "integer"
+          },
+          "product": {
+            "maxLength": 200,
+            "minLength": 1,
+            "title": "Product",
+            "type": "string"
+          },
+          "source": {
+            "anyOf": [
+              {
+                "maxLength": 500,
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Source"
+          },
+          "workspace_slug": {
+            "maxLength": 100,
+            "minLength": 1,
+            "title": "Workspace Slug",
+            "type": "string"
+          }
+        },
+        "required": [
+          "workspace_slug",
+          "product",
+          "competitor",
+          "price"
+        ],
+        "title": "RecordMarketObservation",
+        "type": "object"
+      },
+      "RecordOutcomeFeedback": {
+        "additionalProperties": false,
+        "properties": {
+          "feedback": {
+            "maxLength": 2000,
+            "minLength": 1,
+            "title": "Feedback",
+            "type": "string"
+          },
+          "outcome_id": {
+            "format": "uuid",
+            "title": "Outcome Id",
+            "type": "string"
+          },
+          "workspace_slug": {
+            "maxLength": 100,
+            "minLength": 1,
+            "title": "Workspace Slug",
+            "type": "string"
+          }
+        },
+        "required": [
+          "workspace_slug",
+          "outcome_id",
+          "feedback"
+        ],
+        "title": "RecordOutcomeFeedback",
+        "type": "object"
+      },
+      "RecordPaymentInput": {
+        "additionalProperties": false,
+        "properties": {
+          "amount": {
+            "exclusiveMinimum": 0,
+            "title": "Amount",
+            "type": "integer"
+          },
+          "currency": {
+            "const": "IDR",
+            "default": "IDR",
+            "title": "Currency",
+            "type": "string"
+          },
+          "reference": {
+            "anyOf": [
+              {
+                "maxLength": 200,
+                "minLength": 1,
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Reference"
+          },
+          "workspace_slug": {
+            "maxLength": 100,
+            "minLength": 1,
+            "title": "Workspace Slug",
+            "type": "string"
+          }
+        },
+        "required": [
+          "workspace_slug",
+          "amount"
+        ],
+        "title": "RecordPaymentInput",
+        "type": "object"
+      },
+      "RecordReceiptInput": {
+        "additionalProperties": false,
+        "properties": {
+          "items": {
+            "items": {
+              "$ref": "#/components/schemas/ReceiptItemInput"
+            },
+            "maxItems": 100,
+            "minItems": 1,
+            "title": "Items",
+            "type": "array"
+          },
+          "workspace_slug": {
+            "maxLength": 100,
+            "minLength": 1,
+            "title": "Workspace Slug",
+            "type": "string"
+          }
+        },
+        "required": [
+          "workspace_slug",
+          "items"
+        ],
+        "title": "RecordReceiptInput",
+        "type": "object"
+      },
+      "RecordReturnInput": {
+        "additionalProperties": false,
+        "properties": {
+          "items": {
+            "items": {
+              "$ref": "#/components/schemas/ReturnItemInput"
+            },
+            "maxItems": 100,
+            "minItems": 1,
+            "title": "Items",
+            "type": "array"
+          },
+          "reason": {
+            "maxLength": 500,
+            "minLength": 1,
+            "title": "Reason",
+            "type": "string"
+          },
+          "refund_amount": {
+            "minimum": 0,
+            "title": "Refund Amount",
+            "type": "integer"
+          },
+          "workspace_slug": {
+            "maxLength": 100,
+            "minLength": 1,
+            "title": "Workspace Slug",
+            "type": "string"
+          }
+        },
+        "required": [
+          "workspace_slug",
+          "items",
+          "refund_amount",
+          "reason"
+        ],
+        "title": "RecordReturnInput",
+        "type": "object"
+      },
+      "RegisterCustomer": {
+        "additionalProperties": false,
+        "properties": {
+          "code": {
+            "pattern": "^[A-Za-z0-9][A-Za-z0-9_-]{0,49}$",
+            "title": "Code",
+            "type": "string"
+          },
+          "name": {
+            "maxLength": 200,
+            "minLength": 1,
+            "title": "Name",
+            "type": "string"
+          },
+          "workspace_slug": {
+            "maxLength": 100,
+            "minLength": 1,
+            "title": "Workspace Slug",
+            "type": "string"
+          }
+        },
+        "required": [
+          "workspace_slug",
+          "name",
+          "code"
+        ],
+        "title": "RegisterCustomer",
+        "type": "object"
+      },
+      "RegisterProduct": {
+        "additionalProperties": false,
+        "properties": {
+          "name": {
+            "maxLength": 200,
+            "minLength": 1,
+            "title": "Name",
+            "type": "string"
+          },
+          "price": {
+            "anyOf": [
+              {
+                "minimum": 0,
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Price"
+          },
+          "sku": {
+            "maxLength": 200,
+            "minLength": 1,
+            "title": "Sku",
+            "type": "string"
+          },
+          "workspace_slug": {
+            "maxLength": 100,
+            "minLength": 1,
+            "title": "Workspace Slug",
+            "type": "string"
+          }
+        },
+        "required": [
+          "workspace_slug",
+          "sku",
+          "name"
+        ],
+        "title": "RegisterProduct",
+        "type": "object"
+      },
       "RegistrationData": {
         "properties": {
           "status": {
@@ -3436,6 +4427,28 @@
           "request_id"
         ],
         "title": "RegistrationResponse",
+        "type": "object"
+      },
+      "ReleaseReservationInput": {
+        "additionalProperties": false,
+        "properties": {
+          "reason": {
+            "default": "",
+            "maxLength": 500,
+            "title": "Reason",
+            "type": "string"
+          },
+          "workspace_slug": {
+            "maxLength": 100,
+            "minLength": 1,
+            "title": "Workspace Slug",
+            "type": "string"
+          }
+        },
+        "required": [
+          "workspace_slug"
+        ],
+        "title": "ReleaseReservationInput",
         "type": "object"
       },
       "ReservationView": {
@@ -3500,6 +4513,56 @@
           "quota"
         ],
         "title": "ReservationView",
+        "type": "object"
+      },
+      "ReserveStock": {
+        "additionalProperties": false,
+        "properties": {
+          "expected_available": {
+            "anyOf": [
+              {
+                "minimum": 0,
+                "type": "number"
+              },
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Expected Available"
+          },
+          "order_item_id": {
+            "format": "uuid",
+            "title": "Order Item Id",
+            "type": "string"
+          },
+          "quantity": {
+            "anyOf": [
+              {
+                "exclusiveMinimum": 0,
+                "type": "number"
+              },
+              {
+                "type": "string"
+              }
+            ],
+            "title": "Quantity"
+          },
+          "workspace_slug": {
+            "maxLength": 100,
+            "minLength": 1,
+            "title": "Workspace Slug",
+            "type": "string"
+          }
+        },
+        "required": [
+          "workspace_slug",
+          "order_item_id",
+          "quantity"
+        ],
+        "title": "ReserveStock",
         "type": "object"
       },
       "ResetPreferencesInput": {
@@ -3594,6 +4657,34 @@
         "title": "RetryInput",
         "type": "object"
       },
+      "ReturnItemInput": {
+        "additionalProperties": false,
+        "properties": {
+          "product_id": {
+            "format": "uuid",
+            "title": "Product Id",
+            "type": "string"
+          },
+          "quantity": {
+            "anyOf": [
+              {
+                "exclusiveMinimum": 0,
+                "type": "number"
+              },
+              {
+                "type": "string"
+              }
+            ],
+            "title": "Quantity"
+          }
+        },
+        "required": [
+          "product_id",
+          "quantity"
+        ],
+        "title": "ReturnItemInput",
+        "type": "object"
+      },
       "ReviewHypothesisInput": {
         "additionalProperties": false,
         "properties": {
@@ -3657,6 +4748,65 @@
           "current_end"
         ],
         "title": "ReviewSignal",
+        "type": "object"
+      },
+      "ReviewStrategyProgress": {
+        "additionalProperties": false,
+        "properties": {
+          "expected_version": {
+            "minimum": 1,
+            "title": "Expected Version",
+            "type": "integer"
+          },
+          "observed_margin": {
+            "maximum": 100,
+            "minimum": 0,
+            "title": "Observed Margin",
+            "type": "number"
+          },
+          "period_end": {
+            "anyOf": [
+              {
+                "format": "date-time",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Period End"
+          },
+          "period_start": {
+            "anyOf": [
+              {
+                "format": "date-time",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Period Start"
+          },
+          "strategy_id": {
+            "format": "uuid",
+            "title": "Strategy Id",
+            "type": "string"
+          },
+          "workspace_slug": {
+            "maxLength": 100,
+            "minLength": 1,
+            "title": "Workspace Slug",
+            "type": "string"
+          }
+        },
+        "required": [
+          "workspace_slug",
+          "strategy_id",
+          "expected_version",
+          "observed_margin"
+        ],
+        "title": "ReviewStrategyProgress",
         "type": "object"
       },
       "RevisionInput": {
@@ -3795,6 +4945,73 @@
         "title": "RevokeInput",
         "type": "object"
       },
+      "SalesItemInput": {
+        "additionalProperties": false,
+        "properties": {
+          "product_id": {
+            "format": "uuid",
+            "title": "Product Id",
+            "type": "string"
+          },
+          "quantity": {
+            "anyOf": [
+              {
+                "exclusiveMinimum": 0,
+                "type": "number"
+              },
+              {
+                "type": "string"
+              }
+            ],
+            "title": "Quantity"
+          }
+        },
+        "required": [
+          "product_id",
+          "quantity"
+        ],
+        "title": "SalesItemInput",
+        "type": "object"
+      },
+      "SaveDraft": {
+        "additionalProperties": false,
+        "properties": {
+          "customer_id": {
+            "format": "uuid",
+            "title": "Customer Id",
+            "type": "string"
+          },
+          "items": {
+            "items": {
+              "$ref": "#/components/schemas/SalesItemInput"
+            },
+            "maxItems": 100,
+            "minItems": 1,
+            "title": "Items",
+            "type": "array"
+          },
+          "reference": {
+            "maxLength": 200,
+            "minLength": 1,
+            "title": "Reference",
+            "type": "string"
+          },
+          "workspace_slug": {
+            "maxLength": 100,
+            "minLength": 1,
+            "title": "Workspace Slug",
+            "type": "string"
+          }
+        },
+        "required": [
+          "workspace_slug",
+          "customer_id",
+          "reference",
+          "items"
+        ],
+        "title": "SaveDraft",
+        "type": "object"
+      },
       "SavePreferences": {
         "additionalProperties": false,
         "properties": {
@@ -3823,6 +5040,67 @@
           "density"
         ],
         "title": "SavePreferences",
+        "type": "object"
+      },
+      "SaveSummaryPeriod": {
+        "additionalProperties": false,
+        "properties": {
+          "metric": {
+            "default": "daily_fulfilled_revenue",
+            "title": "Metric",
+            "type": "string"
+          },
+          "period_end": {
+            "format": "date",
+            "title": "Period End",
+            "type": "string"
+          },
+          "period_start": {
+            "format": "date",
+            "title": "Period Start",
+            "type": "string"
+          },
+          "workspace_slug": {
+            "maxLength": 100,
+            "minLength": 1,
+            "title": "Workspace Slug",
+            "type": "string"
+          }
+        },
+        "required": [
+          "workspace_slug",
+          "period_start",
+          "period_end"
+        ],
+        "title": "SaveSummaryPeriod",
+        "type": "object"
+      },
+      "SelectSummaryPeriod": {
+        "additionalProperties": false,
+        "properties": {
+          "period_end": {
+            "format": "date",
+            "title": "Period End",
+            "type": "string"
+          },
+          "period_start": {
+            "format": "date",
+            "title": "Period Start",
+            "type": "string"
+          },
+          "workspace_slug": {
+            "maxLength": 100,
+            "minLength": 1,
+            "title": "Workspace Slug",
+            "type": "string"
+          }
+        },
+        "required": [
+          "workspace_slug",
+          "period_start",
+          "period_end"
+        ],
+        "title": "SelectSummaryPeriod",
         "type": "object"
       },
       "SessionListData": {
@@ -4002,6 +5280,98 @@
           "expected_version"
         ],
         "title": "SetPolicy",
+        "type": "object"
+      },
+      "SetupCommerce": {
+        "additionalProperties": false,
+        "properties": {
+          "branches": {
+            "items": {
+              "$ref": "#/components/schemas/SetupEntry"
+            },
+            "maxItems": 50,
+            "title": "Branches",
+            "type": "array"
+          },
+          "customers": {
+            "items": {
+              "$ref": "#/components/schemas/SetupEntry"
+            },
+            "maxItems": 50,
+            "title": "Customers",
+            "type": "array"
+          },
+          "suppliers": {
+            "items": {
+              "$ref": "#/components/schemas/SetupEntry"
+            },
+            "maxItems": 50,
+            "title": "Suppliers",
+            "type": "array"
+          },
+          "workspace_slug": {
+            "maxLength": 100,
+            "minLength": 1,
+            "title": "Workspace Slug",
+            "type": "string"
+          }
+        },
+        "required": [
+          "workspace_slug"
+        ],
+        "title": "SetupCommerce",
+        "type": "object"
+      },
+      "SetupEntry": {
+        "additionalProperties": false,
+        "properties": {
+          "code": {
+            "maxLength": 200,
+            "minLength": 1,
+            "title": "Code",
+            "type": "string"
+          },
+          "name": {
+            "maxLength": 200,
+            "minLength": 1,
+            "title": "Name",
+            "type": "string"
+          }
+        },
+        "required": [
+          "code",
+          "name"
+        ],
+        "title": "SetupEntry",
+        "type": "object"
+      },
+      "SimulatePriceChange": {
+        "additionalProperties": false,
+        "properties": {
+          "price_change_percent": {
+            "default": 10,
+            "maximum": 100,
+            "minimum": 1,
+            "title": "Price Change Percent",
+            "type": "integer"
+          },
+          "product_id": {
+            "format": "uuid",
+            "title": "Product Id",
+            "type": "string"
+          },
+          "workspace_slug": {
+            "maxLength": 100,
+            "minLength": 1,
+            "title": "Workspace Slug",
+            "type": "string"
+          }
+        },
+        "required": [
+          "workspace_slug",
+          "product_id"
+        ],
+        "title": "SimulatePriceChange",
         "type": "object"
       },
       "SubscriptionRequest": {
@@ -5016,6 +6386,118 @@
         "title": "TeamRoleUpdateResponse",
         "type": "object"
       },
+      "TransferStock": {
+        "additionalProperties": false,
+        "properties": {
+          "from_branch": {
+            "maxLength": 200,
+            "minLength": 1,
+            "title": "From Branch",
+            "type": "string"
+          },
+          "product_id": {
+            "format": "uuid",
+            "title": "Product Id",
+            "type": "string"
+          },
+          "quantity": {
+            "anyOf": [
+              {
+                "exclusiveMinimum": 0,
+                "type": "number"
+              },
+              {
+                "type": "string"
+              }
+            ],
+            "title": "Quantity"
+          },
+          "to_branch": {
+            "maxLength": 200,
+            "minLength": 1,
+            "title": "To Branch",
+            "type": "string"
+          },
+          "workspace_slug": {
+            "maxLength": 100,
+            "minLength": 1,
+            "title": "Workspace Slug",
+            "type": "string"
+          }
+        },
+        "required": [
+          "workspace_slug",
+          "product_id",
+          "quantity",
+          "from_branch",
+          "to_branch"
+        ],
+        "title": "TransferStock",
+        "type": "object"
+      },
+      "UpdateCustomerContactInput": {
+        "additionalProperties": false,
+        "properties": {
+          "consent": {
+            "title": "Consent",
+            "type": "boolean"
+          },
+          "contact_name": {
+            "anyOf": [
+              {
+                "maxLength": 200,
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Contact Name"
+          },
+          "email": {
+            "anyOf": [
+              {
+                "maxLength": 200,
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Email"
+          },
+          "expected_version": {
+            "minimum": 0,
+            "title": "Expected Version",
+            "type": "integer"
+          },
+          "phone": {
+            "anyOf": [
+              {
+                "maxLength": 32,
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Phone"
+          },
+          "workspace_slug": {
+            "maxLength": 100,
+            "minLength": 1,
+            "title": "Workspace Slug",
+            "type": "string"
+          }
+        },
+        "required": [
+          "workspace_slug",
+          "consent",
+          "expected_version"
+        ],
+        "title": "UpdateCustomerContactInput",
+        "type": "object"
+      },
       "UsageRecordView": {
         "additionalProperties": false,
         "properties": {
@@ -5298,6 +6780,22 @@
           "request_id"
         ],
         "title": "WorkspaceDetailResponse",
+        "type": "object"
+      },
+      "WorkspaceInput": {
+        "additionalProperties": false,
+        "properties": {
+          "workspace_slug": {
+            "maxLength": 100,
+            "minLength": 1,
+            "title": "Workspace Slug",
+            "type": "string"
+          }
+        },
+        "required": [
+          "workspace_slug"
+        ],
+        "title": "WorkspaceInput",
         "type": "object"
       },
       "WorkspaceListData": {
@@ -5916,6 +7414,67 @@
         ]
       }
     },
+    "/api/v1/analytics/period-comparison": {
+      "post": {
+        "operationId": "compare_periods_api_v1_analytics_period_comparison_post",
+        "parameters": [
+          {
+            "in": "header",
+            "name": "Idempotency-Key",
+            "required": true,
+            "schema": {
+              "title": "Idempotency-Key",
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ComparePeriods"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Response"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "401": {
+            "description": "Sign in with a live session"
+          },
+          "403": {
+            "description": "Workspace or object access denied"
+          },
+          "409": {
+            "description": "Stale evidence, invalid transition or idempotency conflict"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Compare Periods",
+        "tags": [
+          "insights"
+        ]
+      }
+    },
     "/api/v1/analytics/requests": {
       "post": {
         "operationId": "compute_metric_api_v1_analytics_requests_post",
@@ -5973,7 +7532,7 @@
         },
         "summary": "Compute Metric",
         "tags": [
-          "workspace"
+          "insights"
         ]
       }
     },
@@ -6788,6 +8347,372 @@
         ]
       }
     },
+    "/api/v1/campaigns/{campaign_id}/approval": {
+      "post": {
+        "operationId": "approve_campaign_api_v1_campaigns__campaign_id__approval_post",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "campaign_id",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "title": "Campaign Id",
+              "type": "string"
+            }
+          },
+          {
+            "in": "header",
+            "name": "Idempotency-Key",
+            "required": true,
+            "schema": {
+              "title": "Idempotency-Key",
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ApproveCampaignInput"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Response"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "401": {
+            "description": "Sign in with a live session"
+          },
+          "403": {
+            "description": "Workspace or object access denied"
+          },
+          "409": {
+            "description": "Stale evidence, invalid transition or idempotency conflict"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Approve Campaign",
+        "tags": [
+          "growth"
+        ]
+      }
+    },
+    "/api/v1/catalog/requests": {
+      "post": {
+        "operationId": "register_product_api_v1_catalog_requests_post",
+        "parameters": [
+          {
+            "in": "header",
+            "name": "Idempotency-Key",
+            "required": true,
+            "schema": {
+              "title": "Idempotency-Key",
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/RegisterProduct"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Response"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "401": {
+            "description": "Sign in with a live session"
+          },
+          "403": {
+            "description": "Workspace or object access denied"
+          },
+          "409": {
+            "description": "Stale evidence, invalid transition or idempotency conflict"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Register Product",
+        "tags": [
+          "commerce"
+        ]
+      }
+    },
+    "/api/v1/command-center/period": {
+      "post": {
+        "operationId": "save_summary_period_api_v1_command_center_period_post",
+        "parameters": [
+          {
+            "in": "header",
+            "name": "Idempotency-Key",
+            "required": true,
+            "schema": {
+              "title": "Idempotency-Key",
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/SaveSummaryPeriod"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Response"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "401": {
+            "description": "Sign in with a live session"
+          },
+          "403": {
+            "description": "Workspace or object access denied"
+          },
+          "409": {
+            "description": "Stale evidence, invalid transition or idempotency conflict"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Save Summary Period",
+        "tags": [
+          "insights"
+        ]
+      }
+    },
+    "/api/v1/command-center/requests": {
+      "post": {
+        "operationId": "select_summary_period_api_v1_command_center_requests_post",
+        "parameters": [
+          {
+            "in": "header",
+            "name": "Idempotency-Key",
+            "required": true,
+            "schema": {
+              "title": "Idempotency-Key",
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/SelectSummaryPeriod"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Response"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "401": {
+            "description": "Sign in with a live session"
+          },
+          "403": {
+            "description": "Workspace or object access denied"
+          },
+          "409": {
+            "description": "Stale evidence, invalid transition or idempotency conflict"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Select Summary Period",
+        "tags": [
+          "insights"
+        ]
+      }
+    },
+    "/api/v1/commerce": {
+      "get": {
+        "operationId": "get_commerce_api_v1_commerce_get",
+        "parameters": [
+          {
+            "in": "query",
+            "name": "workspace_slug",
+            "required": true,
+            "schema": {
+              "title": "Workspace Slug",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Response"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "401": {
+            "description": "Sign in with a live session"
+          },
+          "403": {
+            "description": "Workspace or object access denied"
+          },
+          "409": {
+            "description": "Stale evidence, invalid transition or idempotency conflict"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Get Commerce",
+        "tags": [
+          "commerce"
+        ]
+      }
+    },
+    "/api/v1/commerce/setup": {
+      "post": {
+        "operationId": "setup_commerce_api_v1_commerce_setup_post",
+        "parameters": [
+          {
+            "in": "header",
+            "name": "Idempotency-Key",
+            "required": true,
+            "schema": {
+              "title": "Idempotency-Key",
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/SetupCommerce"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Response"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "401": {
+            "description": "Sign in with a live session"
+          },
+          "403": {
+            "description": "Workspace or object access denied"
+          },
+          "409": {
+            "description": "Stale evidence, invalid transition or idempotency conflict"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Setup Commerce",
+        "tags": [
+          "commerce"
+        ]
+      }
+    },
     "/api/v1/copilot/answers": {
       "post": {
         "operationId": "answer_api_v1_copilot_answers_post",
@@ -7025,6 +8950,138 @@
         ]
       }
     },
+    "/api/v1/customers/requests": {
+      "post": {
+        "operationId": "register_customer_api_v1_customers_requests_post",
+        "parameters": [
+          {
+            "in": "header",
+            "name": "Idempotency-Key",
+            "required": true,
+            "schema": {
+              "title": "Idempotency-Key",
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/RegisterCustomer"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Response"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "401": {
+            "description": "Sign in with a live session"
+          },
+          "403": {
+            "description": "Workspace or object access denied"
+          },
+          "409": {
+            "description": "Stale evidence, invalid transition or idempotency conflict"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Register Customer",
+        "tags": [
+          "growth"
+        ]
+      }
+    },
+    "/api/v1/customers/{customer_id}/contact": {
+      "post": {
+        "operationId": "update_customer_contact_api_v1_customers__customer_id__contact_post",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "customer_id",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "title": "Customer Id",
+              "type": "string"
+            }
+          },
+          {
+            "in": "header",
+            "name": "Idempotency-Key",
+            "required": true,
+            "schema": {
+              "title": "Idempotency-Key",
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/UpdateCustomerContactInput"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Response"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "401": {
+            "description": "Sign in with a live session"
+          },
+          "403": {
+            "description": "Workspace or object access denied"
+          },
+          "409": {
+            "description": "Stale evidence, invalid transition or idempotency conflict"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Update Customer Contact",
+        "tags": [
+          "growth"
+        ]
+      }
+    },
     "/api/v1/decisions/proposals": {
       "get": {
         "operationId": "list_proposals_api_v1_decisions_proposals_get",
@@ -7198,6 +9255,128 @@
         ]
       }
     },
+    "/api/v1/digital-twin/requests": {
+      "post": {
+        "operationId": "freeze_business_snapshot_api_v1_digital_twin_requests_post",
+        "parameters": [
+          {
+            "in": "header",
+            "name": "Idempotency-Key",
+            "required": true,
+            "schema": {
+              "title": "Idempotency-Key",
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/FreezeBusinessSnapshot"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Response"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "401": {
+            "description": "Sign in with a live session"
+          },
+          "403": {
+            "description": "Workspace or object access denied"
+          },
+          "409": {
+            "description": "Stale evidence, invalid transition or idempotency conflict"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Freeze Business Snapshot",
+        "tags": [
+          "insights"
+        ]
+      }
+    },
+    "/api/v1/digital-twin/snapshots/compare": {
+      "post": {
+        "operationId": "compare_snapshots_api_v1_digital_twin_snapshots_compare_post",
+        "parameters": [
+          {
+            "in": "header",
+            "name": "Idempotency-Key",
+            "required": true,
+            "schema": {
+              "title": "Idempotency-Key",
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/CompareSnapshots"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Response"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "401": {
+            "description": "Sign in with a live session"
+          },
+          "403": {
+            "description": "Workspace or object access denied"
+          },
+          "409": {
+            "description": "Stale evidence, invalid transition or idempotency conflict"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Compare Snapshots",
+        "tags": [
+          "insights"
+        ]
+      }
+    },
     "/api/v1/execution/requests": {
       "post": {
         "operationId": "execute_api_v1_execution_requests_post",
@@ -7327,6 +9506,425 @@
         "summary": "Retry",
         "tags": [
           "workspace"
+        ]
+      }
+    },
+    "/api/v1/finance/accounts": {
+      "post": {
+        "operationId": "create_account_api_v1_finance_accounts_post",
+        "parameters": [
+          {
+            "in": "header",
+            "name": "Idempotency-Key",
+            "required": true,
+            "schema": {
+              "title": "Idempotency-Key",
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/CreateFinancialAccount"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Response"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Create Account",
+        "tags": [
+          "finance"
+        ]
+      }
+    },
+    "/api/v1/finance/income": {
+      "post": {
+        "operationId": "record_income_api_v1_finance_income_post",
+        "parameters": [
+          {
+            "in": "header",
+            "name": "Idempotency-Key",
+            "required": true,
+            "schema": {
+              "title": "Idempotency-Key",
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/RecordIncome"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Response"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "401": {
+            "description": "Sign in with a live session"
+          },
+          "403": {
+            "description": "Workspace or object access denied"
+          },
+          "409": {
+            "description": "Stale evidence, invalid transition or idempotency conflict"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Record Income",
+        "tags": [
+          "insights"
+        ]
+      }
+    },
+    "/api/v1/finance/requests": {
+      "post": {
+        "operationId": "post_expense_api_v1_finance_requests_post",
+        "parameters": [
+          {
+            "in": "header",
+            "name": "Idempotency-Key",
+            "required": true,
+            "schema": {
+              "title": "Idempotency-Key",
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/PostExpense"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Response"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "401": {
+            "description": "Sign in with a live session"
+          },
+          "403": {
+            "description": "Workspace or object access denied"
+          },
+          "409": {
+            "description": "Stale evidence, invalid transition or idempotency conflict"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Post Expense",
+        "tags": [
+          "insights"
+        ]
+      }
+    },
+    "/api/v1/growth": {
+      "get": {
+        "operationId": "get_growth_api_v1_growth_get",
+        "parameters": [
+          {
+            "in": "query",
+            "name": "workspace_slug",
+            "required": true,
+            "schema": {
+              "title": "Workspace Slug",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Response"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "401": {
+            "description": "Sign in with a live session"
+          },
+          "403": {
+            "description": "Workspace or object access denied"
+          },
+          "409": {
+            "description": "Stale evidence, invalid transition or idempotency conflict"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Get Growth",
+        "tags": [
+          "growth"
+        ]
+      }
+    },
+    "/api/v1/help": {
+      "get": {
+        "operationId": "public_help_api_v1_help_get",
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PublicHelp"
+                }
+              }
+            },
+            "description": "Successful Response"
+          }
+        },
+        "summary": "Public Help",
+        "tags": [
+          "public-discovery"
+        ]
+      }
+    },
+    "/api/v1/inbox/requests": {
+      "post": {
+        "operationId": "link_conversation_api_v1_inbox_requests_post",
+        "parameters": [
+          {
+            "in": "header",
+            "name": "Idempotency-Key",
+            "required": true,
+            "schema": {
+              "title": "Idempotency-Key",
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/LinkConversation"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Response"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "401": {
+            "description": "Sign in with a live session"
+          },
+          "403": {
+            "description": "Workspace or object access denied"
+          },
+          "409": {
+            "description": "Stale evidence, invalid transition or idempotency conflict"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Link Conversation",
+        "tags": [
+          "growth"
+        ]
+      }
+    },
+    "/api/v1/insights": {
+      "get": {
+        "operationId": "get_insights_api_v1_insights_get",
+        "parameters": [
+          {
+            "in": "query",
+            "name": "workspace_slug",
+            "required": true,
+            "schema": {
+              "title": "Workspace Slug",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Response"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "401": {
+            "description": "Sign in with a live session"
+          },
+          "403": {
+            "description": "Workspace or object access denied"
+          },
+          "409": {
+            "description": "Stale evidence, invalid transition or idempotency conflict"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Get Insights",
+        "tags": [
+          "insights"
+        ]
+      }
+    },
+    "/api/v1/inventory/requests": {
+      "post": {
+        "operationId": "reserve_stock_api_v1_inventory_requests_post",
+        "parameters": [
+          {
+            "in": "header",
+            "name": "Idempotency-Key",
+            "required": true,
+            "schema": {
+              "title": "Idempotency-Key",
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ReserveStock"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Response"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "401": {
+            "description": "Sign in with a live session"
+          },
+          "403": {
+            "description": "Workspace or object access denied"
+          },
+          "409": {
+            "description": "Stale evidence, invalid transition or idempotency conflict"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Reserve Stock",
+        "tags": [
+          "commerce"
         ]
       }
     },
@@ -8312,6 +10910,189 @@
         ]
       }
     },
+    "/api/v1/market-intelligence/requests": {
+      "post": {
+        "operationId": "record_market_observation_api_v1_market_intelligence_requests_post",
+        "parameters": [
+          {
+            "in": "header",
+            "name": "Idempotency-Key",
+            "required": true,
+            "schema": {
+              "title": "Idempotency-Key",
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/RecordMarketObservation"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Response"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "401": {
+            "description": "Sign in with a live session"
+          },
+          "403": {
+            "description": "Workspace or object access denied"
+          },
+          "409": {
+            "description": "Stale evidence, invalid transition or idempotency conflict"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Record Market Observation",
+        "tags": [
+          "growth"
+        ]
+      }
+    },
+    "/api/v1/market/compare": {
+      "post": {
+        "operationId": "compare_market_observations_api_v1_market_compare_post",
+        "parameters": [
+          {
+            "in": "header",
+            "name": "Idempotency-Key",
+            "required": true,
+            "schema": {
+              "title": "Idempotency-Key",
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/CompareMarketObservations"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Response"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "401": {
+            "description": "Sign in with a live session"
+          },
+          "403": {
+            "description": "Workspace or object access denied"
+          },
+          "409": {
+            "description": "Stale evidence, invalid transition or idempotency conflict"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Compare Market Observations",
+        "tags": [
+          "growth"
+        ]
+      }
+    },
+    "/api/v1/marketing/requests": {
+      "post": {
+        "operationId": "draft_campaign_api_v1_marketing_requests_post",
+        "parameters": [
+          {
+            "in": "header",
+            "name": "Idempotency-Key",
+            "required": true,
+            "schema": {
+              "title": "Idempotency-Key",
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/DraftCampaign"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Response"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "401": {
+            "description": "Sign in with a live session"
+          },
+          "403": {
+            "description": "Workspace or object access denied"
+          },
+          "409": {
+            "description": "Stale evidence, invalid transition or idempotency conflict"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Draft Campaign",
+        "tags": [
+          "growth"
+        ]
+      }
+    },
     "/api/v1/memory": {
       "get": {
         "operationId": "list_preferences_api_v1_memory_get",
@@ -8791,6 +11572,352 @@
         ]
       }
     },
+    "/api/v1/orders/{order_id}/cancel": {
+      "post": {
+        "operationId": "cancel_order_api_v1_orders__order_id__cancel_post",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "order_id",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "title": "Order Id",
+              "type": "string"
+            }
+          },
+          {
+            "in": "header",
+            "name": "Idempotency-Key",
+            "required": true,
+            "schema": {
+              "title": "Idempotency-Key",
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/CancelOrderInput"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Response"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "401": {
+            "description": "Sign in with a live session"
+          },
+          "403": {
+            "description": "Workspace or object access denied"
+          },
+          "409": {
+            "description": "Stale evidence, invalid transition or idempotency conflict"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Cancel Order",
+        "tags": [
+          "commerce"
+        ]
+      }
+    },
+    "/api/v1/orders/{order_id}/confirm": {
+      "post": {
+        "operationId": "confirm_draft_api_v1_orders__order_id__confirm_post",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "order_id",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "title": "Order Id",
+              "type": "string"
+            }
+          },
+          {
+            "in": "header",
+            "name": "Idempotency-Key",
+            "required": true,
+            "schema": {
+              "title": "Idempotency-Key",
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/WorkspaceInput"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Response"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Confirm Draft",
+        "tags": [
+          "commerce"
+        ]
+      }
+    },
+    "/api/v1/orders/{order_id}/fulfillment": {
+      "post": {
+        "operationId": "fulfill_order_api_v1_orders__order_id__fulfillment_post",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "order_id",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "title": "Order Id",
+              "type": "string"
+            }
+          },
+          {
+            "in": "header",
+            "name": "Idempotency-Key",
+            "required": true,
+            "schema": {
+              "title": "Idempotency-Key",
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/FulfillOrderInput"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Response"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "401": {
+            "description": "Sign in with a live session"
+          },
+          "403": {
+            "description": "Workspace or object access denied"
+          },
+          "409": {
+            "description": "Stale evidence, invalid transition or idempotency conflict"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Fulfill Order",
+        "tags": [
+          "commerce"
+        ]
+      }
+    },
+    "/api/v1/orders/{order_id}/payments": {
+      "post": {
+        "operationId": "record_payment_api_v1_orders__order_id__payments_post",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "order_id",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "title": "Order Id",
+              "type": "string"
+            }
+          },
+          {
+            "in": "header",
+            "name": "Idempotency-Key",
+            "required": true,
+            "schema": {
+              "title": "Idempotency-Key",
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/RecordPaymentInput"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Response"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "401": {
+            "description": "Sign in with a live session"
+          },
+          "403": {
+            "description": "Workspace or object access denied"
+          },
+          "409": {
+            "description": "Stale evidence, invalid transition or idempotency conflict"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Record Payment",
+        "tags": [
+          "commerce"
+        ]
+      }
+    },
+    "/api/v1/orders/{order_id}/returns": {
+      "post": {
+        "operationId": "record_return_api_v1_orders__order_id__returns_post",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "order_id",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "title": "Order Id",
+              "type": "string"
+            }
+          },
+          {
+            "in": "header",
+            "name": "Idempotency-Key",
+            "required": true,
+            "schema": {
+              "title": "Idempotency-Key",
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/RecordReturnInput"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Response"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "401": {
+            "description": "Sign in with a live session"
+          },
+          "403": {
+            "description": "Workspace or object access denied"
+          },
+          "409": {
+            "description": "Stale evidence, invalid transition or idempotency conflict"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Record Return",
+        "tags": [
+          "commerce"
+        ]
+      }
+    },
     "/api/v1/outcome/requests": {
       "post": {
         "operationId": "evaluate_api_v1_outcome_requests_post",
@@ -8846,9 +11973,70 @@
             "description": "Validation Error"
           }
         },
-        "summary": "Evaluate",
+        "summary": "Evaluate Outcome",
         "tags": [
-          "workspace"
+          "insights"
+        ]
+      }
+    },
+    "/api/v1/outcomes/feedback": {
+      "post": {
+        "operationId": "record_outcome_feedback_api_v1_outcomes_feedback_post",
+        "parameters": [
+          {
+            "in": "header",
+            "name": "Idempotency-Key",
+            "required": true,
+            "schema": {
+              "title": "Idempotency-Key",
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/RecordOutcomeFeedback"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Response"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "401": {
+            "description": "Sign in with a live session"
+          },
+          "403": {
+            "description": "Workspace or object access denied"
+          },
+          "409": {
+            "description": "Stale evidence, invalid transition or idempotency conflict"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Record Outcome Feedback",
+        "tags": [
+          "insights"
         ]
       }
     },
@@ -9219,6 +12407,138 @@
         ]
       }
     },
+    "/api/v1/procurement/requests": {
+      "post": {
+        "operationId": "create_purchase_order_api_v1_procurement_requests_post",
+        "parameters": [
+          {
+            "in": "header",
+            "name": "Idempotency-Key",
+            "required": true,
+            "schema": {
+              "title": "Idempotency-Key",
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/CreatePurchaseOrder"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Response"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "401": {
+            "description": "Sign in with a live session"
+          },
+          "403": {
+            "description": "Workspace or object access denied"
+          },
+          "409": {
+            "description": "Stale evidence, invalid transition or idempotency conflict"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Create Purchase Order",
+        "tags": [
+          "commerce"
+        ]
+      }
+    },
+    "/api/v1/products/{product_id}/archive": {
+      "post": {
+        "operationId": "archive_product_api_v1_products__product_id__archive_post",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "product_id",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "title": "Product Id",
+              "type": "string"
+            }
+          },
+          {
+            "in": "header",
+            "name": "Idempotency-Key",
+            "required": true,
+            "schema": {
+              "title": "Idempotency-Key",
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ArchiveProductInput"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Response"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "401": {
+            "description": "Sign in with a live session"
+          },
+          "403": {
+            "description": "Workspace or object access denied"
+          },
+          "409": {
+            "description": "Stale evidence, invalid transition or idempotency conflict"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Archive Product",
+        "tags": [
+          "commerce"
+        ]
+      }
+    },
     "/api/v1/profile": {
       "get": {
         "operationId": "get_profile_api_v1_profile_get",
@@ -9287,6 +12607,312 @@
         "summary": "Update and confirm the authenticated user's business profile",
         "tags": [
           "business"
+        ]
+      }
+    },
+    "/api/v1/purchase-orders/{order_id}/receipts": {
+      "post": {
+        "operationId": "record_receipt_api_v1_purchase_orders__order_id__receipts_post",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "order_id",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "title": "Order Id",
+              "type": "string"
+            }
+          },
+          {
+            "in": "header",
+            "name": "Idempotency-Key",
+            "required": true,
+            "schema": {
+              "title": "Idempotency-Key",
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/RecordReceiptInput"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Response"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "401": {
+            "description": "Sign in with a live session"
+          },
+          "403": {
+            "description": "Workspace or object access denied"
+          },
+          "409": {
+            "description": "Stale evidence, invalid transition or idempotency conflict"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Record Receipt",
+        "tags": [
+          "commerce"
+        ]
+      }
+    },
+    "/api/v1/sales/drafts": {
+      "post": {
+        "operationId": "save_draft_api_v1_sales_drafts_post",
+        "parameters": [
+          {
+            "in": "header",
+            "name": "Idempotency-Key",
+            "required": true,
+            "schema": {
+              "title": "Idempotency-Key",
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/SaveDraft"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Response"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Save Draft",
+        "tags": [
+          "commerce"
+        ]
+      }
+    },
+    "/api/v1/sales/requests": {
+      "post": {
+        "operationId": "confirm_order_api_v1_sales_requests_post",
+        "parameters": [
+          {
+            "in": "header",
+            "name": "Idempotency-Key",
+            "required": true,
+            "schema": {
+              "title": "Idempotency-Key",
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ConfirmOrder"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Response"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "401": {
+            "description": "Sign in with a live session"
+          },
+          "403": {
+            "description": "Workspace or object access denied"
+          },
+          "409": {
+            "description": "Stale evidence, invalid transition or idempotency conflict"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Confirm Order",
+        "tags": [
+          "commerce"
+        ]
+      }
+    },
+    "/api/v1/sandbox/requests": {
+      "post": {
+        "operationId": "simulate_price_change_api_v1_sandbox_requests_post",
+        "parameters": [
+          {
+            "in": "header",
+            "name": "Idempotency-Key",
+            "required": true,
+            "schema": {
+              "title": "Idempotency-Key",
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/SimulatePriceChange"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Response"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "401": {
+            "description": "Sign in with a live session"
+          },
+          "403": {
+            "description": "Workspace or object access denied"
+          },
+          "409": {
+            "description": "Stale evidence, invalid transition or idempotency conflict"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Simulate Price Change",
+        "tags": [
+          "insights"
+        ]
+      }
+    },
+    "/api/v1/sandbox/scenarios/compare": {
+      "post": {
+        "operationId": "compare_scenarios_api_v1_sandbox_scenarios_compare_post",
+        "parameters": [
+          {
+            "in": "header",
+            "name": "Idempotency-Key",
+            "required": true,
+            "schema": {
+              "title": "Idempotency-Key",
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/CompareScenarios"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Response"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "401": {
+            "description": "Sign in with a live session"
+          },
+          "403": {
+            "description": "Workspace or object access denied"
+          },
+          "409": {
+            "description": "Stale evidence, invalid transition or idempotency conflict"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Compare Scenarios",
+        "tags": [
+          "insights"
         ]
       }
     },
@@ -9587,6 +13213,321 @@
         "tags": [
           "settings-security",
           "settings-security"
+        ]
+      }
+    },
+    "/api/v1/stock-reconciliations": {
+      "post": {
+        "operationId": "reconcile_stock_api_v1_stock_reconciliations_post",
+        "parameters": [
+          {
+            "in": "header",
+            "name": "Idempotency-Key",
+            "required": true,
+            "schema": {
+              "title": "Idempotency-Key",
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ReconcileStock"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Response"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "401": {
+            "description": "Sign in with a live session"
+          },
+          "403": {
+            "description": "Workspace or object access denied"
+          },
+          "409": {
+            "description": "Stale evidence, invalid transition or idempotency conflict"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Reconcile Stock",
+        "tags": [
+          "commerce"
+        ]
+      }
+    },
+    "/api/v1/stock-reservations/{reservation_id}/release": {
+      "post": {
+        "operationId": "release_reservation_api_v1_stock_reservations__reservation_id__release_post",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "reservation_id",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "title": "Reservation Id",
+              "type": "string"
+            }
+          },
+          {
+            "in": "header",
+            "name": "Idempotency-Key",
+            "required": true,
+            "schema": {
+              "title": "Idempotency-Key",
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ReleaseReservationInput"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Response"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "401": {
+            "description": "Sign in with a live session"
+          },
+          "403": {
+            "description": "Workspace or object access denied"
+          },
+          "409": {
+            "description": "Stale evidence, invalid transition or idempotency conflict"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Release Reservation",
+        "tags": [
+          "commerce"
+        ]
+      }
+    },
+    "/api/v1/stock-transfers": {
+      "post": {
+        "operationId": "transfer_stock_api_v1_stock_transfers_post",
+        "parameters": [
+          {
+            "in": "header",
+            "name": "Idempotency-Key",
+            "required": true,
+            "schema": {
+              "title": "Idempotency-Key",
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/TransferStock"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Response"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "401": {
+            "description": "Sign in with a live session"
+          },
+          "403": {
+            "description": "Workspace or object access denied"
+          },
+          "409": {
+            "description": "Stale evidence, invalid transition or idempotency conflict"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Transfer Stock",
+        "tags": [
+          "commerce"
+        ]
+      }
+    },
+    "/api/v1/strategy/requests": {
+      "post": {
+        "operationId": "plan_strategy_api_v1_strategy_requests_post",
+        "parameters": [
+          {
+            "in": "header",
+            "name": "Idempotency-Key",
+            "required": true,
+            "schema": {
+              "title": "Idempotency-Key",
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/PlanStrategy"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Response"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "401": {
+            "description": "Sign in with a live session"
+          },
+          "403": {
+            "description": "Workspace or object access denied"
+          },
+          "409": {
+            "description": "Stale evidence, invalid transition or idempotency conflict"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Plan Strategy",
+        "tags": [
+          "growth"
+        ]
+      }
+    },
+    "/api/v1/strategy/reviews": {
+      "post": {
+        "operationId": "review_strategy_api_v1_strategy_reviews_post",
+        "parameters": [
+          {
+            "in": "header",
+            "name": "Idempotency-Key",
+            "required": true,
+            "schema": {
+              "title": "Idempotency-Key",
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ReviewStrategyProgress"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Response"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "401": {
+            "description": "Sign in with a live session"
+          },
+          "403": {
+            "description": "Workspace or object access denied"
+          },
+          "409": {
+            "description": "Stale evidence, invalid transition or idempotency conflict"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Review Strategy",
+        "tags": [
+          "growth"
         ]
       }
     },

@@ -1,5 +1,7 @@
 # FG-01 · Rencana implementasi
 
+[Bukti D2](../../11-engineering-loop/D2-EVIDENCE.md) mencatat implementasi lokal, pengujian dan batas penerimaan.
+
 Pengunjung melihat harga per bisnis. Pendaftaran selalu menghasilkan USER.
 
 - TASK-PUB-001 · D2 · tautan pendaftaran tampil tanpa sesi
@@ -8,7 +10,7 @@ Pengunjung melihat harga per bisnis. Pendaftaran selalu menghasilkan USER.
 ## Metadata fitur
 
 - PUBLIC DISCOVERY; domain PUB; fase P01; P0; cakupan CORE.
-- Spesifikasi DRAFT; implementasi NOT_STARTED; database NOT_REQUIRED; pengujian SPECIFIED. Peran pemilik: Frontend Engineer.
+- Spesifikasi DRAFT; implementasi IN_REVIEW; database NOT_REQUIRED; pengujian IMPLEMENTED. Peran pemilik: Frontend Engineer.
 - Ini rencana pekerjaan mendatang, bukan bukti task dimulai atau feature selesai.
 
 ## Tujuan, pengguna, masalah, dan nilai bisnis
@@ -67,7 +69,7 @@ Acceptance setiap task di bawah menunjukkan hasil teramati dan batas kegagalanny
 
 ### TASK-PUB-001 — membuka ringkasan produk
 
-**Metadata.** US-PUB-001; P0; 5 poin relatif; Frontend Engineer; NOT_STARTED; usulan sprint P1-01; target branch feat/fg01-task-pub-001-public-discovery.
+**Metadata.** US-PUB-001; P0; 5 poin relatif; Frontend Engineer; IN_REVIEW; usulan sprint P1-01; target branch feat/fg01-task-pub-001-public-discovery.
 **Tujuan/nilai bisnis.** membuka ringkasan produk; tautan pendaftaran tampil tanpa sesi.
 **Dependensi.** tidak ada; contract-only edges tidak ada.
 **Spesifikasi terkait.** 04-features/FG-01-public-discovery/README.md; flow UF-PUB-001; BDD BDD-PUB-001, BDD-PUB-002, BDD-PUB-003, BDD-PUB-004; rules BR-PUB-001, BR-PUB-002.
@@ -90,7 +92,7 @@ Bukti frontend tercatat di [uji demo](../../../apps/web/src/features/landing/com
 
 ### TASK-PUB-002 — membuka panduan penggunaan dan informasi privasi
 
-**Metadata.** US-PUB-002; P0; 3 poin relatif; Frontend Engineer; NOT_STARTED; usulan sprint P1-02; target branch feat/fg01-task-pub-002-view-public-help-and-privacy.
+**Metadata.** US-PUB-002; P0; 3 poin relatif; Frontend Engineer; IN_REVIEW; usulan sprint P1-02; target branch feat/fg01-task-pub-002-view-public-help-and-privacy.
 **Tujuan/nilai bisnis.** membuka panduan penggunaan dan informasi privasi; tautan panduan dan privasi tampil tanpa sesi.
 **Dependensi.** tidak ada; contract-only edges tidak ada.
 **Spesifikasi terkait.** 04-features/FG-01-public-discovery/USER-FLOWS.md; flow UF-PUB-002; BDD BDD-PUB-005, BDD-PUB-006; rules BR-PUB-001, BR-PUB-002.

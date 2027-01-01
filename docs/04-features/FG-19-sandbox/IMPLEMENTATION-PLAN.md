@@ -1,5 +1,7 @@
 # FG-19 · Rencana implementasi
 
+[Bukti D2](../../11-engineering-loop/D2-EVIDENCE.md) mencatat implementasi lokal, pengujian dan batas penerimaan.
+
 USER mengelola satu bisnis. Server menetapkan business_id dari sesi aktif. Tolak akses lintas bisnis sebelum membaca atau menulis.
 
 - TASK-SIM-001 · D2 · selisih margin tampil tanpa mengubah harga aktif
@@ -8,7 +10,7 @@ USER mengelola satu bisnis. Server menetapkan business_id dari sesi aktif. Tolak
 ## Metadata fitur
 
 - VIRTUAL BUSINESS STRATEGY SANDBOX; domain SIM; fase P06; P0; cakupan CORE.
-- Spesifikasi DRAFT; implementasi NOT_STARTED; database PLANNED; pengujian SPECIFIED. Peran pemilik: Backend Engineer.
+- Spesifikasi DRAFT; implementasi IN_REVIEW; database PLANNED; pengujian IMPLEMENTED. Peran pemilik: Backend Engineer.
 - Ini rencana pekerjaan mendatang, bukan bukti task dimulai atau feature selesai.
 
 ## Tujuan, pengguna, masalah, dan nilai bisnis
@@ -67,7 +69,7 @@ Acceptance setiap task di bawah menunjukkan hasil teramati dan batas kegagalanny
 
 ### TASK-SIM-001 — menguji kenaikan harga sepuluh persen
 
-**Metadata.** US-SIM-001; P0; 5 poin relatif; Backend Engineer; NOT_STARTED; usulan sprint P6-19; target branch feat/fg19-task-sim-001-sandbox.
+**Metadata.** US-SIM-001; P0; 5 poin relatif; Backend Engineer; IN_REVIEW; usulan sprint P6-19; target branch feat/fg19-task-sim-001-sandbox.
 **Tujuan/nilai bisnis.** menguji kenaikan harga sepuluh persen; selisih margin tampil tanpa mengubah harga aktif.
 **Dependensi.** FG-18; contract-only edges tidak ada.
 **Spesifikasi terkait.** 04-features/FG-19-sandbox/README.md; flow UF-SIM-001; BDD BDD-SIM-001, BDD-SIM-002, BDD-SIM-003, BDD-SIM-004; rules BR-SIM-001, BR-SIM-002.
@@ -82,7 +84,7 @@ Acceptance setiap task di bawah menunjukkan hasil teramati dan batas kegagalanny
 
 ### TASK-SIM-002 — membandingkan beberapa skenario harga
 
-**Metadata.** US-SIM-002; P0; 3 poin relatif; Backend Engineer; NOT_STARTED; usulan sprint P6-02; target branch feat/fg19-task-sim-002-compare-multiple-price-scenarios.
+**Metadata.** US-SIM-002; P0; 3 poin relatif; Backend Engineer; IN_REVIEW; usulan sprint P6-02; target branch feat/fg19-task-sim-002-compare-multiple-price-scenarios.
 **Tujuan/nilai bisnis.** membandingkan beberapa skenario harga; proyeksi dan asumsi tampil berdampingan tanpa mengubah data operasional.
 **Dependensi.** FG-18; contract-only edges tidak ada.
 **Spesifikasi terkait.** 04-features/FG-19-sandbox/USER-FLOWS.md; flow UF-SIM-002; BDD BDD-SIM-005, BDD-SIM-006; rules BR-SIM-001, BR-SIM-002.

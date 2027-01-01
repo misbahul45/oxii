@@ -4,7 +4,7 @@
     "feature": "FG-01",
     "api": "GET /",
     "event": "EVT-PUB-001",
-    "status": "PROPOSED",
+    "status": "IN_REVIEW",
     "bdd": [
       "BDD-PUB-001",
       "BDD-PUB-002",
@@ -76,7 +76,7 @@
     "feature": "FG-05",
     "api": "POST /api/v1/command-center/requests",
     "event": "EVT-CMD-001",
-    "status": "PROPOSED",
+    "status": "IN_REVIEW",
     "bdd": [
       "BDD-CMD-001",
       "BDD-CMD-002",
@@ -108,7 +108,7 @@
     "feature": "FG-07",
     "api": "POST /api/v1/strategy/requests",
     "event": "EVT-STR-001",
-    "status": "PROPOSED",
+    "status": "IN_REVIEW",
     "bdd": [
       "BDD-STR-001",
       "BDD-STR-002",
@@ -124,7 +124,7 @@
     "feature": "FG-08",
     "api": "POST /api/v1/market-intelligence/requests",
     "event": "EVT-MKT-001",
-    "status": "PROPOSED",
+    "status": "IN_REVIEW",
     "bdd": [
       "BDD-MKT-001",
       "BDD-MKT-002",
@@ -140,7 +140,7 @@
     "feature": "FG-09",
     "api": "POST /api/v1/marketing/requests",
     "event": "EVT-CAM-001",
-    "status": "PROPOSED",
+    "status": "IN_REVIEW",
     "bdd": [
       "BDD-CAM-001",
       "BDD-CAM-002",
@@ -156,7 +156,7 @@
     "feature": "FG-10",
     "api": "POST /api/v1/sales/requests",
     "event": "EVT-SAL-001",
-    "status": "PROPOSED",
+    "status": "IN_REVIEW",
     "bdd": [
       "BDD-SAL-005",
       "BDD-SAL-001",
@@ -179,7 +179,7 @@
     "feature": "FG-11",
     "api": "POST /api/v1/inbox/requests",
     "event": "EVT-INB-001",
-    "status": "PROPOSED",
+    "status": "IN_REVIEW",
     "bdd": [
       "BDD-INB-001",
       "BDD-INB-002",
@@ -195,7 +195,7 @@
     "feature": "FG-12",
     "api": "POST /api/v1/customers/requests",
     "event": "EVT-CUS-001",
-    "status": "PROPOSED",
+    "status": "IN_REVIEW",
     "bdd": [
       "BDD-CUS-001",
       "BDD-CUS-002",
@@ -211,7 +211,7 @@
     "feature": "FG-13",
     "api": "POST /api/v1/catalog/requests",
     "event": "EVT-PRD-001",
-    "status": "PROPOSED",
+    "status": "IN_REVIEW",
     "bdd": [
       "BDD-PRD-001",
       "BDD-PRD-002",
@@ -227,7 +227,7 @@
     "feature": "FG-14",
     "api": "POST /api/v1/inventory/requests",
     "event": "EVT-INV-001",
-    "status": "PROPOSED",
+    "status": "IN_REVIEW",
     "bdd": [
       "BDD-INV-005",
       "BDD-INV-001",
@@ -248,7 +248,7 @@
     "feature": "FG-15",
     "api": "POST /api/v1/procurement/requests",
     "event": "EVT-PUR-001",
-    "status": "PROPOSED",
+    "status": "IN_REVIEW",
     "bdd": [
       "BDD-PUR-001",
       "BDD-PUR-002",
@@ -264,7 +264,7 @@
     "feature": "FG-16",
     "api": "POST /api/v1/finance/requests",
     "event": "EVT-FIN-001",
-    "status": "PROPOSED",
+    "status": "IN_REVIEW",
     "bdd": [
       "BDD-FIN-005",
       "BDD-FIN-001",
@@ -281,7 +281,7 @@
     "feature": "FG-17",
     "api": "POST /api/v1/analytics/requests",
     "event": "EVT-ANA-001",
-    "status": "PROPOSED",
+    "status": "IN_REVIEW",
     "bdd": [
       "BDD-ANA-001",
       "BDD-ANA-002",
@@ -297,7 +297,7 @@
     "feature": "FG-18",
     "api": "POST /api/v1/digital-twin/requests",
     "event": "EVT-TWN-001",
-    "status": "PROPOSED",
+    "status": "IN_REVIEW",
     "bdd": [
       "BDD-TWN-001",
       "BDD-TWN-002",
@@ -313,7 +313,7 @@
     "feature": "FG-19",
     "api": "POST /api/v1/sandbox/requests",
     "event": "EVT-SIM-001",
-    "status": "PROPOSED",
+    "status": "IN_REVIEW",
     "bdd": [
       "BDD-SIM-001",
       "BDD-SIM-002",
@@ -395,7 +395,7 @@
     "feature": "FG-24",
     "api": "POST /api/v1/outcome/requests",
     "event": "EVT-OUT-001",
-    "status": "PROPOSED",
+    "status": "IN_REVIEW",
     "bdd": [
       "BDD-OUT-001",
       "BDD-OUT-002",
@@ -654,7 +654,7 @@
     "feature": "FG-01",
     "api": "GET /api/v1/help",
     "event": "EVT-PUB-002",
-    "status": "PROPOSED",
+    "status": "IN_REVIEW",
     "bdd": [
       "BDD-PUB-005",
       "BDD-PUB-006"
@@ -704,7 +704,7 @@
     "feature": "FG-05",
     "api": "POST /api/v1/command-center/period",
     "event": "EVT-CMD-002",
-    "status": "PROPOSED",
+    "status": "IN_REVIEW",
     "bdd": [
       "BDD-CMD-005",
       "BDD-CMD-006"
@@ -728,7 +728,7 @@
     "feature": "FG-07",
     "api": "POST /api/v1/strategy/reviews",
     "event": "EVT-STR-002",
-    "status": "PROPOSED",
+    "status": "IN_REVIEW",
     "bdd": [
       "BDD-STR-005",
       "BDD-STR-006"
@@ -740,7 +740,7 @@
     "feature": "FG-08",
     "api": "POST /api/v1/market/compare",
     "event": "EVT-MKT-002",
-    "status": "PROPOSED",
+    "status": "IN_REVIEW",
     "bdd": [
       "BDD-MKT-005",
       "BDD-MKT-006"
@@ -752,7 +752,7 @@
     "feature": "FG-09",
     "api": "POST /api/v1/campaigns/{campaign_id}/approval",
     "event": "EVT-CAM-002",
-    "status": "PROPOSED",
+    "status": "IN_REVIEW",
     "bdd": [
       "BDD-CAM-005",
       "BDD-CAM-006"
@@ -764,7 +764,7 @@
     "feature": "FG-10",
     "api": "POST /api/v1/orders/{order_id}/cancel",
     "event": "EVT-SAL-002",
-    "status": "PROPOSED",
+    "status": "IN_REVIEW",
     "bdd": [
       "BDD-SAL-006",
       "BDD-SAL-007"
@@ -790,7 +790,7 @@
     "feature": "FG-12",
     "api": "POST /api/v1/customers/{customer_id}/contact",
     "event": "EVT-CUS-002",
-    "status": "PROPOSED",
+    "status": "IN_REVIEW",
     "bdd": [
       "BDD-CUS-005",
       "BDD-CUS-006"
@@ -802,7 +802,7 @@
     "feature": "FG-13",
     "api": "POST /api/v1/products/{product_id}/archive",
     "event": "EVT-PRD-002",
-    "status": "PROPOSED",
+    "status": "IN_REVIEW",
     "bdd": [
       "BDD-PRD-005",
       "BDD-PRD-006"
@@ -814,7 +814,7 @@
     "feature": "FG-14",
     "api": "POST /api/v1/stock-reservations/{reservation_id}/release",
     "event": "EVT-INV-002",
-    "status": "PROPOSED",
+    "status": "IN_REVIEW",
     "bdd": [
       "BDD-INV-006",
       "BDD-INV-007"
@@ -826,7 +826,7 @@
     "feature": "FG-15",
     "api": "POST /api/v1/purchase-orders/{order_id}/receipts",
     "event": "EVT-PUR-002",
-    "status": "PROPOSED",
+    "status": "IN_REVIEW",
     "bdd": [
       "BDD-PUR-005",
       "BDD-PUR-006"
@@ -838,7 +838,7 @@
     "feature": "FG-16",
     "api": "POST /api/v1/finance/income",
     "event": "EVT-FIN-002",
-    "status": "PROPOSED",
+    "status": "IN_REVIEW",
     "bdd": [
       "BDD-FIN-006",
       "BDD-FIN-007"
@@ -850,7 +850,7 @@
     "feature": "FG-17",
     "api": "POST /api/v1/analytics/period-comparison",
     "event": "EVT-ANA-002",
-    "status": "PROPOSED",
+    "status": "IN_REVIEW",
     "bdd": [
       "BDD-ANA-005",
       "BDD-ANA-006"
@@ -862,7 +862,7 @@
     "feature": "FG-18",
     "api": "POST /api/v1/digital-twin/snapshots/compare",
     "event": "EVT-TWN-002",
-    "status": "PROPOSED",
+    "status": "IN_REVIEW",
     "bdd": [
       "BDD-TWN-005",
       "BDD-TWN-006"
@@ -874,7 +874,7 @@
     "feature": "FG-19",
     "api": "POST /api/v1/sandbox/scenarios/compare",
     "event": "EVT-SIM-002",
-    "status": "PROPOSED",
+    "status": "IN_REVIEW",
     "bdd": [
       "BDD-SIM-005",
       "BDD-SIM-006"
@@ -934,7 +934,7 @@
     "feature": "FG-24",
     "api": "POST /api/v1/outcomes/feedback",
     "event": "EVT-OUT-002",
-    "status": "PROPOSED",
+    "status": "IN_REVIEW",
     "bdd": [
       "BDD-OUT-005",
       "BDD-OUT-006"
@@ -1164,7 +1164,7 @@
     "feature": "FG-10",
     "api": "POST /api/v1/orders/{order_id}/payments",
     "event": "EVT-SAL-003",
-    "status": "PROPOSED",
+    "status": "IN_REVIEW",
     "bdd": [
       "BDD-SAL-008",
       "BDD-SAL-009"
@@ -1176,7 +1176,7 @@
     "feature": "FG-10",
     "api": "POST /api/v1/orders/{order_id}/returns",
     "event": "EVT-SAL-004",
-    "status": "PROPOSED",
+    "status": "IN_REVIEW",
     "bdd": [
       "BDD-SAL-010",
       "BDD-SAL-011"
@@ -1188,7 +1188,7 @@
     "feature": "FG-10",
     "api": "POST /api/v1/orders/{order_id}/fulfillment",
     "event": "EVT-SAL-005",
-    "status": "PROPOSED",
+    "status": "IN_REVIEW",
     "bdd": [
       "BDD-SAL-012",
       "BDD-SAL-013"
@@ -1200,7 +1200,7 @@
     "feature": "FG-14",
     "api": "POST /api/v1/stock-transfers",
     "event": "EVT-INV-003",
-    "status": "PROPOSED",
+    "status": "IN_REVIEW",
     "bdd": [
       "BDD-INV-008",
       "BDD-INV-009"
@@ -1212,7 +1212,7 @@
     "feature": "FG-14",
     "api": "POST /api/v1/stock-reconciliations",
     "event": "EVT-INV-004",
-    "status": "PROPOSED",
+    "status": "IN_REVIEW",
     "bdd": [
       "BDD-INV-010",
       "BDD-INV-011"

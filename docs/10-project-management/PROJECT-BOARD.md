@@ -1,5 +1,7 @@
 # Papan proyek SaaS
 
+[D2](../11-engineering-loop/D2-EVIDENCE.md) memiliki 36 tugas aktif dalam peninjauan lokal. Penugasan prospek ke anggota tim tetap dipensiunkan.
+
 [D1](../11-engineering-loop/D1-EVIDENCE.md) memiliki 21 tugas aktif dalam peninjauan pada tujuh kelompok fitur. Dua tugas TEM tetap dipensiunkan.
 
 Baseline 99a221a. Dari 87 tugas, lima dipensiunkan dan 14 ditambahkan. 96 aktif. [Antrean dan branch](MASTER-TASK-ALLOCATION.md). Semua bukti lama harus diperiksa ulang untuk model dua peran.

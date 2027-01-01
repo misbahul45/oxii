@@ -1,5 +1,7 @@
 # FG-15 · Rencana implementasi
 
+[Bukti D2](../../11-engineering-loop/D2-EVIDENCE.md) mencatat implementasi lokal, pengujian dan batas penerimaan.
+
 USER mengelola satu bisnis. Server menetapkan business_id dari sesi aktif. Tolak akses lintas bisnis sebelum membaca atau menulis.
 
 - TASK-PUR-001 · D2 · total mengikuti kuantitas dikali harga tanpa menambah stok
@@ -8,7 +10,7 @@ USER mengelola satu bisnis. Server menetapkan business_id dari sesi aktif. Tolak
 ## Metadata fitur
 
 - SUPPLIER AND PROCUREMENT; domain PUR; fase P02; P0; cakupan CORE.
-- Spesifikasi DRAFT; implementasi NOT_STARTED; database PLANNED; pengujian SPECIFIED. Peran pemilik: Backend Engineer.
+- Spesifikasi DRAFT; implementasi IN_REVIEW; database PLANNED; pengujian IMPLEMENTED. Peran pemilik: Backend Engineer.
 - Ini rencana pekerjaan mendatang, bukan bukti task dimulai atau feature selesai.
 
 ## Tujuan, pengguna, masalah, dan nilai bisnis
@@ -67,7 +69,7 @@ Acceptance setiap task di bawah menunjukkan hasil teramati dan batas kegagalanny
 
 ### TASK-PUR-001 — mencatat pesanan pembelian ke pemasok
 
-**Metadata.** US-PUR-001; P0; 5 poin relatif; Backend Engineer; NOT_STARTED; usulan sprint P2-15; target branch feat/fg15-task-pur-001-procurement.
+**Metadata.** US-PUR-001; P0; 5 poin relatif; Backend Engineer; IN_REVIEW; usulan sprint P2-15; target branch feat/fg15-task-pur-001-procurement.
 **Tujuan/nilai bisnis.** mencatat pesanan pembelian ke pemasok; total mengikuti kuantitas dikali harga tanpa menambah stok.
 **Dependensi.** FG-13; contract-only edges tidak ada.
 **Spesifikasi terkait.** 04-features/FG-15-procurement/README.md; flow UF-PUR-001; BDD BDD-PUR-001, BDD-PUR-002, BDD-PUR-003, BDD-PUR-004; rules BR-PUR-001, BR-PUR-002.
@@ -82,7 +84,7 @@ Acceptance setiap task di bawah menunjukkan hasil teramati dan batas kegagalanny
 
 ### TASK-PUR-002 — mencatat penerimaan barang sebagian
 
-**Metadata.** US-PUR-002; P0; 3 poin relatif; Backend Engineer; NOT_STARTED; usulan sprint P2-02; target branch feat/fg15-task-pur-002-record-partial-goods-receipt.
+**Metadata.** US-PUR-002; P0; 3 poin relatif; Backend Engineer; IN_REVIEW; usulan sprint P2-02; target branch feat/fg15-task-pur-002-record-partial-goods-receipt.
 **Tujuan/nilai bisnis.** mencatat penerimaan barang sebagian; jumlah diterima dan sisa pesanan pembelian tercatat terpisah.
 **Dependensi.** FG-13; contract-only edges tidak ada.
 **Spesifikasi terkait.** 04-features/FG-15-procurement/USER-FLOWS.md; flow UF-PUR-002; BDD BDD-PUR-005, BDD-PUR-006; rules BR-PUR-001, BR-PUR-002.

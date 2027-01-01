@@ -1,5 +1,7 @@
 # FG-09 · Rencana implementasi
 
+[Bukti D2](../../11-engineering-loop/D2-EVIDENCE.md) mencatat implementasi lokal, pengujian dan batas penerimaan.
+
 USER mengelola satu bisnis. Server menetapkan business_id dari sesi aktif. Tolak akses lintas bisnis sebelum membaca atau menulis.
 
 - TASK-CAM-001 · D2 · draf memuat sasaran tanpa mengirim pesan
@@ -8,7 +10,7 @@ USER mengelola satu bisnis. Server menetapkan business_id dari sesi aktif. Tolak
 ## Metadata fitur
 
 - MARKETING STUDIO; domain CAM; fase P06; P0; cakupan CORE.
-- Spesifikasi DRAFT; implementasi NOT_STARTED; database PLANNED; pengujian SPECIFIED. Peran pemilik: Backend Engineer.
+- Spesifikasi DRAFT; implementasi IN_REVIEW; database PLANNED; pengujian IMPLEMENTED. Peran pemilik: Backend Engineer.
 - Ini rencana pekerjaan mendatang, bukan bukti task dimulai atau feature selesai.
 
 ## Tujuan, pengguna, masalah, dan nilai bisnis
@@ -67,7 +69,7 @@ Acceptance setiap task di bawah menunjukkan hasil teramati dan batas kegagalanny
 
 ### TASK-CAM-001 — menyusun kampanye dengan batas biaya
 
-**Metadata.** US-CAM-001; P0; 5 poin relatif; Backend Engineer; NOT_STARTED; usulan sprint P6-09; target branch feat/fg09-task-cam-001-marketing.
+**Metadata.** US-CAM-001; P0; 5 poin relatif; Backend Engineer; IN_REVIEW; usulan sprint P6-09; target branch feat/fg09-task-cam-001-marketing.
 **Tujuan/nilai bisnis.** menyusun kampanye dengan batas biaya; draf memuat sasaran tanpa mengirim pesan.
 **Dependensi.** FG-07; contract-only edges tidak ada.
 **Spesifikasi terkait.** 04-features/FG-09-marketing/README.md; flow UF-CAM-001; BDD BDD-CAM-001, BDD-CAM-002, BDD-CAM-003, BDD-CAM-004; rules BR-CAM-001, BR-CAM-002.
@@ -82,7 +84,7 @@ Acceptance setiap task di bawah menunjukkan hasil teramati dan batas kegagalanny
 
 ### TASK-CAM-002 — menyetujui kampanye sebelum penjadwalan
 
-**Metadata.** US-CAM-002; P0; 3 poin relatif; Backend Engineer; NOT_STARTED; usulan sprint P6-02; target branch feat/fg09-task-cam-002-approve-campaign-before-scheduli.
+**Metadata.** US-CAM-002; P0; 3 poin relatif; Backend Engineer; IN_REVIEW; usulan sprint P6-02; target branch feat/fg09-task-cam-002-approve-campaign-before-scheduli.
 **Tujuan/nilai bisnis.** menyetujui kampanye sebelum penjadwalan; kampanye hanya dijadwalkan setelah tinjauan dan pemeriksaan anggaran.
 **Dependensi.** FG-07; contract-only edges tidak ada.
 **Spesifikasi terkait.** 04-features/FG-09-marketing/USER-FLOWS.md; flow UF-CAM-002; BDD BDD-CAM-005, BDD-CAM-006; rules BR-CAM-001, BR-CAM-002.

@@ -1,5 +1,7 @@
 # FG-24 · Rencana implementasi
 
+[Bukti D2](../../11-engineering-loop/D2-EVIDENCE.md) mencatat implementasi lokal, pengujian dan batas penerimaan.
+
 USER mengelola satu bisnis. Server menetapkan business_id dari sesi aktif. Tolak akses lintas bisnis sebelum membaca atau menulis.
 
 - TASK-OUT-001 · D2 · evaluasi mencatat selisih dan jendela pengukuran
@@ -8,7 +10,7 @@ USER mengelola satu bisnis. Server menetapkan business_id dari sesi aktif. Tolak
 ## Metadata fitur
 
 - OUTCOME EVALUATION; domain OUT; fase P05; P0; cakupan CORE.
-- Spesifikasi DRAFT; implementasi NOT_STARTED; database PLANNED; pengujian SPECIFIED. Peran pemilik: Backend Engineer.
+- Spesifikasi DRAFT; implementasi IN_REVIEW; database PLANNED; pengujian IMPLEMENTED. Peran pemilik: Backend Engineer.
 - Ini rencana pekerjaan mendatang, bukan bukti task dimulai atau feature selesai.
 
 ## Tujuan, pengguna, masalah, dan nilai bisnis
@@ -67,7 +69,7 @@ Acceptance setiap task di bawah menunjukkan hasil teramati dan batas kegagalanny
 
 ### TASK-OUT-001 — membandingkan hasil tindakan dengan target
 
-**Metadata.** US-OUT-001; P0; 5 poin relatif; Backend Engineer; NOT_STARTED; usulan sprint P5-24; target branch feat/fg24-task-out-001-outcome.
+**Metadata.** US-OUT-001; P0; 5 poin relatif; Backend Engineer; IN_REVIEW; usulan sprint P5-24; target branch feat/fg24-task-out-001-outcome.
 **Tujuan/nilai bisnis.** membandingkan hasil tindakan dengan target; evaluasi mencatat selisih dan jendela pengukuran.
 **Dependensi.** FG-23; contract-only edges FG-17 metric snapshot.
 **Spesifikasi terkait.** 04-features/FG-24-outcome/README.md; flow UF-OUT-001; BDD BDD-OUT-001, BDD-OUT-002, BDD-OUT-003, BDD-OUT-004; rules BR-OUT-001, BR-OUT-002.
@@ -82,7 +84,7 @@ Acceptance setiap task di bawah menunjukkan hasil teramati dan batas kegagalanny
 
 ### TASK-OUT-002 — mencatat umpan balik atas hasil terukur
 
-**Metadata.** US-OUT-002; P0; 3 poin relatif; Backend Engineer; NOT_STARTED; usulan sprint P5-02; target branch feat/fg24-task-out-002-record-feedback-on-measured-outc.
+**Metadata.** US-OUT-002; P0; 3 poin relatif; Backend Engineer; IN_REVIEW; usulan sprint P5-02; target branch feat/fg24-task-out-002-record-feedback-on-measured-outc.
 **Tujuan/nilai bisnis.** mencatat umpan balik atas hasil terukur; umpan balik terhubung ke jendela ukur, hasil, dan tindakan asal.
 **Dependensi.** FG-23; contract-only edges FG-17 metric snapshot.
 **Spesifikasi terkait.** 04-features/FG-24-outcome/USER-FLOWS.md; flow UF-OUT-002; BDD BDD-OUT-005, BDD-OUT-006; rules BR-OUT-001, BR-OUT-002.
