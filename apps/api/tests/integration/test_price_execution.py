@@ -8,10 +8,15 @@ from sqlalchemy.ext.asyncio import AsyncSession
 from oxii.core.config import AppEnv, get_settings
 from oxii.core.database import create_engine
 from oxii.core.errors import ForbiddenError
+from oxii.core.security import hash_password
+from oxii.modules.accounts.models import User
 from oxii.modules.actions.approve import Approve
 from oxii.modules.actions.cancel import Cancel
 from oxii.modules.actions.policy import SetPolicy
 from oxii.modules.actions.propose import Propose
+from oxii.modules.approvals.decision import ApproveDecision
+from oxii.modules.approvals.reauth import Reauthenticate
+from oxii.modules.audit.models import AuditLog
 from oxii.modules.execution.execute import Execute
 from oxii.modules.execution.retry import Retry
 from oxii.modules.foundation.models import Product, ProductPrice
@@ -153,7 +158,44 @@ async def test_verified_user_can_execute_only_an_independent_proposal(shop_facto
             )
             assert cancelled["status"] == "cancelled"
             action = independent["action_id"]
-            await shop.run("USER", Approve, action_id=action, expected_version=1)
+            with pytest.raises(ForbiddenError):
+                await shop.run("USER", Approve, action_id=action, expected_version=1)
+            with pytest.raises(ForbiddenError):
+                await shop.run("USER", ApproveDecision, action_id=action, expected_version=1)
+            user = await db.get(User, actor.user_id)
+            assert user is not None
+            password = str(uuid4())
+            user.password_hash = hash_password(password)
+            await db.flush()
+            auth_key = str(uuid4())
+            grant = await shop.run("USER", Reauthenticate, key=auth_key, password=password)
+            assert grant == await shop.run("USER", Reauthenticate, key=auth_key, password=password)
+            receipts = await Context(db, actor, now).find("receipt", operation="Reauthenticate")
+            assert len(receipts) == 1
+            assert grant["reauth_token"] not in str(receipts)
+            assert password not in str(receipts)
+            await shop.run(
+                "USER",
+                ApproveDecision,
+                action_id=action,
+                expected_version=1,
+                reviewed_sha256=(
+                    await Context(db, actor, now).get("action_proposal", UUID(action))
+                )["payload_sha256"],
+                reauth_token=grant["reauth_token"],
+            )
+            details = (
+                await db.scalars(
+                    select(AuditLog.details).where(
+                        AuditLog.tenant_id == actor.tenant_id,
+                        AuditLog.user_id == actor.user_id,
+                        AuditLog.action == "ApproveDecision",
+                    )
+                )
+            ).one()
+            assert details and details["event"] == "approval.approved.v1"
+            assert details["version"] == 1 and details["correlation_id"]
+            assert grant["reauth_token"] not in str(details)
             key = str(uuid4())
             from unittest.mock import AsyncMock
 

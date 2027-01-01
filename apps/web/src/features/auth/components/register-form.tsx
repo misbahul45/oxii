@@ -1,7 +1,7 @@
 'use client'
 
 import { zodResolver } from '@hookform/resolvers/zod'
-import { AlertCircle, Eye, EyeOff, Loader2, MailCheck } from 'lucide-react'
+import { AlertCircle, Eye, EyeOff, LockKeyhole, Mail, Loader2, MailCheck } from 'lucide-react'
 import { useState } from 'react'
 import { useForm } from 'react-hook-form'
 
@@ -89,18 +89,24 @@ export function RegisterForm() {
 
       <div className="space-y-2">
         <Label htmlFor="register-email">Email</Label>
-        <Input
-          id="register-email"
-          type="email"
-          autoComplete="email"
-          inputMode="email"
-          placeholder="nama@perusahaan.id"
-          className={authStyles.field}
-          aria-invalid={errors.email ? 'true' : 'false'}
-          aria-describedby={errors.email ? 'register-email-error' : undefined}
-          disabled={pending}
-          {...register('email')}
-        />
+        <div className="relative">
+          <Mail
+            aria-hidden="true"
+            className="pointer-events-none absolute top-1/2 left-4 size-4 -translate-y-1/2 text-muted-foreground"
+          />
+          <Input
+            id="register-email"
+            type="email"
+            autoComplete="email"
+            inputMode="email"
+            placeholder="nama@perusahaan.id"
+            className={cn(authStyles.field, 'pl-11')}
+            aria-invalid={errors.email ? 'true' : 'false'}
+            aria-describedby={errors.email ? 'register-email-error' : undefined}
+            disabled={pending}
+            {...register('email')}
+          />
+        </div>
         {errors.email ? (
           <p id="register-email-error" role="alert" className={authStyles.fieldError}>
             {errors.email.message}
@@ -111,12 +117,16 @@ export function RegisterForm() {
       <div className="space-y-2">
         <Label htmlFor="register-password">Sandi</Label>
         <div className="relative">
+          <LockKeyhole
+            aria-hidden="true"
+            className="pointer-events-none absolute top-1/2 left-4 size-4 -translate-y-1/2 text-muted-foreground"
+          />
           <Input
             id="register-password"
             type={showPassword ? 'text' : 'password'}
             autoComplete="new-password"
             placeholder="Buat sandi yang kuat"
-            className={cn(authStyles.field, 'pr-10')}
+            className={cn(authStyles.field, 'pr-10 pl-11')}
             aria-invalid={errors.password ? 'true' : 'false'}
             aria-describedby="register-password-help"
             disabled={pending}
@@ -150,12 +160,16 @@ export function RegisterForm() {
       <div className="space-y-2">
         <Label htmlFor="register-password-confirmation">Ulangi sandi</Label>
         <div className="relative">
+          <LockKeyhole
+            aria-hidden="true"
+            className="pointer-events-none absolute top-1/2 left-4 size-4 -translate-y-1/2 text-muted-foreground"
+          />
           <Input
             id="register-password-confirmation"
             type={showConfirmPassword ? 'text' : 'password'}
             autoComplete="new-password"
             placeholder="Masukkan kembali sandi Anda"
-            className={cn(authStyles.field, 'pr-10')}
+            className={cn(authStyles.field, 'pr-10 pl-11')}
             aria-invalid={errors.confirmPassword ? 'true' : 'false'}
             aria-describedby={errors.confirmPassword ? 'register-confirm-error' : undefined}
             disabled={pending}

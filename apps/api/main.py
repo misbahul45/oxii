@@ -14,9 +14,11 @@ from oxii.api.authentication_router import internal_router as internal_authentic
 from oxii.api.authentication_router import router as authentication_router
 from oxii.api.business_router import business_router
 from oxii.api.chat_router import router as chat_router
+from oxii.api.decisions_router import router as decisions_router
 from oxii.api.jobs_router import internal_router as internal_jobs_router
 from oxii.api.jobs_router import router as jobs_router
 from oxii.api.middleware import RequestContextMiddleware
+from oxii.api.onboarding_router import router as onboarding_router
 from oxii.api.plans_router import router as plans_router
 from oxii.api.settings_security_router import (
     settings_consent_router,
@@ -116,6 +118,8 @@ def create_app() -> FastAPI:
     from oxii.api.workspace_router import router as workspace_router
 
     app.include_router(workspace_router, prefix="/api/v1")
+    app.include_router(decisions_router, prefix="/api/v1")
+    app.include_router(onboarding_router, prefix="/api/v1")
     if settings.app_env in {AppEnv.DEVELOPMENT, AppEnv.TEST}:
         app.include_router(local_router, prefix="/api/v1")
     app.include_router(chat_router, prefix="/api/v1")

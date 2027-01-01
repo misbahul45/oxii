@@ -1,7 +1,7 @@
 'use client'
 
 import { zodResolver } from '@hookform/resolvers/zod'
-import { AlertCircle, Eye, EyeOff, Loader2 } from 'lucide-react'
+import { AlertCircle, Eye, EyeOff, LockKeyhole, Mail, Loader2 } from 'lucide-react'
 import Link from 'next/link'
 import { useState } from 'react'
 import { useForm } from 'react-hook-form'
@@ -53,18 +53,24 @@ export function LoginForm({ nextPath }: { nextPath: string }) {
 
       <div className="space-y-2">
         <Label htmlFor="email">Email</Label>
-        <Input
-          id="email"
-          type="email"
-          autoComplete="email"
-          inputMode="email"
-          placeholder="nama@perusahaan.id"
-          className={authStyles.field}
-          aria-invalid={errors.email ? 'true' : 'false'}
-          aria-describedby={errors.email ? 'email-error' : undefined}
-          disabled={!hydrated || pending}
-          {...register('email')}
-        />
+        <div className="relative">
+          <Mail
+            aria-hidden="true"
+            className="pointer-events-none absolute top-1/2 left-4 size-4 -translate-y-1/2 text-muted-foreground"
+          />
+          <Input
+            id="email"
+            type="email"
+            autoComplete="email"
+            inputMode="email"
+            placeholder="nama@perusahaan.id"
+            className={cn(authStyles.field, 'pl-11')}
+            aria-invalid={errors.email ? 'true' : 'false'}
+            aria-describedby={errors.email ? 'email-error' : undefined}
+            disabled={!hydrated || pending}
+            {...register('email')}
+          />
+        </div>
         {errors.email ? (
           <p id="email-error" role="alert" className={authStyles.fieldError}>
             {errors.email.message}
@@ -84,12 +90,16 @@ export function LoginForm({ nextPath }: { nextPath: string }) {
         </div>
 
         <div className="relative">
+          <LockKeyhole
+            aria-hidden="true"
+            className="pointer-events-none absolute top-1/2 left-4 size-4 -translate-y-1/2 text-muted-foreground"
+          />
           <Input
             id="password"
             type={showPassword ? 'text' : 'password'}
             autoComplete="current-password"
             placeholder="Masukkan sandi Anda"
-            className={cn(authStyles.field, 'pr-10')}
+            className={cn(authStyles.field, 'pr-10 pl-11')}
             aria-invalid={errors.password ? 'true' : 'false'}
             aria-describedby={errors.password ? 'password-error' : undefined}
             disabled={!hydrated || pending}

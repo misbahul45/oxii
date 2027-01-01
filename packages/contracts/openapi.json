@@ -66,6 +66,24 @@
         "title": "AcknowledgeInput",
         "type": "object"
       },
+      "ActivatePolicyInput": {
+        "properties": {
+          "expected_version": {
+            "title": "Expected Version",
+            "type": "integer"
+          },
+          "workspace_slug": {
+            "title": "Workspace Slug",
+            "type": "string"
+          }
+        },
+        "required": [
+          "workspace_slug",
+          "expected_version"
+        ],
+        "title": "ActivatePolicyInput",
+        "type": "object"
+      },
       "Answer": {
         "additionalProperties": false,
         "properties": {
@@ -117,7 +135,7 @@
         "title": "ApprovalEdit",
         "type": "object"
       },
-      "Approve": {
+      "ApproveDecision": {
         "additionalProperties": false,
         "properties": {
           "action_id": {
@@ -125,9 +143,56 @@
             "title": "Action Id",
             "type": "string"
           },
+          "decision": {
+            "default": "approved",
+            "enum": [
+              "approved",
+              "rejected"
+            ],
+            "title": "Decision",
+            "type": "string"
+          },
           "expected_version": {
             "title": "Expected Version",
             "type": "integer"
+          },
+          "reauth_token": {
+            "anyOf": [
+              {
+                "maxLength": 512,
+                "minLength": 1,
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Reauth Token"
+          },
+          "rejection_reason": {
+            "anyOf": [
+              {
+                "maxLength": 1000,
+                "minLength": 1,
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Rejection Reason"
+          },
+          "reviewed_sha256": {
+            "anyOf": [
+              {
+                "pattern": "^[a-f0-9]{64}$",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Reviewed Sha256"
           },
           "ttl_seconds": {
             "default": 3600,
@@ -148,7 +213,7 @@
           "action_id",
           "expected_version"
         ],
-        "title": "Approve",
+        "title": "ApproveDecision",
         "type": "object"
       },
       "ArchiveInput": {
@@ -2354,6 +2419,104 @@
         "title": "MeResponse",
         "type": "object"
       },
+      "OnboardingConfirmationRequest": {
+        "additionalProperties": false,
+        "properties": {
+          "business_category": {
+            "title": "Business Category",
+            "type": "string"
+          },
+          "expected_version": {
+            "minimum": 1,
+            "title": "Expected Version",
+            "type": "integer"
+          },
+          "target_monthly_revenue": {
+            "title": "Target Monthly Revenue",
+            "type": "string"
+          }
+        },
+        "required": [
+          "expected_version",
+          "business_category",
+          "target_monthly_revenue"
+        ],
+        "title": "OnboardingConfirmationRequest",
+        "type": "object"
+      },
+      "OnboardingData": {
+        "properties": {
+          "profile": {
+            "$ref": "#/components/schemas/BusinessProfileData"
+          },
+          "status": {
+            "enum": [
+              "draft",
+              "confirmed"
+            ],
+            "title": "Status",
+            "type": "string"
+          }
+        },
+        "required": [
+          "status",
+          "profile"
+        ],
+        "title": "OnboardingData",
+        "type": "object"
+      },
+      "OnboardingProfileRequest": {
+        "additionalProperties": false,
+        "properties": {
+          "business_category": {
+            "title": "Business Category",
+            "type": "string"
+          },
+          "business_name": {
+            "title": "Business Name",
+            "type": "string"
+          },
+          "expected_version": {
+            "minimum": 1,
+            "title": "Expected Version",
+            "type": "integer"
+          },
+          "location": {
+            "title": "Location",
+            "type": "string"
+          },
+          "target_monthly_revenue": {
+            "title": "Target Monthly Revenue",
+            "type": "string"
+          }
+        },
+        "required": [
+          "expected_version",
+          "business_name",
+          "business_category",
+          "location",
+          "target_monthly_revenue"
+        ],
+        "title": "OnboardingProfileRequest",
+        "type": "object"
+      },
+      "OnboardingResponse": {
+        "properties": {
+          "data": {
+            "$ref": "#/components/schemas/OnboardingData"
+          },
+          "request_id": {
+            "title": "Request Id",
+            "type": "string"
+          }
+        },
+        "required": [
+          "data",
+          "request_id"
+        ],
+        "title": "OnboardingResponse",
+        "type": "object"
+      },
       "OwnershipConflictItem": {
         "properties": {
           "candidate_tenant_ids": {
@@ -3170,6 +3333,57 @@
         "title": "Rating",
         "type": "object"
       },
+      "ReadNotice": {
+        "additionalProperties": false,
+        "properties": {
+          "notice_id": {
+            "format": "uuid",
+            "title": "Notice Id",
+            "type": "string"
+          },
+          "version": {
+            "minimum": 1,
+            "title": "Version",
+            "type": "integer"
+          },
+          "workspace_slug": {
+            "maxLength": 100,
+            "minLength": 1,
+            "title": "Workspace Slug",
+            "type": "string"
+          }
+        },
+        "required": [
+          "workspace_slug",
+          "notice_id",
+          "version"
+        ],
+        "title": "ReadNotice",
+        "type": "object"
+      },
+      "Reauthenticate": {
+        "additionalProperties": false,
+        "properties": {
+          "password": {
+            "maxLength": 256,
+            "minLength": 1,
+            "title": "Password",
+            "type": "string"
+          },
+          "workspace_slug": {
+            "maxLength": 100,
+            "minLength": 1,
+            "title": "Workspace Slug",
+            "type": "string"
+          }
+        },
+        "required": [
+          "workspace_slug",
+          "password"
+        ],
+        "title": "Reauthenticate",
+        "type": "object"
+      },
       "RegistrationData": {
         "properties": {
           "status": {
@@ -3445,6 +3659,34 @@
         "title": "ReviewSignal",
         "type": "object"
       },
+      "RevisionInput": {
+        "additionalProperties": false,
+        "properties": {
+          "expected_version": {
+            "title": "Expected Version",
+            "type": "integer"
+          },
+          "reason": {
+            "maxLength": 2000,
+            "minLength": 1,
+            "title": "Reason",
+            "type": "string"
+          },
+          "workspace_slug": {
+            "maxLength": 100,
+            "minLength": 1,
+            "title": "Workspace Slug",
+            "type": "string"
+          }
+        },
+        "required": [
+          "workspace_slug",
+          "expected_version",
+          "reason"
+        ],
+        "title": "RevisionInput",
+        "type": "object"
+      },
       "RevokeAiConsentRequest": {
         "additionalProperties": false,
         "properties": {
@@ -3695,6 +3937,42 @@
           "current"
         ],
         "title": "SessionSummary",
+        "type": "object"
+      },
+      "SetNoticePreferences": {
+        "additionalProperties": false,
+        "properties": {
+          "categories": {
+            "items": {
+              "enum": [
+                "actions",
+                "knowledge",
+                "signals"
+              ],
+              "type": "string"
+            },
+            "maxItems": 3,
+            "title": "Categories",
+            "type": "array"
+          },
+          "version": {
+            "minimum": 0,
+            "title": "Version",
+            "type": "integer"
+          },
+          "workspace_slug": {
+            "maxLength": 100,
+            "minLength": 1,
+            "title": "Workspace Slug",
+            "type": "string"
+          }
+        },
+        "required": [
+          "workspace_slug",
+          "categories",
+          "version"
+        ],
+        "title": "SetNoticePreferences",
         "type": "object"
       },
       "SetPolicy": {
@@ -5717,7 +5995,7 @@
           "content": {
             "application/json": {
               "schema": {
-                "$ref": "#/components/schemas/Approve"
+                "$ref": "#/components/schemas/ApproveDecision"
               }
             }
           },
@@ -5757,6 +6035,77 @@
         "summary": "Approve",
         "tags": [
           "workspace"
+        ]
+      }
+    },
+    "/api/v1/approvals/{approval_id}/revision": {
+      "post": {
+        "operationId": "revise_api_v1_approvals__approval_id__revision_post",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "approval_id",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "title": "Approval Id",
+              "type": "string"
+            }
+          },
+          {
+            "in": "header",
+            "name": "Idempotency-Key",
+            "required": true,
+            "schema": {
+              "title": "Idempotency-Key",
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/RevisionInput"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Response"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "401": {
+            "description": "Sign in with a live session"
+          },
+          "403": {
+            "description": "Workspace or object access denied"
+          },
+          "409": {
+            "description": "Stale evidence, invalid transition or idempotency conflict"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Revise",
+        "tags": [
+          "decisions"
         ]
       }
     },
@@ -6246,6 +6595,128 @@
         ]
       }
     },
+    "/api/v1/automation/policies": {
+      "get": {
+        "operationId": "list_policies_api_v1_automation_policies_get",
+        "parameters": [
+          {
+            "in": "query",
+            "name": "workspace_slug",
+            "required": true,
+            "schema": {
+              "title": "Workspace Slug",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Response"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "401": {
+            "description": "Sign in with a live session"
+          },
+          "403": {
+            "description": "Workspace or object access denied"
+          },
+          "409": {
+            "description": "Stale evidence, invalid transition or idempotency conflict"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "List Policies",
+        "tags": [
+          "decisions"
+        ]
+      }
+    },
+    "/api/v1/automation/policies/{policy_id}/activate": {
+      "post": {
+        "operationId": "activate_policy_api_v1_automation_policies__policy_id__activate_post",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "policy_id",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "title": "Policy Id",
+              "type": "string"
+            }
+          },
+          {
+            "in": "header",
+            "name": "Idempotency-Key",
+            "required": true,
+            "schema": {
+              "title": "Idempotency-Key",
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ActivatePolicyInput"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Response"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "401": {
+            "description": "Sign in with a live session"
+          },
+          "403": {
+            "description": "Workspace or object access denied"
+          },
+          "409": {
+            "description": "Stale evidence, invalid transition or idempotency conflict"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Activate Policy",
+        "tags": [
+          "decisions"
+        ]
+      }
+    },
     "/api/v1/business": {
       "get": {
         "operationId": "get_business_api_v1_business_get",
@@ -6551,6 +7022,179 @@
         "summary": "Respond",
         "tags": [
           "copilot"
+        ]
+      }
+    },
+    "/api/v1/decisions/proposals": {
+      "get": {
+        "operationId": "list_proposals_api_v1_decisions_proposals_get",
+        "parameters": [
+          {
+            "in": "query",
+            "name": "workspace_slug",
+            "required": true,
+            "schema": {
+              "title": "Workspace Slug",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Response"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "401": {
+            "description": "Sign in with a live session"
+          },
+          "403": {
+            "description": "Workspace or object access denied"
+          },
+          "409": {
+            "description": "Stale evidence, invalid transition or idempotency conflict"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "List Proposals",
+        "tags": [
+          "decisions"
+        ]
+      }
+    },
+    "/api/v1/decisions/reauth": {
+      "post": {
+        "operationId": "reauthenticate_api_v1_decisions_reauth_post",
+        "parameters": [
+          {
+            "in": "header",
+            "name": "Idempotency-Key",
+            "required": true,
+            "schema": {
+              "title": "Idempotency-Key",
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/Reauthenticate"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Response"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "401": {
+            "description": "Sign in with a live session"
+          },
+          "403": {
+            "description": "Workspace or object access denied"
+          },
+          "409": {
+            "description": "Stale evidence, invalid transition or idempotency conflict"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Reauthenticate",
+        "tags": [
+          "decisions"
+        ]
+      }
+    },
+    "/api/v1/decisions/requests": {
+      "post": {
+        "operationId": "decide_api_v1_decisions_requests_post",
+        "parameters": [
+          {
+            "in": "header",
+            "name": "Idempotency-Key",
+            "required": true,
+            "schema": {
+              "title": "Idempotency-Key",
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ApproveDecision"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Response"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "401": {
+            "description": "Sign in with a live session"
+          },
+          "403": {
+            "description": "Workspace or object access denied"
+          },
+          "409": {
+            "description": "Stale evidence, invalid transition or idempotency conflict"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Decide",
+        "tags": [
+          "decisions"
         ]
       }
     },
@@ -7848,6 +8492,302 @@
         "summary": "Revoke",
         "tags": [
           "workspace"
+        ]
+      }
+    },
+    "/api/v1/notifications": {
+      "get": {
+        "operationId": "list_notifications_api_v1_notifications_get",
+        "parameters": [
+          {
+            "in": "query",
+            "name": "workspace_slug",
+            "required": true,
+            "schema": {
+              "title": "Workspace Slug",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Response"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "401": {
+            "description": "Sign in with a live session"
+          },
+          "403": {
+            "description": "Workspace or object access denied"
+          },
+          "409": {
+            "description": "Stale evidence, invalid transition or idempotency conflict"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "List Notifications",
+        "tags": [
+          "workspace"
+        ]
+      }
+    },
+    "/api/v1/notifications/preferences": {
+      "post": {
+        "operationId": "save_notification_preferences_api_v1_notifications_preferences_post",
+        "parameters": [
+          {
+            "in": "header",
+            "name": "Idempotency-Key",
+            "required": true,
+            "schema": {
+              "title": "Idempotency-Key",
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/SetNoticePreferences"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Response"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "401": {
+            "description": "Sign in with a live session"
+          },
+          "403": {
+            "description": "Workspace or object access denied"
+          },
+          "409": {
+            "description": "Stale evidence, invalid transition or idempotency conflict"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Save Notification Preferences",
+        "tags": [
+          "workspace"
+        ]
+      }
+    },
+    "/api/v1/notifications/requests": {
+      "post": {
+        "operationId": "mark_notification_api_v1_notifications_requests_post",
+        "parameters": [
+          {
+            "in": "header",
+            "name": "Idempotency-Key",
+            "required": true,
+            "schema": {
+              "title": "Idempotency-Key",
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ReadNotice"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Response"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "401": {
+            "description": "Sign in with a live session"
+          },
+          "403": {
+            "description": "Workspace or object access denied"
+          },
+          "409": {
+            "description": "Stale evidence, invalid transition or idempotency conflict"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Mark Notification",
+        "tags": [
+          "workspace"
+        ]
+      }
+    },
+    "/api/v1/onboarding/profile": {
+      "get": {
+        "operationId": "get_onboarding_profile_api_v1_onboarding_profile_get",
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/OnboardingResponse"
+                }
+              }
+            },
+            "description": "Successful Response"
+          }
+        },
+        "summary": "Get Onboarding Profile",
+        "tags": [
+          "onboarding"
+        ]
+      },
+      "post": {
+        "operationId": "save_onboarding_profile_api_v1_onboarding_profile_post",
+        "parameters": [
+          {
+            "in": "header",
+            "name": "Idempotency-Key",
+            "required": true,
+            "schema": {
+              "title": "Idempotency-Key",
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/OnboardingProfileRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/OnboardingResponse"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Save Onboarding Profile",
+        "tags": [
+          "onboarding"
+        ]
+      }
+    },
+    "/api/v1/onboarding/requests": {
+      "post": {
+        "operationId": "confirm_onboarding_api_v1_onboarding_requests_post",
+        "parameters": [
+          {
+            "in": "header",
+            "name": "Idempotency-Key",
+            "required": true,
+            "schema": {
+              "title": "Idempotency-Key",
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/OnboardingConfirmationRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/OnboardingResponse"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Confirm Onboarding",
+        "tags": [
+          "onboarding"
         ]
       }
     },

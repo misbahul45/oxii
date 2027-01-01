@@ -20,7 +20,7 @@
     "feature": "FG-02",
     "api": "POST /api/v1/authentication/requests",
     "event": "EVT-AUT-001",
-    "status": "PROPOSED",
+    "status": "IN_REVIEW",
     "bdd": [
       "BDD-AUT-001",
       "BDD-AUT-002",
@@ -42,7 +42,7 @@
     "feature": "FG-03",
     "api": "POST /api/v1/onboarding/requests",
     "event": "EVT-ONB-001",
-    "status": "PROPOSED",
+    "status": "IN_REVIEW",
     "bdd": [
       "BDD-ONB-001",
       "BDD-ONB-002",
@@ -361,7 +361,7 @@
     "feature": "FG-22",
     "api": "POST /api/v1/approval/requests",
     "event": "EVT-APR-001",
-    "status": "PROPOSED",
+    "status": "IN_REVIEW",
     "bdd": [
       "BDD-APR-005",
       "BDD-APR-001",
@@ -558,7 +558,7 @@
     "feature": "FG-34",
     "api": "POST /api/v1/automation-policy/requests",
     "event": "EVT-POL-001",
-    "status": "PROPOSED",
+    "status": "IN_REVIEW",
     "bdd": [
       "BDD-POL-001",
       "BDD-POL-002",
@@ -574,7 +574,7 @@
     "feature": "FG-35",
     "api": "POST /api/v1/notifications/requests",
     "event": "EVT-NTF-001",
-    "status": "PROPOSED",
+    "status": "IN_REVIEW",
     "bdd": [
       "BDD-NTF-001",
       "BDD-NTF-002",
@@ -590,7 +590,7 @@
     "feature": "FG-36",
     "api": "POST /api/v1/settings-security/requests",
     "event": "EVT-SEC-001",
-    "status": "PROPOSED",
+    "status": "IN_REVIEW",
     "bdd": [
       "BDD-SEC-001",
       "BDD-SEC-002",
@@ -666,7 +666,7 @@
     "feature": "FG-02",
     "api": "POST /api/v1/auth/password/reset",
     "event": "EVT-AUT-002",
-    "status": "PROPOSED",
+    "status": "IN_REVIEW",
     "bdd": [
       "BDD-AUT-005",
       "BDD-AUT-006"
@@ -678,7 +678,7 @@
     "feature": "FG-03",
     "api": "POST /api/v1/onboarding/profile",
     "event": "EVT-ONB-002",
-    "status": "PROPOSED",
+    "status": "IN_REVIEW",
     "bdd": [
       "BDD-ONB-005",
       "BDD-ONB-006"
@@ -910,7 +910,7 @@
     "feature": "FG-22",
     "api": "POST /api/v1/approvals/{approval_id}/revision",
     "event": "EVT-APR-002",
-    "status": "PROPOSED",
+    "status": "IN_REVIEW",
     "bdd": [
       "BDD-APR-006",
       "BDD-APR-007"
@@ -1056,7 +1056,7 @@
     "feature": "FG-34",
     "api": "POST /api/v1/automation/policies/{policy_id}/activate",
     "event": "EVT-POL-002",
-    "status": "PROPOSED",
+    "status": "IN_REVIEW",
     "bdd": [
       "BDD-POL-005",
       "BDD-POL-006"
@@ -1068,7 +1068,7 @@
     "feature": "FG-35",
     "api": "POST /api/v1/notifications/preferences",
     "event": "EVT-NTF-002",
-    "status": "PROPOSED",
+    "status": "IN_REVIEW",
     "bdd": [
       "BDD-NTF-005",
       "BDD-NTF-006"
@@ -1080,7 +1080,7 @@
     "feature": "FG-36",
     "api": "POST /api/v1/settings/consent/revoke",
     "event": "EVT-SEC-002",
-    "status": "PROPOSED",
+    "status": "IN_REVIEW",
     "bdd": [
       "BDD-SEC-005",
       "BDD-SEC-006"
@@ -1128,7 +1128,7 @@
     "feature": "FG-02",
     "api": "POST /api/v1/auth/email/verify",
     "event": "EVT-AUT-003",
-    "status": "PROPOSED",
+    "status": "IN_REVIEW",
     "bdd": [
       "BDD-AUT-007",
       "BDD-AUT-008"
@@ -1140,7 +1140,7 @@
     "feature": "FG-02",
     "api": "POST /api/v1/auth/sessions/revoke",
     "event": "EVT-AUT-004",
-    "status": "PROPOSED",
+    "status": "IN_REVIEW",
     "bdd": [
       "BDD-AUT-009",
       "BDD-AUT-010"
@@ -1152,7 +1152,7 @@
     "feature": "FG-02",
     "api": "POST /api/v1/auth/account/deactivate",
     "event": "EVT-AUT-005",
-    "status": "PROPOSED",
+    "status": "IN_REVIEW",
     "bdd": [
       "BDD-AUT-011",
       "BDD-AUT-012"
@@ -1224,7 +1224,7 @@
     "feature": "FG-02",
     "api": "POST /api/v1/auth/login",
     "event": "EVT-AUT-006",
-    "status": "EXISTING_API_PROPOSED_EVENT",
+    "status": "IN_REVIEW",
     "bdd": [
       "BDD-AUT-013",
       "BDD-AUT-014",
@@ -1257,7 +1257,7 @@
     "feature": "FG-04",
     "api": "POST /api/v1/business",
     "event": "EVT-BIZ-001",
-    "status": "PROPOSED",
+    "status": "IN_REVIEW",
     "bdd": [
       "BDD-BIZ-001"
     ]
@@ -1267,7 +1267,7 @@
     "feature": "FG-04",
     "api": "POST /api/v1/profile",
     "event": "EVT-PRF-001",
-    "status": "PROPOSED",
+    "status": "IN_REVIEW",
     "bdd": [
       "BDD-PRF-001"
     ]
@@ -1277,7 +1277,7 @@
     "feature": "FG-04",
     "api": "POST /api/v1/isolation",
     "event": "EVT-ISO-001",
-    "status": "PROPOSED",
+    "status": "IN_REVIEW",
     "bdd": [
       "BDD-ISO-001"
     ]

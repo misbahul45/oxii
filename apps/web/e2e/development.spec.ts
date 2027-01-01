@@ -178,6 +178,38 @@ test('publishes and searches active knowledge', async ({ page }) => {
     .toBe(0)
 })
 
+test('D1 notification delivery, readback and category preferences', async ({ page }) => {
+  test.setTimeout(90000)
+  await publishEvidence(page, true)
+  await page.getByRole('link', { name: 'Buka pemberitahuan' }).click()
+  await expect(page.getByRole('heading', { name: 'Pemberitahuan', exact: true })).toBeVisible()
+  const first = page.getByRole('button', { name: /Tandai dibaca.*Pengetahuan baru/ }).first()
+  await expect(first).toBeVisible()
+  const saved = page.waitForResponse(
+    (response) =>
+      response.url().endsWith('/bff/notifications') && response.request().method() === 'POST',
+  )
+  await first.click()
+  expect((await saved).ok()).toBe(true)
+  await expect(page.getByRole('link', { name: /Pengetahuan baru/ }).first()).toBeVisible()
+  const toggle = page.getByRole('switch', { name: 'Sinyal usaha' })
+  const original = await toggle.isChecked()
+  await toggle.click()
+  await expect(toggle).toBeChecked({ checked: !original })
+  await page.reload()
+  await expect(toggle).toBeChecked({ checked: !original })
+  await toggle.click()
+  await expect(toggle).toBeChecked({ checked: original })
+  await page.setViewportSize({ width: 390, height: 844 })
+  await expect
+    .poll(() =>
+      page.evaluate(
+        () => document.documentElement.scrollWidth - document.documentElement.clientWidth,
+      ),
+    )
+    .toBe(0)
+})
+
 test('publishes an uploaded text file with server-generated chunks', async ({ page }) => {
   await signInLab(page)
   await page.goto('/knowledge')

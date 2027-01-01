@@ -70,7 +70,7 @@ type BffCalls = {
 async function signIn(page: Page): Promise<void> {
   await page.goto('/login')
   await page.getByLabel('Email').fill(credential('OXII_DEMO_EMAIL'))
-  await page.getByLabel('Sandi').fill(credential('OXII_DEMO_PASSWORD'))
+  await page.getByLabel('Sandi', { exact: true }).fill(credential('OXII_DEMO_PASSWORD'))
   await page.getByRole('button', { name: 'Masuk', exact: true }).click()
   await expect(page).toHaveURL(/\/dashboard/, { timeout: 20000 })
 }

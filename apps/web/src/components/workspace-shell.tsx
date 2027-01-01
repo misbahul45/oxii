@@ -43,7 +43,14 @@ import { canAccessWorkspaceLibrary } from '@/lib/workspace-access'
 type Section = { title: string; icon: LucideIcon; links: [string, string][] }
 
 const sections: Section[] = [
-  { title: 'Beranda', icon: House, links: [['Ringkasan', '/dashboard']] },
+  {
+    title: 'Beranda',
+    icon: House,
+    links: [
+      ['Ringkasan', '/dashboard'],
+      ['Pemberitahuan', '/notifications'],
+    ],
+  },
   {
     title: 'Copilot',
     icon: Sparkles,
@@ -70,6 +77,7 @@ const sections: Section[] = [
     icon: ListChecks,
     links: [
       ['Pusat tindakan', '/action-center'],
+      ['Persetujuan', '/decisions'],
       ['Eksekusi', '/execution'],
     ],
   },
@@ -87,6 +95,8 @@ const sections: Section[] = [
     links: [
       ['Preferensi', '/personalization'],
       ['Ruang usaha', '/workspace'],
+      ['Profil usaha', '/onboarding'],
+      ['Kebijakan', '/policy'],
       ['Langganan', '/billing'],
       ['Pengaturan akun', '/settings'],
       ['Keamanan', '/account/security'],
@@ -115,7 +125,7 @@ function Navigation({
   return (
     <nav
       aria-label="Navigasi utama"
-      className="oxii-navigation flex h-full flex-col bg-sidebar px-4 pb-5 text-sm text-sidebar-foreground [&_svg]:shrink-0 [&_svg]:stroke-[1.65]"
+      className="oxii-navigation flex h-full flex-col overflow-y-auto bg-sidebar px-4 pb-5 text-sm text-sidebar-foreground [&_svg]:shrink-0 [&_svg]:stroke-[1.65]"
     >
       <Link
         href="/dashboard"
@@ -133,7 +143,7 @@ function Navigation({
           />
         </span>
       </Link>
-      <div className="min-h-0 flex-1 overflow-y-auto pt-2">
+      <div className="flex-1 pt-2">
         {items.map(({ title, icon: Icon, links }) => {
           const open = expanded === title
           return (
@@ -268,7 +278,7 @@ function WorkspaceFrame({ children, pathname }: { children: ReactNode; pathname:
             <ListChecks size={18} />
             Tindakan
           </Link>
-          <Link href="/proactive-intelligence" aria-label="Sinyal usaha" className="p-1">
+          <Link href="/notifications" aria-label="Buka pemberitahuan" className="p-1">
             <Bell size={19} />
           </Link>
           <Link href="/copilot" aria-label="Buka Copilot" className="p-1">

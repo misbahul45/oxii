@@ -21,6 +21,7 @@ from oxii.modules.auth.idempotency import normalize_key
 from oxii.modules.foundation.models import Product, ProductPrice
 from oxii.modules.jobs.models import Job
 from oxii.modules.jobs.repository import create_event
+from oxii.modules.notice_delivery import deliver
 from oxii.modules.workspace.models import WorkspaceRecord
 from oxii.modules.workspace.repository import resolve_workspace
 from oxii.modules.workspaces.business_repository import BusinessOwnershipRepository
@@ -185,6 +186,12 @@ class WorkspaceInput(BaseModel):
 
 
 class Command(WorkspaceInput, ABC):
+    def receipt_digest(self, actor: Identity) -> str:
+        return sha256(self.model_dump_json().encode()).hexdigest()
+
+    def response_data(self, ctx: Context, result: Data) -> Data:
+        return result
+
     @abstractmethod
     async def apply(self, ctx: Context) -> Data: ...
 
@@ -253,11 +260,12 @@ async def perform(
     command: Command,
     key: str,
     *,
+    correlation_id: str | None = None,
     embedder: "EmbeddingProvider | None" = None,
 ) -> Data:
     receipt_id = uuid5(actor.user_id, normalize_key(key))
     operation = type(command).__name__
-    digest = sha256(command.model_dump_json().encode()).hexdigest()
+    digest = command.receipt_digest(actor)
     ctx = await _session_context(db, actor, command.workspace_slug)
     current = ctx.actor
     if isinstance(command, BusinessCommand):
@@ -273,7 +281,7 @@ async def perform(
             raise IdempotencyConflictError()
         result: Data = receipt["result"]
         await command.validate_replay(authorized, result)
-        return result
+        return command.response_data(authorized, result)
     if embedder is not None and isinstance(command, VectorIndexedCommand):
         result = await command.apply_with_vectors(authorized, embedder=embedder)
     else:
@@ -281,11 +289,21 @@ async def perform(
     await db.flush()
     if (await resolve_workspace(db, actor, command.workspace_slug)).membership_role != current.role:
         raise ForbiddenError()
+    await deliver(authorized, operation, receipt_id)
     await ctx.put(
         "receipt",
         receipt_id,
         {"operation": operation, "digest": digest, "role": current.role, "result": result},
     )
+    event = {
+        "SetPolicy": "automation_policy.active.v1",
+        "ActivatePolicy": "automation.policy_activated.v1",
+        "RequestRevision": "approval.revision_requested.v1",
+        "ReadNotice": "notifications.read.v1",
+        "SetNoticePreferences": "notification.preferences_updated.v1",
+    }.get(operation)
+    if operation == "ApproveDecision":
+        event = f"approval.{result['status']}.v1"
     db.add(
         AuditLog(
             tenant_id=current.tenant_id,
@@ -293,7 +311,14 @@ async def perform(
             action=operation,
             resource_type="workspace_operation",
             resource_id=str(receipt_id),
+            details={
+                "event": event,
+                "version": result.get("proposal_version", result.get("version")),
+                "correlation_id": correlation_id or str(receipt_id),
+            }
+            if event
+            else None,
         )
     )
     await db.flush()
-    return result
+    return command.response_data(authorized, result)

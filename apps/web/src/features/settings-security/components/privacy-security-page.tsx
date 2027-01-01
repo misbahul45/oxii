@@ -344,9 +344,8 @@ export function PrivacySecurityPage() {
                 <AlertTriangle className="size-4" aria-hidden="true" />
                 <AlertTitle>Read-only access</AlertTitle>
                 <AlertDescription>
-                  Your workspace role is{' '}
-                  <span className="font-semibold">{overview?.actor_role}</span>. Only an active
-                  workspace owner or admin can revoke or restore consent.
+                  Peran Anda saat ini <span className="font-semibold">{overview?.actor_role}</span>.
+                  Hanya pemilik bisnis terverifikasi yang dapat mengubah persetujuan.
                 </AlertDescription>
               </Alert>
             )}

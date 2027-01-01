@@ -9,7 +9,8 @@ stateDiagram-v2
     [*] --> draft
     draft --> confirmed: valid
     draft --> draft: target omzet negatif
-    confirmed --> [*]
+    confirmed --> draft: USER menyimpan perubahan profil secara manual
+    confirmed --> confirmed: konfirmasi ulang
 ```
 
-Status ini menggambarkan alur pengguna. Nilai kolom penyimpanan mengikuti kontrak tabel.
+Profil awal dari FG-04 dapat berstatus `CONFIRMED`. Penyimpanan draf eksplisit mengubah status menjadi `IN_PROGRESS`. Konfirmasi mengembalikannya ke `CONFIRMED`. Membuka halaman tidak mengubah status. Perubahan dengan versi lama ditolak.
