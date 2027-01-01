@@ -206,7 +206,8 @@ def test_verified_signup_keeps_user_role_and_resolves_one_business(
         headers={**headers, "Idempotency-Key": _key()},
         json={"token": uuid4().hex},
     )
-    assert invitation.status_code == 403
+    assert invitation.status_code == 410
+    assert "no-store" in invitation.headers["cache-control"]
     assert auth_env.client.get("/api/v1/auth/me", headers=headers).json()["data"] == user
 
 

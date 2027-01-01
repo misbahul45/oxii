@@ -103,7 +103,7 @@ class Operation:
 OperationDep = Annotated[Operation, Depends(Operation)]
 
 
-@router.get("/notifications")
+@router.get("/workspace/notifications")
 async def list_notifications(
     workspace_slug: str,
     request: Request,
@@ -115,12 +115,12 @@ async def list_notifications(
     return Response(data=data, request_id=get_request_id(request.scope))
 
 
-@router.post("/notifications/requests")
+@router.post("/workspace/notifications/requests")
 async def mark_notification(body: ReadNotice, operation: OperationDep) -> Response:
     return await operation.run(body)
 
 
-@router.post("/notifications/preferences")
+@router.post("/workspace/notifications/preferences")
 async def save_notification_preferences(
     body: SetNoticePreferences, operation: OperationDep
 ) -> Response:
@@ -262,7 +262,7 @@ async def acknowledge(alert_id: UUID, body: AcknowledgeInput, op: OperationDep) 
     return await op.run(Acknowledge.model_validate({**body.model_dump(), "alert_id": alert_id}))
 
 
-@router.post("/automation-policy/requests")
+@router.post("/workspace/automation-policy/requests")
 async def set_policy(body: SetPolicy, op: OperationDep) -> Response:
     return await op.run(body)
 
@@ -277,7 +277,7 @@ async def cancel(action_id: UUID, body: CancelInput, op: OperationDep) -> Respon
     return await op.run(Cancel.model_validate({**body.model_dump(), "action_id": action_id}))
 
 
-@router.post("/approval/requests")
+@router.post("/workspace/approval/requests")
 async def approve(body: ApproveDecision, op: OperationDep) -> Response:
     if op.actor.role == "USER":
         if body.reviewed_sha256 is None:

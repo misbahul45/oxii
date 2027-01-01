@@ -81,14 +81,14 @@ async def decide(body: ApproveDecision, op: OperationDep) -> Response:
     return await op.run(body)
 
 
-@router.post("/approvals/{approval_id}/revision")
+@router.post("/workspace/approvals/{approval_id}/revision")
 async def revise(approval_id: UUID, body: RevisionInput, op: OperationDep) -> Response:
     return await op.run(
         RequestRevision.model_validate({**body.model_dump(), "action_id": approval_id})
     )
 
 
-@router.post("/automation/policies/{policy_id}/activate")
+@router.post("/workspace/automation/policies/{policy_id}/activate")
 async def activate_policy(policy_id: UUID, body: ActivatePolicyInput, op: OperationDep) -> Response:
     return await op.run(
         ActivatePolicy.model_validate({**body.model_dump(), "policy_id": policy_id})

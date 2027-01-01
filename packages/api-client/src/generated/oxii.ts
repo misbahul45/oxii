@@ -11,6 +11,37 @@ import type {
   AxiosResponse
 } from 'axios';
 
+export interface AccessRequestBody {
+  /**
+     * @minLength 1
+     * @maxLength 500
+     */
+  reason: string;
+  ticket_id: string;
+}
+
+export interface AccessRequestData {
+  event: string;
+  grant_id: string;
+  owner_approved: boolean;
+  reason: string;
+  replayed?: boolean;
+  request_id: string;
+  status: string;
+  ticket_id: string;
+}
+
+export interface AccessReviewData {
+  event: string;
+  expires_at: string;
+  grant_id: string;
+  grant_status: string;
+  reason: string;
+  replayed?: boolean;
+  request_id: string;
+  status: 'reviewed';
+}
+
 export interface AccountDeactivateData {
   retention_days: number;
   status: 'deactivated';
@@ -19,6 +50,37 @@ export interface AccountDeactivateData {
 export interface AccountDeactivateResponse {
   data: AccountDeactivateData;
   request_id: string;
+}
+
+export interface AccountListItem {
+  created_at: string;
+  email: string;
+  email_verified_at: string | null;
+  role: string;
+  status: string;
+  tenant_slug: string;
+  user_id: string;
+}
+
+export interface AccountListData {
+  items: AccountListItem[];
+  total: number;
+}
+
+export interface AccountMutationBody {
+  /**
+     * @minLength 1
+     * @maxLength 500
+     */
+  reason: string;
+}
+
+export interface AccountMutationData {
+  event: string;
+  replayed?: boolean;
+  sessions_revoked: number;
+  status: string;
+  user_id: string;
 }
 
 export interface AcknowledgeInput {
@@ -39,6 +101,156 @@ export interface AcknowledgeInput {
 export interface ActivatePolicyInput {
   expected_version: number;
   workspace_slug: string;
+}
+
+export interface ActivatePolicyRevisionRequest {
+  /** @minimum 1 */
+  expected_version: number;
+  reason?: string | null;
+  revision_id: string;
+}
+
+export type AdjustmentBodyField = typeof AdjustmentBodyField[keyof typeof AdjustmentBodyField];
+
+
+export const AdjustmentBodyField = {
+  status: 'status',
+  period_end: 'period_end',
+} as const;
+
+export type AdjustmentTarget = typeof AdjustmentTarget[keyof typeof AdjustmentTarget];
+
+
+export const AdjustmentTarget = {
+  subscription: 'subscription',
+} as const;
+
+export interface AdjustmentBody {
+  /**
+     * @minLength 1
+     * @maxLength 500
+     */
+  expected_before: string;
+  field: AdjustmentBodyField;
+  /**
+     * @minLength 1
+     * @maxLength 500
+     */
+  new_value: string;
+  /**
+     * @minLength 1
+     * @maxLength 500
+     */
+  reason: string;
+  /**
+     * @minLength 1
+     * @maxLength 64
+     */
+  target_id: string;
+  target_type: AdjustmentTarget;
+}
+
+export interface AdjustmentData {
+  action_id: string;
+  actor_user_id: string;
+  after: string;
+  before: string;
+  event: string;
+  field: string;
+  reason: string;
+  replayed?: boolean;
+  target_id: string;
+  target_type: string;
+}
+
+export type AdjustmentListItemDetails = { [key: string]: unknown } | null;
+
+export interface AdjustmentListItem {
+  action_id: string;
+  actor_user_id: string;
+  details: AdjustmentListItemDetails;
+  occurred_at: string;
+  reason: string;
+  target_id: string | null;
+  target_type: string;
+}
+
+export interface AdjustmentListData {
+  items: AdjustmentListItem[];
+  total: number;
+}
+
+export type AdminActionListItemDetails = { [key: string]: unknown } | null;
+
+export interface AdminActionListItem {
+  action: string;
+  action_id: string;
+  actor_user_id: string;
+  details: AdminActionListItemDetails;
+  occurred_at: string;
+  reason: string;
+  request_id: string;
+  target_id: string | null;
+  target_type: string;
+}
+
+export interface AdminActionListData {
+  items: AdminActionListItem[];
+  total: number;
+}
+
+export type SupportMessageDataAuthorRole = typeof SupportMessageDataAuthorRole[keyof typeof SupportMessageDataAuthorRole];
+
+
+export const SupportMessageDataAuthorRole = {
+  USER: 'USER',
+  ADMIN: 'ADMIN',
+} as const;
+
+export interface SupportMessageData {
+  attachments: string[];
+  author_role: SupportMessageDataAuthorRole;
+  author_user_id: string;
+  body: string;
+  created_at: string;
+  message_id: string;
+}
+
+export interface AdminTicketDetailData {
+  category: string;
+  closed_at: string | null;
+  created_at: string;
+  description: string;
+  incident_code: string;
+  messages: SupportMessageData[];
+  opened_at: string | null;
+  redacted_summary: string | null;
+  request_id: string;
+  requester_user_id: string;
+  status: string;
+  subject: string;
+  tenant_id: string;
+  ticket_id: string;
+  tracking_number: string;
+  version: number;
+}
+
+export interface AdminTicketListItem {
+  category: string;
+  incident_code: string;
+  message_count: number;
+  opened_at: string | null;
+  request_id: string;
+  status: string;
+  subject: string;
+  tenant_id: string;
+  ticket_id: string;
+  tracking_number: string;
+}
+
+export interface AdminTicketListData {
+  items: AdminTicketListItem[];
+  total: number;
 }
 
 export interface Answer {
@@ -178,6 +390,32 @@ export interface ApprovalLookupResponse {
   request_id: string;
 }
 
+export type ApprovalMutationDataStatus = typeof ApprovalMutationDataStatus[keyof typeof ApprovalMutationDataStatus];
+
+
+export const ApprovalMutationDataStatus = {
+  pending: 'pending',
+  approved: 'approved',
+  rejected: 'rejected',
+  revision_requested: 'revision_requested',
+  canceled: 'canceled',
+  expired: 'expired',
+} as const;
+
+export interface ApprovalMutationData {
+  correlation_id: string;
+  decision: ApprovalDecisionData;
+  event_name: string;
+  replayed?: boolean;
+  request: ApprovalRequestData;
+  status: ApprovalMutationDataStatus;
+}
+
+export interface ApprovalMutationResponse {
+  data: ApprovalMutationData;
+  request_id: string;
+}
+
 export interface ApproveCampaignInput {
   content_reviewed: boolean;
   /** @minimum 1 */
@@ -249,6 +487,19 @@ export interface AskReturns {
   workspace_slug: string;
 }
 
+export interface AttachmentInput {
+  /**
+     * @minLength 1
+     * @maxLength 20000
+     */
+  content: string;
+  /**
+     * @minLength 1
+     * @maxLength 120
+     */
+  name: string;
+}
+
 export type PolicyVersionDataCurrency = typeof PolicyVersionDataCurrency[keyof typeof PolicyVersionDataCurrency];
 
 
@@ -317,6 +568,92 @@ export interface AutomationPolicyOverviewResponse {
   request_id: string;
 }
 
+export interface QuotaView {
+  limit: number | null;
+  metric_code: string;
+  remaining: number | null;
+  used: number;
+  window_end: string;
+  window_start: string;
+}
+
+export type SubscriptionViewStatus = typeof SubscriptionViewStatus[keyof typeof SubscriptionViewStatus];
+
+
+export const SubscriptionViewStatus = {
+  TRIALING: 'TRIALING',
+  PENDING_PAYMENT: 'PENDING_PAYMENT',
+  ACTIVE: 'ACTIVE',
+  PAST_DUE: 'PAST_DUE',
+  CANCELED: 'CANCELED',
+  EXPIRED: 'EXPIRED',
+} as const;
+
+export interface SubscriptionView {
+  created_at: string;
+  period_end: string;
+  period_start: string;
+  plan_id: string;
+  plan_version: number;
+  reason: string;
+  status: SubscriptionViewStatus;
+  subscription_id: string;
+  updated_at: string;
+  version: number;
+}
+
+export interface CalculatedRequest {
+  quota: QuotaView[];
+  status: 'calculated';
+  subscription: SubscriptionView | null;
+}
+
+export interface BillingResponseCalculatedRequest {
+  data: CalculatedRequest;
+  request_id: string;
+}
+
+export interface CheckoutPending {
+  provider: string;
+  provider_invoice_id: string;
+  status: 'PENDING';
+}
+
+export type InvoiceViewStatus = typeof InvoiceViewStatus[keyof typeof InvoiceViewStatus];
+
+
+export const InvoiceViewStatus = {
+  OPEN: 'OPEN',
+  PAID: 'PAID',
+  VOID: 'VOID',
+} as const;
+
+export interface InvoiceView {
+  amount: string;
+  currency: 'IDR';
+  invoice_id: string;
+  issued_at: string;
+  paid_at: string | null;
+  period_end: string;
+  period_start: string;
+  plan_id: string;
+  plan_version: number;
+  provider: string;
+  provider_invoice_id: string;
+  status: InvoiceViewStatus;
+  subscription_id: string;
+}
+
+export interface CheckoutResult {
+  checkout: CheckoutPending;
+  invoice: InvoiceView;
+}
+
+export interface BillingResponseCheckoutResult {
+  data: CheckoutResult;
+  request_id: string;
+}
+
 export type PlanBillingInterval = typeof PlanBillingInterval[keyof typeof PlanBillingInterval];
 
 
@@ -379,40 +716,6 @@ export interface Plan {
   trial_duration_days: number;
 }
 
-export interface QuotaView {
-  limit: number | null;
-  metric_code: string;
-  remaining: number | null;
-  used: number;
-  window_end: string;
-  window_start: string;
-}
-
-export type SubscriptionViewStatus = typeof SubscriptionViewStatus[keyof typeof SubscriptionViewStatus];
-
-
-export const SubscriptionViewStatus = {
-  TRIALING: 'TRIALING',
-  PENDING_PAYMENT: 'PENDING_PAYMENT',
-  ACTIVE: 'ACTIVE',
-  PAST_DUE: 'PAST_DUE',
-  CANCELED: 'CANCELED',
-  EXPIRED: 'EXPIRED',
-} as const;
-
-export interface SubscriptionView {
-  created_at: string;
-  period_end: string;
-  period_start: string;
-  plan_id: string;
-  plan_version: number;
-  reason: string;
-  status: SubscriptionViewStatus;
-  subscription_id: string;
-  updated_at: string;
-  version: number;
-}
-
 export interface CurrentSubscription {
   plan: Plan;
   quota: QuotaView[];
@@ -422,6 +725,124 @@ export interface CurrentSubscription {
 
 export interface BillingResponseCurrentSubscription {
   data: CurrentSubscription;
+  request_id: string;
+}
+
+export type PaymentViewStatus = typeof PaymentViewStatus[keyof typeof PaymentViewStatus];
+
+
+export const PaymentViewStatus = {
+  VERIFIED: 'VERIFIED',
+  REJECTED: 'REJECTED',
+} as const;
+
+export interface PaymentView {
+  amount: string;
+  currency: 'IDR';
+  invoice_id: string;
+  payment_id: string;
+  provider: string;
+  provider_payment_id: string;
+  recorded_at: string;
+  status: PaymentViewStatus;
+}
+
+export type InvoiceDetailStatus = typeof InvoiceDetailStatus[keyof typeof InvoiceDetailStatus];
+
+
+export const InvoiceDetailStatus = {
+  OPEN: 'OPEN',
+  PAID: 'PAID',
+  VOID: 'VOID',
+} as const;
+
+export interface InvoiceDetail {
+  amount: string;
+  currency: 'IDR';
+  invoice_id: string;
+  issued_at: string;
+  paid_at: string | null;
+  payments: PaymentView[];
+  period_end: string;
+  period_start: string;
+  plan_id: string;
+  plan_version: number;
+  provider: string;
+  provider_invoice_id: string;
+  status: InvoiceDetailStatus;
+  subscription_id: string;
+}
+
+export interface BillingResponseInvoiceDetail {
+  data: InvoiceDetail;
+  request_id: string;
+}
+
+export interface InvoiceList {
+  items: InvoiceView[];
+}
+
+export interface BillingResponseInvoiceList {
+  data: InvoiceList;
+  request_id: string;
+}
+
+export type LimitDecisionDecision = typeof LimitDecisionDecision[keyof typeof LimitDecisionDecision];
+
+
+export const LimitDecisionDecision = {
+  ALLOWED: 'ALLOWED',
+  REJECTED: 'REJECTED',
+} as const;
+
+export interface SubscriptionOffer {
+  plan: Plan;
+  version: number;
+}
+
+export type LimitDecisionReason = typeof LimitDecisionReason[keyof typeof LimitDecisionReason];
+
+
+export const LimitDecisionReason = {
+  '': '',
+  NO_ACTIVE_SUBSCRIPTION: 'NO_ACTIVE_SUBSCRIPTION',
+  ENTITLEMENT_DISABLED: 'ENTITLEMENT_DISABLED',
+  UNSUPPORTED_RESET_POLICY: 'UNSUPPORTED_RESET_POLICY',
+  QUOTA_EXHAUSTED: 'QUOTA_EXHAUSTED',
+  INVALID_QUANTITY: 'INVALID_QUANTITY',
+} as const;
+
+export interface LimitDecision {
+  decision: LimitDecisionDecision;
+  plans: SubscriptionOffer[];
+  quota: QuotaView | null;
+  reason: LimitDecisionReason;
+}
+
+export interface BillingResponseLimitDecision {
+  data: LimitDecision;
+  request_id: string;
+}
+
+export interface PaymentList {
+  items: PaymentView[];
+}
+
+export interface BillingResponsePaymentList {
+  data: PaymentList;
+  request_id: string;
+}
+
+export interface QuotaOverview {
+  calculated_at: string;
+  plan: Plan | null;
+  quota: QuotaView[];
+  scheduled: SubscriptionView | null;
+  subscription: SubscriptionView | null;
+}
+
+export interface BillingResponseQuotaOverview {
+  data: QuotaOverview;
   request_id: string;
 }
 
@@ -481,11 +902,6 @@ export interface SubscriptionActivity {
   status: SubscriptionActivityStatus;
 }
 
-export interface SubscriptionOffer {
-  plan: Plan;
-  version: number;
-}
-
 export interface SubscriptionOverview {
   cancel_at_period_end: boolean;
   current: CurrentSubscription | null;
@@ -526,6 +942,33 @@ export interface UsageRecordView {
 export interface BillingResponseUsageRecordView {
   data: UsageRecordView;
   request_id: string;
+}
+
+export type WebhookResultStatus = typeof WebhookResultStatus[keyof typeof WebhookResultStatus];
+
+
+export const WebhookResultStatus = {
+  applied: 'applied',
+  duplicate: 'duplicate',
+  ignored: 'ignored',
+} as const;
+
+export interface WebhookResult {
+  status: WebhookResultStatus;
+}
+
+export interface BillingResponseWebhookResult {
+  data: WebhookResult;
+  request_id: string;
+}
+
+export interface BodyPreviewReceiptApiV1MultimodalRequestsPost {
+  file: Blob | File;
+  /**
+     * @minLength 1
+     * @maxLength 100
+     */
+  workspace_slug: string;
 }
 
 export interface BodyUploadKnowledgeApiV1KnowledgeUploadsPost {
@@ -739,6 +1182,10 @@ export interface ChatRequest {
   revision_of?: string | null;
 }
 
+export interface CheckoutRequest {
+  subscription_id: string;
+}
+
 export interface CompareMarketObservations {
   /**
      * @minItems 2
@@ -819,6 +1266,20 @@ export interface Confirm {
   workspace_slug: string;
 }
 
+export type ConfirmImportInputMapping = {[key: string]: string} | null;
+
+export interface ConfirmImportInput {
+  correlation_id?: string | null;
+  /** @minimum 1 */
+  expected_version: number;
+  mapping?: ConfirmImportInputMapping;
+  /**
+     * @minLength 1
+     * @maxLength 100
+     */
+  workspace_slug: string;
+}
+
 export interface SalesItemInput {
   product_id: string;
   quantity: number | string;
@@ -836,6 +1297,28 @@ export interface ConfirmOrder {
      * @maxLength 200
      */
   reference: string;
+  /**
+     * @minLength 1
+     * @maxLength 100
+     */
+  workspace_slug: string;
+}
+
+export interface ConnectIntegration {
+  correlation_id?: string | null;
+  expected_version?: number | null;
+  /**
+     * @minLength 1
+     * @maxLength 200
+     */
+  external_account_ref: string;
+  /**
+     * @minLength 1
+     * @maxLength 64
+     */
+  provider: string;
+  /** @maxItems 16 */
+  scopes?: string[];
   /**
      * @minLength 1
      * @maxLength 100
@@ -982,6 +1465,26 @@ export interface ConversationEdit {
   title: string;
 }
 
+export interface CorrectionInput {
+  /** @minimum 1 */
+  expected_version: number;
+  /**
+     * @minLength 1
+     * @maxLength 150
+     */
+  merchant: string;
+  /**
+     * @maximum 999999999999
+     * @exclusiveMinimum 0
+     */
+  total: number;
+  /**
+     * @minLength 1
+     * @maxLength 100
+     */
+  workspace_slug: string;
+}
+
 export interface CreateFinancialAccount {
   /** @pattern ^[a-zA-Z0-9][a-zA-Z0-9_-]{0,39}$ */
   code: string;
@@ -995,6 +1498,35 @@ export interface CreateFinancialAccount {
      * @maxLength 100
      */
   workspace_slug: string;
+}
+
+export interface CreatePolicyRequest {
+  activate_immediately?: boolean;
+  /**
+     * @minLength 3
+     * @maxLength 8
+     */
+  currency?: string;
+  emergency_stop?: boolean;
+  expected_version?: number | null;
+  /**
+     * @minimum 1
+     * @maximum 10000
+     */
+  max_actions_per_day?: number;
+  /**
+     * @minLength 1
+     * @maxLength 120
+     */
+  name?: string;
+  /**
+     * @minLength 1
+     * @maxLength 64
+     */
+  policy_key?: string;
+  reason?: string | null;
+  requires_approval_above: number | string;
+  spending_limit_amount: number | string;
 }
 
 export interface PurchaseItemInput {
@@ -1020,6 +1552,45 @@ export interface CreatePurchaseOrder {
 }
 
 export interface Data { [key: string]: unknown }
+
+export type DecideApprovalRequestDecision = typeof DecideApprovalRequestDecision[keyof typeof DecideApprovalRequestDecision];
+
+
+export const DecideApprovalRequestDecision = {
+  approved: 'approved',
+  rejected: 'rejected',
+} as const;
+
+export interface DecideApprovalRequest {
+  approval_id: string;
+  decision: DecideApprovalRequestDecision;
+  /** @minimum 1 */
+  expected_version: number;
+  /**
+     * @minLength 64
+     * @maxLength 64
+     */
+  payload_hash: string;
+  /** @minimum 1 */
+  payload_version: number;
+  /**
+     * @minLength 1
+     * @maxLength 64
+     */
+  policy_version: string;
+  reason?: string | null;
+}
+
+export interface DisconnectIntegrationInput {
+  correlation_id?: string | null;
+  /** @minimum 1 */
+  expected_version: number;
+  /**
+     * @minLength 1
+     * @maxLength 100
+     */
+  workspace_slug: string;
+}
 
 export interface DraftCampaign {
   /**
@@ -1081,6 +1652,201 @@ export interface EmailVerifyRequest {
 
 export interface EmailVerifyResponse {
   data: EmailVerifyData;
+  request_id: string;
+}
+
+export interface EnvelopeAccessRequestData {
+  data: AccessRequestData;
+  request_id: string;
+}
+
+export interface EnvelopeAccessReviewData {
+  data: AccessReviewData;
+  request_id: string;
+}
+
+export interface EnvelopeAccountListData {
+  data: AccountListData;
+  request_id: string;
+}
+
+export interface EnvelopeAccountMutationData {
+  data: AccountMutationData;
+  request_id: string;
+}
+
+export interface EnvelopeAdjustmentData {
+  data: AdjustmentData;
+  request_id: string;
+}
+
+export interface EnvelopeAdjustmentListData {
+  data: AdjustmentListData;
+  request_id: string;
+}
+
+export interface EnvelopeAdminActionListData {
+  data: AdminActionListData;
+  request_id: string;
+}
+
+export interface EnvelopeAdminTicketDetailData {
+  data: AdminTicketDetailData;
+  request_id: string;
+}
+
+export interface EnvelopeAdminTicketListData {
+  data: AdminTicketListData;
+  request_id: string;
+}
+
+export type GrantListItemScope = { [key: string]: unknown };
+
+export interface GrantListItem {
+  created_at: string;
+  expires_at: string | null;
+  grant_id: string;
+  owner_approved: boolean;
+  reason: string;
+  request_id: string;
+  revoked_at: string | null;
+  scope: GrantListItemScope;
+  status: string;
+  subject_user_id: string;
+  support_actor_id: string | null;
+  tenant_id: string;
+}
+
+export interface GrantListData {
+  items: GrantListItem[];
+  total: number;
+}
+
+export interface EnvelopeGrantListData {
+  data: GrantListData;
+  request_id: string;
+}
+
+export interface NewAccessRequestData {
+  grant_id: string;
+  owner_approved: boolean;
+  replayed?: boolean;
+  request_id: string;
+  status: string;
+}
+
+export interface EnvelopeNewAccessRequestData {
+  data: NewAccessRequestData;
+  request_id: string;
+}
+
+export interface RedactionData {
+  event: string;
+  redacted_summary: string;
+  replayed?: boolean;
+  status: string;
+  targets: string[];
+  ticket_id: string;
+  version: number;
+}
+
+export interface EnvelopeRedactionData {
+  data: RedactionData;
+  request_id: string;
+}
+
+export interface RevokeGrantData {
+  event: string;
+  grant_id: string;
+  replayed?: boolean;
+  revoked_at: string;
+  status: 'revoked';
+}
+
+export interface EnvelopeRevokeGrantData {
+  data: RevokeGrantData;
+  request_id: string;
+}
+
+export interface SupportRequestData {
+  category: string;
+  created_at: string;
+  event: string;
+  incident_code: string;
+  opened_at: string | null;
+  replayed?: boolean;
+  request_id: string;
+  status: string;
+  subject: string;
+  ticket_id: string;
+  tracking_number: string;
+  version: number;
+}
+
+export interface EnvelopeSupportRequestData {
+  data: SupportRequestData;
+  request_id: string;
+}
+
+export interface SupportRequestListItem {
+  category: string;
+  created_at: string;
+  incident_code: string;
+  message_count: number;
+  opened_at: string | null;
+  redacted: boolean;
+  request_id: string;
+  status: string;
+  subject: string;
+  ticket_id: string;
+  tracking_number: string;
+  version: number;
+}
+
+export interface SupportRequestListData {
+  items: SupportRequestListItem[];
+  total: number;
+}
+
+export interface EnvelopeSupportRequestListData {
+  data: SupportRequestListData;
+  request_id: string;
+}
+
+export interface SupportTicketDetailData {
+  category: string;
+  closed_at: string | null;
+  created_at: string;
+  description: string;
+  incident_code: string;
+  messages: SupportMessageData[];
+  opened_at: string | null;
+  redacted_summary: string | null;
+  request_id: string;
+  status: string;
+  subject: string;
+  ticket_id: string;
+  tracking_number: string;
+  version: number;
+}
+
+export interface EnvelopeSupportTicketDetailData {
+  data: SupportTicketDetailData;
+  request_id: string;
+}
+
+export interface TicketReplyData {
+  author_role: string;
+  event: string;
+  message_id: string;
+  replayed?: boolean;
+  status: string;
+  ticket_id: string;
+  version: number;
+}
+
+export interface EnvelopeTicketReplyData {
+  data: TicketReplyData;
   request_id: string;
 }
 
@@ -1375,6 +2141,15 @@ export interface JobSummaryResponse {
   request_id: string;
 }
 
+export interface LimitCheckRequest {
+  metric_code?: 'AI_REQUEST';
+  /**
+     * @minimum 1
+     * @maximum 1000000000
+     */
+  quantity?: number;
+}
+
 export interface Link {
   product_id: string;
   version_id: string;
@@ -1436,9 +2211,38 @@ export interface LoginResponse {
   request_id: string;
 }
 
+export interface MarkNotificationReadRequest {
+  /** @minimum 1 */
+  expected_version: number;
+  notification_id: string;
+}
+
 export interface MeResponse {
   data: PublicUser;
   request_id: string;
+}
+
+export interface NewAccessRequestBody {
+  /**
+     * @minLength 1
+     * @maxLength 500
+     */
+  reason: string;
+  /**
+     * @minLength 1
+     * @maxLength 64
+     */
+  subject_user_id: string;
+  /**
+     * @minLength 1
+     * @maxLength 64
+     */
+  tenant_id: string;
+  /**
+     * @minLength 1
+     * @maxLength 64
+     */
+  ticket_id: string;
 }
 
 export type NotificationItemDataPriority = typeof NotificationItemDataPriority[keyof typeof NotificationItemDataPriority];
@@ -1475,12 +2279,40 @@ export interface NotificationItemData {
   version: number;
 }
 
+export interface NotificationListData {
+  items: NotificationItemData[];
+  limit: number;
+  offset: number;
+  tenant_id: string;
+  total: number;
+  unread_count: number;
+}
+
+export interface NotificationListResponse {
+  data: NotificationListData;
+  request_id: string;
+}
+
 export interface NotificationPreferenceItemData {
   category: string;
   channel: string;
   enabled: boolean;
   updated_at: string | null;
   version: number;
+}
+
+export interface NotificationPreferenceItemInput {
+  /**
+     * @minLength 1
+     * @maxLength 48
+     */
+  category: string;
+  /**
+     * @minLength 1
+     * @maxLength 32
+     */
+  channel: string;
+  enabled: boolean;
 }
 
 export interface NotificationPreferencesData {
@@ -1496,6 +2328,29 @@ export interface NotificationPreferencesData {
 
 export interface NotificationPreferencesResponse {
   data: NotificationPreferencesData;
+  request_id: string;
+}
+
+export type NotificationReadDataStatus = typeof NotificationReadDataStatus[keyof typeof NotificationReadDataStatus];
+
+
+export const NotificationReadDataStatus = {
+  unread: 'unread',
+  read: 'read',
+} as const;
+
+export interface NotificationReadData {
+  changed: boolean;
+  correlation_id: string;
+  event_name: string;
+  notification: NotificationItemData;
+  replayed?: boolean;
+  status: NotificationReadDataStatus;
+  unread_count: number;
+}
+
+export interface NotificationReadResponse {
+  data: NotificationReadData;
   request_id: string;
 }
 
@@ -1541,6 +2396,39 @@ export interface OnboardingProfileRequest {
 export interface OnboardingResponse {
   data: OnboardingData;
   request_id: string;
+}
+
+export type SupportCategory = typeof SupportCategory[keyof typeof SupportCategory];
+
+
+export const SupportCategory = {
+  account: 'account',
+  billing: 'billing',
+  bug: 'bug',
+  data: 'data',
+  other: 'other',
+} as const;
+
+export interface OpenSupportRequestBody {
+  /** @maxItems 5 */
+  attachments?: AttachmentInput[];
+  category: SupportCategory;
+  /**
+     * @minLength 1
+     * @maxLength 5000
+     */
+  description: string;
+  /**
+     * @minLength 4
+     * @maxLength 64
+     */
+  incident_code: string;
+  /**
+     * @minLength 1
+     * @maxLength 200
+     */
+  subject: string;
+  support_access_reason?: string | null;
 }
 
 export interface OwnershipTransferData {
@@ -1671,6 +2559,20 @@ export interface PlanStrategy {
   workspace_slug: string;
 }
 
+export interface PolicyMutationData {
+  correlation_id: string;
+  event_name: string;
+  policy: PolicySummaryData;
+  previous_active_version_id: string | null;
+  replayed?: boolean;
+  revision: PolicyVersionData;
+}
+
+export interface PolicyMutationResponse {
+  data: PolicyMutationData;
+  request_id: string;
+}
+
 export interface PolicyRequestLookupData {
   found: boolean;
   revision: PolicyVersionData | null;
@@ -1690,6 +2592,32 @@ export interface PostExpense {
      * @maxLength 200
      */
   reference: string;
+  /**
+     * @minLength 1
+     * @maxLength 100
+     */
+  workspace_slug: string;
+}
+
+export type PreviewImportMapping = {[key: string]: string};
+
+export type PreviewImportRowsItem = { [key: string]: unknown };
+
+export interface PreviewImport {
+  connection_id?: string | null;
+  correlation_id?: string | null;
+  expected_version?: number | null;
+  mapping: PreviewImportMapping;
+  /**
+     * @minItems 1
+     * @maxItems 1000
+     */
+  rows: PreviewImportRowsItem[];
+  /**
+     * @minLength 1
+     * @maxLength 200
+     */
+  source_name: string;
   /**
      * @minLength 1
      * @maxLength 100
@@ -1891,6 +2819,24 @@ export interface RecordReturnInput {
   workspace_slug: string;
 }
 
+export type RedactTicketBodyTargetsItem = typeof RedactTicketBodyTargetsItem[keyof typeof RedactTicketBodyTargetsItem];
+
+
+export const RedactTicketBodyTargetsItem = {
+  description: 'description',
+  attachments: 'attachments',
+} as const;
+
+export interface RedactTicketBody {
+  /**
+     * @minLength 1
+     * @maxLength 5000
+     */
+  redacted_summary: string;
+  /** @minItems 1 */
+  targets?: RedactTicketBodyTargetsItem[];
+}
+
 export interface RegisterCustomer {
   /** @pattern ^[A-Za-z0-9][A-Za-z0-9_-]{0,49}$ */
   code: string;
@@ -1958,6 +2904,23 @@ export interface ReleaseReservationInput {
   workspace_slug: string;
 }
 
+export interface RequestRevisionInput {
+  /** @minimum 1 */
+  expected_version: number;
+  /**
+     * @minLength 64
+     * @maxLength 64
+     */
+  payload_hash: string;
+  /** @minimum 1 */
+  payload_version: number;
+  /**
+     * @minLength 3
+     * @maxLength 500
+     */
+  reason: string;
+}
+
 export interface ReserveStock {
   expected_available?: number | string | null;
   order_item_id: string;
@@ -2001,6 +2964,20 @@ export interface RetryInput {
      * @maxLength 100
      */
   workspace_slug: string;
+}
+
+export interface ReviewAccessRequestBody {
+  expires_at: string;
+  /**
+     * @minLength 1
+     * @maxLength 64
+     */
+  grant_id: string;
+  /**
+     * @minLength 1
+     * @maxLength 500
+     */
+  reason: string;
 }
 
 export type ReviewHypothesisInputDecision = typeof ReviewHypothesisInputDecision[keyof typeof ReviewHypothesisInputDecision];
@@ -2094,6 +3071,14 @@ export interface RevokeConsentRequest {
      */
   purpose: string;
   reason?: string | null;
+}
+
+export interface RevokeGrantBody {
+  /**
+     * @minLength 1
+     * @maxLength 64
+     */
+  request_id: string;
 }
 
 export interface RevokeInput {
@@ -2513,6 +3498,16 @@ export interface TeamRoleUpdateResponse {
   request_id: string;
 }
 
+export interface TicketReplyBody {
+  /** @maxItems 5 */
+  attachments?: AttachmentInput[];
+  /**
+     * @minLength 1
+     * @maxLength 5000
+     */
+  body: string;
+}
+
 export interface TransferStock {
   /**
      * @minLength 1
@@ -2545,6 +3540,15 @@ export interface UpdateCustomerContactInput {
      * @maxLength 100
      */
   workspace_slug: string;
+}
+
+export interface UpdateNotificationPreferencesRequest {
+  expected_version?: number | null;
+  /**
+     * @minItems 1
+     * @maxItems 20
+     */
+  preferences: NotificationPreferenceItemInput[];
 }
 
 export interface UsageRequest {
@@ -2699,6 +3703,80 @@ export interface WorkspaceUpdateRequest {
   timezone?: string | null;
 }
 
+export type ChangeAccountApiV1AccountsPostParams = {
+  user_id: string;
+  action: ChangeAccountApiV1AccountsPostAction;
+};
+
+export type ChangeAccountApiV1AccountsPostAction = typeof ChangeAccountApiV1AccountsPostAction[keyof typeof ChangeAccountApiV1AccountsPostAction];
+
+
+export const ChangeAccountApiV1AccountsPostAction = {
+  suspend: 'suspend',
+  restore: 'restore',
+} as const;
+
+export type ListAccountsApiV1AdminAccountsGetParams = {
+  /**
+   * @minimum 1
+   * @maximum 100
+   */
+  limit?: number;
+  /** @minimum 0 */
+  offset?: number;
+};
+
+export type ListAdminActionsApiV1AdminActionsGetParams = {
+  /**
+   * @minimum 1
+   * @maximum 100
+   */
+  limit?: number;
+  /** @minimum 0 */
+  offset?: number;
+};
+
+export type ListAdjustmentsApiV1AdminAdjustmentsGetParams = {
+  /**
+   * @minimum 1
+   * @maximum 100
+   */
+  limit?: number;
+  /** @minimum 0 */
+  offset?: number;
+};
+
+export type ListAccessRequestsApiV1AdminRequestsGetParams = {
+  status?: string | null;
+  /**
+   * @minimum 1
+   * @maximum 100
+   */
+  limit?: number;
+  /** @minimum 0 */
+  offset?: number;
+};
+
+export type ListActiveSupportGrantsApiV1AdminSupportGrantsGetParams = {
+  /**
+   * @minimum 1
+   * @maximum 100
+   */
+  limit?: number;
+  /** @minimum 0 */
+  offset?: number;
+};
+
+export type AdminListTicketsApiV1AdminTicketsGetParams = {
+  /**
+   * @minimum 1
+   * @maximum 100
+   */
+  limit?: number;
+  /** @minimum 0 */
+  offset?: number;
+};
+
 export type ListAgentsApiV1AgentsGet200 = { [key: string]: unknown };
 
 export type RunAgentApiV1AgentsRunPost200 = {[key: string]: string};
@@ -2747,7 +3825,31 @@ export type GetGrowthApiV1GrowthGetParams = {
   workspace_slug: string;
 };
 
+export type ImportsApiV1ImportSyncGetParams = {
+  workspace_slug: string;
+};
+
+export type ImportPreviewApiV1ImportSyncRequestsImportIdGetParams = {
+  workspace_slug: string;
+};
+
+export type ImportDetailApiV1ImportsImportIdGetParams = {
+  workspace_slug: string;
+};
+
 export type GetInsightsApiV1InsightsGetParams = {
+  workspace_slug: string;
+};
+
+export type ConnectionsApiV1IntegrationsGetParams = {
+  workspace_slug: string;
+};
+
+export type RequestLookupApiV1IntegrationsRequestsRequestIdGetParams = {
+  workspace_slug: string;
+};
+
+export type ConnectionDetailApiV1IntegrationsIntegrationIdGetParams = {
   workspace_slug: string;
 };
 
@@ -2794,8 +3896,20 @@ export type ListPreferencesApiV1MemoryGetParams = {
   workspace_slug: string;
 };
 
-export type ListNotificationsApiV1NotificationsGetParams = {
+export type RecentReceiptsApiV1MultimodalGetParams = {
   workspace_slug: string;
+};
+
+export type ListNotificationsApiV1NotificationsGetParams = {
+  status?: string | null;
+  category?: string | null;
+  /**
+   * @minimum 1
+   * @maximum 100
+   */
+  limit?: number;
+  /** @minimum 0 */
+  offset?: number;
 };
 
 export type GetPersonalizationApiV1PersonalizationGetParams = {
@@ -2812,6 +3926,16 @@ export type ListConsentsApiV1SettingsSecurityConsentsGetParams = {
    * @maximum 100
    */
   limit?: number;
+};
+
+export type ListSupportRequestsApiV1SupportRequestsGetParams = {
+  /**
+   * @minimum 1
+   * @maximum 100
+   */
+  limit?: number;
+  /** @minimum 0 */
+  offset?: number;
 };
 
 export type ListActivityApiV1TeamActivityGetParams = {
@@ -2856,6 +3980,14 @@ export type ListMembersApiV1TeamMembersGetParams = {
   offset?: number;
 };
 
+export type ReplyToTicketApiV1TicketsPostParams = {
+  ticket_id: string;
+};
+
+export type ListNotificationsApiV1WorkspaceNotificationsGetParams = {
+  workspace_slug: string;
+};
+
 export type ListWorkspacesApiV1WorkspacesGetParams = {
   /**
    * @minimum 1
@@ -2875,6 +4007,33 @@ export type ListMembersApiV1WorkspacesCurrentMembersGetParams = {
   /** @minimum 0 */
   offset?: number;
 };
+
+/**
+ * @summary Change Account
+ */
+export const changeAccountApiV1AccountsPost = (
+    accountMutationBody: AccountMutationBody,
+    params: ChangeAccountApiV1AccountsPostParams, options?: AxiosRequestConfig
+ ): Promise<AxiosResponse<EnvelopeAccountMutationData>> => {
+    return axios.post(
+      `/api/v1/accounts`,
+      accountMutationBody,{
+    ...options,
+        params: {...params, ...options?.params},}
+    );
+  }
+export const getChangeAccountApiV1AccountsPostUrl = (params: ChangeAccountApiV1AccountsPostParams,) => {
+
+  return axios.create({
+    baseURL: '',
+    params: null,
+  }).getUri({
+    url: `/api/v1/accounts`,
+    baseURL: '',
+    params,
+
+  });
+}
 
 /**
  * @summary Propose
@@ -2919,6 +4078,399 @@ export const getCancelApiV1ActionsActionIdCancelPostUrl = (actionId: string,) =>
     params: null,
   }).getUri({
     url: `/api/v1/actions/${actionId}/cancel`,
+    baseURL: '',
+
+
+  });
+}
+
+/**
+ * @summary Create Adjustment
+ */
+export const createAdjustmentApiV1AdjustmentsPost = (
+    adjustmentBody: AdjustmentBody, options?: AxiosRequestConfig
+ ): Promise<AxiosResponse<EnvelopeAdjustmentData>> => {
+    return axios.post(
+      `/api/v1/adjustments`,
+      adjustmentBody,options
+    );
+  }
+export const getCreateAdjustmentApiV1AdjustmentsPostUrl = () => {
+
+  return axios.create({
+    baseURL: '',
+    params: null,
+  }).getUri({
+    url: `/api/v1/adjustments`,
+    baseURL: '',
+
+
+  });
+}
+
+/**
+ * @summary Daftar akun platform tanpa isi bisnis
+ */
+export const listAccountsApiV1AdminAccountsGet = (
+    params?: ListAccountsApiV1AdminAccountsGetParams, options?: AxiosRequestConfig
+ ): Promise<AxiosResponse<EnvelopeAccountListData>> => {
+    return axios.get(
+      `/api/v1/admin/accounts`,{
+    ...options,
+        params: {...params, ...options?.params},}
+    );
+  }
+export const getListAccountsApiV1AdminAccountsGetUrl = (params?: ListAccountsApiV1AdminAccountsGetParams,) => {
+
+  return axios.create({
+    baseURL: '',
+    params: null,
+  }).getUri({
+    url: `/api/v1/admin/accounts`,
+    baseURL: '',
+    params,
+
+  });
+}
+
+/**
+ * @summary Pulihkan akun yang ditangguhkan; pemulihan tercatat
+ */
+export const restoreAccountApiV1AdminAccountsUserIdRestorePost = (
+    userId: string,
+    accountMutationBody: AccountMutationBody, options?: AxiosRequestConfig
+ ): Promise<AxiosResponse<EnvelopeAccountMutationData>> => {
+    return axios.post(
+      `/api/v1/admin/accounts/${userId}/restore`,
+      accountMutationBody,options
+    );
+  }
+export const getRestoreAccountApiV1AdminAccountsUserIdRestorePostUrl = (userId: string,) => {
+
+  return axios.create({
+    baseURL: '',
+    params: null,
+  }).getUri({
+    url: `/api/v1/admin/accounts/${userId}/restore`,
+    baseURL: '',
+
+
+  });
+}
+
+/**
+ * @summary Tangguhkan akun; sesi dicabut dan tercatat tanpa akses isi bisnis
+ */
+export const suspendAccountApiV1AdminAccountsUserIdSuspendPost = (
+    userId: string,
+    accountMutationBody: AccountMutationBody, options?: AxiosRequestConfig
+ ): Promise<AxiosResponse<EnvelopeAccountMutationData>> => {
+    return axios.post(
+      `/api/v1/admin/accounts/${userId}/suspend`,
+      accountMutationBody,options
+    );
+  }
+export const getSuspendAccountApiV1AdminAccountsUserIdSuspendPostUrl = (userId: string,) => {
+
+  return axios.create({
+    baseURL: '',
+    params: null,
+  }).getUri({
+    url: `/api/v1/admin/accounts/${userId}/suspend`,
+    baseURL: '',
+
+
+  });
+}
+
+/**
+ * @summary Jejak audit tindakan administratif
+ */
+export const listAdminActionsApiV1AdminActionsGet = (
+    params?: ListAdminActionsApiV1AdminActionsGetParams, options?: AxiosRequestConfig
+ ): Promise<AxiosResponse<EnvelopeAdminActionListData>> => {
+    return axios.get(
+      `/api/v1/admin/actions`,{
+    ...options,
+        params: {...params, ...options?.params},}
+    );
+  }
+export const getListAdminActionsApiV1AdminActionsGetUrl = (params?: ListAdminActionsApiV1AdminActionsGetParams,) => {
+
+  return axios.create({
+    baseURL: '',
+    params: null,
+  }).getUri({
+    url: `/api/v1/admin/actions`,
+    baseURL: '',
+    params,
+
+  });
+}
+
+/**
+ * @summary Daftar koreksi langganan yang tercatat
+ */
+export const listAdjustmentsApiV1AdminAdjustmentsGet = (
+    params?: ListAdjustmentsApiV1AdminAdjustmentsGetParams, options?: AxiosRequestConfig
+ ): Promise<AxiosResponse<EnvelopeAdjustmentListData>> => {
+    return axios.get(
+      `/api/v1/admin/adjustments`,{
+    ...options,
+        params: {...params, ...options?.params},}
+    );
+  }
+export const getListAdjustmentsApiV1AdminAdjustmentsGetUrl = (params?: ListAdjustmentsApiV1AdminAdjustmentsGetParams,) => {
+
+  return axios.create({
+    baseURL: '',
+    params: null,
+  }).getUri({
+    url: `/api/v1/admin/adjustments`,
+    baseURL: '',
+    params,
+
+  });
+}
+
+/**
+ * @summary Koreksi langganan; menyimpan alasan, nilai sebelum dan sesudah serta pelaku
+ */
+export const createAdjustmentApiV1AdminAdjustmentsPost = (
+    adjustmentBody: AdjustmentBody, options?: AxiosRequestConfig
+ ): Promise<AxiosResponse<EnvelopeAdjustmentData>> => {
+    return axios.post(
+      `/api/v1/admin/adjustments`,
+      adjustmentBody,options
+    );
+  }
+export const getCreateAdjustmentApiV1AdminAdjustmentsPostUrl = () => {
+
+  return axios.create({
+    baseURL: '',
+    params: null,
+  }).getUri({
+    url: `/api/v1/admin/adjustments`,
+    baseURL: '',
+
+
+  });
+}
+
+/**
+ * @summary Daftar permintaan akses dukungan terbatas
+ */
+export const listAccessRequestsApiV1AdminRequestsGet = (
+    params?: ListAccessRequestsApiV1AdminRequestsGetParams, options?: AxiosRequestConfig
+ ): Promise<AxiosResponse<EnvelopeGrantListData>> => {
+    return axios.get(
+      `/api/v1/admin/requests`,{
+    ...options,
+        params: {...params, ...options?.params},}
+    );
+  }
+export const getListAccessRequestsApiV1AdminRequestsGetUrl = (params?: ListAccessRequestsApiV1AdminRequestsGetParams,) => {
+
+  return axios.create({
+    baseURL: '',
+    params: null,
+  }).getUri({
+    url: `/api/v1/admin/requests`,
+    baseURL: '',
+    params,
+
+  });
+}
+
+/**
+ * @summary Tinjau permintaan akses dukungan terbatas; audit memuat alasan dan masa berlaku
+ */
+export const reviewAccessRequestApiV1AdminRequestsPost = (
+    reviewAccessRequestBody: ReviewAccessRequestBody, options?: AxiosRequestConfig
+ ): Promise<AxiosResponse<EnvelopeAccessReviewData>> => {
+    return axios.post(
+      `/api/v1/admin/requests`,
+      reviewAccessRequestBody,options
+    );
+  }
+export const getReviewAccessRequestApiV1AdminRequestsPostUrl = () => {
+
+  return axios.create({
+    baseURL: '',
+    params: null,
+  }).getUri({
+    url: `/api/v1/admin/requests`,
+    baseURL: '',
+
+
+  });
+}
+
+/**
+ * @summary Catat permintaan akses dukungan terbatas baru tanpa persetujuan pemilik
+ */
+export const createAccessRequestApiV1AdminRequestsNewPost = (
+    newAccessRequestBody: NewAccessRequestBody, options?: AxiosRequestConfig
+ ): Promise<AxiosResponse<EnvelopeNewAccessRequestData>> => {
+    return axios.post(
+      `/api/v1/admin/requests/new`,
+      newAccessRequestBody,options
+    );
+  }
+export const getCreateAccessRequestApiV1AdminRequestsNewPostUrl = () => {
+
+  return axios.create({
+    baseURL: '',
+    params: null,
+  }).getUri({
+    url: `/api/v1/admin/requests/new`,
+    baseURL: '',
+
+
+  });
+}
+
+/**
+ * @summary Daftar grant aktif milik ADMIN yang sedang berjalan
+ */
+export const listActiveSupportGrantsApiV1AdminSupportGrantsGet = (
+    params?: ListActiveSupportGrantsApiV1AdminSupportGrantsGetParams, options?: AxiosRequestConfig
+ ): Promise<AxiosResponse<EnvelopeGrantListData>> => {
+    return axios.get(
+      `/api/v1/admin/support-grants`,{
+    ...options,
+        params: {...params, ...options?.params},}
+    );
+  }
+export const getListActiveSupportGrantsApiV1AdminSupportGrantsGetUrl = (params?: ListActiveSupportGrantsApiV1AdminSupportGrantsGetParams,) => {
+
+  return axios.create({
+    baseURL: '',
+    params: null,
+  }).getUri({
+    url: `/api/v1/admin/support-grants`,
+    baseURL: '',
+    params,
+
+  });
+}
+
+/**
+ * @summary Cabut akses dukungan sementara; setiap penggunaan dapat diaudit
+ */
+export const revokeSupportGrantApiV1AdminSupportGrantsGrantIdRevokePost = (
+    grantId: string,
+    revokeGrantBody: RevokeGrantBody, options?: AxiosRequestConfig
+ ): Promise<AxiosResponse<EnvelopeRevokeGrantData>> => {
+    return axios.post(
+      `/api/v1/admin/support-grants/${grantId}/revoke`,
+      revokeGrantBody,options
+    );
+  }
+export const getRevokeSupportGrantApiV1AdminSupportGrantsGrantIdRevokePostUrl = (grantId: string,) => {
+
+  return axios.create({
+    baseURL: '',
+    params: null,
+  }).getUri({
+    url: `/api/v1/admin/support-grants/${grantId}/revoke`,
+    baseURL: '',
+
+
+  });
+}
+
+/**
+ * @summary Daftar tiket pada tenant dengan grant aktif untuk ADMIN
+ */
+export const adminListTicketsApiV1AdminTicketsGet = (
+    params?: AdminListTicketsApiV1AdminTicketsGetParams, options?: AxiosRequestConfig
+ ): Promise<AxiosResponse<EnvelopeAdminTicketListData>> => {
+    return axios.get(
+      `/api/v1/admin/tickets`,{
+    ...options,
+        params: {...params, ...options?.params},}
+    );
+  }
+export const getAdminListTicketsApiV1AdminTicketsGetUrl = (params?: AdminListTicketsApiV1AdminTicketsGetParams,) => {
+
+  return axios.create({
+    baseURL: '',
+    params: null,
+  }).getUri({
+    url: `/api/v1/admin/tickets`,
+    baseURL: '',
+    params,
+
+  });
+}
+
+/**
+ * @summary Rincian tiket sebagai ADMIN melalui akses terbatas
+ */
+export const adminGetTicketApiV1AdminTicketsTicketIdGet = (
+    ticketId: string, options?: AxiosRequestConfig
+ ): Promise<AxiosResponse<EnvelopeAdminTicketDetailData>> => {
+    return axios.get(
+      `/api/v1/admin/tickets/${ticketId}`,options
+    );
+  }
+export const getAdminGetTicketApiV1AdminTicketsTicketIdGetUrl = (ticketId: string,) => {
+
+  return axios.create({
+    baseURL: '',
+    params: null,
+  }).getUri({
+    url: `/api/v1/admin/tickets/${ticketId}`,
+    baseURL: '',
+
+
+  });
+}
+
+/**
+ * @summary Balas tiket USER sebagai ADMIN; lampiran disaring dari rahasia
+ */
+export const adminReplyTicketApiV1AdminTicketsTicketIdRepliesPost = (
+    ticketId: string,
+    ticketReplyBody: TicketReplyBody, options?: AxiosRequestConfig
+ ): Promise<AxiosResponse<EnvelopeTicketReplyData>> => {
+    return axios.post(
+      `/api/v1/admin/tickets/${ticketId}/replies`,
+      ticketReplyBody,options
+    );
+  }
+export const getAdminReplyTicketApiV1AdminTicketsTicketIdRepliesPostUrl = (ticketId: string,) => {
+
+  return axios.create({
+    baseURL: '',
+    params: null,
+  }).getUri({
+    url: `/api/v1/admin/tickets/${ticketId}/replies`,
+    baseURL: '',
+
+
+  });
+}
+
+/**
+ * @summary Review Access Request
+ */
+export const reviewAccessRequestApiV1AdministrationRequestsPost = (
+    reviewAccessRequestBody: ReviewAccessRequestBody, options?: AxiosRequestConfig
+ ): Promise<AxiosResponse<EnvelopeAccessReviewData>> => {
+    return axios.post(
+      `/api/v1/administration/requests`,
+      reviewAccessRequestBody,options
+    );
+  }
+export const getReviewAccessRequestApiV1AdministrationRequestsPostUrl = () => {
+
+  return axios.create({
+    baseURL: '',
+    params: null,
+  }).getUri({
+    url: `/api/v1/administration/requests`,
     baseURL: '',
 
 
@@ -3073,17 +4625,17 @@ export const getListApprovalsApiV1ApprovalGetUrl = (params?: ListApprovalsApiV1A
 }
 
 /**
- * @summary Approve
+ * @summary Confirm or reject a proposed action bound to payload hash and version
  */
-export const approveApiV1ApprovalRequestsPost = (
-    approveDecision: ApproveDecision, options?: AxiosRequestConfig
- ): Promise<AxiosResponse<Response>> => {
+export const decideApprovalApiV1ApprovalRequestsPost = (
+    decideApprovalRequest: DecideApprovalRequest, options?: AxiosRequestConfig
+ ): Promise<AxiosResponse<ApprovalMutationResponse>> => {
     return axios.post(
       `/api/v1/approval/requests`,
-      approveDecision,options
+      decideApprovalRequest,options
     );
   }
-export const getApproveApiV1ApprovalRequestsPostUrl = () => {
+export const getDecideApprovalApiV1ApprovalRequestsPostUrl = () => {
 
   return axios.create({
     baseURL: '',
@@ -3120,18 +4672,18 @@ export const getLookupApprovalRequestApiV1ApprovalRequestsRequestIdGetUrl = (req
 }
 
 /**
- * @summary Revise
+ * @summary Request revision for an unsuitable approval proposal without execution
  */
-export const reviseApiV1ApprovalsApprovalIdRevisionPost = (
+export const requestApprovalRevisionApiV1ApprovalsApprovalIdRevisionPost = (
     approvalId: string,
-    revisionInput: RevisionInput, options?: AxiosRequestConfig
- ): Promise<AxiosResponse<Response>> => {
+    requestRevisionInput: RequestRevisionInput, options?: AxiosRequestConfig
+ ): Promise<AxiosResponse<ApprovalMutationResponse>> => {
     return axios.post(
       `/api/v1/approvals/${approvalId}/revision`,
-      revisionInput,options
+      requestRevisionInput,options
     );
   }
-export const getReviseApiV1ApprovalsApprovalIdRevisionPostUrl = (approvalId: string,) => {
+export const getRequestApprovalRevisionApiV1ApprovalsApprovalIdRevisionPostUrl = (approvalId: string,) => {
 
   return axios.create({
     baseURL: '',
@@ -3416,17 +4968,17 @@ export const getGetPolicyOverviewApiV1AutomationPolicyGetUrl = (params?: GetPoli
 }
 
 /**
- * @summary Set Policy
+ * @summary Create a spending approval limit policy revision
  */
-export const setPolicyApiV1AutomationPolicyRequestsPost = (
-    setPolicy: SetPolicy, options?: AxiosRequestConfig
- ): Promise<AxiosResponse<Response>> => {
+export const createPolicyRequestApiV1AutomationPolicyRequestsPost = (
+    createPolicyRequest: CreatePolicyRequest, options?: AxiosRequestConfig
+ ): Promise<AxiosResponse<PolicyMutationResponse>> => {
     return axios.post(
       `/api/v1/automation-policy/requests`,
-      setPolicy,options
+      createPolicyRequest,options
     );
   }
-export const getSetPolicyApiV1AutomationPolicyRequestsPostUrl = () => {
+export const getCreatePolicyRequestApiV1AutomationPolicyRequestsPostUrl = () => {
 
   return axios.create({
     baseURL: '',
@@ -3488,24 +5040,95 @@ export const getListPoliciesApiV1AutomationPoliciesGetUrl = (params: ListPolicie
 }
 
 /**
- * @summary Activate Policy
+ * @summary Activate an existing draft or paused automation policy revision
  */
-export const activatePolicyApiV1AutomationPoliciesPolicyIdActivatePost = (
+export const activatePolicyRevisionApiV1AutomationPoliciesPolicyIdActivatePost = (
     policyId: string,
-    activatePolicyInput: ActivatePolicyInput, options?: AxiosRequestConfig
- ): Promise<AxiosResponse<Response>> => {
+    activatePolicyRevisionRequest: ActivatePolicyRevisionRequest, options?: AxiosRequestConfig
+ ): Promise<AxiosResponse<PolicyMutationResponse>> => {
     return axios.post(
       `/api/v1/automation/policies/${policyId}/activate`,
-      activatePolicyInput,options
+      activatePolicyRevisionRequest,options
     );
   }
-export const getActivatePolicyApiV1AutomationPoliciesPolicyIdActivatePostUrl = (policyId: string,) => {
+export const getActivatePolicyRevisionApiV1AutomationPoliciesPolicyIdActivatePostUrl = (policyId: string,) => {
 
   return axios.create({
     baseURL: '',
     params: null,
   }).getUri({
     url: `/api/v1/automation/policies/${policyId}/activate`,
+    baseURL: '',
+
+
+  });
+}
+
+/**
+ * @summary Billing Limits
+ */
+export const billingLimitsApiV1BillingLimitsPost = (
+    limitCheckRequest: LimitCheckRequest, options?: AxiosRequestConfig
+ ): Promise<AxiosResponse<BillingResponseLimitDecision>> => {
+    return axios.post(
+      `/api/v1/billing/limits`,
+      limitCheckRequest,options
+    );
+  }
+export const getBillingLimitsApiV1BillingLimitsPostUrl = () => {
+
+  return axios.create({
+    baseURL: '',
+    params: null,
+  }).getUri({
+    url: `/api/v1/billing/limits`,
+    baseURL: '',
+
+
+  });
+}
+
+/**
+ * @summary Billing Quota
+ */
+export const billingQuotaApiV1BillingQuotaGet = (
+     options?: AxiosRequestConfig
+ ): Promise<AxiosResponse<BillingResponseQuotaOverview>> => {
+    return axios.get(
+      `/api/v1/billing/quota`,options
+    );
+  }
+export const getBillingQuotaApiV1BillingQuotaGetUrl = () => {
+
+  return axios.create({
+    baseURL: '',
+    params: null,
+  }).getUri({
+    url: `/api/v1/billing/quota`,
+    baseURL: '',
+
+
+  });
+}
+
+/**
+ * @summary Billing Request
+ */
+export const billingRequestApiV1BillingRequestsPost = (
+     options?: AxiosRequestConfig
+ ): Promise<AxiosResponse<BillingResponseCalculatedRequest>> => {
+    return axios.post(
+      `/api/v1/billing/requests`,
+      undefined,options
+    );
+  }
+export const getBillingRequestApiV1BillingRequestsPostUrl = () => {
+
+  return axios.create({
+    baseURL: '',
+    params: null,
+  }).getUri({
+    url: `/api/v1/billing/requests`,
     baseURL: '',
 
 
@@ -3995,6 +5618,31 @@ export const getCompareSnapshotsApiV1DigitalTwinSnapshotsComparePostUrl = () => 
 }
 
 /**
+ * @summary Correct Receipt
+ */
+export const correctReceiptApiV1DocumentsDocumentIdCorrectionsPost = (
+    documentId: string,
+    correctionInput: CorrectionInput, options?: AxiosRequestConfig
+ ): Promise<AxiosResponse<Response>> => {
+    return axios.post(
+      `/api/v1/documents/${documentId}/corrections`,
+      correctionInput,options
+    );
+  }
+export const getCorrectReceiptApiV1DocumentsDocumentIdCorrectionsPostUrl = (documentId: string,) => {
+
+  return axios.create({
+    baseURL: '',
+    params: null,
+  }).getUri({
+    url: `/api/v1/documents/${documentId}/corrections`,
+    baseURL: '',
+
+
+  });
+}
+
+/**
  * @summary Execute
  */
 export const executeApiV1ExecutionRequestsPost = (
@@ -4164,6 +5812,134 @@ export const getPublicHelpApiV1HelpGetUrl = () => {
 }
 
 /**
+ * @summary Imports
+ */
+export const importsApiV1ImportSyncGet = (
+    params: ImportsApiV1ImportSyncGetParams, options?: AxiosRequestConfig
+ ): Promise<AxiosResponse<Response>> => {
+    return axios.get(
+      `/api/v1/import-sync`,{
+    ...options,
+        params: {...params, ...options?.params},}
+    );
+  }
+export const getImportsApiV1ImportSyncGetUrl = (params: ImportsApiV1ImportSyncGetParams,) => {
+
+  return axios.create({
+    baseURL: '',
+    params: null,
+  }).getUri({
+    url: `/api/v1/import-sync`,
+    baseURL: '',
+    params,
+
+  });
+}
+
+/**
+ * @summary Preview
+ */
+export const previewApiV1ImportSyncRequestsPost = (
+    previewImport: PreviewImport, options?: AxiosRequestConfig
+ ): Promise<AxiosResponse<Response>> => {
+    return axios.post(
+      `/api/v1/import-sync/requests`,
+      previewImport,options
+    );
+  }
+export const getPreviewApiV1ImportSyncRequestsPostUrl = () => {
+
+  return axios.create({
+    baseURL: '',
+    params: null,
+  }).getUri({
+    url: `/api/v1/import-sync/requests`,
+    baseURL: '',
+
+
+  });
+}
+
+/**
+ * @summary Import Preview
+ */
+export const importPreviewApiV1ImportSyncRequestsImportIdGet = (
+    importId: string,
+    params: ImportPreviewApiV1ImportSyncRequestsImportIdGetParams, options?: AxiosRequestConfig
+ ): Promise<AxiosResponse<Response>> => {
+    return axios.get(
+      `/api/v1/import-sync/requests/${importId}`,{
+    ...options,
+        params: {...params, ...options?.params},}
+    );
+  }
+export const getImportPreviewApiV1ImportSyncRequestsImportIdGetUrl = (importId: string,
+    params: ImportPreviewApiV1ImportSyncRequestsImportIdGetParams,) => {
+
+  return axios.create({
+    baseURL: '',
+    params: null,
+  }).getUri({
+    url: `/api/v1/import-sync/requests/${importId}`,
+    baseURL: '',
+    params,
+
+  });
+}
+
+/**
+ * @summary Import Detail
+ */
+export const importDetailApiV1ImportsImportIdGet = (
+    importId: string,
+    params: ImportDetailApiV1ImportsImportIdGetParams, options?: AxiosRequestConfig
+ ): Promise<AxiosResponse<Response>> => {
+    return axios.get(
+      `/api/v1/imports/${importId}`,{
+    ...options,
+        params: {...params, ...options?.params},}
+    );
+  }
+export const getImportDetailApiV1ImportsImportIdGetUrl = (importId: string,
+    params: ImportDetailApiV1ImportsImportIdGetParams,) => {
+
+  return axios.create({
+    baseURL: '',
+    params: null,
+  }).getUri({
+    url: `/api/v1/imports/${importId}`,
+    baseURL: '',
+    params,
+
+  });
+}
+
+/**
+ * @summary Confirm
+ */
+export const confirmApiV1ImportsImportIdConfirmPost = (
+    importId: string,
+    confirmImportInput: ConfirmImportInput, options?: AxiosRequestConfig
+ ): Promise<AxiosResponse<Response>> => {
+    return axios.post(
+      `/api/v1/imports/${importId}/confirm`,
+      confirmImportInput,options
+    );
+  }
+export const getConfirmApiV1ImportsImportIdConfirmPostUrl = (importId: string,) => {
+
+  return axios.create({
+    baseURL: '',
+    params: null,
+  }).getUri({
+    url: `/api/v1/imports/${importId}/confirm`,
+    baseURL: '',
+
+
+  });
+}
+
+/**
  * @summary Link Conversation
  */
 export const linkConversationApiV1InboxRequestsPost = (
@@ -4208,6 +5984,157 @@ export const getGetInsightsApiV1InsightsGetUrl = (params: GetInsightsApiV1Insigh
     url: `/api/v1/insights`,
     baseURL: '',
     params,
+
+  });
+}
+
+/**
+ * @summary Connections
+ */
+export const connectionsApiV1IntegrationsGet = (
+    params: ConnectionsApiV1IntegrationsGetParams, options?: AxiosRequestConfig
+ ): Promise<AxiosResponse<Response>> => {
+    return axios.get(
+      `/api/v1/integrations`,{
+    ...options,
+        params: {...params, ...options?.params},}
+    );
+  }
+export const getConnectionsApiV1IntegrationsGetUrl = (params: ConnectionsApiV1IntegrationsGetParams,) => {
+
+  return axios.create({
+    baseURL: '',
+    params: null,
+  }).getUri({
+    url: `/api/v1/integrations`,
+    baseURL: '',
+    params,
+
+  });
+}
+
+/**
+ * @summary Providers
+ */
+export const providersApiV1IntegrationsProvidersGet = (
+     options?: AxiosRequestConfig
+ ): Promise<AxiosResponse<Response>> => {
+    return axios.get(
+      `/api/v1/integrations/providers`,options
+    );
+  }
+export const getProvidersApiV1IntegrationsProvidersGetUrl = () => {
+
+  return axios.create({
+    baseURL: '',
+    params: null,
+  }).getUri({
+    url: `/api/v1/integrations/providers`,
+    baseURL: '',
+
+
+  });
+}
+
+/**
+ * @summary Connect
+ */
+export const connectApiV1IntegrationsRequestsPost = (
+    connectIntegration: ConnectIntegration, options?: AxiosRequestConfig
+ ): Promise<AxiosResponse<Response>> => {
+    return axios.post(
+      `/api/v1/integrations/requests`,
+      connectIntegration,options
+    );
+  }
+export const getConnectApiV1IntegrationsRequestsPostUrl = () => {
+
+  return axios.create({
+    baseURL: '',
+    params: null,
+  }).getUri({
+    url: `/api/v1/integrations/requests`,
+    baseURL: '',
+
+
+  });
+}
+
+/**
+ * @summary Request Lookup
+ */
+export const requestLookupApiV1IntegrationsRequestsRequestIdGet = (
+    requestId: string,
+    params: RequestLookupApiV1IntegrationsRequestsRequestIdGetParams, options?: AxiosRequestConfig
+ ): Promise<AxiosResponse<Response>> => {
+    return axios.get(
+      `/api/v1/integrations/requests/${requestId}`,{
+    ...options,
+        params: {...params, ...options?.params},}
+    );
+  }
+export const getRequestLookupApiV1IntegrationsRequestsRequestIdGetUrl = (requestId: string,
+    params: RequestLookupApiV1IntegrationsRequestsRequestIdGetParams,) => {
+
+  return axios.create({
+    baseURL: '',
+    params: null,
+  }).getUri({
+    url: `/api/v1/integrations/requests/${requestId}`,
+    baseURL: '',
+    params,
+
+  });
+}
+
+/**
+ * @summary Connection Detail
+ */
+export const connectionDetailApiV1IntegrationsIntegrationIdGet = (
+    integrationId: string,
+    params: ConnectionDetailApiV1IntegrationsIntegrationIdGetParams, options?: AxiosRequestConfig
+ ): Promise<AxiosResponse<Response>> => {
+    return axios.get(
+      `/api/v1/integrations/${integrationId}`,{
+    ...options,
+        params: {...params, ...options?.params},}
+    );
+  }
+export const getConnectionDetailApiV1IntegrationsIntegrationIdGetUrl = (integrationId: string,
+    params: ConnectionDetailApiV1IntegrationsIntegrationIdGetParams,) => {
+
+  return axios.create({
+    baseURL: '',
+    params: null,
+  }).getUri({
+    url: `/api/v1/integrations/${integrationId}`,
+    baseURL: '',
+    params,
+
+  });
+}
+
+/**
+ * @summary Disconnect
+ */
+export const disconnectApiV1IntegrationsIntegrationIdDisconnectPost = (
+    integrationId: string,
+    disconnectIntegrationInput: DisconnectIntegrationInput, options?: AxiosRequestConfig
+ ): Promise<AxiosResponse<Response>> => {
+    return axios.post(
+      `/api/v1/integrations/${integrationId}/disconnect`,
+      disconnectIntegrationInput,options
+    );
+  }
+export const getDisconnectApiV1IntegrationsIntegrationIdDisconnectPostUrl = (integrationId: string,) => {
+
+  return axios.create({
+    baseURL: '',
+    params: null,
+  }).getUri({
+    url: `/api/v1/integrations/${integrationId}/disconnect`,
+    baseURL: '',
+
 
   });
 }
@@ -4803,18 +6730,70 @@ export const getRevokeApiV1MemoryMemoryIdRevokePostUrl = (memoryId: string,) => 
 }
 
 /**
- * @summary List Notifications
+ * @summary Recent Receipts
+ */
+export const recentReceiptsApiV1MultimodalGet = (
+    params: RecentReceiptsApiV1MultimodalGetParams, options?: AxiosRequestConfig
+ ): Promise<AxiosResponse<Response>> => {
+    return axios.get(
+      `/api/v1/multimodal`,{
+    ...options,
+        params: {...params, ...options?.params},}
+    );
+  }
+export const getRecentReceiptsApiV1MultimodalGetUrl = (params: RecentReceiptsApiV1MultimodalGetParams,) => {
+
+  return axios.create({
+    baseURL: '',
+    params: null,
+  }).getUri({
+    url: `/api/v1/multimodal`,
+    baseURL: '',
+    params,
+
+  });
+}
+
+/**
+ * @summary Preview Receipt
+ */
+export const previewReceiptApiV1MultimodalRequestsPost = (
+    bodyPreviewReceiptApiV1MultimodalRequestsPost: BodyPreviewReceiptApiV1MultimodalRequestsPost, options?: AxiosRequestConfig
+ ): Promise<AxiosResponse<Response>> => {const formData = new FormData();
+formData.append(`file`, bodyPreviewReceiptApiV1MultimodalRequestsPost.file);
+formData.append(`workspace_slug`, bodyPreviewReceiptApiV1MultimodalRequestsPost.workspace_slug);
+
+    return axios.post(
+      `/api/v1/multimodal/requests`,
+      formData,options
+    );
+  }
+export const getPreviewReceiptApiV1MultimodalRequestsPostUrl = () => {
+
+  return axios.create({
+    baseURL: '',
+    params: null,
+  }).getUri({
+    url: `/api/v1/multimodal/requests`,
+    baseURL: '',
+
+
+  });
+}
+
+/**
+ * @summary List paginated notifications for the active account
  */
 export const listNotificationsApiV1NotificationsGet = (
-    params: ListNotificationsApiV1NotificationsGetParams, options?: AxiosRequestConfig
- ): Promise<AxiosResponse<Response>> => {
+    params?: ListNotificationsApiV1NotificationsGetParams, options?: AxiosRequestConfig
+ ): Promise<AxiosResponse<NotificationListResponse>> => {
     return axios.get(
       `/api/v1/notifications`,{
     ...options,
         params: {...params, ...options?.params},}
     );
   }
-export const getListNotificationsApiV1NotificationsGetUrl = (params: ListNotificationsApiV1NotificationsGetParams,) => {
+export const getListNotificationsApiV1NotificationsGetUrl = (params?: ListNotificationsApiV1NotificationsGetParams,) => {
 
   return axios.create({
     baseURL: '',
@@ -4851,17 +6830,17 @@ export const getGetNotificationPreferencesApiV1NotificationsPreferencesGetUrl = 
 }
 
 /**
- * @summary Save Notification Preferences
+ * @summary Update per-user notification preferences per category and channel
  */
-export const saveNotificationPreferencesApiV1NotificationsPreferencesPost = (
-    setNoticePreferences: SetNoticePreferences, options?: AxiosRequestConfig
- ): Promise<AxiosResponse<Response>> => {
+export const updateNotificationPreferencesApiV1NotificationsPreferencesPost = (
+    updateNotificationPreferencesRequest: UpdateNotificationPreferencesRequest, options?: AxiosRequestConfig
+ ): Promise<AxiosResponse<NotificationPreferencesResponse>> => {
     return axios.post(
       `/api/v1/notifications/preferences`,
-      setNoticePreferences,options
+      updateNotificationPreferencesRequest,options
     );
   }
-export const getSaveNotificationPreferencesApiV1NotificationsPreferencesPostUrl = () => {
+export const getUpdateNotificationPreferencesApiV1NotificationsPreferencesPostUrl = () => {
 
   return axios.create({
     baseURL: '',
@@ -4875,17 +6854,17 @@ export const getSaveNotificationPreferencesApiV1NotificationsPreferencesPostUrl 
 }
 
 /**
- * @summary Mark Notification
+ * @summary Mark a notification owned by the active account as read
  */
-export const markNotificationApiV1NotificationsRequestsPost = (
-    readNotice: ReadNotice, options?: AxiosRequestConfig
- ): Promise<AxiosResponse<Response>> => {
+export const markNotificationReadApiV1NotificationsRequestsPost = (
+    markNotificationReadRequest: MarkNotificationReadRequest, options?: AxiosRequestConfig
+ ): Promise<AxiosResponse<NotificationReadResponse>> => {
     return axios.post(
       `/api/v1/notifications/requests`,
-      readNotice,options
+      markNotificationReadRequest,options
     );
   }
-export const getMarkNotificationApiV1NotificationsRequestsPostUrl = () => {
+export const getMarkNotificationReadApiV1NotificationsRequestsPostUrl = () => {
 
   return axios.create({
     baseURL: '',
@@ -5159,6 +7138,147 @@ export const getRecordOutcomeFeedbackApiV1OutcomesFeedbackPostUrl = () => {
     params: null,
   }).getUri({
     url: `/api/v1/outcomes/feedback`,
+    baseURL: '',
+
+
+  });
+}
+
+/**
+ * @summary List Payments
+ */
+export const listPaymentsApiV1PaymentsGet = (
+     options?: AxiosRequestConfig
+ ): Promise<AxiosResponse<BillingResponsePaymentList>> => {
+    return axios.get(
+      `/api/v1/payments`,options
+    );
+  }
+export const getListPaymentsApiV1PaymentsGetUrl = () => {
+
+  return axios.create({
+    baseURL: '',
+    params: null,
+  }).getUri({
+    url: `/api/v1/payments`,
+    baseURL: '',
+
+
+  });
+}
+
+/**
+ * @summary Checkout
+ */
+export const checkoutApiV1PaymentsPost = (
+    checkoutRequest: CheckoutRequest, options?: AxiosRequestConfig
+ ): Promise<AxiosResponse<BillingResponseCheckoutResult>> => {
+    return axios.post(
+      `/api/v1/payments`,
+      checkoutRequest,options
+    );
+  }
+export const getCheckoutApiV1PaymentsPostUrl = () => {
+
+  return axios.create({
+    baseURL: '',
+    params: null,
+  }).getUri({
+    url: `/api/v1/payments`,
+    baseURL: '',
+
+
+  });
+}
+
+/**
+ * @summary Checkout
+ */
+export const checkoutApiV1PaymentsCheckoutPost = (
+    checkoutRequest: CheckoutRequest, options?: AxiosRequestConfig
+ ): Promise<AxiosResponse<BillingResponseCheckoutResult>> => {
+    return axios.post(
+      `/api/v1/payments/checkout`,
+      checkoutRequest,options
+    );
+  }
+export const getCheckoutApiV1PaymentsCheckoutPostUrl = () => {
+
+  return axios.create({
+    baseURL: '',
+    params: null,
+  }).getUri({
+    url: `/api/v1/payments/checkout`,
+    baseURL: '',
+
+
+  });
+}
+
+/**
+ * @summary List Invoices
+ */
+export const listInvoicesApiV1PaymentsInvoicesGet = (
+     options?: AxiosRequestConfig
+ ): Promise<AxiosResponse<BillingResponseInvoiceList>> => {
+    return axios.get(
+      `/api/v1/payments/invoices`,options
+    );
+  }
+export const getListInvoicesApiV1PaymentsInvoicesGetUrl = () => {
+
+  return axios.create({
+    baseURL: '',
+    params: null,
+  }).getUri({
+    url: `/api/v1/payments/invoices`,
+    baseURL: '',
+
+
+  });
+}
+
+/**
+ * @summary Invoice Detail
+ */
+export const invoiceDetailApiV1PaymentsInvoicesInvoiceIdGet = (
+    invoiceId: string, options?: AxiosRequestConfig
+ ): Promise<AxiosResponse<BillingResponseInvoiceDetail>> => {
+    return axios.get(
+      `/api/v1/payments/invoices/${invoiceId}`,options
+    );
+  }
+export const getInvoiceDetailApiV1PaymentsInvoicesInvoiceIdGetUrl = (invoiceId: string,) => {
+
+  return axios.create({
+    baseURL: '',
+    params: null,
+  }).getUri({
+    url: `/api/v1/payments/invoices/${invoiceId}`,
+    baseURL: '',
+
+
+  });
+}
+
+/**
+ * @summary Payment Webhook
+ */
+export const paymentWebhookApiV1PaymentsWebhookPost = (
+     options?: AxiosRequestConfig
+ ): Promise<AxiosResponse<BillingResponseWebhookResult>> => {
+    return axios.post(
+      `/api/v1/payments/webhook`,
+      undefined,options
+    );
+  }
+export const getPaymentWebhookApiV1PaymentsWebhookPostUrl = () => {
+
+  return axios.create({
+    baseURL: '',
+    params: null,
+  }).getUri({
+    url: `/api/v1/payments/webhook`,
     baseURL: '',
 
 
@@ -5889,6 +8009,127 @@ export const getCurrentSubscriptionApiV1SubscriptionsCurrentGetUrl = () => {
 }
 
 /**
+ * @summary Ajukan permintaan akses dukungan terbatas untuk tiket sendiri
+ */
+export const createAccessRequestApiV1SupportAccessRequestsPost = (
+    accessRequestBody: AccessRequestBody, options?: AxiosRequestConfig
+ ): Promise<AxiosResponse<EnvelopeAccessRequestData>> => {
+    return axios.post(
+      `/api/v1/support/access-requests`,
+      accessRequestBody,options
+    );
+  }
+export const getCreateAccessRequestApiV1SupportAccessRequestsPostUrl = () => {
+
+  return axios.create({
+    baseURL: '',
+    params: null,
+  }).getUri({
+    url: `/api/v1/support/access-requests`,
+    baseURL: '',
+
+
+  });
+}
+
+/**
+ * @summary Daftar tiket dukungan milik USER
+ */
+export const listSupportRequestsApiV1SupportRequestsGet = (
+    params?: ListSupportRequestsApiV1SupportRequestsGetParams, options?: AxiosRequestConfig
+ ): Promise<AxiosResponse<EnvelopeSupportRequestListData>> => {
+    return axios.get(
+      `/api/v1/support/requests`,{
+    ...options,
+        params: {...params, ...options?.params},}
+    );
+  }
+export const getListSupportRequestsApiV1SupportRequestsGetUrl = (params?: ListSupportRequestsApiV1SupportRequestsGetParams,) => {
+
+  return axios.create({
+    baseURL: '',
+    params: null,
+  }).getUri({
+    url: `/api/v1/support/requests`,
+    baseURL: '',
+    params,
+
+  });
+}
+
+/**
+ * @summary Buka tiket dukungan dengan kode insiden
+ */
+export const openSupportRequestApiV1SupportRequestsPost = (
+    openSupportRequestBody: OpenSupportRequestBody, options?: AxiosRequestConfig
+ ): Promise<AxiosResponse<EnvelopeSupportRequestData>> => {
+    return axios.post(
+      `/api/v1/support/requests`,
+      openSupportRequestBody,options
+    );
+  }
+export const getOpenSupportRequestApiV1SupportRequestsPostUrl = () => {
+
+  return axios.create({
+    baseURL: '',
+    params: null,
+  }).getUri({
+    url: `/api/v1/support/requests`,
+    baseURL: '',
+
+
+  });
+}
+
+/**
+ * @summary Rincian tiket dan balasan; hanya pembuka tiket yang dapat membaca
+ */
+export const getSupportRequestApiV1SupportRequestsRequestIdGet = (
+    requestId: string, options?: AxiosRequestConfig
+ ): Promise<AxiosResponse<EnvelopeSupportTicketDetailData>> => {
+    return axios.get(
+      `/api/v1/support/requests/${requestId}`,options
+    );
+  }
+export const getGetSupportRequestApiV1SupportRequestsRequestIdGetUrl = (requestId: string,) => {
+
+  return axios.create({
+    baseURL: '',
+    params: null,
+  }).getUri({
+    url: `/api/v1/support/requests/${requestId}`,
+    baseURL: '',
+
+
+  });
+}
+
+/**
+ * @summary Simpan ringkasan tersunting tanpa kredensial atau token
+ */
+export const redactSupportTicketApiV1SupportTicketsTicketIdRedactionsPost = (
+    ticketId: string,
+    redactTicketBody: RedactTicketBody, options?: AxiosRequestConfig
+ ): Promise<AxiosResponse<EnvelopeRedactionData>> => {
+    return axios.post(
+      `/api/v1/support/tickets/${ticketId}/redactions`,
+      redactTicketBody,options
+    );
+  }
+export const getRedactSupportTicketApiV1SupportTicketsTicketIdRedactionsPostUrl = (ticketId: string,) => {
+
+  return axios.create({
+    baseURL: '',
+    params: null,
+  }).getUri({
+    url: `/api/v1/support/tickets/${ticketId}/redactions`,
+    baseURL: '',
+
+
+  });
+}
+
+/**
  * Check if required infrastructure is ready.
  *
  * Verifies PostgreSQL and Redis connectivity.
@@ -6210,6 +8451,33 @@ export const getInviteMemberApiV1TeamRequestsPostUrl = () => {
 }
 
 /**
+ * @summary Reply To Ticket
+ */
+export const replyToTicketApiV1TicketsPost = (
+    ticketReplyBody: TicketReplyBody,
+    params: ReplyToTicketApiV1TicketsPostParams, options?: AxiosRequestConfig
+ ): Promise<AxiosResponse<EnvelopeTicketReplyData>> => {
+    return axios.post(
+      `/api/v1/tickets`,
+      ticketReplyBody,{
+    ...options,
+        params: {...params, ...options?.params},}
+    );
+  }
+export const getReplyToTicketApiV1TicketsPostUrl = (params: ReplyToTicketApiV1TicketsPostParams,) => {
+
+  return axios.create({
+    baseURL: '',
+    params: null,
+  }).getUri({
+    url: `/api/v1/tickets`,
+    baseURL: '',
+    params,
+
+  });
+}
+
+/**
  * @summary Reserve Usage
  */
 export const reserveUsageApiV1UsagePost = (
@@ -6252,6 +8520,177 @@ export const getFinishUsageApiV1UsageReservationIdFinishPostUrl = (reservationId
     params: null,
   }).getUri({
     url: `/api/v1/usage/${reservationId}/finish`,
+    baseURL: '',
+
+
+  });
+}
+
+/**
+ * @summary Approve
+ */
+export const approveApiV1WorkspaceApprovalRequestsPost = (
+    approveDecision: ApproveDecision, options?: AxiosRequestConfig
+ ): Promise<AxiosResponse<Response>> => {
+    return axios.post(
+      `/api/v1/workspace/approval/requests`,
+      approveDecision,options
+    );
+  }
+export const getApproveApiV1WorkspaceApprovalRequestsPostUrl = () => {
+
+  return axios.create({
+    baseURL: '',
+    params: null,
+  }).getUri({
+    url: `/api/v1/workspace/approval/requests`,
+    baseURL: '',
+
+
+  });
+}
+
+/**
+ * @summary Revise
+ */
+export const reviseApiV1WorkspaceApprovalsApprovalIdRevisionPost = (
+    approvalId: string,
+    revisionInput: RevisionInput, options?: AxiosRequestConfig
+ ): Promise<AxiosResponse<Response>> => {
+    return axios.post(
+      `/api/v1/workspace/approvals/${approvalId}/revision`,
+      revisionInput,options
+    );
+  }
+export const getReviseApiV1WorkspaceApprovalsApprovalIdRevisionPostUrl = (approvalId: string,) => {
+
+  return axios.create({
+    baseURL: '',
+    params: null,
+  }).getUri({
+    url: `/api/v1/workspace/approvals/${approvalId}/revision`,
+    baseURL: '',
+
+
+  });
+}
+
+/**
+ * @summary Set Policy
+ */
+export const setPolicyApiV1WorkspaceAutomationPolicyRequestsPost = (
+    setPolicy: SetPolicy, options?: AxiosRequestConfig
+ ): Promise<AxiosResponse<Response>> => {
+    return axios.post(
+      `/api/v1/workspace/automation-policy/requests`,
+      setPolicy,options
+    );
+  }
+export const getSetPolicyApiV1WorkspaceAutomationPolicyRequestsPostUrl = () => {
+
+  return axios.create({
+    baseURL: '',
+    params: null,
+  }).getUri({
+    url: `/api/v1/workspace/automation-policy/requests`,
+    baseURL: '',
+
+
+  });
+}
+
+/**
+ * @summary Activate Policy
+ */
+export const activatePolicyApiV1WorkspaceAutomationPoliciesPolicyIdActivatePost = (
+    policyId: string,
+    activatePolicyInput: ActivatePolicyInput, options?: AxiosRequestConfig
+ ): Promise<AxiosResponse<Response>> => {
+    return axios.post(
+      `/api/v1/workspace/automation/policies/${policyId}/activate`,
+      activatePolicyInput,options
+    );
+  }
+export const getActivatePolicyApiV1WorkspaceAutomationPoliciesPolicyIdActivatePostUrl = (policyId: string,) => {
+
+  return axios.create({
+    baseURL: '',
+    params: null,
+  }).getUri({
+    url: `/api/v1/workspace/automation/policies/${policyId}/activate`,
+    baseURL: '',
+
+
+  });
+}
+
+/**
+ * @summary List Notifications
+ */
+export const listNotificationsApiV1WorkspaceNotificationsGet = (
+    params: ListNotificationsApiV1WorkspaceNotificationsGetParams, options?: AxiosRequestConfig
+ ): Promise<AxiosResponse<Response>> => {
+    return axios.get(
+      `/api/v1/workspace/notifications`,{
+    ...options,
+        params: {...params, ...options?.params},}
+    );
+  }
+export const getListNotificationsApiV1WorkspaceNotificationsGetUrl = (params: ListNotificationsApiV1WorkspaceNotificationsGetParams,) => {
+
+  return axios.create({
+    baseURL: '',
+    params: null,
+  }).getUri({
+    url: `/api/v1/workspace/notifications`,
+    baseURL: '',
+    params,
+
+  });
+}
+
+/**
+ * @summary Save Notification Preferences
+ */
+export const saveNotificationPreferencesApiV1WorkspaceNotificationsPreferencesPost = (
+    setNoticePreferences: SetNoticePreferences, options?: AxiosRequestConfig
+ ): Promise<AxiosResponse<Response>> => {
+    return axios.post(
+      `/api/v1/workspace/notifications/preferences`,
+      setNoticePreferences,options
+    );
+  }
+export const getSaveNotificationPreferencesApiV1WorkspaceNotificationsPreferencesPostUrl = () => {
+
+  return axios.create({
+    baseURL: '',
+    params: null,
+  }).getUri({
+    url: `/api/v1/workspace/notifications/preferences`,
+    baseURL: '',
+
+
+  });
+}
+
+/**
+ * @summary Mark Notification
+ */
+export const markNotificationApiV1WorkspaceNotificationsRequestsPost = (
+    readNotice: ReadNotice, options?: AxiosRequestConfig
+ ): Promise<AxiosResponse<Response>> => {
+    return axios.post(
+      `/api/v1/workspace/notifications/requests`,
+      readNotice,options
+    );
+  }
+export const getMarkNotificationApiV1WorkspaceNotificationsRequestsPostUrl = () => {
+
+  return axios.create({
+    baseURL: '',
+    params: null,
+  }).getUri({
+    url: `/api/v1/workspace/notifications/requests`,
     baseURL: '',
 
 
@@ -6598,17 +9037,34 @@ export const getReadyCheckReadyGetUrl = () => {
   });
 }
 
+export type ChangeAccountApiV1AccountsPostResult = AxiosResponse<EnvelopeAccountMutationData>
 export type ProposeApiV1ActionCenterRequestsPostResult = AxiosResponse<Response>
 export type CancelApiV1ActionsActionIdCancelPostResult = AxiosResponse<Response>
+export type CreateAdjustmentApiV1AdjustmentsPostResult = AxiosResponse<EnvelopeAdjustmentData>
+export type ListAccountsApiV1AdminAccountsGetResult = AxiosResponse<EnvelopeAccountListData>
+export type RestoreAccountApiV1AdminAccountsUserIdRestorePostResult = AxiosResponse<EnvelopeAccountMutationData>
+export type SuspendAccountApiV1AdminAccountsUserIdSuspendPostResult = AxiosResponse<EnvelopeAccountMutationData>
+export type ListAdminActionsApiV1AdminActionsGetResult = AxiosResponse<EnvelopeAdminActionListData>
+export type ListAdjustmentsApiV1AdminAdjustmentsGetResult = AxiosResponse<EnvelopeAdjustmentListData>
+export type CreateAdjustmentApiV1AdminAdjustmentsPostResult = AxiosResponse<EnvelopeAdjustmentData>
+export type ListAccessRequestsApiV1AdminRequestsGetResult = AxiosResponse<EnvelopeGrantListData>
+export type ReviewAccessRequestApiV1AdminRequestsPostResult = AxiosResponse<EnvelopeAccessReviewData>
+export type CreateAccessRequestApiV1AdminRequestsNewPostResult = AxiosResponse<EnvelopeNewAccessRequestData>
+export type ListActiveSupportGrantsApiV1AdminSupportGrantsGetResult = AxiosResponse<EnvelopeGrantListData>
+export type RevokeSupportGrantApiV1AdminSupportGrantsGrantIdRevokePostResult = AxiosResponse<EnvelopeRevokeGrantData>
+export type AdminListTicketsApiV1AdminTicketsGetResult = AxiosResponse<EnvelopeAdminTicketListData>
+export type AdminGetTicketApiV1AdminTicketsTicketIdGetResult = AxiosResponse<EnvelopeAdminTicketDetailData>
+export type AdminReplyTicketApiV1AdminTicketsTicketIdRepliesPostResult = AxiosResponse<EnvelopeTicketReplyData>
+export type ReviewAccessRequestApiV1AdministrationRequestsPostResult = AxiosResponse<EnvelopeAccessReviewData>
 export type ListAgentsApiV1AgentsGetResult = AxiosResponse<ListAgentsApiV1AgentsGet200>
 export type RunAgentApiV1AgentsRunPostResult = AxiosResponse<RunAgentApiV1AgentsRunPost200>
 export type AcknowledgeApiV1AlertsAlertIdAcknowledgePostResult = AxiosResponse<Response>
 export type ComparePeriodsApiV1AnalyticsPeriodComparisonPostResult = AxiosResponse<Response>
 export type ComputeMetricApiV1AnalyticsRequestsPostResult = AxiosResponse<Response>
 export type ListApprovalsApiV1ApprovalGetResult = AxiosResponse<ApprovalListResponse>
-export type ApproveApiV1ApprovalRequestsPostResult = AxiosResponse<Response>
+export type DecideApprovalApiV1ApprovalRequestsPostResult = AxiosResponse<ApprovalMutationResponse>
 export type LookupApprovalRequestApiV1ApprovalRequestsRequestIdGetResult = AxiosResponse<ApprovalLookupResponse>
-export type ReviseApiV1ApprovalsApprovalIdRevisionPostResult = AxiosResponse<Response>
+export type RequestApprovalRevisionApiV1ApprovalsApprovalIdRevisionPostResult = AxiosResponse<ApprovalMutationResponse>
 export type DeactivateAccountApiV1AuthAccountDeactivatePostResult = AxiosResponse<AccountDeactivateResponse>
 export type VerifyEmailApiV1AuthEmailVerifyPostResult = AxiosResponse<EmailVerifyResponse>
 export type LoginApiV1AuthLoginPostResult = AxiosResponse<LoginResponse>
@@ -6620,10 +9076,13 @@ export type ListSessionsApiV1AuthSessionsGetResult = AxiosResponse<SessionListRe
 export type RevokeSessionApiV1AuthSessionsRevokePostResult = AxiosResponse<SessionRevokeResponse>
 export type RequestAuthenticationApiV1AuthenticationRequestsPostResult = AxiosResponse<RegistrationResponse>
 export type GetPolicyOverviewApiV1AutomationPolicyGetResult = AxiosResponse<AutomationPolicyOverviewResponse>
-export type SetPolicyApiV1AutomationPolicyRequestsPostResult = AxiosResponse<Response>
+export type CreatePolicyRequestApiV1AutomationPolicyRequestsPostResult = AxiosResponse<PolicyMutationResponse>
 export type LookupPolicyRequestApiV1AutomationPolicyRequestsRequestIdGetResult = AxiosResponse<PolicyRequestLookupResponse>
 export type ListPoliciesApiV1AutomationPoliciesGetResult = AxiosResponse<Response>
-export type ActivatePolicyApiV1AutomationPoliciesPolicyIdActivatePostResult = AxiosResponse<Response>
+export type ActivatePolicyRevisionApiV1AutomationPoliciesPolicyIdActivatePostResult = AxiosResponse<PolicyMutationResponse>
+export type BillingLimitsApiV1BillingLimitsPostResult = AxiosResponse<BillingResponseLimitDecision>
+export type BillingQuotaApiV1BillingQuotaGetResult = AxiosResponse<BillingResponseQuotaOverview>
+export type BillingRequestApiV1BillingRequestsPostResult = AxiosResponse<BillingResponseCalculatedRequest>
 export type GetBusinessApiV1BusinessGetResult = AxiosResponse<BusinessProfileResponse>
 export type ProvisionBusinessApiV1BusinessPostResult = AxiosResponse<BusinessProvisionResponse>
 export type ApproveCampaignApiV1CampaignsCampaignIdApprovalPostResult = AxiosResponse<Response>
@@ -6644,6 +9103,7 @@ export type ReauthenticateApiV1DecisionsReauthPostResult = AxiosResponse<Respons
 export type DecideApiV1DecisionsRequestsPostResult = AxiosResponse<Response>
 export type FreezeBusinessSnapshotApiV1DigitalTwinRequestsPostResult = AxiosResponse<Response>
 export type CompareSnapshotsApiV1DigitalTwinSnapshotsComparePostResult = AxiosResponse<Response>
+export type CorrectReceiptApiV1DocumentsDocumentIdCorrectionsPostResult = AxiosResponse<Response>
 export type ExecuteApiV1ExecutionRequestsPostResult = AxiosResponse<Response>
 export type RetryApiV1ExecutionsExecutionIdRetryPostResult = AxiosResponse<Response>
 export type CreateAccountApiV1FinanceAccountsPostResult = AxiosResponse<Response>
@@ -6651,8 +9111,19 @@ export type RecordIncomeApiV1FinanceIncomePostResult = AxiosResponse<Response>
 export type PostExpenseApiV1FinanceRequestsPostResult = AxiosResponse<Response>
 export type GetGrowthApiV1GrowthGetResult = AxiosResponse<Response>
 export type PublicHelpApiV1HelpGetResult = AxiosResponse<PublicHelp>
+export type ImportsApiV1ImportSyncGetResult = AxiosResponse<Response>
+export type PreviewApiV1ImportSyncRequestsPostResult = AxiosResponse<Response>
+export type ImportPreviewApiV1ImportSyncRequestsImportIdGetResult = AxiosResponse<Response>
+export type ImportDetailApiV1ImportsImportIdGetResult = AxiosResponse<Response>
+export type ConfirmApiV1ImportsImportIdConfirmPostResult = AxiosResponse<Response>
 export type LinkConversationApiV1InboxRequestsPostResult = AxiosResponse<Response>
 export type GetInsightsApiV1InsightsGetResult = AxiosResponse<Response>
+export type ConnectionsApiV1IntegrationsGetResult = AxiosResponse<Response>
+export type ProvidersApiV1IntegrationsProvidersGetResult = AxiosResponse<Response>
+export type ConnectApiV1IntegrationsRequestsPostResult = AxiosResponse<Response>
+export type RequestLookupApiV1IntegrationsRequestsRequestIdGetResult = AxiosResponse<Response>
+export type ConnectionDetailApiV1IntegrationsIntegrationIdGetResult = AxiosResponse<Response>
+export type DisconnectApiV1IntegrationsIntegrationIdDisconnectPostResult = AxiosResponse<Response>
 export type ReserveStockApiV1InventoryRequestsPostResult = AxiosResponse<Response>
 export type GetIsolationApiV1IsolationGetResult = AxiosResponse<IsolationStatusResponse>
 export type RunIsolationApiV1IsolationPostResult = AxiosResponse<IsolationStatusResponse>
@@ -6677,10 +9148,12 @@ export type DraftCampaignApiV1MarketingRequestsPostResult = AxiosResponse<Respon
 export type ListPreferencesApiV1MemoryGetResult = AxiosResponse<Response>
 export type ConfirmApiV1MemoryRequestsPostResult = AxiosResponse<Response>
 export type RevokeApiV1MemoryMemoryIdRevokePostResult = AxiosResponse<Response>
-export type ListNotificationsApiV1NotificationsGetResult = AxiosResponse<Response>
+export type RecentReceiptsApiV1MultimodalGetResult = AxiosResponse<Response>
+export type PreviewReceiptApiV1MultimodalRequestsPostResult = AxiosResponse<Response>
+export type ListNotificationsApiV1NotificationsGetResult = AxiosResponse<NotificationListResponse>
 export type GetNotificationPreferencesApiV1NotificationsPreferencesGetResult = AxiosResponse<NotificationPreferencesResponse>
-export type SaveNotificationPreferencesApiV1NotificationsPreferencesPostResult = AxiosResponse<Response>
-export type MarkNotificationApiV1NotificationsRequestsPostResult = AxiosResponse<Response>
+export type UpdateNotificationPreferencesApiV1NotificationsPreferencesPostResult = AxiosResponse<NotificationPreferencesResponse>
+export type MarkNotificationReadApiV1NotificationsRequestsPostResult = AxiosResponse<NotificationReadResponse>
 export type LookupNotificationRequestApiV1NotificationsRequestsRequestIdGetResult = AxiosResponse<NotificationRequestLookupResponse>
 export type GetOnboardingProfileApiV1OnboardingProfileGetResult = AxiosResponse<OnboardingResponse>
 export type SaveOnboardingProfileApiV1OnboardingProfilePostResult = AxiosResponse<OnboardingResponse>
@@ -6692,6 +9165,12 @@ export type RecordPaymentApiV1OrdersOrderIdPaymentsPostResult = AxiosResponse<Re
 export type RecordReturnApiV1OrdersOrderIdReturnsPostResult = AxiosResponse<Response>
 export type EvaluateApiV1OutcomeRequestsPostResult = AxiosResponse<Response>
 export type RecordOutcomeFeedbackApiV1OutcomesFeedbackPostResult = AxiosResponse<Response>
+export type ListPaymentsApiV1PaymentsGetResult = AxiosResponse<BillingResponsePaymentList>
+export type CheckoutApiV1PaymentsPostResult = AxiosResponse<BillingResponseCheckoutResult>
+export type CheckoutApiV1PaymentsCheckoutPostResult = AxiosResponse<BillingResponseCheckoutResult>
+export type ListInvoicesApiV1PaymentsInvoicesGetResult = AxiosResponse<BillingResponseInvoiceList>
+export type InvoiceDetailApiV1PaymentsInvoicesInvoiceIdGetResult = AxiosResponse<BillingResponseInvoiceDetail>
+export type PaymentWebhookApiV1PaymentsWebhookPostResult = AxiosResponse<BillingResponseWebhookResult>
 export type GetPersonalizationApiV1PersonalizationGetResult = AxiosResponse<Response>
 export type SavePersonalizationApiV1PersonalizationRequestsPostResult = AxiosResponse<Response>
 export type ResetPersonalizationApiV1PersonalizationResetPostResult = AxiosResponse<Response>
@@ -6722,6 +9201,11 @@ export type ReviewStrategyApiV1StrategyReviewsPostResult = AxiosResponse<Respons
 export type SubscriptionOverviewApiV1SubscriptionsGetResult = AxiosResponse<BillingResponseSubscriptionOverview>
 export type SubmitSubscriptionApiV1SubscriptionsPostResult = AxiosResponse<BillingResponseSubscriptionResult>
 export type CurrentSubscriptionApiV1SubscriptionsCurrentGetResult = AxiosResponse<BillingResponseCurrentSubscription>
+export type CreateAccessRequestApiV1SupportAccessRequestsPostResult = AxiosResponse<EnvelopeAccessRequestData>
+export type ListSupportRequestsApiV1SupportRequestsGetResult = AxiosResponse<EnvelopeSupportRequestListData>
+export type OpenSupportRequestApiV1SupportRequestsPostResult = AxiosResponse<EnvelopeSupportRequestData>
+export type GetSupportRequestApiV1SupportRequestsRequestIdGetResult = AxiosResponse<EnvelopeSupportTicketDetailData>
+export type RedactSupportTicketApiV1SupportTicketsTicketIdRedactionsPostResult = AxiosResponse<EnvelopeRedactionData>
 export type ReadyCheckApiV1SystemReadyGetResult = AxiosResponse<unknown>
 export type SystemStatusApiV1SystemStatusGetResult = AxiosResponse<unknown>
 export type ListActivityApiV1TeamActivityGetResult = AxiosResponse<TeamActivityListResponse>
@@ -6735,8 +9219,16 @@ export type UpdateMemberRoleApiV1TeamMembersMemberIdRolePatchResult = AxiosRespo
 export type GetPermissionsApiV1TeamPermissionsGetResult = AxiosResponse<TeamPermissionsResponse>
 export type UpdatePermissionApiV1TeamPermissionsPatchResult = AxiosResponse<TeamPermissionsResponse>
 export type InviteMemberApiV1TeamRequestsPostResult = AxiosResponse<TeamInviteResponse>
+export type ReplyToTicketApiV1TicketsPostResult = AxiosResponse<EnvelopeTicketReplyData>
 export type ReserveUsageApiV1UsagePostResult = AxiosResponse<BillingResponseReservationView>
 export type FinishUsageApiV1UsageReservationIdFinishPostResult = AxiosResponse<BillingResponseUsageRecordView>
+export type ApproveApiV1WorkspaceApprovalRequestsPostResult = AxiosResponse<Response>
+export type ReviseApiV1WorkspaceApprovalsApprovalIdRevisionPostResult = AxiosResponse<Response>
+export type SetPolicyApiV1WorkspaceAutomationPolicyRequestsPostResult = AxiosResponse<Response>
+export type ActivatePolicyApiV1WorkspaceAutomationPoliciesPolicyIdActivatePostResult = AxiosResponse<Response>
+export type ListNotificationsApiV1WorkspaceNotificationsGetResult = AxiosResponse<Response>
+export type SaveNotificationPreferencesApiV1WorkspaceNotificationsPreferencesPostResult = AxiosResponse<Response>
+export type MarkNotificationApiV1WorkspaceNotificationsRequestsPostResult = AxiosResponse<Response>
 export type SelectWorkspaceApiV1WorkspaceRequestsPostResult = AxiosResponse<WorkspaceSessionResponse>
 export type ConfigureWorkspaceApiV1WorkspaceSettingsPostResult = AxiosResponse<Response>
 export type ListWorkspacesApiV1WorkspacesGetResult = AxiosResponse<WorkspaceListResponse>

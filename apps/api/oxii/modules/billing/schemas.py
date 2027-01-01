@@ -267,3 +267,109 @@ class UsageRecordView(BillingModel):
 class BillingResponse[T](BillingModel):
     data: T
     request_id: str
+
+
+class QuotaOverview(BillingModel):
+    subscription: SubscriptionView | None
+    plan: Plan | None
+    quota: list[QuotaView]
+    scheduled: SubscriptionView | None
+    calculated_at: datetime
+
+
+class CalculatedRequest(BillingModel):
+    status: Literal["calculated"]
+    subscription: SubscriptionView | None
+    quota: list[QuotaView]
+
+
+class LimitCheckRequest(BillingModel):
+    metric_code: Literal["AI_REQUEST"] = "AI_REQUEST"
+    quantity: StrictInt = Field(default=1, ge=1, le=1000000000)
+
+
+LimitDecisionReason = Literal[
+    "",
+    "NO_ACTIVE_SUBSCRIPTION",
+    "ENTITLEMENT_DISABLED",
+    "UNSUPPORTED_RESET_POLICY",
+    "QUOTA_EXHAUSTED",
+    "INVALID_QUANTITY",
+]
+
+
+class LimitDecision(BillingModel):
+    decision: Literal["ALLOWED", "REJECTED"]
+    reason: LimitDecisionReason
+    quota: QuotaView | None
+    plans: list[SubscriptionOffer]
+
+
+class CheckoutRequest(BillingModel):
+    subscription_id: UUID
+
+
+class PaymentView(BillingModel):
+    payment_id: UUID
+    invoice_id: UUID
+    provider: str
+    provider_payment_id: str
+    amount: str
+    currency: Literal["IDR"]
+    status: Literal["VERIFIED", "REJECTED"]
+    recorded_at: datetime
+
+
+class InvoiceView(BillingModel):
+    invoice_id: UUID
+    subscription_id: UUID
+    provider: str
+    provider_invoice_id: str
+    amount: str
+    currency: Literal["IDR"]
+    status: Literal["OPEN", "PAID", "VOID"]
+    plan_id: UUID
+    plan_version: int
+    period_start: AwareDatetime
+    period_end: AwareDatetime
+    issued_at: datetime
+    paid_at: datetime | None
+
+
+class InvoiceDetail(InvoiceView):
+    payments: list[PaymentView]
+
+
+class InvoiceList(BillingModel):
+    items: list[InvoiceView]
+
+
+class PaymentList(BillingModel):
+    items: list[PaymentView]
+
+
+class CheckoutPending(BillingModel):
+    provider: str
+    provider_invoice_id: str
+    status: Literal["PENDING"]
+
+
+class CheckoutResult(BillingModel):
+    invoice: InvoiceView
+    checkout: CheckoutPending
+
+
+class WebhookPayload(BillingModel):
+    provider: str = Field(pattern=r"^\S{1,40}$")
+    event_id: str = Field(pattern=r"^\S{1,160}$")
+    type: Literal["payment.succeeded", "payment.failed"]
+    invoice_id: str = Field(pattern=r"^\S{1,120}$")
+    payment_id: str = Field(pattern=r"^\S{1,120}$")
+    amount: str = Field(pattern=r"^(0|[1-9][0-9]{0,12})$")
+    currency: Literal["IDR"]
+    period_start: AwareDatetime
+    timestamp: int = Field(ge=0, le=4102444800)
+
+
+class WebhookResult(BillingModel):
+    status: Literal["applied", "duplicate", "ignored"]

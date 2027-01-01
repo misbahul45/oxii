@@ -112,7 +112,6 @@ async def list_approvals(
     "/requests",
     response_model=ApprovalMutationResponse,
     summary="Confirm or reject a proposed action bound to payload hash and version",
-    include_in_schema=False,
 )
 async def decide_approval(
     *,
@@ -153,7 +152,6 @@ async def lookup_approval_request(
     "/{approval_id}/revision",
     response_model=ApprovalMutationResponse,
     summary="Request revision for an unsuitable approval proposal without execution",
-    include_in_schema=False,
 )
 async def request_approval_revision(
     *,

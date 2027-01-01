@@ -113,7 +113,6 @@ async def get_policy_overview(
     "/requests",
     response_model=PolicyMutationResponse,
     summary="Create a spending approval limit policy revision",
-    include_in_schema=False,
 )
 async def create_policy_request(
     *,
@@ -154,7 +153,6 @@ async def lookup_policy_request(
     "/{policy_id}/activate",
     response_model=PolicyMutationResponse,
     summary="Activate an existing draft or paused automation policy revision",
-    include_in_schema=False,
 )
 async def activate_policy_revision(
     *,

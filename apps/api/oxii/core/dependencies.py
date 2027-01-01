@@ -32,9 +32,28 @@ async def get_identity(
         settings=settings,
         session_factory=session_factory,
     ).resolve_identity(identity)
-    if resolved.role == "ADMIN":
-        path = request.url.path
-        allowed = ("/api/v1/auth/", "/api/v1/admin/", "/api/v1/plans/")
-        if path != "/api/v1/plans" and not path.startswith(allowed):
-            raise ForbiddenError("Platform accounts cannot access customer resources")
+    enforce_platform_boundary(resolved.role, request.method, request.url.path)
     return resolved
+
+
+def enforce_platform_boundary(role: str, method: str, path: str) -> None:
+    platform = path.startswith("/api/v1/admin/") or (
+        method == "POST"
+        and path
+        in {
+            "/api/v1/administration/requests",
+            "/api/v1/accounts",
+            "/api/v1/adjustments",
+            "/api/v1/tickets",
+        }
+    )
+    if platform:
+        if role != "ADMIN":
+            raise ForbiddenError("Platform account required")
+        return
+    if (
+        role == "ADMIN"
+        and path != "/api/v1/plans"
+        and not path.startswith(("/api/v1/auth/", "/api/v1/plans/"))
+    ):
+        raise ForbiddenError("Platform accounts cannot access customer resources")

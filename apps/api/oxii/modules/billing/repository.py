@@ -1,7 +1,8 @@
 from datetime import datetime
-from uuid import UUID
+from uuid import UUID, uuid4
 
 from sqlalchemy import exists, func, select
+from sqlalchemy.dialects.postgresql import insert as pg_insert
 from sqlalchemy.ext.asyncio import AsyncSession
 
 from oxii.core.errors import ForbiddenError, NotFoundError, UnauthorizedError
@@ -9,10 +10,13 @@ from oxii.core.security import Identity
 from oxii.modules.accounts.models import Tenant, User
 from oxii.modules.auth.models import AuthSession
 from oxii.modules.billing.models import (
+    InvoiceRecord,
+    PaymentRecord,
     PlanRecord,
     SubscriptionCommandRecord,
     SubscriptionRecord,
     UsageRecord,
+    WebhookEventRecord,
 )
 from oxii.modules.billing.schemas import (
     ACTIVE_PERIOD_STATUSES,
@@ -215,6 +219,18 @@ async def rights_subscription(
     return await db.scalar(statement)
 
 
+async def active_subscriptions(db: AsyncSession, business_id: UUID) -> list[SubscriptionRecord]:
+    rows = await db.scalars(
+        select(SubscriptionRecord)
+        .where(
+            SubscriptionRecord.business_id == business_id,
+            SubscriptionRecord.status.in_(ACTIVE_PERIOD_STATUSES),
+        )
+        .order_by(SubscriptionRecord.period_start)
+    )
+    return list(rows)
+
+
 async def latest_subscription(db: AsyncSession, business_id: UUID) -> SubscriptionRecord | None:
     return await db.scalar(
         select(SubscriptionRecord)
@@ -365,3 +381,130 @@ async def usage_account_scope(
     if user_tenant_id != business_id:
         raise ForbiddenError()
     return user_status == "active", tenant_status == "active"
+
+
+async def invoice_replay(
+    db: AsyncSession, business_id: UUID, key_hash: str
+) -> InvoiceRecord | None:
+    return await db.scalar(
+        select(InvoiceRecord).where(
+            InvoiceRecord.business_id == business_id,
+            InvoiceRecord.key_hash == key_hash,
+        )
+    )
+
+
+async def open_invoice_for_subscription(
+    db: AsyncSession, business_id: UUID, subscription_id: UUID
+) -> InvoiceRecord | None:
+    return await db.scalar(
+        select(InvoiceRecord).where(
+            InvoiceRecord.business_id == business_id,
+            InvoiceRecord.subscription_id == subscription_id,
+            InvoiceRecord.status == "OPEN",
+        )
+    )
+
+
+async def invoice_by_id(
+    db: AsyncSession, business_id: UUID, invoice_id: UUID, *, lock: bool = False
+) -> InvoiceRecord | None:
+    statement = select(InvoiceRecord).where(
+        InvoiceRecord.business_id == business_id,
+        InvoiceRecord.id == invoice_id,
+    )
+    if lock:
+        statement = statement.with_for_update()
+    return await db.scalar(statement)
+
+
+async def invoice_by_provider(
+    db: AsyncSession, provider: str, provider_invoice_id: str, *, lock: bool = False
+) -> InvoiceRecord | None:
+    statement = select(InvoiceRecord).where(
+        InvoiceRecord.provider == provider,
+        InvoiceRecord.provider_invoice_id == provider_invoice_id,
+    )
+    if lock:
+        statement = statement.with_for_update()
+    return await db.scalar(statement)
+
+
+async def list_invoices(
+    db: AsyncSession, business_id: UUID, limit: int = 20
+) -> list[InvoiceRecord]:
+    rows = await db.scalars(
+        select(InvoiceRecord)
+        .where(InvoiceRecord.business_id == business_id)
+        .order_by(InvoiceRecord.issued_at.desc(), InvoiceRecord.created_at.desc())
+        .limit(limit)
+    )
+    return list(rows)
+
+
+async def payments_for_invoice(db: AsyncSession, invoice_id: UUID) -> list[PaymentRecord]:
+    rows = await db.scalars(
+        select(PaymentRecord)
+        .where(PaymentRecord.invoice_id == invoice_id)
+        .order_by(PaymentRecord.recorded_at.desc())
+    )
+    return list(rows)
+
+
+async def list_payments(
+    db: AsyncSession, business_id: UUID, limit: int = 20
+) -> list[PaymentRecord]:
+    rows = await db.scalars(
+        select(PaymentRecord)
+        .where(PaymentRecord.business_id == business_id)
+        .order_by(PaymentRecord.recorded_at.desc(), PaymentRecord.created_at.desc())
+        .limit(limit)
+    )
+    return list(rows)
+
+
+async def payment_by_event(db: AsyncSession, provider: str, event_id: str) -> PaymentRecord | None:
+    return await db.scalar(
+        select(PaymentRecord).where(
+            PaymentRecord.provider == provider,
+            PaymentRecord.event_id == event_id,
+        )
+    )
+
+
+async def payment_by_provider_payment(
+    db: AsyncSession, invoice_id: UUID, provider_payment_id: str
+) -> PaymentRecord | None:
+    return await db.scalar(
+        select(PaymentRecord).where(
+            PaymentRecord.invoice_id == invoice_id,
+            PaymentRecord.provider_payment_id == provider_payment_id,
+        )
+    )
+
+
+async def claim_webhook_event(
+    db: AsyncSession,
+    *,
+    provider: str,
+    event_id: str,
+    event_type: str,
+    payload_hash: str,
+    received_at: datetime,
+) -> WebhookEventRecord | None:
+    result = await db.execute(
+        pg_insert(WebhookEventRecord)
+        .values(
+            id=uuid4(),
+            provider=provider,
+            event_id=event_id,
+            event_type=event_type,
+            payload_hash=payload_hash,
+            outcome="APPLIED",
+            received_at=received_at,
+            processed_at=received_at,
+        )
+        .on_conflict_do_nothing(index_elements=["provider", "event_id"])
+        .returning(WebhookEventRecord)
+    )
+    return result.scalar_one_or_none()

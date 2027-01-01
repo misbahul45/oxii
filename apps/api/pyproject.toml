@@ -16,6 +16,9 @@ dependencies = [
   "pydantic>=2.10",
   "pydantic-settings>=2.7",
   "python-dotenv>=1.0",
+  "pillow>=11.3",
+  "tesserocr>=2.10,<3",
+  "tessdata.eng==1.0.0",
   "python-multipart>=0.0.20",
   "httpx>=0.28",
   "orjson>=3.10",
@@ -76,7 +79,7 @@ plugins = ["pydantic.mypy"]
 exclude = ["migrations", "tests"]
 
 [[tool.mypy.overrides]]
-module = ["qstash.*", "upstash_redis.*", "langgraph.*", "langchain_core.*", "langfuse.*", "pgvector.*"]
+module = ["tesserocr", "qstash.*", "upstash_redis.*", "langgraph.*", "langchain_core.*", "langfuse.*", "pgvector.*"]
 ignore_missing_imports = true
 
 [tool.pytest.ini_options]

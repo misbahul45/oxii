@@ -331,6 +331,8 @@ async def perform(
         "TransferStock": "inventory.stock_transferred.v1",
         "ReconcileStock": "inventory.stock_reconciled.v1",
         "ConfirmDraft": "sales.confirmed.v1",
+        "PreviewReceipt": "multimodal.previewed.v1",
+        "CorrectReceipt": "multimodal.extraction_corrected.v1",
         "SetPolicy": "automation_policy.active.v1",
         "ActivatePolicy": "automation.policy_activated.v1",
         "RequestRevision": "approval.revision_requested.v1",
