@@ -36,6 +36,7 @@ from oxii.modules.learning.evaluate import Evaluate
 from oxii.modules.learning.verdict import ReviewHypothesis, ReviewHypothesisInput
 from oxii.modules.memory.confirm import Confirm, active_preferences
 from oxii.modules.memory.revoke import Revoke, RevokeInput
+from oxii.modules.notifications import ReadNotice, SetNoticePreferences, inbox
 from oxii.modules.personalization.save import (
     ResetPreferences,
     ResetPreferencesInput,
@@ -96,6 +97,30 @@ class Operation:
 
 
 OperationDep = Annotated[Operation, Depends(Operation)]
+
+
+@router.get("/notifications")
+async def list_notifications(
+    workspace_slug: str,
+    request: Request,
+    actor: Annotated[Identity, Depends(get_identity)],
+    factory: Annotated[async_sessionmaker[AsyncSession], Depends(get_session_factory)],
+) -> Response:
+    async with factory.begin() as db:
+        data = await inbox(await open_context(db, actor, workspace_slug))
+    return Response(data=data, request_id=get_request_id(request.scope))
+
+
+@router.post("/notifications/requests")
+async def mark_notification(body: ReadNotice, operation: OperationDep) -> Response:
+    return await operation.run(body)
+
+
+@router.post("/notifications/preferences")
+async def save_notification_preferences(
+    body: SetNoticePreferences, operation: OperationDep
+) -> Response:
+    return await operation.run(body)
 
 
 @router.get("/knowledge/versions/{version_id}")

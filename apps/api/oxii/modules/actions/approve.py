@@ -6,13 +6,19 @@ from pydantic import Field
 
 from oxii.core.errors import ForbiddenError
 from oxii.modules.actions.propose import price_payload_digest
-from oxii.modules.workspace.operations import Command, Context
+from oxii.modules.workspace.operations import BusinessCommand, Context
 
 
-class Approve(Command):
+class Approve(BusinessCommand):
+    legacy_role = "owner"
     action_id: UUID
     expected_version: int
     ttl_seconds: int = Field(default=3600, ge=1, le=86400)
+
+    async def authorized_context(self, ctx: Context) -> Context:
+        if ctx.actor.role not in {"approver", "owner"}:
+            raise ForbiddenError()
+        return ctx
 
     async def apply(self, ctx: Context) -> dict[str, Any]:
         ctx.require("approver", "owner")

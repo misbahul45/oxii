@@ -43,7 +43,14 @@ import { canAccessWorkspaceLibrary } from '@/lib/workspace-access'
 type Section = { title: string; icon: LucideIcon; links: [string, string][] }
 
 const sections: Section[] = [
-  { title: 'Beranda', icon: House, links: [['Ringkasan', '/dashboard']] },
+  {
+    title: 'Beranda',
+    icon: House,
+    links: [
+      ['Ringkasan', '/dashboard'],
+      ['Pemberitahuan', '/notifications'],
+    ],
+  },
   {
     title: 'Copilot',
     icon: Sparkles,
@@ -70,6 +77,7 @@ const sections: Section[] = [
     icon: ListChecks,
     links: [
       ['Pusat tindakan', '/action-center'],
+      ['Persetujuan', '/decisions'],
       ['Eksekusi', '/execution'],
     ],
   },
@@ -87,6 +95,8 @@ const sections: Section[] = [
     links: [
       ['Preferensi', '/personalization'],
       ['Ruang usaha', '/workspace'],
+      ['Profil usaha', '/onboarding'],
+      ['Kebijakan', '/policy'],
       ['Langganan', '/billing'],
       ['Pengaturan akun', '/settings'],
       ['Keamanan', '/account/security'],
@@ -268,7 +278,7 @@ function WorkspaceFrame({ children, pathname }: { children: ReactNode; pathname:
             <ListChecks size={18} />
             Tindakan
           </Link>
-          <Link href="/proactive-intelligence" aria-label="Sinyal usaha" className="p-1">
+          <Link href="/notifications" aria-label="Buka pemberitahuan" className="p-1">
             <Bell size={19} />
           </Link>
           <Link href="/copilot" aria-label="Buka Copilot" className="p-1">

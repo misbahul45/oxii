@@ -1,6 +1,7 @@
 'use client'
 
 import { Loader2 } from 'lucide-react'
+import Link from 'next/link'
 import { useState, type FormEvent } from 'react'
 
 import { ErrorState } from '@/components/shared/error-state'
@@ -264,9 +265,16 @@ export function ActionCenter() {
                 </div>
               </div>
             ) : (
-              <div>
+              <div className="flex flex-wrap gap-2">
                 <Button type="button" variant="outline" onClick={() => setConfirmingCancel(true)}>
                   Batalkan usulan
+                </Button>
+                <Button type="button" variant="secondary" asChild>
+                  <Link
+                    href={`/decisions?action_id=${proposal.action_id}&version=${proposal.version}`}
+                  >
+                    Tinjau dan putuskan
+                  </Link>
                 </Button>
               </div>
             )}

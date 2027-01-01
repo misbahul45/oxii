@@ -8,6 +8,10 @@ from sqlalchemy.ext.asyncio import AsyncSession
 from oxii.core.config import AppEnv, get_settings
 from oxii.core.database import create_engine
 from oxii.core.errors import ForbiddenError
+from oxii.core.security import hash_password
+from oxii.modules.accounts.models import User
+from oxii.modules.approvals.decision import ApproveDecision
+from oxii.modules.approvals.reauth import Reauthenticate
 from oxii.modules.actions.approve import Approve
 from oxii.modules.actions.cancel import Cancel
 from oxii.modules.actions.policy import SetPolicy
@@ -153,7 +157,24 @@ async def test_verified_user_can_execute_only_an_independent_proposal(shop_facto
             )
             assert cancelled["status"] == "cancelled"
             action = independent["action_id"]
-            await shop.run("USER", Approve, action_id=action, expected_version=1)
+            with pytest.raises(ForbiddenError):
+                await shop.run("USER", Approve, action_id=action, expected_version=1)
+            with pytest.raises(ForbiddenError):
+                await shop.run("USER", ApproveDecision, action_id=action, expected_version=1)
+            user = await db.get(User, actor.user_id)
+            assert user is not None
+            password = str(uuid4())
+            user.password_hash = hash_password(password)
+            await db.flush()
+            auth_key = str(uuid4())
+            grant = await shop.run("USER", Reauthenticate, key=auth_key, password=password)
+            assert grant == await shop.run("USER", Reauthenticate, key=auth_key, password=password)
+            receipts = await Context(db, actor, now).find("receipt", operation="Reauthenticate")
+            assert len(receipts) == 1
+            assert grant["reauth_token"] not in str(receipts)
+            assert password not in str(receipts)
+            await shop.run("USER", ApproveDecision, action_id=action, expected_version=1,
+                           reauth_token=grant["reauth_token"])
             key = str(uuid4())
             from unittest.mock import AsyncMock
 

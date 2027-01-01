@@ -21,6 +21,7 @@ from oxii.modules.auth.idempotency import normalize_key
 from oxii.modules.foundation.models import Product, ProductPrice
 from oxii.modules.jobs.models import Job
 from oxii.modules.jobs.repository import create_event
+from oxii.modules.notice_delivery import deliver
 from oxii.modules.workspace.models import WorkspaceRecord
 from oxii.modules.workspace.repository import resolve_workspace
 from oxii.modules.workspaces.business_repository import BusinessOwnershipRepository
@@ -281,6 +282,7 @@ async def perform(
     await db.flush()
     if (await resolve_workspace(db, actor, command.workspace_slug)).membership_role != current.role:
         raise ForbiddenError()
+    await deliver(authorized, operation, receipt_id)
     await ctx.put(
         "receipt",
         receipt_id,

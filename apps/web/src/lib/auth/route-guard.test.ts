@@ -23,6 +23,12 @@ describe('route guard', () => {
   })
 
   it('identifies protected routes', () => {
+    for (const path of ['/notifications', '/onboarding', '/policy', '/decisions']) {
+      expect(resolveRouteGuard({ pathname: path, hasSession: false })).toEqual({
+        action: 'redirect',
+        destination: loginRedirectPath(path),
+      })
+    }
     expect(isProtectedPath('/billing')).toBe(true)
     expect(isProtectedPath('/billing/usage')).toBe(true)
     expect(isProtectedPath('/dashboard')).toBe(true)
@@ -100,9 +106,13 @@ describe('route guard', () => {
       '/billing',
       '/copilot',
       '/dashboard',
+      '/decisions',
       '/jobs',
       '/knowledge',
+      '/notifications',
+      '/onboarding',
       '/orchestrator',
+      '/policy',
       '/settings',
       '/team',
       '/workspace',
