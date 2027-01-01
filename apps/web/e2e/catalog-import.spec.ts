@@ -4,6 +4,8 @@ import { signIn } from './d3-auth'
 test('USER confirms only valid catalog rows and reopens the result', async ({ page }) => {
   await signIn(page)
   await page.goto('/import-sync')
+  await page.getByRole('button', { name: 'Pratinjau baris' }).click()
+  await expect(page.getByText('Berkas CSV kosong atau tidak terbaca.')).toBeVisible()
   const sku = 'QA-' + Date.now()
   await page
     .getByLabel('Isi CSV')

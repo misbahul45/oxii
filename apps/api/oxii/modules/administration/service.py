@@ -592,11 +592,14 @@ class AdministrationService:
             raise _validation_error("target_type tidak didukung")
         if body.field == "status" and body.new_value not in SUBSCRIPTION_STATUSES:
             raise _validation_error("status langganan tidak valid")
+        parsed_period_end: datetime | None = None
         if body.field == "period_end":
             try:
-                datetime.fromisoformat(body.new_value.replace("Z", "+00:00"))
+                parsed_period_end = datetime.fromisoformat(body.new_value.replace("Z", "+00:00"))
             except ValueError as exc:
                 raise _validation_error("period_end harus berformat ISO 8601") from exc
+            if parsed_period_end.tzinfo is None or parsed_period_end.utcoffset() is None:
+                raise _validation_error("period_end harus memuat zona waktu")
         digest = request_hash(
             ADJUSTMENT_OPERATION,
             body.target_type.value,
@@ -640,10 +643,13 @@ class AdministrationService:
                 subscription.status = body.new_value
                 after = body.new_value
             else:
-                subscription.period_end = datetime.fromisoformat(
-                    body.new_value.replace("Z", "+00:00")
-                )
+                if parsed_period_end is None:
+                    raise _validation_error("period_end harus berformat ISO 8601")
+                if parsed_period_end <= subscription.period_start:
+                    raise _conflict("period_end harus lebih besar dari period_start")
+                subscription.period_end = parsed_period_end
                 after = body.new_value
+            subscription.version += 1
             subscription.updated_at = now
             request_uuid = uuid.uuid4()
             action_record = await repo.create_administrative_action(

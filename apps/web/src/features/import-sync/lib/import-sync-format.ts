@@ -87,20 +87,36 @@ export function previewSummary(preview: ImportPreview): string {
   return importReasonLabel(preview.reason)
 }
 
+function csvCells(line: string) {
+  const pattern = /\s*(?:"((?:[^"]|"")*)"|([^",]*))\s*,/y
+  const input = line + ','
+  const cells: string[] = []
+  while (pattern.lastIndex < input.length) {
+    const match = pattern.exec(input)
+    if (!match) throw new Error('Periksa tanda kutip pada setiap baris CSV.')
+    cells.push((match[1]?.replaceAll('""', '"') ?? match[2] ?? '').trim())
+  }
+  return cells
+}
+
 export function parseCsv(text: string): { columns: string[]; rows: Record<string, string>[] } {
   const lines = text
     .split(/\r?\n/)
     .map((line) => line.trim())
     .filter((line) => line.length > 0)
   if (lines.length === 0) return { columns: [], rows: [] }
-  const columns = (lines[0] ?? '').split(',').map((column) => column.trim())
+  const columns = csvCells(lines[0] ?? '')
+  if (
+    columns.includes('') ||
+    new Set(columns.map((name) => name.toLowerCase())).size !== columns.length
+  ) {
+    throw new Error('Setiap kolom CSV harus memiliki nama yang unik.')
+  }
   const rows = lines.slice(1).map((line) => {
-    const cells = line.split(',')
-    const row: Record<string, string> = {}
-    columns.forEach((column, index) => {
-      row[column] = (cells[index] ?? '').trim()
-    })
-    return row
+    const cells = csvCells(line)
+    if (cells.length !== columns.length)
+      throw new Error('Jumlah kolom tidak sesuai. Apit nilai berkoma dengan tanda kutip.')
+    return Object.fromEntries(columns.map((column, index) => [column, cells[index] ?? '']))
   })
   return { columns, rows }
 }

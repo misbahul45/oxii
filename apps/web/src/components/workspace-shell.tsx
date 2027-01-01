@@ -149,7 +149,7 @@ function Navigation({
   const active = (url: string) => pathname === url || pathname.startsWith(url + '/')
   const hydrated = useHydrated()
   const [expanded, setExpanded] = useState(
-    items.find((section) => section.links.some(([, url]) => active(url)))?.title,
+    sections.find((section) => section.links.some(([, url]) => active(url)))?.title,
   )
   return (
     <nav
@@ -264,7 +264,7 @@ function WorkspaceFrame({ children, pathname }: { children: ReactNode; pathname:
   }))
   const navigation = (
     <Navigation
-      key={pathname + library}
+      key={pathname}
       items={items}
       pathname={pathname}
       account={user?.email.split('@')[0] || 'Akun saya'}
@@ -307,7 +307,7 @@ function WorkspaceFrame({ children, pathname }: { children: ReactNode; pathname:
             <ListChecks size={18} />
             Tindakan
           </Link>
-          <Link href="/notifications" aria-label="Buka pemberitahuan" className="p-1">
+          <Link href="/notifications/activity" aria-label="Buka pemberitahuan" className="p-1">
             <Bell size={19} />
           </Link>
           <Link href="/copilot" aria-label="Buka Copilot" className="p-1">

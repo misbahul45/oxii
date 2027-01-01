@@ -54,6 +54,9 @@ describe('route guard', () => {
       resolveRouteGuard({ pathname: '/admin/accounts', hasSession: true, role: 'USER' }),
     ).toEqual({ action: 'redirect', destination: '/dashboard' })
     expect(
+      resolveRouteGuard({ pathname: '/admin/plans', hasSession: true, role: 'USER' }),
+    ).toEqual({ action: 'notFound' })
+    expect(
       resolveRouteGuard({ pathname: '/admin/plans', hasSession: true, role: 'ADMIN' }),
     ).toEqual({ action: 'allow' })
     expect(

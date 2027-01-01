@@ -1,10 +1,6 @@
 # Status saat ini
 
-[Bukti D3](D3-EVIDENCE.md) mencakup 19 tugas aktif dalam peninjauan pada enam kelompok fitur.
-
-[Bukti D2](D2-EVIDENCE.md) mencakup 36 tugas aktif dalam peninjauan pada 16 kelompok fitur. TASK-INB-002 tetap dipensiunkan.
-
-Seluruh 21 tugas aktif D1 berada dalam peninjauan. [Bukti lokal D1](D1-EVIDENCE.md) merinci pengujian dan batas penerimaan.
+[Penerimaan lokal lintas PIC](ALL-PICS-ACCEPTANCE.md) mencakup 96 tugas aktif berstatus `VERIFIED`. PM menangani 20, D1 21, D2 36 dan D3 19. Lima tugas pensiun tetap di luar perhitungan. Status ini tidak mencakup validasi pembayaran, OAuth dan pengiriman surel pada penyedia produksi.
 
 Sebanyak 20 tugas PM berstatus `VERIFIED`. [Bukti V5](PM-EVIDENCE-V5.md) mencatat cakupan pengujian, integrasi Flaz dan batas rilis. Status ini berlaku untuk kriteria tugas PM. Pekerjaan D1, D2 dan D3 mengikuti registri masing-masing.
 
@@ -25,6 +21,8 @@ Tenant berasal dari sesi terverifikasi. Operasi workspace memakai konteks transa
 
 ## Status aplikasi dan penugasan
 
+## Riwayat sebelum penerimaan lintas PIC
+
 FG-04 (`TASK-BIZ-001`, `TASK-PRF-001`, `TASK-ISO-001`) selesai diimplementasikan dan ditinjau ulang pada cabang `feat/fg04-task-biz-001-business` di atas `origin/master` (`c737181`), belum di-commit dan belum di-push (menunggu pemilik repo & review PM):
 - Skema aditif `S2` (`f6a8d3e21b40` di atas `e4b7c2d91f30`): `business_ownerships` (`UNIQUE(owner_user_id)`) dan `business_ownership_conflicts` menjaga `enabled_rls == 17` dan lulus uji `NOBYPASSRLS` 17 tabel + `WITH CHECK` + round-trip Alembic.
 - Hardening keamanan ADR-008: seluruh mutasi (`update_current_workspace`, `create_branch`, `update_branch`, `archive_current_workspace`, `provision_or_resolve_business`, `save_profile`, `run_isolation_audit`) menjalankan `classify_and_sync_ownership` sebelum replay idempotensi, menolak `ADMIN` huruf besar (`403`), mencegah klaim preemption user tanpa membership, menangani race lintas user dengan `403`, dan menyertakan `Cache-Control: no-store` pada 6 endpoint bisnis.
@@ -37,7 +35,7 @@ Handoff koordinasi PM (berkas global di luar ruang lingkup D1 FG-04):
 - Shell & UI global: `apps/web/src/components/workspace-shell.tsx` (label `Ruang usaha` vs `Bisnis Saya`, ikon `ChevronDown`/`ChevronsUpDown`), `apps/web/src/components/ui/dialog.tsx` (scrim `bg-black/10`, `sr-only` `Close`), `apps/web/src/components/ui/sheet.tsx` (posisi tombol `X`, `sr-only` `Close`), `apps/web/src/app/globals.css` (`:root --muted: #fffcc8`), serta `apps/web/src/providers/query-provider.tsx` (overlay dev `ReactQueryDevtools`).
 - Error TypeScript pra-ada pada `origin/master` (`c737181`): `apps/web/src/features/copilot/components/approval-cards.test.tsx:56`.
 
-FG-02 dan FG-04 berstatus `IN_REVIEW` di registri fitur. FG-33 (`TASK-TEM-001`, `TASK-TEM-002`) dan bagian awal FG-36 (`feat/fg36-task-sec-001-settings-security`) sebelumnya telah digabung pada baseline `master` sebelum pivot `c737181`. [Papan proyek](../10-project-management/PROJECT-BOARD.md) mencatat alokasi, kode lokal, bukti uji, dan pekerjaan per PIC.
+FG-02 dan FG-04 sudah terverifikasi secara lokal. FG-33 (`TASK-TEM-001`, `TASK-TEM-002`) dan bagian awal FG-36 (`feat/fg36-task-sec-001-settings-security`) sebelumnya telah digabung pada baseline `master` sebelum pivot `c737181`. [Papan proyek](../10-project-management/PROJECT-BOARD.md) mencatat alokasi, kode lokal, bukti uji, dan pekerjaan per PIC.
 
 Item tertunda/di luar ruang lingkup Dev 1 FG-33:
 - File global yang dikembalikan ke `master`: header keamanan HTTP di `apps/web/next.config.ts`, posisi `<Toaster>` di `apps/web/src/app/layout.tsx`, token `--muted` terang di `apps/web/src/app/globals.css`, dan migrasi `app-nav.tsx` lintas rute.

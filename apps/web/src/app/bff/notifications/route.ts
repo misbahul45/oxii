@@ -12,7 +12,7 @@ import { change, scope, settings, read, inboxSchema } from '@/features/notificat
 async function forward(path: string, requestId: string, body?: unknown, key?: string) {
   const session = await getSession()
   if (!session) return errorResponse(401, 'UNAUTHENTICATED', 'Authentication required', requestId)
-  const result = await backendFetch<unknown>('/api/v1/notifications' + path, {
+  const result = await backendFetch<unknown>('/api/v1/workspace/notifications' + path, {
     backendToken: session.token,
     ...(key ? { method: 'POST', body, headers: { 'Idempotency-Key': key } } : {}),
   })

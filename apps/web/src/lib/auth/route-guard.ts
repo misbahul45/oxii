@@ -50,7 +50,8 @@ export const PROTECTED_PATHS = [
   '/workspaces',
 ] as const
 
-export type RouteDecision = { action: 'allow' } | { action: 'redirect'; destination: string }
+export type RouteDecision =
+  { action: 'allow' } | { action: 'notFound' } | { action: 'redirect'; destination: string }
 
 export async function requireAuth(): Promise<void> {
   const response = await fetch('/bff/auth/session', {
@@ -85,6 +86,8 @@ export function resolveRouteGuard(input: {
   if (!isProtectedPath(input.pathname)) return { action: 'allow' }
   if (input.hasSession) {
     const admin = /^\/(admin|administration)(\/|$)/.test(input.pathname)
+    if (/^\/admin\/plans(\/|$)/.test(input.pathname) && input.role !== 'ADMIN')
+      return { action: 'notFound' }
     if (admin && input.role !== 'ADMIN') return { action: 'redirect', destination: '/dashboard' }
     if (!admin && input.role === 'ADMIN') return { action: 'redirect', destination: '/admin/plans' }
     return { action: 'allow' }

@@ -263,6 +263,57 @@ async def test_onb_same_key_concurrent_retry_has_one_effect(onboarding_env: Busi
 
 
 @pytest.mark.asyncio
+async def test_onb_002_draft_rejects_invalid_target_without_partial_effect(
+    onboarding_env: BusinessEnv,
+) -> None:
+    tenant = await _create_tenant(onboarding_env, name="Toko Uji Target")
+    actor = await _user_actor(onboarding_env, tenant.id, "Toko Uji Target")
+    audit_before = onboarding_env.scalar(
+        "SELECT COUNT(*) FROM audit_logs WHERE tenant_id = :tid", tid=tenant.id
+    )
+    idempotency_before = onboarding_env.scalar(
+        "SELECT COUNT(*) FROM workspace_idempotency_records WHERE actor_user_id = :uid",
+        uid=actor.user_id,
+    )
+
+    async with _client(onboarding_env) as client:
+        before = await client.get("/api/v1/onboarding/profile", headers=_headers(actor))
+        assert before.status_code == 200
+        snapshot = before.json()["data"]
+
+        for invalid_target in ("-1", "abc", "1,5", ""):
+            response = await client.post(
+                "/api/v1/onboarding/profile",
+                headers=_headers(actor, key=str(uuid.uuid4())),
+                json={**_manual_payload(), "target_monthly_revenue": invalid_target},
+            )
+            assert response.status_code == 422, (invalid_target, response.text)
+
+        after = await client.get("/api/v1/onboarding/profile", headers=_headers(actor))
+        assert after.json()["data"] == snapshot
+
+    assert (
+        onboarding_env.scalar(
+            "SELECT version FROM business_ownerships WHERE tenant_id = :tid", tid=tenant.id
+        )
+        == 1
+    )
+    assert (
+        onboarding_env.scalar(
+            "SELECT COUNT(*) FROM audit_logs WHERE tenant_id = :tid", tid=tenant.id
+        )
+        == audit_before
+    )
+    assert (
+        onboarding_env.scalar(
+            "SELECT COUNT(*) FROM workspace_idempotency_records WHERE actor_user_id = :uid",
+            uid=actor.user_id,
+        )
+        == idempotency_before
+    )
+
+
+@pytest.mark.asyncio
 async def test_onb_owner_only_rejection_does_not_change_owner_record(
     onboarding_env: BusinessEnv,
 ) -> None:

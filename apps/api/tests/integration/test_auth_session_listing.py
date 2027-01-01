@@ -347,3 +347,23 @@ def test_membership_cannot_grant_platform_access_or_mask_a_stale_role(
     env.execute("DELETE FROM workspace_memberships WHERE user_id = :id", id=user_id)
     assert env.client.get("/api/v1/auth/me", headers=headers).status_code == 401
     assert env.client.post("/api/v1/auth/login", json=credentials).status_code == 401
+
+
+def test_rejects_an_expired_session_token(sessions_env: SessionsEnv) -> None:
+    owner = _create_account(sessions_env, label="expired")
+    current = _create_session(sessions_env, account=owner)
+    expired = _create_session(
+        sessions_env,
+        account=owner,
+        created_at=datetime.now(UTC) - timedelta(hours=9),
+        expires_at=datetime.now(UTC) - timedelta(hours=1),
+    )
+
+    expired_response = sessions_env.client.get(
+        "/api/v1/auth/me", headers=_bearer(owner, expired)
+    )
+    listed = sessions_env.client.get("/api/v1/auth/sessions", headers=_bearer(owner, current))
+
+    assert expired_response.status_code == 401
+    assert "user" not in expired_response.text
+    assert _listed_ids(listed.json()) == [str(current)]

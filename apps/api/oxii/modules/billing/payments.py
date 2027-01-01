@@ -244,6 +244,10 @@ async def apply_webhook(
             event.outcome = "DUPLICATE"
             event.processed_at = now
             return WebhookResult(status="duplicate")
+        if invoice.status == "PAID":
+            event.outcome = "DUPLICATE"
+            event.processed_at = now
+            return WebhookResult(status="duplicate")
         succeeded = payload.type == "payment.succeeded"
         db.add(
             PaymentRecord(

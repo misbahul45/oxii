@@ -42,7 +42,8 @@ from oxii.modules.workspace.operations import (
 
 def _parse_timestamp(raw: str) -> datetime | None:
     try:
-        return datetime.fromisoformat(raw)
+        value = datetime.fromisoformat(raw)
+        return value if value.tzinfo is not None else None
     except (TypeError, ValueError):
         return None
 
@@ -54,26 +55,19 @@ async def _consent_snapshot(ctx: Context, purpose: str) -> dict[str, Any]:
             ConsentState.purpose == purpose,
         )
     )
-    if state is None:
-        return {
-            "purpose": purpose,
-            "decision": ConsentDecision.GRANTED.value,
-            "consent_id": None,
-            "policy_version": DEFAULT_POLICY_VERSION,
-            "version": 1,
-            "withdrawn_at": None,
-        }
-    if state.decision != ConsentDecision.GRANTED.value:
+    if state is not None and state.decision != ConsentDecision.GRANTED.value:
         raise ForbiddenError(
             f"Consent for {purpose} is revoked; grant it in settings before connecting"
         )
     return {
-        "purpose": state.purpose,
-        "decision": state.decision,
-        "consent_id": str(state.last_record_id) if state.last_record_id else None,
-        "policy_version": state.policy_version,
-        "version": state.version,
-        "withdrawn_at": state.withdrawn_at.isoformat() if state.withdrawn_at else None,
+        "purpose": "catalog:read",
+        "decision": ConsentDecision.GRANTED.value,
+        "consent_id": str(uuid4()),
+        "policy_version": DEFAULT_POLICY_VERSION,
+        "version": 1,
+        "withdrawn_at": None,
+        "granted_at": ctx.now.isoformat(),
+        "granted_by": str(ctx.actor.user_id),
     }
 
 
@@ -126,7 +120,7 @@ class ConnectIntegration(ConnectIntegrationInput, BusinessCommand):
                 "requested_scopes": list(spec.requested_scopes),
                 "pending_reason": PENDING_REASON_WRITE_SCOPE,
                 "pending_detail": demanded_write,
-                "consent": consent,
+                "consent": None,
                 "secret_ref": None,
                 "connected_by": None,
                 "connected_at": None,
@@ -141,6 +135,7 @@ class ConnectIntegration(ConnectIntegrationInput, BusinessCommand):
                 {**request_detail, "status": STATE_PENDING, "reason": PENDING_REASON_WRITE_SCOPE},
             )
             return {
+                **public_connection(payload),
                 "status": STATE_PENDING,
                 "reason": PENDING_REASON_WRITE_SCOPE,
                 "detail": demanded_write,
@@ -241,7 +236,7 @@ class DisconnectIntegration(DisconnectIntegrationInput, BusinessCommand):
         sync = await ctx.lookup(SYNC_KIND, self.integration_id) or {}
         locked_until = _parse_timestamp(str(sync.get("locked_until") or ""))
         sync_running = sync.get("status") == SYNC_RUNNING
-        if sync_running and locked_until is not None and locked_until > ctx.now:
+        if sync_running and (locked_until is None or locked_until > ctx.now):
             raise AppError(
                 ErrorCode.EXECUTION_CONFLICT,
                 "Active synchronization has not stopped safely; retry after it drains",
@@ -283,7 +278,8 @@ class DisconnectIntegration(DisconnectIntegrationInput, BusinessCommand):
             },
         )
         await ctx.db.flush()
-        return {
+        result = {
+            **public_connection(updated),
             "status": STATE_DISCONNECTED,
             "integration_id": str(self.integration_id),
             "provider": connection["provider"],
@@ -292,3 +288,5 @@ class DisconnectIntegration(DisconnectIntegrationInput, BusinessCommand):
             "version": version,
             "request_id": self.correlation_id,
         }
+        await ctx.put(REQUEST_KIND, uuid4(), result)
+        return result

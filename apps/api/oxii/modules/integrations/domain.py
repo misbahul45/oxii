@@ -154,7 +154,7 @@ def public_connection(payload: dict[str, Any]) -> dict[str, Any]:
         "requested_scopes": payload.get("requested_scopes", []),
         "pending_reason": payload.get("pending_reason"),
         "consent": payload.get("consent"),
-        "secret_ref": payload.get("secret_ref"),
+        "secret_ref": None,
         "credential_revoked_at": payload.get("credential_revoked_at"),
         "connected_by": payload.get("connected_by"),
         "connected_at": payload.get("connected_at"),

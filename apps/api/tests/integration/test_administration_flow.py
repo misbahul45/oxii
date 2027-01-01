@@ -448,6 +448,12 @@ def test_adjustment_stores_reason_before_after_actor(
     assert replay.json()["data"]["replayed"] is True
     assert auth_env.scalar("SELECT count(*) FROM administrative_actions") == 1
 
+    assert (
+        auth_env.scalar(
+            "SELECT version FROM billing_subscriptions WHERE id = :id", id=subscription_id
+        )
+        == 2
+    )
     listing = auth_env.client.get("/api/v1/admin/adjustments", headers=admin)
     assert listing.status_code == 200
     assert listing.json()["data"]["total"] == 1
@@ -463,3 +469,90 @@ def test_admin_routes_require_auth(auth_env: AuthEnv) -> None:
     assert auth_env.client.get("/api/v1/admin/adjustments").status_code == 401
     assert auth_env.client.get("/api/v1/admin/actions").status_code == 401
     assert auth_env.client.get("/api/v1/admin/tickets").status_code == 401
+
+
+def test_adjustment_validates_period_end_without_partial_change(
+    auth_env: AuthEnv, sent_emails: list[dict[str, str]]
+) -> None:
+    _email, _token, _session = register_user(auth_env, sent_emails)
+    tenant_id = auth_env.scalar("SELECT tenant_id FROM users WHERE email = :e", e=_email)
+    asyncio.run(seed_plans(auth_env.session_factory))
+    plan = auth_env.rows(
+        "SELECT plan_id, version FROM billing_plan_revisions ORDER BY version DESC LIMIT 1"
+    )[0]
+    subscription_id = uuid.uuid4()
+    now = datetime.now(UTC)
+    auth_env.execute(
+        "INSERT INTO billing_subscriptions "
+        "(id, business_id, plan_id, plan_version, status, version, "
+        "period_start, period_end, reason, request_id) "
+        "VALUES (:id, :bid, :pid, :pv, 'ACTIVE', 1, :ps, :pe, 'seed', :rid)",
+        id=subscription_id,
+        bid=tenant_id,
+        pid=plan["plan_id"],
+        pv=plan["version"],
+        ps=now,
+        pe=now + timedelta(days=30),
+        rid="seed-request",
+    )
+    admin = make_admin(auth_env, "adj2-admin@example.test")
+    before = auth_env.scalar(
+        "SELECT period_end FROM billing_subscriptions WHERE id = :id", id=subscription_id
+    )
+    expected_before = before.isoformat()
+
+    naive = auth_env.client.post(
+        "/api/v1/admin/adjustments",
+        json={
+            "target_type": "subscription",
+            "target_id": str(subscription_id),
+            "field": "period_end",
+            "expected_before": expected_before,
+            "new_value": "2030-01-01T00:00:00",
+            "reason": "Koreksi tanpa zona waktu",
+        },
+        headers=headers(admin, key=key()),
+    )
+    assert naive.status_code == 422, naive.text
+
+    inverted = auth_env.client.post(
+        "/api/v1/admin/adjustments",
+        json={
+            "target_type": "subscription",
+            "target_id": str(subscription_id),
+            "field": "period_end",
+            "expected_before": expected_before,
+            "new_value": (now - timedelta(days=1)).isoformat(),
+            "reason": "period_end sebelum period_start",
+        },
+        headers=headers(admin, key=key()),
+    )
+    assert inverted.status_code in {409, 422}, inverted.text
+    assert (
+        auth_env.scalar(
+            "SELECT period_end FROM billing_subscriptions WHERE id = :id", id=subscription_id
+        )
+        == before
+    )
+    assert auth_env.scalar("SELECT count(*) FROM administrative_actions") == 0
+
+    ok = auth_env.client.post(
+        "/api/v1/admin/adjustments",
+        json={
+            "target_type": "subscription",
+            "target_id": str(subscription_id),
+            "field": "period_end",
+            "expected_before": expected_before,
+            "new_value": (now + timedelta(days=60)).isoformat(),
+            "reason": "Perpanjangan periode langganan",
+        },
+        headers=headers(admin, key=key()),
+    )
+    assert ok.status_code == 200, ok.text
+    assert ok.json()["data"]["field"] == "period_end"
+    assert ok.json()["data"]["before"] == expected_before
+    actions = auth_env.rows(
+        "SELECT * FROM administrative_actions WHERE action = 'subscription.adjusted'"
+    )
+    assert len(actions) == 1
+    assert actions[0]["details"]["field"] == "period_end"
