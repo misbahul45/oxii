@@ -26,25 +26,22 @@ export async function GET(request: Request): Promise<Response> {
 }
 
 export async function PATCH(request: Request): Promise<Response> {
+  const requestId = getRequestId(request)
+  const session = await getSession()
+  if (!session) {
+    return errorResponse(401, 'UNAUTHENTICATED', 'Authentication required', requestId)
+  }
   return handleIdempotentMutation({
     request,
     schema: teamPermissionUpdateBodySchema,
-    execute: async ({ body, idempotencyKey, requestId }) => {
-      const session = await getSession()
-      if (!session) {
-        return errorResponse(401, 'UNAUTHENTICATED', 'Authentication required', requestId)
-      }
+    execute: async ({ body, idempotencyKey, requestId: reqId }) => {
       const result = await backendFetch<unknown>('/api/v1/team/permissions', {
         method: 'PATCH',
         body,
         backendToken: session.token,
         headers: { 'Idempotency-Key': idempotencyKey },
       })
-      return jsonResponse(
-        { data: result.data, request_id: result.requestId ?? requestId },
-        200,
-        requestId,
-      )
+      return jsonResponse({ data: result.data, request_id: result.requestId ?? reqId }, 200, reqId)
     },
   })
 }

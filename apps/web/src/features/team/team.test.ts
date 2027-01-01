@@ -321,10 +321,17 @@ describe('team request body schemas', () => {
     expect(
       teamPermissionUpdateBodySchema.safeParse({
         role: 'staff',
-        permission: 'audit:read',
+        permission: '  audit:read  ',
         granted: true,
       }).success,
     ).toBe(true)
+    expect(
+      teamPermissionUpdateBodySchema.safeParse({
+        role: 'staff',
+        permission: 'team:manage_permissions',
+        granted: true,
+      }).success,
+    ).toBe(false)
     expect(
       teamPermissionUpdateBodySchema.safeParse({
         role: 'owner',
@@ -641,22 +648,22 @@ describe('team api client', () => {
 })
 
 describe('team format helpers', () => {
-  it('maps every known error code and falls back cleanly', () => {
+  it('maps every known error code to Bahasa Indonesia and falls back cleanly', () => {
     const cases: Array<[string, RegExp]> = [
-      ['MEMBER_ALREADY_EXISTS', /active member/i],
-      ['INVITATION_CONFLICT', /pending invitation/i],
-      ['INVITATION_UNAVAILABLE', /expired/i],
-      ['ACCOUNT_OWNERSHIP_CONFLICT', /sole active workspace owner/i],
-      ['ACTIVE_WORK_UNASSIGNED', /active jobs/i],
-      ['VERSION_CONFLICT', /refresh the page/i],
-      ['FORBIDDEN', /do not have permission/i],
-      ['EXECUTION_CONFLICT', /current record state/i],
-      ['IDEMPOTENCY_CONFLICT', /duplicate request/i],
-      ['VALIDATION_ERROR', /invalid/i],
-      ['WORKSPACE_UNAVAILABLE', /unavailable/i],
-      ['NOT_FOUND', /could not be found/i],
-      ['UNAUTHORIZED', /session has expired/i],
-      ['UNAUTHENTICATED', /session has expired/i],
+      ['MEMBER_ALREADY_EXISTS', /anggota aktif/i],
+      ['INVITATION_CONFLICT', /undangan tertunda/i],
+      ['INVITATION_UNAVAILABLE', /kedaluwarsa|ditutup/i],
+      ['ACCOUNT_OWNERSHIP_CONFLICT', /kepemilikan bisnis/i],
+      ['ACTIVE_WORK_UNASSIGNED', /tugas aktif/i],
+      ['VERSION_CONFLICT', /muat ulang/i],
+      ['FORBIDDEN', /akses ditolak/i],
+      ['EXECUTION_CONFLICT', /bertentangan/i],
+      ['IDEMPOTENCY_CONFLICT', /permintaan duplikat/i],
+      ['VALIDATION_ERROR', /tidak valid/i],
+      ['WORKSPACE_UNAVAILABLE', /dipensiunkan|bisnis tunggal/i],
+      ['NOT_FOUND', /tidak ditemukan/i],
+      ['UNAUTHORIZED', /sesi anda telah berakhir/i],
+      ['UNAUTHENTICATED', /sesi anda telah berakhir/i],
     ]
     for (const [code, pattern] of cases) {
       const error = new BffError({ status: 409, code, message: 'raw backend text' })
@@ -665,54 +672,101 @@ describe('team format helpers', () => {
 
     expect(
       formatTeamError(
-        new BffError({ status: 500, code: 'UNKNOWN_CODE', message: 'Custom message' }),
-        'fallback',
-      ),
-    ).toBe('Custom message')
-    expect(
-      formatTeamError(
-        new BffError({ status: 500, code: 'UNKNOWN_CODE', message: '   ' }),
+        new BffError({ status: 500, code: 'UNKNOWN_CODE', message: 'Raw server text' }),
         'fallback',
       ),
     ).toBe('fallback')
-    expect(formatTeamError(new Error('Boom'), 'fallback')).toBe('Boom')
+    expect(formatTeamError(new Error('Boom'), 'fallback')).toBe('fallback')
     expect(formatTeamError('non-error', 'fallback')).toBe('fallback')
   })
 
-  it('formats role labels, member and invitation status labels, activity summaries, and timestamps', () => {
-    expect(formatRoleLabel('owner')).toBe('Owner')
+  it('formats Bahasa Indonesia role labels, status labels, activity summaries, and timestamps', () => {
+    expect(formatRoleLabel('owner')).toBe('Pemilik')
     expect(formatRoleLabel('admin')).toBe('Admin')
-    expect(formatRoleLabel('manager')).toBe('Manager')
-    expect(formatRoleLabel('staff')).toBe('Staff')
-    expect(formatRoleLabel('approver')).toBe('Approver')
-    expect(formatRoleLabel('viewer')).toBe('Viewer')
-    expect(formatRoleLabel('custom_role')).toBe('custom_role')
+    expect(formatRoleLabel('manager')).toBe('Manajer')
+    expect(formatRoleLabel('staff')).toBe('Staf')
+    expect(formatRoleLabel('approver')).toBe('Penyetuju')
+    expect(formatRoleLabel('viewer')).toBe('Pengamat')
+    expect(formatRoleLabel('user')).toBe('Pemilik bisnis')
+    expect(formatRoleLabel('custom_role')).toBe('Anggota')
 
-    expect(formatMemberStatusLabel('active')).toBe('Active')
-    expect(formatMemberStatusLabel('revoked')).toBe('Revoked')
-    expect(formatMemberStatusLabel('other')).toBe('other')
+    expect(formatMemberStatusLabel('active')).toBe('Aktif')
+    expect(formatMemberStatusLabel('revoked')).toBe('Dicabut')
+    expect(formatMemberStatusLabel('other')).toBe('Tidak diketahui')
 
-    expect(formatInvitationStatusLabel('pending')).toBe('Pending')
-    expect(formatInvitationStatusLabel('accepted')).toBe('Accepted')
-    expect(formatInvitationStatusLabel('rejected')).toBe('Declined')
-    expect(formatInvitationStatusLabel('revoked')).toBe('Revoked')
-    expect(formatInvitationStatusLabel('expired')).toBe('Expired')
-    expect(formatInvitationStatusLabel('other')).toBe('other')
+    expect(formatInvitationStatusLabel('pending')).toBe('Menunggu')
+    expect(formatInvitationStatusLabel('accepted')).toBe('Diterima')
+    expect(formatInvitationStatusLabel('rejected')).toBe('Ditolak')
+    expect(formatInvitationStatusLabel('revoked')).toBe('Dicabut')
+    expect(formatInvitationStatusLabel('expired')).toBe('Kedaluwarsa')
+    expect(formatInvitationStatusLabel('other')).toBe('Tidak diketahui')
+    expect(formatRoleLabel('__proto__')).toBe('Anggota')
+    expect(formatRoleLabel('toString')).toBe('Anggota')
 
     for (const permission of TEAM_ALL_PERMISSIONS) {
       expect(TEAM_PERMISSION_INFO[permission].label.length).toBeGreaterThan(2)
       expect(TEAM_PERMISSION_INFO[permission].description.length).toBeGreaterThan(5)
     }
 
-    expect(formatActivityLabel('team.invited.v1')).toBe('Invitation created')
-    expect(formatActivitySummary(SAMPLE_ACTIVITY)).toBe('Invited new@oxii.local as Staff.')
+    expect(formatActivityLabel('team.invited.v1')).toBe('Undangan dikirim')
+    expect(formatActivityLabel('team.invitation_revoked.v1')).toBe('Undangan dicabut')
+    expect(formatActivityLabel('team.invitation_accepted.v1')).toBe('Undangan diterima')
+    expect(formatActivityLabel('team.invitation_rejected.v1')).toBe('Undangan ditolak')
+    expect(formatActivityLabel('team.role_updated.v1')).toBe('Peran anggota diperbarui')
+    expect(formatActivityLabel('team.member_role_updated.v1')).toBe('Peran anggota diperbarui')
+    expect(formatActivityLabel('team.permission_updated.v1')).toBe('Izin peran diperbarui')
+    expect(formatActivityLabel('team.member_removed.v1')).toBe('Anggota dihapus')
+    expect(formatActivityLabel('team.unknown.v9')).toBe('Aktivitas tim tercatat')
+    expect(formatActivitySummary(SAMPLE_ACTIVITY)).toBe('Mengundang new@oxii.local sebagai Staf.')
+    expect(
+      formatActivitySummary({
+        ...SAMPLE_ACTIVITY,
+        action: 'team.invitation_revoked.v1',
+        details: { email: 'old@oxii.local' },
+      }),
+    ).toBe('Mencabut undangan tertunda untuk old@oxii.local.')
+    expect(
+      formatActivitySummary({
+        ...SAMPLE_ACTIVITY,
+        action: 'team.invitation_accepted.v1',
+        details: { role: 'manager' },
+      }),
+    ).toBe('Undangan diterima dengan peran Manajer.')
+    expect(
+      formatActivitySummary({
+        ...SAMPLE_ACTIVITY,
+        action: 'team.invitation_rejected.v1',
+        details: null,
+      }),
+    ).toBe('Undangan kolaborasi ditolak.')
+    expect(
+      formatActivitySummary({
+        ...SAMPLE_ACTIVITY,
+        action: 'team.permission_updated.v1',
+        details: { role: 'staff', permission: 'audit:read', granted: true },
+      }),
+    ).toBe('Mengizinkan "Baca catatan audit" untuk peran Staf.')
+    expect(
+      formatActivitySummary({
+        ...SAMPLE_ACTIVITY,
+        action: 'team.role_updated.v1',
+        details: { previous_role: 'staff', role: 'manager' },
+      }),
+    ).toBe('Peran diubah dari Staf menjadi Manajer.')
     expect(
       formatActivitySummary({
         ...SAMPLE_ACTIVITY,
         action: 'team.member_removed.v1',
         details: { reassigned_jobs_count: 2, revoked_sessions_count: 1 },
       }),
-    ).toBe('Removed a member from the workspace, reassigned 2 active jobs, revoked 1 session.')
+    ).toBe('Anggota dihapus dari ruang usaha, 2 tugas aktif dialihkan, 1 sesi dicabut.')
+    expect(
+      formatActivitySummary({
+        ...SAMPLE_ACTIVITY,
+        action: 'team.unknown.v9',
+        details: null,
+      }),
+    ).toBe('Undangan tim tercatat dalam arsip audit.')
 
     expect(formatTeamTimestamp('not-a-date')).toBe('not-a-date')
     expect(formatTeamTimestamp(TIMESTAMP)).not.toBe(TIMESTAMP)
