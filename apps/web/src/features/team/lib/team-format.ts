@@ -116,33 +116,39 @@ export const TEAM_PERMISSION_INFO: Record<TeamPermission, { label: string; descr
 
 export function formatTeamError(error: unknown, fallback: string): string {
   if (error instanceof BffError && Object.hasOwn(ERROR_MESSAGES, error.code)) {
-    return ERROR_MESSAGES[error.code]
+    return ERROR_MESSAGES[error.code] ?? fallback
   }
   return fallback
 }
 
 export function formatRoleLabel(role: string): string {
   const key = role.trim().toLowerCase()
-  return Object.hasOwn(TEAM_ROLE_LABELS, key) ? TEAM_ROLE_LABELS[key] : 'Anggota'
+  return (Object.hasOwn(TEAM_ROLE_LABELS, key) ? TEAM_ROLE_LABELS[key] : undefined) ?? 'Anggota'
 }
 
 export function formatMemberStatusLabel(status: string): string {
   const key = status.trim().toLowerCase()
-  return Object.hasOwn(TEAM_MEMBER_STATUS_LABELS, key)
-    ? TEAM_MEMBER_STATUS_LABELS[key]
-    : 'Tidak diketahui'
+  return (
+    (Object.hasOwn(TEAM_MEMBER_STATUS_LABELS, key) ? TEAM_MEMBER_STATUS_LABELS[key] : undefined) ??
+    'Tidak diketahui'
+  )
 }
 
 export function formatInvitationStatusLabel(status: string): string {
   const key = status.trim().toLowerCase()
-  return Object.hasOwn(TEAM_INVITATION_STATUS_LABELS, key)
-    ? TEAM_INVITATION_STATUS_LABELS[key]
-    : 'Tidak diketahui'
+  return (
+    (Object.hasOwn(TEAM_INVITATION_STATUS_LABELS, key)
+      ? TEAM_INVITATION_STATUS_LABELS[key]
+      : undefined) ?? 'Tidak diketahui'
+  )
 }
 
 export function formatResourceTypeLabel(resourceType: string): string {
   const key = resourceType.trim().toLowerCase()
-  return Object.hasOwn(RESOURCE_TYPE_LABELS, key) ? RESOURCE_TYPE_LABELS[key] : 'Catatan tim'
+  return (
+    (Object.hasOwn(RESOURCE_TYPE_LABELS, key) ? RESOURCE_TYPE_LABELS[key] : undefined) ??
+    'Catatan tim'
+  )
 }
 
 export function formatTeamTimestamp(value: string): string {

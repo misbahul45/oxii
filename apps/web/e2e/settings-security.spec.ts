@@ -258,7 +258,7 @@ async function assertNoDomAnomalies(page: Page, context: string): Promise<void> 
     const main = document.querySelector('main')
     if (main && isVisible(main)) {
       checkOverlaps(main, 'main')
-      const mainText = main instanceof HTMLElement ? main.innerText : (main.textContent ?? '')
+      const mainText = main.innerText ?? main.textContent ?? ''
       const forbiddenLeaks = [
         'optional_analytics',
         'optional_product_telemetry',

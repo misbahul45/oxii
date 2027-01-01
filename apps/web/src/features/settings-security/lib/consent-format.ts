@@ -57,7 +57,7 @@ const ROLE_LABELS: Record<string, string> = {
   viewer: 'Anggota baca-saja',
 }
 
-const ERROR_COPY: Record<string, { title: string; message: string }> = {
+const ERROR_COPY = {
   FORBIDDEN: {
     title: 'Akses ditolak',
     message: 'Hanya pemilik bisnis terverifikasi yang dapat mengelola izin pemrosesan ini.',
@@ -96,13 +96,14 @@ const ERROR_COPY: Record<string, { title: string; message: string }> = {
     title: 'Respons tidak sesuai',
     message: 'Format data dari server tidak sesuai. Muat ulang halaman lalu coba lagi.',
   },
-}
+} satisfies Record<string, { title: string; message: string }>
 
 export function formatPurposeCopy(
   purpose: string,
   fallback?: Partial<LocalizedPurposeCopy>,
 ): LocalizedPurposeCopy {
-  if (Object.hasOwn(PURPOSE_COPY, purpose)) return PURPOSE_COPY[purpose]
+  const match = Object.hasOwn(PURPOSE_COPY, purpose) ? PURPOSE_COPY[purpose] : undefined
+  if (match) return match
   return {
     label: fallback?.label?.trim() || 'Tujuan pemrosesan opsional',
     description:
@@ -114,18 +115,19 @@ export function formatPurposeCopy(
 }
 
 export function formatEventLabel(eventName: string): string {
-  return Object.hasOwn(EVENT_LABELS, eventName)
-    ? EVENT_LABELS[eventName]
-    : 'Perubahan persetujuan data'
+  return (
+    (Object.hasOwn(EVENT_LABELS, eventName) ? EVENT_LABELS[eventName] : undefined) ??
+    'Perubahan persetujuan data'
+  )
 }
 
 export function formatActorRole(role: string | null | undefined): string {
   if (!role || !role.trim()) return 'Pengguna'
   const trimmed = role.trim()
-  if (trimmed === 'ADMIN') return ROLE_LABELS.ADMIN
-  if (Object.hasOwn(ROLE_LABELS, trimmed)) return ROLE_LABELS[trimmed]
+  if (trimmed === 'ADMIN') return ROLE_LABELS.ADMIN ?? 'Admin platform'
+  if (Object.hasOwn(ROLE_LABELS, trimmed)) return ROLE_LABELS[trimmed] ?? 'Anggota baca-saja'
   const lowered = trimmed.toLowerCase()
-  if (Object.hasOwn(ROLE_LABELS, lowered)) return ROLE_LABELS[lowered]
+  if (Object.hasOwn(ROLE_LABELS, lowered)) return ROLE_LABELS[lowered] ?? 'Anggota baca-saja'
   return 'Anggota baca-saja'
 }
 
@@ -136,11 +138,13 @@ export function formatConsentError(error: unknown): {
 } {
   if (error instanceof ConsentApiError) {
     if (Object.hasOwn(ERROR_COPY, error.code)) {
-      const mapped = ERROR_COPY[error.code]
-      return {
-        title: mapped.title,
-        message: mapped.message,
-        isConflict: error.status === 409,
+      const mapped = ERROR_COPY[error.code as keyof typeof ERROR_COPY]
+      if (mapped) {
+        return {
+          title: mapped.title,
+          message: mapped.message,
+          isConflict: error.status === 409,
+        }
       }
     }
     if (error.status === 409) {
