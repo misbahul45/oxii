@@ -760,7 +760,7 @@ async def test_bdd_prf_001_profile_sync_partial_update_retired_endpoints_and_aud
         iso_data = iso_res.json()["data"]
         assert iso_data["ownership_status"] == "verified"
         assert iso_data["business_id"] == str(tenant.id)
-        assert iso_data["rls_tables_active"] == 17
+        assert iso_data["rls_tables_active"] == 18
         assert iso_data["conflicts"] == []
 
         retired_calls = [
@@ -880,7 +880,7 @@ async def test_bdd_iso_001_dry_run_quarantine_edge_cases_and_inactive_user(
         )
         assert dry_clean.status_code == 200
         assert dry_clean.json()["data"]["ownership_status"] == "verified"
-        assert dry_clean.json()["data"]["rls_tables_active"] == 17
+        assert dry_clean.json()["data"]["rls_tables_active"] == 18
         assert (
             business_env.scalar(
                 "SELECT COUNT(*) FROM business_ownerships WHERE owner_user_id = :uid",
@@ -1008,7 +1008,7 @@ async def test_bdd_iso_001_quarantine_multi_business_owner_preserves_history(
         assert audit_res.status_code == 200
         audit_data = audit_res.json()["data"]
         assert audit_data["ownership_status"] == "quarantined"
-        assert audit_data["rls_tables_active"] == 17
+        assert audit_data["rls_tables_active"] == 18
         assert len(audit_data["conflicts"]) == 1
         assert audit_data["conflicts"][0]["conflict_type"] == "multi_business_owner"
         assert audit_data["conflicts"][0]["status"] == "quarantined"

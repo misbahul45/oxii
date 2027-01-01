@@ -63,9 +63,13 @@ const current = {
 
 const trialResult = { subscription, scheduled: null }
 
-function notFound() {
-  return new BffError({ status: 404, code: 'NOT_FOUND', message: 'Not found' })
+const empty = {
+  current: null,
+  plans: [{ plan: current.plan, version: 1 }],
+  history: [],
+  cancel_at_period_end: false,
 }
+const overview = { ...empty, current }
 
 function renderPage() {
   const queryClient = new QueryClient({
@@ -90,45 +94,47 @@ afterEach(() => {
 
 it.each(['PENDING_PAYMENT', 'EXPIRED'])('menjelaskan kuota nonaktif untuk %s', async (status) => {
   vi.mocked(bffRequest).mockResolvedValue({
-    ...current,
-    subscription: { ...current.subscription, status },
-    quota: [],
+    ...overview,
+    current: { ...current, subscription: { ...current.subscription, status }, quota: [] },
   })
   renderPage()
-  expect(await screen.findByText('Tidak ada kuota aktif untuk periode ini.')).toBeTruthy()
+  expect(await screen.findByText('No active quota for this period.')).toBeTruthy()
 })
 
 it('menampilkan data langganan berjalan beserta sisa kuota per metrik', async () => {
   expect(currentSubscriptionSchema.safeParse(current).success).toBe(true)
-  vi.mocked(bffRequest).mockResolvedValue(current)
+  vi.mocked(bffRequest).mockResolvedValue(overview)
   renderPage()
   expect(await screen.findByText('Uji Coba')).toBeTruthy()
-  expect(screen.getByText('Masa uji')).toBeTruthy()
-  expect(screen.getByText('Gratis')).toBeTruthy()
+  expect(screen.getByText('Trial')).toBeTruthy()
+  expect(screen.getByText('Free')).toBeTruthy()
   expect(screen.getByText('Jan 1, 2026 – Jan 15, 2026')).toBeTruthy()
-  expect(screen.getByText('Permintaan AI')).toBeTruthy()
-  expect(screen.getByText('Terpakai 5 dari 20')).toBeTruthy()
-  expect(screen.getByText('Sisa 15')).toBeTruthy()
-  expect(screen.getByText('Jendela Jan 1, 2026 – Feb 1, 2026')).toBeTruthy()
-  expect(screen.queryByText('Perubahan paket terjadwal')).toBeNull()
+  expect(screen.getByText('AI requests')).toBeTruthy()
+  expect(screen.getByText('Used 5 of 20')).toBeTruthy()
+  expect(screen.getByText('15 remaining')).toBeTruthy()
+  expect(screen.getByText('Usage window Jan 1, 2026 – Feb 1, 2026')).toBeTruthy()
+  expect(screen.queryByText('Scheduled plan change')).toBeNull()
 })
 
 it('menampilkan jadwal perubahan paket bila ada', async () => {
   vi.mocked(bffRequest).mockResolvedValue({
-    ...current,
-    scheduled: {
-      ...subscription,
-      subscription_id: '42000000-0000-4000-8000-000000000004',
-      status: 'PENDING_PAYMENT' as const,
-      period_start: '2026-01-15T00:00:00Z',
-      period_end: '2027-01-15T00:00:00Z',
-      reason: 'Checkout to PROFESSIONAL',
+    ...overview,
+    current: {
+      ...current,
+      scheduled: {
+        ...subscription,
+        subscription_id: '42000000-0000-4000-8000-000000000004',
+        status: 'PENDING_PAYMENT' as const,
+        period_start: '2026-01-15T00:00:00Z',
+        period_end: '2027-01-15T00:00:00Z',
+        reason: 'Checkout to PROFESSIONAL',
+      },
     },
   })
   renderPage()
-  expect(await screen.findByText('Perubahan paket terjadwal')).toBeTruthy()
-  expect(screen.getByText('Menunggu pembayaran')).toBeTruthy()
-  expect(screen.getByText('Berlaku Jan 15, 2026')).toBeTruthy()
+  expect(await screen.findByText('Scheduled plan change')).toBeTruthy()
+  expect(screen.getByText('Pending payment')).toBeTruthy()
+  expect(screen.getByText('Starts Jan 15, 2026')).toBeTruthy()
   expect(screen.getByText('Checkout to PROFESSIONAL')).toBeTruthy()
 })
 
@@ -140,19 +146,37 @@ it('menampilkan state belum berlangganan lalu memulai masa uji dan menyegarkan',
       started = true
       return trialResult
     }
-    if (started) return current
-    throw notFound()
+    return started ? overview : empty
   })
   const user = userEvent.setup()
   renderPage()
-  expect(await screen.findByText('Belum ada langganan')).toBeTruthy()
-  await user.click(screen.getByRole('button', { name: 'Mulai masa uji' }))
+  expect(await screen.findByText('No subscription yet')).toBeTruthy()
+  await user.click(screen.getByRole('button', { name: 'Start free trial' }))
   const [path, options] = postCalls()[0] ?? []
   expect(path).toBe('/bff/subscriptions')
-  expect(options?.body).toEqual({})
+  expect(options?.body).toEqual({ action: 'START_TRIAL', expected_version: 0, confirm: true })
   expect(options?.headers?.['Idempotency-Key']).toMatch(KEY)
   expect(await screen.findByText('Uji Coba')).toBeTruthy()
-  expect(screen.getByText('Masa uji')).toBeTruthy()
+  expect(screen.getByText('Trial')).toBeTruthy()
+})
+
+it('requires confirmation before scheduling cancellation', async () => {
+  vi.mocked(bffRequest).mockImplementation(async (_, options) =>
+    options?.method === 'POST' ? trialResult : overview,
+  )
+  const user = userEvent.setup()
+  renderPage()
+  await user.click(await screen.findByRole('button', { name: 'Cancel at period end' }))
+  expect(postCalls()).toHaveLength(0)
+  await user.click(screen.getByRole('button', { name: 'Go back' }))
+  expect(postCalls()).toHaveLength(0)
+  await user.click(screen.getByRole('button', { name: 'Cancel at period end' }))
+  await user.click(screen.getByRole('button', { name: 'Confirm cancellation' }))
+  expect(postCalls()[0]?.[1]?.body).toEqual({
+    action: 'CANCEL_AT_PERIOD_END',
+    expected_version: 1,
+    confirm: true,
+  })
 })
 
 it('menampilkan kegagalan muat secara eksplisit tanpa tombol mulai masa uji', async () => {
@@ -165,10 +189,10 @@ it('menampilkan kegagalan muat secara eksplisit tanpa tombol mulai masa uji', as
   )
   renderPage()
   const alert = await screen.findByRole('alert')
-  expect(alert.textContent).toContain('Langganan tidak dapat dimuat')
+  expect(alert.textContent).toContain('Could not load subscription')
   expect(alert.textContent).toContain('The upstream service returned an error')
-  expect(screen.getByRole('button', { name: 'Coba lagi' })).toBeTruthy()
-  expect(screen.queryByRole('button', { name: 'Mulai masa uji' })).toBeNull()
+  expect(screen.getByRole('button', { name: 'Try again' })).toBeTruthy()
+  expect(screen.queryByRole('button', { name: 'Start free trial' })).toBeNull()
 })
 
 it('mencoba ulang masa uji dengan Idempotency-Key yang sama setelah kegagalan tak pasti', async () => {
@@ -185,14 +209,14 @@ it('mencoba ulang masa uji dengan Idempotency-Key yang sama setelah kegagalan ta
       }
       return trialResult
     }
-    throw notFound()
+    return empty
   })
   const user = userEvent.setup()
   renderPage()
-  await screen.findByText('Belum ada langganan')
-  await user.click(screen.getByRole('button', { name: 'Mulai masa uji' }))
-  expect(await screen.findByText('Masa uji gagal dimulai')).toBeTruthy()
-  await user.click(screen.getByRole('button', { name: 'Mulai masa uji' }))
+  await screen.findByText('No subscription yet')
+  await user.click(screen.getByRole('button', { name: 'Start free trial' }))
+  expect(await screen.findByText('Request failed')).toBeTruthy()
+  await user.click(screen.getByRole('button', { name: 'Start free trial' }))
   const posts = postCalls()
   expect(posts).toHaveLength(2)
   expect(posts[1]).toEqual(posts[0])
@@ -213,14 +237,14 @@ it('memakai Idempotency-Key baru setelah penolakan pasti dari server', async () 
       }
       return trialResult
     }
-    throw notFound()
+    return empty
   })
   const user = userEvent.setup()
   renderPage()
-  await screen.findByText('Belum ada langganan')
-  await user.click(screen.getByRole('button', { name: 'Mulai masa uji' }))
-  expect(await screen.findByText('Masa uji gagal dimulai')).toBeTruthy()
-  await user.click(screen.getByRole('button', { name: 'Mulai masa uji' }))
+  await screen.findByText('No subscription yet')
+  await user.click(screen.getByRole('button', { name: 'Start free trial' }))
+  expect(await screen.findByText('Request failed')).toBeTruthy()
+  await user.click(screen.getByRole('button', { name: 'Start free trial' }))
   const posts = postCalls()
   expect(posts).toHaveLength(2)
   expect(posts[0]?.[1]?.headers?.['Idempotency-Key']).toMatch(KEY)

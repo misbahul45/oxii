@@ -9,7 +9,8 @@ from oxii.core.security import Identity
 from oxii.modules.billing.schemas import (
     BillingResponse,
     CurrentSubscription,
-    SubscriptionRequest,
+    SubscriptionInput,
+    SubscriptionOverview,
     SubscriptionResult,
 )
 from oxii.modules.billing.service import SubscriptionService
@@ -29,6 +30,13 @@ def get_subscriptions(
 Service = Annotated[SubscriptionService, Depends(get_subscriptions)]
 
 
+@router.get("")
+async def subscription_overview(
+    request: Request, service: Service
+) -> BillingResponse[SubscriptionOverview]:
+    return BillingResponse(data=await service.overview(), request_id=get_request_id(request.scope))
+
+
 @router.get("/current")
 async def current_subscription(
     request: Request, service: Service
@@ -40,7 +48,7 @@ async def current_subscription(
 async def submit_subscription(
     request: Request,
     service: Service,
-    body: SubscriptionRequest,
+    body: SubscriptionInput,
     key: Annotated[str, Header(alias="Idempotency-Key", pattern=r"^\S{1,200}$")],
 ) -> BillingResponse[SubscriptionResult]:
     request_id = get_request_id(request.scope)

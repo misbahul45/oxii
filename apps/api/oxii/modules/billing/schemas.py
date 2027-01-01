@@ -144,6 +144,37 @@ class SubscriptionRequest(BillingModel):
         return self
 
 
+class ConfirmedCommand(BillingModel):
+    confirm: Literal[True]
+
+    @field_validator("confirm", mode="before")
+    @classmethod
+    def explicit_confirmation(cls, value: object) -> object:
+        if value is not True:
+            raise ValueError("Explicit confirmation is required")
+        return value
+
+
+class StartTrial(ConfirmedCommand):
+    action: Literal["START_TRIAL"]
+    expected_version: StrictInt = Field(ge=0, le=0)
+
+
+class ChangeSubscriptionPlan(ConfirmedCommand):
+    action: Literal["CHANGE_PLAN"]
+    expected_version: StrictInt = Field(ge=1, le=2147483646)
+    plan_id: UUID
+    plan_version: StrictInt = Field(ge=1, le=2147483646)
+
+
+class CancelAtPeriodEnd(ConfirmedCommand):
+    action: Literal["CANCEL_AT_PERIOD_END"]
+    expected_version: StrictInt = Field(ge=1, le=2147483646)
+
+
+SubscriptionInput = SubscriptionRequest | StartTrial | ChangeSubscriptionPlan | CancelAtPeriodEnd
+
+
 class SubscriptionView(BillingModel):
     subscription_id: UUID
     status: SubscriptionStatus
@@ -176,6 +207,26 @@ class CurrentSubscription(BillingModel):
     plan: Plan
     quota: list[QuotaView]
     scheduled: SubscriptionView | None
+
+
+class SubscriptionOffer(BillingModel):
+    plan: Plan
+    version: int
+
+
+class SubscriptionActivity(BillingModel):
+    action: str
+    recorded_at: datetime
+    plan_id: UUID
+    plan_version: int
+    status: SubscriptionStatus
+
+
+class SubscriptionOverview(BillingModel):
+    current: CurrentSubscription | None
+    cancel_at_period_end: bool
+    plans: list[SubscriptionOffer]
+    history: list[SubscriptionActivity]
 
 
 class UsageRequest(BillingModel):

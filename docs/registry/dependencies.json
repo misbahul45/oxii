@@ -1135,6 +1135,8 @@
         "fallback": "Tolak akses tanpa konteks sah.",
         "parallelism": "Gunakan fixture terisolasi hanya dalam uji.",
         "blocking_status": "BLOCKS_CONSUMER_CORE",
+        "verified_scope": ["TASK-SUB-001"],
+        "evidence": "04-features/FG-37-billing/DEPENDENCIES.md#dep-bil-001",
         "provider_current_status": "IN_REVIEW"
       }
     ]

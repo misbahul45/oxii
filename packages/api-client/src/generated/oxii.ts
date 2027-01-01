@@ -258,6 +258,43 @@ export interface BillingResponseReservationView {
   request_id: string;
 }
 
+export type SubscriptionActivityStatus = typeof SubscriptionActivityStatus[keyof typeof SubscriptionActivityStatus];
+
+
+export const SubscriptionActivityStatus = {
+  TRIALING: 'TRIALING',
+  PENDING_PAYMENT: 'PENDING_PAYMENT',
+  ACTIVE: 'ACTIVE',
+  PAST_DUE: 'PAST_DUE',
+  CANCELED: 'CANCELED',
+  EXPIRED: 'EXPIRED',
+} as const;
+
+export interface SubscriptionActivity {
+  action: string;
+  plan_id: string;
+  plan_version: number;
+  recorded_at: string;
+  status: SubscriptionActivityStatus;
+}
+
+export interface SubscriptionOffer {
+  plan: Plan;
+  version: number;
+}
+
+export interface SubscriptionOverview {
+  cancel_at_period_end: boolean;
+  current: CurrentSubscription | null;
+  history: SubscriptionActivity[];
+  plans: SubscriptionOffer[];
+}
+
+export interface BillingResponseSubscriptionOverview {
+  data: SubscriptionOverview;
+  request_id: string;
+}
+
 export interface SubscriptionResult {
   scheduled: SubscriptionView | null;
   subscription: SubscriptionView;
@@ -443,6 +480,16 @@ export interface BusinessProvisionResponse {
   request_id: string;
 }
 
+export interface CancelAtPeriodEnd {
+  action: 'CANCEL_AT_PERIOD_END';
+  confirm: true;
+  /**
+     * @minimum 1
+     * @maximum 2147483646
+     */
+  expected_version: number;
+}
+
 export interface CancelInput {
   expected_version: number;
   reason: string;
@@ -451,6 +498,22 @@ export interface CancelInput {
      * @maxLength 100
      */
   workspace_slug: string;
+}
+
+export interface ChangeSubscriptionPlan {
+  action: 'CHANGE_PLAN';
+  confirm: true;
+  /**
+     * @minimum 1
+     * @maximum 2147483646
+     */
+  expected_version: number;
+  plan_id: string;
+  /**
+     * @minimum 1
+     * @maximum 2147483646
+     */
+  plan_version: number;
 }
 
 export interface ChatRequest {
@@ -1391,6 +1454,16 @@ export interface SetPolicy {
      * @maxLength 100
      */
   workspace_slug: string;
+}
+
+export interface StartTrial {
+  action: 'START_TRIAL';
+  confirm: true;
+  /**
+     * @minimum 0
+     * @maximum 0
+     */
+  expected_version: number;
 }
 
 export interface SubscriptionRequest {
@@ -3744,14 +3817,37 @@ export const getRevokeAiConsentApiV1SettingsConsentRevokePostUrl = () => {
 }
 
 /**
+ * @summary Subscription Overview
+ */
+export const subscriptionOverviewApiV1SubscriptionsGet = (
+     options?: AxiosRequestConfig
+ ): Promise<AxiosResponse<BillingResponseSubscriptionOverview>> => {
+    return axios.get(
+      `/api/v1/subscriptions`,options
+    );
+  }
+export const getSubscriptionOverviewApiV1SubscriptionsGetUrl = () => {
+
+  return axios.create({
+    baseURL: '',
+    params: null,
+  }).getUri({
+    url: `/api/v1/subscriptions`,
+    baseURL: '',
+
+
+  });
+}
+
+/**
  * @summary Submit Subscription
  */
 export const submitSubscriptionApiV1SubscriptionsPost = (
-    subscriptionRequest: SubscriptionRequest, options?: AxiosRequestConfig
+    subscriptionRequestStartTrialChangeSubscriptionPlanCancelAtPeriodEnd: SubscriptionRequest | StartTrial | ChangeSubscriptionPlan | CancelAtPeriodEnd, options?: AxiosRequestConfig
  ): Promise<AxiosResponse<BillingResponseSubscriptionResult>> => {
     return axios.post(
       `/api/v1/subscriptions`,
-      subscriptionRequest,options
+      subscriptionRequestStartTrialChangeSubscriptionPlanCancelAtPeriodEnd,options
     );
   }
 export const getSubmitSubscriptionApiV1SubscriptionsPostUrl = () => {
@@ -4575,6 +4671,7 @@ export type GrantConsentApiV1SettingsSecurityConsentsPurposeGrantPostResult = Ax
 export type RevokeOptionalConsentApiV1SettingsSecurityRequestsPostResult = AxiosResponse<ConsentMutationResponse>
 export type LookupConsentRequestApiV1SettingsSecurityRequestsRequestIdGetResult = AxiosResponse<ConsentRequestLookupResponse>
 export type RevokeAiConsentApiV1SettingsConsentRevokePostResult = AxiosResponse<ConsentMutationResponse>
+export type SubscriptionOverviewApiV1SubscriptionsGetResult = AxiosResponse<BillingResponseSubscriptionOverview>
 export type SubmitSubscriptionApiV1SubscriptionsPostResult = AxiosResponse<BillingResponseSubscriptionResult>
 export type CurrentSubscriptionApiV1SubscriptionsCurrentGetResult = AxiosResponse<BillingResponseCurrentSubscription>
 export type ReadyCheckApiV1SystemReadyGetResult = AxiosResponse<unknown>

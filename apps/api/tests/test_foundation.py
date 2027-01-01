@@ -195,12 +195,29 @@ def test_rls_blocks_cross_tenant_crud_and_missing_context(
             ),
             {"schema": schema},
         )
-        assert enabled_rls == 17
+        assert enabled_rls == 18
         policies = connection.scalar(
             sa.text("SELECT count(*) FROM pg_policies WHERE schemaname = :schema"),
             {"schema": schema},
         )
-        assert policies == 17
+        assert policies == 18
+        commands = Base.metadata.tables["billing_subscription_commands"]
+        command = commands.insert().values(
+            actor_account_id=uuid4(),
+            action="START_TRIAL",
+            key_hash="1" * 64,
+            request_hash="2" * 64,
+            request_id="isolation-test",
+            recorded_at=sa.func.now(),
+            response={},
+        )
+        connection.execute(command.values(business_id=tenant_id))
+        with (
+            pytest.raises(sa.exc.DBAPIError, match="row-level security"),
+            connection.begin_nested(),
+        ):
+            connection.execute(command.values(business_id=other_tenant_id))
+        assert connection.scalar(sa.select(commands.c.business_id)) == tenant_id
         with (
             pytest.raises(sa.exc.DBAPIError, match="row-level security"),
             connection.begin_nested(),
@@ -254,6 +271,7 @@ def test_rls_blocks_cross_tenant_crud_and_missing_context(
         )
         assert hidden.rowcount == 0
         connection.execute(sa.text("SELECT set_config('app.tenant_id', '', true)"))
+        assert connection.scalar(sa.select(sa.func.count()).select_from(commands)) == 0
         assert connection.scalar(sa.select(sa.func.count()).select_from(products)) == 0
         with (
             pytest.raises(sa.exc.DBAPIError, match="row-level security"),
