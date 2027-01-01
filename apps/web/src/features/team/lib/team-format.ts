@@ -3,134 +3,152 @@ import { BffError } from '@/lib/api/bff-client'
 import type { TeamActivityItem, TeamPermission } from '../schemas/team.schema'
 
 const ERROR_MESSAGES: Record<string, string> = {
-  MEMBER_ALREADY_EXISTS: 'This email already belongs to an active member in this workspace.',
-  INVITATION_CONFLICT:
-    'A pending invitation already exists for this email. Revoke it before sending a new one.',
-  INVITATION_UNAVAILABLE: 'This invitation is invalid, expired, or has already been processed.',
-  ACCOUNT_OWNERSHIP_CONFLICT:
-    'The sole active workspace owner cannot be removed or demoted. Transfer ownership first.',
-  ACTIVE_WORK_UNASSIGNED:
-    'This member still holds active jobs. Choose another active teammate to take them over first.',
-  VERSION_CONFLICT: 'Workspace or invitation data changed. Refresh the page and try again.',
-  FORBIDDEN: 'You do not have permission to perform this action.',
-  EXECUTION_CONFLICT: 'This action conflicts with the current record state.',
+  MEMBER_ALREADY_EXISTS: 'Email ini sudah terdaftar sebagai anggota aktif pada bisnis ini.',
+  INVITATION_CONFLICT: 'Undangan tertunda untuk email ini sudah ada.',
+  INVITATION_UNAVAILABLE: 'Undangan tidak valid, kedaluwarsa, atau sudah ditutup.',
+  ACCOUNT_OWNERSHIP_CONFLICT: 'Kepemilikan bisnis tidak dapat diubah atau dihapus.',
+  ACTIVE_WORK_UNASSIGNED: 'Anggota ini masih memiliki tugas aktif yang perlu dialihkan.',
+  VERSION_CONFLICT: 'Data telah berubah. Muat ulang halaman lalu coba kembali.',
+  FORBIDDEN: 'Akses ditolak. Hanya pemilik bisnis terverifikasi yang dapat melihat arsip ini.',
+  EXECUTION_CONFLICT: 'Tindakan ini bertentangan dengan status data saat ini.',
   IDEMPOTENCY_CONFLICT:
-    'A duplicate request with different details was detected. Refresh and try again.',
-  VALIDATION_ERROR: 'The submitted data is invalid. Check your entries and try again.',
-  WORKSPACE_UNAVAILABLE: 'This workspace is unavailable or your access has been revoked.',
-  NOT_FOUND: 'The requested record could not be found.',
-  UNAUTHORIZED: 'Your session has expired. Please sign in again.',
-  UNAUTHENTICATED: 'Your session has expired. Please sign in again.',
+    'Permintaan duplikat dengan rincian berbeda terdeteksi. Muat ulang lalu coba lagi.',
+  VALIDATION_ERROR: 'Data yang dikirim tidak valid. Periksa kembali lalu coba lagi.',
+  WORKSPACE_UNAVAILABLE:
+    'Fitur kolaborasi tim telah dipensiunkan dalam mode bisnis tunggal. Kelola profil bisnis Anda di Bisnis Saya.',
+  NOT_FOUND: 'Catatan yang diminta tidak ditemukan.',
+  UNAUTHORIZED: 'Sesi Anda telah berakhir. Silakan masuk kembali.',
+  UNAUTHENTICATED: 'Sesi Anda telah berakhir. Silakan masuk kembali.',
+  NETWORK_ERROR: 'Tidak dapat terhubung ke server OXII. Periksa koneksi Anda lalu coba lagi.',
 }
 
 export const TEAM_ROLE_LABELS: Record<string, string> = {
-  owner: 'Owner',
+  owner: 'Pemilik',
   admin: 'Admin',
-  manager: 'Manager',
-  staff: 'Staff',
-  approver: 'Approver',
-  viewer: 'Viewer',
+  manager: 'Manajer',
+  staff: 'Staf',
+  approver: 'Penyetuju',
+  viewer: 'Pengamat',
+  user: 'Pemilik bisnis',
 }
 
 export const TEAM_MEMBER_STATUS_LABELS: Record<string, string> = {
-  active: 'Active',
-  revoked: 'Revoked',
+  active: 'Aktif',
+  revoked: 'Dicabut',
 }
 
 export const TEAM_INVITATION_STATUS_LABELS: Record<string, string> = {
-  pending: 'Pending',
-  accepted: 'Accepted',
-  rejected: 'Declined',
-  revoked: 'Revoked',
-  expired: 'Expired',
+  pending: 'Menunggu',
+  accepted: 'Diterima',
+  rejected: 'Ditolak',
+  revoked: 'Dicabut',
+  expired: 'Kedaluwarsa',
+}
+
+const RESOURCE_TYPE_LABELS: Record<string, string> = {
+  team_invitation: 'Undangan tim',
+  workspace_membership: 'Keanggotaan',
+  team_member: 'Keanggotaan',
+  team_permission: 'Izin peran',
+  role_permission: 'Izin peran',
+  workspace: 'Ruang usaha',
 }
 
 export const TEAM_PERMISSION_INFO: Record<TeamPermission, { label: string; description: string }> =
   {
     'team:use': {
-      label: 'Team area access flag',
-      description: 'Marks roles with standard team-governance access.',
+      label: 'Akses area tim',
+      description: 'Menandai peran dengan akses tata kelola tim.',
     },
     'team:invite': {
-      label: 'Manage invitations',
-      description: 'Create new invitations, inspect history, and revoke pending invites.',
+      label: 'Kelola undangan',
+      description: 'Membuat undangan baru, memeriksa riwayat, dan mencabut undangan.',
     },
     'team:manage_members': {
-      label: 'Remove members',
-      description: 'Revoke member access and reassign their active jobs.',
+      label: 'Hapus anggota',
+      description: 'Mencabut akses anggota dan mengalihkan tugas aktif.',
     },
     'team:manage_roles': {
-      label: 'Change member roles',
-      description: 'Promote or demote non-privileged team members.',
+      label: 'Ubah peran anggota',
+      description: 'Mengubah peran anggota tim non-istimewa.',
     },
     'team:manage_permissions': {
-      label: 'Edit permission overrides',
-      description: 'Reserved exclusively for workspace owners.',
+      label: 'Ubah pengaturan izin',
+      description: 'Khusus untuk pemilik ruang usaha.',
     },
     'team:view_activity': {
-      label: 'View members and activity',
-      description: 'See the active member directory and governance audit log.',
+      label: 'Lihat anggota dan aktivitas',
+      description: 'Melihat daftar anggota dan log audit tata kelola.',
     },
     'workspace:use': {
-      label: 'Access workspace',
-      description: 'Switch into and work inside this business workspace.',
+      label: 'Akses ruang usaha',
+      description: 'Masuk dan bekerja di dalam ruang usaha bisnis ini.',
     },
     'workspace:configure': {
-      label: 'Configure workspace',
-      description: 'Update business profile, timezone, currency, and branches.',
+      label: 'Konfigurasi ruang usaha',
+      description: 'Memperbarui profil bisnis, zona waktu, mata uang, dan cabang.',
     },
     'jobs:read': {
-      label: 'View jobs',
-      description: 'Read workflow jobs and execution status updates.',
+      label: 'Lihat tugas',
+      description: 'Membaca tugas alur kerja dan pembaruan status eksekusi.',
     },
     'jobs:write': {
-      label: 'Run and edit jobs',
-      description: 'Create jobs and receive reassigned active work.',
+      label: 'Jalankan dan ubah tugas',
+      description: 'Membuat tugas dan menerima pengalihan pekerjaan aktif.',
     },
     'approvals:review': {
-      label: 'Review approvals',
-      description: 'Inspect proposed actions waiting for human review.',
+      label: 'Tinjau persetujuan',
+      description: 'Memeriksa usulan tindakan yang menunggu peninjauan.',
     },
     'approvals:decide': {
-      label: 'Approve or reject actions',
-      description: 'Make final decisions on automation approval requests.',
+      label: 'Setujui atau tolak tindakan',
+      description: 'Mengambil keputusan akhir atas permintaan persetujuan.',
     },
     'policies:manage': {
-      label: 'Manage automation policies',
-      description: 'Create and activate policy thresholds and revisions.',
+      label: 'Kelola kebijakan otomatisasi',
+      description: 'Membuat dan mengaktifkan ambang dan revisi kebijakan.',
     },
     'audit:read': {
-      label: 'Read audit records',
-      description: 'Inspect workspace-wide compliance and action history.',
+      label: 'Baca catatan audit',
+      description: 'Memeriksa riwayat kepatuhan dan tindakan ruang usaha.',
     },
   }
 
 export function formatTeamError(error: unknown, fallback: string): string {
-  if (error instanceof BffError) {
-    const mapped = ERROR_MESSAGES[error.code]
-    if (mapped) return mapped
-    if (error.message.trim().length > 0) return error.message
+  if (error instanceof BffError && Object.hasOwn(ERROR_MESSAGES, error.code)) {
+    return ERROR_MESSAGES[error.code]
   }
-  if (error instanceof Error && error.message.trim().length > 0) return error.message
   return fallback
 }
 
 export function formatRoleLabel(role: string): string {
-  return TEAM_ROLE_LABELS[role] ?? role
+  const key = role.trim().toLowerCase()
+  return Object.hasOwn(TEAM_ROLE_LABELS, key) ? TEAM_ROLE_LABELS[key] : 'Anggota'
 }
 
 export function formatMemberStatusLabel(status: string): string {
-  return TEAM_MEMBER_STATUS_LABELS[status] ?? status
+  const key = status.trim().toLowerCase()
+  return Object.hasOwn(TEAM_MEMBER_STATUS_LABELS, key)
+    ? TEAM_MEMBER_STATUS_LABELS[key]
+    : 'Tidak diketahui'
 }
 
 export function formatInvitationStatusLabel(status: string): string {
-  return TEAM_INVITATION_STATUS_LABELS[status] ?? status
+  const key = status.trim().toLowerCase()
+  return Object.hasOwn(TEAM_INVITATION_STATUS_LABELS, key)
+    ? TEAM_INVITATION_STATUS_LABELS[key]
+    : 'Tidak diketahui'
+}
+
+export function formatResourceTypeLabel(resourceType: string): string {
+  const key = resourceType.trim().toLowerCase()
+  return Object.hasOwn(RESOURCE_TYPE_LABELS, key) ? RESOURCE_TYPE_LABELS[key] : 'Catatan tim'
 }
 
 export function formatTeamTimestamp(value: string): string {
   const date = new Date(value)
   if (Number.isNaN(date.getTime())) return value
-  return new Intl.DateTimeFormat('en-US', {
+  return new Intl.DateTimeFormat('id-ID', {
     dateStyle: 'medium',
     timeStyle: 'short',
   }).format(date)
@@ -149,21 +167,22 @@ function readDetailNumber(details: Record<string, unknown> | null, key: string):
 export function formatActivityLabel(action: string): string {
   switch (action) {
     case 'team.invited.v1':
-      return 'Invitation created'
+      return 'Undangan dikirim'
     case 'team.invitation_revoked.v1':
-      return 'Invitation revoked'
+      return 'Undangan dicabut'
     case 'team.invitation_accepted.v1':
-      return 'Invitation accepted'
+      return 'Undangan diterima'
     case 'team.invitation_rejected.v1':
-      return 'Invitation declined'
+      return 'Undangan ditolak'
     case 'team.role_updated.v1':
-      return 'Role updated'
+    case 'team.member_role_updated.v1':
+      return 'Peran anggota diperbarui'
     case 'team.permission_updated.v1':
-      return 'Permission updated'
+      return 'Izin peran diperbarui'
     case 'team.member_removed.v1':
-      return 'Member removed'
+      return 'Anggota dihapus'
     default:
-      return action
+      return 'Aktivitas tim tercatat'
   }
 }
 
@@ -179,34 +198,39 @@ export function formatActivitySummary(item: TeamActivityItem): string {
 
   switch (item.action) {
     case 'team.invited.v1':
-      return `Invited ${email ?? 'a user'} as ${formatRoleLabel(role ?? 'staff')}.`
+      return email
+        ? `Mengundang ${email} sebagai ${formatRoleLabel(role ?? 'staff')}.`
+        : `Undangan dikirim untuk peran ${formatRoleLabel(role ?? 'staff')}.`
     case 'team.invitation_revoked.v1':
-      return `Revoked the pending invitation for ${email ?? 'a user'}.`
+      return email
+        ? `Mencabut undangan tertunda untuk ${email}.`
+        : 'Undangan tertunda dicabut dari arsip tim.'
     case 'team.invitation_accepted.v1':
-      return `Accepted an invitation and joined as ${formatRoleLabel(role ?? 'staff')}.`
+      return `Undangan diterima dengan peran ${formatRoleLabel(role ?? 'staff')}.`
     case 'team.invitation_rejected.v1':
-      return `Declined the invitation for ${email ?? 'a user'}.`
+      return email ? `Undangan untuk ${email} ditolak.` : 'Undangan kolaborasi ditolak.'
     case 'team.role_updated.v1':
+    case 'team.member_role_updated.v1':
       return previousRole && role
-        ? `Changed role from ${formatRoleLabel(previousRole)} to ${formatRoleLabel(role)}.`
-        : `Updated member role to ${formatRoleLabel(role ?? 'staff')}.`
+        ? `Peran diubah dari ${formatRoleLabel(previousRole)} menjadi ${formatRoleLabel(role)}.`
+        : `Peran anggota diperbarui menjadi ${formatRoleLabel(role ?? 'staff')}.`
     case 'team.permission_updated.v1':
       if (permission && typeof granted === 'boolean') {
-        const permLabel = TEAM_PERMISSION_INFO[permission as TeamPermission]?.label ?? permission
-        return `${granted ? 'Allowed' : 'Denied'} "${permLabel}" for ${formatRoleLabel(role ?? 'staff')}.`
+        const permLabel = TEAM_PERMISSION_INFO[permission as TeamPermission]?.label ?? 'Izin akses'
+        return `${granted ? 'Mengizinkan' : 'Menonaktifkan'} "${permLabel}" untuk peran ${formatRoleLabel(role ?? 'staff')}.`
       }
-      return 'Updated a workspace role permission override.'
+      return 'Pengaturan izin peran diperbarui.'
     case 'team.member_removed.v1': {
-      const parts: string[] = ['Removed a member from the workspace']
+      const parts: string[] = ['Anggota dihapus dari ruang usaha']
       if (reassignedCount !== null && reassignedCount > 0) {
-        parts.push(`reassigned ${reassignedCount} active job${reassignedCount === 1 ? '' : 's'}`)
+        parts.push(`${reassignedCount} tugas aktif dialihkan`)
       }
       if (revokedSessions !== null) {
-        parts.push(`revoked ${revokedSessions} session${revokedSessions === 1 ? '' : 's'}`)
+        parts.push(`${revokedSessions} sesi dicabut`)
       }
       return `${parts.join(', ')}.`
     }
     default:
-      return `${item.resource_type} updated.`
+      return `${formatResourceTypeLabel(item.resource_type)} tercatat dalam arsip audit.`
   }
 }

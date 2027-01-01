@@ -112,7 +112,14 @@ export const teamRemoveMemberBodySchema = z
 export const teamPermissionUpdateBodySchema = z
   .object({
     role: teamInvitableRoleSchema,
-    permission: teamPermissionSchema,
+    permission: z
+      .string()
+      .trim()
+      .pipe(teamPermissionSchema)
+      .refine(
+        (value) => value !== 'team:manage_permissions',
+        'team:manage_permissions is reserved exclusively for workspace owners.',
+      ),
     granted: z.boolean(),
   })
   .strict()

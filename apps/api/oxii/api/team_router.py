@@ -1,14 +1,25 @@
 from __future__ import annotations
 
 import uuid
-from typing import Annotated, Literal
+from collections.abc import Callable, Coroutine
+from typing import Annotated, Any, Literal
 
-from fastapi import APIRouter, Depends, Header, Query, Request
+from fastapi import APIRouter, Depends, Header, Query, Request, Response
+from fastapi.exceptions import RequestValidationError
+from fastapi.routing import APIRoute
 from sqlalchemy.ext.asyncio import AsyncSession, async_sessionmaker
+from starlette.exceptions import HTTPException as StarletteHTTPException
 
+from oxii.api.exception_handlers import (
+    app_error_handler,
+    http_exception_handler,
+    unhandled_exception_handler,
+    validation_error_handler,
+)
 from oxii.api.middleware import get_request_id
 from oxii.core.config import get_settings
 from oxii.core.dependencies import get_identity, get_session_factory
+from oxii.core.errors import AppError
 from oxii.core.security import Identity
 from oxii.modules.team.schemas import (
     TeamActivityListResponse,
@@ -28,7 +39,29 @@ from oxii.modules.team.schemas import (
 )
 from oxii.modules.team.service import TeamService
 
-router = APIRouter(tags=["team"])
+
+class NoStoreRoute(APIRoute):
+    def get_route_handler(self) -> Callable[[Request], Coroutine[Any, Any, Response]]:
+        original_handler = super().get_route_handler()
+
+        async def handler(request: Request) -> Response:
+            try:
+                response = await original_handler(request)
+            except AppError as exc:
+                response = await app_error_handler(request, exc)
+            except RequestValidationError as exc:
+                response = await validation_error_handler(request, exc)
+            except StarletteHTTPException as exc:
+                response = await http_exception_handler(request, exc)
+            except Exception as exc:
+                response = await unhandled_exception_handler(request, exc)
+            response.headers["Cache-Control"] = "no-store"
+            return response
+
+        return handler
+
+
+router = APIRouter(tags=["team"], route_class=NoStoreRoute)
 
 SessionFactory = Annotated[async_sessionmaker[AsyncSession], Depends(get_session_factory)]
 CurrentIdentity = Annotated[Identity, Depends(get_identity)]
