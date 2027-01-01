@@ -97,6 +97,36 @@ async def _propose(ctx: FakeContext, **overrides: Any) -> str:
     return str(result["action_id"])
 
 
+async def test_reject_and_bind_to_reviewed_digest() -> None:
+    proposer = FakeContext(MANAGER)
+    key = await _propose(proposer)
+    ctx = FakeContext(OWNER, proposer.store)
+    payload = ctx.store[("action_proposal", key)]
+    fields = dict(workspace_slug="shop", action_id=key, expected_version=1)
+    with pytest.raises(ForbiddenError):
+        await ApproveDecision(**fields, reviewed_sha256="0" * 64).apply(ctx)
+    assert payload["status"] == "proposed"
+    with pytest.raises(ValueError):
+        await ApproveDecision(**fields, decision="rejected", rejection_reason="   ").apply(ctx)
+    with pytest.raises(ValueError):
+        await ApproveDecision(**fields, decision="rejected").apply(ctx)
+    result = await ApproveDecision(
+        **fields,
+        reviewed_sha256=payload["payload_sha256"],
+        decision="rejected",
+        rejection_reason="  Harga terlalu rendah  ",
+    ).apply(ctx)
+    assert result["status"] == "rejected"
+    assert (
+        ctx.store[("approval_decision", result["decision_id"])]["rejection_reason"]
+        == "Harga terlalu rendah"
+    )
+    assert ctx.store[("action_proposal", key)]["rejection_reason"] == "Harga terlalu rendah"
+    assert ctx.store[("action_proposal", key)]["status"] == "rejected"
+    with pytest.raises(ValueError):
+        await ApproveDecision(**fields).apply(ctx)
+
+
 async def test_approve_decision_binds_independent_approver_version_and_policy() -> None:
     ctx = FakeContext(MANAGER)
     action_id = await _propose(ctx)
@@ -283,6 +313,9 @@ async def test_activate_policy_switches_active_revision_and_keeps_history() -> N
     after = {row["version"]: row for row in await ctx.find("policy_revision")}
     assert after[1]["status"] == "active"
     assert after[2]["status"] == "superseded"
+    latest = await SetPolicy(workspace_slug="shop", threshold=1200, expected_version=1).apply(ctx)
+    assert latest["version"] == 3
+    assert len({row["version"] for row in await ctx.find("policy_revision")}) == 3
 
 
 async def test_activate_policy_rejects_invalid_or_stale_revision() -> None:

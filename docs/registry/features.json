@@ -237,7 +237,8 @@
     "blockers": [],
     "evidence": [
       "Docker API suite passed 94 tests including 49 integration tests. OpenAPI verified across 20 paths. See TEST-PLAN.md for browser and performance coverage.",
-      "Resend transport passed 17 mocked unit tests. Production DNS, live delivery and scheduled retries remain unverified. Pending commit."
+      "Resend transport passed 17 mocked unit tests. Production DNS, live delivery and scheduled retries remain unverified. Pending commit.",
+      "11-engineering-loop/D1-EVIDENCE.md"
     ],
     "capabilities": [
       "CAP-AUT-001",
@@ -298,9 +299,9 @@
     "phase": 1,
     "owner_role": "Backend Engineer",
     "specification_status": "DRAFT",
-    "implementation_status": "NOT_STARTED",
+    "implementation_status": "IN_REVIEW",
     "database_status": "PLANNED",
-    "testing_status": "SPECIFIED",
+    "testing_status": "IMPLEMENTED",
     "dependencies": [
       "FG-04"
     ],
@@ -358,10 +359,10 @@
       "feat/fg03-task-onb-001-onboarding",
       "feat/fg03-task-onb-002-complete-business-profile-manual"
     ],
-    "blockers": [
-      "FG-04"
+    "blockers": [],
+    "evidence": [
+      "11-engineering-loop/D1-EVIDENCE.md"
     ],
-    "evidence": [],
     "capabilities": [
       "CAP-ONB-001",
       "CAP-ONB-002",
@@ -413,7 +414,7 @@
     "specification_status": "DRAFT",
     "implementation_status": "IN_REVIEW",
     "database_status": "VERIFIED",
-    "testing_status": "PASSING",
+    "testing_status": "IMPLEMENTED",
     "dependencies": [
       "FG-02"
     ],
@@ -499,13 +500,12 @@
       "feat/fg04-task-prf-001-profile",
       "feat/fg04-task-iso-001-isolation"
     ],
-    "blockers": [
-      "FG-02"
-    ],
+    "blockers": [],
     "evidence": [
       "Migration c8e4a1f39b12 applied cleanly on top of c236ed9b7a01 with downgrade verified. See FG-04 TEST-PLAN.md.",
       "Re-verified against origin/master a54c04f. Pending owner commit and PM review.",
-      "ADR-008 two-role cutover on feat/fg04-task-biz-001-business (base c737181): migration f6a8d3e21b40 (enabled_rls==17, round-trip verified), 81/81 pytest, 24/24 Vitest, 4/4 Docker Playwright (24-state DOM scan), OpenAPI 78/78 exact match, 4/4 independent stakeholder APPROVE (UI/UX 8.89/10). Pending owner commit and PM review. See 04-features/FG-04-workspace/TEST-PLAN.md."
+      "ADR-008 two-role cutover on feat/fg04-task-biz-001-business (base c737181): migration f6a8d3e21b40 (enabled_rls==17, round-trip verified), 81/81 pytest, 24/24 Vitest, 4/4 Docker Playwright (24-state DOM scan), OpenAPI 78/78 exact match, 4/4 independent stakeholder APPROVE (UI/UX 8.89/10). Pending owner commit and PM review. See 04-features/FG-04-workspace/TEST-PLAN.md.",
+      "11-engineering-loop/D1-EVIDENCE.md"
     ],
     "capabilities": [
       "CAP-WSP-001",
@@ -2484,9 +2484,9 @@
     "phase": 5,
     "owner_role": "Backend Engineer",
     "specification_status": "DRAFT",
-    "implementation_status": "NOT_STARTED",
+    "implementation_status": "IN_REVIEW",
     "database_status": "PLANNED",
-    "testing_status": "SPECIFIED",
+    "testing_status": "IMPLEMENTED",
     "dependencies": [
       "FG-21",
       "FG-34"
@@ -2550,11 +2550,10 @@
       "feat/fg22-task-apr-001-approval",
       "feat/fg22-task-apr-002-request-revision-of-an-unsuitabl"
     ],
-    "blockers": [
-      "FG-21",
-      "FG-34"
+    "blockers": [],
+    "evidence": [
+      "11-engineering-loop/D1-EVIDENCE.md"
     ],
-    "evidence": [],
     "capabilities": [
       "CAP-APR-001",
       "CAP-APR-002",
@@ -3741,9 +3740,9 @@
     "phase": 5,
     "owner_role": "Backend Engineer",
     "specification_status": "DRAFT",
-    "implementation_status": "NOT_STARTED",
+    "implementation_status": "IN_REVIEW",
     "database_status": "PLANNED",
-    "testing_status": "SPECIFIED",
+    "testing_status": "IMPLEMENTED",
     "dependencies": [
       "FG-04"
     ],
@@ -3801,10 +3800,10 @@
       "feat/fg34-task-pol-001-automation-policy",
       "feat/fg34-task-pol-002-activate-a-new-policy-revision"
     ],
-    "blockers": [
-      "FG-33"
+    "blockers": [],
+    "evidence": [
+      "11-engineering-loop/D1-EVIDENCE.md"
     ],
-    "evidence": [],
     "capabilities": [
       "CAP-POL-001",
       "CAP-POL-002",
@@ -3841,9 +3840,9 @@
     "phase": 7,
     "owner_role": "Backend Engineer",
     "specification_status": "DRAFT",
-    "implementation_status": "NOT_STARTED",
+    "implementation_status": "IN_REVIEW",
     "database_status": "PLANNED",
-    "testing_status": "SPECIFIED",
+    "testing_status": "IMPLEMENTED",
     "dependencies": [
       "FG-04"
     ],
@@ -3901,10 +3900,10 @@
       "feat/fg35-task-ntf-001-notifications",
       "feat/fg35-task-ntf-002-change-notification-preferences"
     ],
-    "blockers": [
-      "FG-04"
+    "blockers": [],
+    "evidence": [
+      "11-engineering-loop/D1-EVIDENCE.md"
     ],
-    "evidence": [],
     "capabilities": [
       "CAP-NTF-001",
       "CAP-NTF-002",
@@ -3941,9 +3940,9 @@
     "phase": 1,
     "owner_role": "Backend Engineer",
     "specification_status": "DRAFT",
-    "implementation_status": "NOT_STARTED",
+    "implementation_status": "IN_REVIEW",
     "database_status": "PLANNED",
-    "testing_status": "SPECIFIED",
+    "testing_status": "IMPLEMENTED",
     "dependencies": [
       "FG-04"
     ],
@@ -4001,10 +4000,10 @@
       "feat/fg36-task-sec-001-settings-security",
       "feat/fg36-task-sec-002-revoke-optional-ai-processing-co"
     ],
-    "blockers": [
-      "FG-04"
+    "blockers": [],
+    "evidence": [
+      "11-engineering-loop/D1-EVIDENCE.md"
     ],
-    "evidence": [],
     "capabilities": [
       "CAP-SEC-001",
       "CAP-SEC-002",

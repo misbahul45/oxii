@@ -1,6 +1,7 @@
 'use client'
 
 import { useState } from 'react'
+import Image from 'next/image'
 import Link from 'next/link'
 import { Loader2 } from 'lucide-react'
 
@@ -49,8 +50,17 @@ export function OnboardingProfilePage() {
   }
 
   return (
-    <main className="flex-1 p-4 sm:p-6">
-      <div className="mx-auto flex w-full max-w-3xl flex-col gap-6">
+    <main className="flex-1 p-4 sm:p-8 lg:py-12">
+      <div className="mx-auto flex w-full max-w-2xl flex-col gap-6 rounded-lg border bg-muted/40 p-4 sm:p-8 [&_[data-slot=card-content]]:px-0 [&_[data-slot=card-header]]:px-0 [&_[data-slot=card]]:gap-4 [&_[data-slot=card]]:bg-transparent [&_[data-slot=card]]:p-0 [&_[data-slot=card]]:shadow-none [&_[data-slot=card]]:ring-0">
+        <div className="relative aspect-[3.7] overflow-hidden rounded-md">
+          <Image
+            src="/cafe.jpg"
+            alt=""
+            fill
+            sizes="(max-width: 768px) 92vw, 604px"
+            className="object-cover"
+          />
+        </div>
         <PageHeader
           title="Lengkapi profil usaha"
           description="Simpan informasi dasar bisnis sebagai draf. Anda dapat meninjau dan mengonfirmasinya setelah data lengkap."

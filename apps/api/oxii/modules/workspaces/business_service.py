@@ -274,10 +274,16 @@ class BusinessService:
         body: BusinessProfileUpdateRequest,
         idempotency_key: str,
         correlation_id: str,
+        onboarding: bool = False,
     ) -> BusinessProfileData:
         key = normalize_key(idempotency_key)
+        operation = (
+            ("onboarding_confirm" if body.confirm else "onboarding_draft")
+            if onboarding
+            else PROFILE_UPDATE_OPERATION
+        )
         digest = request_fingerprint(
-            PROFILE_UPDATE_OPERATION,
+            operation,
             body.expected_version,
             body.business_name,
             body.business_category,
@@ -303,9 +309,7 @@ class BusinessService:
                     )
                 existing_idem = await guard.get(session, actor_user_id=user.id, key=key)
                 if existing_idem is not None:
-                    assert_matches(
-                        existing_idem, operation=PROFILE_UPDATE_OPERATION, request_hash=digest
-                    )
+                    assert_matches(existing_idem, operation=operation, request_hash=digest)
                     return BusinessProfileData.model_validate(existing_idem.response_payload)
 
                 ownership = await self._ownership.get_ownership_by_owner(
@@ -397,12 +401,24 @@ class BusinessService:
                         "correlation_id": correlation_id,
                     },
                 )
+                if onboarding:
+                    await create_audit_log(
+                        session,
+                        tenant_id=tenant.id,
+                        user_id=user.id,
+                        action="onboarding.confirmed.v1"
+                        if body.confirm
+                        else "onboarding.profile_saved.v1",
+                        resource_type="business_ownership",
+                        resource_id=str(tenant.id),
+                        details={"version": ownership.version, "correlation_id": correlation_id},
+                    )
                 data = await self._build_profile_data(session, ownership)
                 await guard.record(
                     session,
                     actor_user_id=user.id,
                     key=key,
-                    operation=PROFILE_UPDATE_OPERATION,
+                    operation=operation,
                     request_hash=digest,
                     response_status=200,
                     response_payload=data.model_dump(mode="json"),
@@ -412,7 +428,7 @@ class BusinessService:
             raced = await guard.resolve_race(
                 actor_user_id=identity.user_id,
                 key=key,
-                operation=PROFILE_UPDATE_OPERATION,
+                operation=operation,
                 request_hash=digest,
             )
             if raced is not None:

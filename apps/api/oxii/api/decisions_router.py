@@ -8,7 +8,7 @@ from sqlalchemy.ext.asyncio import AsyncSession, async_sessionmaker
 
 from oxii.api.middleware import get_request_id
 from oxii.core.dependencies import get_identity, get_session_factory
-from oxii.core.errors import AppError, ErrorCode
+from oxii.core.errors import AppError, ErrorCode, ForbiddenError
 from oxii.core.security import Identity
 from oxii.modules.actions.policy import ActivatePolicy
 from oxii.modules.approvals.decision import ApproveDecision
@@ -53,7 +53,9 @@ class Operation:
     async def run(self, command: Command) -> Response:
         try:
             async with self.factory.begin() as db:
-                result = await perform(db, self.actor, command, self.key)
+                result = await perform(
+                    db, self.actor, command, self.key, correlation_id=self.request_id
+                )
         except ValueError as exc:
             raise AppError(ErrorCode.EXECUTION_CONFLICT, str(exc), 409) from exc
         return Response(data=result, request_id=self.request_id)
@@ -74,6 +76,8 @@ async def reauthenticate(body: Reauthenticate, op: OperationDep) -> Response:
 
 @router.post("/decisions/requests")
 async def decide(body: ApproveDecision, op: OperationDep) -> Response:
+    if op.actor.role == "USER" and body.reviewed_sha256 is None:
+        raise ForbiddenError("Review the current proposal first")
     return await op.run(body)
 
 
@@ -100,15 +104,25 @@ async def list_proposals(
 ) -> Response:
     async with factory.begin() as db:
         ctx = await open_context(db, actor, workspace_slug)
+        ctx.require("owner", "approver")
         rows = await db.execute(
             select(WorkspaceRecord.id, WorkspaceRecord.payload)
             .where(
                 WorkspaceRecord.tenant_id == ctx.actor.tenant_id,
                 WorkspaceRecord.kind == "action_proposal",
             )
-            .order_by(WorkspaceRecord.id)
+            .order_by(WorkspaceRecord.payload["created_at"].astext.desc(), WorkspaceRecord.id)
         )
-        proposals = [{**payload, "id": str(record_id)} for record_id, payload in rows.all()]
+        policy = await ctx.lookup("policy", actor.tenant_id)
+        proposals = [
+            {
+                **payload,
+                "id": str(record_id),
+                "high_risk": policy is None or int(payload["amount"]) >= int(policy["threshold"]),
+                "is_proposer": payload.get("proposer_id") == str(actor.user_id),
+            }
+            for record_id, payload in rows.all()
+        ]
         decisions = await ctx.find("approval_decision")
     return Response(
         data={"items": proposals, "decisions": decisions},
@@ -125,6 +139,7 @@ async def list_policies(
 ) -> Response:
     async with factory.begin() as db:
         ctx = await open_context(db, actor, workspace_slug)
+        ctx.require("owner")
         try:
             active = await ctx.get("policy", ctx.actor.tenant_id)
         except ValueError:

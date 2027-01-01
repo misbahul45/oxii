@@ -2,9 +2,9 @@
 
 Bisnis Saya. D1 menentukan bisnis dari sesi. WSP-001 dan WSP-002 hanya arsip.
 
-- API-BIZ-001 · usulan POST /api/v1/business · EVT-BIZ-001 · business.verified.v1
-- API-PRF-001 · usulan POST /api/v1/profile · EVT-PRF-001 · profile.verified.v1
-- API-ISO-001 · usulan POST /api/v1/isolation · EVT-ISO-001 · isolation.verified.v1
+- API-BIZ-001 · IN_REVIEW · POST /api/v1/business · EVT-BIZ-001 · business.verified.v1
+- API-PRF-001 · IN_REVIEW · POST /api/v1/profile · EVT-PRF-001 · profile.verified.v1
+- API-ISO-001 · IN_REVIEW · POST /api/v1/isolation · EVT-ISO-001 · isolation.verified.v1
 
 ## Arsip sebelum migrasi dan referensi ID
 

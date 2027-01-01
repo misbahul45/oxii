@@ -9,6 +9,7 @@ from typing import cast
 from sqlalchemy.exc import IntegrityError
 from sqlalchemy.ext.asyncio import AsyncSession, async_sessionmaker
 
+from oxii.core.config import get_settings
 from oxii.core.errors import (
     AppError,
     ErrorCode,
@@ -43,6 +44,7 @@ from oxii.modules.settings_security.schemas import (
     RevokeAiConsentRequest,
     RevokeConsentRequest,
 )
+from oxii.modules.workspaces.business_repository import BusinessOwnershipRepository
 
 MAX_IDEMPOTENCY_KEY_LENGTH = 128
 REVOKE_OPTIONAL_OPERATION = "consent_revoke_optional"
@@ -125,6 +127,25 @@ class SettingsSecurityService:
         )
         if membership is None or membership.status != "active":
             raise ForbiddenError(OWNER_DENIED_MESSAGE)
+        if identity.role == "ADMIN" or membership.role == "ADMIN":
+            raise ForbiddenError(OWNER_DENIED_MESSAGE)
+        if "USER" in {identity.role, membership.role}:
+            if identity.role != membership.role:
+                raise ForbiddenError(OWNER_DENIED_MESSAGE)
+            classification = await BusinessOwnershipRepository().classify_and_sync_ownership(
+                session, user_id=identity.user_id, persist=False
+            )
+            ownership = classification.ownership
+            if (
+                classification.status != "verified"
+                or ownership is None
+                or ownership.ownership_status != "verified"
+                or ownership.owner_user_id != identity.user_id
+                or ownership.tenant_id != identity.tenant_id
+            ):
+                raise ForbiddenError(OWNER_DENIED_MESSAGE)
+        elif get_settings().is_production_like:
+            raise ForbiddenError(OWNER_DENIED_MESSAGE)
         return membership.role
 
     async def _require_authorized_owner(
@@ -134,7 +155,7 @@ class SettingsSecurityService:
         identity: Identity,
     ) -> str:
         role = await self._require_active_member(session, identity=identity)
-        if not is_authorized_consent_role(role):
+        if role != "USER" and not is_authorized_consent_role(role):
             raise ForbiddenError(OWNER_DENIED_MESSAGE)
         return role
 
@@ -192,7 +213,7 @@ class SettingsSecurityService:
         return ConsentOverviewData(
             tenant_id=identity.tenant_id,
             actor_role=role,
-            can_manage_consent=is_authorized_consent_role(role),
+            can_manage_consent=role == "USER" or is_authorized_consent_role(role),
             policy_version=DEFAULT_POLICY_VERSION,
             items=items,
             history=[_to_history_item(record) for record in records],

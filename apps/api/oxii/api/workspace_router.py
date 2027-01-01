@@ -7,7 +7,7 @@ from sqlalchemy.ext.asyncio import AsyncSession, async_sessionmaker
 
 from oxii.api.middleware import get_request_id
 from oxii.core.dependencies import get_identity, get_session_factory
-from oxii.core.errors import AppError, ErrorCode
+from oxii.core.errors import AppError, ErrorCode, ForbiddenError
 from oxii.core.security import Identity
 from oxii.infrastructure.llm.base import ProviderError
 from oxii.modules.actions.approve import Approve
@@ -15,6 +15,7 @@ from oxii.modules.actions.cancel import Cancel, CancelInput
 from oxii.modules.actions.policy import SetPolicy
 from oxii.modules.actions.propose import Propose
 from oxii.modules.analytics.metrics import ComputeMetric
+from oxii.modules.approvals.decision import ApproveDecision
 from oxii.modules.copilot.answer import Answer
 from oxii.modules.copilot.returns import AskReturns
 from oxii.modules.execution.execute import Execute
@@ -87,7 +88,12 @@ class Operation:
         try:
             async with self.factory.begin() as db:
                 result = await perform(
-                    db, self.actor, command, self.key, embedder=self.embedding_provider
+                    db,
+                    self.actor,
+                    command,
+                    self.key,
+                    correlation_id=self.request_id,
+                    embedder=self.embedding_provider,
                 )
         except ValueError as exc:
             raise AppError(ErrorCode.EXECUTION_CONFLICT, str(exc), 409) from exc
@@ -279,8 +285,14 @@ async def cancel(action_id: UUID, body: CancelInput, op: OperationDep) -> Respon
 
 
 @router.post("/approval/requests")
-async def approve(body: Approve, op: OperationDep) -> Response:
-    return await op.run(body)
+async def approve(body: ApproveDecision, op: OperationDep) -> Response:
+    if op.actor.role == "USER":
+        if body.reviewed_sha256 is None:
+            raise ForbiddenError()
+        return await op.run(body)
+    if body.model_fields_set & {"reviewed_sha256", "decision", "reauth_token"}:
+        return await op.run(body)
+    return await op.run(Approve.model_validate(body.model_dump(exclude_unset=True)))
 
 
 @router.post("/execution/requests")

@@ -206,6 +206,16 @@ async def test_onb_001_confirmation_preserves_profile_and_replay_returns_origina
         current_response = await client.get("/api/v1/onboarding/profile", headers=_headers(actor))
         assert current_response.json()["data"] == confirmed
 
+    for event in ("onboarding.profile_saved.v1", "onboarding.confirmed.v1"):
+        assert (
+            onboarding_env.scalar(
+                "SELECT COUNT(*) FROM audit_logs WHERE tenant_id = :tid AND action = :event",
+                tid=tenant.id,
+                event=event,
+            )
+            == 1
+        )
+
     assert (
         onboarding_env.scalar(
             "SELECT version FROM business_ownerships WHERE tenant_id = :tid", tid=tenant.id

@@ -7,14 +7,20 @@ export const decisionApproveBodySchema = z
     workspace_slug: knowledgeWorkspaceSlugSchema,
     action_id: z.uuid('ID usulan tidak valid'),
     expected_version: z.number().int().min(1, 'Versi usulan minimal 1'),
+    reviewed_sha256: z.string().regex(/^[a-f0-9]{64}$/),
+    decision: z.enum(['approved', 'rejected']),
+    rejection_reason: z.string().trim().min(1, 'Tuliskan alasan penolakan.').max(1000).optional(),
     reauth_token: z.string().trim().min(1).max(512).optional(),
   })
   .strict()
+  .refine((data) => (data.decision === 'rejected') === Boolean(data.rejection_reason), {
+    message: 'Alasan penolakan hanya wajib untuk usulan yang ditolak.',
+  })
 
 export const decisionApproveResultSchema = z.object({
   decision_id: z.uuid(),
   action_id: z.uuid(),
-  status: z.literal('approved'),
+  status: z.enum(['approved', 'rejected']),
   proposal_version: z.number().int().min(1),
   policy_version: z.string().min(1),
   high_risk: z.boolean(),
@@ -67,7 +73,7 @@ export const policySetBodySchema = z
       .number()
       .int('Ambang harus bilangan bulat')
       .min(0, 'Ambang tidak boleh negatif')
-      .max(99999999999999999999, 'Ambang terlalu besar'),
+      .max(Number.MAX_SAFE_INTEGER, 'Ambang terlalu besar'),
     expected_version: z.number().int().min(0),
   })
   .strict()
@@ -99,6 +105,14 @@ export const policyListSchema = z.object({
 })
 
 export const proposalListItemSchema = z.object({
+  id: z.uuid(),
+  is_proposer: z.boolean(),
+  high_risk: z.boolean(),
+  payload_sha256: z
+    .string()
+    .regex(/^[a-f0-9]{64}$/)
+    .optional(),
+  original_amount: z.number().optional(),
   status: z.string().min(1),
   version: z.number().int().min(1),
   kind: z.string().optional(),
@@ -109,13 +123,16 @@ export const proposalListItemSchema = z.object({
   policy_version: z.string().optional(),
   created_at: z.string().optional(),
   revision_reason: z.string().nullable().optional(),
+  rejection_reason: z.string().nullable().optional(),
   source_version: z.number().nullable().optional(),
   revision_at: z.string().nullable().optional(),
 })
 
 export const proposalListSchema = z.object({
-  items: z.array(z.record(z.string(), z.unknown())),
-  decisions: z.array(z.record(z.string(), z.unknown())),
+  items: z.array(proposalListItemSchema),
+  decisions: z.array(
+    z.object({ decision: z.string(), proposal_id: z.uuid(), proposal_version: z.number().int() }),
+  ),
 })
 
 export type DecisionApproveBody = z.infer<typeof decisionApproveBodySchema>

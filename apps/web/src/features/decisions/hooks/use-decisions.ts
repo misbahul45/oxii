@@ -45,14 +45,15 @@ export function useApproveDecision() {
     mutationFn: (input: { body: DecisionApproveBody; idempotencyKey?: string }) =>
       approveDecision(input.body, input.idempotencyKey ?? crypto.randomUUID()),
     onSuccess: () => {
-      toast.success('Keputusan persetujuan tercatat.')
-      void queryClient.invalidateQueries({ queryKey: PROPOSALS_QUERY_KEY })
+      toast.success('Keputusan tercatat.')
+      return queryClient.invalidateQueries({ queryKey: PROPOSALS_QUERY_KEY })
     },
   })
 }
 
 export function useReauthenticate() {
   return useMutation({
+    gcTime: 0,
     mutationFn: (input: { body: DecisionReauthBody; idempotencyKey?: string }) =>
       reauthenticate(input.body, input.idempotencyKey ?? crypto.randomUUID()),
   })
@@ -68,7 +69,7 @@ export function useRequestRevision() {
     }) => requestRevision(input.actionId, input.body, input.idempotencyKey ?? crypto.randomUUID()),
     onSuccess: () => {
       toast.success('Usulan dikembalikan untuk revisi.')
-      void queryClient.invalidateQueries({ queryKey: PROPOSALS_QUERY_KEY })
+      return queryClient.invalidateQueries({ queryKey: PROPOSALS_QUERY_KEY })
     },
   })
 }
@@ -80,7 +81,7 @@ export function useSetPolicyThreshold() {
       setPolicyThreshold(input.body, input.idempotencyKey ?? crypto.randomUUID()),
     onSuccess: () => {
       toast.success('Versi kebijakan baru aktif untuk usulan berikutnya.')
-      void queryClient.invalidateQueries({ queryKey: POLICIES_QUERY_KEY })
+      return queryClient.invalidateQueries({ queryKey: POLICIES_QUERY_KEY })
     },
   })
 }
@@ -96,7 +97,7 @@ export function useActivatePolicyRevision() {
       ),
     onSuccess: () => {
       toast.success('Revisi kebijakan diaktifkan.')
-      void queryClient.invalidateQueries({ queryKey: POLICIES_QUERY_KEY })
+      return queryClient.invalidateQueries({ queryKey: POLICIES_QUERY_KEY })
     },
   })
 }

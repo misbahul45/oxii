@@ -47,6 +47,9 @@ beforeEach(() => {
       items: [
         {
           id: ACTION_ID,
+          is_proposer: false,
+          payload_sha256: 'a'.repeat(64),
+          high_risk: true,
           kind: 'price_change',
           status: 'proposed',
           version: 1,
@@ -70,6 +73,41 @@ beforeEach(() => {
 afterEach(() => cleanup())
 
 describe('DecisionsPage', () => {
+  it('prevents a second action while the previous decision is being saved', () => {
+    useApproveMock.mockReturnValue({ mutate: approveMutateMock, isPending: true })
+    render(<DecisionsPage />)
+    for (const name of ['Setujui', 'Minta revisi', 'Tolak usulan']) {
+      expect(screen.getByRole<HTMLButtonElement>('button', { name }).disabled).toBe(true)
+    }
+  })
+
+  it('clears unsent text when switching between rejection and revision', async () => {
+    render(<DecisionsPage />)
+    await userEvent.click(screen.getByRole('button', { name: 'Tolak usulan' }))
+    await userEvent.type(screen.getByLabelText('Alasan penolakan'), 'Batal')
+    await userEvent.click(screen.getByRole('button', { name: 'Minta revisi' }))
+    expect(screen.getByLabelText<HTMLTextAreaElement>('Alasan revisi').value).toBe('')
+  })
+
+  it('binds a rejection to the visible version without granting approval', async () => {
+    render(<DecisionsPage />)
+    await userEvent.click(screen.getByRole('button', { name: 'Tolak usulan' }))
+    await userEvent.click(screen.getByRole('button', { name: 'Konfirmasi penolakan' }))
+    expect(approveMutateMock).not.toHaveBeenCalled()
+    await userEvent.type(screen.getByLabelText('Alasan penolakan'), 'Harga terlalu rendah')
+    await userEvent.click(screen.getByRole('button', { name: 'Konfirmasi penolakan' }))
+    expect(approveMutateMock).toHaveBeenCalledWith(
+      expect.objectContaining({
+        body: expect.objectContaining({
+          decision: 'rejected',
+          rejection_reason: 'Harga terlalu rendah',
+          reviewed_sha256: 'a'.repeat(64),
+          expected_version: 1,
+        }),
+      }),
+      expect.anything(),
+    )
+  })
   it('lists proposed actions and opens the approve dialog', async () => {
     render(<DecisionsPage />)
     expect(screen.getByText('Promo')).toBeTruthy()

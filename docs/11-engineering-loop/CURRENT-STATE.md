@@ -1,5 +1,7 @@
 # Status saat ini
 
+Seluruh 21 tugas aktif D1 berada dalam peninjauan. [Bukti lokal D1](D1-EVIDENCE.md) merinci pengujian dan batas penerimaan.
+
 Sebanyak 20 tugas PM berstatus `VERIFIED`. [Bukti V5](PM-EVIDENCE-V5.md) mencatat cakupan pengujian, integrasi Flaz dan batas rilis. Status ini berlaku untuk kriteria tugas PM. Pekerjaan D1, D2 dan D3 mengikuti registri masing-masing.
 
 ## Prioritas SaaS dua peran

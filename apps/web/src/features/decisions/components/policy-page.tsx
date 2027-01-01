@@ -108,7 +108,7 @@ export function PolicyPage() {
   }
 
   return (
-    <main className="flex flex-1 flex-col gap-6 p-6">
+    <main className="flex flex-1 flex-col gap-6 px-4 py-7 sm:px-8 lg:px-11 lg:py-10 [&_[data-slot=card]]:rounded-lg [&_[data-slot=card]]:border [&_[data-slot=card]]:shadow-none [&_[data-slot=card]]:ring-0">
       <PageHeader
         title="Kebijakan Otomasi"
         description={`Tetapkan batas persetujuan pengeluaran untuk bisnis ${workspaceQuery.data?.name ?? workspaceSlug}. Versi kebijakan baru berlaku untuk usulan berikutnya.`}
@@ -174,9 +174,9 @@ export function PolicyPage() {
               >
                 <div className="flex flex-col gap-1">
                   <span className="flex items-center gap-2">
-                    v{revision.version} · ambang {revision.threshold}
+                    v{revision.version} · Rp{revision.threshold.toLocaleString('id-ID')}
                     <Badge variant={revision.status === 'active' ? 'default' : 'secondary'}>
-                      {revision.status}
+                      {revision.status === 'active' ? 'Aktif' : 'Tidak aktif'}
                     </Badge>
                   </span>
                   <span className="text-muted-foreground">

@@ -43,3 +43,5 @@ Verifikasi OpenAPI dan [klien hasil generasi](../../../packages/api-client/src/g
 - API-IDN-001 · usulan POST /api/v1/identity · EVT-IDN-001 · identity.verified.v1
 
 - API-SES-001 · usulan POST /api/v1/sessions · EVT-SES-001 · sessions.verified.v1
+
+IDN dan SES diterapkan pada registrasi, resolusi sesi dan provisioning internal. Dua rute usulan tersebut belum dipublikasikan. Logout web menghapus kuki lokal dan meminta pencabutan sesi di `POST /api/v1/auth/logout`. Jika API tidak dapat dijangkau, pencabutan server belum terjamin.

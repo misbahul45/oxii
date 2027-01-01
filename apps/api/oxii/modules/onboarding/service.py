@@ -54,6 +54,7 @@ class OnboardingService:
             ),
             idempotency_key=idempotency_key,
             correlation_id=correlation_id,
+            onboarding=True,
         )
         return await self._readback(identity=identity, saved=saved, expected_status="draft")
 
@@ -75,6 +76,7 @@ class OnboardingService:
             ),
             idempotency_key=idempotency_key,
             correlation_id=correlation_id,
+            onboarding=True,
         )
         return await self._readback(identity=identity, saved=saved, expected_status="confirmed")
 

@@ -125,7 +125,7 @@ function Navigation({
   return (
     <nav
       aria-label="Navigasi utama"
-      className="oxii-navigation flex h-full flex-col bg-sidebar px-4 pb-5 text-sm text-sidebar-foreground [&_svg]:shrink-0 [&_svg]:stroke-[1.65]"
+      className="oxii-navigation flex h-full flex-col overflow-y-auto bg-sidebar px-4 pb-5 text-sm text-sidebar-foreground [&_svg]:shrink-0 [&_svg]:stroke-[1.65]"
     >
       <Link
         href="/dashboard"
@@ -143,7 +143,7 @@ function Navigation({
           />
         </span>
       </Link>
-      <div className="min-h-0 flex-1 overflow-y-auto pt-2">
+      <div className="flex-1 pt-2">
         {items.map(({ title, icon: Icon, links }) => {
           const open = expanded === title
           return (

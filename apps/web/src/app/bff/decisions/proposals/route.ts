@@ -1,3 +1,4 @@
+import { proposalListSchema } from '@/features/decisions/schemas/decisions.schema'
 import { backendFetch } from '@/lib/api/backend'
 import { errorResponse, getRequestId, jsonResponse, parseSearchParams } from '@/lib/api/http'
 import { handleRouteError } from '@/lib/api/route-error'
@@ -22,8 +23,11 @@ export async function GET(request: Request): Promise<Response> {
     const result = await backendFetch<unknown>(`/api/v1/decisions/proposals?${params.toString()}`, {
       backendToken: session.token,
     })
+    const proposals = proposalListSchema.safeParse(result.data)
+    if (!proposals.success)
+      return errorResponse(502, 'UPSTREAM_INVALID_RESPONSE', 'Invalid proposals', requestId)
     return jsonResponse(
-      { data: result.data, request_id: result.requestId ?? requestId },
+      { data: proposals.data, request_id: result.requestId ?? requestId },
       200,
       requestId,
     )

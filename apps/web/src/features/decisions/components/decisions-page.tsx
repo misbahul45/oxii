@@ -1,6 +1,6 @@
 'use client'
 
-import { Loader2 } from 'lucide-react'
+import { Loader2, ReceiptText } from 'lucide-react'
 import { useState, type FormEvent } from 'react'
 
 import { ErrorState } from '@/components/shared/error-state'
@@ -35,7 +35,9 @@ function errorMessage(error: unknown, fallback: string): string {
 type PendingAction = {
   actionId: string
   version: number
-  kind: 'approve' | 'revision'
+  kind: 'approve' | 'revision' | 'reject'
+  digest?: string
+  highRisk?: boolean
 }
 
 export function DecisionsPage() {
@@ -49,6 +51,8 @@ export function DecisionsPage() {
   const [password, setPassword] = useState('')
   const [reason, setReason] = useState('')
   const [formError, setFormError] = useState<string | null>(null)
+
+  const saving = reauthMutation.isPending || approveMutation.isPending || revisionMutation.isPending
 
   function closeDialog() {
     setPending(null)
@@ -64,10 +68,23 @@ export function DecisionsPage() {
     const approveParsed = decisionApproveBodySchema.safeParse({
       workspace_slug: workspaceSlug,
       action_id: pending.actionId,
+      decision: pending.kind === 'reject' ? 'rejected' : 'approved',
+      ...(pending.kind === 'reject' ? { rejection_reason: reason } : {}),
+      reviewed_sha256: pending.digest,
       expected_version: pending.version,
     })
     if (!approveParsed.success) {
       setFormError(approveParsed.error.issues[0]?.message ?? 'Persetujuan tidak valid.')
+      return
+    }
+    if (pending.kind === 'reject' || !pending.highRisk) {
+      approveMutation.mutate(
+        { body: approveParsed.data, idempotencyKey: crypto.randomUUID() },
+        {
+          onSuccess: closeDialog,
+          onError: (error) => setFormError(errorMessage(error, 'Keputusan belum tersimpan.')),
+        },
+      )
       return
     }
     const reauthParsed = decisionReauthBodySchema.safeParse({
@@ -153,9 +170,9 @@ export function DecisionsPage() {
   const items = proposalsQuery.data?.items ?? []
 
   return (
-    <main className="flex flex-1 flex-col gap-6 p-6">
+    <main className="flex flex-1 flex-col gap-6 px-4 py-7 sm:px-8 lg:px-11 lg:py-10">
       <PageHeader
-        title="Keputusan"
+        title="Tinjau usulan"
         description={`Tinjau dan putuskan usulan pada bisnis ${workspaceQuery.data?.name ?? workspaceSlug}. Keputusan terikat pada versi usulan dan identitas Anda.`}
       />
 
@@ -180,13 +197,23 @@ export function DecisionsPage() {
         </Card>
       ) : (
         items.map((item) => {
-          const actionId = String((item as Record<string, unknown>).id ?? '')
+          const actionId = item.id
           return (
-            <Card key={actionId || JSON.stringify(item)}>
+            <Card key={actionId} className="rounded-lg border shadow-none ring-0">
               <CardHeader>
                 <CardTitle className="flex flex-wrap items-center gap-2">
-                  Usulan {String(item.kind ?? 'tindakan')}
-                  <Badge variant="secondary">{String(item.status ?? '')}</Badge>
+                  <ReceiptText size={20} />
+                  {item.kind === 'price_change' ? 'Perubahan harga' : 'Usulan tindakan'}
+                  <Badge variant="secondary">
+                    {{
+                      proposed: 'Menunggu keputusan',
+                      revision: 'Perlu revisi',
+                      rejected: 'Ditolak',
+                      approved: 'Disetujui',
+                      cancelled: 'Dibatalkan',
+                      executed: 'Dieksekusi',
+                    }[item.status] ?? item.status}
+                  </Badge>
                 </CardTitle>
                 <CardDescription>
                   v{String(item.version ?? '')} · dibuat{' '}
@@ -194,16 +221,40 @@ export function DecisionsPage() {
                   {String(item.policy_version ?? '')}
                 </CardDescription>
               </CardHeader>
-              <CardContent className="flex flex-col gap-3">
-                <dl className="grid gap-2 text-sm sm:grid-cols-2">
+              <CardContent className="grid gap-6 lg:grid-cols-[minmax(0,1.6fr)_minmax(240px,1fr)]">
+                <dl className="grid gap-4 text-sm [&_dd]:text-right [&_dd]:wrap-anywhere [&>div]:flex [&>div]:justify-between [&>div]:gap-4">
                   <div>
-                    <dt className="text-muted-foreground">Jumlah</dt>
-                    <dd>{String(item.amount ?? '-')}</dd>
+                    <dt className="text-muted-foreground">Risiko</dt>
+                    <dd>{item.high_risk ? 'Tinggi' : 'Standar'}</dd>
+                  </div>
+                  <div>
+                    <dt className="text-muted-foreground">Integritas SHA-256</dt>
+                    <dd className="max-w-48 font-mono text-xs break-all">
+                      {item.payload_sha256 ?? 'Perlu ditinjau ulang'}
+                    </dd>
+                  </div>
+                  {item.original_amount !== undefined && (
+                    <div>
+                      <dt className="text-muted-foreground">Harga saat ini</dt>
+                      <dd>Rp{item.original_amount.toLocaleString('id-ID')}</dd>
+                    </div>
+                  )}
+                  <div>
+                    <dt className="text-muted-foreground">Harga usulan</dt>
+                    <dd>
+                      {item.amount === undefined ? '–' : 'Rp' + item.amount.toLocaleString('id-ID')}
+                    </dd>
                   </div>
                   <div>
                     <dt className="text-muted-foreground">Alasan</dt>
                     <dd>{String(item.reason ?? '-')}</dd>
                   </div>
+                  {item.status === 'rejected' && item.rejection_reason ? (
+                    <div>
+                      <dt className="text-muted-foreground">Alasan penolakan</dt>
+                      <dd className="break-words">{item.rejection_reason}</dd>
+                    </div>
+                  ) : null}
                   {item.status === 'revision' ? (
                     <div>
                       <dt className="text-muted-foreground">Alasan revisi</dt>
@@ -211,110 +262,156 @@ export function DecisionsPage() {
                     </div>
                   ) : null}
                 </dl>
-                {item.status === 'proposed' ? (
-                  <div className="flex flex-wrap gap-2">
+                {item.status === 'proposed' && item.is_proposer ? (
+                  <p className="rounded-md bg-muted p-4 text-sm">
+                    Anda membuat usulan ini. Keputusan harus diberikan secara independen.
+                  </p>
+                ) : item.status === 'proposed' && item.payload_sha256 ? (
+                  <div className="flex flex-col gap-3 rounded-lg border p-5">
+                    <h2 className="text-lg font-semibold">Keputusan Anda</h2>
                     <Button
                       type="button"
+                      disabled={saving}
                       onClick={() => {
+                        closeDialog()
                         setPending({
                           actionId,
                           version: Number(item.version ?? 1),
                           kind: 'approve',
+                          digest: item.payload_sha256,
+                          highRisk: item.high_risk,
                         })
-                        setFormError(null)
                       }}
                     >
                       Setujui
                     </Button>
                     <Button
                       type="button"
+                      disabled={saving}
                       variant="outline"
                       onClick={() => {
+                        closeDialog()
                         setPending({
                           actionId,
                           version: Number(item.version ?? 1),
                           kind: 'revision',
                         })
-                        setFormError(null)
                       }}
                     >
                       Minta revisi
                     </Button>
+                    <Button
+                      type="button"
+                      disabled={saving}
+                      variant="ghost"
+                      onClick={() => {
+                        closeDialog()
+                        setPending({
+                          actionId,
+                          version: item.version,
+                          digest: item.payload_sha256,
+                          kind: 'reject',
+                        })
+                      }}
+                    >
+                      Tolak usulan
+                    </Button>
                   </div>
+                ) : null}
+                {pending?.actionId === actionId && item.status === 'proposed' ? (
+                  <Card className="mx-auto w-full max-w-2xl rounded-lg border shadow-none ring-0">
+                    <CardHeader>
+                      <CardTitle>
+                        {pending.kind === 'reject'
+                          ? 'Tolak usulan ini?'
+                          : pending.kind === 'approve'
+                            ? 'Konfirmasi persetujuan'
+                            : 'Minta revisi usulan'}
+                      </CardTitle>
+                      <CardDescription>
+                        {pending.kind === 'reject'
+                          ? 'Usulan yang ditolak tidak dapat dieksekusi.'
+                          : pending.kind === 'approve' && !pending.highRisk
+                            ? 'Konfirmasi keputusan atas versi yang ditinjau.'
+                            : pending.kind === 'approve'
+                              ? 'Autentikasi ulang dengan kata sandi diperlukan sebelum keputusan dicatat.'
+                              : 'Usulan kembali ke status revisi dengan alasan dan versi sumber tanpa eksekusi.'}
+                      </CardDescription>
+                    </CardHeader>
+                    <CardContent>
+                      <form
+                        onSubmit={
+                          pending.kind !== 'revision' ? handleApproveSubmit : handleRevisionSubmit
+                        }
+                        className="flex flex-col gap-3"
+                      >
+                        {formError ? (
+                          <Alert variant="destructive">
+                            <AlertTitle>Keputusan gagal</AlertTitle>
+                            <AlertDescription>{formError}</AlertDescription>
+                          </Alert>
+                        ) : null}
+                        {pending.kind === 'approve' && !pending.highRisk ? null : pending.kind ===
+                          'approve' ? (
+                          <div className="flex flex-col gap-1.5 sm:max-w-xs">
+                            <Label htmlFor="decision-password">
+                              Kata sandi (autentikasi ulang)
+                            </Label>
+                            <Input
+                              autoFocus
+                              id="decision-password"
+                              type="password"
+                              value={password}
+                              onChange={(event) => setPassword(event.target.value)}
+                              autoComplete="current-password"
+                              disabled={reauthMutation.isPending || approveMutation.isPending}
+                            />
+                          </div>
+                        ) : (
+                          <div className="flex flex-col gap-1.5">
+                            <Label htmlFor="decision-revision-reason">
+                              {pending.kind === 'reject' ? 'Alasan penolakan' : 'Alasan revisi'}
+                            </Label>
+                            <Textarea
+                              autoFocus
+                              id="decision-revision-reason"
+                              value={reason}
+                              onChange={(event) => setReason(event.target.value)}
+                              rows={3}
+                              disabled={revisionMutation.isPending || approveMutation.isPending}
+                            />
+                          </div>
+                        )}
+                        <div className="flex gap-2">
+                          <Button
+                            type="submit"
+                            variant={pending.kind === 'approve' ? 'default' : 'outline'}
+                            disabled={saving}
+                          >
+                            {pending.kind === 'reject'
+                              ? 'Konfirmasi penolakan'
+                              : pending.kind === 'approve'
+                                ? 'Setujui usulan'
+                                : 'Kirim permintaan revisi'}
+                          </Button>
+                          <Button
+                            type="button"
+                            variant="ghost"
+                            disabled={saving}
+                            onClick={closeDialog}
+                          >
+                            Batal
+                          </Button>
+                        </div>
+                      </form>
+                    </CardContent>
+                  </Card>
                 ) : null}
               </CardContent>
             </Card>
           )
         })
       )}
-
-      {pending ? (
-        <Card>
-          <CardHeader>
-            <CardTitle>
-              {pending.kind === 'approve' ? 'Konfirmasi persetujuan' : 'Minta revisi usulan'}
-            </CardTitle>
-            <CardDescription>
-              {pending.kind === 'approve'
-                ? 'Autentikasi ulang dengan kata sandi diperlukan sebelum keputusan dicatat.'
-                : 'Usulan kembali ke status revisi dengan alasan dan versi sumber tanpa eksekusi.'}
-            </CardDescription>
-          </CardHeader>
-          <CardContent>
-            <form
-              onSubmit={pending.kind === 'approve' ? handleApproveSubmit : handleRevisionSubmit}
-              className="flex flex-col gap-3"
-            >
-              {formError ? (
-                <Alert variant="destructive">
-                  <AlertTitle>Keputusan gagal</AlertTitle>
-                  <AlertDescription>{formError}</AlertDescription>
-                </Alert>
-              ) : null}
-              {pending.kind === 'approve' ? (
-                <div className="flex flex-col gap-1.5 sm:max-w-xs">
-                  <Label htmlFor="decision-password">Kata sandi (autentikasi ulang)</Label>
-                  <Input
-                    id="decision-password"
-                    type="password"
-                    value={password}
-                    onChange={(event) => setPassword(event.target.value)}
-                    autoComplete="current-password"
-                    disabled={reauthMutation.isPending || approveMutation.isPending}
-                  />
-                </div>
-              ) : (
-                <div className="flex flex-col gap-1.5">
-                  <Label htmlFor="decision-revision-reason">Alasan revisi</Label>
-                  <Textarea
-                    id="decision-revision-reason"
-                    value={reason}
-                    onChange={(event) => setReason(event.target.value)}
-                    rows={3}
-                    disabled={revisionMutation.isPending}
-                  />
-                </div>
-              )}
-              <div className="flex gap-2">
-                <Button
-                  type="submit"
-                  variant={pending.kind === 'approve' ? 'default' : 'outline'}
-                  disabled={
-                    reauthMutation.isPending ||
-                    approveMutation.isPending ||
-                    revisionMutation.isPending
-                  }
-                >
-                  {pending.kind === 'approve' ? 'Setujui usulan' : 'Kirim permintaan revisi'}
-                </Button>
-                <Button type="button" variant="ghost" onClick={closeDialog}>
-                  Batal
-                </Button>
-              </div>
-            </form>
-          </CardContent>
-        </Card>
-      ) : null}
     </main>
   )
 }

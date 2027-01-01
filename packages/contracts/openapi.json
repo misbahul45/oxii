@@ -135,46 +135,21 @@
         "title": "ApprovalEdit",
         "type": "object"
       },
-      "Approve": {
-        "additionalProperties": false,
-        "properties": {
-          "action_id": {
-            "format": "uuid",
-            "title": "Action Id",
-            "type": "string"
-          },
-          "expected_version": {
-            "title": "Expected Version",
-            "type": "integer"
-          },
-          "ttl_seconds": {
-            "default": 3600,
-            "maximum": 86400,
-            "minimum": 1,
-            "title": "Ttl Seconds",
-            "type": "integer"
-          },
-          "workspace_slug": {
-            "maxLength": 100,
-            "minLength": 1,
-            "title": "Workspace Slug",
-            "type": "string"
-          }
-        },
-        "required": [
-          "workspace_slug",
-          "action_id",
-          "expected_version"
-        ],
-        "title": "Approve",
-        "type": "object"
-      },
       "ApproveDecision": {
         "additionalProperties": false,
         "properties": {
           "action_id": {
             "format": "uuid",
             "title": "Action Id",
+            "type": "string"
+          },
+          "decision": {
+            "default": "approved",
+            "enum": [
+              "approved",
+              "rejected"
+            ],
+            "title": "Decision",
             "type": "string"
           },
           "expected_version": {
@@ -193,6 +168,31 @@
               }
             ],
             "title": "Reauth Token"
+          },
+          "rejection_reason": {
+            "anyOf": [
+              {
+                "maxLength": 1000,
+                "minLength": 1,
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Rejection Reason"
+          },
+          "reviewed_sha256": {
+            "anyOf": [
+              {
+                "pattern": "^[a-f0-9]{64}$",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Reviewed Sha256"
           },
           "ttl_seconds": {
             "default": 3600,
@@ -5995,7 +5995,7 @@
           "content": {
             "application/json": {
               "schema": {
-                "$ref": "#/components/schemas/Approve"
+                "$ref": "#/components/schemas/ApproveDecision"
               }
             }
           },

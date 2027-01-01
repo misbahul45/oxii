@@ -84,7 +84,7 @@ class Shop:
 
 ROUTES = {
     "Reauthenticate": "decisions/reauth",
-    "ApproveDecision": "decisions/requests",
+    "ApproveDecision": "approval/requests",
     "ReadNotice": "notifications/requests",
     "SetNoticePreferences": "notifications/preferences",
     "Publish": "knowledge/requests",

@@ -274,7 +274,28 @@ def test_platform_sessions_are_isolated_and_revocable(sessions_env: SessionsEnv)
     assert me.json()["data"]["id"] == str(admin_id)
     user_headers = {"Authorization": f"Bearer {user['token']}"}
     assert env.client.get("/api/v1/business", headers=user_headers).status_code == 200
-    for path in ("business", "workspaces/current", "jobs"):
+    overview = env.client.get("/api/v1/settings-security/consents", headers=user_headers)
+    assert overview.status_code == 200
+    assert overview.json()["data"]["can_manage_consent"] is True
+    revoke = env.client.post(
+        "/api/v1/settings-security/requests",
+        headers={**user_headers, "Idempotency-Key": str(uuid4())},
+        json={"purpose": "optional_analytics", "expected_version": 1, "policy_version": "2026-01"},
+    )
+    assert revoke.status_code == 200, revoke.text
+    with env.engine.begin() as connection:
+        connection.execute(
+            sa.text(
+                "UPDATE business_ownerships SET ownership_status='quarantined' "
+                "WHERE owner_user_id=:uid"
+            ),
+            {"uid": user_id},
+        )
+    assert (
+        env.client.get("/api/v1/settings-security/consents", headers=user_headers).status_code
+        == 403
+    )
+    for path in ("business", "workspaces/current", "jobs", "settings-security/consents"):
         assert env.client.get(f"/api/v1/{path}", headers=headers).status_code == 403
     assert env.client.post("/api/v1/business", headers=headers, json={}).status_code == 403
     for grant, expected in ((user, 403), (second, 200)):

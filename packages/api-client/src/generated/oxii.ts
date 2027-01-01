@@ -64,25 +64,21 @@ export interface ApprovalEdit {
   run_id: string;
 }
 
-export interface Approve {
-  action_id: string;
-  expected_version: number;
-  /**
-     * @minimum 1
-     * @maximum 86400
-     */
-  ttl_seconds?: number;
-  /**
-     * @minLength 1
-     * @maxLength 100
-     */
-  workspace_slug: string;
-}
+export type ApproveDecisionDecision = typeof ApproveDecisionDecision[keyof typeof ApproveDecisionDecision];
+
+
+export const ApproveDecisionDecision = {
+  approved: 'approved',
+  rejected: 'rejected',
+} as const;
 
 export interface ApproveDecision {
   action_id: string;
+  decision?: ApproveDecisionDecision;
   expected_version: number;
   reauth_token?: string | null;
+  rejection_reason?: string | null;
+  reviewed_sha256?: string | null;
   /**
      * @minimum 1
      * @maximum 86400
@@ -2070,11 +2066,11 @@ export const getComputeMetricApiV1AnalyticsRequestsPostUrl = () => {
  * @summary Approve
  */
 export const approveApiV1ApprovalRequestsPost = (
-    approve: Approve, options?: AxiosRequestConfig
+    approveDecision: ApproveDecision, options?: AxiosRequestConfig
  ): Promise<AxiosResponse<Response>> => {
     return axios.post(
       `/api/v1/approval/requests`,
-      approve,options
+      approveDecision,options
     );
   }
 export const getApproveApiV1ApprovalRequestsPostUrl = () => {

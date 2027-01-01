@@ -8,6 +8,8 @@ Category = Literal["actions", "knowledge", "signals"]
 EVENTS: dict[str, tuple[Category, str]] = {
     "Propose": ("actions", "Usulan perubahan harga dibuat"),
     "Approve": ("actions", "Usulan harga disetujui"),
+    "ApproveDecision": ("actions", "Keputusan usulan harga tercatat"),
+    "RequestRevision": ("actions", "Revisi usulan diminta"),
     "Cancel": ("actions", "Usulan harga dibatalkan"),
     "Execute": ("actions", "Hasil eksekusi tersedia"),
     "Retry": ("actions", "Verifikasi harga selesai"),

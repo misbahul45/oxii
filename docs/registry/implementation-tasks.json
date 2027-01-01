@@ -57,7 +57,8 @@
     "evidence": [
       "Docker registration validation and landing CTA tests passed. See FG-02 TEST-PLAN.md for the scope of browser simulations.",
       "Resend transport passed 17 mocked unit tests. Delivery regression suite passed 15 integration tests including post-response dispatch. No live emails.",
-      "OpenAPI client verified across 20 paths. Changes pending commit and PM review."
+      "OpenAPI client verified across 20 paths. Changes pending commit and PM review.",
+      "11-engineering-loop/D1-EVIDENCE.md"
     ],
     "dependencies": [],
     "sprint": "P1-02",
@@ -69,7 +70,7 @@
     ],
     "pic": "D1",
     "previous_pic": "D1",
-    "implementation_state": "BASELINE_REVIEW",
+    "implementation_state": "IN_REVIEW",
     "priority": "P0",
     "hard_dependencies": [],
     "contract_dependencies": [],
@@ -85,7 +86,17 @@
     "suggested_model": "mistral-large-4-0",
     "reasoning_effort": "high",
     "acceptance": "US-AUT-001 diterima bila USER dapat mendaftarkan email dan sandi dan sistem membuktikan akun menunggu verifikasi email. Jika email sudah terdaftar, tidak ada efek parsial. Aktor/tenant tanpa izin ditolak; retry dengan ID sama tidak menggandakan efek.",
-    "blockers": []
+    "blockers": [],
+    "local_verification": {
+      "status": "PARTIAL",
+      "tests": [
+        "apps/api/tests/integration/test_auth_lifecycle.py",
+        "apps/api/tests/integration/test_auth_session_listing.py",
+        "apps/web/e2e/authentication.spec.ts",
+        "apps/web/e2e/account-security.spec.ts"
+      ],
+      "report": "11-engineering-loop/D1-EVIDENCE.md"
+    }
   },
   {
     "id": "TASK-ONB-001",
@@ -100,7 +111,9 @@
       "K6-ONB-001"
     ],
     "plan": "04-features/FG-03-onboarding/IMPLEMENTATION-PLAN.md",
-    "evidence": [],
+    "evidence": [
+      "11-engineering-loop/D1-EVIDENCE.md"
+    ],
     "dependencies": [
       "FG-04"
     ],
@@ -113,7 +126,7 @@
     ],
     "pic": "D1",
     "previous_pic": "D3",
-    "implementation_state": "PLANNED",
+    "implementation_state": "IN_REVIEW",
     "priority": "P0",
     "hard_dependencies": [
       "FG-04"
@@ -131,9 +144,14 @@
     "suggested_model": "mistral-5-0-flash",
     "reasoning_effort": "high",
     "acceptance": "US-ONB-001 diterima bila USER dapat mengonfirmasi jenis usaha dan target omzet dan sistem membuktikan profil menyimpan jawaban yang dikonfirmasi. Jika target omzet negatif, tidak ada efek parsial. Aktor/tenant tanpa izin ditolak; retry dengan ID sama tidak menggandakan efek.",
-    "blockers": [
-      "FG-04"
-    ]
+    "blockers": [],
+    "local_verification": {
+      "status": "PARTIAL",
+      "tests": [
+        "apps/api/tests/integration/test_onboarding.py"
+      ],
+      "report": "11-engineering-loop/D1-EVIDENCE.md"
+    }
   },
   {
     "id": "TASK-WSP-001",
@@ -1089,7 +1107,9 @@
       "K6-APR-001"
     ],
     "plan": "04-features/FG-22-approval/IMPLEMENTATION-PLAN.md",
-    "evidence": [],
+    "evidence": [
+      "11-engineering-loop/D1-EVIDENCE.md"
+    ],
     "dependencies": [
       "FG-21",
       "FG-34"
@@ -1103,7 +1123,7 @@
     ],
     "pic": "D1",
     "previous_pic": "D1",
-    "implementation_state": "PLANNED",
+    "implementation_state": "IN_REVIEW",
     "priority": "P0",
     "hard_dependencies": [
       "FG-21",
@@ -1122,10 +1142,15 @@
     "suggested_model": "mistral-large-4-0",
     "reasoning_effort": "high",
     "acceptance": "US-APR-001 diterima bila USER dapat menyetujui versi usulan yang ditampilkan dan sistem membuktikan keputusan terikat pada versi dan identitas USER pemilik bisnis. Jika versi berubah saat ditinjau, tidak ada efek parsial. Aktor/tenant tanpa izin ditolak; retry dengan ID sama tidak menggandakan efek.",
-    "blockers": [
-      "FG-21",
-      "FG-34"
-    ]
+    "blockers": [],
+    "local_verification": {
+      "status": "PARTIAL",
+      "tests": [
+        "apps/api/tests/integration/test_price_execution.py",
+        "apps/api/tests/integration/test_decisions_http.py"
+      ],
+      "report": "11-engineering-loop/D1-EVIDENCE.md"
+    }
   },
   {
     "id": "TASK-EXE-001",
@@ -1811,7 +1836,9 @@
       "K6-POL-001"
     ],
     "plan": "04-features/FG-34-automation-policy/IMPLEMENTATION-PLAN.md",
-    "evidence": [],
+    "evidence": [
+      "11-engineering-loop/D1-EVIDENCE.md"
+    ],
     "dependencies": [
       "FG-04"
     ],
@@ -1824,7 +1851,7 @@
     ],
     "pic": "D1",
     "previous_pic": "D1",
-    "implementation_state": "PLANNED",
+    "implementation_state": "IN_REVIEW",
     "priority": "P0",
     "hard_dependencies": [
       "FG-04"
@@ -1842,9 +1869,14 @@
     "suggested_model": "mistral-large-4-0",
     "reasoning_effort": "high",
     "acceptance": "US-POL-001 diterima bila USER dapat menetapkan batas persetujuan pengeluaran dan sistem membuktikan versi kebijakan baru berlaku untuk usulan berikutnya. Jika nilai ambang negatif, tidak ada efek parsial. Aktor/tenant tanpa izin ditolak; retry dengan ID sama tidak menggandakan efek.",
-    "blockers": [
-      "FG-04"
-    ]
+    "blockers": [],
+    "local_verification": {
+      "status": "PARTIAL",
+      "tests": [
+        "apps/api/tests/integration/test_decisions_http.py"
+      ],
+      "report": "11-engineering-loop/D1-EVIDENCE.md"
+    }
   },
   {
     "id": "TASK-NTF-001",
@@ -1859,7 +1891,9 @@
       "K6-NTF-001"
     ],
     "plan": "04-features/FG-35-notifications/IMPLEMENTATION-PLAN.md",
-    "evidence": [],
+    "evidence": [
+      "11-engineering-loop/D1-EVIDENCE.md"
+    ],
     "dependencies": [
       "FG-04"
     ],
@@ -1872,7 +1906,7 @@
     ],
     "pic": "D1",
     "previous_pic": "D1",
-    "implementation_state": "PLANNED",
+    "implementation_state": "IN_REVIEW",
     "priority": "P0",
     "hard_dependencies": [
       "FG-04"
@@ -1890,9 +1924,15 @@
     "suggested_model": "mistral-5-0-flash",
     "reasoning_effort": "high",
     "acceptance": "US-NTF-001 diterima bila USER dapat menandai pemberitahuan sebagai dibaca dan sistem membuktikan jumlah belum dibaca berkurang sekali. Jika pemberitahuan milik akun lain, tidak ada efek parsial. Aktor/tenant tanpa izin ditolak; retry dengan ID sama tidak menggandakan efek.",
-    "blockers": [
-      "FG-04"
-    ]
+    "blockers": [],
+    "local_verification": {
+      "status": "PARTIAL",
+      "tests": [
+        "apps/api/tests/integration/test_notifications.py",
+        "apps/web/e2e/development.spec.ts"
+      ],
+      "report": "11-engineering-loop/D1-EVIDENCE.md"
+    }
   },
   {
     "id": "TASK-SEC-001",
@@ -1907,7 +1947,9 @@
       "K6-SEC-001"
     ],
     "plan": "04-features/FG-36-settings-security/IMPLEMENTATION-PLAN.md",
-    "evidence": [],
+    "evidence": [
+      "11-engineering-loop/D1-EVIDENCE.md"
+    ],
     "dependencies": [
       "FG-04"
     ],
@@ -1920,7 +1962,7 @@
     ],
     "pic": "D1",
     "previous_pic": "D1",
-    "implementation_state": "PLANNED",
+    "implementation_state": "IN_REVIEW",
     "priority": "P0",
     "hard_dependencies": [
       "FG-04"
@@ -1938,9 +1980,15 @@
     "suggested_model": "mistral-large-4-0",
     "reasoning_effort": "high",
     "acceptance": "US-SEC-001 diterima bila USER dapat mencabut izin pemrosesan opsional dan sistem membuktikan riwayat mencatat pencabutan dan tujuan pemrosesan. Jika tujuan pemrosesan tidak dikenal, tidak ada efek parsial. Aktor/tenant tanpa izin ditolak; retry dengan ID sama tidak menggandakan efek.",
-    "blockers": [
-      "FG-04"
-    ]
+    "blockers": [],
+    "local_verification": {
+      "status": "PARTIAL",
+      "tests": [
+        "apps/api/tests/integration/test_auth_session_listing.py",
+        "apps/web/e2e/settings-security.spec.ts"
+      ],
+      "report": "11-engineering-loop/D1-EVIDENCE.md"
+    }
   },
   {
     "id": "TASK-BIL-001",
@@ -2142,7 +2190,8 @@
     ],
     "plan": "04-features/FG-02-authentication/IMPLEMENTATION-PLAN.md",
     "evidence": [
-      "Docker checks on the shared TASK-AUT-001 working tree cover generic reset requests, password replacement and session invalidation. See FG-02 TEST-PLAN.md. Separate story review pending."
+      "Docker checks on the shared TASK-AUT-001 working tree cover generic reset requests, password replacement and session invalidation. See FG-02 TEST-PLAN.md. Separate story review pending.",
+      "11-engineering-loop/D1-EVIDENCE.md"
     ],
     "dependencies": [],
     "sprint": "P1-02",
@@ -2154,7 +2203,7 @@
     ],
     "pic": "D1",
     "previous_pic": "D1",
-    "implementation_state": "BASELINE_REVIEW",
+    "implementation_state": "IN_REVIEW",
     "priority": "P0",
     "hard_dependencies": [],
     "contract_dependencies": [],
@@ -2170,7 +2219,17 @@
     "suggested_model": "mistral-large-4-0",
     "reasoning_effort": "high",
     "acceptance": "UF-AUT-002 terpenuhi bila USER dapat meminta reset kata sandi dan hasilnya tautan sekali pakai dikirim ke alamat terverifikasi tanpa mengungkap apakah akun terdaftar. Jika alamat belum terverifikasi atau batas permintaan tercapai, state tetap utuh; operasi mematuhi scope dan tidak menggandakan efek.",
-    "blockers": []
+    "blockers": [],
+    "local_verification": {
+      "status": "PARTIAL",
+      "tests": [
+        "apps/api/tests/integration/test_auth_lifecycle.py",
+        "apps/api/tests/integration/test_auth_session_listing.py",
+        "apps/web/e2e/authentication.spec.ts",
+        "apps/web/e2e/account-security.spec.ts"
+      ],
+      "report": "11-engineering-loop/D1-EVIDENCE.md"
+    }
   },
   {
     "id": "TASK-ONB-002",
@@ -2185,7 +2244,9 @@
       "K6-ONB-002"
     ],
     "plan": "04-features/FG-03-onboarding/IMPLEMENTATION-PLAN.md",
-    "evidence": [],
+    "evidence": [
+      "11-engineering-loop/D1-EVIDENCE.md"
+    ],
     "dependencies": [
       "FG-04"
     ],
@@ -2198,7 +2259,7 @@
     ],
     "pic": "D1",
     "previous_pic": "D3",
-    "implementation_state": "PLANNED",
+    "implementation_state": "IN_REVIEW",
     "priority": "P0",
     "hard_dependencies": [
       "FG-04"
@@ -2216,9 +2277,14 @@
     "suggested_model": "mistral-5-0-flash",
     "reasoning_effort": "high",
     "acceptance": "UF-ONB-002 terpenuhi bila USER dapat melengkapi profil usaha secara manual dan hasilnya nama, kategori, lokasi, dan target usaha tersimpan sebagai draf onboarding. Jika lokasi wajib kosong atau target tidak valid, kondisi sebelumnya tetap utuh; retry tidak menggandakan efek.",
-    "blockers": [
-      "FG-04"
-    ]
+    "blockers": [],
+    "local_verification": {
+      "status": "PARTIAL",
+      "tests": [
+        "apps/api/tests/integration/test_onboarding.py"
+      ],
+      "report": "11-engineering-loop/D1-EVIDENCE.md"
+    }
   },
   {
     "id": "TASK-WSP-002",
@@ -3177,7 +3243,9 @@
       "K6-APR-002"
     ],
     "plan": "04-features/FG-22-approval/IMPLEMENTATION-PLAN.md",
-    "evidence": [],
+    "evidence": [
+      "11-engineering-loop/D1-EVIDENCE.md"
+    ],
     "dependencies": [
       "FG-21",
       "FG-34"
@@ -3191,7 +3259,7 @@
     ],
     "pic": "D1",
     "previous_pic": "D1",
-    "implementation_state": "PLANNED",
+    "implementation_state": "IN_REVIEW",
     "priority": "P0",
     "hard_dependencies": [
       "FG-21",
@@ -3210,10 +3278,15 @@
     "suggested_model": "mistral-large-4-0",
     "reasoning_effort": "high",
     "acceptance": "UF-APR-002 terpenuhi bila USER dapat meminta revisi atas usulan yang belum layak dan hasilnya usulan kembali ke status revisi dengan alasan dan versi sumber. Jika sesi USER tidak sesuai dengan bisnis usulan atau usulan kedaluwarsa, kondisi sebelumnya tetap utuh; retry tidak menggandakan efek.",
-    "blockers": [
-      "FG-21",
-      "FG-34"
-    ]
+    "blockers": [],
+    "local_verification": {
+      "status": "PARTIAL",
+      "tests": [
+        "apps/api/tests/integration/test_price_execution.py",
+        "apps/api/tests/integration/test_decisions_http.py"
+      ],
+      "report": "11-engineering-loop/D1-EVIDENCE.md"
+    }
   },
   {
     "id": "TASK-EXE-002",
@@ -3899,7 +3972,9 @@
       "K6-POL-002"
     ],
     "plan": "04-features/FG-34-automation-policy/IMPLEMENTATION-PLAN.md",
-    "evidence": [],
+    "evidence": [
+      "11-engineering-loop/D1-EVIDENCE.md"
+    ],
     "dependencies": [
       "FG-04"
     ],
@@ -3912,7 +3987,7 @@
     ],
     "pic": "D1",
     "previous_pic": "D1",
-    "implementation_state": "PLANNED",
+    "implementation_state": "IN_REVIEW",
     "priority": "P0",
     "hard_dependencies": [
       "FG-04"
@@ -3930,9 +4005,14 @@
     "suggested_model": "mistral-large-4-0",
     "reasoning_effort": "high",
     "acceptance": "UF-POL-002 terpenuhi bila USER dapat mengaktifkan revisi kebijakan baru dan hasilnya evaluasi baru memakai revisi aktif dan keputusan lama tetap dapat diaudit. Jika revisi tidak valid atau USER tidak berwenang, kondisi sebelumnya tetap utuh; retry tidak menggandakan efek.",
-    "blockers": [
-      "FG-04"
-    ]
+    "blockers": [],
+    "local_verification": {
+      "status": "PARTIAL",
+      "tests": [
+        "apps/api/tests/integration/test_decisions_http.py"
+      ],
+      "report": "11-engineering-loop/D1-EVIDENCE.md"
+    }
   },
   {
     "id": "TASK-NTF-002",
@@ -3947,7 +4027,9 @@
       "K6-NTF-002"
     ],
     "plan": "04-features/FG-35-notifications/IMPLEMENTATION-PLAN.md",
-    "evidence": [],
+    "evidence": [
+      "11-engineering-loop/D1-EVIDENCE.md"
+    ],
     "dependencies": [
       "FG-04"
     ],
@@ -3960,7 +4042,7 @@
     ],
     "pic": "D1",
     "previous_pic": "D1",
-    "implementation_state": "PLANNED",
+    "implementation_state": "IN_REVIEW",
     "priority": "P0",
     "hard_dependencies": [
       "FG-04"
@@ -3978,9 +4060,15 @@
     "suggested_model": "mistral-5-0-flash",
     "reasoning_effort": "high",
     "acceptance": "UF-NTF-002 terpenuhi bila USER dapat mengubah preferensi pemberitahuan per kategori dan hasilnya hanya kategori terpilih yang dikirim dan preferensi tersimpan per pengguna. Jika kategori tidak dikenal atau kanal tidak tersedia, kondisi sebelumnya tetap utuh; retry tidak menggandakan efek.",
-    "blockers": [
-      "FG-04"
-    ]
+    "blockers": [],
+    "local_verification": {
+      "status": "PARTIAL",
+      "tests": [
+        "apps/api/tests/integration/test_notifications.py",
+        "apps/web/e2e/development.spec.ts"
+      ],
+      "report": "11-engineering-loop/D1-EVIDENCE.md"
+    }
   },
   {
     "id": "TASK-SEC-002",
@@ -3995,7 +4083,9 @@
       "K6-SEC-002"
     ],
     "plan": "04-features/FG-36-settings-security/IMPLEMENTATION-PLAN.md",
-    "evidence": [],
+    "evidence": [
+      "11-engineering-loop/D1-EVIDENCE.md"
+    ],
     "dependencies": [
       "FG-04"
     ],
@@ -4008,7 +4098,7 @@
     ],
     "pic": "D1",
     "previous_pic": "D1",
-    "implementation_state": "PLANNED",
+    "implementation_state": "IN_REVIEW",
     "priority": "P0",
     "hard_dependencies": [
       "FG-04"
@@ -4026,9 +4116,15 @@
     "suggested_model": "mistral-large-4-0",
     "reasoning_effort": "high",
     "acceptance": "UF-SEC-002 terpenuhi bila USER dapat mencabut persetujuan pemrosesan AI opsional dan hasilnya pemrosesan opsional berikutnya berhenti dan status persetujuan terbaru tercatat. Jika peminta bukan pemilik data yang berwenang, kondisi sebelumnya tetap utuh; retry tidak menggandakan efek.",
-    "blockers": [
-      "FG-04"
-    ]
+    "blockers": [],
+    "local_verification": {
+      "status": "PARTIAL",
+      "tests": [
+        "apps/api/tests/integration/test_auth_session_listing.py",
+        "apps/web/e2e/settings-security.spec.ts"
+      ],
+      "report": "11-engineering-loop/D1-EVIDENCE.md"
+    }
   },
   {
     "id": "TASK-BIL-002",
@@ -4188,7 +4284,8 @@
     ],
     "plan": "04-features/FG-02-authentication/IMPLEMENTATION-PLAN.md",
     "evidence": [
-      "Docker checks on the shared TASK-AUT-001 working tree cover single-use activation of tenant and owner, rejection of expired tokens. See FG-02 TEST-PLAN.md. Separate story review pending."
+      "Docker checks on the shared TASK-AUT-001 working tree cover single-use activation of tenant and owner, rejection of expired tokens. See FG-02 TEST-PLAN.md. Separate story review pending.",
+      "11-engineering-loop/D1-EVIDENCE.md"
     ],
     "dependencies": [],
     "sprint": "P1-03",
@@ -4200,7 +4297,7 @@
     ],
     "pic": "D1",
     "previous_pic": "D1",
-    "implementation_state": "BASELINE_REVIEW",
+    "implementation_state": "IN_REVIEW",
     "priority": "P0",
     "hard_dependencies": [],
     "contract_dependencies": [],
@@ -4216,7 +4313,17 @@
     "suggested_model": "mistral-large-4-0",
     "reasoning_effort": "high",
     "acceptance": "REQ-AUT-003 terpenuhi bila USER dapat memverifikasi alamat email dan hasilnya akun aktif setelah token sekali pakai yang cocok digunakan. Bila token kedaluwarsa, sudah dipakai, atau tidak cocok, kondisi sebelum operasi tetap utuh dan tidak ada efek ganda.",
-    "blockers": []
+    "blockers": [],
+    "local_verification": {
+      "status": "PARTIAL",
+      "tests": [
+        "apps/api/tests/integration/test_auth_lifecycle.py",
+        "apps/api/tests/integration/test_auth_session_listing.py",
+        "apps/web/e2e/authentication.spec.ts",
+        "apps/web/e2e/account-security.spec.ts"
+      ],
+      "report": "11-engineering-loop/D1-EVIDENCE.md"
+    }
   },
   {
     "id": "TASK-AUT-004",
@@ -4232,7 +4339,8 @@
     ],
     "plan": "04-features/FG-02-authentication/IMPLEMENTATION-PLAN.md",
     "evidence": [
-      "Docker checks on the shared TASK-AUT-001 working tree cover revocation blocking protected requests and tenant-scoped session listing. See FG-02 TEST-PLAN.md. Separate story review pending."
+      "Docker checks on the shared TASK-AUT-001 working tree cover revocation blocking protected requests and tenant-scoped session listing. See FG-02 TEST-PLAN.md. Separate story review pending.",
+      "11-engineering-loop/D1-EVIDENCE.md"
     ],
     "dependencies": [],
     "sprint": "P1-04",
@@ -4244,7 +4352,7 @@
     ],
     "pic": "D1",
     "previous_pic": "D1",
-    "implementation_state": "BASELINE_REVIEW",
+    "implementation_state": "IN_REVIEW",
     "priority": "P0",
     "hard_dependencies": [],
     "contract_dependencies": [],
@@ -4260,7 +4368,17 @@
     "suggested_model": "mistral-large-4-0",
     "reasoning_effort": "high",
     "acceptance": "REQ-AUT-004 terpenuhi bila USER dapat mengakhiri sesi akun dan hasilnya sesi terpilih dicabut dan permintaan terlindungi berikutnya ditolak. Bila sesi sudah dicabut atau bukan milik aktor, kondisi sebelum operasi tetap utuh dan tidak ada efek ganda.",
-    "blockers": []
+    "blockers": [],
+    "local_verification": {
+      "status": "PARTIAL",
+      "tests": [
+        "apps/api/tests/integration/test_auth_lifecycle.py",
+        "apps/api/tests/integration/test_auth_session_listing.py",
+        "apps/web/e2e/authentication.spec.ts",
+        "apps/web/e2e/account-security.spec.ts"
+      ],
+      "report": "11-engineering-loop/D1-EVIDENCE.md"
+    }
   },
   {
     "id": "TASK-AUT-005",
@@ -4276,7 +4394,8 @@
     ],
     "plan": "04-features/FG-02-authentication/IMPLEMENTATION-PLAN.md",
     "evidence": [
-      "Docker checks on the shared TASK-AUT-001 working tree cover sole-owner rejection, disabled login and recorded retention. See FG-02 TEST-PLAN.md. Separate story review pending."
+      "Docker checks on the shared TASK-AUT-001 working tree cover sole-owner rejection, disabled login and recorded retention. See FG-02 TEST-PLAN.md. Separate story review pending.",
+      "11-engineering-loop/D1-EVIDENCE.md"
     ],
     "dependencies": [],
     "sprint": "P1-05",
@@ -4288,7 +4407,7 @@
     ],
     "pic": "D1",
     "previous_pic": "D1",
-    "implementation_state": "BASELINE_REVIEW",
+    "implementation_state": "IN_REVIEW",
     "priority": "P0",
     "hard_dependencies": [],
     "contract_dependencies": [],
@@ -4304,7 +4423,17 @@
     "suggested_model": "mistral-large-4-0",
     "reasoning_effort": "high",
     "acceptance": "REQ-AUT-005 terpenuhi bila USER dapat menonaktifkan akun secara aman dan hasilnya akun tidak dapat masuk dan tindakan serta masa retensi dicatat. Bila konfirmasi penonaktifan kedaluwarsa, kondisi sebelum operasi tetap utuh dan tidak ada efek ganda.",
-    "blockers": []
+    "blockers": [],
+    "local_verification": {
+      "status": "PARTIAL",
+      "tests": [
+        "apps/api/tests/integration/test_auth_lifecycle.py",
+        "apps/api/tests/integration/test_auth_session_listing.py",
+        "apps/web/e2e/authentication.spec.ts",
+        "apps/web/e2e/account-security.spec.ts"
+      ],
+      "report": "11-engineering-loop/D1-EVIDENCE.md"
+    }
   },
   {
     "id": "TASK-SAL-003",
@@ -4578,7 +4707,8 @@
     ],
     "plan": "04-features/FG-02-authentication/IMPLEMENTATION-PLAN.md",
     "evidence": [
-      "Docker checks on the shared TASK-AUT-001 working tree cover login for the demo user and rejection of pending accounts. See FG-02 TEST-PLAN.md. Separate story review pending."
+      "Docker checks on the shared TASK-AUT-001 working tree cover login for the demo user and rejection of pending accounts. See FG-02 TEST-PLAN.md. Separate story review pending.",
+      "11-engineering-loop/D1-EVIDENCE.md"
     ],
     "dependencies": [],
     "sprint": "P1-06",
@@ -4590,7 +4720,7 @@
     ],
     "pic": "D1",
     "previous_pic": "D1",
-    "implementation_state": "BASELINE_REVIEW",
+    "implementation_state": "IN_REVIEW",
     "priority": "P0",
     "hard_dependencies": [],
     "contract_dependencies": [],
@@ -4606,7 +4736,17 @@
     "suggested_model": "mistral-large-4-0",
     "reasoning_effort": "high",
     "acceptance": "REQ-AUT-006 terpenuhi bila USER dengan kredensial valid menerima sesi web untuk pengguna dan tenant aktif yang sama dan audit login tercatat. Kredensial salah atau akun/tenant tidak aktif menerima respons generik tanpa sesi dan tanpa petunjuk keberadaan akun.",
-    "blockers": []
+    "blockers": [],
+    "local_verification": {
+      "status": "PARTIAL",
+      "tests": [
+        "apps/api/tests/integration/test_auth_lifecycle.py",
+        "apps/api/tests/integration/test_auth_session_listing.py",
+        "apps/web/e2e/authentication.spec.ts",
+        "apps/web/e2e/account-security.spec.ts"
+      ],
+      "report": "11-engineering-loop/D1-EVIDENCE.md"
+    }
   },
   {
     "id": "TASK-IDN-001",
@@ -4621,10 +4761,12 @@
       "E2E-IDN-001"
     ],
     "plan": "04-features/FG-02-authentication/IMPLEMENTATION-PLAN.md",
-    "evidence": [],
+    "evidence": [
+      "11-engineering-loop/D1-EVIDENCE.md"
+    ],
     "sprint": "SaaS",
     "previous_pic": null,
-    "implementation_state": "PLANNED",
+    "implementation_state": "IN_REVIEW",
     "priority": "P0",
     "dependencies": [],
     "hard_dependencies": [],
@@ -4641,7 +4783,17 @@
     "suggested_model": "mistral-large-4-0",
     "reasoning_effort": "high",
     "acceptance": "ADMIN hanya melalui provisioning internal, anggota lama tanpa kepemilikan dikarantina",
-    "blockers": []
+    "blockers": [],
+    "local_verification": {
+      "status": "PARTIAL",
+      "tests": [
+        "apps/api/tests/integration/test_auth_lifecycle.py",
+        "apps/api/tests/integration/test_auth_session_listing.py",
+        "apps/web/e2e/authentication.spec.ts",
+        "apps/web/e2e/account-security.spec.ts"
+      ],
+      "report": "11-engineering-loop/D1-EVIDENCE.md"
+    }
   },
   {
     "id": "TASK-SES-001",
@@ -4656,10 +4808,12 @@
       "E2E-SES-001"
     ],
     "plan": "04-features/FG-02-authentication/IMPLEMENTATION-PLAN.md",
-    "evidence": [],
+    "evidence": [
+      "11-engineering-loop/D1-EVIDENCE.md"
+    ],
     "sprint": "SaaS",
     "previous_pic": null,
-    "implementation_state": "PLANNED",
+    "implementation_state": "IN_REVIEW",
     "priority": "P0",
     "dependencies": [],
     "hard_dependencies": [],
@@ -4676,7 +4830,17 @@
     "suggested_model": "mistral-large-4-0",
     "reasoning_effort": "high",
     "acceptance": "Token lama ditolak dan seed berulang tidak membuat bisnis tambahan",
-    "blockers": []
+    "blockers": [],
+    "local_verification": {
+      "status": "PARTIAL",
+      "tests": [
+        "apps/api/tests/integration/test_auth_lifecycle.py",
+        "apps/api/tests/integration/test_auth_session_listing.py",
+        "apps/web/e2e/authentication.spec.ts",
+        "apps/web/e2e/account-security.spec.ts"
+      ],
+      "report": "11-engineering-loop/D1-EVIDENCE.md"
+    }
   },
   {
     "id": "TASK-BIZ-001",
@@ -4692,7 +4856,8 @@
     ],
     "plan": "04-features/FG-04-workspace/IMPLEMENTATION-PLAN.md",
     "evidence": [
-      "Implemented on feat/fg04-task-biz-001-business: additive business_ownerships (UNIQUE owner_user_id), 20w unprovisioned HTTP race yields 1 business, cross-user same-tenant race returns 403, user.tenant_id synced, platform ADMIN rejected 403. Docker 81/81 pytest + 4/4 Playwright + 4/4 stakeholder APPROVE."
+      "Implemented on feat/fg04-task-biz-001-business: additive business_ownerships (UNIQUE owner_user_id), 20w unprovisioned HTTP race yields 1 business, cross-user same-tenant race returns 403, user.tenant_id synced, platform ADMIN rejected 403. Docker 81/81 pytest + 4/4 Playwright + 4/4 stakeholder APPROVE.",
+      "11-engineering-loop/D1-EVIDENCE.md"
     ],
     "sprint": "SaaS",
     "previous_pic": null,
@@ -4717,9 +4882,15 @@
     "suggested_model": "mistral-large-4-0",
     "reasoning_effort": "high",
     "acceptance": "Dua registrasi serentak menghasilkan satu bisnis, akses silang ditolak",
-    "blockers": [
-      "FG-02"
-    ]
+    "blockers": [],
+    "local_verification": {
+      "status": "PARTIAL",
+      "tests": [
+        "apps/api/tests/integration/test_business_two_role.py",
+        "apps/web/e2e/workspace.spec.ts"
+      ],
+      "report": "11-engineering-loop/D1-EVIDENCE.md"
+    }
   },
   {
     "id": "TASK-PRF-001",
@@ -4735,7 +4906,8 @@
     ],
     "plan": "04-features/FG-04-workspace/IMPLEMENTATION-PLAN.md",
     "evidence": [
-      "Implemented on feat/fg04-task-biz-001-business: Bisnis Saya UI (no slug switcher, /workspaces/switch redirects, workspace-switch-page.tsx deleted), retired routes return 410, timezone synced to workspace_records(kind=settings), clearTenantCache() wipes stale cache, WCAG 2.2 AA contrast & Bahasa Indonesia copy. Docker 24/24 Vitest + 4/4 Playwright + 4/4 stakeholder APPROVE (UI/UX 8.89/10)."
+      "Implemented on feat/fg04-task-biz-001-business: Bisnis Saya UI (no slug switcher, /workspaces/switch redirects, workspace-switch-page.tsx deleted), retired routes return 410, timezone synced to workspace_records(kind=settings), clearTenantCache() wipes stale cache, WCAG 2.2 AA contrast & Bahasa Indonesia copy. Docker 24/24 Vitest + 4/4 Playwright + 4/4 stakeholder APPROVE (UI/UX 8.89/10).",
+      "11-engineering-loop/D1-EVIDENCE.md"
     ],
     "sprint": "SaaS",
     "previous_pic": null,
@@ -4760,9 +4932,15 @@
     "suggested_model": "mistral-5-0-flash",
     "reasoning_effort": "high",
     "acceptance": "Profil tersimpan tanpa pemilih slug, undangan dan rute ganti bisnis ditutup",
-    "blockers": [
-      "FG-02"
-    ]
+    "blockers": [],
+    "local_verification": {
+      "status": "PARTIAL",
+      "tests": [
+        "apps/api/tests/integration/test_business_two_role.py",
+        "apps/web/e2e/workspace.spec.ts"
+      ],
+      "report": "11-engineering-loop/D1-EVIDENCE.md"
+    }
   },
   {
     "id": "TASK-ISO-001",
@@ -4778,7 +4956,8 @@
     ],
     "plan": "04-features/FG-04-workspace/IMPLEMENTATION-PLAN.md",
     "evidence": [
-      "Implemented on feat/fg04-task-biz-001-business: migration f6a8d3e21b40 linear head with symmetric downgrade, conflict quarantine preserves historical orders/transactions, classify_and_sync_ownership runs before idempotency replay on all mutating and audit endpoints, 17-table NOBYPASSRLS + WITH CHECK proof. Docker 81/81 pytest + 4/4 stakeholder APPROVE."
+      "Implemented on feat/fg04-task-biz-001-business: migration f6a8d3e21b40 linear head with symmetric downgrade, conflict quarantine preserves historical orders/transactions, classify_and_sync_ownership runs before idempotency replay on all mutating and audit endpoints, 17-table NOBYPASSRLS + WITH CHECK proof. Docker 81/81 pytest + 4/4 stakeholder APPROVE.",
+      "11-engineering-loop/D1-EVIDENCE.md"
     ],
     "sprint": "SaaS",
     "previous_pic": null,
@@ -4803,9 +4982,15 @@
     "suggested_model": "mistral-large-4-0",
     "reasoning_effort": "high",
     "acceptance": "Konflik multi-bisnis masuk karantina, transaksi lama utuh dan RLS menolak akun kedua",
-    "blockers": [
-      "FG-02"
-    ]
+    "blockers": [],
+    "local_verification": {
+      "status": "PARTIAL",
+      "tests": [
+        "apps/api/tests/integration/test_business_two_role.py",
+        "apps/web/e2e/workspace.spec.ts"
+      ],
+      "report": "11-engineering-loop/D1-EVIDENCE.md"
+    }
   },
   {
     "id": "TASK-PLN-001",

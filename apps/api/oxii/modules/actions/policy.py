@@ -16,9 +16,10 @@ class SetPolicy(Command):
         previous = await ctx.lookup("policy", tenant)
         if self.expected_version != (previous["version"] if previous else 0):
             raise ValueError("Policy has changed")
-        version = self.expected_version + 1
+        revisions = await ctx.find("policy_revision")
+        version = max([self.expected_version, *(int(row["version"]) for row in revisions)]) + 1
         revision_id = uuid4()
-        for row in await ctx.find("policy_revision"):
+        for row in revisions:
             if row.get("status") == "active" and str(row.get("revision_id")) != str(revision_id):
                 await ctx.put(
                     "policy_revision",

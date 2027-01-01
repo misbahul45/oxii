@@ -1,8 +1,8 @@
 from datetime import timedelta
-from typing import Any
+from typing import Any, Literal, Self
 from uuid import UUID, uuid4
 
-from pydantic import Field
+from pydantic import Field, model_validator
 
 from oxii.core.errors import ForbiddenError
 from oxii.modules.actions.propose import price_payload_digest
@@ -12,9 +12,20 @@ from oxii.modules.workspace.operations import Command, Context
 
 class ApproveDecision(Command):
     action_id: UUID
+    decision: Literal["approved", "rejected"] = "approved"
+    rejection_reason: str | None = Field(default=None, min_length=1, max_length=1000)
+    reviewed_sha256: str | None = Field(default=None, pattern="^[a-f0-9]{64}$")
     expected_version: int
     reauth_token: str | None = Field(default=None, min_length=1, max_length=512)
     ttl_seconds: int = Field(default=3600, ge=1, le=86400)
+
+    @model_validator(mode="after")
+    def validate_reason(self) -> Self:
+        if self.decision == "rejected" and not (self.rejection_reason or "").strip():
+            raise ValueError("A rejection reason is required")
+        if self.decision == "approved" and self.rejection_reason is not None:
+            raise ValueError("An approval cannot include a rejection reason")
+        return self
 
     async def apply(self, ctx: Context) -> dict[str, Any]:
         ctx.require("approver", "owner")
@@ -26,7 +37,9 @@ class ApproveDecision(Command):
         if UUID(str(record["proposer_id"])) == ctx.actor.user_id:
             raise ForbiddenError("The proposer cannot approve their own action")
         digest = price_payload_digest(record)
-        if record.get("payload_sha256") != digest:
+        if record.get("payload_sha256") != digest or (
+            self.reviewed_sha256 is not None and self.reviewed_sha256 != digest
+        ):
             raise ForbiddenError("Proposal payload changed before approval")
         policy = await ctx.get("policy", ctx.actor.tenant_id)
         if policy["status"] != "active":
@@ -39,7 +52,7 @@ class ApproveDecision(Command):
             ctx.require("owner")
         if self.reauth_token is not None:
             reauth = await consume_reauth_token(ctx, self.reauth_token)
-        elif high_risk:
+        elif high_risk and self.decision == "approved":
             raise ForbiddenError("Reauthentication is required for high-risk approvals")
         else:
             reauth = {"reauth_token_id": None, "reauthenticated": False, "reauthenticated_at": None}
@@ -53,7 +66,8 @@ class ApproveDecision(Command):
             "policy_version": policy_version,
             "proposer_id": str(record["proposer_id"]),
             "actor_id": str(ctx.actor.user_id),
-            "decision": "approved",
+            "decision": self.decision,
+            "rejection_reason": self.rejection_reason.strip() if self.rejection_reason else None,
             "payload_sha256": digest,
             "high_risk": high_risk,
             "reauthenticated": reauth["reauthenticated"],
@@ -68,16 +82,17 @@ class ApproveDecision(Command):
             self.action_id,
             {
                 **record,
-                "status": "approved",
+                "status": self.decision,
+                "rejection_reason": decision["rejection_reason"],
                 "decision_id": str(decision_id),
-                "approved_by": str(ctx.actor.user_id),
-                "approved_at": ctx.now.isoformat(),
+                f"{self.decision}_by": str(ctx.actor.user_id),
+                f"{self.decision}_at": ctx.now.isoformat(),
             },
         )
         return {
             "decision_id": str(decision_id),
             "action_id": str(self.action_id),
-            "status": "approved",
+            "status": self.decision,
             "proposal_version": int(record["version"]),
             "policy_version": policy_version,
             "high_risk": high_risk,
