@@ -22,6 +22,7 @@ from oxii.api.decisions_router import router as decisions_router
 from oxii.api.jobs_router import internal_router as internal_jobs_router
 from oxii.api.jobs_router import router as jobs_router
 from oxii.api.middleware import RequestContextMiddleware
+from oxii.api.notifications_router import notifications_router
 from oxii.api.onboarding_router import router as onboarding_router
 from oxii.api.plans_router import router as plans_router
 from oxii.api.settings_security_router import (
@@ -159,6 +160,7 @@ def create_app() -> FastAPI:
     app.include_router(
         automation_policies_router, prefix="/api/v1/automation/policies", tags=["automation-policy"]
     )
+    app.include_router(notifications_router, prefix="/api/v1/notifications", tags=["notifications"])
 
     # Root health checks (no prefix)
     health = app.get("/health")(lambda: {"status": "ok"})

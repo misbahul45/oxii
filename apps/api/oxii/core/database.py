@@ -64,6 +64,7 @@ def import_models() -> None:
     from oxii.modules.billing import models as billing
     from oxii.modules.foundation import models as foundation
     from oxii.modules.jobs import models as jobs
+    from oxii.modules.notification_governance import models as notifications
     from oxii.modules.settings_security import models as settings_security
     from oxii.modules.team import models as team
     from oxii.modules.workspace import models as workspace
@@ -77,6 +78,7 @@ def import_models() -> None:
         billing,
         foundation,
         jobs,
+        notifications,
         settings_security,
         team,
         workspace,
