@@ -3,9 +3,10 @@
 from __future__ import annotations
 
 import asyncio
+from functools import cached_property
+from typing import TYPE_CHECKING
 
 from langchain_core.messages import HumanMessage, SystemMessage
-from langchain_openai import ChatOpenAI
 
 from oxii.infrastructure.llm.base import (
     LLMStructuredOutput,
@@ -14,6 +15,10 @@ from oxii.infrastructure.llm.base import (
     ReasoningProvider,
     ReasoningRequest,
 )
+
+if TYPE_CHECKING:
+    from langchain_core.language_models import LanguageModelInput
+    from langchain_core.runnables import Runnable
 
 _SYSTEM_PROMPT = (
     "You are the OXII business reasoning agent. Return concise, structured, "
@@ -36,15 +41,23 @@ class OpenAIReasoningProvider(ReasoningProvider):
             raise ProviderError("LLM_CONFIGURATION_ERROR", "OPENAI_API_KEY is required")
         self._model = model
         self._timeout_seconds = timeout_seconds
+        self._api_key = api_key
+        self._base_url = base_url
+        self._max_retries = max_retries
+
+    @cached_property
+    def _structured(self) -> Runnable[LanguageModelInput, object]:
+        from langchain_openai import ChatOpenAI
+
         chat = ChatOpenAI(
-            model=model,
-            api_key=api_key,
-            base_url=base_url,
-            timeout=timeout_seconds,
-            max_retries=max_retries,
+            model=self._model,
+            api_key=self._api_key,
+            base_url=self._base_url,
+            timeout=self._timeout_seconds,
+            max_retries=self._max_retries,
             temperature=0,
         )
-        self._structured = chat.with_structured_output(LLMStructuredOutput)
+        return chat.with_structured_output(LLMStructuredOutput)
 
     @property
     def name(self) -> str:

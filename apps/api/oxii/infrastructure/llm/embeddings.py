@@ -2,12 +2,15 @@ from __future__ import annotations
 
 import asyncio
 from collections.abc import Sequence
+from functools import cached_property
 from math import isfinite
-
-from openai import AsyncOpenAI
+from typing import TYPE_CHECKING
 
 from oxii.infrastructure.llm.base import ProviderError
 from oxii.modules.knowledge.search import MAX_VECTOR_DIMENSIONS, EmbeddingProvider
+
+if TYPE_CHECKING:
+    from openai import AsyncOpenAI
 
 
 class OpenAIEmbeddingProvider(EmbeddingProvider):
@@ -31,11 +34,19 @@ class OpenAIEmbeddingProvider(EmbeddingProvider):
         self._model = model
         self._dimensions = dimensions
         self._timeout_seconds = timeout_seconds
-        self._client = AsyncOpenAI(
-            api_key=api_key,
-            base_url=base_url,
-            timeout=timeout_seconds,
-            max_retries=max_retries,
+        self._api_key = api_key
+        self._base_url = base_url
+        self._max_retries = max_retries
+
+    @cached_property
+    def _client(self) -> AsyncOpenAI:
+        from openai import AsyncOpenAI
+
+        return AsyncOpenAI(
+            api_key=self._api_key,
+            base_url=self._base_url,
+            timeout=self._timeout_seconds,
+            max_retries=self._max_retries,
         )
 
     @property

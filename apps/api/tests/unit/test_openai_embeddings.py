@@ -58,7 +58,7 @@ def test_constructor_requires_an_api_key():
 
 
 async def test_embed_returns_vectors_matching_the_requested_dimensions():
-    with patch("oxii.infrastructure.llm.embeddings.AsyncOpenAI") as client_cls:
+    with patch("openai.AsyncOpenAI") as client_cls:
         create = AsyncMock(return_value=provider_response([[0.25] * 512, [0.5] * 512]))
         client_cls.return_value.embeddings.create = create
         provider = make_provider()
@@ -70,7 +70,7 @@ async def test_embed_returns_vectors_matching_the_requested_dimensions():
 
 
 async def test_embed_skips_the_provider_for_empty_input():
-    with patch("oxii.infrastructure.llm.embeddings.AsyncOpenAI") as client_cls:
+    with patch("openai.AsyncOpenAI") as client_cls:
         create = AsyncMock()
         client_cls.return_value.embeddings.create = create
         provider = make_provider()
@@ -79,7 +79,7 @@ async def test_embed_skips_the_provider_for_empty_input():
 
 
 async def test_embed_rejects_a_wrong_number_of_vectors():
-    with patch("oxii.infrastructure.llm.embeddings.AsyncOpenAI") as client_cls:
+    with patch("openai.AsyncOpenAI") as client_cls:
         client_cls.return_value.embeddings.create = AsyncMock(
             return_value=provider_response([[0.25] * 512])
         )
@@ -89,7 +89,7 @@ async def test_embed_rejects_a_wrong_number_of_vectors():
 
 
 async def test_embed_rejects_unexpected_input_indices():
-    with patch("oxii.infrastructure.llm.embeddings.AsyncOpenAI") as client_cls:
+    with patch("openai.AsyncOpenAI") as client_cls:
         client_cls.return_value.embeddings.create = AsyncMock(
             return_value=provider_response([[0.25] * 512, [0.5] * 512], indices=[0, 0])
         )
@@ -99,7 +99,7 @@ async def test_embed_rejects_unexpected_input_indices():
 
 
 async def test_embed_rejects_an_unexpected_vector_length():
-    with patch("oxii.infrastructure.llm.embeddings.AsyncOpenAI") as client_cls:
+    with patch("openai.AsyncOpenAI") as client_cls:
         client_cls.return_value.embeddings.create = AsyncMock(
             return_value=provider_response([[0.25] * 511])
         )
@@ -110,7 +110,7 @@ async def test_embed_rejects_an_unexpected_vector_length():
 
 async def test_embed_rejects_non_finite_values():
     for invalid in (float("nan"), float("inf"), float("-inf")):
-        with patch("oxii.infrastructure.llm.embeddings.AsyncOpenAI") as client_cls:
+        with patch("openai.AsyncOpenAI") as client_cls:
             client_cls.return_value.embeddings.create = AsyncMock(
                 return_value=provider_response([[invalid] * 512])
             )
@@ -120,7 +120,7 @@ async def test_embed_rejects_non_finite_values():
 
 
 async def test_embed_wraps_provider_failures():
-    with patch("oxii.infrastructure.llm.embeddings.AsyncOpenAI") as client_cls:
+    with patch("openai.AsyncOpenAI") as client_cls:
         client_cls.return_value.embeddings.create = AsyncMock(
             side_effect=RuntimeError("gateway unavailable")
         )
@@ -135,7 +135,7 @@ def test_create_embedding_provider_returns_none_for_the_mock_provider():
     assert create_embedding_provider(settings) is None
 
 
-def test_create_embedding_provider_builds_the_live_client():
+async def test_create_embedding_provider_builds_the_live_client():
     settings = Settings.model_validate(
         {
             "llm_provider": "openai",
@@ -144,8 +144,14 @@ def test_create_embedding_provider_builds_the_live_client():
             "llm_request_timeout": 7.5,
         }
     )
-    with patch("oxii.infrastructure.llm.embeddings.AsyncOpenAI") as client_cls:
+    with patch("openai.AsyncOpenAI") as client_cls:
         provider = create_embedding_provider(settings)
+        assert provider is not None
+        client_cls.assert_not_called()
+        client_cls.return_value.embeddings.create = AsyncMock(
+            return_value=provider_response([[0.1] * EMBEDDING_DIMENSIONS])
+        )
+        await provider.embed(["nota"])
         client_cls.assert_called_once_with(
             api_key="factory-unit-test-key", base_url=BASE_URL, timeout=7.5, max_retries=2
         )

@@ -52,6 +52,7 @@ from oxii.api.usage_router import router as usage_router
 from oxii.api.workspaces_router import workspace_router as fg04_workspace_router
 from oxii.api.workspaces_router import workspaces_router
 from oxii.core.config import AppEnv, get_settings
+from oxii.core.database import create_engine, create_session_factory
 from oxii.core.logging import configure_logging, get_logger
 from oxii.modules.knowledge.ingest import MAX_INGEST_BYTES
 from oxii.modules.multimodal.receipts import MAX_BYTES as MAX_RECEIPT_BYTES
@@ -73,10 +74,10 @@ async def lifespan(app: FastAPI) -> Any:
     # Configure structured logging
     configure_logging(settings)
 
+    engine = create_engine(settings, pooled=True)
+    app.state.session_factory = create_session_factory(engine)
     if settings.llm_provider.value == "openai":
-        from oxii.core.database import create_engine, create_session_factory
-
-        ai_factory = create_session_factory(create_engine(settings))
+        ai_factory = app.state.session_factory
         if (
             settings.app_env == AppEnv.DEVELOPMENT
             and settings.development_ai_workspace
@@ -101,14 +102,23 @@ async def lifespan(app: FastAPI) -> Any:
 
     app.state.embedding_provider = create_embedding_provider(settings)
     logger.info("oxii_startup_complete")
-    yield
-    runner = getattr(app.state, "job_runner", None)
-    if runner is not None:
-        await runner.shutdown()
-    redis = getattr(app.state, "job_redis", None)
-    if redis is not None:
-        await redis.close()
-    logger.info("oxii_shutdown")
+    try:
+        yield
+    finally:
+        try:
+            runner = getattr(app.state, "job_runner", None)
+            if runner is not None:
+                await runner.shutdown()
+            redis = getattr(app.state, "job_redis", None)
+            if redis is not None:
+                await redis.close()
+        finally:
+            await engine.dispose()
+            del app.state.session_factory
+            for key in ("job_service", "job_runner", "job_redis"):
+                if hasattr(app.state, key):
+                    delattr(app.state, key)
+        logger.info("oxii_shutdown")
 
 
 def create_app() -> FastAPI:

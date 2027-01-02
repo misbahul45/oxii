@@ -24,6 +24,7 @@ from oxii.modules.auth import repository as repo
 from oxii.modules.auth.idempotency import IdempotencyGuard, normalize_key
 from oxii.modules.auth.schemas import PublicUser
 from oxii.modules.auth.tokens import fingerprint
+from oxii.modules.workspaces.models import WorkspaceMembership
 
 _DUMMY_HASH = (
     "$argon2id$v=19$m=65536,t=3,p=4$"
@@ -120,57 +121,98 @@ class AuthService:
 
         return SessionGrant(token=token, session_id=session_id, user=public_user)
 
+    @staticmethod
+    def _decide_role(
+        *,
+        tenant_slug: str,
+        tenant_status: str,
+        user_role: str,
+        email_verified_at: datetime | None,
+        platform_isolated: bool,
+        membership_role: str | None,
+        membership_status: str | None,
+        has_any_membership: bool,
+    ) -> str | None:
+        if tenant_status != "active":
+            return None
+        if tenant_slug == repo.PLATFORM_SLUG:
+            if user_role == "ADMIN" and email_verified_at is not None and platform_isolated:
+                return user_role
+            return None
+        if user_role.strip() == "ADMIN":
+            return None
+        if membership_role is None:
+            if user_role == "USER":
+                return None
+            return None if has_any_membership else user_role
+        if membership_status != "active" or membership_role.strip() == "ADMIN":
+            return None
+        if "USER" in {membership_role, user_role} and membership_role != user_role:
+            return None
+        return membership_role
+
     async def _session_role(self, session: AsyncSession, user: User) -> str | None:
         tenant = await repo.get_tenant_by_id(session, user.tenant_id)
         if tenant is None or tenant.status != "active":
             return None
-        if tenant.slug == repo.PLATFORM_SLUG:
-            if (
-                user.role == "ADMIN"
-                and user.email_verified_at is not None
-                and await repo.platform_is_isolated(session, tenant.id)
-            ):
-                return user.role
-            return None
-        if user.role.strip() == "ADMIN":
-            return None
-        membership = await repo.get_membership(session, user_id=user.id, tenant_id=tenant.id)
-        if membership is None:
-            if user.role == "USER":
-                return None
-            return None if await repo.has_any_membership(session, user.id) else user.role
-        if membership.status != "active" or membership.role.strip() == "ADMIN":
-            return None
-        if "USER" in {membership.role, user.role} and membership.role != user.role:
-            return None
-        return membership.role
+        platform_isolated = False
+        if (
+            tenant.slug == repo.PLATFORM_SLUG
+            and user.role == "ADMIN"
+            and user.email_verified_at is not None
+        ):
+            platform_isolated = await repo.platform_is_isolated(session, tenant.id)
+        membership: WorkspaceMembership | None = None
+        has_any_membership = False
+        if tenant.slug != repo.PLATFORM_SLUG and user.role.strip() != "ADMIN":
+            membership = await repo.get_membership(session, user_id=user.id, tenant_id=tenant.id)
+            if membership is None and user.role != "USER":
+                has_any_membership = await repo.has_any_membership(session, user.id)
+        return self._decide_role(
+            tenant_slug=tenant.slug,
+            tenant_status=tenant.status,
+            user_role=user.role,
+            email_verified_at=user.email_verified_at,
+            platform_isolated=platform_isolated,
+            membership_role=membership.role if membership is not None else None,
+            membership_status=membership.status if membership is not None else None,
+            has_any_membership=has_any_membership,
+        )
 
     async def resolve_identity(self, identity: Identity) -> Identity:
         if identity.session_id is None:
             raise UnauthorizedError("Session is no longer valid")
         async with self._session_factory() as session:
-            live = await repo.get_live_session(session, identity.session_id)
+            live = await repo.get_live_identity(session, identity.session_id)
             if (
                 live is None
-                or live.user_id != identity.user_id
-                or live.tenant_id != identity.tenant_id
+                or live.session_user_id != identity.user_id
+                or live.session_tenant_id != identity.tenant_id
             ):
                 raise UnauthorizedError("Session is no longer valid")
-            user = await session.get(User, live.user_id)
-            if user is None or user.status != "active":
+            if live.user_status != "active":
                 raise UnauthorizedError("Account is not active or no longer valid")
-            role = await self._session_role(session, user)
-            canonical = bool({"ADMIN", "USER"} & {identity.role, user.role})
+            role = self._decide_role(
+                tenant_slug=live.tenant_slug,
+                tenant_status=live.tenant_status,
+                user_role=live.user_role,
+                email_verified_at=live.email_verified_at,
+                platform_isolated=live.platform_isolated,
+                membership_role=live.membership_role,
+                membership_status=live.membership_status,
+                has_any_membership=live.has_any_membership,
+            )
+            canonical = bool({"ADMIN", "USER"} & {identity.role, live.user_role})
             if (
-                user.tenant_id != live.tenant_id
+                live.user_tenant_id != live.session_tenant_id
                 or role is None
                 or (canonical and identity.role != role)
             ):
                 raise UnauthorizedError("Session is no longer valid")
             return Identity(
-                user_id=user.id,
-                tenant_id=live.tenant_id,
-                email=user.email,
+                user_id=live.user_id,
+                tenant_id=live.session_tenant_id,
+                email=live.email,
                 role=role,
                 source=identity.source,
                 session_id=identity.session_id,
