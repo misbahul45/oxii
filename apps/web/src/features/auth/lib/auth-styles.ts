@@ -1,14 +1,4 @@
 export const authStyles = {
-  card: 'w-full rounded-2xl bg-card/95 text-left',
-
-  heading: `
-    font-heading
-    text-2xl leading-[1.15]
-    font-bold tracking-[-0.03em]
-    text-balance
-    sm:text-[2rem]
-  `,
-
   description: `
     text-sm leading-6
     text-balance
@@ -16,18 +6,19 @@ export const authStyles = {
   `,
 
   field: `
-    h-12 sm:h-[52px] rounded-md px-3.5
+    h-12 sm:h-[52px] rounded-xl px-3.5
     text-base
   `,
 
   action: `
-    h-12 sm:h-[52px] w-full rounded-md
-    text-sm font-semibold
+    h-12 sm:h-[52px] w-full rounded-xl
+    text-sm font-semibold bg-primary text-primary-foreground hover:bg-primary-hover
+    shadow-[0_8px_24px_rgba(255,138,0,0.15)]
   `,
 
   inlineLink: `
     rounded-sm
-    font-semibold text-foreground
+    font-semibold text-foreground hover:text-orange-700 dark:hover:text-brand-orange
     underline-offset-4
     hover:underline
     focus-visible:underline
@@ -41,14 +32,14 @@ export const authStyles = {
   fieldError: 'text-sm text-destructive',
 
   notice: `
-    rounded-md border border-border
+    rounded-xl border border-border
     bg-muted/40 px-4 py-3.5
     text-sm leading-6
     text-muted-foreground
   `,
 
   successNotice: `
-    rounded-md border border-success/40
+    rounded-xl border border-success/40
     bg-success/10 px-4 py-3.5
     text-sm leading-6
     text-foreground
