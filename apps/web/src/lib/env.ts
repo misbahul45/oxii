@@ -85,7 +85,7 @@ export function getServerConfig(env: NodeJS.ProcessEnv = process.env): ServerCon
     internalApiSecret: readInternalSecret(env, productionLike),
     sessionSecret,
     sessionTtlSeconds: readSessionTtl(env),
-    timeoutMs: API_REQUEST_TIMEOUT_MS,
+    timeoutMs: env.VERCEL === '1' ? 30_000 : API_REQUEST_TIMEOUT_MS,
     isProductionLike: productionLike,
     appEnv: env.APP_ENV?.trim() || env.NODE_ENV || 'development',
     appVersion: webPackage.version,
