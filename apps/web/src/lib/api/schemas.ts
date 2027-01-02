@@ -112,8 +112,8 @@ export const passwordResetConfirmBodySchema = z
   })
   .strict()
 
-export const pendingVerificationDataSchema = z.object({
-  status: z.literal('pending_verification'),
+export const registrationDataSchema = z.object({
+  status: z.enum(['registration_accepted', 'pending_verification']),
 })
 
 export const emailVerificationDataSchema = z.object({

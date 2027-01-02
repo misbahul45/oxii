@@ -28,15 +28,15 @@ from oxii.modules.auth.tokens import (
 from oxii.modules.workspaces.models import WorkspaceMembership
 
 OPERATION = "register"
-Outcome = Literal["pending_verification"]
+Outcome = Literal["pending_verification", "registration_accepted"]
 PENDING_STATUS: Final[Outcome] = "pending_verification"
 
 
 @dataclass(frozen=True, slots=True)
-class PendingRegistration:
+class CreatedRegistration:
     user_id: uuid.UUID
     tenant_id: uuid.UUID
-    delivery_id: uuid.UUID
+    delivery_id: uuid.UUID | None
 
 
 @dataclass(frozen=True, slots=True)
@@ -57,6 +57,10 @@ class RegistrationService:
         )
         self._limiter = AuthRateLimiter(session_factory=session_factory)
 
+    @property
+    def _public_status(self) -> Outcome:
+        return "registration_accepted" if self._settings.auth_instant_activation else PENDING_STATUS
+
     async def request(
         self, *, email: str, password: str, idempotency_key: str, client_ip: str
     ) -> RegistrationOutcome:
@@ -65,7 +69,12 @@ class RegistrationService:
         request_hash = secret_fingerprint(OPERATION, email, password, secret=secret)
         replay = await self._guard.replay(key=key, operation=OPERATION, request_hash=request_hash)
         if replay is not None:
-            return RegistrationOutcome(status=PENDING_STATUS, delivery_id=None)
+            return RegistrationOutcome(
+                status=PENDING_STATUS
+                if replay.outcome == PENDING_STATUS
+                else "registration_accepted",
+                delivery_id=None,
+            )
 
         allowed = await self._limiter.consume(
             scope="registration",
@@ -76,7 +85,7 @@ class RegistrationService:
             raise RateLimitedError("Too many registration attempts. Try again later.")
 
         password_hash = await asyncio.to_thread(hash_password, password)
-        pending = await self._persist(
+        created = await self._persist(
             email=email,
             password_hash=password_hash,
             key=key,
@@ -84,8 +93,8 @@ class RegistrationService:
             secret=secret,
         )
         return RegistrationOutcome(
-            status=PENDING_STATUS,
-            delivery_id=pending.delivery_id if pending is not None else None,
+            status=self._public_status,
+            delivery_id=created.delivery_id if created is not None else None,
         )
 
     async def _persist(
@@ -96,7 +105,7 @@ class RegistrationService:
         key: str,
         request_hash: str,
         secret: str,
-    ) -> PendingRegistration | None:
+    ) -> CreatedRegistration | None:
         now = datetime.now(UTC)
         try:
             async with self._session_factory() as session, session.begin():
@@ -110,7 +119,7 @@ class RegistrationService:
                     )
                     return None
 
-                tenant, user, delivery_id = await self._create_pending_account(
+                tenant, user, delivery_id = await self._create_account(
                     session, email=email, password_hash=password_hash, secret=secret, now=now
                 )
                 await create_audit_log(
@@ -118,6 +127,7 @@ class RegistrationService:
                     tenant_id=tenant.id,
                     user_id=user.id,
                     action="auth.registration_requested",
+                    details={"activation": "instant" if delivery_id is None else "email"},
                     resource_type="user",
                     resource_id=str(user.id),
                 )
@@ -126,11 +136,11 @@ class RegistrationService:
                     key=key,
                     operation=OPERATION,
                     request_hash=request_hash,
-                    outcome=PENDING_STATUS,
+                    outcome=self._public_status,
                     user_id=user.id,
                     tenant_id=tenant.id,
                 )
-                return PendingRegistration(
+                return CreatedRegistration(
                     user_id=user.id,
                     tenant_id=tenant.id,
                     delivery_id=delivery_id,
@@ -145,12 +155,14 @@ class RegistrationService:
                 return None
             raise
 
-    async def _create_pending_account(
+    async def _create_account(
         self, session: AsyncSession, *, email: str, password_hash: str, secret: str, now: datetime
-    ) -> tuple[Tenant, User, uuid.UUID]:
+    ) -> tuple[Tenant, User, uuid.UUID | None]:
         slug = f"ws-{secrets.token_hex(8)}"
         workspace = email.split("@")[0][:120] or "workspace"
-        tenant = Tenant(name=workspace, slug=slug, status=PENDING_STATUS)
+        instant = self._settings.auth_instant_activation
+        status = "active" if instant else PENDING_STATUS
+        tenant = Tenant(name=workspace, slug=slug, status=status)
         session.add(tenant)
         await session.flush()
         user = User(
@@ -158,7 +170,8 @@ class RegistrationService:
             email=email,
             password_hash=password_hash,
             role="USER",
-            status=PENDING_STATUS,
+            status=status,
+            email_verified_at=now if instant else None,
         )
         session.add(user)
         await session.flush()
@@ -171,6 +184,8 @@ class RegistrationService:
             )
         )
         await session.flush()
+        if instant:
+            return tenant, user, None
         token_id = uuid.uuid4()
         raw_token = derive_token(secret=secret, token_id=token_id, purpose=VERIFY_PURPOSE)
         await repo.create_auth_token(
@@ -217,7 +232,7 @@ class RegistrationService:
             key=key,
             operation=OPERATION,
             request_hash=request_hash,
-            outcome=PENDING_STATUS,
+            outcome=self._public_status,
             user_id=existing.id,
             tenant_id=existing.tenant_id,
         )

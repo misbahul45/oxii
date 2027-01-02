@@ -8248,7 +8248,10 @@
       "RegistrationData": {
         "properties": {
           "status": {
-            "const": "pending_verification",
+            "enum": [
+              "pending_verification",
+              "registration_accepted"
+            ],
             "title": "Status",
             "type": "string"
           }
@@ -13528,6 +13531,9 @@
             },
             "description": "Successful Response"
           },
+          "410": {
+            "description": "Password recovery is paused"
+          },
           "422": {
             "content": {
               "application/json": {
@@ -13580,6 +13586,9 @@
               }
             },
             "description": "Successful Response"
+          },
+          "410": {
+            "description": "Password recovery is paused"
           },
           "422": {
             "content": {

@@ -27,7 +27,7 @@ export default async function RegisterPage({
       <CardHeader>
         <h1 className={authStyles.heading}>Buat akun OXII</h1>
         <CardDescription className="mt-2">
-          Daftarkan email dan sandi. Akun aktif setelah alamat email terverifikasi.
+          Daftarkan email dan sandi. Akun langsung aktif setelah pendaftaran.
         </CardDescription>
       </CardHeader>
       <CardContent>

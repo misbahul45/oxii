@@ -13,7 +13,11 @@ export type RegistrationInput = {
   password: string
 }
 
-const registrationResultSchema = z.object({ status: z.literal('pending_verification') })
+export type RegistrationStatus = 'registration_accepted' | 'pending_verification'
+
+const registrationResultSchema = z.object({
+  status: z.enum(['registration_accepted', 'pending_verification']),
+})
 const passwordResetRequestResultSchema = z.object({ status: z.literal('reset_requested') })
 const emailVerificationResultSchema = z.object({ status: z.literal('active') })
 const passwordResetConfirmResultSchema = z.object({ status: z.literal('password_reset') })
@@ -50,7 +54,7 @@ export async function fetchSessionUser(): Promise<PublicUser> {
 export async function requestRegistration(
   input: RegistrationInput,
   idempotencyKey: string,
-): Promise<'pending_verification'> {
+): Promise<RegistrationStatus> {
   const payload = await bffRequest<unknown>('/bff/auth/register', {
     method: 'POST',
     body: input,

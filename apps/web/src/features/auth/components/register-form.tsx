@@ -1,7 +1,17 @@
 'use client'
 
 import { zodResolver } from '@hookform/resolvers/zod'
-import { AlertCircle, Eye, EyeOff, LockKeyhole, Mail, Loader2, MailCheck } from 'lucide-react'
+import {
+  AlertCircle,
+  CircleCheck,
+  Eye,
+  EyeOff,
+  LockKeyhole,
+  Mail,
+  Loader2,
+  MailCheck,
+} from 'lucide-react'
+import Link from 'next/link'
 import { useState } from 'react'
 import { useForm } from 'react-hook-form'
 
@@ -14,12 +24,18 @@ import { cn } from '@/lib/utils'
 import { useRegister } from '../hooks/use-auth'
 import { useIdempotencyKeys } from '../hooks/use-idempotency-keys'
 import { authStyles } from '../lib/auth-styles'
+import type { RegistrationStatus } from '../api/auth.api'
 import { registerFormSchema, type RegisterFormValues } from '../schemas/auth.schema'
+
+type SettledRegistration = {
+  email: string
+  status: RegistrationStatus
+}
 
 export function RegisterForm() {
   const registration = useRegister()
   const keys = useIdempotencyKeys()
-  const [pendingEmail, setPendingEmail] = useState<string | null>(null)
+  const [settled, setSettled] = useState<SettledRegistration | null>(null)
   const [showPassword, setShowPassword] = useState(false)
   const [showConfirmPassword, setShowConfirmPassword] = useState(false)
 
@@ -35,7 +51,34 @@ export function RegisterForm() {
 
   const pending = isSubmitting || registration.isPending
 
-  if (pendingEmail) {
+  if (settled?.status === 'registration_accepted') {
+    return (
+      <div className="space-y-4">
+        <div className={authStyles.successNotice}>
+          <p className="flex items-center gap-2 font-medium text-foreground">
+            <CircleCheck aria-hidden="true" className="size-4 text-success" />
+            Pendaftaran diterima
+          </p>
+          <p className="mt-2">
+            Untuk akun baru, langsung masuk dengan{' '}
+            <span className="font-medium text-foreground">{settled.email}</span> dan sandi yang baru
+            dibuat.
+          </p>
+        </div>
+
+        <Button asChild className={authStyles.action}>
+          <Link href="/login">Masuk sekarang</Link>
+        </Button>
+
+        <p className={authStyles.helper}>
+          Bila alamat ini sudah pernah terdaftar, tidak ada akun baru yang dibuat. Masuk dengan
+          sandi sebelumnya.
+        </p>
+      </div>
+    )
+  }
+
+  if (settled) {
     return (
       <div className="space-y-4">
         <div className={authStyles.successNotice}>
@@ -45,14 +88,14 @@ export function RegisterForm() {
           </p>
           <p className="mt-2">
             Tautan verifikasi dikirim ke{' '}
-            <span className="font-medium text-foreground">{pendingEmail}</span>. Akun aktif setelah
+            <span className="font-medium text-foreground">{settled.email}</span>. Akun aktif setelah
             tautan itu dibuka.
           </p>
         </div>
 
         <p className={authStyles.helper}>
           Bila alamat ini sudah pernah terdaftar, tidak ada akun baru yang dibuat. Masuk dengan
-          sandi sebelumnya, atau atur ulang sandi lewat email yang sama.
+          sandi sebelumnya.
         </p>
       </div>
     )
@@ -68,9 +111,9 @@ export function RegisterForm() {
         registration.mutate(
           { values: { email: values.email, password: values.password }, idempotencyKey },
           {
-            onSuccess: () => {
+            onSuccess: (status) => {
               keys.clear()
-              setPendingEmail(values.email)
+              setSettled({ email: values.email, status })
             },
           },
         )

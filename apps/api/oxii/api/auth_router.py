@@ -14,6 +14,7 @@ from oxii.api.authentication_router import dispatch_auth_email, get_auth_mailer
 from oxii.api.middleware import get_request_id
 from oxii.core.config import get_settings
 from oxii.core.dependencies import get_identity, get_session_factory
+from oxii.core.errors import AppError, ErrorCode
 from oxii.core.security import Identity
 from oxii.modules.auth.mail import AuthMailer
 from oxii.modules.auth.recovery import PasswordRecoveryService
@@ -57,6 +58,11 @@ def get_verification_service(session_factory: SessionFactory) -> EmailVerificati
 
 def get_recovery_service(session_factory: SessionFactory) -> PasswordRecoveryService:
     return PasswordRecoveryService(settings=get_settings(), session_factory=session_factory)
+
+
+def require_recovery_enabled() -> None:
+    if get_settings().auth_instant_activation:
+        raise AppError(ErrorCode.NOT_READY, "Password recovery is paused", 410)
 
 
 @router.post(
@@ -140,6 +146,7 @@ async def verify_email(
 @router.post(
     "/password/reset",
     response_model=PasswordResetResponse,
+    responses={410: {"description": "Password recovery is paused"}},
     status_code=202,
     summary="Request a password reset link",
 )
@@ -152,6 +159,7 @@ async def request_password_reset(
     service: Annotated[PasswordRecoveryService, Depends(get_recovery_service)],
     mailer: Annotated[AuthMailer, Depends(get_auth_mailer)],
 ) -> PasswordResetResponse:
+    require_recovery_enabled()
     outcome = await service.request(email=body.email, idempotency_key=idempotency_key)
     if outcome.delivery_id is not None:
         background.add_task(dispatch_auth_email, mailer, outcome.delivery_id)
@@ -164,6 +172,7 @@ async def request_password_reset(
 @router.post(
     "/password/reset/confirm",
     response_model=PasswordResetConfirmResponse,
+    responses={410: {"description": "Password recovery is paused"}},
     summary="Complete a password reset with a single-use token",
 )
 async def confirm_password_reset(
@@ -173,6 +182,7 @@ async def confirm_password_reset(
     idempotency_key: IdempotencyKey,
     service: Annotated[PasswordRecoveryService, Depends(get_recovery_service)],
 ) -> PasswordResetConfirmResponse:
+    require_recovery_enabled()
     status = await service.confirm(
         token=body.token, password=body.password, idempotency_key=idempotency_key
     )

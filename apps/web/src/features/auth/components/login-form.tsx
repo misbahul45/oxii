@@ -2,7 +2,6 @@
 
 import { zodResolver } from '@hookform/resolvers/zod'
 import { AlertCircle, Eye, EyeOff, LockKeyhole, Mail, Loader2 } from 'lucide-react'
-import Link from 'next/link'
 import { useState } from 'react'
 import { useForm } from 'react-hook-form'
 
@@ -79,15 +78,7 @@ export function LoginForm({ nextPath }: { nextPath: string }) {
       </div>
 
       <div className="space-y-2">
-        <div className="flex items-baseline justify-between gap-3">
-          <Label htmlFor="password">Sandi</Label>
-          <Link
-            href="/authentication/lupa-kata-sandi"
-            className={cn('text-xs', authStyles.inlineLink)}
-          >
-            Lupa sandi?
-          </Link>
-        </div>
+        <Label htmlFor="password">Sandi</Label>
 
         <div className="relative">
           <LockKeyhole

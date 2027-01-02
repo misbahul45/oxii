@@ -2871,10 +2871,17 @@ export interface RegisterProduct {
   workspace_slug: string;
 }
 
-export const RegistrationDataValue = {
-  status: 'pending_verification',
+export type RegistrationDataStatus = typeof RegistrationDataStatus[keyof typeof RegistrationDataStatus];
+
+
+export const RegistrationDataStatus = {
+  pending_verification: 'pending_verification',
+  registration_accepted: 'registration_accepted',
 } as const;
-export type RegistrationData = typeof RegistrationDataValue;
+
+export interface RegistrationData {
+  status: RegistrationDataStatus;
+}
 
 export interface RegistrationRequest {
   /**
