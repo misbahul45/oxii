@@ -5,6 +5,12 @@ import { getServerConfig } from './env'
 vi.mock('server-only', () => ({}))
 
 describe('server API URL', () => {
+  it('allows slow first requests on Vercel while keeping local requests bounded', () => {
+    const local = { NODE_ENV: 'test', OXII_API_INTERNAL_URL: 'https://api.example' } as const
+    expect(getServerConfig({ ...local, VERCEL: '1' }).timeoutMs).toBe(30_000)
+    expect(getServerConfig(local).timeoutMs).toBe(8000)
+  })
+
   it('uses the deployment binding ahead of a separately configured API URL', () => {
     const config = getServerConfig({
       NODE_ENV: 'test',
