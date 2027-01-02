@@ -19,6 +19,7 @@ import { Alert, AlertDescription } from '@/components/ui/alert'
 import { Button } from '@/components/ui/button'
 import { Input } from '@/components/ui/input'
 import { Label } from '@/components/ui/label'
+import { useHydrated } from '@/hooks/use-hydrated'
 import { cn } from '@/lib/utils'
 
 import { useRegister } from '../hooks/use-auth'
@@ -33,6 +34,7 @@ type SettledRegistration = {
 }
 
 export function RegisterForm() {
+  const hydrated = useHydrated()
   const registration = useRegister()
   const keys = useIdempotencyKeys()
   const [settled, setSettled] = useState<SettledRegistration | null>(null)
@@ -103,6 +105,7 @@ export function RegisterForm() {
 
   return (
     <form
+      method="post"
       noValidate
       aria-label="Buat akun OXII"
       className="space-y-5"
@@ -211,7 +214,7 @@ export function RegisterForm() {
             id="register-password-confirmation"
             type={showConfirmPassword ? 'text' : 'password'}
             autoComplete="new-password"
-            placeholder="Masukkan kembali sandi Anda"
+            placeholder="Ulangi sandi"
             className={cn(authStyles.field, 'pr-10 pl-11')}
             aria-invalid={errors.confirmPassword ? 'true' : 'false'}
             aria-describedby={errors.confirmPassword ? 'register-confirm-error' : undefined}
@@ -240,7 +243,7 @@ export function RegisterForm() {
         ) : null}
       </div>
 
-      <Button type="submit" className={cn(authStyles.action)} disabled={pending}>
+      <Button type="submit" className={authStyles.action} disabled={!hydrated || pending}>
         {pending ? <Loader2 className="animate-spin" aria-hidden="true" /> : null}
         {pending ? 'Mendaftarkan…' : 'Buat akun'}
       </Button>

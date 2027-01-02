@@ -50,6 +50,12 @@ Kosakata status di tabel ini berbeda dari kosakata registry. Registry [test-case
 - Sebanyak 17 tes unit Resend memakai simulasi HTTP. Sebanyak 15 tes integrasi memeriksa pengiriman, konkurensi, dan urutan respons. API menyelesaikan respons 202 sebelum memanggil transport. Respons itu hanya menandakan penerimaan permintaan.
 - [Hasil k6 lokal](../../08-testing/performance/FG-02.md) mencakup login dan penolakan registrasi bersandi lemah. Profil smoke tanpa reload lulus 96 dari 96 pemeriksaan dengan satu pengguna virtual. Profil standard dan beban alur lainnya belum diuji.
 
+## Tampilan auth pada 2 Januari 2027
+
+Di Docker, 23 uji Playwright dalam `authentication.spec.ts`, `landing.spec.ts`, dan `typography.spec.ts` lulus. Uji responsif memeriksa posisi formulir dan akses ke tautan bawah pada lebar 320, 768, dan 1440 piksel. Tanpa JavaScript, tombol daftar tetap nonaktif dan formulir menggunakan POST.
+
+Pada `bun run smoke`, login berhasil. Job berikutnya gagal dengan kode `BUSINESS_CONTEXT_DENIED`, sehingga pengujian berhenti sebelum memeriksa peristiwa job.
+
 ## Catatan untuk Project Manager
 
 Pada 29 Desember 2026, `bun run check`, `bun run smoke`, dan verifikasi OpenAPI untuk 20 path lulus di Docker. Suite API lulus 94 tes, termasuk 49 tes integrasi. PostgreSQL lokal memakai revisi Alembic `b7f1c4d92e30`.
