@@ -75,7 +75,8 @@ class AuthEnv:
 
 
 @pytest.fixture
-def auth_env() -> Iterator[AuthEnv]:
+def auth_env(monkeypatch: pytest.MonkeyPatch) -> Iterator[AuthEnv]:
+    monkeypatch.setattr(get_settings(), "auth_instant_activation", False)
     direct = sa.engine.make_url(os.environ["DATABASE_DIRECT_URL"])
     assert direct.host in {"postgres", "localhost", "127.0.0.1"}
     assert direct.database == "oxii"

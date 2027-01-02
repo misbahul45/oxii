@@ -1,5 +1,9 @@
 # Status saat ini
 
+## Aktivasi langsung sementara
+
+Pendaftaran USER baru langsung mengaktifkan akun, bisnis dan keanggotaan dalam satu transaksi. Pengguna masuk dengan sandi yang baru dibuat. Pendaftaran ulang tidak mengubah akun lama. Verifikasi email manual dan pemulihan sandi ditunda untuk tahap ini. [Panduan tahap aktivasi](../DEPLOYMENT.md#aktivasi-langsung-sementara).
+
 [Penerimaan lokal lintas PIC](ALL-PICS-ACCEPTANCE.md) mencakup 96 tugas aktif berstatus `VERIFIED`. PM menangani 20, D1 21, D2 36 dan D3 19. Lima tugas pensiun tetap di luar perhitungan. Status ini tidak mencakup validasi pembayaran, OAuth dan pengiriman surel pada penyedia produksi.
 
 Sebanyak 20 tugas PM berstatus `VERIFIED`. [Bukti V5](PM-EVIDENCE-V5.md) mencatat cakupan pengujian, integrasi Flaz dan batas rilis. Status ini berlaku untuk kriteria tugas PM. Pekerjaan D1, D2 dan D3 mengikuti registri masing-masing.

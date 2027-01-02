@@ -79,6 +79,7 @@ class Settings(BaseSettings):
     payments_provider: str = "sandbox"
     payments_webhook_secret: SecretStr = SecretStr("")
     session_ttl_seconds: int = 60 * 60 * 8
+    auth_instant_activation: bool = True
     auth_verification_ttl_seconds: int = 60 * 60 * 24
     auth_reset_ttl_seconds: int = 60 * 60
     auth_idempotency_ttl_seconds: int = 60 * 60 * 24

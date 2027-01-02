@@ -47,3 +47,11 @@ The service binding keeps Web requests to the API on the deployment's internal n
 The baseline from the previous two production projects was 550 ms median time to first byte for the Web homepage and 364 ms for API liveness. Each endpoint returned the expected body in five requests from the same client. The observed ranges were 369–1,915 ms and 359–5,347 ms, respectively. This measures client-to-deployment response, including the network, and does not isolate cold starts. The probes do not measure database requests or authenticated flows.
 
 After preview verification, compare `/`, `/api/health`, and an authenticated Web flow against the old deployment from the same client. Record response status and median time to first byte over repeated requests. Check warm and first requests separately. Use Vercel build output for bundle size and function metrics for cold starts.
+
+## Aktivasi langsung sementara
+
+`AUTH_INSTANT_ACTIVATION=true` adalah nilai bawaan API pada tahap ini. Registrasi tetap mengembalikan 202. Status generik `registration_accepted` berlaku untuk alamat baru dan duplikat. Akun USER baru langsung aktif tanpa pengiriman email atau pembuatan token verifikasi. Login tetap memerlukan sandi. Audit `auth.registration_requested` mencatat metode `instant`. Kolom `email_verified_at` pada akun tersebut menunjukkan aktivasi otomatis dan tidak membuktikan kepemilikan kotak masuk.
+
+Permintaan reset dan konfirmasi sandi dinonaktifkan. Tautan lama menuju login. Pengiriman ulang antrean email juga ditunda. Akun lama yang belum aktif tidak berubah karena pendaftaran ulang. Ketentuan ADMIN tetap terpisah.
+
+Sebelum memulihkan alur email, verifikasi domain pengirim, konfigurasi Resend, periksa antrean dan masa berlaku token lama, lalu tinjau kembali kepemilikan email akun yang diaktivasi otomatis. Rilis ulang halaman dan BFF pemulihan bersama perubahan konfigurasi API. Jangan mengaktifkan reset hanya dengan mengubah satu variabel.

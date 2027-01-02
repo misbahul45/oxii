@@ -50,7 +50,8 @@ class AuthEnv:
 
 
 @pytest.fixture
-def auth_env() -> Iterator[AuthEnv]:
+def auth_env(monkeypatch: pytest.MonkeyPatch) -> Iterator[AuthEnv]:
+    monkeypatch.setattr(get_settings(), "auth_instant_activation", False)
     direct = sa.engine.make_url(os.environ["DATABASE_DIRECT_URL"])
     assert direct.host in {"postgres", "localhost", "127.0.0.1"}
     assert direct.database == "oxii"
@@ -613,3 +614,45 @@ def test_audit_and_responses_never_expose_secrets(
 def _retry_due(env: AuthEnv) -> int:
     mailer = AuthMailer(settings=get_settings(), session_factory=env.session_factory)
     return asyncio.run(mailer.retry_due(limit=10))
+
+
+def test_instant_activation_without_mail(
+    auth_env: AuthEnv, sent_emails: list[dict[str, str]], monkeypatch: pytest.MonkeyPatch
+) -> None:
+    monkeypatch.setattr(get_settings(), "auth_instant_activation", True)
+    email = _email()
+    key = _key()
+    client = auth_env.client
+    response = register(client, email, key=key)
+    assert response.status_code == 202
+    assert response.json()["data"] == {"status": "registration_accepted"}
+    assert register(client, email, key=key).json()["data"] == response.json()["data"]
+    assert register(client, email, password=NEW_PASSWORD).json()["data"] == response.json()["data"]
+    assert login(client, email, password=NEW_PASSWORD).status_code == 401
+    logged = login(client, email)
+    assert logged.status_code == 200
+    assert logged.json()["data"]["user"]["role"] == "USER"
+    assert auth_env.scalar("SELECT count(*) FROM workspace_memberships") == 1
+    assert auth_env.scalar("SELECT count(*) FROM tenants WHERE status='active'") == 1
+    assert auth_env.scalar("SELECT count(*) FROM users WHERE email_verified_at IS NOT NULL") == 1
+    assert request_reset(client, email).status_code == 410
+    assert confirm_reset(client, "a" * 64).status_code == 410
+    assert auth_env.scalar("SELECT count(*) FROM auth_email_deliveries") == 0
+    assert auth_env.scalar("SELECT count(*) FROM auth_tokens") == 0
+    assert not sent_emails
+
+
+def test_instant_phase_preserves_pending_account_and_replay(
+    auth_env: AuthEnv, sent_emails: list[dict[str, str]], monkeypatch: pytest.MonkeyPatch
+) -> None:
+    email = _email()
+    key = _key()
+    old = register(auth_env.client, email, key=key)
+    assert len(sent_emails) == 1
+    monkeypatch.setattr(get_settings(), "auth_instant_activation", True)
+    replay = register(auth_env.client, email, key=key)
+    assert replay.json()["data"] == old.json()["data"]
+    assert register(auth_env.client, email, password=NEW_PASSWORD).status_code == 202
+    assert login(auth_env.client, email, password=NEW_PASSWORD).status_code == 401
+    assert auth_env.scalar("SELECT count(*) FROM users WHERE status='pending_verification'") == 1
+    assert len(sent_emails) == 1

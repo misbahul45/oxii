@@ -2,7 +2,8 @@ import { backendFetch } from '@/lib/api/backend'
 import { jsonResponse } from '@/lib/api/http'
 import { handleIdempotentMutation } from '@/lib/api/idempotent-mutation'
 import { RouteError } from '@/lib/api/route-error'
-import { pendingVerificationDataSchema, registrationBodySchema } from '@/lib/api/schemas'
+import { registrationBodySchema, registrationDataSchema } from '@/lib/api/schemas'
+import { REGISTRATION_REQUEST_TIMEOUT_MS } from '@/lib/config/app'
 
 export async function POST(request: Request): Promise<Response> {
   return handleIdempotentMutation({
@@ -13,13 +14,14 @@ export async function POST(request: Request): Promise<Response> {
         method: 'POST',
         body,
         headers: { 'Idempotency-Key': idempotencyKey },
+        timeoutMs: REGISTRATION_REQUEST_TIMEOUT_MS,
       })
-      const status = pendingVerificationDataSchema.safeParse(result.data)
+      const status = registrationDataSchema.safeParse(result.data)
       if (!status.success) {
         throw new RouteError(
           502,
           'UPSTREAM_INVALID_RESPONSE',
-          'Registration did not report a pending verification account',
+          'Registration did not report an accepted or pending account',
         )
       }
       return jsonResponse(

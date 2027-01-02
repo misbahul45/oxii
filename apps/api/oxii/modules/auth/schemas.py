@@ -69,7 +69,7 @@ class RegistrationRequest(BaseModel):
 
 
 class RegistrationData(BaseModel):
-    status: Literal["pending_verification"]
+    status: Literal["pending_verification", "registration_accepted"]
 
 
 class RegistrationResponse(BaseModel):

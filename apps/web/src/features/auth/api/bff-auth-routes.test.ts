@@ -53,8 +53,8 @@ afterEach(() => {
 })
 
 describe('registration proxy', () => {
-  it('forwards the idempotency key and keeps the account pending verification', async () => {
-    const fetchMock = upstreamResponse(202, { data: { status: 'pending_verification' } })
+  it('forwards the idempotency key and reports an instantly accepted account', async () => {
+    const fetchMock = upstreamResponse(202, { data: { status: 'registration_accepted' } })
 
     const response = await register(
       postRequest('/bff/auth/register', { email: EMAIL, password: PASSWORD }),
@@ -62,7 +62,7 @@ describe('registration proxy', () => {
 
     expect(response.status).toBe(202)
     const payload = await response.json()
-    expect(payload.data.status).toBe('pending_verification')
+    expect(payload.data.status).toBe('registration_accepted')
     expect(JSON.stringify(payload)).not.toContain(PASSWORD)
     expect(upstreamCall(fetchMock)).toMatchObject({
       path: '/api/v1/authentication/requests',
@@ -73,13 +73,13 @@ describe('registration proxy', () => {
   })
 
   it('answers a duplicate email exactly like a new one', async () => {
-    upstreamResponse(202, { data: { status: 'pending_verification' } })
+    upstreamResponse(202, { data: { status: 'registration_accepted' } })
     const first = await register(
       postRequest('/bff/auth/register', { email: EMAIL, password: PASSWORD }),
     )
     const firstBody = await first.json()
 
-    upstreamResponse(202, { data: { status: 'pending_verification' } })
+    upstreamResponse(202, { data: { status: 'registration_accepted' } })
     const duplicate = await register(
       postRequest('/bff/auth/register', { email: EMAIL, password: PASSWORD }),
     )
@@ -91,8 +91,19 @@ describe('registration proxy', () => {
     })
   })
 
+  it('still accepts the legacy pending verification status for old backends', async () => {
+    upstreamResponse(202, { data: { status: 'pending_verification' } })
+
+    const response = await register(
+      postRequest('/bff/auth/register', { email: EMAIL, password: PASSWORD }),
+    )
+
+    expect(response.status).toBe(202)
+    expect((await response.json()).data.status).toBe('pending_verification')
+  })
+
   it('rejects a short password before touching the backend', async () => {
-    const fetchMock = upstreamResponse(202, { data: { status: 'pending_verification' } })
+    const fetchMock = upstreamResponse(202, { data: { status: 'registration_accepted' } })
 
     const response = await register(
       postRequest('/bff/auth/register', { email: EMAIL, password: 'pendek' }),
@@ -104,7 +115,7 @@ describe('registration proxy', () => {
   })
 
   it('refuses a request without a valid Idempotency-Key', async () => {
-    const fetchMock = upstreamResponse(202, { data: { status: 'pending_verification' } })
+    const fetchMock = upstreamResponse(202, { data: { status: 'registration_accepted' } })
 
     const response = await register(
       postRequest(
@@ -122,7 +133,7 @@ describe('registration proxy', () => {
   })
 
   it('refuses a cross-site request', async () => {
-    const fetchMock = upstreamResponse(202, { data: { status: 'pending_verification' } })
+    const fetchMock = upstreamResponse(202, { data: { status: 'registration_accepted' } })
 
     const response = await register(
       postRequest(
@@ -149,7 +160,7 @@ describe('registration proxy', () => {
     expect((await response.json()).error.code).toBe('VERSION_CONFLICT')
   })
 
-  it('refuses to report success when the upstream status is not pending', async () => {
+  it('refuses to report success when the upstream status is unknown', async () => {
     upstreamResponse(202, { data: { status: 'active' } })
 
     const response = await register(
@@ -205,82 +216,34 @@ describe('email verification proxy', () => {
   })
 })
 
-describe('password reset request proxy', () => {
-  it('returns one generic answer whether or not the address is registered', async () => {
-    upstreamResponse(202, { data: { status: 'reset_requested' } })
-    const registered = await requestPasswordReset(
-      postRequest('/bff/auth/password/reset', { email: EMAIL }),
-    )
-    const registeredBody = await registered.json()
-
-    upstreamResponse(202, { data: { status: 'reset_requested' } })
-    const unknown = await requestPasswordReset(
-      postRequest('/bff/auth/password/reset', { email: 'nobody@oxii.local' }),
-    )
-
-    expect(registered.status).toBe(202)
-    expect(registeredBody.data.status).toBe('reset_requested')
-    expect({ ...(await unknown.json()), request_id: null }).toEqual({
-      ...registeredBody,
-      request_id: null,
-    })
-  })
-
-  it('forwards the email and the idempotency key', async () => {
+describe('password reset request endpoint', () => {
+  it('is gone with no-store and never calls the upstream', async () => {
     const fetchMock = upstreamResponse(202, { data: { status: 'reset_requested' } })
-
-    await requestPasswordReset(postRequest('/bff/auth/password/reset', { email: ` ${EMAIL} ` }))
-
-    expect(upstreamCall(fetchMock)).toMatchObject({
-      path: '/api/v1/auth/password/reset',
-      method: 'POST',
-      idempotencyKey: IDEMPOTENCY_KEY,
-      body: { email: EMAIL },
-    })
-  })
-})
-
-describe('password reset request rejection', () => {
-  it('refuses to report a request the upstream did not acknowledge', async () => {
-    upstreamResponse(202, { data: { status: 'accepted' } })
 
     const response = await requestPasswordReset(
       postRequest('/bff/auth/password/reset', { email: EMAIL }),
     )
 
-    expect(response.status).toBe(502)
-    expect((await response.json()).error.code).toBe('UPSTREAM_INVALID_RESPONSE')
+    expect(response.status).toBe(410)
+    expect(response.headers.get('cache-control')).toContain('no-store')
+    expect((await response.json()).error.code).toBe('PASSWORD_RESET_DISABLED')
+    expect(fetchMock).not.toHaveBeenCalled()
   })
 })
 
-describe('password reset confirmation proxy', () => {
-  it('forwards the token and the new password only', async () => {
+describe('password reset confirmation endpoint', () => {
+  it('is gone with no-store and never calls the upstream', async () => {
     const fetchMock = upstreamResponse(200, { data: { status: 'password_reset' } })
 
     const response = await confirmPasswordReset(
       postRequest('/bff/auth/password/reset/confirm', { token: TOKEN, password: PASSWORD }),
     )
 
-    expect(response.status).toBe(200)
+    expect(response.status).toBe(410)
+    expect(response.headers.get('cache-control')).toContain('no-store')
     const payload = await response.json()
-    expect(payload.data.status).toBe('password_reset')
+    expect(payload.error.code).toBe('PASSWORD_RESET_DISABLED')
     expect(JSON.stringify(payload)).not.toContain(PASSWORD)
-    expect(upstreamCall(fetchMock)).toMatchObject({
-      path: '/api/v1/auth/password/reset/confirm',
-      method: 'POST',
-      idempotencyKey: IDEMPOTENCY_KEY,
-      body: { token: TOKEN, password: PASSWORD },
-    })
-  })
-
-  it('applies the same password length rule as registration', async () => {
-    const fetchMock = upstreamResponse(200, { data: { status: 'password_reset' } })
-
-    const response = await confirmPasswordReset(
-      postRequest('/bff/auth/password/reset/confirm', { token: TOKEN, password: 'a'.repeat(11) }),
-    )
-
-    expect(response.status).toBe(400)
     expect(fetchMock).not.toHaveBeenCalled()
   })
 })

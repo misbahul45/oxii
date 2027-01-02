@@ -90,6 +90,8 @@ class AuthMailer:
         return await self._deliver_claim(claims[0])
 
     async def retry_due(self, *, limit: int) -> int:
+        if self._settings.auth_instant_activation:
+            return 0
         delivered = 0
         for claim in await self._claim(limit=limit):
             if await self._deliver_claim(claim):
