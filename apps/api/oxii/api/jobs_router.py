@@ -8,8 +8,7 @@ from pydantic import ValidationError
 from oxii.api.middleware import get_request_id
 from oxii.core.background import BackgroundTaskRunner
 from oxii.core.config import JobDispatchProvider, get_settings
-from oxii.core.database import create_engine, create_session_factory
-from oxii.core.dependencies import get_identity
+from oxii.core.dependencies import get_identity, get_session_factory
 from oxii.core.errors import AppError, ErrorCode
 from oxii.core.security import Identity
 from oxii.infrastructure.llm.factory import create_reasoning_provider
@@ -61,7 +60,7 @@ async def get_job_service(request: Request) -> JobService:
     resolver_factory = getattr(request.app.state, "agent_context_factory", None)
     service = JobService(
         settings=settings,
-        session_factory=create_session_factory(create_engine(settings)),
+        session_factory=await get_session_factory(request),
         redis=redis,
         dispatcher=dispatcher,
         provider=provider,

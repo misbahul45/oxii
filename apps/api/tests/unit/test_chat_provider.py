@@ -140,7 +140,7 @@ def make_harness(
     monkeypatch.setattr(
         chat_provider, "create_reasoning_provider", lambda actual: reasoning_provider
     )
-    monkeypatch.setattr(chat_provider, "ChatOpenAI", ChatDouble)
+    monkeypatch.setattr("langchain_openai.ChatOpenAI", ChatDouble)
     return SimpleNamespace(
         actor=actor,
         run_id=run_id,
@@ -344,7 +344,7 @@ async def test_cancellation_marks_the_reservation_failed(
             started.set()
             await asyncio.Event().wait()
 
-    monkeypatch.setattr(chat_provider, "ChatOpenAI", BlockingChat)
+    monkeypatch.setattr("langchain_openai.ChatOpenAI", BlockingChat)
 
     async def consume() -> list[str]:
         return await collect(stream(h))

@@ -7,7 +7,6 @@ from uuid import UUID
 
 from fastapi import Request
 from langchain_core.messages import HumanMessage, SystemMessage
-from langchain_openai import ChatOpenAI
 
 from oxii.core.config import get_settings
 from oxii.core.security import Identity
@@ -177,6 +176,8 @@ async def stream_answer(
     base_url = getattr(settings, "openai_api_base_url", "https://api.openai.com/v1")
     completed = False
     try:
+        from langchain_openai import ChatOpenAI
+
         chat = ChatOpenAI(
             model=settings.llm_model,
             api_key=api_key,

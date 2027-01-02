@@ -12,7 +12,12 @@ from oxii.core.security import Identity, decode_session_token
 from oxii.modules.auth.service import AuthService
 
 
-async def get_session_factory() -> async_sessionmaker[AsyncSession]:
+async def get_session_factory(request: Request) -> async_sessionmaker[AsyncSession]:
+    factory: async_sessionmaker[AsyncSession] | None = getattr(
+        request.app.state, "session_factory", None
+    )
+    if factory is not None:
+        return factory
     settings = get_settings()
     engine = create_engine(settings)
     return create_session_factory(engine)

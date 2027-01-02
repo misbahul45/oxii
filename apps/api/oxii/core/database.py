@@ -1,9 +1,7 @@
 """Async SQLAlchemy engine and session management.
 
-Runtime queries use asyncpg through ``DATABASE_URL``. Serverless deployments use
-a NullPool connection per request/statement cycle so pooled Neon endpoints are
-not over-subscribed by idle local pools. Migrations and the LangGraph
-checkpointer use the plain psycopg ``DATABASE_DIRECT_URL`` instead.
+Runtime API requests share a bounded pool per application lifespan.
+Standalone scripts and short-lived engines retain NullPool.
 """
 
 from __future__ import annotations
@@ -37,10 +35,14 @@ class Base(DeclarativeBase):
     metadata = MetaData(naming_convention=NAMING_CONVENTION)
 
 
-def create_engine(settings: Settings) -> AsyncEngine:
+def create_engine(settings: Settings, *, pooled: bool = False) -> AsyncEngine:
     return create_async_engine(
         settings.database_url,
-        poolclass=NullPool,
+        **(
+            {"pool_size": 4, "max_overflow": 4, "pool_recycle": 240, "pool_timeout": 5}
+            if pooled
+            else {"poolclass": NullPool}
+        ),
         pool_pre_ping=True,
         connect_args={"timeout": 10, "server_settings": {"application_name": "oxii-api"}},
     )

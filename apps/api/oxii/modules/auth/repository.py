@@ -1,10 +1,12 @@
 from __future__ import annotations
 
 import uuid
+from dataclasses import dataclass
 from datetime import datetime, timedelta
 
-from sqlalchemy import exists, func, select, text
+from sqlalchemy import case, exists, func, not_, select, text
 from sqlalchemy.ext.asyncio import AsyncSession
+from sqlalchemy.orm import aliased
 
 from oxii.modules.accounts.models import Tenant, User
 from oxii.modules.auth.models import (
@@ -214,6 +216,89 @@ async def get_live_session(session: AsyncSession, session_id: uuid.UUID) -> Auth
         )
     )
     return result.scalar_one_or_none()
+
+
+@dataclass(frozen=True, slots=True)
+class LiveIdentity:
+    session_id: uuid.UUID
+    session_user_id: uuid.UUID
+    session_tenant_id: uuid.UUID
+    user_id: uuid.UUID
+    user_tenant_id: uuid.UUID
+    email: str
+    user_role: str
+    user_status: str
+    email_verified_at: datetime | None
+    tenant_slug: str
+    tenant_status: str
+    membership_role: str | None
+    membership_status: str | None
+    has_any_membership: bool
+    platform_isolated: bool
+
+
+async def get_live_identity(session: AsyncSession, session_id: uuid.UUID) -> LiveIdentity | None:
+    any_membership = aliased(WorkspaceMembership)
+    inner_user = aliased(User)
+    inner_membership = aliased(WorkspaceMembership)
+    inner_ownership = aliased(BusinessOwnership)
+    platform_admins = select(User.id).where(User.tenant_id == Tenant.id).correlate(Tenant)
+    platform_conflict = (
+        exists()
+        .where(inner_user.tenant_id == Tenant.id, inner_user.role != "ADMIN")
+        .correlate(Tenant)
+        | exists()
+        .where(
+            (inner_membership.tenant_id == Tenant.id)
+            | inner_membership.user_id.in_(platform_admins)
+        )
+        .correlate(Tenant)
+        | exists()
+        .where(
+            (inner_ownership.tenant_id == Tenant.id)
+            | inner_ownership.owner_user_id.in_(platform_admins)
+        )
+        .correlate(Tenant)
+    )
+    stmt = (
+        select(
+            AuthSession.id.label("session_id"),
+            AuthSession.user_id.label("session_user_id"),
+            AuthSession.tenant_id.label("session_tenant_id"),
+            User.id.label("user_id"),
+            User.tenant_id.label("user_tenant_id"),
+            User.email.label("email"),
+            User.role.label("user_role"),
+            User.status.label("user_status"),
+            User.email_verified_at.label("email_verified_at"),
+            Tenant.slug.label("tenant_slug"),
+            Tenant.status.label("tenant_status"),
+            WorkspaceMembership.role.label("membership_role"),
+            WorkspaceMembership.status.label("membership_status"),
+            exists()
+            .where(any_membership.user_id == User.id)
+            .correlate(User)
+            .label("has_any_membership"),
+            case((Tenant.slug == PLATFORM_SLUG, not_(platform_conflict)), else_=False).label(
+                "platform_isolated"
+            ),
+        )
+        .join(User, User.id == AuthSession.user_id)
+        .join(Tenant, Tenant.id == User.tenant_id)
+        .outerjoin(
+            WorkspaceMembership,
+            (WorkspaceMembership.user_id == User.id) & (WorkspaceMembership.tenant_id == Tenant.id),
+        )
+        .where(
+            AuthSession.id == session_id,
+            AuthSession.revoked_at.is_(None),
+            AuthSession.expires_at > func.now(),
+        )
+    )
+    row = (await session.execute(stmt)).mappings().first()
+    if row is None:
+        return None
+    return LiveIdentity(**dict(row))
 
 
 async def get_session_record(
