@@ -2,6 +2,37 @@ import { expect, test } from '@playwright/test'
 
 const TOKEN = 'v1.9f8c1b7e5d3a4c2b8a6f0e1d2c3b4a59'
 
+test('registration cannot submit credentials before hydration', async ({ browser, baseURL }) => {
+  const page = await browser.newPage({ baseURL, javaScriptEnabled: false })
+  await page.goto('/authentication')
+  await expect(page.getByRole('form', { name: 'Buat akun OXII' })).toHaveAttribute('method', 'post')
+  await expect(page.getByRole('button', { name: 'Buat akun' })).toBeDisabled()
+  await page.close()
+})
+
+test('auth stays centered and usable on narrow and wide screens', async ({ page }) => {
+  for (const path of ['/login', '/authentication', '/auth/email/verify']) {
+    await page.goto(path)
+    const heading = page.getByRole('heading', { level: 1 })
+    await expect(heading).toBeVisible()
+    for (const width of [320, 768, 1440]) {
+      await page.setViewportSize({ width, height: 568 })
+      const card = page.locator('main [data-slot="card"]')
+      await expect(card).toBeVisible()
+      const bounds = await card.evaluate((node) => {
+        const { left, right } = node.getBoundingClientRect()
+        return { left, right: document.documentElement.clientWidth - right }
+      })
+      expect(bounds.left).toBeGreaterThanOrEqual(16)
+      expect(Math.abs(bounds.left - bounds.right)).toBeLessThan(1)
+      const link = card.getByRole('link').last()
+      await link.scrollIntoViewIfNeeded()
+      await expect(link).toBeInViewport()
+      await link.click({ trial: true })
+    }
+  }
+})
+
 test('the landing call to action opens the registration form', async ({ page }) => {
   await page.goto('/')
   await page.getByRole('link', { name: 'Get started' }).first().click()

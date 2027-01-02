@@ -2,7 +2,7 @@ import type { Metadata } from 'next'
 import Link from 'next/link'
 import { redirect } from 'next/navigation'
 
-import { Card, CardContent, CardDescription, CardFooter, CardHeader } from '@/components/ui/card'
+import { AuthPanel } from '@/features/auth/components/auth-panel'
 import { RegisterForm } from '@/features/auth/components/register-form'
 import { authStyles } from '@/features/auth/lib/auth-styles'
 import { safeNextPath } from '@/lib/auth/route-guard'
@@ -23,22 +23,20 @@ export default async function RegisterPage({
   if (session) redirect(nextPath)
 
   return (
-    <Card className={authStyles.card}>
-      <CardHeader>
-        <h1 className={authStyles.heading}>Buat akun OXII</h1>
-        <CardDescription className="mt-2">
-          Daftarkan email dan sandi. Akun langsung aktif setelah pendaftaran.
-        </CardDescription>
-      </CardHeader>
-      <CardContent>
-        <RegisterForm />
-      </CardContent>
-      <CardFooter className="justify-center gap-1.5 text-sm text-muted-foreground">
-        Sudah punya akun?
-        <Link href="/login" className={authStyles.inlineLink}>
-          Masuk
-        </Link>
-      </CardFooter>
-    </Card>
+    <AuthPanel
+      title="Buat akun"
+      accent="OXII"
+      description="Daftarkan email dan sandi. Akun langsung aktif setelah pendaftaran."
+      footer={
+        <>
+          Sudah punya akun?
+          <Link href="/login" className={authStyles.inlineLink}>
+            Masuk
+          </Link>
+        </>
+      }
+    >
+      <RegisterForm />
+    </AuthPanel>
   )
 }
